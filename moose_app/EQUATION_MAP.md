@@ -42,6 +42,30 @@ rates remain AD-valued. Unqualified math functions preserve DualNumber ADL.
 No legacy constant solid intrinsic-density material, legacy tau equation,
 reference-metric fracture Laplacian or scalar-only Biot shortcut is used.
 
+## Parent-notation revision (26 October 2026)
+
+The manuscript now uses the parent notation; implementation identifiers remain
+unchanged so the previously verified executable, inputs and numerical records
+are preserved. In the code-level formulas above, `m_i` means the manuscript's
+`J rho_xi`, `r_i` means intrinsic density `bar rho_xi`, `p_i` and `p_E` mean
+`bar p_xi` and `bar p_E`, and `c_i` means mass-production rate `dot c_xi`.
+`E0` is the explicit density `J (sum rho_xi psi_xi + phi gamma)`, and `mu_i`
+is the neutral potential `hat mu_xi`. `zeta` is the evaluated ratio
+`rho_B/(rho_A+rho_B)`, not a new manuscript field. `Delta_i` is the explicit
+parent offset `D_xi tau/Dt - |v_xi|^2/2`. `R_f` is the parent drag tensor
+`k_fS^{-1}`; reaction mobility `k` equals `K_(1)/theta` and code rate `r`
+equals `r_(1)`. The original code derivatives with respect to `zeta` are the
+chain-rule implementation of the manuscript derivatives with respect to the
+two partial solid densities. Code `Ks` is the reference volumetric tangent
+`bar rho_s0 (partial^2 psi_s / partial(log J)^2)|_0`, taken at fixed
+isochoric deformation. This retains its mass-specific normalization rather than
+identifying it with the parent transformed phase-stress modulus `K_s^star`.
+Code `Kg` maps
+to the reference-state value of the parent grain/fluid bulk modulus. Code
+`mu` is the reference shear tangent of the parent specific energy. No numerical
+model, parameter value or operator is changed by this notation revision. Historical audit notes retain their
+original notation and hashes; current manuscript notation is authoritative.
+
 ## Boundary and discretization scope
 
 The physical reference is an impermeable homogeneous box with fixed finite

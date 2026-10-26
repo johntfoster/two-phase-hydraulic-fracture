@@ -1,0 +1,21 @@
+% New manuscript macros. Parent notation is retained in the governing sections.
+\newcommand{\dd}{\,\mathrm{d}}
+\DeclareMathOperator{\Div}{Div}
+\DeclareMathOperator{\Grad}{Grad}
+\DeclareMathOperator{\dev}{dev}
+
+% Source-level abbreviations below expand to parent notation, not new symbols.
+\newcommand{\skeleton}{\mathcal S}
+\newcommand{\phases}{\{A,B,g,w\}}
+\newcommand{\solids}{\{A,B\}}
+\newcommand{\fluids}{\{g,w\}}
+\newcommand{\solidratio}{\frac{\rho_B}{\rho_A+\rho_B}}
+\newcommand{\bulkenergy}{\sum_\xi\rho_\xi\psi_\xi}
+\newcommand{\refenergy}{J\left(\sum_\xi\rho_\xi\psi_\xi+\phi\gamma\right)}
+\newcommand{\sder}[1]{\frac{D_{\mathcal S}#1}{Dt}}
+\newcommand{\pder}[2]{\frac{D_{#1}#2}{Dt}}
+\newcommand{\compforce}[1]{\sum_{\zeta\in\mathcal S}\left(\rho_\zeta\frac{\partial\psi_\zeta^{\rm d}}{\partial\rho_{#1}}+\phi_\zeta\frac{\partial h_\zeta}{\partial\rho_{#1}}\right)}
+
+\newcommand{\grainmod}[1]{\left.K_{#1}\right|_0}
+\newcommand{\shearmod}{\bar\rho_{s0}\left.\frac{\partial^2\psi_s}{\partial F_{12}^2}\right|_0}
+\newcommand{\bulkmod}{\bar\rho_{s0}\left.\frac{\partial^2\psi_s}{\partial(\log J)^2}\right|_0}

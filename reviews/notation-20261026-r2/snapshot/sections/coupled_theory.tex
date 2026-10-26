@@ -1,0 +1,887 @@
+\section{Four compressible phases and a common solid motion}
+\label{sec:ct-setting}
+
+We consider two reacting solid phases, $A$ and $B$, gas $g$, and water $w$.
+Each phase contains one component. We retain the phase notation of
+\cite{parent2026}, with $\mathcal S=\{A,B\}$, $\mathcal F=\{g,w\}$,
+and $\xi\in\{A,B,g,w\}$. The component index is suppressed because its
+mass fraction is one in every phase. The solids share the skeleton motion
+$\boldsymbol\chi$. Damage $d$ is an internal field carried by that motion;
+it contributes storage and microforce power but no mass balance.
+The specialization is neutral, isothermal and elastic, with equilibrium
+capillarity and scalar distension. The common fixed temperature is
+$\theta=\theta_{\mathcal S}=\theta_{\mathcal F}$. The two corrections to the parent's
+extensive power accounting are identified below.
+
+The current domain $\mathcal B(t)=\boldsymbol\chi(\mathcal B_0,t)$ has a
+closed material boundary. Thus
+$(\mathbf v_f-\mathbf v_{\mathcal S})\cdot\mathbf n=0$ and admissible
+fluid map variations have zero relative normal component there. Common normal
+motion is prescribed or traction-loaded; relative tangential slip is permitted.
+An open-reservoir variational ensemble is outside this boundary specification.
+
+Intrinsic density is $\bar\rho_\xi$ and partial density is $\rho_\xi$.
+The phase measures and common deformation are
+\begin{equation}
+ \rho_\xi=\phi_\xi\bar\rho_\xi,\qquad
+ \sum_\xi\phi_\xi=1,\qquad
+ \mathbf F=\nabla_{\mathbf X}\boldsymbol\chi,\qquad J=\det\mathbf F>0.
+ \label{eq:ct-measures}
+\end{equation}
+All active fractions and intrinsic densities are positive. As in the parent,
+$J\rho_f$ is fluid mass per skeleton-reference volume, not a fluid-attached
+material measure. Material rates use $D_\xi/Dt=\partial_t+
+\mathbf v_\xi\cdot\nabla_{\mathbf x}$ and
+$D_{\mathcal S}/Dt=\partial_t+\mathbf v_{\mathcal S}\cdot\nabla_{\mathbf x}$.
+The current mass-production rate remains $\dot c_\xi$, while the accumulated
+phase-attached material insertion is $\mathcal C_\xi$. The balances are
+\begin{align}
+ \partial_t\rho_\xi+\nabla_{\mathbf x}\cdot(\rho_\xi\mathbf v_\xi)
+ &=\dot c_\xi,
+ &\dot c_\xi&=\sum_m\nu_{\xi(m)}r_{(m)},
+ &\sum_\xi\nu_{\xi(m)}&=0,
+ \label{eq:ct-current-mass}\\
+ \left.\partial_t(J\rho_s)\right|_{\mathbf X}&=J\dot c_s,
+ &\left.\partial_t(J\rho_f)\right|_{\mathbf X}
+       +\nabla_{\mathbf X}\cdot\mathbf W_f&=J\dot c_f,
+ &\mathbf W_f&=J\mathbf F^{-1}\mathbf w_f,
+ \label{eq:ct-reference-mass}
+\end{align}
+where $\mathbf w_f=\rho_f(\mathbf v_f-\mathbf v_{\mathcal S})$ is the
+parent current relative mass flux. The coefficients $\nu_{\xi(m)}$ are
+mass-based. Initial masses and fractions must satisfy these measures and the
+constitutive restrictions.
+
+For each solid the true-deformation and scalar-distension relations give
+\begin{equation}
+ \begin{gathered}
+ \mathbf F=a_s^{1/3}\bar{\mathbf F}_s,\qquad
+ J=a_s\bar J_s,\qquad \bar J_s\bar\rho_s=\bar\rho_{s0},\qquad
+ a_s=\frac{J\bar\rho_s}{\bar\rho_{s0}},\\
+ a_s\phi_s\bar\rho_{s0}=J\rho_s
+   =\phi_{s0}\bar\rho_{s0}+\mathcal C_s.
+ \end{gathered}
+ \label{eq:ct-distension}
+\end{equation}
+Here $\bar\rho_{s0}>0$ is an intrinsic material constant. Constitutive
+partials are taken on the extended state
+$(\bar{\mathbf F}_s,a_s,\bar\rho_s)$ before imposing the identities.
+In particular, $a_s=J$ is not imposed.
+
+The common fracture law below depends on the existing phase masses through
+$\rho_B/(\rho_A+\rho_B)$, not on a new composition field. This ratio compares
+phases and is not the parent's within-phase component fraction. The only
+new kinematic quantities are the damage field and its gradients:
+\begin{equation}
+ \mathbf q_d=\nabla_{\mathbf X}d,\qquad
+ \nabla_{\mathbf x}d=\mathbf F^{-T}\mathbf q_d,
+ \qquad \frac{\rho_B}{\rho_A+\rho_B}
+ =\frac{J\rho_B}{J\rho_A+J\rho_B}.
+ \label{eq:ct-state}
+\end{equation}
+The mass balances give the required composition rate directly:
+\begin{equation}
+ \sder{\left(\frac{\rho_B}{\rho_A+\rho_B}\right)}
+ =\frac{\rho_A\dot c_B-\rho_B\dot c_A}{(\rho_A+\rho_B)^2}.
+ \label{eq:ct-composition-rate}
+\end{equation}
+The spatial damage gradient obeys
+\begin{equation}
+ \sder{(\nabla_{\mathbf x}d)}
+ =\nabla_{\mathbf x}\left(\sder d\right)
+  -(\nabla_{\mathbf x}\mathbf v_{\mathcal S})^T\nabla_{\mathbf x}d.
+ \label{eq:ct-gradient-rate}
+\end{equation}
+
+\section{Constituent and common-solid fracture energies}
+\label{sec:ct-energy}
+
+The parent mass-specific energy remains $\psi_\xi$. We denote its
+damage-dependent bulk part by $\psi_s^{\rm d}$ and the crack energy per
+current solid-phase volume by $h_s$:
+\begin{equation}
+ \begin{split}
+ \psi_s&=\psi_s^{\rm d}(\mathbf F,\bar\rho_s,d,\rho_A,\rho_B)
+       +\frac{h_s(d,\nabla_{\mathbf x}d,\rho_A,\rho_B)}{\bar\rho_s},
+ \qquad \psi_f=\psi_f(\bar\rho_f),\\
+ \sum_\xi\rho_\xi\psi_\xi+\phi\gamma
+ &=\sum_s\rho_s\psi_s^{\rm d}+\sum_s\phi_sh_s
+   +\sum_f\rho_f\psi_f+\phi\gamma,\qquad
+ \phi=\sum_f\phi_f,\quad S_f=\phi_f/\phi.
+ \end{split}
+ \label{eq:ct-energy-partition}
+\end{equation}
+Fracture storage is weighted by current phase volume, while the parent
+interfacial energy remains $\phi\gamma$. Mobile fluids have no brittle
+fracture energy in this branch. The parent definition
+$\gamma_f=\partial(\phi\gamma)/\partial\phi_f$ gives
+\begin{equation}
+ \sum_f\phi_f\gamma_f=\phi\gamma,\qquad
+ \sder{(\phi\gamma)}=\sum_f\gamma_f\sder{\phi_f},\qquad
+ \nabla_{\mathbf x}(\phi\gamma)=\sum_f\gamma_f\nabla_{\mathbf x}\phi_f.
+ \label{eq:ct-capillary-chain}
+\end{equation}
+
+\subsection{Model I: constituent contributions to one crack field}
+
+Each solid has its own degradation $g_s(d)$, toughness $G_{cs}$, and length
+$\ell_s$. The following compressible constitutive choice is used for the
+verification example:
+\begin{equation}
+ \begin{split}
+ \psi_s^{\rm d}={}&\frac{g_s(d)}{\bar\rho_{s0}}
+ \left[\frac12\left(\shearmod\right)
+  \left(J^{-2/3}\operatorname{tr}(\mathbf F\mathbf F^T)-3\right)
+       +\frac{K_s^\star}2(\log J)^2\right]\\
+ &+\frac{\grainmod{s}}{\bar\rho_{s0}}
+ \left(\log\frac{\bar\rho_s}{\bar\rho_{s0}}
+            +\frac{\bar\rho_{s0}}{\bar\rho_s}-1\right),\\
+ h_s={}&G_{cs}\left(\frac{d^2}{2\ell_s}
+             +\frac{\ell_s}{2}|\nabla_{\mathbf x}d|^2\right),
+ \qquad G_{cs}>0,\quad\ell_s>0.
+ \end{split}
+ \label{eq:ct-model-I}
+\end{equation}
+The parent $K_s^\star$ is the skeletal bulk modulus; $K_s$ is the grain
+bulk modulus. Evaluation $|_0$ means the undeformed reference state,
+$\mathbf F=\mathbf I$, $\bar\rho_s=\bar\rho_{s0}$, $d=0$, and
+$\nabla_{\mathbf x}d=0$, with phase fractions fixed. The shear coefficient
+is the reference shear tangent of the parent specific energy,
+$\shearmod$. This tangent and
+$K_s^\star$ are positive. The reference grain modulus $\grainmod{s}>0$
+is the coefficient of the chosen density energy; it is not the current
+bulk tangent, which varies with intrinsic density in this example.
+The quadratic crack regularization is a constitutive choice. One shared $d$
+has one microforce balance containing both constituent forces. Independent
+$d_A,d_B$ instead have two balances and resistances; restricting their virtual
+work to $d_A=d_B$ sums the balances rather than imposing both separately.
+
+\subsection{Model II: composition-dependent common-solid fracture}
+
+Replace $g_s(d)$ in the same bulk energy by a common
+$g(d,\rho_A,\rho_B)$ and take
+\begin{equation}
+ h_A=h_B=h=G_c(\rho_A,\rho_B)
+ \left(\frac{d^2}{2\ell(\rho_A,\rho_B)}
+       +\frac{\ell(\rho_A,\rho_B)}2|\nabla_{\mathbf x}d|^2\right).
+ \label{eq:ct-model-II}
+\end{equation}
+The functions depend on $(\rho_A,\rho_B)$ only through
+$\rho_B/(\rho_A+\rho_B)$. Thus the common crack storage is
+$(\phi_A+\phi_B)h$. This is a phase-field constitutive extension of the
+parent energy. Neither its interpolation nor its degradation follows from
+summing the constituent powers alone.
+
+Derivatives with respect to a partial solid density below hold the other
+partial density and both intrinsic densities fixed before substituting
+$\rho_s=\phi_s\bar\rho_s$. The damage force and microstress are
+\begin{equation}
+ Y=\sum_s\rho_s\frac{\partial\psi_s^{\rm d}}{\partial d}
+      +\sum_s\phi_s\frac{\partial h_s}{\partial d},\qquad
+ \boldsymbol\xi_d=\sum_s\phi_s
+          \frac{\partial h_s}{\partial(\nabla_{\mathbf x}d)}.
+ \label{eq:ct-composition-force}
+\end{equation}
+For $t=A,B$, the composition derivatives of the crack energy are
+\begin{equation}
+ \frac{\partial h_s}{\partial\rho_t}
+ =\frac{\partial G_c}{\partial\rho_t}
+  \left(\frac{d^2}{2\ell}+\frac\ell2|\nabla_{\mathbf x}d|^2\right)
+ +G_c\frac{\partial\ell}{\partial\rho_t}
+  \left(-\frac{d^2}{2\ell^2}+\frac12|\nabla_{\mathbf x}d|^2\right).
+ \label{eq:ct-composition-chain}
+\end{equation}
+The bulk composition derivative is obtained by differentiating $g$ in
+\eqref{eq:ct-model-I}. All mixed tangents follow from these same functions.
+Since their composition dependence is degree zero,
+$\sum_t\rho_t\partial\psi_s^{\rm d}/\partial\rho_t=0$ and
+$\sum_t\rho_t\partial h_s/\partial\rho_t=0$. Their composition power is
+$\sum_t(\compforce{t})D_{\mathcal S}\rho_t/Dt$ and cannot be omitted when
+toughness or degradation evolves. Model I has zero composition derivatives.
+Plastic and stress-free maps are identity here. If those maps depend on the
+mass ratio, their derivatives at fixed total maps must also be included.
+
+\section{Variational equations and compressible constitutive restrictions}
+\label{sec:ct-variation}
+
+The parent Hamilton--d'Alembert statement retains the transported weights
+$\rho_{\xi0}+\mathcal C_\xi$ on the phase-attached reference region
+$\mathcal B_{\xi0}$:
+\begin{equation}
+ \delta\int_{t_1}^{t_2}(T-U)\,dt+
+ \int_{t_1}^{t_2}(\delta W+\delta C_1+\delta C_2+\delta C_4)\,dt=0.
+ \label{eq:ct-action}
+\end{equation}
+Here $T=\int_{\mathcal B}\sum_\xi\rho_\xi|\mathbf v_\xi|^2/2\,dv$,
+$U=\int_{\mathcal B}(\sum_\xi\rho_\xi\psi_\xi+\phi\gamma)\,dv$, and
+\begin{equation}
+ \begin{split}
+ C_1&=\int_{\mathcal B}\lambda\left(\sum_\xi\phi_\xi-1\right)dv,\\
+ C_2&=\sum_\xi\int_{\mathcal B_{\xi0}}\pi_\xi
+ \left(J_\xi-\frac{\rho_{\xi0}+\mathcal C_\xi}
+                        {\phi_\xi\bar\rho_\xi}\right)dV_\xi,\qquad
+ C_4=\int_{\mathcal B}\tau\sum_\xi
+                  \frac{\dot{\mathcal C}_\xi}{J_\xi}\,dv.
+ \end{split}
+ \label{eq:ct-constraints}
+\end{equation}
+The within-phase normalization is redundant for pure phases. Ordinary
+mechanical loading and interphase forces $\mathbf b_\xi$, with
+$\sum_\xi\mathbf b_\xi=0$, are supplemented by insertion and damage work:
+\begin{equation}
+ \delta W_{\rm ins,d}=
+ \int_{\mathcal B}\sum_\xi(\psi_\xi+L_\xi)
+                \frac{\delta\mathcal C_\xi}{J_\xi}\,dv
+ +\int_{\mathcal B}(b_d-R)\delta d\,dv
+ +\int_{\partial\mathcal B}t_d\delta d\,da.
+ \label{eq:ct-source-work}
+\end{equation}
+Here $b_d$ is the external damage-force density, $R$ the internal
+dissipative damage resistance, and $t_d$ the boundary microtraction conjugate
+to damage. The positive recipient-storage insertion term is retained. Temperature is
+fixed during coordinate variation; its caloric completion enters the first law.
+
+Insert the composition dependence into the specific energies before varying
+intrinsic density and fraction, and hold the transported weights fixed. The
+primitive multiplier relations are
+\begin{equation}
+ \pi_\xi=\bar\rho_\xi\sum_\zeta\rho_\zeta
+                   \frac{\partial\psi_\zeta}{\partial\bar\rho_\xi},
+ \qquad
+ \lambda=\sum_\zeta\rho_\zeta
+                   \frac{\partial\psi_\zeta}{\partial\phi_\xi}
+                -\frac{\pi_\xi}{\phi_\xi}+\gamma_\xi,
+ \qquad\gamma_s=0.
+ \label{eq:ct-primitive-variation}
+\end{equation}
+Here $\zeta$ is only a phase summation index, as in the parent. Differentiating
+$\sum_\zeta\rho_\zeta\psi_\zeta$ instead of the specific energies in these
+relations would differentiate the transported mass weight twice.
+The resulting intrinsic pressures and neutral mass potentials are
+\begin{equation}
+ \begin{aligned}
+ \bar p_s&=\bar\rho_s^2
+       \left.\frac{\partial\psi_s^{\rm d}}{\partial\bar\rho_s}
+                                      \right|_{\rho_A,\rho_B}-h_s,
+ &\bar p_f&=\bar\rho_f^2\frac{\partial\psi_f}{\partial\bar\rho_f},\\
+ \pi_s&=\phi_s\bar p_s+\rho_s\left(\compforce{s}\right),
+ &\pi_f&=\phi_f\bar p_f,\\
+ \hat\mu_\xi&=\psi_\xi+\frac{\pi_\xi}{\rho_\xi},
+ &\hat\mu_f&=\psi_f+\frac{\bar p_f}{\bar\rho_f}.
+ \end{aligned}
+ \label{eq:ct-pressures-potentials}
+\end{equation}
+In the solid row the summation in parentheses runs over both solid energies;
+the differentiated density is the displayed phase $s$. Equivalently,
+$\hat\mu_s=\psi_s^{\rm d}+\bar\rho_s
+\partial\psi_s^{\rm d}/\partial\bar\rho_s
++\sum_{t\in\mathcal S}(\rho_t\partial\psi_t^{\rm d}/\partial\rho_s
++\phi_t\partial h_t/\partial\rho_s)$, with the same held-fixed variables.
+The potentials are mass derivatives of total bulk storage at fixed fractions,
+other phase masses, mechanical maps, damage and its spatial gradient.
+The neutral branch has $\mu_\xi=\hat\mu_\xi$ in the parent's notation.
+The explicit crack insertion cancels, while its density and composition
+chain terms remain. Fraction stationarity gives
+\begin{equation}
+ \bar p_A=\bar p_B=\bar p_E,\qquad
+ \bar p_f=\bar p_E+\gamma_f,\qquad
+ \lambda=-\bar p_E,\qquad \sum_\xi\phi_\xi=1.
+ \label{eq:ct-fraction-equilibrium}
+\end{equation}
+Thus $\bar p_E=\sum_fS_f\bar p_f-\gamma$.
+In Model II, $\pi_s/\phi_s$ includes the cross-phase derivative and is not
+$\bar p_s$. Those contributions cancel in the fraction condition, not in
+the mass potential.
+
+Insertion variation and the parent's transfer-work recovery give
+\begin{equation}
+ \frac{|\mathbf v_\xi|^2}{2}+L_\xi-\pder\xi\tau
+                 -\frac{\pi_\xi}{\rho_\xi}=0,\qquad
+ L_\xi=\hat\mu_\xi-\psi_\xi+\pder\xi\tau
+                 -\frac{|\mathbf v_\xi|^2}{2}.
+ \label{eq:ct-insertion}
+\end{equation}
+Choose $A$ as the transfer reference, $\psi_A+L_A=\hat\mu_A$. Then
+\begin{equation}
+ \begin{split}
+ \sder\tau&=\frac{|\mathbf v_{\mathcal S}|^2}{2},\qquad
+ \tau(\mathbf X,0)=0,\\
+ \pder f\tau-\frac{|\mathbf v_f|^2}{2}
+ &=\left(\mathbf v_f-\mathbf v_{\mathcal S}\right)\cdot
+              \left(\nabla_{\mathbf x}\tau-\mathbf v_{\mathcal S}\right)
+       -\frac12|\mathbf v_f-\mathbf v_{\mathcal S}|^2.
+ \end{split}
+ \label{eq:ct-tau}
+\end{equation}
+The corresponding offset vanishes for either solid. A law adding a solid
+free-energy term to the transfer-potential rate cannot be combined with the
+retained insertion work and this parent normalization.
+
+Common-motion and damage-gradient variation give the aggregate effective stress:
+\begin{equation}
+ \sum_s\boldsymbol\sigma_s'
+ =\sum_s\rho_s\frac{\partial\psi_s^{\rm d}}{\partial\mathbf F}\mathbf F^T
+       -\nabla_{\mathbf x}d\otimes\boldsymbol\xi_d.
+ \label{eq:ct-stress-microstress}
+\end{equation}
+The metric term follows by varying $\mathbf F$ at fixed $\mathbf q_d$, or
+by using \eqref{eq:ct-gradient-rate}. For energies expressed through
+$a_s^{1/3}\bar{\mathbf F}_s$, the scalar-distension restriction is
+\begin{equation}
+ \frac13\frac{\partial\psi_s}{\partial\bar{\mathbf F}_s}:\bar{\mathbf F}_s
+ =a_s\frac{\partial\psi_s}{\partial a_s},\qquad
+ \frac13\operatorname{tr}\boldsymbol\sigma_s'
+ =\rho_sa_s\frac{\partial\psi_s}{\partial a_s}.
+ \label{eq:ct-scalar-compatibility}
+\end{equation}
+The gradient argument must be transported in both derivatives. This is the
+scalar restriction, not a restriction for arbitrary tensor distension.
+
+\subsection{Capillary domain variation, momentum and microforce balance}
+
+The capillary integral follows the skeleton. Its complete variation is
+\begin{equation}
+ \begin{split}
+ \delta\int_{\mathcal B(t)}\phi\gamma\,dv
+ ={}&\int_{\mathcal B}\sum_f\gamma_f
+  \left(\delta_f\phi_f-\delta\mathbf x_f\cdot\nabla_{\mathbf x}\phi_f\right)dv\\
+ &+\int_{\partial\mathcal B}\phi\gamma\,
+                         \delta\boldsymbol\chi\cdot\mathbf n\,da.
+ \end{split}
+ \label{eq:ct-domain-variation}
+\end{equation}
+The fluid-displacement term converts the phase-carried fraction variation to
+an Eulerian variation. The final term accounts for domain motion and adds
+$\phi\gamma\mathbf n$ to the aggregate skeleton traction. It leaves the
+bulk phase-pressure forces unchanged. The corrected natural tractions are
+\begin{equation}
+ \sum_s\mathbf t_s=
+ \left[\sum_s\boldsymbol\sigma_s'
+       -(1-\phi)\bar p_E\mathbf I+\phi\gamma\mathbf I\right]\mathbf n,
+ \qquad \mathbf t_f=-\phi_f\bar p_f\mathbf n.
+ \label{eq:ct-tractions}
+\end{equation}
+In divergence form, the solid traction tensor is accompanied by the reversible
+force $\bar p_E\nabla_{\mathbf x}(1-\phi)-\nabla_{\mathbf x}(\phi\gamma)$;
+the fluid tensor is accompanied by $\bar p_f\nabla_{\mathbf x}\phi_f$.
+Their sum vanishes, while their total power is
+$\sum_f\bar p_f(\mathbf v_f-\mathbf v_{\mathcal S})\cdot
+\nabla_{\mathbf x}\phi_f$ and must be retained.
+
+The full coordinate equations are
+\begin{equation}
+ \begin{split}
+ \sum_s\rho_s\mathbf a_{\mathcal S}
+ ={}&\nabla_{\mathbf x}\cdot\sum_s\boldsymbol\sigma_s'
+ -(1-\phi)\nabla_{\mathbf x}\bar p_E
+ +\sum_s(\rho_s\mathbf g+\mathbf b_s)
+ +\sum_s\dot c_s(\nabla_{\mathbf x}\tau-\mathbf v_{\mathcal S}),\\
+ \rho_f\mathbf a_f={}&-\phi_f\nabla_{\mathbf x}\bar p_f
+ +\rho_f\mathbf g+\mathbf b_f
+ +\dot c_f(\nabla_{\mathbf x}\tau-\mathbf v_f),\qquad f\in\mathcal F.
+ \end{split}
+ \label{eq:ct-momentum}
+\end{equation}
+Here $\mathbf a_\xi=D_\xi\mathbf v_\xi/Dt$ and
+$\rho=\sum_\xi\rho_\xi$ is total mixture density.
+Only the summed solid equation is independent. Summing all phases gives
+\begin{equation}
+ \begin{split}
+ \sum_\xi\rho_\xi\mathbf a_\xi
+ &=\nabla_{\mathbf x}\cdot
+  \left(\sum_s\boldsymbol\sigma_s'-\bar p_E\mathbf I\right)
+       +\rho\mathbf g-\sum_\xi\dot c_\xi\mathbf v_\xi,\\
+ \partial_t\sum_\xi\rho_\xi\mathbf v_\xi
+ +\nabla_{\mathbf x}\cdot\sum_\xi\rho_\xi\mathbf v_\xi\otimes\mathbf v_\xi
+ &=\nabla_{\mathbf x}\cdot
+  \left(\sum_s\boldsymbol\sigma_s'-\bar p_E\mathbf I\right)+\rho\mathbf g.
+ \end{split}
+ \label{eq:ct-total-momentum}
+\end{equation}
+Mass conversion cancels in the conservative equation, not in the acceleration form.
+
+Define the damage reference microstress
+$\boldsymbol\Xi_d=J\mathbf F^{-1}\boldsymbol\xi_d$. Damage variation supplies
+\begin{equation}
+ J(Y+R-b_d)-\nabla_{\mathbf X}\cdot\boldsymbol\Xi_d=0,
+ \qquad \boldsymbol\Xi_d\cdot\mathbf N=t_{d0}.
+ \label{eq:ct-damage}
+\end{equation}
+Equivalently $Y-\nabla_{\mathbf x}\cdot\boldsymbol\xi_d+R-b_d=0$.
+The microtraction supplies positive external power, with
+$t_{d0}\,dA=t_d\,da$.
+
+\section{Extensive first law and isothermal Coleman--Noll collection}
+\label{sec:ct-thermodynamics}
+
+For any phase-specific scalar $\Upsilon_\xi$, the parent transport identity is
+\begin{equation}
+ \begin{split}
+ &\sder{(\rho_\xi\Upsilon_\xi)}
+  +\rho_\xi\Upsilon_\xi\nabla_{\mathbf x}\cdot\mathbf v_{\mathcal S}
+  +\nabla_{\mathbf x}\cdot
+     [\rho_\xi\Upsilon_\xi(\mathbf v_\xi-\mathbf v_{\mathcal S})]\\
+ &\hspace{3em}=\rho_\xi\pder\xi{\Upsilon_\xi}
+                  +\Upsilon_\xi\dot c_\xi.
+ \end{split}
+ \label{eq:ct-conservative-rate}
+\end{equation}
+This identity keeps transport relative to the skeleton explicit.
+Write $\dot d=D_{\mathcal S}d/Dt$ because damage follows the solids.
+Before fraction equilibrium is imposed, differentiation gives
+\begin{equation}
+ \begin{split}
+ &\sum_\xi\left(\rho_\xi\pder\xi{\psi_\xi}+\psi_\xi\dot c_\xi\right)
+ +\sder{(\phi\gamma)}+\phi\gamma\nabla_{\mathbf x}\cdot\mathbf v_{\mathcal S}\\
+ ={}&\sum_s\boldsymbol\sigma_s':\nabla_{\mathbf x}\mathbf v_{\mathcal S}
+ +\sum_s\frac{\phi_s\bar p_s}{\bar\rho_s}\sder{\bar\rho_s}
+ +\sum_f\frac{\phi_f\bar p_f}{\bar\rho_f}\pder f{\bar\rho_f}\\
+ &+\sum_{t\in\mathcal S}\left(\compforce{t}\right)\sder{\rho_t}
+ +Y\dot d+\boldsymbol\xi_d\cdot\nabla_{\mathbf x}\dot d
+ +\sum_\xi\psi_\xi\dot c_\xi
+ +\sum_f\gamma_f\sder{\phi_f}
+ +\phi\gamma\nabla_{\mathbf x}\cdot\mathbf v_{\mathcal S}.
+ \end{split}
+ \label{eq:ct-raw-rate}
+\end{equation}
+The composition rate expands as
+$D_{\mathcal S}\rho_t/Dt=\phi_tD_{\mathcal S}\bar\rho_t/Dt+
+\bar\rho_tD_{\mathcal S}\phi_t/Dt$. This gives the primitive coefficients
+in \eqref{eq:ct-primitive-variation} without suppressing reaction power.
+
+Use the parent caloric quantities
+$e_\xi=\psi_\xi+\theta\mathfrak s_\xi$ and
+$u_\gamma=\gamma+\theta\mathfrak s_\gamma$.
+Isothermal conditions do not set entropy to zero. A smooth thermal extension
+of each specific energy supplies the parent entropy
+$\mathfrak s_\xi=-\partial\psi_\xi/\partial\theta$ and positive heat
+capacity. Fracture and capillary parameters are temperature-independent in
+this example.
+The entropy inequality at uniform temperature is
+\begin{equation}
+ \begin{split}
+ &\sum_\xi\left(\rho_\xi\pder\xi{\mathfrak s_\xi}
+                        +\mathfrak s_\xi\dot c_\xi\right)
+ +\sder{(\phi\mathfrak s_\gamma)}
+ +\phi\mathfrak s_\gamma\nabla_{\mathbf x}\cdot\mathbf v_{\mathcal S}\\
+ &\qquad+\sum_\xi\nabla_{\mathbf x}\cdot(\mathbf q_\xi/\theta)
+          -\sum_\xi\rho_\xi r_\xi/\theta\geq0.
+ \end{split}
+ \label{eq:ct-entropy}
+\end{equation}
+Here $\mathbf q_\xi$ and $\rho_\xi r_\xi$ are the parent's heat flux and
+external heat supply. A compatible extensive thermal first law is
+\begin{equation}
+ \begin{split}
+ &\sum_\xi\left(\rho_\xi\pder\xi{e_\xi}+e_\xi\dot c_\xi\right)
+ +\sder{(\phi u_\gamma)}+\phi u_\gamma\nabla_{\mathbf x}\cdot\mathbf v_{\mathcal S}\\
+ ={}&\sum_s\boldsymbol\sigma_s':\nabla_{\mathbf x}\mathbf v_{\mathcal S}
+ +\sum_\xi\frac{\pi_\xi}{\bar\rho_\xi}\pder\xi{\bar\rho_\xi}
+ +\sum_\xi\left(\frac{\pi_\xi}{\phi_\xi}+\lambda\right)\sder{\phi_\xi}\\
+ &+a_d\dot d+\boldsymbol\xi_d^{\rm a}\cdot\nabla_{\mathbf x}\dot d
+ -\sum_\xi L_\xi\dot c_\xi+\sum_\xi\rho_\xi e_\xi^{\rm int}
+ +\phi\gamma\nabla_{\mathbf x}\cdot\mathbf v_{\mathcal S}
+ -\sum_\xi\nabla_{\mathbf x}\cdot\mathbf q_\xi+\sum_\xi\rho_\xi r_\xi.
+ \end{split}
+ \label{eq:ct-thermal-first-law}
+\end{equation}
+The actual damage power coefficients obey
+$a_d-\nabla_{\mathbf x}\cdot\boldsymbol\xi_d^{\rm a}=b_d$.
+In this balance the mechanical stresses are constitutive coefficients before
+imposing \eqref{eq:ct-stress-microstress}. The parent interaction condition is
+$\sum_\xi\rho_\xi e_\xi^{\rm int}=-\sum_\xi\mathbf b_\xi\cdot\mathbf v_\xi$:
+ordinary transfers sum to zero, while drag converts mechanical energy into heat.
+
+Equation~\eqref{eq:ct-thermal-first-law} contains two corrections to the printed
+parent accounting. Interfacial storage and entropy use conservative
+skeleton-volume rates, together with the reversible power
+$\phi\gamma\nabla_{\mathbf x}\cdot\mathbf v_{\mathcal S}$.
+Intrinsic fluid-density work follows each fluid, whereas fraction work follows
+the skeleton. Substituting $D_{\mathcal S}\bar\rho_f/Dt$ for
+$D_f\bar\rho_f/Dt$ would omit
+$\sum_f\phi_f\bar p_f(\mathbf v_f-\mathbf v_{\mathcal S})\cdot
+\nabla_{\mathbf x}\log\bar\rho_f$. No additional empirical force is introduced.
+
+Subtracting the free-energy rate from the first law gives the isothermal
+Coleman--Noll collection:
+\begin{equation}
+ \begin{split}
+ 0\leq{}&\left[\sum_s\boldsymbol\sigma_s'
+       -\sum_s\rho_s\frac{\partial\psi_s^{\rm d}}{\partial\mathbf F}\mathbf F^T
+       +\nabla_{\mathbf x}d\otimes\boldsymbol\xi_d\right]
+                         :\nabla_{\mathbf x}\mathbf v_{\mathcal S}\\
+ &+\sum_\xi\left(\frac{\pi_\xi}{\bar\rho_\xi}
+             -\sum_\zeta\rho_\zeta\frac{\partial\psi_\zeta}
+                                              {\partial\bar\rho_\xi}\right)
+                    \pder\xi{\bar\rho_\xi}\\
+ &+\sum_\xi\left(\frac{\pi_\xi}{\phi_\xi}+\lambda
+             -\sum_\zeta\rho_\zeta\frac{\partial\psi_\zeta}{\partial\phi_\xi}
+             -\gamma_\xi\right)\sder{\phi_\xi}\\
+ &+(\boldsymbol\xi_d^{\rm a}-\boldsymbol\xi_d)\cdot\nabla_{\mathbf x}\dot d
+ +(a_d-Y)\dot d-\sum_\xi(\psi_\xi+L_\xi)\dot c_\xi
+                 +\sum_\xi\rho_\xi e_\xi^{\rm int}.
+ \end{split}
+ \label{eq:ct-coleman-noll}
+\end{equation}
+This right-hand side is temperature times entropy production.
+Setting independent reversible coefficients to zero recovers the primitive
+restrictions, effective stress and $\boldsymbol\xi_d^{\rm a}=\boldsymbol\xi_d$.
+Fraction rates sum to zero and determine a common multiplier. The independent
+true-deformation and scalar-distension coefficients agree by
+\eqref{eq:ct-scalar-compatibility}. Damage instead has $a_d-Y=R$.
+Thermal-gradient, electrical, plastic and within-phase diffusion powers vanish
+under the stated specialization.
+
+Using mass balance and fraction equilibrium gives the equivalent free-energy identity
+\begin{equation}
+ \begin{split}
+ &\sum_\xi\left(\rho_\xi\pder\xi{\psi_\xi}+\psi_\xi\dot c_\xi\right)
+       +\sder{(\phi\gamma)}+\phi\gamma\nabla_{\mathbf x}\cdot\mathbf v_{\mathcal S}\\
+ ={}&\left[\sum_s\boldsymbol\sigma_s'-(1-\phi)\bar p_E\mathbf I
+                      +\phi\gamma\mathbf I\right]
+                         :\nabla_{\mathbf x}\mathbf v_{\mathcal S}
+       -\sum_f\phi_f\bar p_f\nabla_{\mathbf x}\cdot\mathbf v_f\\
+ &-\sum_f\bar p_f(\mathbf v_f-\mathbf v_{\mathcal S})\cdot\nabla_{\mathbf x}\phi_f
+       +\sum_\xi\hat\mu_\xi\dot c_\xi
+       +Y\dot d+\boldsymbol\xi_d\cdot\nabla_{\mathbf x}\dot d.
+ \end{split}
+ \label{eq:ct-free-rate}
+\end{equation}
+Multiplying the momentum equations by phase velocities gives independently
+\begin{equation}
+ \begin{split}
+ &\sum_\xi\left[\rho_\xi\pder\xi{\left(\tfrac12|\mathbf v_\xi|^2\right)}
+                       +\tfrac12|\mathbf v_\xi|^2\dot c_\xi\right]\\
+ ={}&\nabla_{\mathbf x}\cdot\left\{
+    \left[\sum_s\boldsymbol\sigma_s'-(1-\phi)\bar p_E\mathbf I
+                +\phi\gamma\mathbf I\right]^T\mathbf v_{\mathcal S}
+                     -\sum_f\phi_f\bar p_f\mathbf v_f\right\}\\
+ &-\left[\sum_s\boldsymbol\sigma_s'-(1-\phi)\bar p_E\mathbf I
+                     +\phi\gamma\mathbf I\right]
+                                  :\nabla_{\mathbf x}\mathbf v_{\mathcal S}
+       +\sum_f\phi_f\bar p_f\nabla_{\mathbf x}\cdot\mathbf v_f\\
+ &+\sum_f\bar p_f(\mathbf v_f-\mathbf v_{\mathcal S})\cdot\nabla_{\mathbf x}\phi_f
+       +\sum_\xi\mathbf b_\xi\cdot\mathbf v_\xi
+       +\sum_\xi\rho_\xi\mathbf g\cdot\mathbf v_\xi\\
+ &+\sum_\xi\dot c_\xi\left(\mathbf v_\xi\cdot\nabla_{\mathbf x}\tau
+                                      -\tfrac12|\mathbf v_\xi|^2\right).
+ \end{split}
+ \label{eq:ct-kinetic-rate}
+\end{equation}
+Since $\sum_\xi\dot c_\xi=0$, the last line equals
+$\sum_\xi\dot c_\xi(D_\xi\tau/Dt-|\mathbf v_\xi|^2/2)$.
+Its factor $1/2$ follows from conservative mass transport.
+Adding the two identities and using damage balance gives
+\begin{equation}
+ \begin{split}
+ &\sum_\xi\left[\rho_\xi\pder\xi{\left(\psi_\xi+\tfrac12|\mathbf v_\xi|^2\right)}
+       +\left(\psi_\xi+\tfrac12|\mathbf v_\xi|^2\right)\dot c_\xi\right]
+       +\sder{(\phi\gamma)}+\phi\gamma\nabla_{\mathbf x}\cdot\mathbf v_{\mathcal S}\\
+ ={}&\nabla_{\mathbf x}\cdot\left\{
+  \left[\sum_s\boldsymbol\sigma_s'-(1-\phi)\bar p_E\mathbf I
+                    +\phi\gamma\mathbf I\right]^T\mathbf v_{\mathcal S}
+      -\sum_f\phi_f\bar p_f\mathbf v_f+\boldsymbol\xi_d\dot d\right\}\\
+ &+\sum_\xi\rho_\xi\mathbf g\cdot\mathbf v_\xi+b_d\dot d
+       +\sum_\xi\mathbf b_\xi\cdot\mathbf v_\xi
+       +\sum_\xi\dot c_\xi(\psi_\xi+L_\xi)-R\dot d.
+ \end{split}
+ \label{eq:ct-total-energy}
+\end{equation}
+Adding kinetic energy to the thermal first law instead gives internal-plus-kinetic
+energy, with heat flux $-\sum_\xi\mathbf q_\xi$, heat supply
+$\sum_\xi\rho_\xi r_\xi$, and without the dissipative terms in the last line.
+An isothermal bath removes generated heat as needed; a closed material
+boundary does not imply thermal insulation.
+
+\section{Constitutive laws and an admissible compressible family}
+\label{sec:ct-closures}
+
+A sufficient set of dissipative laws uses the parent's drag and reaction notation:
+\begin{align}
+ \mathbf b_f&=-\mathbf k_{f\mathcal S}^{-1}
+                    (\mathbf v_f-\mathbf v_{\mathcal S}),\qquad
+ \sum_s\mathbf b_s=-\sum_f\mathbf b_f,\qquad
+ \mathbf k_{f\mathcal S}^{-1}=(\mathbf k_{f\mathcal S}^{-1})^T>0,
+ \label{eq:ct-drag}\\
+ r_{(m)}&=-\frac{K_{(m)}}{\theta}
+                \sum_\xi\nu_{\xi(m)}(\psi_\xi+L_\xi),\qquad
+ K_{(m)}\geq0,\qquad \dot c_\xi=\sum_m\nu_{\xi(m)}r_{(m)},
+ \label{eq:ct-reaction}\\
+ R&\in\eta_d\dot d+N_{[0,\infty)}(\dot d)+N_{(-\infty,1]}(d),
+ \qquad\eta_d\geq0.
+ \label{eq:ct-irreversibility}
+\end{align}
+The resulting dissipation is
+\begin{equation}
+ \begin{split}
+ &-\sum_\xi\mathbf b_\xi\cdot\mathbf v_\xi
+   -\sum_\xi\dot c_\xi(\psi_\xi+L_\xi)+R\dot d\\
+ ={}&\sum_f(\mathbf v_f-\mathbf v_{\mathcal S})\cdot
+                 \mathbf k_{f\mathcal S}^{-1}(\mathbf v_f-\mathbf v_{\mathcal S})
+ +\sum_m\frac{K_{(m)}}{\theta}
+          \left[\sum_\xi\nu_{\xi(m)}(\psi_\xi+L_\xi)\right]^2
+ +\eta_d\dot d^2\geq0.
+ \end{split}
+ \label{eq:ct-dissipation}
+\end{equation}
+The normal cones impose a nonnegative damage rate and $d\leq1$; their products
+with admissible rates vanish almost everywhere. Initial damage lies in $[0,1]$.
+Reaction mobility is restricted to the positive-phase domain. The recovery
+\eqref{eq:ct-insertion} retains the kinetic terms in the parent reaction coefficient.
+The numerical mobility used below is $K_{(m)}/\theta$.
+
+The energy \eqref{eq:ct-model-I} satisfies the scalar-distension restriction
+and gives
+\begin{equation}
+ \begin{split}
+ \bar p_s={}&\grainmod{s}\left(\frac{\bar\rho_s}{\bar\rho_{s0}}-1\right)-h_s,\\
+ \sum_s\boldsymbol\sigma_s'={}&
+ \sum_s\phi_s\frac{\bar\rho_s}{\bar\rho_{s0}}g_s
+ \left[\left(\shearmod\right)J^{-2/3}\operatorname{dev}(\mathbf F\mathbf F^T)
+                         +K_s^\star\log J\,\mathbf I\right]
+       -\nabla_{\mathbf x}d\otimes\boldsymbol\xi_d.
+ \end{split}
+ \label{eq:ct-compatible-family}
+\end{equation}
+For Model II replace $g_s$ by $g(d,\rho_A,\rho_B)$. Positive moduli and
+$g_s\geq\kappa_s>0$ retain finite grain compression and nonnegative bulk
+energy. This family degrades compression as well as tension; a tensile-only
+split needs a separate choice. Local admissibility does not establish global
+ellipticity or calibration. The damage-gradient metric contributes stress even
+at strongly degraded bulk stiffness.
+
+Both fluids may use the illustrative barotropic laws
+\begin{equation}
+ \psi_f=\frac{\grainmod{f}}{\bar\rho_{f0}}
+ \left[\log\frac{\bar\rho_f}{\bar\rho_{f0}}
+       +\frac{\bar\rho_{f0}}{\bar\rho_f}-1\right],\qquad
+ \bar p_f=\grainmod{f}\left(\frac{\bar\rho_f}{\bar\rho_{f0}}-1\right),
+ \qquad \grainmod{f},\bar\rho_{f0}>0.
+ \label{eq:ct-fluid-eos}
+\end{equation}
+These are illustrative, uncalibrated choices; recovered densities must
+remain positive. Here $\grainmod{f}$ evaluates the parent fluid bulk modulus
+at $\bar\rho_f=\bar\rho_{f0}$. The current tangent is
+$K_f=\bar\rho_f\,\partial\bar p_f/\partial\bar\rho_f
+=(\grainmod{f})\bar\rho_f/\bar\rho_{f0}$.
+The nondimensional capillary closure is
+$\gamma=0.3+0.8S_gS_w$, so
+$\gamma_g=0.3+0.8S_w^2$ and $\gamma_w=0.3+0.8S_g^2$.
+The degradation is $g=\kappa+(1-\kappa)(1-d)^2$.
+Model I takes $(\kappa_A,\kappa_B)=(0.015,0.025)$,
+$(G_{cA},G_{cB})=(0.7,1.1)$ and $(\ell_A,\ell_B)=(0.18,0.27)$.
+Model II takes
+\begin{equation}
+ \begin{split}
+ \kappa&=0.02+0.01\frac{\rho_B}{\rho_A+\rho_B},\qquad
+ \ell=0.18+0.09\frac{\rho_B}{\rho_A+\rho_B},\\
+ G_c&=0.7+0.55\frac{\rho_B}{\rho_A+\rho_B}
+            -0.15\left(\frac{\rho_B}{\rho_A+\rho_B}\right)^2.
+ \end{split}
+ \label{eq:ct-verification-laws}
+\end{equation}
+Every composition derivative is retained. These are constitutive examples,
+not interpolations derived from thermodynamics.
+
+The fluid momentum can also be written directly in relative velocity:
+\begin{equation}
+ \left(\mathbf k_{f\mathcal S}^{-1}+\dot c_f\mathbf I\right)
+       (\mathbf v_f-\mathbf v_{\mathcal S})
+ =-\phi_f\nabla_{\mathbf x}\bar p_f+\rho_f(\mathbf g-\mathbf a_f)
+         +\dot c_f(\nabla_{\mathbf x}\tau-\mathbf v_{\mathcal S}).
+ \label{eq:ct-relative-flow}
+\end{equation}
+The shifted resistance must be nonsingular independently of drag positivity.
+The dynamic acceleration contains the fluid-velocity derivative, so this is
+implicit rather than an algebraic Darcy law.
+
+\section{Reduced energy, strong and weak reference equations}
+\label{sec:ct-weak}
+
+For implementation, apply the mass constraints to the integrand of $U$ on the
+skeleton reference configuration:
+\begin{equation}
+ U=\int_{\mathcal B_0}J\left(\sum_\xi\rho_\xi\psi_\xi+\phi\gamma\right)dV,
+ \qquad \bar\rho_\xi=\frac{J\rho_\xi}{J\phi_\xi},\qquad
+ \nabla_{\mathbf x}d=\mathbf F^{-T}\mathbf q_d.
+ \label{eq:ct-reduced-energy}
+\end{equation}
+Its independent arguments are $\mathbf F$, the four reference masses
+$\{J\rho_\xi\}$, the four fractions $\{\phi_\xi\}$, $d$, and $\mathbf q_d$.
+In the displayed density ratio, $J\rho_\xi$ is an independent mass while
+$J=\det\mathbf F$. These coordinates differ from the off-constraint action
+that determines $\pi_\xi$; applying the constraints consistently gives
+\begin{equation}
+ \begin{aligned}
+ \frac{\partial[\refenergy]}{\partial\phi_s}&=-J\bar p_s,
+ &\frac{\partial[\refenergy]}{\partial\phi_f}&=J(-\bar p_f+\gamma_f),\\
+ \frac{\partial[\refenergy]}{\partial(J\rho_\xi)}&=\hat\mu_\xi,
+ &\frac{\partial[\refenergy]}{\partial d}&=JY,\\
+ \frac{\partial[\refenergy]}{\partial\mathbf q_d}&=\boldsymbol\Xi_d.
+ \end{aligned}
+ \label{eq:ct-reduced-scalar-derivatives}
+ \end{equation}
+ \begin{equation}
+ \begin{split}
+ \frac{\partial[\refenergy]}{\partial\mathbf F}
+ =J\left[\sum_s\boldsymbol\sigma_s'
+   -\left(\sum_s\phi_s\bar p_s+\sum_f\phi_f\bar p_f-\phi\gamma\right)\mathbf I
+       \right]\mathbf F^{-T}.
+ \end{split}
+ \label{eq:ct-reduced-derivatives}
+\end{equation}
+All other independent arguments are held fixed in each derivative.
+At fraction equilibrium the last expression is
+$J(\sum_s\boldsymbol\sigma_s'-\bar p_E\mathbf I)\mathbf F^{-T}$.
+No additional fraction chain is needed because its contribution is
+$-J\bar p_E\sum_\xi d\phi_\xi=0$. Replacing the pressure sum before
+fraction equilibrium is imposed is incorrect. These derivatives also supply
+the mixed Jacobian entries.
+
+The dynamic reference unknowns are $\boldsymbol\chi$, the three velocities
+$\mathbf v_{\mathcal S},\mathbf v_g,\mathbf v_w$, the four masses
+$J\rho_\xi$, the fractions $\phi_\xi$, and $\bar p_E,d,\tau$.
+Fluid pressures, intrinsic densities, rates and potentials may be recovered
+algebraically. Reference kinematics are
+\begin{equation}
+ \partial_t\boldsymbol\chi=\mathbf v_{\mathcal S},\qquad
+ \mathbf a_{\mathcal S}=\partial_t\mathbf v_{\mathcal S},\qquad
+ \mathbf a_f=\partial_t\mathbf v_f+
+   (\nabla_{\mathbf X}\mathbf v_f)\mathbf F^{-1}
+       (\mathbf v_f-\mathbf v_{\mathcal S}).
+ \label{eq:ct-reference-acceleration}
+\end{equation}
+Here and below reference time derivatives hold $\mathbf X$ fixed.
+Together with the balances and constitutive restrictions, these are the strong
+reference equations. Initial data must satisfy the algebraic constraints.
+
+Using phase scalar variations $\delta\mathcal C_\xi$ as test functions, the
+mass weak forms are
+\begin{equation}
+ \begin{split}
+ 0={}&\int_{\mathcal B_0}\delta\mathcal C_\xi
+                 [\partial_t(J\rho_\xi)-J\dot c_\xi]dV
+ -\int_{\mathcal B_0}\nabla_{\mathbf X}\delta\mathcal C_\xi\cdot\mathbf W_\xi\,dV\\
+ &+\int_{\partial\mathcal B_0}\delta\mathcal C_\xi\mathbf W_\xi\cdot\mathbf N\,dA,
+ \qquad\mathbf W_A=\mathbf W_B=0.
+ \end{split}
+ \label{eq:ct-mass-weak}
+\end{equation}
+Their role here is an arbitrary scalar test, not an additional evolution
+variable. The fluid boundary flux vanishes. Fraction and volume residuals are
+\begin{equation}
+ \begin{split}
+ 0&=\int_{\mathcal B_0}\delta\phi_\xi
+   \left(\frac{\partial[\refenergy]}{\partial\phi_\xi}+J\bar p_E\right)dV,\\
+ 0&=\int_{\mathcal B_0}\delta\lambda\,J
+                       \left(\sum_\xi\phi_\xi-1\right)dV.
+ \end{split}
+ \label{eq:ct-fraction-weak}
+\end{equation}
+With vector tests $\delta\boldsymbol\chi$ and $\delta\mathbf x_f$, the
+independent momentum residuals are
+\begin{equation}
+ \begin{split}
+ 0={}&\int_{\mathcal B_0}\delta\boldsymbol\chi\cdot J
+ \left[\sum_s\rho_s(\mathbf a_{\mathcal S}-\mathbf g)-\sum_s\mathbf b_s
+       -\sum_s\dot c_s(\mathbf F^{-T}\nabla_{\mathbf X}\tau-\mathbf v_{\mathcal S})
+       \right]dV\\
+ &+\int_{\mathcal B_0}J
+  \left[\sum_s\boldsymbol\sigma_s'-(1-\phi)\bar p_E\mathbf I
+                 +\phi\gamma\mathbf I\right]\mathbf F^{-T}
+                            :\nabla_{\mathbf X}\delta\boldsymbol\chi\,dV\\
+ &-\int_{\mathcal B_0}\delta\boldsymbol\chi\cdot J\mathbf F^{-T}
+       [\bar p_E\nabla_{\mathbf X}(1-\phi)-\nabla_{\mathbf X}(\phi\gamma)]dV
+       -\int_{\partial\mathcal B}\delta\boldsymbol\chi\cdot\sum_s\mathbf t_s\,da,\\[2pt]
+ 0={}&\int_{\mathcal B_0}\delta\mathbf x_f\cdot J
+       [\rho_f(\mathbf a_f-\mathbf g)-\mathbf b_f
+        -\dot c_f(\mathbf F^{-T}\nabla_{\mathbf X}\tau-\mathbf v_f)]dV\\
+ &-\int_{\mathcal B_0}J\phi_f\bar p_f\mathbf F^{-T}
+                            :\nabla_{\mathbf X}\delta\mathbf x_f\,dV
+  -\int_{\mathcal B_0}\delta\mathbf x_f\cdot
+                      J\bar p_f\mathbf F^{-T}\nabla_{\mathbf X}\phi_f\,dV
+  -\int_{\partial\mathcal B}\delta\mathbf x_f\cdot\mathbf t_f\,da.
+ \end{split}
+ \label{eq:ct-momentum-weak}
+\end{equation}
+Boundary work is written on the current surface to retain the parent's
+traction notation; Nanson's formula gives the identical reference integral.
+Independent relative normal test components vanish on the closed boundary.
+Their common normal component has the aggregate traction, and fluid pressure
+tractions vanish on relative tangential tests. This avoids incompatible
+independent normal traction and impermeability data.
+
+Damage, transfer potential and kinematics have weak residuals
+\begin{align}
+ 0={}&\int_{\mathcal B_0}
+  [J(Y+R-b_d)\delta d+\boldsymbol\Xi_d\cdot\nabla_{\mathbf X}\delta d]dV
+            -\int_{\partial\mathcal B_0}t_{d0}\delta d\,dA,
+ \label{eq:ct-damage-weak}\\
+ 0={}&\int_{\mathcal B_0}\delta\tau
+              (\partial_t\tau-|\mathbf v_{\mathcal S}|^2/2)dV,
+ \label{eq:ct-tau-weak}\\
+ 0={}&\int_{\mathcal B_0}\delta\boldsymbol\chi\cdot
+                (\partial_t\boldsymbol\chi-\mathbf v_{\mathcal S})dV.
+ \label{eq:ct-kinematic-weak}
+\end{align}
+The damage equation uses the normal-cone inclusion or an equivalent
+variational inequality. Its divergence contains gradients of fractions,
+toughness, length and deformation metric; it is generally not a constant
+Laplacian.
+
+Under closed material boundaries, zero microtraction, no external mechanical
+or damage work, and zero gravity, the energy identity integrates to
+\begin{equation}
+ \begin{split}
+ \frac{d}{dt}\int_{\mathcal B_0}J
+ \left[\sum_\xi\rho_\xi\left(\psi_\xi+\tfrac12|\mathbf v_\xi|^2\right)
+                    +\phi\gamma\right]dV
+ ={}&\int_{\mathcal B_0}J\left[\sum_\xi\mathbf b_\xi\cdot\mathbf v_\xi
+     +\sum_\xi\dot c_\xi(\psi_\xi+L_\xi)-R\dot d\right]dV\leq0.
+ \end{split}
+ \label{eq:ct-closed-energy}
+\end{equation}
+Mechanical and microtraction work are restored for loaded boundaries.
+
+\subsection{Limits and scope of reduced models}
+
+For $d=0$ and $\mathbf q_d=0$, fracture storage vanishes and the compatible
+compressible elastic specialization is recovered with the stated capillary
+corrections. Equal constituent laws make Models I and II identical. A constant
+solid mass ratio removes the composition power. With $\phi\gamma=0$ as a
+constitutive choice, capillary forces vanish. At bounded pressure and crack
+energy, $\grainmod{s}\to\infty$ gives $\bar\rho_s\to\bar\rho_{s0}$ and
+$a_s\to J$; the finite-compressibility theory does not use that limit.
+
+Eliminating intrinsic density at fixed reference damage gradient gives a tensor
+pressure-path correction. For \eqref{eq:ct-compatible-family},
+$\bar\rho_s/\bar\rho_{s0}=(\bar p_E+\grainmod{s}+h_s)/\grainmod{s}$.
+Using the parent's intrinsic specific volume $\bar v_s=1/\bar\rho_s$,
+\begin{equation}
+ \rho_s\bar p_E\frac{\partial\bar v_s}{\partial\mathbf F}\mathbf F^T
+ =\phi_s\bar p_E
+   \frac{\nabla_{\mathbf x}d\otimes
+                   \partial h_s/\partial(\nabla_{\mathbf x}d)}
+        {\bar p_E+\grainmod{s}+h_s}
+ \quad\text{at fixed }\bar p_E,d,\frac{\rho_B}{\rho_A+\rho_B},\mathbf q_d.
+ \label{eq:ct-tensor-pressure-path}
+\end{equation}
+A scalar Biot coefficient cannot alone represent this metric chain. The
+primitive reference-energy derivatives retain it without pressure elimination.
+
+Dropping $\mathbf a_f$ defines a Darcy approximation. Dropping all
+accelerations while retaining kinetic conversion terms does not yield the
+closed free-energy identity with kinetic energy simply deleted: its power
+contains $-\sum_\xi\dot c_\xi|\mathbf v_\xi|^2/2$.
+The nonreacting quasistatic limit does recover exact free-energy decay.
+A reacting slow-motion reduction needs a consistent inertial truncation.
+
+For an open skeleton boundary the outward advective energy flux is
+$\sum_\xi\rho_\xi(e_\xi+|\mathbf v_\xi|^2/2)
+(\mathbf v_\xi-\mathbf v_{\mathcal S})\cdot\mathbf n$.
+Mechanical power remains
+$\sum_s\mathbf t_s\cdot\mathbf v_{\mathcal S}
++\sum_f\mathbf t_f\cdot\mathbf v_f$, plus microtraction power.
+An open-reservoir action must additionally specify normal material-map and
+reservoir source work. Phase disappearance, anisotropic distension, plasticity,
+thermal gradients and tensile-only degradation require further constitutive work.

@@ -23,6 +23,12 @@ Hamilton--d'Alembert and Coleman--Noll arguments and all chain-rule terms.
 Do not transplant the old incompressibility identity or infer a mixing law
 solely by analogy with plasticity. Preserve parent notation, energy and
 transfer-work conventions. New damage notation is allowed where necessary.
+John reinforced this on 2026-10-26 (Telegram 7677): use the controlling
+parent manuscript notation throughout; introduce new symbols only for
+phase-field quantities. Expand redundant helper aliases. Preserve physical
+meaning and reference/current normalizations, not just the shape of a symbol.
+Constitutive example coefficients without a parent symbol should be expressed
+through the existing energy derivatives rather than assigned new aliases.
 
 ## Work structure
 
