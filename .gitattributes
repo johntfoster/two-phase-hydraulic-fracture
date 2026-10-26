@@ -1,3 +1,11 @@
 *.pdf binary
 *.bundle binary
 *.gz binary
+
+# Frozen review and raw execution evidence must retain their exact hashed bytes.
+# Source-code whitespace checks remain enabled outside these evidence paths.
+reviews/**/snapshot/** -whitespace
+reviews/**/*.diff -whitespace
+reviews/foster-20261026-cycle*/memo-and-disposition.md -whitespace
+validation/moose/evidence/*.log -whitespace
+validation/moose/evidence/framework-local.patch -whitespace

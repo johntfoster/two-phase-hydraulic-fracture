@@ -1,0 +1,38 @@
+--- sections/coupled_theory.tex
++++ sections/coupled_theory.tex
+@@ -39,8 +39,9 @@
+  &\mathbf W_f&=J\mathbf F^{-1}\rho_f\mathbf u_f.
+  \label{eq:ct-reference-mass}
+ \end{align}
+-Reference time derivatives are taken at fixed $X$. Initial masses and
+-fractions must satisfy \eqref{eq:ct-measures} and the constitutive restrictions.
++The reaction coefficients are mass-based, and the source sum runs over
++reactions. Reference time derivatives are taken at fixed $X$. Initial masses
++and fractions must satisfy \eqref{eq:ct-measures} and the constitutive restrictions.
+ 
+ For each solid the parent true-deformation and scalar-distension relations give
+ \begin{equation}
+--- sections/coupled_theory.tex
++++ sections/coupled_theory.tex
+@@ -279,7 +279,9 @@
+  +\int_{\partial V}Q\mathbf w_S\cdot\mathbf n\,da.
+  \label{eq:ct-domain-variation}
+ \end{equation}
+-The final term is a shape derivative of the same stored energy. It adds
++The fluid-displacement term converts the phase-carried fraction variation
++to a variation at fixed spatial position. The final term accounts for motion
++of the domain boundary in the same stored energy. It adds
+ $Q\mathbf n$ to the aggregate skeleton mechanical traction without changing
+ the bulk phase-pressure forces. This is an explicit correction to the printed
+ parent natural traction. Define
+--- sections/coupled_theory.tex
++++ sections/coupled_theory.tex
+@@ -571,7 +571,7 @@
+ \section{Reduced energy, strong and weak reference equations}
+ \label{sec:ct-weak}
+ 
+-For implementation define the on-mass-constraint reference energy
++For implementation, enforce the mass constraints in the reference energy
+ \begin{equation}
+  \mathcal E_0(\mathbf F,\{m_i\},\{\phi_i\},d,\mathbf q)
+  =\sum_i m_i\psi_i+JQ,\qquad

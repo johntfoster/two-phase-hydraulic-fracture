@@ -1,0 +1,89 @@
+--- reviews/scientific-20261026-r2/snapshot/sections/coupled_theory.tex
++++ sections/coupled_theory.tex
+@@ -39,8 +39,9 @@
+  &\mathbf W_f&=J\mathbf F^{-1}\rho_f\mathbf u_f.
+  \label{eq:ct-reference-mass}
+ \end{align}
+-Reference time derivatives are taken at fixed $X$. Initial masses and
+-fractions must satisfy \eqref{eq:ct-measures} and the constitutive restrictions.
++The reaction coefficients are mass-based, and the source sum runs over
++reactions. Reference time derivatives are taken at fixed $X$. Initial masses
++and fractions must satisfy \eqref{eq:ct-measures} and the constitutive restrictions.
+ 
+ For each solid the parent true-deformation and scalar-distension relations give
+ \begin{equation}
+@@ -278,7 +279,9 @@
+  +\int_{\partial V}Q\mathbf w_S\cdot\mathbf n\,da.
+  \label{eq:ct-domain-variation}
+ \end{equation}
+-The final term is a shape derivative of the same stored energy. It adds
++The fluid-displacement term converts the phase-carried fraction variation
++to a variation at fixed spatial position. The final term accounts for motion
++of the domain boundary in the same stored energy. It adds
+ $Q\mathbf n$ to the aggregate skeleton mechanical traction without changing
+ the bulk phase-pressure forces. This is an explicit correction to the printed
+ parent natural traction. Define
+@@ -422,7 +425,7 @@
+  \end{split}
+  \label{eq:ct-coleman-noll}
+ \end{equation}
+-The independent reversible coefficients recover
++Setting the coefficients of independent reversible rates to zero recovers
+ \eqref{eq:ct-primitive-variation}, \eqref{eq:ct-stress-microstress}, and
+ $\boldsymbol\xi_{\rm a}=\boldsymbol\xi$. Fraction rates sum to zero and
+ therefore determine a common multiplier. The underlying independent
+@@ -528,7 +531,7 @@
+ calibration. The current-gradient model retains a metric-dependent stress
+ even at strongly degraded skeletal stiffness.
+ 
+-For a simple four-phase witness both fluids may use the barotropic laws
++For a concrete four-phase example, both fluids may use the barotropic laws
+ \begin{equation}
+  \psi_f=\frac{K_{gf}}{r_{f0}}
+   \left[\log(r_f/r_{f0})+r_{f0}/r_f-1\right],\qquad
+@@ -568,7 +571,7 @@
+ \section{Reduced energy, strong and weak reference equations}
+ \label{sec:ct-weak}
+ 
+-For implementation define the on-mass-constraint reference energy
++For implementation, enforce the mass constraints in the reference energy
+ \begin{equation}
+  \mathcal E_0(\mathbf F,\{m_i\},\{\phi_i\},d,\mathbf q)
+  =\sum_i m_i\psi_i+JQ,\qquad
+--- reviews/scientific-20261026-r2/snapshot/sections/discussion.tex
++++ sections/discussion.tex
+@@ -9,8 +9,8 @@
+ balances.
+ 
+ The illustrative energy specifies isotropic scalar distension and a locally
+-admissible elastic response. Its parameters do not identify a particular
+-reactive mineral system. The active-phase formulation assumes positive phase
++admissible elastic response. Application to a particular reactive mineral
++system requires material parameters beyond this illustrative specification. The active-phase formulation assumes positive phase
+ fractions and intrinsic densities; phase appearance and disappearance require
+ additional treatment. A general open-boundary action principle requires a
+ specified material or reservoir work ensemble in addition to the advective
+--- reviews/scientific-20261026-r2/snapshot/sections/introduction.tex
++++ sections/introduction.tex
+@@ -16,7 +16,7 @@
+ finite-deformation phase-field formulations organize the associated mechanical
+ and internal-variable power \cite{borden2016}.
+ 
+-The controlling parent here is the multicomponent porous-media formulation
++We specialize the multicomponent porous-media formulation
+ \cite{parent2026}. We retain its current mass-weighted storage, recipient-phase
+ insertion work, phase-reference constraints, and transfer potential. The
+ specialization has four single-component phases: reactant solid A, product
+--- reviews/scientific-20261026-r2/snapshot/sections/verification.tex
++++ sections/verification.tex
+@@ -38,8 +38,8 @@
+ The fixed boundary performs no work, and the isothermal bath removes the
+ dissipated heat.
+ 
+-The following nondimensional parameters specify the test; they are not fitted
+-material properties. In phase order A, B, g, w, the intrinsic reference densities
++The following nondimensional parameters define an illustrative test rather
++than fitted material properties. In phase order A, B, g, w, the intrinsic reference densities
+ are \((2,3,0.8,1.2)\) and grain moduli are \((10,12,4,8)\). The two solid shear
+ parameters are \((1.4,0.9)\), and the skeletal bulk parameters are \((2.6,1.8)\).
+ The initial fractions are \((0.3,0.25,0.2,0.25)\), the equivalent pressure is

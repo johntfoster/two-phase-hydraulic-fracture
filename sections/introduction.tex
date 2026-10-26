@@ -1,0 +1,43 @@
+\section{Introduction}
+Chemical conversion within a porous solid redistributes mass between
+load-bearing constituents and pore fluids. When the constituents have distinct
+intrinsic volumes, the same conversion changes both pore space and mechanical
+stress. Crack formation adds a spatially distributed energy whose coefficient
+can evolve as the solid composition changes. A coupled theory must therefore
+distinguish intrinsic compression, pore-volume accommodation, conversion, and
+damage.
+
+Reacting-mixture theory supplies phase-attached material measures and
+variational balances for these processes
+\cite{drumheller1980thermomechanical,drumheller2000}. Finite-deformation
+poromechanics additionally distinguishes derivatives at fixed intrinsic density
+from those at fixed pressure \cite{foster2025}. Variational fracture describes
+crack growth through stored and fracture energies \cite{bourdin2008}, and
+finite-deformation phase-field formulations organize the associated mechanical
+and internal-variable power \cite{borden2016}.
+
+We specialize the multicomponent porous-media formulation
+\cite{parent2026}. We retain its current mass-weighted storage, recipient-phase
+insertion work, phase-reference constraints, and transfer potential. The
+specialization has four single-component phases: reactant solid A, product
+solid B, gas g, and water w. The solids share a motion but retain separate
+intrinsic densities and mass balances. The damage field is attached to that
+motion and carries no mass.
+
+We derive two energetic constructions. Model I assigns separate solid
+degradation functions and toughnesses to one shared crack field. Model II
+assigns a common degradation function and fracture energy to the evolving solid
+mixture. Its solid composition is a ratio of masses in distinct phases; it is
+different from the within-phase component fractions of the parent theory.
+Differentiating this ratio generates terms in both the phase multipliers and
+the conversion potentials. The constitutive interpolation is specified
+separately from those derived restrictions.
+
+The analysis uses neutral, isothermal elasticity, scalar distension, and
+equilibrium capillarity. It retains fluid relative velocities and reaction
+insertion momentum. The derivation also makes the skeleton-domain transport of
+capillary energy explicit and uses phase-following intrinsic-density work in
+the fluid energy balance. These changes to the printed parent balance are
+identified where they enter the equations. Their scope is a closed material
+boundary with a specified mechanical and damage loading; arbitrary open
+reservoir variations are outside that boundary-value setting.

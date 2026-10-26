@@ -1,0 +1,155 @@
+{
+  "scope": "Local identities and dimensionless derivative surrogates only",
+  "command": "python3 validation/check_fracture_contract.py",
+  "python": "3.10.12",
+  "numpy": "2.2.6",
+  "sympy": "1.14.0",
+  "source_hashes": {
+    "validation/check_fracture_contract.py": "998fc1f83c1d9439e80193f9a358db302a6bb6964a65e28f0478aba3deb5bf8f",
+    "references/notes/source-specialization-contract.md": "6fbd47c4638cdb4c503dd623119798b1f872d12a94f6998fd199d1cce0aad0d7",
+    "provenance/parent-theory.json": "3849223d00da6b4f900e55169db37a5065230e962a7f4d0dab95be2af4ec2ecf"
+  },
+  "parent_revision": "b0610a4f520de54bd164d345e6654a8b206ba376",
+  "parent_files_matched": 18,
+  "passed": 21,
+  "checks": [
+    {
+      "name": "composition_A_partial",
+      "category": "symbolic_identity",
+      "residual": "0"
+    },
+    {
+      "name": "composition_B_partial",
+      "category": "symbolic_identity",
+      "residual": "0"
+    },
+    {
+      "name": "composition_source_rate",
+      "category": "symbolic_identity",
+      "residual": "0"
+    },
+    {
+      "name": "mass_weighted_Euler_homogeneity",
+      "category": "symbolic_identity",
+      "residual": "0"
+    },
+    {
+      "name": "phase_volume_fracture_pressure",
+      "category": "symbolic_identity",
+      "residual": "0"
+    },
+    {
+      "name": "phase_volume_fracture_mass_potential",
+      "category": "symbolic_identity",
+      "residual": "0"
+    },
+    {
+      "name": "phase_0_transported_weight_density",
+      "category": "symbolic_identity",
+      "residual": "0"
+    },
+    {
+      "name": "phase_0_extended_Euler_identity",
+      "category": "symbolic_identity",
+      "residual": "0"
+    },
+    {
+      "name": "phase_0_fraction_cross_term_cancellation",
+      "category": "symbolic_identity",
+      "residual": "0"
+    },
+    {
+      "name": "phase_1_transported_weight_density",
+      "category": "symbolic_identity",
+      "residual": "0"
+    },
+    {
+      "name": "phase_1_extended_Euler_identity",
+      "category": "symbolic_identity",
+      "residual": "0"
+    },
+    {
+      "name": "phase_1_fraction_cross_term_cancellation",
+      "category": "symbolic_identity",
+      "residual": "0"
+    },
+    {
+      "name": "variable_microstress_boundary_identity",
+      "category": "symbolic_identity",
+      "residual": "0"
+    },
+    {
+      "name": "finite_deformation_0_F",
+      "category": "finite_difference_derivative",
+      "J": 1.2099,
+      "max_absolute_error": 2.3000823468066756e-10,
+      "tolerance": 2e-08,
+      "perturbation": 1e-06
+    },
+    {
+      "name": "finite_deformation_0_q",
+      "category": "finite_difference_derivative",
+      "J": 1.2099,
+      "max_absolute_error": 2.0159540703446055e-11,
+      "tolerance": 2e-08,
+      "perturbation": 1e-06
+    },
+    {
+      "name": "finite_deformation_0_masses",
+      "category": "finite_difference_derivative",
+      "J": 1.2099,
+      "max_absolute_error": 4.3273606920024577e-11,
+      "tolerance": 2e-08,
+      "perturbation": 1e-06
+    },
+    {
+      "name": "finite_deformation_0_damage",
+      "category": "finite_difference_derivative",
+      "J": 1.2099,
+      "max_absolute_error": 5.19395637610387e-11,
+      "tolerance": 2e-08,
+      "perturbation": 1e-06
+    },
+    {
+      "name": "finite_deformation_1_F",
+      "category": "finite_difference_derivative",
+      "J": 0.8112,
+      "max_absolute_error": 1.3666001663636962e-10,
+      "tolerance": 2e-08,
+      "perturbation": 1e-06
+    },
+    {
+      "name": "finite_deformation_1_q",
+      "category": "finite_difference_derivative",
+      "J": 0.8112,
+      "max_absolute_error": 5.1293302938404395e-11,
+      "tolerance": 2e-08,
+      "perturbation": 1e-06
+    },
+    {
+      "name": "finite_deformation_1_masses",
+      "category": "finite_difference_derivative",
+      "J": 0.8112,
+      "max_absolute_error": 1.6119328094532648e-10,
+      "tolerance": 2e-08,
+      "perturbation": 1e-06
+    },
+    {
+      "name": "finite_deformation_1_damage",
+      "category": "finite_difference_derivative",
+      "J": 0.8112,
+      "max_absolute_error": 5.908273870147696e-11,
+      "tolerance": 2e-08,
+      "perturbation": 1e-06
+    }
+  ],
+  "not_performed": [
+    "full constitutive compatibility",
+    "capillary force/power clearance",
+    "coupled PDE solve",
+    "convergence",
+    "physical validation",
+    "candidate fidelity audit",
+    "scientific acceptance"
+  ]
+}

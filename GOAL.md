@@ -1,11 +1,11 @@
 # Durable objective — fully compressible four-phase phase-field fracture
 
 Requested by John on 2026-10-26 in Telegram message 7655.
-Status: ACTIVE — source import and repository setup; scientific acceptance pending.
+Status: COMPLETE — final scientific/editorial/re-review gates passed; private artifacts delivered and hashes verified on 2026-10-26.
 Local goal ID: four-phase-compressible-fracture-2026-10-26.
 Native /goal ID: unavailable; OpenClaw Codex runtime does not support native
 Goal start/resume. This document is a durable research charter, not native Goal
-state. Scheduled continuation and its receipt are recorded in the runtime checkpoint.
+state. The completed scheduled continuation is disabled; its receipt is recorded in the runtime checkpoint.
 
 ## Scope
 
@@ -42,19 +42,19 @@ conventions; document and resolve inconsistencies instead of silently replacing 
 
 ## Acceptance gates
 
-- [ ] Complete, hash-verified upstream preservation and useful reorganization.
-- [ ] Pinned shared workflows, author style, local authority and build/run routing.
-- [ ] Equation-level parent-to-specialization contract and independent fidelity audit.
-- [ ] Complete two-model derivation with compressible four-phase balances and closures.
-- [ ] Reorganized/adapted code with equation map; verify claimed implementation paths.
-- [ ] Analytic/symbolic checks, thermodynamic accounting, finite-deformation derivative
+- [x] Complete, hash-verified upstream preservation and useful reorganization.
+- [x] Pinned shared workflows, author style, local authority and build/run routing.
+- [x] Equation-level parent-to-specialization contract and independent fidelity audit.
+- [x] Complete two-model derivation with compressible four-phase balances and closures.
+- [x] Reorganized/adapted code with equation map; verify claimed implementation paths.
+- [x] Analytic/symbolic checks, thermodynamic accounting, finite-deformation derivative
       checks, limiting cases, and appropriate implementation verification. Report
       convergence and physical-validation scope honestly; no relabeled old results.
-- [ ] Reproducible manuscript build, source supplement and rendered-page inspection.
-- [ ] Three independent exact ACCEPT verdicts on one immutable scientific snapshot.
-- [ ] Three separate Foster engineering/prose/narrative editorial cycles with invariant proofs.
-- [ ] Fresh final three-reviewer round: all three exact ACCEPT on one post-editorial snapshot.
-- [ ] Deliver final PDF, source/code package and review/evidence summary; record receipts
+- [x] Reproducible manuscript build, source supplement and rendered-page inspection.
+- [x] Three independent exact ACCEPT verdicts on one immutable scientific snapshot.
+- [x] Three separate Foster engineering/prose/narrative editorial cycles with invariant proofs.
+- [x] Fresh final three-reviewer round: all three exact ACCEPT on one post-editorial snapshot.
+- [x] Deliver final PDF, source/code package and review/evidence summary; record receipts
       and verify delivered digest. Only then complete the goal and retire its watcher.
 
 Reviews are simulated AI peer review, not journal acceptance. Resolve substantive
@@ -68,3 +68,17 @@ artifacts. Reconcile writer/reviewer ownership before doing any work. Never coun
 a spawned audit, missing report, checkpoint or inherited test result as a passed
 gate. Keep public publication separate from local delivery: no new public remote
 or live Pages site is authorized by this folder-creation request.
+
+## Completion record — 2026-10-26
+
+Final snapshot: c2a61dd3eb195abb62c93161cf079028088f35066a4b87820cf570df71a7bf19.
+All three final independent reviewers returned exact ACCEPT. Three sequential
+Foster cycles have structural/numerical invariance proofs. See
+reviews/final-20261026-r1/acceptance.json and reviews/DELIVERY-SUMMARY.md.
+Private Telegram artifacts received success IDs 7667, 7668, 7669, 7670;
+all four artifact digests were checked after sending against the frozen/current
+payloads. Receipts: reviews/delivery-20261026.json. No public publication.
+The verified PDE implementation is 1D; no calibrated multidimensional cracking
+claim is made. Other research goals are unchanged.
+
+Continuation 6c5172e3-0031-4889-a35a-e338cec9a6dc is disabled; enabled=false was independently queried after retirement.

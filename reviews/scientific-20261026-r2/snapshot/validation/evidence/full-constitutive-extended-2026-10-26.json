@@ -1,0 +1,1800 @@
+{
+  "schema": "full-constitutive-verification-v1",
+  "created_utc": "2026-10-26T17:31:06.571659+00:00",
+  "command": "python3 validation/check_full_constitutive.py",
+  "cwd": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture",
+  "git_head": "c83374a7f3e7d62838536eaf37b7546679d5c17d",
+  "source_sha256": {
+    "validation/fracture_constitutive.py": "5902d4ef1024f40161dd9ca68a3ae6708d5ec57288caee6b71aa698bbfca5065",
+    "validation/check_full_constitutive.py": "b816798a9889c6c50ad3b69449d73f1724de2a4005ded50d9b88b8e0d3de6c8b",
+    "references/notes/source-specialization-contract.md": "5d513923cbc32567cbccee5303a7cddfb052718a85d74176b06e46f7c8bd0cbd",
+    "references/notes/compressible-energy-compatibility-audit.md": "1b986758714e79585688fff67fbb4930cb1ffaa9f0daa24eab79ecd5bb36f83e",
+    "references/notes/capillary-moving-domain-correction.md": "0f433a5270996c3070b6230be720e27b97c48ee563d6229b5c97a0ec634264d9",
+    "provenance/parent-theory.json": "3849223d00da6b4f900e55169db37a5065230e962a7f4d0dab95be2af4ec2ecf"
+  },
+  "python": "3.10.12",
+  "numpy": "2.2.6",
+  "parameters": {
+    "r0": [
+      2.0,
+      3.0,
+      0.8,
+      1.2
+    ],
+    "Kg": [
+      10.0,
+      12.0,
+      4.0,
+      8.0
+    ],
+    "models": "Explicit laws and all remaining parameters in hashed fracture_constitutive.py"
+  },
+  "states": [
+    {
+      "F": [
+        [
+          1.18,
+          0.13,
+          -0.07
+        ],
+        [
+          0.04,
+          0.93,
+          0.11
+        ],
+        [
+          0.02,
+          -0.06,
+          1.08
+        ]
+      ],
+      "J": 1.18912,
+      "m": [
+        1.232,
+        0.16799999999999998,
+        0.18,
+        0.35
+      ],
+      "phi": [
+        0.31,
+        0.24,
+        0.19,
+        0.26
+      ],
+      "d": 0.21,
+      "q": [
+        0.23,
+        -0.17,
+        0.31
+      ],
+      "zeta": 0.12
+    },
+    {
+      "F": [
+        [
+          1.21,
+          0.13,
+          -0.07
+        ],
+        [
+          0.04,
+          0.92,
+          0.11
+        ],
+        [
+          0.02,
+          -0.06,
+          1.1
+        ]
+      ],
+      "J": 1.228528,
+      "m": [
+        0.798,
+        0.602,
+        0.18,
+        0.35
+      ],
+      "phi": [
+        0.31,
+        0.24,
+        0.19,
+        0.26
+      ],
+      "d": 0.38,
+      "q": [
+        0.276,
+        -0.20400000000000001,
+        0.372
+      ],
+      "zeta": 0.43
+    },
+    {
+      "F": [
+        [
+          1.24,
+          0.13,
+          -0.07
+        ],
+        [
+          0.04,
+          0.91,
+          0.11
+        ],
+        [
+          0.02,
+          -0.06,
+          1.12
+        ]
+      ],
+      "J": 1.2678960000000001,
+      "m": [
+        0.2659999999999999,
+        1.134,
+        0.18,
+        0.35
+      ],
+      "phi": [
+        0.31,
+        0.24,
+        0.19,
+        0.26
+      ],
+      "d": 0.55,
+      "q": [
+        0.322,
+        -0.238,
+        0.434
+      ],
+      "zeta": 0.8099999999999999
+    }
+  ],
+  "finite_difference": {
+    "method": "independent centered scalar energy differences",
+    "relative_step": 2e-06,
+    "tolerance": 3e-07
+  },
+  "scope": {
+    "constitutive_implementation": "passed",
+    "local_power_identity": "tested on actual energy at equilibrated local jets",
+    "pde_verification": "not_performed",
+    "mesh_time_convergence": "not_performed",
+    "physical_validation": "not_performed",
+    "scientific_acceptance": "not_claimed"
+  },
+  "passed": 204,
+  "total": 204,
+  "checks": [
+    {
+      "name": "I/state0/E0_F",
+      "absolute_error": 5.566405739121372e-10,
+      "scaled_error": 5.566405739121372e-10,
+      "tolerance": 3e-07,
+      "passed": true,
+      "category": "constitutive_implementation"
+    },
+    {
+      "name": "I/state0/E0_m",
+      "absolute_error": 3.141362725500585e-10,
+      "scaled_error": 4.832735333638102e-11,
+      "tolerance": 3e-07,
+      "passed": true,
+      "category": "constitutive_implementation"
+    },
+    {
+      "name": "I/state0/E0_phi",
+      "absolute_error": 2.4381363594727645e-10,
+      "scaled_error": 2.1005081444570635e-11,
+      "tolerance": 3e-07,
+      "passed": true,
+      "category": "constitutive_implementation"
+    },
+    {
+      "name": "I/state0/E0_d",
+      "absolute_error": 1.3689088751434042e-10,
+      "scaled_error": 1.3689088751434042e-10,
+      "tolerance": 3e-07,
+      "passed": true,
+      "category": "constitutive_implementation"
+    },
+    {
+      "name": "I/state0/E0_q",
+      "absolute_error": 1.2261542475799914e-10,
+      "scaled_error": 1.2261542475799914e-10,
+      "tolerance": 3e-07,
+      "passed": true,
+      "category": "constitutive_implementation"
+    },
+    {
+      "name": "I/state0/fixed_transported_weight_r",
+      "absolute_error": 2.8328539514177464e-10,
+      "scaled_error": 5.986206281409839e-11,
+      "tolerance": 3e-07,
+      "passed": true,
+      "category": "constitutive_implementation"
+    },
+    {
+      "name": "I/state0/fixed_transported_weight_phi",
+      "absolute_error": 4.879474602148548e-11,
+      "scaled_error": 4.879474602148548e-11,
+      "tolerance": 3e-07,
+      "passed": true,
+      "category": "constitutive_implementation"
+    },
+    {
+      "name": "I/state0/mass_chart_chain",
+      "absolute_error": 4.440892098500626e-16,
+      "scaled_error": 6.831957348726875e-17,
+      "tolerance": 3e-07,
+      "passed": true,
+      "category": "constitutive_implementation"
+    },
+    {
+      "name": "I/state0/fraction_chart_chain",
+      "absolute_error": 1.7763568394002505e-15,
+      "scaled_error": 1.5303705201506692e-16,
+      "tolerance": 3e-07,
+      "passed": true,
+      "category": "constitutive_implementation"
+    },
+    {
+      "name": "I/state0/insertion_Euler_identity",
+      "absolute_error": 4.440892098500626e-16,
+      "scaled_error": 6.831957348726875e-17,
+      "tolerance": 3e-07,
+      "passed": true,
+      "category": "constitutive_implementation"
+    },
+    {
+      "name": "I/state0/fraction_composition_cancellation",
+      "absolute_error": 8.881784197001252e-16,
+      "scaled_error": 9.09897096460782e-17,
+      "tolerance": 3e-07,
+      "passed": true,
+      "category": "constitutive_implementation"
+    },
+    {
+      "name": "I/state0/composition_homogeneity",
+      "absolute_error": 1.3877787807814457e-17,
+      "scaled_error": 1.3877787807814457e-17,
+      "tolerance": 1e-12,
+      "passed": true,
+      "category": "constitutive_implementation"
+    },
+    {
+      "name": "I/state0/complete_energy_rate",
+      "absolute_error": 2.459577541635838e-10,
+      "scaled_error": 2.459577541635838e-10,
+      "tolerance": 3e-07,
+      "passed": true,
+      "category": "constitutive_implementation"
+    },
+    {
+      "name": "I/state0/primitive_energy_rate",
+      "absolute_error": 1.1102230246251565e-16,
+      "scaled_error": 1.1102230246251565e-16,
+      "tolerance": 1e-12,
+      "passed": true,
+      "category": "constitutive_implementation"
+    },
+    {
+      "name": "I/state0/reaction_mass_conservation",
+      "absolute_error": 8.673617379884035e-19,
+      "scaled_error": 8.673617379884035e-19,
+      "tolerance": 1e-12,
+      "passed": true,
+      "category": "constitutive_implementation"
+    },
+    {
+      "name": "I/state0/objectivity_energy",
+      "absolute_error": 0.0,
+      "scaled_error": 0.0,
+      "tolerance": 1e-12,
+      "passed": true,
+      "category": "constitutive_implementation"
+    },
+    {
+      "name": "I/state0/objectivity_stress",
+      "absolute_error": 2.220446049250313e-16,
+      "scaled_error": 2.220446049250313e-16,
+      "tolerance": 1e-12,
+      "passed": true,
+      "category": "constitutive_implementation"
+    },
+    {
+      "name": "I/state0/active_domain",
+      "absolute_error": 0.0,
+      "scaled_error": 0.0,
+      "tolerance": 0.0,
+      "passed": true,
+      "category": "constitutive_implementation"
+    },
+    {
+      "name": "I/state0/distension_phase0",
+      "absolute_error": 9.282019597378621e-12,
+      "scaled_error": 9.282019597378621e-12,
+      "tolerance": 3e-07,
+      "passed": true,
+      "category": "constitutive_implementation"
+    },
+    {
+      "name": "I/state0/distension_phase1",
+      "absolute_error": 2.632438295124828e-10,
+      "scaled_error": 2.632438295124828e-10,
+      "tolerance": 3e-07,
+      "passed": true,
+      "category": "constitutive_implementation"
+    },
+    {
+      "name": "I/state0/nonzero_metric_chain",
+      "absolute_error": 0.0,
+      "scaled_error": 0.0,
+      "tolerance": 0.0,
+      "passed": true,
+      "category": "constitutive_implementation"
+    },
+    {
+      "name": "I/state1/E0_F",
+      "absolute_error": 3.718989283196805e-10,
+      "scaled_error": 2.0083110309877988e-10,
+      "tolerance": 3e-07,
+      "passed": true,
+      "category": "constitutive_implementation"
+    },
+    {
+      "name": "I/state1/E0_m",
+      "absolute_error": 1.1062320504073853e-10,
+      "scaled_error": 7.239970555833088e-11,
+      "tolerance": 3e-07,
+      "passed": true,
+      "category": "constitutive_implementation"
+    },
+    {
+      "name": "I/state1/E0_phi",
+      "absolute_error": 3.6073721787488466e-10,
+      "scaled_error": 7.052040205965817e-11,
+      "tolerance": 3e-07,
+      "passed": true,
+      "category": "constitutive_implementation"
+    },
+    {
+      "name": "I/state1/E0_d",
+      "absolute_error": 3.5931257968968566e-12,
+      "scaled_error": 3.5931257968968566e-12,
+      "tolerance": 3e-07,
+      "passed": true,
+      "category": "constitutive_implementation"
+    },
+    {
+      "name": "I/state1/E0_q",
+      "absolute_error": 2.8538948981804424e-11,
+      "scaled_error": 2.8538948981804424e-11,
+      "tolerance": 3e-07,
+      "passed": true,
+      "category": "constitutive_implementation"
+    },
+    {
+      "name": "I/state1/fixed_transported_weight_r",
+      "absolute_error": 9.406098122610729e-11,
+      "scaled_error": 9.406098122610729e-11,
+      "tolerance": 3e-07,
+      "passed": true,
+      "category": "constitutive_implementation"
+    },
+    {
+      "name": "I/state1/fixed_transported_weight_phi",
+      "absolute_error": 9.948708523666028e-12,
+      "scaled_error": 9.948708523666028e-12,
+      "tolerance": 3e-07,
+      "passed": true,
+      "category": "constitutive_implementation"
+    },
+    {
+      "name": "I/state1/mass_chart_chain",
+      "absolute_error": 4.440892098500626e-16,
+      "scaled_error": 2.906436133624582e-16,
+      "tolerance": 3e-07,
+      "passed": true,
+      "category": "constitutive_implementation"
+    },
+    {
+      "name": "I/state1/fraction_chart_chain",
+      "absolute_error": 8.881784197001252e-16,
+      "scaled_error": 1.736297120295705e-16,
+      "tolerance": 3e-07,
+      "passed": true,
+      "category": "constitutive_implementation"
+    },
+    {
+      "name": "I/state1/insertion_Euler_identity",
+      "absolute_error": 1.1102230246251565e-16,
+      "scaled_error": 7.266090334061455e-17,
+      "tolerance": 3e-07,
+      "passed": true,
+      "category": "constitutive_implementation"
+    },
+    {
+      "name": "I/state1/fraction_composition_cancellation",
+      "absolute_error": 0.0,
+      "scaled_error": 0.0,
+      "tolerance": 3e-07,
+      "passed": true,
+      "category": "constitutive_implementation"
+    },
+    {
+      "name": "I/state1/composition_homogeneity",
+      "absolute_error": 2.7755575615628914e-17,
+      "scaled_error": 2.7755575615628914e-17,
+      "tolerance": 1e-12,
+      "passed": true,
+      "category": "constitutive_implementation"
+    },
+    {
+      "name": "I/state1/complete_energy_rate",
+      "absolute_error": 1.2090181633617192e-10,
+      "scaled_error": 1.2090181633617192e-10,
+      "tolerance": 3e-07,
+      "passed": true,
+      "category": "constitutive_implementation"
+    },
+    {
+      "name": "I/state1/primitive_energy_rate",
+      "absolute_error": 0.0,
+      "scaled_error": 0.0,
+      "tolerance": 1e-12,
+      "passed": true,
+      "category": "constitutive_implementation"
+    },
+    {
+      "name": "I/state1/reaction_mass_conservation",
+      "absolute_error": 8.673617379884035e-19,
+      "scaled_error": 8.673617379884035e-19,
+      "tolerance": 1e-12,
+      "passed": true,
+      "category": "constitutive_implementation"
+    },
+    {
+      "name": "I/state1/objectivity_energy",
+      "absolute_error": 0.0,
+      "scaled_error": 0.0,
+      "tolerance": 1e-12,
+      "passed": true,
+      "category": "constitutive_implementation"
+    },
+    {
+      "name": "I/state1/objectivity_stress",
+      "absolute_error": 2.220446049250313e-16,
+      "scaled_error": 1.3735356085007131e-16,
+      "tolerance": 1e-12,
+      "passed": true,
+      "category": "constitutive_implementation"
+    },
+    {
+      "name": "I/state1/active_domain",
+      "absolute_error": 0.0,
+      "scaled_error": 0.0,
+      "tolerance": 0.0,
+      "passed": true,
+      "category": "constitutive_implementation"
+    },
+    {
+      "name": "I/state1/distension_phase0",
+      "absolute_error": 1.2101500357353245e-11,
+      "scaled_error": 1.2101500357353245e-11,
+      "tolerance": 3e-07,
+      "passed": true,
+      "category": "constitutive_implementation"
+    },
+    {
+      "name": "I/state1/distension_phase1",
+      "absolute_error": 1.3468774706648645e-11,
+      "scaled_error": 1.3468774706648645e-11,
+      "tolerance": 3e-07,
+      "passed": true,
+      "category": "constitutive_implementation"
+    },
+    {
+      "name": "I/state1/nonzero_metric_chain",
+      "absolute_error": 0.0,
+      "scaled_error": 0.0,
+      "tolerance": 0.0,
+      "passed": true,
+      "category": "constitutive_implementation"
+    },
+    {
+      "name": "I/state2/E0_F",
+      "absolute_error": 4.849831647391056e-10,
+      "scaled_error": 1.573825153705893e-10,
+      "tolerance": 3e-07,
+      "passed": true,
+      "category": "constitutive_implementation"
+    },
+    {
+      "name": "I/state2/E0_m",
+      "absolute_error": 1.8471835172562123e-10,
+      "scaled_error": 3.420236117061023e-11,
+      "tolerance": 3e-07,
+      "passed": true,
+      "category": "constitutive_implementation"
+    },
+    {
+      "name": "I/state2/E0_phi",
+      "absolute_error": 5.07577979647067e-10,
+      "scaled_error": 5.540935804045576e-11,
+      "tolerance": 3e-07,
+      "passed": true,
+      "category": "constitutive_implementation"
+    },
+    {
+      "name": "I/state2/E0_d",
+      "absolute_error": 1.978817110170894e-11,
+      "scaled_error": 1.3476608261318876e-11,
+      "tolerance": 3e-07,
+      "passed": true,
+      "category": "constitutive_implementation"
+    },
+    {
+      "name": "I/state2/E0_q",
+      "absolute_error": 7.187653250362303e-11,
+      "scaled_error": 7.187653250362303e-11,
+      "tolerance": 3e-07,
+      "passed": true,
+      "category": "constitutive_implementation"
+    },
+    {
+      "name": "I/state2/fixed_transported_weight_r",
+      "absolute_error": 1.8673063095775433e-10,
+      "scaled_error": 4.450107761295817e-11,
+      "tolerance": 3e-07,
+      "passed": true,
+      "category": "constitutive_implementation"
+    },
+    {
+      "name": "I/state2/fixed_transported_weight_phi",
+      "absolute_error": 1.1284484457974031e-10,
+      "scaled_error": 1.1284484457974031e-10,
+      "tolerance": 3e-07,
+      "passed": true,
+      "category": "constitutive_implementation"
+    },
+    {
+      "name": "I/state2/mass_chart_chain",
+      "absolute_error": 0.0,
+      "scaled_error": 0.0,
+      "tolerance": 3e-07,
+      "passed": true,
+      "category": "constitutive_implementation"
+    },
+    {
+      "name": "I/state2/fraction_chart_chain",
+      "absolute_error": 4.440892098500626e-16,
+      "scaled_error": 4.8478655531714224e-17,
+      "tolerance": 3e-07,
+      "passed": true,
+      "category": "constitutive_implementation"
+    },
+    {
+      "name": "I/state2/insertion_Euler_identity",
+      "absolute_error": 1.1102230246251565e-16,
+      "scaled_error": 2.055683613133593e-17,
+      "tolerance": 3e-07,
+      "passed": true,
+      "category": "constitutive_implementation"
+    },
+    {
+      "name": "I/state2/fraction_composition_cancellation",
+      "absolute_error": 8.881784197001252e-16,
+      "scaled_error": 1.229317868680767e-16,
+      "tolerance": 3e-07,
+      "passed": true,
+      "category": "constitutive_implementation"
+    },
+    {
+      "name": "I/state2/composition_homogeneity",
+      "absolute_error": 0.0,
+      "scaled_error": 0.0,
+      "tolerance": 1e-12,
+      "passed": true,
+      "category": "constitutive_implementation"
+    },
+    {
+      "name": "I/state2/complete_energy_rate",
+      "absolute_error": 4.52191617483777e-11,
+      "scaled_error": 4.52191617483777e-11,
+      "tolerance": 3e-07,
+      "passed": true,
+      "category": "constitutive_implementation"
+    },
+    {
+      "name": "I/state2/primitive_energy_rate",
+      "absolute_error": 0.0,
+      "scaled_error": 0.0,
+      "tolerance": 1e-12,
+      "passed": true,
+      "category": "constitutive_implementation"
+    },
+    {
+      "name": "I/state2/reaction_mass_conservation",
+      "absolute_error": 8.673617379884035e-19,
+      "scaled_error": 8.673617379884035e-19,
+      "tolerance": 1e-12,
+      "passed": true,
+      "category": "constitutive_implementation"
+    },
+    {
+      "name": "I/state2/objectivity_energy",
+      "absolute_error": 4.440892098500626e-16,
+      "scaled_error": 2.2021061623078677e-16,
+      "tolerance": 1e-12,
+      "passed": true,
+      "category": "constitutive_implementation"
+    },
+    {
+      "name": "I/state2/objectivity_stress",
+      "absolute_error": 2.220446049250313e-15,
+      "scaled_error": 8.822645960358747e-16,
+      "tolerance": 1e-12,
+      "passed": true,
+      "category": "constitutive_implementation"
+    },
+    {
+      "name": "I/state2/active_domain",
+      "absolute_error": 0.0,
+      "scaled_error": 0.0,
+      "tolerance": 0.0,
+      "passed": true,
+      "category": "constitutive_implementation"
+    },
+    {
+      "name": "I/state2/distension_phase0",
+      "absolute_error": 1.1337460137372801e-10,
+      "scaled_error": 1.1337460137372801e-10,
+      "tolerance": 3e-07,
+      "passed": true,
+      "category": "constitutive_implementation"
+    },
+    {
+      "name": "I/state2/distension_phase1",
+      "absolute_error": 7.711990768211052e-13,
+      "scaled_error": 7.711990768211052e-13,
+      "tolerance": 3e-07,
+      "passed": true,
+      "category": "constitutive_implementation"
+    },
+    {
+      "name": "I/state2/nonzero_metric_chain",
+      "absolute_error": 0.0,
+      "scaled_error": 0.0,
+      "tolerance": 0.0,
+      "passed": true,
+      "category": "constitutive_implementation"
+    },
+    {
+      "name": "II/state0/E0_F",
+      "absolute_error": 5.174392650464377e-10,
+      "scaled_error": 5.174392650464377e-10,
+      "tolerance": 3e-07,
+      "passed": true,
+      "category": "constitutive_implementation"
+    },
+    {
+      "name": "II/state0/E0_m",
+      "absolute_error": 2.54643417463285e-10,
+      "scaled_error": 3.925615779271308e-11,
+      "tolerance": 3e-07,
+      "passed": true,
+      "category": "constitutive_implementation"
+    },
+    {
+      "name": "II/state0/E0_phi",
+      "absolute_error": 2.4381363594727645e-10,
+      "scaled_error": 2.103715028764488e-11,
+      "tolerance": 3e-07,
+      "passed": true,
+      "category": "constitutive_implementation"
+    },
+    {
+      "name": "II/state0/E0_d",
+      "absolute_error": 1.014193173887179e-10,
+      "scaled_error": 1.014193173887179e-10,
+      "tolerance": 3e-07,
+      "passed": true,
+      "category": "constitutive_implementation"
+    },
+    {
+      "name": "II/state0/E0_q",
+      "absolute_error": 1.3786339084220778e-10,
+      "scaled_error": 1.3786339084220778e-10,
+      "tolerance": 3e-07,
+      "passed": true,
+      "category": "constitutive_implementation"
+    },
+    {
+      "name": "II/state0/fixed_transported_weight_r",
+      "absolute_error": 9.312195459187933e-11,
+      "scaled_error": 1.9724055459625297e-11,
+      "tolerance": 3e-07,
+      "passed": true,
+      "category": "constitutive_implementation"
+    },
+    {
+      "name": "II/state0/fixed_transported_weight_phi",
+      "absolute_error": 1.1754471701541647e-10,
+      "scaled_error": 1.1754471701541647e-10,
+      "tolerance": 3e-07,
+      "passed": true,
+      "category": "constitutive_implementation"
+    },
+    {
+      "name": "II/state0/mass_chart_chain",
+      "absolute_error": 8.881784197001252e-16,
+      "scaled_error": 1.3692273116330516e-16,
+      "tolerance": 3e-07,
+      "passed": true,
+      "category": "constitutive_implementation"
+    },
+    {
+      "name": "II/state0/fraction_chart_chain",
+      "absolute_error": 1.7763568394002505e-15,
+      "scaled_error": 1.5327069648815664e-16,
+      "tolerance": 3e-07,
+      "passed": true,
+      "category": "constitutive_implementation"
+    },
+    {
+      "name": "II/state0/insertion_Euler_identity",
+      "absolute_error": 4.440892098500626e-15,
+      "scaled_error": 6.846136558165254e-16,
+      "tolerance": 3e-07,
+      "passed": true,
+      "category": "constitutive_implementation"
+    },
+    {
+      "name": "II/state0/fraction_composition_cancellation",
+      "absolute_error": 0.0,
+      "scaled_error": 0.0,
+      "tolerance": 3e-07,
+      "passed": true,
+      "category": "constitutive_implementation"
+    },
+    {
+      "name": "II/state0/composition_homogeneity",
+      "absolute_error": 1.3877787807814457e-17,
+      "scaled_error": 1.3877787807814457e-17,
+      "tolerance": 1e-12,
+      "passed": true,
+      "category": "constitutive_implementation"
+    },
+    {
+      "name": "II/state0/complete_energy_rate",
+      "absolute_error": 1.9091295211381976e-10,
+      "scaled_error": 1.9091295211381976e-10,
+      "tolerance": 3e-07,
+      "passed": true,
+      "category": "constitutive_implementation"
+    },
+    {
+      "name": "II/state0/primitive_energy_rate",
+      "absolute_error": 0.0,
+      "scaled_error": 0.0,
+      "tolerance": 1e-12,
+      "passed": true,
+      "category": "constitutive_implementation"
+    },
+    {
+      "name": "II/state0/reaction_mass_conservation",
+      "absolute_error": 8.673617379884035e-19,
+      "scaled_error": 8.673617379884035e-19,
+      "tolerance": 1e-12,
+      "passed": true,
+      "category": "constitutive_implementation"
+    },
+    {
+      "name": "II/state0/objectivity_energy",
+      "absolute_error": 0.0,
+      "scaled_error": 0.0,
+      "tolerance": 1e-12,
+      "passed": true,
+      "category": "constitutive_implementation"
+    },
+    {
+      "name": "II/state0/objectivity_stress",
+      "absolute_error": 2.220446049250313e-16,
+      "scaled_error": 2.220446049250313e-16,
+      "tolerance": 1e-12,
+      "passed": true,
+      "category": "constitutive_implementation"
+    },
+    {
+      "name": "II/state0/active_domain",
+      "absolute_error": 0.0,
+      "scaled_error": 0.0,
+      "tolerance": 0.0,
+      "passed": true,
+      "category": "constitutive_implementation"
+    },
+    {
+      "name": "II/state0/distension_phase0",
+      "absolute_error": 2.1917551107364375e-11,
+      "scaled_error": 2.1917551107364375e-11,
+      "tolerance": 3e-07,
+      "passed": true,
+      "category": "constitutive_implementation"
+    },
+    {
+      "name": "II/state0/distension_phase1",
+      "absolute_error": 1.347219419356449e-10,
+      "scaled_error": 1.347219419356449e-10,
+      "tolerance": 3e-07,
+      "passed": true,
+      "category": "constitutive_implementation"
+    },
+    {
+      "name": "II/state0/nonzero_metric_chain",
+      "absolute_error": 0.0,
+      "scaled_error": 0.0,
+      "tolerance": 0.0,
+      "passed": true,
+      "category": "constitutive_implementation"
+    },
+    {
+      "name": "II/state0/nonzero_composition_chain",
+      "absolute_error": 0.0,
+      "scaled_error": 0.0,
+      "tolerance": 0.0,
+      "passed": true,
+      "category": "constitutive_implementation"
+    },
+    {
+      "name": "II/state1/E0_F",
+      "absolute_error": 3.7423662085922516e-10,
+      "scaled_error": 2.010047057640408e-10,
+      "tolerance": 3e-07,
+      "passed": true,
+      "category": "constitutive_implementation"
+    },
+    {
+      "name": "II/state1/E0_m",
+      "absolute_error": 1.1062320504073853e-10,
+      "scaled_error": 7.289231132385261e-11,
+      "tolerance": 3e-07,
+      "passed": true,
+      "category": "constitutive_implementation"
+    },
+    {
+      "name": "II/state1/E0_phi",
+      "absolute_error": 3.730127318135601e-10,
+      "scaled_error": 7.30297493969588e-11,
+      "tolerance": 3e-07,
+      "passed": true,
+      "category": "constitutive_implementation"
+    },
+    {
+      "name": "II/state1/E0_d",
+      "absolute_error": 2.1778912007164308e-11,
+      "scaled_error": 2.1778912007164308e-11,
+      "tolerance": 3e-07,
+      "passed": true,
+      "category": "constitutive_implementation"
+    },
+    {
+      "name": "II/state1/E0_q",
+      "absolute_error": 4.292772387559651e-11,
+      "scaled_error": 4.292772387559651e-11,
+      "tolerance": 3e-07,
+      "passed": true,
+      "category": "constitutive_implementation"
+    },
+    {
+      "name": "II/state1/fixed_transported_weight_r",
+      "absolute_error": 9.222200780811818e-11,
+      "scaled_error": 9.222200780811818e-11,
+      "tolerance": 3e-07,
+      "passed": true,
+      "category": "constitutive_implementation"
+    },
+    {
+      "name": "II/state1/fixed_transported_weight_phi",
+      "absolute_error": 2.296435264170782e-11,
+      "scaled_error": 2.296435264170782e-11,
+      "tolerance": 3e-07,
+      "passed": true,
+      "category": "constitutive_implementation"
+    },
+    {
+      "name": "II/state1/mass_chart_chain",
+      "absolute_error": 2.220446049250313e-16,
+      "scaled_error": 1.4631057257848173e-16,
+      "tolerance": 3e-07,
+      "passed": true,
+      "category": "constitutive_implementation"
+    },
+    {
+      "name": "II/state1/fraction_chart_chain",
+      "absolute_error": 8.881784197001252e-16,
+      "scaled_error": 1.7389070634432715e-16,
+      "tolerance": 3e-07,
+      "passed": true,
+      "category": "constitutive_implementation"
+    },
+    {
+      "name": "II/state1/insertion_Euler_identity",
+      "absolute_error": 2.220446049250313e-16,
+      "scaled_error": 1.4631057257848173e-16,
+      "tolerance": 3e-07,
+      "passed": true,
+      "category": "constitutive_implementation"
+    },
+    {
+      "name": "II/state1/fraction_composition_cancellation",
+      "absolute_error": 0.0,
+      "scaled_error": 0.0,
+      "tolerance": 3e-07,
+      "passed": true,
+      "category": "constitutive_implementation"
+    },
+    {
+      "name": "II/state1/composition_homogeneity",
+      "absolute_error": 2.7755575615628914e-17,
+      "scaled_error": 2.7755575615628914e-17,
+      "tolerance": 1e-12,
+      "passed": true,
+      "category": "constitutive_implementation"
+    },
+    {
+      "name": "II/state1/complete_energy_rate",
+      "absolute_error": 8.733588852116725e-11,
+      "scaled_error": 8.733588852116725e-11,
+      "tolerance": 3e-07,
+      "passed": true,
+      "category": "constitutive_implementation"
+    },
+    {
+      "name": "II/state1/primitive_energy_rate",
+      "absolute_error": 2.7755575615628914e-17,
+      "scaled_error": 2.7755575615628914e-17,
+      "tolerance": 1e-12,
+      "passed": true,
+      "category": "constitutive_implementation"
+    },
+    {
+      "name": "II/state1/reaction_mass_conservation",
+      "absolute_error": 8.673617379884035e-19,
+      "scaled_error": 8.673617379884035e-19,
+      "tolerance": 1e-12,
+      "passed": true,
+      "category": "constitutive_implementation"
+    },
+    {
+      "name": "II/state1/objectivity_energy",
+      "absolute_error": 0.0,
+      "scaled_error": 0.0,
+      "tolerance": 1e-12,
+      "passed": true,
+      "category": "constitutive_implementation"
+    },
+    {
+      "name": "II/state1/objectivity_stress",
+      "absolute_error": 4.440892098500626e-16,
+      "scaled_error": 2.7313029524898847e-16,
+      "tolerance": 1e-12,
+      "passed": true,
+      "category": "constitutive_implementation"
+    },
+    {
+      "name": "II/state1/active_domain",
+      "absolute_error": 0.0,
+      "scaled_error": 0.0,
+      "tolerance": 0.0,
+      "passed": true,
+      "category": "constitutive_implementation"
+    },
+    {
+      "name": "II/state1/distension_phase0",
+      "absolute_error": 9.362066677454095e-12,
+      "scaled_error": 9.362066677454095e-12,
+      "tolerance": 3e-07,
+      "passed": true,
+      "category": "constitutive_implementation"
+    },
+    {
+      "name": "II/state1/distension_phase1",
+      "absolute_error": 3.4531960624306635e-12,
+      "scaled_error": 3.4531960624306635e-12,
+      "tolerance": 3e-07,
+      "passed": true,
+      "category": "constitutive_implementation"
+    },
+    {
+      "name": "II/state1/nonzero_metric_chain",
+      "absolute_error": 0.0,
+      "scaled_error": 0.0,
+      "tolerance": 0.0,
+      "passed": true,
+      "category": "constitutive_implementation"
+    },
+    {
+      "name": "II/state1/nonzero_composition_chain",
+      "absolute_error": 0.0,
+      "scaled_error": 0.0,
+      "tolerance": 0.0,
+      "passed": true,
+      "category": "constitutive_implementation"
+    },
+    {
+      "name": "II/state2/E0_F",
+      "absolute_error": 4.207953985257973e-10,
+      "scaled_error": 1.355044765805222e-10,
+      "tolerance": 3e-07,
+      "passed": true,
+      "category": "constitutive_implementation"
+    },
+    {
+      "name": "II/state2/E0_m",
+      "absolute_error": 1.8471835172562123e-10,
+      "scaled_error": 3.4234416265367894e-11,
+      "tolerance": 3e-07,
+      "passed": true,
+      "category": "constitutive_implementation"
+    },
+    {
+      "name": "II/state2/E0_phi",
+      "absolute_error": 4.349365312350528e-10,
+      "scaled_error": 4.708388448695076e-11,
+      "tolerance": 3e-07,
+      "passed": true,
+      "category": "constitutive_implementation"
+    },
+    {
+      "name": "II/state2/E0_d",
+      "absolute_error": 8.351586089361263e-11,
+      "scaled_error": 5.443838514199929e-11,
+      "tolerance": 3e-07,
+      "passed": true,
+      "category": "constitutive_implementation"
+    },
+    {
+      "name": "II/state2/E0_q",
+      "absolute_error": 1.2723914977197381e-10,
+      "scaled_error": 1.2723914977197381e-10,
+      "tolerance": 3e-07,
+      "passed": true,
+      "category": "constitutive_implementation"
+    },
+    {
+      "name": "II/state2/fixed_transported_weight_r",
+      "absolute_error": 1.957438655608712e-10,
+      "scaled_error": 4.627852290708994e-11,
+      "tolerance": 3e-07,
+      "passed": true,
+      "category": "constitutive_implementation"
+    },
+    {
+      "name": "II/state2/fixed_transported_weight_phi",
+      "absolute_error": 1.1284484457974031e-10,
+      "scaled_error": 1.1284484457974031e-10,
+      "tolerance": 3e-07,
+      "passed": true,
+      "category": "constitutive_implementation"
+    },
+    {
+      "name": "II/state2/mass_chart_chain",
+      "absolute_error": 1.7763568394002505e-15,
+      "scaled_error": 3.2921763813804355e-16,
+      "tolerance": 3e-07,
+      "passed": true,
+      "category": "constitutive_implementation"
+    },
+    {
+      "name": "II/state2/fraction_chart_chain",
+      "absolute_error": 4.440892098500626e-16,
+      "scaled_error": 4.8074704139284844e-17,
+      "tolerance": 3e-07,
+      "passed": true,
+      "category": "constitutive_implementation"
+    },
+    {
+      "name": "II/state2/insertion_Euler_identity",
+      "absolute_error": 1.1102230246251565e-16,
+      "scaled_error": 2.0576102383627728e-17,
+      "tolerance": 3e-07,
+      "passed": true,
+      "category": "constitutive_implementation"
+    },
+    {
+      "name": "II/state2/fraction_composition_cancellation",
+      "absolute_error": 8.881784197001252e-16,
+      "scaled_error": 1.2190745015876541e-16,
+      "tolerance": 3e-07,
+      "passed": true,
+      "category": "constitutive_implementation"
+    },
+    {
+      "name": "II/state2/composition_homogeneity",
+      "absolute_error": 0.0,
+      "scaled_error": 0.0,
+      "tolerance": 1e-12,
+      "passed": true,
+      "category": "constitutive_implementation"
+    },
+    {
+      "name": "II/state2/complete_energy_rate",
+      "absolute_error": 5.312417172831374e-11,
+      "scaled_error": 5.312417172831374e-11,
+      "tolerance": 3e-07,
+      "passed": true,
+      "category": "constitutive_implementation"
+    },
+    {
+      "name": "II/state2/primitive_energy_rate",
+      "absolute_error": 0.0,
+      "scaled_error": 0.0,
+      "tolerance": 1e-12,
+      "passed": true,
+      "category": "constitutive_implementation"
+    },
+    {
+      "name": "II/state2/reaction_mass_conservation",
+      "absolute_error": 8.673617379884035e-19,
+      "scaled_error": 8.673617379884035e-19,
+      "tolerance": 1e-12,
+      "passed": true,
+      "category": "constitutive_implementation"
+    },
+    {
+      "name": "II/state2/objectivity_energy",
+      "absolute_error": 4.440892098500626e-16,
+      "scaled_error": 2.1744692311398082e-16,
+      "tolerance": 1e-12,
+      "passed": true,
+      "category": "constitutive_implementation"
+    },
+    {
+      "name": "II/state2/objectivity_stress",
+      "absolute_error": 2.220446049250313e-15,
+      "scaled_error": 8.764557399439536e-16,
+      "tolerance": 1e-12,
+      "passed": true,
+      "category": "constitutive_implementation"
+    },
+    {
+      "name": "II/state2/active_domain",
+      "absolute_error": 0.0,
+      "scaled_error": 0.0,
+      "tolerance": 0.0,
+      "passed": true,
+      "category": "constitutive_implementation"
+    },
+    {
+      "name": "II/state2/distension_phase0",
+      "absolute_error": 6.001008370781769e-11,
+      "scaled_error": 6.001008370781769e-11,
+      "tolerance": 3e-07,
+      "passed": true,
+      "category": "constitutive_implementation"
+    },
+    {
+      "name": "II/state2/distension_phase1",
+      "absolute_error": 1.6250344819779272e-11,
+      "scaled_error": 1.6250344819779272e-11,
+      "tolerance": 3e-07,
+      "passed": true,
+      "category": "constitutive_implementation"
+    },
+    {
+      "name": "II/state2/nonzero_metric_chain",
+      "absolute_error": 0.0,
+      "scaled_error": 0.0,
+      "tolerance": 0.0,
+      "passed": true,
+      "category": "constitutive_implementation"
+    },
+    {
+      "name": "II/state2/nonzero_composition_chain",
+      "absolute_error": 0.0,
+      "scaled_error": 0.0,
+      "tolerance": 0.0,
+      "passed": true,
+      "category": "constitutive_implementation"
+    },
+    {
+      "name": "I/equilibrium_fraction_pressures",
+      "absolute_error": 4.440892098500626e-16,
+      "scaled_error": 3.8051904114855357e-16,
+      "tolerance": 1e-12,
+      "passed": true,
+      "category": "constitutive_implementation"
+    },
+    {
+      "name": "I/actual_relative_flow_reaction_damage_free_energy_ledger",
+      "absolute_error": 1.0408340855860843e-17,
+      "scaled_error": 1.0408340855860843e-17,
+      "tolerance": 1e-12,
+      "passed": true,
+      "category": "local_power_identity"
+    },
+    {
+      "name": "I/reversible_interactions_balance",
+      "absolute_error": 5.204170427930421e-18,
+      "scaled_error": 5.204170427930421e-18,
+      "tolerance": 1e-12,
+      "passed": true,
+      "category": "constitutive_implementation"
+    },
+    {
+      "name": "I/reaction_dissipation",
+      "absolute_error": 5.421010862427522e-20,
+      "scaled_error": 5.421010862427522e-20,
+      "tolerance": 1e-12,
+      "passed": true,
+      "category": "constitutive_implementation"
+    },
+    {
+      "name": "I/nonzero_reaction",
+      "absolute_error": 0.0,
+      "scaled_error": 0.0,
+      "tolerance": 0.0,
+      "passed": true,
+      "category": "constitutive_implementation"
+    },
+    {
+      "name": "I/reaction_composition_rate",
+      "absolute_error": 2.168404344971009e-19,
+      "scaled_error": 2.168404344971009e-19,
+      "tolerance": 1e-12,
+      "passed": true,
+      "category": "constitutive_implementation"
+    },
+    {
+      "name": "I/phase0_tensor_Legendre_correction",
+      "absolute_error": 2.1168500098970276e-10,
+      "scaled_error": 2.1168500098970276e-10,
+      "tolerance": 3e-07,
+      "passed": true,
+      "category": "constitutive_implementation"
+    },
+    {
+      "name": "I/phase1_tensor_Legendre_correction",
+      "absolute_error": 1.4192718249023302e-10,
+      "scaled_error": 1.4192718249023302e-10,
+      "tolerance": 3e-07,
+      "passed": true,
+      "category": "constitutive_implementation"
+    },
+    {
+      "name": "II/equilibrium_fraction_pressures",
+      "absolute_error": 1.1102230246251565e-15,
+      "scaled_error": 9.512976028713838e-16,
+      "tolerance": 1e-12,
+      "passed": true,
+      "category": "constitutive_implementation"
+    },
+    {
+      "name": "II/actual_relative_flow_reaction_damage_free_energy_ledger",
+      "absolute_error": 5.204170427930421e-17,
+      "scaled_error": 5.204170427930421e-17,
+      "tolerance": 1e-12,
+      "passed": true,
+      "category": "local_power_identity"
+    },
+    {
+      "name": "II/reversible_interactions_balance",
+      "absolute_error": 5.204170427930421e-18,
+      "scaled_error": 5.204170427930421e-18,
+      "tolerance": 1e-12,
+      "passed": true,
+      "category": "constitutive_implementation"
+    },
+    {
+      "name": "II/reaction_dissipation",
+      "absolute_error": 5.421010862427522e-20,
+      "scaled_error": 5.421010862427522e-20,
+      "tolerance": 1e-12,
+      "passed": true,
+      "category": "constitutive_implementation"
+    },
+    {
+      "name": "II/nonzero_reaction",
+      "absolute_error": 0.0,
+      "scaled_error": 0.0,
+      "tolerance": 0.0,
+      "passed": true,
+      "category": "constitutive_implementation"
+    },
+    {
+      "name": "II/reaction_composition_rate",
+      "absolute_error": 0.0,
+      "scaled_error": 0.0,
+      "tolerance": 1e-12,
+      "passed": true,
+      "category": "constitutive_implementation"
+    },
+    {
+      "name": "II/phase0_tensor_Legendre_correction",
+      "absolute_error": 1.4794430865930006e-10,
+      "scaled_error": 1.4794430865930006e-10,
+      "tolerance": 3e-07,
+      "passed": true,
+      "category": "constitutive_implementation"
+    },
+    {
+      "name": "II/phase1_tensor_Legendre_correction",
+      "absolute_error": 1.5103422844526572e-10,
+      "scaled_error": 1.5103422844526572e-10,
+      "tolerance": 3e-07,
+      "passed": true,
+      "category": "constitutive_implementation"
+    },
+    {
+      "name": "I/phase0_fracture_pressure",
+      "absolute_error": 9.090950214840632e-12,
+      "scaled_error": 9.090950214840632e-12,
+      "tolerance": 3e-07,
+      "passed": true,
+      "category": "constitutive_implementation"
+    },
+    {
+      "name": "I/phase0_fracture_direct_insertion",
+      "absolute_error": 4.338640557932649e-12,
+      "scaled_error": 4.338640557932649e-12,
+      "tolerance": 3e-07,
+      "passed": true,
+      "category": "constitutive_implementation"
+    },
+    {
+      "name": "I/phase1_fracture_pressure",
+      "absolute_error": 1.611188960026766e-11,
+      "scaled_error": 1.611188960026766e-11,
+      "tolerance": 3e-07,
+      "passed": true,
+      "category": "constitutive_implementation"
+    },
+    {
+      "name": "I/phase1_fracture_direct_insertion",
+      "absolute_error": 7.891243214430688e-12,
+      "scaled_error": 7.891243214430688e-12,
+      "tolerance": 3e-07,
+      "passed": true,
+      "category": "constitutive_implementation"
+    },
+    {
+      "name": "I/zeta0.0/intact_degradation",
+      "absolute_error": 0.0,
+      "scaled_error": 0.0,
+      "tolerance": 0.0,
+      "passed": true,
+      "category": "constitutive_implementation"
+    },
+    {
+      "name": "I/zeta0.0/positive_residual",
+      "absolute_error": 0.0,
+      "scaled_error": 0.0,
+      "tolerance": 0.0,
+      "passed": true,
+      "category": "constitutive_implementation"
+    },
+    {
+      "name": "I/zeta0.0/positive_fracture_parameters",
+      "absolute_error": 0.0,
+      "scaled_error": 0.0,
+      "tolerance": 0.0,
+      "passed": true,
+      "category": "constitutive_implementation"
+    },
+    {
+      "name": "I/zeta1.0/intact_degradation",
+      "absolute_error": 0.0,
+      "scaled_error": 0.0,
+      "tolerance": 0.0,
+      "passed": true,
+      "category": "constitutive_implementation"
+    },
+    {
+      "name": "I/zeta1.0/positive_residual",
+      "absolute_error": 0.0,
+      "scaled_error": 0.0,
+      "tolerance": 0.0,
+      "passed": true,
+      "category": "constitutive_implementation"
+    },
+    {
+      "name": "I/zeta1.0/positive_fracture_parameters",
+      "absolute_error": 0.0,
+      "scaled_error": 0.0,
+      "tolerance": 0.0,
+      "passed": true,
+      "category": "constitutive_implementation"
+    },
+    {
+      "name": "I/zero_gradient_microstress",
+      "absolute_error": 0.0,
+      "scaled_error": 0.0,
+      "tolerance": 0.0,
+      "passed": true,
+      "category": "constitutive_implementation"
+    },
+    {
+      "name": "II/phase0_fracture_pressure",
+      "absolute_error": 3.293476602550527e-12,
+      "scaled_error": 3.293476602550527e-12,
+      "tolerance": 3e-07,
+      "passed": true,
+      "category": "constitutive_implementation"
+    },
+    {
+      "name": "II/phase0_fracture_direct_insertion",
+      "absolute_error": 1.5717982471130654e-12,
+      "scaled_error": 1.5717982471130654e-12,
+      "tolerance": 3e-07,
+      "passed": true,
+      "category": "constitutive_implementation"
+    },
+    {
+      "name": "II/phase1_fracture_pressure",
+      "absolute_error": 2.3075430455321566e-12,
+      "scaled_error": 2.3075430455321566e-12,
+      "tolerance": 3e-07,
+      "passed": true,
+      "category": "constitutive_implementation"
+    },
+    {
+      "name": "II/phase1_fracture_direct_insertion",
+      "absolute_error": 1.1301792834927937e-12,
+      "scaled_error": 1.1301792834927937e-12,
+      "tolerance": 3e-07,
+      "passed": true,
+      "category": "constitutive_implementation"
+    },
+    {
+      "name": "II/zeta0.0/intact_degradation",
+      "absolute_error": 0.0,
+      "scaled_error": 0.0,
+      "tolerance": 0.0,
+      "passed": true,
+      "category": "constitutive_implementation"
+    },
+    {
+      "name": "II/zeta0.0/positive_residual",
+      "absolute_error": 0.0,
+      "scaled_error": 0.0,
+      "tolerance": 0.0,
+      "passed": true,
+      "category": "constitutive_implementation"
+    },
+    {
+      "name": "II/zeta0.0/positive_fracture_parameters",
+      "absolute_error": 0.0,
+      "scaled_error": 0.0,
+      "tolerance": 0.0,
+      "passed": true,
+      "category": "constitutive_implementation"
+    },
+    {
+      "name": "II/zeta1.0/intact_degradation",
+      "absolute_error": 0.0,
+      "scaled_error": 0.0,
+      "tolerance": 0.0,
+      "passed": true,
+      "category": "constitutive_implementation"
+    },
+    {
+      "name": "II/zeta1.0/positive_residual",
+      "absolute_error": 0.0,
+      "scaled_error": 0.0,
+      "tolerance": 0.0,
+      "passed": true,
+      "category": "constitutive_implementation"
+    },
+    {
+      "name": "II/zeta1.0/positive_fracture_parameters",
+      "absolute_error": 0.0,
+      "scaled_error": 0.0,
+      "tolerance": 0.0,
+      "passed": true,
+      "category": "constitutive_implementation"
+    },
+    {
+      "name": "II/zero_gradient_microstress",
+      "absolute_error": 0.0,
+      "scaled_error": 0.0,
+      "tolerance": 0.0,
+      "passed": true,
+      "category": "constitutive_implementation"
+    },
+    {
+      "name": "admissibility/negative_J/rejected",
+      "absolute_error": 0.0,
+      "scaled_error": 0.0,
+      "tolerance": 0.0,
+      "passed": true,
+      "category": "constitutive_implementation"
+    },
+    {
+      "name": "admissibility/zero_mass/rejected",
+      "absolute_error": 0.0,
+      "scaled_error": 0.0,
+      "tolerance": 0.0,
+      "passed": true,
+      "category": "constitutive_implementation"
+    },
+    {
+      "name": "admissibility/zero_fraction/rejected",
+      "absolute_error": 0.0,
+      "scaled_error": 0.0,
+      "tolerance": 0.0,
+      "passed": true,
+      "category": "constitutive_implementation"
+    },
+    {
+      "name": "admissibility/damage_above_one/rejected",
+      "absolute_error": 0.0,
+      "scaled_error": 0.0,
+      "tolerance": 0.0,
+      "passed": true,
+      "category": "constitutive_implementation"
+    },
+    {
+      "name": "admissibility/damage_below_zero/rejected",
+      "absolute_error": 0.0,
+      "scaled_error": 0.0,
+      "tolerance": 0.0,
+      "passed": true,
+      "category": "constitutive_implementation"
+    },
+    {
+      "name": "damage/d0.0/force-1.0/irreversibility",
+      "absolute_error": 0.0,
+      "scaled_error": 0.0,
+      "tolerance": 0.0,
+      "passed": true,
+      "category": "constitutive_implementation"
+    },
+    {
+      "name": "damage/d0.0/force-1.0/dissipation",
+      "absolute_error": 0.0,
+      "scaled_error": 0.0,
+      "tolerance": 0.0,
+      "passed": true,
+      "category": "constitutive_implementation"
+    },
+    {
+      "name": "damage/d0.0/force0.0/irreversibility",
+      "absolute_error": 0.0,
+      "scaled_error": 0.0,
+      "tolerance": 0.0,
+      "passed": true,
+      "category": "constitutive_implementation"
+    },
+    {
+      "name": "damage/d0.0/force0.0/dissipation",
+      "absolute_error": 0.0,
+      "scaled_error": 0.0,
+      "tolerance": 0.0,
+      "passed": true,
+      "category": "constitutive_implementation"
+    },
+    {
+      "name": "damage/d0.0/force0.7/irreversibility",
+      "absolute_error": 0.0,
+      "scaled_error": 0.0,
+      "tolerance": 0.0,
+      "passed": true,
+      "category": "constitutive_implementation"
+    },
+    {
+      "name": "damage/d0.0/force0.7/dissipation",
+      "absolute_error": 0.0,
+      "scaled_error": 0.0,
+      "tolerance": 0.0,
+      "passed": true,
+      "category": "constitutive_implementation"
+    },
+    {
+      "name": "damage/d0.0/force10.0/irreversibility",
+      "absolute_error": 0.0,
+      "scaled_error": 0.0,
+      "tolerance": 0.0,
+      "passed": true,
+      "category": "constitutive_implementation"
+    },
+    {
+      "name": "damage/d0.0/force10.0/dissipation",
+      "absolute_error": 0.0,
+      "scaled_error": 0.0,
+      "tolerance": 0.0,
+      "passed": true,
+      "category": "constitutive_implementation"
+    },
+    {
+      "name": "damage/d0.35/force-1.0/irreversibility",
+      "absolute_error": 0.0,
+      "scaled_error": 0.0,
+      "tolerance": 0.0,
+      "passed": true,
+      "category": "constitutive_implementation"
+    },
+    {
+      "name": "damage/d0.35/force-1.0/dissipation",
+      "absolute_error": 0.0,
+      "scaled_error": 0.0,
+      "tolerance": 0.0,
+      "passed": true,
+      "category": "constitutive_implementation"
+    },
+    {
+      "name": "damage/d0.35/force0.0/irreversibility",
+      "absolute_error": 0.0,
+      "scaled_error": 0.0,
+      "tolerance": 0.0,
+      "passed": true,
+      "category": "constitutive_implementation"
+    },
+    {
+      "name": "damage/d0.35/force0.0/dissipation",
+      "absolute_error": 0.0,
+      "scaled_error": 0.0,
+      "tolerance": 0.0,
+      "passed": true,
+      "category": "constitutive_implementation"
+    },
+    {
+      "name": "damage/d0.35/force0.7/irreversibility",
+      "absolute_error": 0.0,
+      "scaled_error": 0.0,
+      "tolerance": 0.0,
+      "passed": true,
+      "category": "constitutive_implementation"
+    },
+    {
+      "name": "damage/d0.35/force0.7/dissipation",
+      "absolute_error": 0.0,
+      "scaled_error": 0.0,
+      "tolerance": 0.0,
+      "passed": true,
+      "category": "constitutive_implementation"
+    },
+    {
+      "name": "damage/d0.35/force10.0/irreversibility",
+      "absolute_error": 0.0,
+      "scaled_error": 0.0,
+      "tolerance": 0.0,
+      "passed": true,
+      "category": "constitutive_implementation"
+    },
+    {
+      "name": "damage/d0.35/force10.0/dissipation",
+      "absolute_error": 0.0,
+      "scaled_error": 0.0,
+      "tolerance": 0.0,
+      "passed": true,
+      "category": "constitutive_implementation"
+    },
+    {
+      "name": "damage/d0.999/force-1.0/irreversibility",
+      "absolute_error": 0.0,
+      "scaled_error": 0.0,
+      "tolerance": 0.0,
+      "passed": true,
+      "category": "constitutive_implementation"
+    },
+    {
+      "name": "damage/d0.999/force-1.0/dissipation",
+      "absolute_error": 0.0,
+      "scaled_error": 0.0,
+      "tolerance": 0.0,
+      "passed": true,
+      "category": "constitutive_implementation"
+    },
+    {
+      "name": "damage/d0.999/force0.0/irreversibility",
+      "absolute_error": 0.0,
+      "scaled_error": 0.0,
+      "tolerance": 0.0,
+      "passed": true,
+      "category": "constitutive_implementation"
+    },
+    {
+      "name": "damage/d0.999/force0.0/dissipation",
+      "absolute_error": 0.0,
+      "scaled_error": 0.0,
+      "tolerance": 0.0,
+      "passed": true,
+      "category": "constitutive_implementation"
+    },
+    {
+      "name": "damage/d0.999/force0.7/irreversibility",
+      "absolute_error": 0.0,
+      "scaled_error": 0.0,
+      "tolerance": 0.0,
+      "passed": true,
+      "category": "constitutive_implementation"
+    },
+    {
+      "name": "damage/d0.999/force0.7/dissipation",
+      "absolute_error": 0.0,
+      "scaled_error": 0.0,
+      "tolerance": 0.0,
+      "passed": true,
+      "category": "constitutive_implementation"
+    },
+    {
+      "name": "damage/d0.999/force10.0/irreversibility",
+      "absolute_error": 0.0,
+      "scaled_error": 0.0,
+      "tolerance": 0.0,
+      "passed": true,
+      "category": "constitutive_implementation"
+    },
+    {
+      "name": "damage/d0.999/force10.0/dissipation",
+      "absolute_error": 0.0,
+      "scaled_error": 0.0,
+      "tolerance": 0.0,
+      "passed": true,
+      "category": "constitutive_implementation"
+    },
+    {
+      "name": "damage/d1.0/force-1.0/irreversibility",
+      "absolute_error": 0.0,
+      "scaled_error": 0.0,
+      "tolerance": 0.0,
+      "passed": true,
+      "category": "constitutive_implementation"
+    },
+    {
+      "name": "damage/d1.0/force-1.0/dissipation",
+      "absolute_error": 0.0,
+      "scaled_error": 0.0,
+      "tolerance": 0.0,
+      "passed": true,
+      "category": "constitutive_implementation"
+    },
+    {
+      "name": "damage/d1.0/force0.0/irreversibility",
+      "absolute_error": 0.0,
+      "scaled_error": 0.0,
+      "tolerance": 0.0,
+      "passed": true,
+      "category": "constitutive_implementation"
+    },
+    {
+      "name": "damage/d1.0/force0.0/dissipation",
+      "absolute_error": 0.0,
+      "scaled_error": 0.0,
+      "tolerance": 0.0,
+      "passed": true,
+      "category": "constitutive_implementation"
+    },
+    {
+      "name": "damage/d1.0/force0.7/irreversibility",
+      "absolute_error": 0.0,
+      "scaled_error": 0.0,
+      "tolerance": 0.0,
+      "passed": true,
+      "category": "constitutive_implementation"
+    },
+    {
+      "name": "damage/d1.0/force0.7/dissipation",
+      "absolute_error": 0.0,
+      "scaled_error": 0.0,
+      "tolerance": 0.0,
+      "passed": true,
+      "category": "constitutive_implementation"
+    },
+    {
+      "name": "damage/d1.0/force10.0/irreversibility",
+      "absolute_error": 0.0,
+      "scaled_error": 0.0,
+      "tolerance": 0.0,
+      "passed": true,
+      "category": "constitutive_implementation"
+    },
+    {
+      "name": "damage/d1.0/force10.0/dissipation",
+      "absolute_error": 0.0,
+      "scaled_error": 0.0,
+      "tolerance": 0.0,
+      "passed": true,
+      "category": "constitutive_implementation"
+    }
+  ]
+}
