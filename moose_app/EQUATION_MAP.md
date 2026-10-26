@@ -15,7 +15,7 @@ uses mass-stoichiometric coefficients whose sum is zero.
 
 | Object / row | Manuscript authority | Residual or constitutive role | Verification |
 |---|---|---|---|
-| `FourPhaseEnergy1D` material | `eq:ct-model-I`, `eq:ct-model-II`, constitutive witness C=0 and reduced energy derivatives | Current intrinsic density m_i/(J phi_i), stored E0, P=E0,F, mu_i=E0,m_i, E0,phi/J+p_E, E0,d, E0,q. Model II includes derivatives of g, Gc and ell with respect to zeta. | Independent material quadrature probes; nonunit-J Python derivative checks; compiled full Jacobian. |
+| `FourPhaseEnergy1D` material | `eq:ct-constituent-energy`, constitutive witness C=0 and reduced energy derivatives | Current intrinsic density m_i/(J phi_i), stored E0, P=E0,F, mu_i=E0,m_i, E0,phi/J+p_E, E0,d, E0,q. The active manuscript uses model=1 and separate constant Gc_A/Gc_B; the model=2 branch is historical. | Independent material quadrature probes; nonunit-J Python derivative checks; compiled full Jacobian. |
 | `FourPhaseRow1D`, row 0 | Definition v_S=u_t | u_t-v_S | Dynamic manufactured solution. |
 | Row 1 | `eq:ct-momentum`, conservative total-momentum sum | test[sum m_i a_i + J sum c_i v_i - sum m_i g]+test_X P. Conversion momentum is retained; sum c_i=0 removes the grad tau term, not sum c_i v_i. | All-row manufactured residual and Jacobian; finite-strain homogeneous reference. |
 | Rows 2,3 | `eq:ct-momentum` fluid rows | m_f[v_f,t+(v_f-v_S)v_f,X/J-g]+phi_f p_f,X+J R_f(v_f-v_S)-J c_f(tau_X/J-v_f). | Nonzero-relative-velocity manufactured fields and Jacobian. |
@@ -54,9 +54,8 @@ is the neutral potential `hat mu_xi`. `zeta` is the evaluated ratio
 `rho_B/(rho_A+rho_B)`, not a new manuscript field. `Delta_i` is the explicit
 parent offset `D_xi tau/Dt - |v_xi|^2/2`. `R_f` is the parent drag tensor
 `k_fS^{-1}`; reaction mobility `k` equals `K_(1)/theta` and code rate `r`
-equals `r_(1)`. The original code derivatives with respect to `zeta` are the
-chain-rule implementation of the manuscript derivatives with respect to the
-two partial solid densities. Code `Ks` is the reference volumetric tangent
+equals `r_(1)`. Code derivatives with respect to `zeta` vanish in active model=1.
+Their nonzero model=2 implementation belongs only to the historical branch. Code `Ks` is the reference volumetric tangent
 `bar rho_s0 (partial^2 psi_s / partial(log J)^2)|_0`, taken at fixed
 isochoric deformation. This retains its mass-specific normalization rather than
 identifying it with the parent transformed phase-stress modulus `K_s^star`.

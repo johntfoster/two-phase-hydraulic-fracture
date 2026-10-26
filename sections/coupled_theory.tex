@@ -68,22 +68,11 @@ partials are taken on the extended state
 $(\bar{\mathbf F}_s,a_s,\bar\rho_s)$ before imposing the identities.
 In particular, $a_s=J$ is not imposed.
 
-The common fracture law below depends on the existing phase masses through
-$\rho_B/(\rho_A+\rho_B)$, not on a new composition field. This ratio compares
-phases and is not the parent's within-phase component fraction. The only
-new kinematic quantities are the damage field and its gradients:
+The damage field has reference and spatial gradients
 \begin{equation}
  \mathbf q_d=\nabla_{\mathbf X}d,\qquad
- \nabla_{\mathbf x}d=\mathbf F^{-T}\mathbf q_d,
- \qquad \frac{\rho_B}{\rho_A+\rho_B}
- =\frac{J\rho_B}{J\rho_A+J\rho_B}.
+ \nabla_{\mathbf x}d=\mathbf F^{-T}\mathbf q_d.
  \label{eq:ct-state}
-\end{equation}
-The mass balances give the required composition rate directly:
-\begin{equation}
- \sder{\left(\frac{\rho_B}{\rho_A+\rho_B}\right)}
- =\frac{\rho_A\dot c_B-\rho_B\dot c_A}{(\rho_A+\rho_B)^2}.
- \label{eq:ct-composition-rate}
 \end{equation}
 The spatial damage gradient obeys
 \begin{equation}
@@ -93,7 +82,7 @@ The spatial damage gradient obeys
  \label{eq:ct-gradient-rate}
 \end{equation}
 
-\section{Constituent and common-solid fracture energies}
+\section{Separate solid-phase fracture energies}
 \label{sec:ct-energy}
 
 The parent mass-specific energy remains $\psi_\xi$. We denote its
@@ -101,8 +90,8 @@ damage-dependent bulk part by $\psi_s^{\rm d}$ and the crack energy per
 current solid-phase volume by $h_s$:
 \begin{equation}
  \begin{split}
- \psi_s&=\psi_s^{\rm d}(\mathbf F,\bar\rho_s,d,\rho_A,\rho_B)
-       +\frac{h_s(d,\nabla_{\mathbf x}d,\rho_A,\rho_B)}{\bar\rho_s},
+ \psi_s&=\psi_s^{\rm d}(\mathbf F,\bar\rho_s,d)
+       +\frac{h_s(d,\nabla_{\mathbf x}d)}{\bar\rho_s},
  \qquad \psi_f=\psi_f(\bar\rho_f),\\
  \sum_\xi\rho_\xi\psi_\xi+\phi\gamma
  &=\sum_s\rho_s\psi_s^{\rm d}+\sum_s\phi_sh_s
@@ -113,7 +102,7 @@ current solid-phase volume by $h_s$:
 \end{equation}
 Fracture storage is weighted by current phase volume, while the parent
 interfacial energy remains $\phi\gamma$. Mobile fluids have no brittle
-fracture energy in this branch. The parent definition
+fracture energy. The parent definition
 $\gamma_f=\partial(\phi\gamma)/\partial\phi_f$ gives
 \begin{equation}
  \sum_f\phi_f\gamma_f=\phi\gamma,\qquad
@@ -122,10 +111,11 @@ $\gamma_f=\partial(\phi\gamma)/\partial\phi_f$ gives
  \label{eq:ct-capillary-chain}
 \end{equation}
 
-\subsection{Model I: constituent contributions to one crack field}
+\subsection{Constituent contributions to one crack field}
 
-Each solid has its own degradation $g_s(d)$, toughness $G_{cs}$, and length
-$\ell_s$. The chosen degradation is normalized by $g_s(0)=1$. The following compressible constitutive choice is used for the
+Each solid $s\in\{A,B\}$ has its own degradation $g_s(d)$, toughness
+$G_{cs}$, and length $\ell_s$. The toughnesses $G_{cA}$ and $G_{cB}$ are
+separate material parameters, as are $\ell_A$ and $\ell_B$. The chosen degradation is normalized by $g_s(0)=1$. The following compressible constitutive choice is used for the
 verification example:
 \begin{equation}
  \begin{split}
@@ -141,7 +131,7 @@ verification example:
              +\frac{\ell_s}{2}|\nabla_{\mathbf x}d|^2\right),
  \qquad G_{cs}>0,\quad\ell_s>0.
  \end{split}
- \label{eq:ct-model-I}
+ \label{eq:ct-constituent-energy}
 \end{equation}
 Evaluation $|_0$ means the undeformed reference state,
 $\mathbf F=\mathbf I$, $\bar\rho_s=\bar\rho_{s0}$, $d=0$, and
@@ -155,55 +145,30 @@ modulus symbols or changing their mass-specific normalization.
 The parent grain bulk modulus evaluated at that state, $\grainmod{s}>0$,
 is the coefficient of the density energy. Its current tangent varies with
 intrinsic density in this example.
-The quadratic crack regularization is a constitutive choice. One shared $d$
-has one microforce balance containing both constituent forces. Independent
-$d_A,d_B$ instead have two balances and resistances; restricting their virtual
-work to $d_A=d_B$ sums the balances rather than imposing both separately.
-
-\subsection{Model II: composition-dependent common-solid fracture}
-
-Replace $g_s(d)$ in the same bulk energy by a common
-$g(d,\rho_A,\rho_B)$ and take
+The quadratic crack regularization is a constitutive choice. The total crack
+storage per current mixture volume is explicitly
 \begin{equation}
- h_A=h_B=h=G_c(\rho_A,\rho_B)
- \left(\frac{d^2}{2\ell(\rho_A,\rho_B)}
-       +\frac{\ell(\rho_A,\rho_B)}2|\nabla_{\mathbf x}d|^2\right).
- \label{eq:ct-model-II}
+ \phi_A G_{cA}\left(\frac{d^2}{2\ell_A}
+                   +\frac{\ell_A}{2}|\nabla_{\mathbf x}d|^2\right)
+ +\phi_B G_{cB}\left(\frac{d^2}{2\ell_B}
+                   +\frac{\ell_B}{2}|\nabla_{\mathbf x}d|^2\right).
+ \label{eq:ct-two-fracture-terms}
 \end{equation}
-The functions depend on $(\rho_A,\rho_B)$ only through
-$\rho_B/(\rho_A+\rho_B)$. Thus the common crack storage is
-$(\phi_A+\phi_B)h$. This is a phase-field constitutive extension of the
-parent energy. Neither its interpolation nor its degradation follows from
-summing the constituent powers alone.
-
-Derivatives with respect to a partial solid density below hold the other
-partial density and both intrinsic densities fixed before substituting
-$\rho_s=\phi_s\bar\rho_s$. The damage force and microstress are
+The two terms retain the distinct solid-phase volumes. One shared $d$ has
+one microforce balance containing both constituent contributions. The
+energetic damage force and microstress are
 \begin{equation}
- Y=\sum_s\rho_s\frac{\partial\psi_s^{\rm d}}{\partial d}
-      +\sum_s\phi_s\frac{\partial h_s}{\partial d},\qquad
- \boldsymbol\xi_d=\sum_s\phi_s
-          \frac{\partial h_s}{\partial(\nabla_{\mathbf x}d)}.
- \label{eq:ct-composition-force}
+ \begin{split}
+ Y&=\sum_{s\in\{A,B\}}\left(
+       \rho_s\frac{\partial\psi_s^{\rm d}}{\partial d}
+       +\phi_s\frac{G_{cs}}{\ell_s}d\right),\\
+ \boldsymbol\xi_d&=(\phi_A G_{cA}\ell_A+\phi_B G_{cB}\ell_B)
+                    \nabla_{\mathbf x}d.
+ \end{split}
+ \label{eq:ct-damage-force}
 \end{equation}
-For $t=A,B$, the composition derivatives of the crack energy are
-\begin{equation}
- \frac{\partial h_s}{\partial\rho_t}
- =\frac{\partial G_c}{\partial\rho_t}
-  \left(\frac{d^2}{2\ell}+\frac\ell2|\nabla_{\mathbf x}d|^2\right)
- +G_c\frac{\partial\ell}{\partial\rho_t}
-  \left(-\frac{d^2}{2\ell^2}+\frac12|\nabla_{\mathbf x}d|^2\right).
- \label{eq:ct-composition-chain}
-\end{equation}
-The bulk composition derivative is obtained by differentiating $g$ in
-\eqref{eq:ct-model-I}. All mixed tangents follow from these same functions.
-Since their composition dependence is degree zero,
-$\sum_t\rho_t\partial\psi_s^{\rm d}/\partial\rho_t=0$ and
-$\sum_t\rho_t\partial h_s/\partial\rho_t=0$. Their composition power is
-$\sum_t(\compforce{t})D_{\mathcal S}\rho_t/Dt$ and cannot be omitted when
-toughness or degradation evolves. Model I has zero composition derivatives.
-Plastic and stress-free maps are identity here. If those maps depend on the
-mass ratio, their derivatives at fixed total maps must also be included.
+The fracture parameters are constant for each phase; the phase fractions
+can evolve and vary spatially. Plastic and stress-free maps are identity.
 
 \section{Variational equations and compressible constitutive restrictions}
 \label{sec:ct-variation}
@@ -245,8 +210,8 @@ dissipative damage resistance, and $t_d$ the boundary microtraction conjugate
 to damage. The positive recipient-storage insertion term is retained. Temperature is
 fixed during coordinate variation; its caloric completion enters the first law.
 
-Insert the composition dependence into the specific energies before varying
-intrinsic density and fraction, and hold the transported weights fixed. The
+Vary intrinsic density and fraction in the specific energies while holding
+the transported weights fixed. The
 primitive multiplier relations are
 \begin{equation}
  \pi_\xi=\bar\rho_\xi\sum_\zeta\rho_\zeta
@@ -265,27 +230,24 @@ The resulting intrinsic pressures and neutral mass potentials are
 \begin{equation}
  \begin{aligned}
  \bar p_s&=\bar\rho_s^2
-       \left.\frac{\partial\psi_s^{\rm d}}{\partial\bar\rho_s}
-                                      \right|_{\rho_A,\rho_B}-h_s,
+       \frac{\partial\psi_s^{\rm d}}{\partial\bar\rho_s}-h_s,
  &\bar p_f&=\bar\rho_f^2\frac{\partial\psi_f}{\partial\bar\rho_f},\\
- \pi_s&=\phi_s\bar p_s+\rho_s\left(\compforce{s}\right),
+ \pi_s&=\phi_s\bar p_s,
  &\pi_f&=\phi_f\bar p_f,\\
  \hat\mu_\xi&=\psi_\xi+\frac{\pi_\xi}{\rho_\xi},
  &\hat\mu_f&=\psi_f+\frac{\bar p_f}{\bar\rho_f}.
  \end{aligned}
  \label{eq:ct-pressures-potentials}
 \end{equation}
-In the solid row the summation in parentheses runs over both solid energies;
-the differentiated density is the displayed phase $s$. Equivalently,
-$\hat\mu_s=\psi_s^{\rm d}+\bar\rho_s
-\partial\psi_s^{\rm d}/\partial\bar\rho_s
-+\sum_{t\in\mathcal S}(\rho_t\partial\psi_t^{\rm d}/\partial\rho_s
-+\phi_t\partial h_t/\partial\rho_s)$, with the same held-fixed variables.
-The potentials are mass derivatives of total bulk storage at fixed fractions,
-other phase masses, mechanical maps, damage and its spatial gradient.
-The neutral branch has $\mu_\xi=\hat\mu_\xi$ in the parent's notation.
-The explicit crack insertion cancels, while its density and composition
-chain terms remain. Fraction stationarity gives
+Thus $\hat\mu_s=\psi_s^{\rm d}+\bar\rho_s
+\partial\psi_s^{\rm d}/\partial\bar\rho_s$. The explicit crack contribution
+cancels between $h_s/\bar\rho_s$ and the pressure term
+$-h_s/\bar\rho_s$. The potentials are mass derivatives of total bulk storage
+at fixed fractions, other phase masses, mechanical maps, damage and its
+spatial gradient. The neutral branch has $\mu_\xi=\hat\mu_\xi$ in the
+parent's notation. Fracture still affects the equilibrated densities and
+fractions through $\bar p_s$.
+Fraction stationarity gives
 \begin{equation}
  \bar p_A=\bar p_B=\bar p_E,\qquad
  \bar p_f=\bar p_E+\gamma_f,\qquad
@@ -293,10 +255,6 @@ chain terms remain. Fraction stationarity gives
  \label{eq:ct-fraction-equilibrium}
 \end{equation}
 Thus $\bar p_E=\sum_fS_f\bar p_f-\gamma$.
-In Model II, $\pi_s/\phi_s$ includes the cross-phase derivative and is not
-$\bar p_s$. Those contributions cancel in the fraction condition, not in
-the mass potential.
-
 Insertion variation and the parent's transfer-work recovery give
 \begin{equation}
  \frac{|\mathbf v_\xi|^2}{2}+L_\xi-\pder\xi\tau
@@ -440,19 +398,13 @@ Before fraction equilibrium is imposed, differentiation gives
  ={}&\sum_s\boldsymbol\sigma_s':\nabla_{\mathbf x}\mathbf v_{\mathcal S}
  +\sum_s\frac{\phi_s\bar p_s}{\bar\rho_s}\sder{\bar\rho_s}
  +\sum_f\frac{\phi_f\bar p_f}{\bar\rho_f}\pder f{\bar\rho_f}\\
- &+\sum_{t\in\mathcal S}\left(\compforce{t}\right)\sder{\rho_t}
- +Y\dot d+\boldsymbol\xi_d\cdot\nabla_{\mathbf x}\dot d
+ &+Y\dot d+\boldsymbol\xi_d\cdot\nabla_{\mathbf x}\dot d
  +\sum_\xi\psi_\xi\dot c_\xi
  +\sum_f\gamma_f\sder{\phi_f}
  +\phi\gamma\nabla_{\mathbf x}\cdot\mathbf v_{\mathcal S}.
  \end{split}
  \label{eq:ct-raw-rate}
 \end{equation}
-The composition rate expands as
-$D_{\mathcal S}\rho_t/Dt=\phi_tD_{\mathcal S}\bar\rho_t/Dt+
-\bar\rho_tD_{\mathcal S}\phi_t/Dt$. This gives the primitive coefficients
-in \eqref{eq:ct-primitive-variation} without suppressing reaction power.
-
 Use the parent caloric quantities
 $e_\xi=\psi_\xi+\theta\mathfrak s_\xi$ and
 $u_\gamma=\gamma+\theta\mathfrak s_\gamma$.
@@ -634,7 +586,7 @@ Reaction mobility is restricted to the positive-phase domain. The recovery
 \eqref{eq:ct-insertion} retains the kinetic terms in the parent reaction coefficient.
 The numerical mobility used below is $K_{(m)}/\theta$.
 
-The energy \eqref{eq:ct-model-I} satisfies the scalar-distension restriction
+The energy \eqref{eq:ct-constituent-energy} satisfies the scalar-distension restriction
 and gives
 \begin{equation}
  \begin{split}
@@ -647,7 +599,7 @@ and gives
  \end{split}
  \label{eq:ct-compatible-family}
 \end{equation}
-For Model II replace $g_s$ by $g(d,\rho_A,\rho_B)$. Positive moduli and
+Positive moduli and
 $g_s\geq\kappa_s>0$ retain finite grain compression and nonnegative bulk
 energy. This family degrades compression as well as tension; a tensile-only
 split needs a separate choice. Local admissibility does not establish global
@@ -671,21 +623,10 @@ $K_f=\bar\rho_f\,\partial\bar p_f/\partial\bar\rho_f
 The nondimensional capillary closure is
 $\gamma=0.3+0.8S_gS_w$, so
 $\gamma_g=0.3+0.8S_w^2$ and $\gamma_w=0.3+0.8S_g^2$.
-The degradation is $g=\kappa+(1-\kappa)(1-d)^2$.
-Model I takes $(\kappa_A,\kappa_B)=(0.015,0.025)$,
+The degradation is $g_s=\kappa_s+(1-\kappa_s)(1-d)^2$, with
+$(\kappa_A,\kappa_B)=(0.015,0.025)$,
 $(G_{cA},G_{cB})=(0.7,1.1)$ and $(\ell_A,\ell_B)=(0.18,0.27)$.
-Model II takes
-\begin{equation}
- \begin{split}
- \kappa&=0.02+0.01\frac{\rho_B}{\rho_A+\rho_B},\qquad
- \ell=0.18+0.09\frac{\rho_B}{\rho_A+\rho_B},\\
- G_c&=0.7+0.55\frac{\rho_B}{\rho_A+\rho_B}
-            -0.15\left(\frac{\rho_B}{\rho_A+\rho_B}\right)^2.
- \end{split}
- \label{eq:ct-verification-laws}
-\end{equation}
-Every composition derivative is retained. These are constitutive examples,
-not interpolations derived from thermodynamics.
+These are illustrative constituent parameters, not calibrated material data.
 
 The fluid momentum can also be written directly in relative velocity:
 \begin{equation}
@@ -829,8 +770,8 @@ Damage, transfer potential and kinematics have weak residuals
  \label{eq:ct-kinematic-weak}
 \end{align}
 The damage equation uses the normal-cone inclusion or an equivalent
-variational inequality. Its divergence contains gradients of fractions,
-toughness, length and deformation metric; it is generally not a constant
+variational inequality. Its divergence contains gradients of phase fractions
+and of the deformation metric; it is generally not a constant
 Laplacian.
 
 Under closed material boundaries, zero microtraction, no external mechanical
@@ -851,8 +792,8 @@ Mechanical and microtraction work are restored for loaded boundaries.
 
 For $d=0$ and $\mathbf q_d=0$, fracture storage vanishes and the compatible
 compressible elastic specialization is recovered with the stated capillary
-corrections. Equal constituent laws make Models I and II identical. A constant
-solid mass ratio removes the composition power. With $\phi\gamma=0$ as a
+corrections. If both constituents have equal degradation, toughness, and
+regularization length, their crack storage reduces to $(\phi_A+\phi_B)h_A$. With $\phi\gamma=0$ as a
 constitutive choice, capillary forces vanish. At bounded pressure and crack
 energy, $\grainmod{s}\to\infty$ gives $\bar\rho_s\to\bar\rho_{s0}$ and
 $a_s\to J$; the finite-compressibility theory does not use that limit.
@@ -867,7 +808,7 @@ Using the parent's intrinsic specific volume $\bar v_s=1/\bar\rho_s$,
    \frac{\nabla_{\mathbf x}d\otimes
                    \partial h_s/\partial(\nabla_{\mathbf x}d)}
         {\bar p_E+\grainmod{s}+h_s}
- \quad\text{at fixed }\bar p_E,d,\frac{\rho_B}{\rho_A+\rho_B},\mathbf q_d.
+ \quad\text{at fixed }\bar p_E,d,\mathbf q_d.
  \label{eq:ct-tensor-pressure-path}
 \end{equation}
 A scalar Biot coefficient cannot alone represent this metric chain. The

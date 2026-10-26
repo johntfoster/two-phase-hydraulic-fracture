@@ -14,10 +14,10 @@ Reaction changes the amount, intrinsic volume, and mechanical response of a
 load-bearing solid mixture. A fracture model for this setting must account for
 the energy carried by conversion as well as the energy of a diffuse crack.
 We specialize a multicomponent reacting-mixture formulation to two compressible
-solids sharing a skeleton motion and two compressible mobile fluids. One
-construction assigns constituent-specific degradation and fracture energies to
-a common damage field. A second uses a common solid energy whose degradation,
-toughness, and regularization length depend on evolving solid composition.
+solids sharing a skeleton motion and two compressible mobile fluids. Each
+solid has its own degradation function and fracture toughness, while both
+contribute to one common damage field. Their crack energies are weighted by
+their respective current phase volumes.
 The derivation retains phase-volume weighting, the spatial crack-gradient
 metric, and the corresponding pressure, stress, and conversion derivatives.
 Hamilton--d'Alembert stationarity and the isothermal entropy inequality supply

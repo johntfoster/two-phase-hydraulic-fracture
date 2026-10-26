@@ -82,3 +82,13 @@ The verified PDE implementation is 1D; no calibrated multidimensional cracking
 claim is made. Other research goals are unchanged.
 
 Continuation 6c5172e3-0031-4889-a35a-e338cec9a6dc is disabled; enabled=false was independently queried after retirement.
+
+## Subsequent scope simplification — 26 October 2026
+
+Telegram 7685 narrows subsequent manuscript work to separate solid A and B
+fracture energies with G_cA and G_cB and one shared damage field. Gas and water
+remain separate mobile phases. This supersedes the two-model scope for the
+current manuscript; the original completed goal, its review snapshots and its
+numerical records remain historical and unchanged. The follow-up revision has
+its own review/delivery record under reviews/separate-solids-20261026-* and does
+not reactivate the completed continuation job.

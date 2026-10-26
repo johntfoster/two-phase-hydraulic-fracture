@@ -5,11 +5,14 @@ by specializing the author's multicomponent reactive-flow formulation. The
 reactant and product share a load-bearing skeleton; gas and water retain their
 own compressible storage and transport. Damage is an internal variable.
 
-The two models resolve constituent degradation and toughness separately, or use
-one composition-dependent solid degradation and fracture energy. Both must have
-explicit variational, thermodynamic and finite-element derivations. Conservation,
-reference-density conventions, reaction/composition derivatives, irreversibility
-and limiting cases control the verification program.
+The active formulation resolves solid A and B degradation and fracture
+energies separately, with distinct toughnesses G_cA and G_cB contributing to
+one shared damage field. The constituent fracture parameters are fixed;
+reaction changes their phase-volume weights. Variational, thermodynamic,
+and finite-element derivations retain conservation, reference-density
+conventions, reaction powers, irreversibility, and limiting cases.
+The previous common-solid composition-dependent alternative is historical
+and is outside the current manuscript scope (Telegram 7685, 2026-10-26).
 
 The immediate track is source preservation and theory. Implementation, verification
 and independent review follow the equation-level specialization contract. The

@@ -1,0 +1,3 @@
+# Round 3 disposition
+
+All three substantive reports read, including the full exposition census. All end in exact ACCEPT on this same snapshot. No required revisions are requested. Optional exposition E1 suggests identifying the sampled fraction as solid B within the solids. Retained current wording: the paragraph refers to derivative-test states, not a new constitutive variable, and the exact state definition is explicit in the shipped checker. This clarification is useful but is not needed for mathematical or numerical correctness. No new wording is introduced in this bounded simplification. Positive checks are retained without changes. Three subsequent Foster editorial cycles leave every payload byte-identical.

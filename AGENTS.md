@@ -17,9 +17,12 @@ scientific authority. Preserve its hashes, source layout, results and licenses.
 The authorized system is four intrinsically compressible single-component
 phases: reactant A, product B, gas g and water w. A and B share the solid motion.
 A damage phase field is an internal variable, not a fifth mass-bearing phase.
-Derive both constituent-specific fracture/degradation and a composition-
-dependent common-solid fracture/degradation model from the parent, including
-Hamilton--d'Alembert and Coleman--Noll arguments and all chain-rule terms.
+Current scope (John, Telegram 7685, 2026-10-26): retain only separate
+solid-phase A and B degradation and fracture-energy contributions, with
+G_cA and G_cB and one shared crack field. Remove the composition-dependent
+common-solid alternative from the manuscript. Preserve historical evidence
+and code branches; identify the constituent branch as the active formulation.
+Derive Hamilton--d'Alembert and Coleman--Noll arguments for this formulation.
 Do not transplant the old incompressibility identity or infer a mixing law
 solely by analogy with plasticity. Preserve parent notation, energy and
 transfer-work conventions. New damage notation is allowed where necessary.
