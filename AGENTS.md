@@ -1,0 +1,61 @@
+# Four-phase compressible fracture
+
+Read GOAL.md, VISION.md, author_style_profile.md, agent-profile.json and
+.agent/shared/AGENTS.shared.md. This independent repository owns the new work.
+Use tools/agentctl route to select applicable shared skills. The shared core is
+an exact-pinned submodule. Preserve all source repositories unchanged.
+
+## Scientific authority
+
+The controlling theory is the exact multicomponent source snapshot under
+references/parent-theory, identified by provenance/parent-theory.json. Read its
+main.tex and defs.tex and follow all includes before deriving anything. Its
+AGENTS.md is preserved as source documentation, not an instruction to edit it.
+Talha's imported legacy/talha is immutable historical evidence, not the new
+scientific authority. Preserve its hashes, source layout, results and licenses.
+
+The authorized system is four intrinsically compressible single-component
+phases: reactant A, product B, gas g and water w. A and B share the solid motion.
+A damage phase field is an internal variable, not a fifth mass-bearing phase.
+Derive both constituent-specific fracture/degradation and a composition-
+dependent common-solid fracture/degradation model from the parent, including
+Hamilton--d'Alembert and Coleman--Noll arguments and all chain-rule terms.
+Do not transplant the old incompressibility identity or infer a mixing law
+solely by analogy with plasticity. Preserve parent notation, energy and
+transfer-work conventions. New damage notation is allowed where necessary.
+
+## Work structure
+
+main.tex, defs.tex, sections/, all.bib: new manuscript authority.
+moose_app/: active implementation, only after equation traceability is established.
+validation/: analytic checks, verification matrix, independent reference solutions.
+agent_workflows/: project-specific runbooks and input recipes, not duplicated shared skills.
+references/pdfs/: original reference PDFs; references/notes/: durable source notes.
+provenance/: source revisions, byte manifests and migration map.
+legacy/talha/: exact original tree; do not change or silently relicense it.
+reviews/: immutable snapshots, independent reports and disposition matrices.
+.agent-runtime/: ignored coordination/checkpoints and transient outputs.
+
+## Review and execution
+
+Follow the independent-peer-review-cycle and source-specialization audit supplied
+in this session, together with .agent/shared/skills/manuscript-acceptance-cycle.
+Keep every old snapshot immutable; never delete or rewrite it. Require three
+independent exact ACCEPT verdicts on one scientific snapshot, three Foster
+editorial cycles, and fresh final three-reviewer acceptance. A positive vote
+cannot override a demonstrated correctness defect. These are simulated AI reviews.
+
+Build with latexmk -lualatex -outdir=build main.tex using the shared
+latex-workshop-recompile skill. Inspect rendered pages. Use numbered and labeled
+displays, automatic delimiters, locally defined notation and source-grounded
+citations. Keep generated outputs in build/. Every implementation object must
+trace to a new manuscript equation and have proportionate verification evidence.
+Archived upstream runs do not verify new equations.
+
+Keep one writer per file scope. Read .agent-runtime/goal-checkpoint.json and
+reconcile native child ownership and process state before resuming; no duplicate
+writers or reviewer rounds. A saved checkpoint is not an active continuation.
+Use the six-section process-log commit convention enforced by the shared hooks.
+Current authorization includes new manuscript and implementation work here.
+Do not publish private source PDFs, private code or the new repository without
+separate publication authorization. Stage the companion site locally meanwhile.
