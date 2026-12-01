@@ -1,0 +1,164 @@
+% SPDX-License-Identifier: CC-BY-4.0
+\documentclass[10pt]{article}
+\usepackage[margin=0.8in]{geometry}
+\usepackage{amsmath,amssymb,mathrsfs,microtype}
+\usepackage[colorlinks=true,urlcolor=blue]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\newcommand{\vS}{\mathbf v_S}
+\newcommand{\diver}{\operatorname{div}}
+\newcommand{\dd}{\,\mathrm d}
+\begin{document}
+\begin{center}
+{\Large Parent energy accounting: variation conventions}\\[5pt]
+{\small Revised for author review, 24 November 2026; supersedes the 26 October note}
+\end{center}
+
+This note distinguishes a capillary-domain variation question from the
+fluid-density work discrepancy. Section 1 replaces the earlier unconditional
+claim of a missing capillary traction and power. It establishes the equivalent
+variation identities, not a completed correction to the parent's boundary-value
+problem. The neutral, isothermal, equilibrium-capillary specialization is retained.
+
+Write $r_i=\bar\rho_i$ for intrinsic density, $\rho_i=\phi_i r_i$ for partial
+density, and $\mathbf u_f=\mathbf v_f-\vS$ for a fluid's velocity relative to
+the skeleton. Define
+\begin{equation}
+ D_S=\partial_t+\vS\cdot\nabla,\qquad
+ D_f=D_S+\mathbf u_f\cdot\nabla,\qquad f\in\{g,w\}.
+ \label{eq:rates}
+\end{equation}
+
+\section*{1. Pullback and spatial variation give the same result}
+
+Let $Q=\phi\gamma(S_g,S_w)$ be capillary Helmholtz energy per current mixture
+volume. Consider a family of domains $V_\epsilon=\chi_{S,\epsilon}(V_0)$,
+with virtual displacement $\mathbf w_S$ and Jacobian $J_{S,\epsilon}$.
+Pulling back to the fixed domain $V_0$ gives
+\begin{equation}
+ U_{\gamma,\epsilon}=\int_{V_0}J_{S,\epsilon}\widehat Q_\epsilon\dd V_0,
+ \qquad \widehat Q_\epsilon=Q_\epsilon\circ\chi_{S,\epsilon}.
+ \label{eq:energy}
+\end{equation}
+Write $\delta_S Q$ for the variation of this pulled-back field, pushed forward,
+and $\delta_E Q$ for the variation at fixed spatial position. Then
+\begin{equation}
+ \delta J_S=J_S\diver\mathbf w_S,\qquad
+ \delta_S Q=\delta_E Q+\mathbf w_S\cdot\nabla Q,
+ \label{eq:variations}
+\end{equation}
+and variation of both factors in Eq.~\eqref{eq:energy} yields
+\begin{equation}
+ \begin{aligned}
+ \delta U_\gamma
+ &=\int_V\left(\delta_S Q+Q\diver\mathbf w_S\right)\dd v\\
+ &=\int_V\delta_E Q\dd v
+   +\int_{\partial V}Q\mathbf w_S\cdot\mathbf n\dd a.
+ \end{aligned}
+ \label{eq:variation}
+\end{equation}
+Thus the pullback calculation and spatial transport law are identical.
+The last integral is already contained in the first line; it is not an
+additional term to append to a complete material variation.
+
+For the retained $Q(\{\phi_f\})$, with no other varying arguments, define
+$\gamma_f=\partial Q/\partial\phi_f$. The phase-carried field variation obeys
+\begin{equation}
+ \delta_E Q=\sum_f\gamma_f\delta_E\phi_f
+ =\sum_f\gamma_f\left(\delta_f\phi_f-
+          \mathbf w_f\cdot\nabla\phi_f\right).
+ \label{eq:field}
+\end{equation}
+This is the volume integrand in the original note's Eq.~(3). The parent's
+\path{eq:transported_volume_fraction_variation} explicitly gives this
+fixed-point field identity, and \path{eq:deltaU_fg} collects its integral.
+The field transport term is distinct from variation of the volume measure.
+
+\textbf{What follows, and what does not.}
+For a fixed spatial integration region, $\delta U_\gamma=\int_V\delta_EQ\dd v$.
+For a virtually moving skeleton region, Eq.~\eqref{eq:variation} applies;
+its boundary term vanishes if $\mathbf w_S\cdot\mathbf n=0$.
+A pullback of a fixed spatial region has a varying reference preimage:
+one cannot also hold that preimage fixed and interpret the result as the
+same variation. Consequently, a missing term is established only after the
+parent's domain convention and admissible boundary variations are identified
+and the complete virtual-work balance is assembled. The isolated calculation
+does \emph{not} establish an extra aggregate traction $Q\mathbf n$.
+
+Likewise, for a physically skeleton-following region,
+$\mathrm d\int_{V(t)}Q\dd v/\mathrm dt
+=\int_{V(t)}(D_SQ+Q\diver\vS)\dd v$.
+This transport identity alone does not prescribe an additional reversible
+power. Storage, fluxes and boundary work must first be expressed in one
+consistent balance. The earlier unconditional traction/storage/power
+prescription is therefore withdrawn pending that comparison.
+
+\newpage
+\section*{2. Follow the fluid in its intrinsic-density work}
+
+For a pure fluid at fixed temperature, the retained constitutive relation is
+$p_f=r_f^2\partial\psi_f/\partial r_f$, where $\psi_f$ is specific
+Helmholtz energy. Its phase-following free-energy rate therefore contains
+\begin{equation}
+ \rho_fD_f\psi_f=\frac{\phi_fp_f}{r_f}D_fr_f.
+ \label{eq:fluid-chain}
+\end{equation}
+The parent's printed thermal balance instead uses the skeleton-following
+density rate in its pressure work. The correction is
+\begin{equation}
+ \boxed{\displaystyle
+ \sum_f\frac{\phi_fp_f}{r_f}D_Sr_f
+ \ \longrightarrow\
+ \sum_f\frac{\phi_fp_f}{r_f}D_fr_f .}
+ \label{eq:density-work}
+\end{equation}
+Using Eq.~\eqref{eq:rates}, the power missing from the printed right-hand
+side is precisely
+\begin{equation}
+ \boxed{\displaystyle
+ \Delta\mathcal P_\rho
+ =\sum_f\frac{\phi_fp_f}{r_f}\mathbf u_f\cdot\nabla r_f
+ =\sum_f\phi_fp_f\mathbf u_f\cdot\nabla\log r_f .}
+ \label{eq:missing}
+\end{equation}
+It accounts for a fluid moving through a spatially varying intrinsic-density
+field. If the original work term is retained, subtraction of the actual
+free-energy rate gives the uncancelled reversible contribution
+\begin{equation}
+ \sum_f\left(\frac{\phi_fp_f}{r_f}D_Sr_f-\rho_fD_f\psi_f\right)
+ =-\Delta\mathcal P_\rho.
+ \label{eq:residual}
+\end{equation}
+Rewriting the free-energy rate in another observer's coordinates does not
+remove this residual; the pressure-work rate must be transformed consistently.
+The extra term is not a new empirical force or a new dissipation mechanism.
+It vanishes if the fluids have no relative motion, or if their intrinsic
+densities are spatially uniform; more generally it vanishes when the
+relative velocities are tangent to the intrinsic-density contours.
+
+\textbf{The change is selective.} Fraction work remains skeleton-following,
+$\sum_i(\pi_i/\phi_i+\lambda)D_S\phi_i$, where $\pi_i$ is the phase
+material-constraint multiplier and $\lambda$ the saturation multiplier.
+For a pure fluid $\pi_f=\phi_fp_f$. Solid density rates are unchanged because
+the solids share the skeleton motion. Replacing every skeleton rate by a
+phase rate would therefore be a different, incorrect modification.
+
+\paragraph{Scope and source locations.}
+Section 2 retains the previous pure-fluid, fixed-temperature density-work
+argument; this revision does not extend it to general multicomponent fluids.
+Section 1 is a corrected statement of what the variation calculation establishes,
+not a certification of either manuscript's complete boundary accounting.
+Neither the parent nor the fracture manuscript has been edited.
+
+{\small\raggedright
+\textbf{Parent source:} compositional manuscript revision
+\texttt{b0610a4f520d}. In \path{sections/virtual_power_derivation.tex},
+see \path{eq:interfacial_internal_energy},
+\path{eq:transported_volume_fraction_variation}, \path{eq:deltaU_fg},
+and the natural-traction derivation. In
+\path{sections/multicomponent_solids.tex}, see
+\path{eq:MC_energy_balance}, \path{eq:MC_skeleton_rate_convention}, and
+\path{eq:MC_collected_observer_correction_reassembly}. The earlier note's
+references to fracture Eqs.~(24)--(25) and (29)--(32) identify historical
+implementations of the proposed corrections, not independent proof of them.\par}
+\end{document}

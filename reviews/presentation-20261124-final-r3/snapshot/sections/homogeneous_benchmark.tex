@@ -1,0 +1,59 @@
+\section{Homogeneous benchmark for the separable energy}
+\label{sec:ct-box-specification}
+
+The fixed-deformation calculation in Section~\ref{sec:verification}
+isolates the coupling between reaction and damage.
+We hold a homogeneous plane-strain deformation
+\(\mathbf F=\operatorname{diag}(1.35,1,1)\) fixed on the boundary and set all
+phase velocities to zero. The transfer potential is constant. These fields
+solve the momentum and transfer-potential equations for the homogeneous test: their spatial
+gradients and accelerations vanish. Reaction and uniform damage remain active.
+The fixed boundary performs no work, and the isothermal bath removes the
+dissipated heat.
+
+The following nondimensional parameters define an illustrative test rather
+than fitted material properties. In phase order A, B, g, w, the intrinsic reference densities
+are \((2,3,0.8,1.2)\) and reference grain/fluid moduli are \((10,12,4,8)\). The two reference shear
+tangents $\shearmod$ are \((1.4,0.9)\), and the reference volumetric
+energy tangents $\bulkmod$ are \((2.6,1.8)\).
+The initial fractions are \((0.3,0.25,0.2,0.25)\), the equivalent pressure is
+\(0.2\), and the crack phase field is zero. Initial masses are calculated from the
+constitutive pressure relations and these fractions, rather than prescribing
+incompatible mass and pressure data.
+
+The residual degradation parameters are $(\kappa_A,\kappa_B)=(0.015,0.025)$,
+toughnesses are $(G_{cA},G_{cB})=(0.7,1.1)$, and regularization lengths are
+$(\ell_A,\ell_B)=(0.18,0.27)$. The constitutive functions are
+\begin{equation}
+ g_s=\kappa_s+(1-\kappa_s)(1-\alpha)^2,\qquad
+ \phi\gamma=0.3\phi+0.8\frac{\phi_g\phi_w}{\phi}.
+ \label{eq:verification-degradation-capillary}
+\end{equation}
+The interfacial energy is the parent's $\phi\gamma$ per current mixture volume.
+
+For the single reaction, take
+$(\nu_{A(1)},\nu_{B(1)},\nu_{g(1)},\nu_{w(1)})=(-1,0.8,0,0.2)$,
+$K_{(1)}/\theta=0.08$, and reference-volume phase-field viscosity
+$\eta_{\alpha0}=0.6$. Reaction extent is the time integral of the parent's
+$r_{(1)}$, so the reduced equations need no additional composition variable:
+\begin{align}
+ (J\rho_\xi)(t)&=(J\rho_\xi)(0)
+       +J\nu_{\xi(1)}\int_0^t r_{(1)}(t')\,dt',&
+ r_{(1)}&=-\frac{K_{(1)}}{\theta}\sum_\xi\nu_{\xi(1)}\hat\mu_\xi,
+ \label{eq:verification-box-reaction}\\
+ \dot \alpha&=\max\left(0,-\frac1{\eta_{\alpha0}}
+                  \frac{\partial[\refenergy]}{\partial \alpha}\right),&
+ \sum_\xi\phi_\xi&=1.
+ \label{eq:verification-box-damage}
+\end{align}
+Pressure and fractions satisfy the algebraic restrictions at every evaluation.
+The phase field remains below its upper bound. The kinetic transfer offsets vanish
+because all phase velocities are zero; they have not been deleted from a
+moving reacting system. The homogeneous energy identity is
+\begin{equation}
+ \frac{d}{dt}\left[\refenergy\right]
+ =-\frac{JK_{(1)}}{\theta}
+       \left(\sum_\xi\nu_{\xi(1)}\hat\mu_\xi\right)^2
+       -\eta_{\alpha0}\dot \alpha^2.
+ \label{eq:verification-box-energy}
+\end{equation}

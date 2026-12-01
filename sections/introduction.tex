@@ -1,41 +1,46 @@
 \section{Introduction}
-Chemical conversion within a porous solid redistributes mass between
-load-bearing constituents and pore fluids. When the constituents have distinct
-intrinsic volumes, the same conversion changes both pore space and mechanical
-stress. Crack formation adds a spatially distributed energy whose coefficient
-can evolve as the solid composition changes. A coupled theory must therefore
-distinguish intrinsic compression, pore-volume accommodation, conversion, and
-damage.
 
-Reacting-mixture theory supplies phase-attached material measures and
-variational balances for these processes
-\cite{drumheller1980thermomechanical,drumheller2000}. Finite-deformation
-poromechanics additionally distinguishes derivatives at fixed intrinsic density
-from those at fixed pressure \cite{foster2025}. Variational fracture describes
-crack growth through stored and fracture energies \cite{bourdin2008}, and
-finite-deformation phase-field formulations organize the associated mechanical
-and internal-variable power \cite{borden2016}.
+A reaction can change the volume of a porous solid even when the total mass
+is conserved. As one mineral is consumed and another forms, the change in
+mineral volume must be accommodated by deformation, a change in pore
+volume, or both. If a crack grows during this process, the solids exposed
+to the crack can also change. The energy of a given crack can therefore
+change during reaction even when the toughness of each mineral is constant.
 
-We specialize the multicomponent porous-media formulation
-\cite{parent2026}. We retain its current mass-weighted storage, recipient-phase
-insertion work, phase-reference constraints, and transfer potential. The
-specialization has four single-component phases: reactant solid A, product
-solid B, gas g, and water w. The solids share a motion but retain separate
-intrinsic densities and mass balances. The damage field is attached to that
-motion and carries no mass.
+We develop a finite-deformation formulation for this coupling in a porous
+medium with a solid reactant $A$, a solid product $B$, gas $g$, and water
+$w$. The two solids share a skeleton motion and a crack phase field. Each
+solid has its own intrinsic density, degradation function, and fracture
+toughness. The crack energy of each solid is weighted by the volume it
+occupies. This choice makes that energy enter the intrinsic pressure as
+well as the crack driving force. Deformation of the spatial crack gradient
+also contributes to the mixture stress. These forces are derivatives of
+the same stored energy.
 
-We assign separate degradation functions and fracture toughnesses to solid
-phases A and B. Each phase contributes its own crack energy to the common
-damage field. Reaction changes these contributions through the evolving phase
-volumes, while the constituent fracture parameters remain fixed material data.
-We derive the resulting mechanical, conversion, and damage balances from the
-same stored energy.
+We use the phase-attached mass measures, recipient-phase insertion work,
+and transfer potential of the multicomponent porous-media formulation
+\cite{parent2026}, which builds on variational reacting-mixture theory
+\cite{drumheller1980thermomechanical,drumheller2000}. The distinction between
+deformation derivatives at fixed intrinsic density and at fixed pressure
+is central to finite-deformation poromechanics \cite{foster2025}. Here it
+allows us to use logarithmic distension and mineral compression for both
+solids and recover the nonlinear Biot tangent of \cite{fosterBiotCoupling}
+in the intact solid--water limit. The crack contribution follows the
+stored-energy approach to variational fracture \cite{bourdin2008} and
+the finite-deformation treatment of internal-variable power
+\cite{borden2016}.
 
-The analysis uses neutral, isothermal elasticity, scalar distension, and
-equilibrium capillarity. It retains fluid relative velocities and reaction
-insertion momentum. The derivation also makes the skeleton-domain transport of
-capillary energy explicit and uses phase-following intrinsic-density work in
-the fluid energy balance. These changes to the printed parent balance are
-identified where they enter the equations. Their scope is a closed material
-boundary with a specified mechanical and damage loading; arbitrary open
-reservoir variations are outside that boundary-value setting.
+We establish the mass measures and stored energy before deriving pressure
+equilibrium, momentum, and irreversible crack evolution. The derivation
+uses Hamilton--d'Alembert stationarity and the isothermal entropy
+inequality. On the closed material region considered here, capillary
+energy follows the moving skeleton boundary, while intrinsic density work
+follows the trajectory of each fluid. We then obtain the pressure tangent
+and examine flow in the damaged region. Following the Brinkman-type
+description of Wilson and Landis \cite{wilson2016hydraulic}, a rate
+potential combines matrix drag with fluid shear. We choose the remaining
+degradable shear stiffness to weight the drag, and the lost fraction to
+weight the viscous term. Local checks and numerical benchmarks establish
+the scope of the constitutive and discretization results. The appendices
+give the detailed variation, thermodynamic collection, reference weak
+forms, and homogeneous benchmark specification.

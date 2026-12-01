@@ -7,6 +7,11 @@ Native /goal ID: unavailable; OpenClaw Codex runtime does not support native
 Goal start/resume. This document is a durable research charter, not native Goal
 state. The completed scheduled continuation is disabled; its receipt is recorded in the runtime checkpoint.
 
+For new work, use the active scope in [VISION.md](VISION.md) and
+[AGENTS.md](AGENTS.md), and start from the
+[context routing guide](agent_workflows/context-routing.md). The two-model scope
+and checklist below record the original completed objective.
+
 ## Scope
 
 Create a clean independent project under reactive_transport. Preserve all Talha

@@ -1,0 +1,233 @@
+\section{Verification and implementation scope}
+\label{sec:verification}
+The verification program separates constitutive derivative checks, balance-law
+checks, compiled residual verification, and numerical convergence. Each result
+is tied to its source, input, and recorded output in the accompanying
+\texttt{validation} directory. Historical computations in the imported
+application are preserved as source material and are not verification of the
+present equations.
+
+The crack-flow extension in Section~\ref{sec:ct-crack-flow} has local
+virtual-work and power identities and the single-fluid channel reduction
+\eqref{eq:ct-flow-plate-limit}. Spatial discretization of the viscous terms
+and diffuse crack transmissivity require separate numerical verification.
+
+\subsection{Constitutive checks of the logarithmic coupling}
+We compare the analytic derivatives of the solid referential energy with
+centered differences at nonunit $J$, nonzero shear, and a nonuniform phase
+field. The checks cover both solids and vary the deformation, reference
+mass, phase fraction, phase field, and reference phase-field gradient.
+A second check solves the two mineral equations at prescribed pressure
+and differentiates the reversible mixture stress numerically at fixed
+deformation and reference masses. It recovers the tensor pressure tangent
+\eqref{eq:ct-biot-pressure-tangent} under suction, at zero pressure, and
+under positive pressure.
+
+In the intact one-solid limit, the same calculation recovers the source
+manuscript's mineral equation and nonlinear Biot tangent at finite
+compression and extension. The zero-pressure reference calculation also
+recovers $B_0$ from \eqref{eq:ct-biot-source-limit}. These are local
+constitutive checks. They can be reproduced with
+\texttt{validation/check\_matched\_biot.py}.
+
+\subsection{Reference calculations for the separable energy}
+\label{sec:ct-archived-verification}
+The following numerical calculations use the separable solid energy and
+drag-only flow. They record verification of that constitutive example.
+The coupled logarithmic mineral law requires its own implementation and
+spatial verification.
+
+The separable constituent energy was differentiated independently by
+analytic formulas and centered differences of the scalar energy. The test
+states use three nonunit-Jacobian, nondiagonal deformations, solid mass
+fractions \(0.12,0.43,0.81\), and nonzero crack gradients. All deformation,
+mass, independent phase-fraction, damage, and reference-gradient derivatives
+are checked. The independent action-coordinate calculation holds transported
+weights fixed; its derivatives are compared with the common-reference
+calculation through the stated mass constraints.
+
+The separable formulation passed 119 applicable checks: 82 constituent-energy
+checks and 37 shared admissibility and damage-bound checks. Its largest scaled derivative error is
+\(5.57\times10^{-10}\), below the finite-difference tolerance
+\(3\times10^{-7}\) with relative perturbation \(2\times10^{-6}\).
+Additional checks cover frame indifference, scalar-distension compatibility,
+the tensor pressure-path correction, and a local energy-rate identity with
+nonzero relative flow, conversion, deformation, and damage. The latter uses
+states satisfying the actual pressure and fraction restrictions. It retains
+the reversible phase-fraction interaction power and kinetic conversion offsets.
+These checks establish local constitutive and power consistency at the tested
+states; they do not establish existence, stability, or convergence of a spatial
+boundary-value problem.
+
+\subsubsection{Homogeneous coupled reference problem}
+We hold a homogeneous plane-strain deformation
+\(\mathbf F=\operatorname{diag}(1.35,1,1)\) fixed on the boundary and set all
+phase velocities to zero. The transfer potential is constant. These fields
+solve the momentum and transfer-potential equations for the homogeneous test: their spatial
+gradients and accelerations vanish. Reaction and uniform damage remain active.
+The fixed boundary performs no work, and the isothermal bath removes the
+dissipated heat.
+
+The following nondimensional parameters define an illustrative test rather
+than fitted material properties. In phase order A, B, g, w, the intrinsic reference densities
+are \((2,3,0.8,1.2)\) and reference grain/fluid moduli are \((10,12,4,8)\). The two reference shear
+tangents $\shearmod$ are \((1.4,0.9)\), and the reference volumetric
+energy tangents $\bulkmod$ are \((2.6,1.8)\).
+The initial fractions are \((0.3,0.25,0.2,0.25)\), the equivalent pressure is
+\(0.2\), and the crack phase field is zero. Initial masses are calculated from the
+constitutive pressure relations and these fractions, rather than prescribing
+incompatible mass and pressure data.
+
+The residual degradation parameters are $(\kappa_A,\kappa_B)=(0.015,0.025)$,
+toughnesses are $(G_{cA},G_{cB})=(0.7,1.1)$, and regularization lengths are
+$(\ell_A,\ell_B)=(0.18,0.27)$. The constitutive functions are
+\begin{equation}
+ g_s=\kappa_s+(1-\kappa_s)(1-\alpha)^2,\qquad
+ \phi\gamma=0.3\phi+0.8\frac{\phi_g\phi_w}{\phi}.
+ \label{eq:verification-degradation-capillary}
+\end{equation}
+The interfacial energy is the parent's $\phi\gamma$ per current mixture volume.
+
+For the single reaction, take
+$(\nu_{A(1)},\nu_{B(1)},\nu_{g(1)},\nu_{w(1)})=(-1,0.8,0,0.2)$,
+$K_{(1)}/\theta=0.08$, and reference-volume phase-field viscosity
+$\eta_{\alpha0}=0.6$. Reaction extent is the time integral of the parent's
+$r_{(1)}$, so the reduced equations need no additional composition variable:
+\begin{align}
+ (J\rho_\xi)(t)&=(J\rho_\xi)(0)
+       +J\nu_{\xi(1)}\int_0^t r_{(1)}(t')\,dt',&
+ r_{(1)}&=-\frac{K_{(1)}}{\theta}\sum_\xi\nu_{\xi(1)}\hat\mu_\xi,
+ \label{eq:verification-box-reaction}\\
+ \dot \alpha&=\max\left(0,-\frac1{\eta_{\alpha0}}
+                  \frac{\partial[\refenergy]}{\partial \alpha}\right),&
+ \sum_\xi\phi_\xi&=1.
+ \label{eq:verification-box-damage}
+\end{align}
+Pressure and fractions satisfy the algebraic restrictions at every evaluation.
+The phase field remains below its upper bound. The kinetic transfer offsets vanish
+because all phase velocities are zero; they have not been deleted from a
+moving reacting system. The homogeneous energy identity is
+\begin{equation}
+ \frac{d}{dt}\left[\refenergy\right]
+ =-\frac{JK_{(1)}}{\theta}
+       \left(\sum_\xi\nu_{\xi(1)}\hat\mu_\xi\right)^2
+       -\eta_{\alpha0}\dot \alpha^2.
+ \label{eq:verification-box-energy}
+\end{equation}
+
+An independently coded reference integrates the reaction, damage, and
+accumulated dissipation with DOP853, relative tolerance \(2\times10^{-11}\)
+and absolute tolerance \(2\times10^{-13}\). Table~\ref{tab:box-reference}
+reports the state at nondimensional time one. The endpoint integrated
+energy-identity defect is \(9.8\times10^{-15}\), and the largest total-mass
+defect over 101 uniformly spaced reference states is \(4.5\times10^{-16}\).
+All fractions remain positive. These defects
+measure the homogeneous reduction and its numerical reference, not a spatial
+finite-element calculation.
+\begin{table}[htbp]
+ \centering
+ \caption{Homogeneous coupled reference solution at time one.}
+ \label{tab:box-reference}
+ \begin{tabular}{lr}
+ \toprule
+ Quantity & Value\\
+ \midrule
+ Reaction extent & \(5.2651975\times10^{-5}\)\\
+ Crack phase field $\alpha$ & 0.081280617\\
+ Equivalent pressure & 0.19458545\\
+ Initial reference energy & 0.46383084\\
+ Final reference energy & 0.45312842\\
+ \bottomrule
+ \end{tabular}
+\end{table}
+
+Backward Euler solves the same coupled reduction with 20, 40, 80, and 160
+steps over this interval. The endpoint error is the Euclidean norm of the
+reaction-extent and damage errors in the stated nondimensional variables.
+Successive refinement gives observed orders \(1.107,1.059,1.031\).
+Their approach to one agrees with the
+time discretization (Figure~\ref{fig:box-convergence}). No spatial mesh error
+is present in this homogeneous calculation.
+\begin{figure}[htbp]
+ \centering
+ \includegraphics[width=0.76\linewidth]{figures/constituent-convergence.pdf}
+ \caption{Time refinement of the homogeneous reaction--damage reduction.
+ The dashed line indicates first-order scaling. The solid curve compares backward
+ Euler with an independently coded high-accuracy ODE reference.}
+ \label{fig:box-convergence}
+\end{figure}
+
+\subsubsection{Compiled implementation}
+The compiled MOOSE application implements the one-dimensional plane-strain
+specialization \(\mathbf F=\operatorname{diag}(1+u_{,X},1,1)\). It retains
+four reference masses, three velocities, skeleton displacement, four phase
+fractions, equivalent pressure, the two fluid pressure auxiliaries, the
+transfer potential, damage, and reaction rate. The resulting 18 coupled
+residual rows retain phase inertia, relative advection, and the kinetic
+conversion offsets. Algebraic pressure auxiliaries expose first pressure
+gradients without differentiating a constitutive gradient twice. The
+equation-to-object map accompanies the sources.
+
+The energy material evaluates the two constituent contributions and their
+analytic energy derivatives using automatic-differentiation scalar types.
+The Jacobian retains the derivatives of phase volumes and deformation metric;
+the two toughnesses and regularization lengths are fixed parameters. A separate material probe compares the
+compiled integrals of energy, stress, chemical potentials, damage force,
+microstress, and fraction residuals against the independent Python energy
+at nonzero damage gradient. The test tolerance is \(2\times10^{-11}\).
+PETSc finite differences of the complete assembled Jacobian
+give relative Frobenius discrepancies no larger than \(1.266\times10^{-8}\),
+below the stated \(2\times10^{-6}\) tolerance.
+
+The compiled homogeneous solves use the same parameter values and initial
+data as \eqref{eq:verification-box-reaction}--\eqref{eq:verification-box-damage}.
+At 20, 40, and 80 backward-Euler steps, their reaction-extent and damage
+endpoints agree with the independent backward-Euler calculation to within
+\(1.3\times10^{-15}\). The largest endpoint total-reference-mass defect is
+\(2.4\times10^{-14}\). Comparison with the high-accuracy ODE reference
+therefore gives the same first-order time refinement reported above.
+
+For spatial verification, smooth manufactured fields exercise all residual
+rows, including nonzero relative velocities, reaction, deformation, damage
+gradient, and transfer-potential gradient. SymPy differentiates the complete
+scalar energy and constructs the required strong-form loads independently
+of the hand-coded material derivatives. The exact fields and loads are
+provided in the source supplement. These forced tests verify the interior
+operators with prescribed boundary data; they do not certify a general
+open-reservoir variational model or an unforced energy-decay calculation.
+
+Continuous linear elements on 4, 8, and 16 equal intervals use a fixed time
+step of \(0.001\) through time \(0.01\). Table~\ref{tab:compiled-spatial}
+reports the displacement and damage errors. Their observed spatial orders
+approach two. Gas and water mass errors fall to approximately
+\(4\times10^{-8}\) and \(5\times10^{-8}\), respectively, and their measured
+orders decrease on this fixed-time-step sequence. We do not infer a
+second-order fluid-mass rate from that sequence or identify its limiting
+error without further refinement.
+\begin{table}[htbp]
+ \centering
+ \caption{Compiled manufactured-solution spatial verification.
+ Errors are spatial \(L^2\) norms at time \(0.01\).}
+ \label{tab:compiled-spatial}
+ \begin{tabular}{lrrrr}
+ \toprule
+ Field & 4 elements & 8 elements & 16 elements & Last order\\
+ \midrule
+ Displacement & \(2.6040\,10^{-4}\) & \(6.5099\,10^{-5}\) & \(1.6275\,10^{-5}\) & 2.000\\
+ Crack phase field $\alpha$ & \(1.7459\,10^{-3}\) & \(4.3818\,10^{-4}\) & \(1.0960\,10^{-4}\) & 1.999\\
+ \bottomrule
+ \end{tabular}
+\end{table}
+
+The irreversible solve uses the previous damage as the lower bound and one
+as the upper bound. A separate unloading test begins at damage \(0.3\),
+holds a stress-free skeleton, and disables conversion. Its energetic
+damage derivative would cause healing in an unconstrained viscous equation.
+The constrained implementation retains damage \(0.3\) to the
+\(10^{-12}\) test tolerance.
+
+These results verify the stated one-dimensional implementation paths.
+They do not establish a multidimensional implementation, crack-path
+prediction, phase disappearance, calibrated material behavior, or physical
+validation. A coupled nonuniform unforced discrete energy estimate is also
+not inferred from the manufactured-solution tests.

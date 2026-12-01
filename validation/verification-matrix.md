@@ -19,25 +19,25 @@ The scope selection and numerical claims are reproduced by
 recorded evidence without rerunning or altering any simulation.
 
 
-Current evidence categories for the concrete Model I/II witness. A local check,
+Evidence for the active constituent formulation and its historical two-model checks. A local check,
 a PDE operator test, and a scientific acceptance verdict are different results.
 
 | Category | Evidence | Supported claim |
 |---|---|---|
-| Source provenance | `tools/restore_sources.py`, manifests in `provenance/` | All 970 imported files match preserved source hashes. Byte integrity only; full-repository preservation resources are not included in the scientific supplement. |
+| Source provenance | `tools/restore_sources.py`, manifests in `provenance/` | The original import recorded 970 matching files. Verify local availability before use. Later intakes have separate manifests. |
 | Preliminary algebra | Historical `evidence/contract-local-*` and capillary audit records | Surrogate/local identities, preserved in the full repository as preparatory evidence, not shipped as current-model supplement checks. |
-| Actual constitutive derivatives | `evidence/full-constitutive-extended-2026-10-26.json` | 204 checks pass; complete derivatives of actual Model I/II at nonunit, nondiagonal F. |
+| Actual constitutive derivatives | `evidence/full-constitutive-extended-2026-10-26.json` | 119 applicable checks in the 204-record historical suite, including derivatives at nonunit, nondiagonal F. |
 | Local thermodynamics | Same actual-energy evidence; `sections/coupled_theory.tex` | Rate identities at equilibrated local states with flow, reaction and damage; scalar-distension compatibility. |
 | Coupled homogeneous reference | `evidence/homogeneous-reference.json` | Independent reaction/damage ODE with compressible fraction equilibrium, energy accounting and first-order backward-Euler refinement. |
 | Compiled material/bounds | `moose/material-bounds-evidence.json` and raw outputs | Material derivative integrals match independent reference; active lower damage bound prevents healing. |
-| Compiled Jacobian | `moose/compiled-evidence.json` and raw logs | Full 18-row AD/finite-difference comparison in both models. |
+| Compiled Jacobian | `moose/compiled-evidence.json` and raw logs | 18-row AD/finite-difference comparison for Model I. The record also contains historical Model II runs. |
 | Compiled homogeneous solution | Same compiled evidence and raw CSVs | Agreement with independent backward Euler and endpoint total-mass conservation. |
 | Spatial operator convergence | Same compiled evidence and manufactured decks | Displacement and damage approach second-order L2 convergence in the stated forced 1D tests. Fluid-mass convergence order is not certified by the fixed-dt sequence. |
 | Multidimensional PDE solution | None | Not performed; 3D constitutive derivative checks do not substitute for a multidimensional FE solve. |
 | Nonuniform unforced discrete energy | None | Not performed; a continuous theorem, local rate check and forced MMS are not this test. |
 | Physical validation | None | Not performed; no material calibration or experiment is claimed. |
 | Source fidelity | Independent closed-boundary frozen-candidate audit completed | Source-fidelity gate passed for the declared theory branch; not a scientific acceptance vote. |
-| Scientific acceptance | Required three independent verdicts, editorial cycles and fresh review | Pending. |
+| Scientific acceptance | [Separate-solid review record](../reviews/separate-solids-20261026-r3/acceptance.json) | Three exact simulated AI ACCEPT verdicts for the named snapshot. The record documents how its three no-change editorial passes were handled. New scientific work follows the current review rules in AGENTS.md. |
 
 The implementation equations are mapped in `moose_app/EQUATION_MAP.md`.
 Raw data, exact commands, source hashes and toolchain metadata accompany the

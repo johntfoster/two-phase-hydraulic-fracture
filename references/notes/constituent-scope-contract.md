@@ -1,5 +1,29 @@
 # Current constituent-only specialization contract
 
+## Matched logarithmic pressure coupling
+
+The current manuscript uses the matched logarithmic elastic construction
+in Foster's *Pressure coupling and the Biot coefficient in finite-strain
+poroelasticity and poroplasticity*, revision
+9e469c871ccf833287771e447b90761cc5c5ab03. The source equation labels are
+distention-mineral-volumetric-energy, verification-mineral-factors, and
+poroplastic-biot-correction. The multicomponent parent continues to control
+the phase measures, pressure equilibrium, and transfer work.
+
+The current energy and stress equations are ct-constituent-energy and
+ct-compatible-family. Each solid has its own mineral pressure equation
+ct-mineral-pressure-residual. The fixed-pressure correction
+ct-tensor-pressure-path includes the spherical elastic response and the
+phase-field gradient metric. Equations ct-biot-pressure-tangent and
+ct-biot-source-limit give the Legendre tangent and intact solid–water
+reduction, with the modulus conversion in ct-matched-drained-modulus.
+
+The matched Biot checker in the validation directory verifies the local
+constitutive derivatives and intact source limit. The Model I implementation
+and numerical results described below use the earlier separable energy.
+
+## October 2026 constituent scope
+
 John's 26 October 2026 request (Telegram 7685) narrows the manuscript to separate
 solid A/B fracture energies, with G_cA and G_cB. The prior parent-notation
 constraint remains in force. One shared motion and one shared damage field are
@@ -14,9 +38,11 @@ references/parent-theory and hashes in provenance/parent-theory.json.
 
 ## Equation-level relationship
 
-All labels below refer to sections/coupled_theory.tex; parent paths are relative
-to references/parent-theory/sections. These are classifications for review,
-not an independent acceptance verdict.
+The candidate labels refer to the manuscript rooted at `main.tex`. The main
+balances appear in `sections/coupled_theory.tex`, with the action, power
+collection, and reference equations in the appendices. Parent paths are
+relative to `references/parent-theory/sections`. The table classifies the
+equations for review.
 
 | Candidate block | Parent source/context | Relationship |
 |---|---|---|

@@ -42,6 +42,9 @@ def main():
             raise SystemExit('Required snapshot input missing: '+name)
         paths.append(p)
     dirs=['sections','figures','licenses','references/parent-theory']
+    biot_check=ROOT/'validation/check_matched_biot.py'
+    if biot_check.is_file():
+        paths.append(biot_check)
     if not args.theory_only:
         dirs+=['moose_app','validation/moose','.agent/shared/skills/setup-moose-conda']
         paths += [ROOT/'validation/README.md',ROOT/'validation/verification-matrix.md',

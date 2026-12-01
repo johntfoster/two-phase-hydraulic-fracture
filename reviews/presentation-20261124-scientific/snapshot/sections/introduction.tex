@@ -1,0 +1,46 @@
+\section{Introduction}
+
+A reaction can change the volume of a porous solid even when the total mass
+is conserved. As one mineral is consumed and another forms, the change in
+mineral volume must be accommodated by deformation, a change in pore
+volume, or both. If a crack grows during this process, the solids exposed
+to the crack can also change. The energy of a given crack can therefore
+change during reaction even when the toughness of each mineral is constant.
+
+We develop a finite-deformation formulation for this coupling in a porous
+medium with a solid reactant $A$, a solid product $B$, gas $g$, and water
+$w$. The two solids share a skeleton motion and a crack phase field. Each
+solid has its own intrinsic density, degradation function, and fracture
+toughness. The crack energy of each solid is weighted by the volume it
+occupies. This choice makes that energy enter the intrinsic pressure as
+well as the crack driving force. Deformation of the spatial crack gradient
+also contributes to the mixture stress. These forces are derivatives of
+the same stored energy.
+
+We use the phase-attached mass measures, recipient-phase insertion work,
+and transfer potential of the multicomponent porous-media formulation
+\cite{parent2026}, which builds on variational reacting-mixture theory
+\cite{drumheller1980thermomechanical,drumheller2000}. The distinction between
+deformation derivatives at fixed intrinsic density and at fixed pressure
+is central to finite-deformation poromechanics \cite{foster2025}. Here it
+allows us to use logarithmic distension and mineral compression for both
+solids and recover the nonlinear Biot tangent of \cite{fosterBiotCoupling}
+in the intact solid--water limit. The crack contribution follows the
+stored-energy approach to variational fracture \cite{bourdin2008} and
+the finite-deformation treatment of internal-variable power
+\cite{borden2016}.
+
+We establish the mass measures and stored energy before deriving pressure
+equilibrium, momentum, and irreversible crack evolution. The derivation
+uses Hamilton--d'Alembert stationarity and the isothermal entropy
+inequality. On the closed material region considered here, capillary
+energy follows the moving skeleton boundary, while intrinsic density work
+follows the trajectory of each fluid. We then obtain the pressure tangent
+and examine flow in the damaged region. Following the Brinkman-type
+description of Wilson and Landis \cite{wilson2016hydraulic}, a rate
+potential combines matrix drag with fluid shear. We choose the remaining
+degradable shear stiffness to weight the drag, and the lost fraction to
+weight the viscous term. Local checks and numerical benchmarks establish
+the scope of the constitutive and discretization results. The appendices
+give the detailed variation, thermodynamic collection, reference weak
+forms, and homogeneous benchmark specification.

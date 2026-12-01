@@ -1,0 +1,189 @@
+% SPDX-License-Identifier: CC-BY-4.0
+\documentclass[10pt]{article}
+\usepackage[margin=0.8in]{geometry}
+\usepackage{amsmath,amssymb,microtype,graphicx,accents}
+\usepackage[colorlinks=true,urlcolor=blue]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+% Parent macros, retaining the parent's rendered notation.
+\newcommand{\mc}[1]{\mathcal{#1}}
+\newcommand{\mbf}[1]{\mathbf{#1}}
+\newcommand{\bs}[1]{\boldsymbol{#1}}
+\newcommand{\phasedot}[1]{\accentset{\scalebox{0.82}{$\scriptscriptstyle\bullet$}}{#1}}
+\newcommand{\dv}{\,{\rm d}v}
+\begin{document}
+\begin{center}
+{\Large Parent energy accounting: variation conventions}\\[5pt]
+{\small Revised for author review, 24 November 2026; parent notation throughout}
+\end{center}
+
+This note distinguishes the capillary-domain variation question from the
+fluid-density work discrepancy. Section 1 replaces the earlier unconditional
+claim of missing capillary traction and power. The neutral, isothermal,
+equilibrium-capillary specialization is retained. All quantities below use
+the parent manuscript's notation; no separate symbols are introduced for
+capillary energy density, relative velocity, intrinsic density or power residuals.
+
+\section*{1. Pullback and spatial variation give the same result}
+
+The parent defines interfacial Helmholtz energy per current mixture volume as
+$\phi\gamma$, with $\phi=\sum_{f\in\mc F}\phi_f$ and $S_f=\phi_f/\phi$.
+The common solid motion is $\mbf x=\bs\chi(\mbf X,t)$, with
+$\mbf F=\partial\bs\chi/\partial\mbf X$ and $J=\det\mbf F$.
+Choose a solid phase $s\in\mc S$. For a region following this motion, the pullback is
+\begin{equation}
+ U_\gamma=\int_{\mc B}\phi\gamma\dv
+ =\int_{\mc B_{s0}}J\,
+ (\phi\gamma)\bigl(\bs\chi(\mbf X,t),t\bigr)\,{\rm d}V_s.
+ \label{eq:pullback}
+\end{equation}
+Here $\mc B_{s0}$ is held fixed during the variation. The qualifier
+$|_{\mbf X}$ indicates variation of the pulled-back field at fixed reference
+position, and $|_{\mbf x}$ is the parent's fixed-spatial-point variation.
+With the parent's virtual displacement $\delta\mbf x_s$,
+\begin{equation}
+ \delta J=J\nabla_{\mbf x}\cdot\delta\mbf x_s,\qquad
+ \left.\delta(\phi\gamma)\right|_{\mbf X}
+ =\left.\delta(\phi\gamma)\right|_{\mbf x}
+ +\nabla_{\mbf x}(\phi\gamma)\cdot\delta\mbf x_s.
+ \label{eq:transport}
+\end{equation}
+Varying both factors under the reference integral and pushing forward gives
+\begin{equation}
+ \begin{aligned}
+ \delta U_\gamma
+ &=\int_{\mc B}\left[
+ \left.\delta(\phi\gamma)\right|_{\mbf X}
+ +\phi\gamma\nabla_{\mbf x}\cdot\delta\mbf x_s\right]\dv\\
+ &=\int_{\mc B}\left.\delta(\phi\gamma)\right|_{\mbf x}\dv
+ +\int_{\partial\mc B}\phi\gamma\,\delta\mbf x_s\cdot\mbf n\,{\rm d}a.
+ \end{aligned}
+ \label{eq:variation}
+\end{equation}
+These are equivalent expressions, not independent contributions to be added.
+In particular, the boundary term is already contained in the first line.
+
+Holding the capillary history $\mbf h$ and temperature $\theta_{\mc F}$ fixed
+as in the parent, its interfacial potentials $\gamma_f$ give
+\begin{equation}
+ \left.\delta(\phi\gamma)\right|_{\mbf x}
+ =\sum_{f\in\mc F}\gamma_f\left.\delta\phi_f\right|_{\mbf x}
+ =\sum_{f\in\mc F}\gamma_f
+ \left(\delta\phi_f-\nabla_{\mbf x}\phi_f\cdot\delta\mbf x_f\right).
+ \label{eq:field}
+\end{equation}
+The parent's unqualified $\delta\phi_f$ here is the phase-attached variation.
+Equation~\eqref{eq:field} is the volume integrand in the original note's Eq.~(3).
+It is the parent's fixed-point field identity, not by itself a variation of
+the integration measure.
+
+\textbf{Consequence.} For a fixed spatial region, only the first integral in
+the second line of Eq.~\eqref{eq:variation} is required. For a virtually moving
+solid region, both terms occur; the boundary term vanishes when
+$\delta\mbf x_s\cdot\mbf n=0$. Pulling back a fixed spatial region gives a
+varying reference preimage, which cannot simultaneously be held fixed.
+The parent's domain convention, admissible boundary variations and complete
+virtual-work balance must therefore be identified before asserting a missing
+traction $\phi\gamma\mbf n$.
+
+For a physically skeleton-following region, the corresponding rate identity is
+\begin{equation}
+ \frac{{\rm d}}{{\rm d}t}\int_{\mc B(t)}\phi\gamma\dv
+ =\int_{\mc B(t)}\left[
+ \frac{D_{\mc S}(\phi\gamma)}{Dt}
+ +\phi\gamma\nabla_{\mbf x}\cdot\mbf v_{\mc S}\right]\dv.
+ \label{eq:rate}
+\end{equation}
+This identity alone does not prescribe an additional reversible power.
+Storage, fluxes and boundary work must first be expressed in one consistent
+balance. The earlier unconditional traction/storage/power prescription is
+withdrawn pending that comparison.
+
+\newpage
+\section*{2. Follow the fluid in its intrinsic-density work}
+
+The parent distinguishes the intrinsic density $\bar\rho_f$ from the partial
+density $\rho_f=\phi_f\bar\rho_f$. Its ordinary dot follows phase $f$, whereas
+its heavy dot follows the solid skeleton:
+\begin{equation}
+ \dot{\bar\rho}_f
+ =\phasedot{\bar\rho}_f
+ +\left(\mbf v_f-\mbf v_{\mc S}\right)\cdot\nabla_{\mbf x}\bar\rho_f,
+ \qquad
+ \dot{\bar\rho}_f=\frac{D_f\bar\rho_f}{Dt},\quad
+ \phasedot{\bar\rho}_f=\frac{D_{\mc S}\bar\rho_f}{Dt}.
+ \label{eq:density-rate}
+\end{equation}
+For a pure fluid at fixed temperature, the retained constitutive relation and
+phase-following specific Helmholtz-energy rate are
+\begin{equation}
+ \bar p_f=\bar\rho_f^2
+ \left.\frac{\partial\psi_f}{\partial\bar\rho_f}\right|_{\theta_{\mc F}},
+ \qquad
+ \rho_f\dot\psi_f
+ =\frac{\phi_f\bar p_f}{\bar\rho_f}\dot{\bar\rho}_f.
+ \label{eq:chain}
+\end{equation}
+The parent's printed thermal balance uses the heavy-dot density rate in its
+pressure work. The density-work correction retained from the previous note is
+\begin{equation}
+ \boxed{
+ \sum_{f\in\mc F}\frac{\phi_f\bar p_f}{\bar\rho_f}\phasedot{\bar\rho}_f
+ \quad\longrightarrow\quad
+ \sum_{f\in\mc F}\frac{\phi_f\bar p_f}{\bar\rho_f}\dot{\bar\rho}_f .}
+ \label{eq:work}
+\end{equation}
+The difference between these pressure-work expressions is
+\begin{equation}
+ \begin{aligned}
+ &\sum_{f\in\mc F}\frac{\phi_f\bar p_f}{\bar\rho_f}
+ \left(\dot{\bar\rho}_f-\phasedot{\bar\rho}_f\right)\\
+ &\qquad=\sum_{f\in\mc F}\frac{\phi_f\bar p_f}{\bar\rho_f}
+ \left(\mbf v_f-\mbf v_{\mc S}\right)\cdot\nabla_{\mbf x}\bar\rho_f.
+ \end{aligned}
+ \label{eq:difference}
+\end{equation}
+It represents fluid motion through a spatially varying intrinsic-density field.
+Retaining the printed work and subtracting the actual phase-following
+free-energy rate leaves
+\begin{equation}
+ \begin{aligned}
+ &\sum_{f\in\mc F}\left[
+ \frac{\phi_f\bar p_f}{\bar\rho_f}\phasedot{\bar\rho}_f
+ -\rho_f\dot\psi_f\right]\\
+ &\qquad=-\sum_{f\in\mc F}\frac{\phi_f\bar p_f}{\bar\rho_f}
+ \left(\mbf v_f-\mbf v_{\mc S}\right)\cdot\nabla_{\mbf x}\bar\rho_f.
+ \end{aligned}
+ \label{eq:residual}
+\end{equation}
+Changing the observer used to express the free-energy rate does not by itself
+remove this difference: pressure work must be transformed consistently.
+The difference vanishes when the fluid moves with the skeleton, its intrinsic
+density is spatially uniform, or its relative velocity is tangent to
+intrinsic-density contours.
+
+\textbf{The change is selective.} The parent's fraction work remains
+$\sum_\xi(\bar p_\xi+\lambda)\phasedot\phi_\xi$.
+Solid density rates are unchanged because the solids share the skeleton
+motion. Replacing all heavy-dot rates by ordinary-dot rates would be a
+different modification.
+
+\paragraph{Scope and source locations.}
+Section 2 retains the previous pure-fluid, fixed-temperature argument; it is
+not a new audit of the general multicomponent balance. Section 1 establishes
+the variation identities, not a completed comparison of boundary accounting.
+Neither the parent nor the fracture manuscript has been edited.
+
+{\small\raggedright
+\textbf{Parent source:} revision \texttt{b0610a4f520d}.
+In \path{sections/virtual_power_derivation.tex}, see
+\path{eq:interfacial_internal_energy},
+\path{eq:transported_volume_fraction_variation}, \path{eq:deltaU_fg}
+and the natural-traction derivation. In
+\path{sections/multicomponent_solids.tex}, see
+\path{eq:common_solid_skeleton_motion},
+\path{eq:MC_skeleton_rate_convention},
+\path{eq:MC_phase_skeleton_transport_identity},
+\path{eq:MC_energy_balance} and
+\path{eq:MC_collected_observer_correction_reassembly}.\par}
+\end{document}

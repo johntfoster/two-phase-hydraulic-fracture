@@ -27,8 +27,9 @@ uses mass-stoichiometric coefficients whose sum is zero.
 | Row 16 | `eq:ct-damage` | test(E0,d+beta d_t)+test_X E0,q, with beta>0 referential viscosity. Homogeneous physical decks apply d_old<=d<=1 through PETSc VI bounds. | Nonuniform current-gradient MMS, homogeneous evolution, unloading/no-healing tests. |
 | Row 17 | `eq:ct-reaction` | r+k sum nu_i(mu_i+Delta_i), with Delta_s=0 and Delta_f=(v_f-v_S)(tau_X/J-v_S)-(v_f-v_S)²/2. | Nonzero reaction/relative-velocity manufactured test; homogeneous independent kinetic reference. |
 
-Labels above identify the coupled derivation; the final manuscript source is
-`sections/coupled_theory.tex`. The detailed energy formulas and numerical
+The labels above identify equations in the manuscript rooted at `main.tex`.
+The governing balances are in `sections/coupled_theory.tex`, and the reference
+residuals are in `sections/reference_equations.tex`. The detailed energy formulas and numerical
 parameters also appear in `validation/fracture_constitutive.py` and
 `validation/moose/generate_mms.py`. The code uses the same C=0 illustrative
 energy with identity stress-free and plastic maps; it does not implement the

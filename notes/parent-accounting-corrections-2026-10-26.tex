@@ -1,0 +1,161 @@
+% SPDX-License-Identifier: CC-BY-4.0
+\documentclass[11pt]{article}
+\usepackage[margin=0.9in]{geometry}
+\usepackage{amsmath,amssymb,mathrsfs,microtype}
+\usepackage[colorlinks=true,urlcolor=blue]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\newcommand{\vS}{\mathbf v_S}
+\newcommand{\diver}{\operatorname{div}}
+\newcommand{\dd}{\,\mathrm d}
+\begin{document}
+\begin{center}
+{\Large Two corrections to the parent energy accounting}\\[5pt]
+{\small Companion note to the four-phase fracture manuscript, 26 October 2026}
+\end{center}
+
+The two corrections concern \textbf{transport of capillary energy on a moving
+skeleton domain} and \textbf{the material rate used in fluid density work}.
+They are stated in the delivered manuscript's Eqs.~(24)--(25) and (29)--(32),
+especially the paragraph immediately following Eq.~(32). They apply here to
+the neutral, isothermal, equilibrium-capillary specialization with two solid
+phases sharing a motion and two mobile, single-component fluids. They are
+accounting corrections, not changes to the chosen free energy or reaction law.
+
+Write $r_i=\bar\rho_i$ for intrinsic density, $\rho_i=\phi_i r_i$ for partial
+density, and $\mathbf u_f=\mathbf v_f-\vS$ for a fluid's velocity relative to
+the skeleton. Define
+\begin{equation}
+ D_S=\partial_t+\vS\cdot\nabla,\qquad
+ D_f=D_S+\mathbf u_f\cdot\nabla,\qquad f\in\{g,w\}.
+ \label{eq:rates}
+\end{equation}
+
+\section*{1. Include the moving-domain capillary storage and power}
+
+The retained capillary Helmholtz energy is
+\begin{equation}
+ U_\gamma=\int_{V(t)}Q\dd v,\qquad
+ Q=\phi\gamma(S_g,S_w),\quad
+ \phi=\phi_g+\phi_w,\quad S_f=\phi_f/\phi,
+ \label{eq:energy}
+\end{equation}
+where $V(t)$ follows the skeleton and $Q$ is energy per \emph{current mixture
+volume}. Differentiating this integral requires variation of its domain as
+well as its integrand. With $\mathbf w_i=\delta\mathbf x_i$,
+$\gamma_f=\partial Q/\partial\phi_f$, and $\delta_f\phi_f$ the phase-carried
+fraction variation,
+\begin{equation}
+ \delta U_\gamma
+ =\int_V\sum_f\gamma_f
+   \left(\delta_f\phi_f-\mathbf w_f\cdot\nabla\phi_f\right)\dd v
+ +\underbrace{\int_{\partial V}Q\mathbf w_S\cdot\mathbf n\dd a}
+ _{\text{moving-domain term}}.
+ \label{eq:variation}
+\end{equation}
+The parent prints the volume terms but omits the final boundary term in this
+domain interpretation. It adds $+Q\mathbf n$ to the aggregate skeleton
+traction. If $\Phi=\phi_A+\phi_B$, $p_E$ is the equivalent pore pressure,
+and $\boldsymbol\sigma'$ is the aggregate effective stress, the corrected
+mechanical traction is
+\begin{equation}
+ \mathbf t_S=
+ \left(\boldsymbol\sigma'-\Phi p_E\mathbf I+Q\mathbf I\right)\mathbf n.
+ \label{eq:traction}
+\end{equation}
+The added variation is a pure boundary term; it does not change the bulk
+phase pressure-gradient equations or the equilibrium pressure restrictions.
+
+The matching thermal correction is equally important. Let $Q_u$ and $Q_s$
+be interfacial internal energy and entropy per current mixture volume, with
+$Q_u=Q+\theta_0Q_s$ at the common temperature $\theta_0$. Replace
+\begin{equation}
+ \begin{aligned}
+ D_SQ_u&\ \longrightarrow\
+ \mathscr C_S(Q_u)=D_SQ_u+Q_u\diver\vS,
+ &&\text{in energy storage},\\
+ D_SQ_s&\ \longrightarrow\
+ \mathscr C_S(Q_s)=D_SQ_s+Q_s\diver\vS,
+ &&\text{in entropy storage},
+ \end{aligned}
+ \label{eq:storage}
+\end{equation}
+and add $+Q\diver\vS$ to the reversible power on the energy balance's
+right-hand side. The power uses \emph{Helmholtz} density $Q$, not $Q_u$.
+Indeed, $\mathscr C_S(Q_u)-\theta_0\mathscr C_S(Q_s)=\mathscr C_S(Q)$:
+the added geometric free-energy storage is exactly paired with that power.
+Adding storage alone would leave a spurious $-Q\diver\vS$ in the
+dissipation inequality. The traction, storage, and power are three parts of
+this \emph{one} correction.
+
+\newpage
+\section*{2. Follow the fluid in its intrinsic-density work}
+
+For a pure fluid at fixed temperature, the retained constitutive relation is
+$p_f=r_f^2\partial\psi_f/\partial r_f$, where $\psi_f$ is specific
+Helmholtz energy. Its phase-following free-energy rate therefore contains
+\begin{equation}
+ \rho_fD_f\psi_f=\frac{\phi_fp_f}{r_f}D_fr_f.
+ \label{eq:fluid-chain}
+\end{equation}
+The parent's printed thermal balance instead uses the skeleton-following
+density rate in its pressure work. The correction is
+\begin{equation}
+ \boxed{\displaystyle
+ \sum_f\frac{\phi_fp_f}{r_f}D_Sr_f
+ \ \longrightarrow\
+ \sum_f\frac{\phi_fp_f}{r_f}D_fr_f .}
+ \label{eq:density-work}
+\end{equation}
+Using Eq.~\eqref{eq:rates}, the power missing from the printed right-hand
+side is precisely
+\begin{equation}
+ \boxed{\displaystyle
+ \Delta\mathcal P_\rho
+ =\sum_f\frac{\phi_fp_f}{r_f}\mathbf u_f\cdot\nabla r_f
+ =\sum_f\phi_fp_f\mathbf u_f\cdot\nabla\log r_f .}
+ \label{eq:missing}
+\end{equation}
+It accounts for a fluid moving through a spatially varying intrinsic-density
+field. If the original work term is retained, subtraction of the actual
+free-energy rate gives the uncancelled reversible contribution
+\begin{equation}
+ \sum_f\left(\frac{\phi_fp_f}{r_f}D_Sr_f-\rho_fD_f\psi_f\right)
+ =-\Delta\mathcal P_\rho.
+ \label{eq:residual}
+\end{equation}
+Rewriting the free-energy rate in another observer's coordinates does not
+remove this residual; the pressure-work rate must be transformed consistently.
+The extra term is not a new empirical force or a new dissipation mechanism.
+It vanishes if the fluids have no relative motion, or if their intrinsic
+densities are spatially uniform; more generally it vanishes when the
+relative velocities are tangent to the intrinsic-density contours.
+
+\textbf{The change is selective.} Fraction work remains skeleton-following,
+$\sum_i(\pi_i/\phi_i+\lambda)D_S\phi_i$, where $\pi_i$ is the phase
+material-constraint multiplier and $\lambda$ the saturation multiplier.
+For a pure fluid $\pi_f=\phi_fp_f$. Solid density rates are unchanged because
+the solids share the skeleton motion. Replacing every skeleton rate by a
+phase rate would therefore be a different, incorrect modification.
+
+\paragraph{Scope and source locations.}
+Both corrections are already included in the delivered fracture manuscript;
+this note isolates them without changing that manuscript or the parent files.
+The stated variational boundary setting is a closed skeleton material region,
+$\mathbf u_f\cdot\mathbf n=0$. A general open-reservoir variational problem
+requires additional boundary data. The parent transfer-potential convention,
+recipient insertion work, capillary energy, and equilibrium pressure relations
+are retained.
+
+{\small\raggedright
+\textbf{Parent source:} pinned compositional manuscript revision
+\texttt{b0610a4f520d}. In \path{sections/virtual_power_derivation.tex},
+see equation label \path{eq:deltaU_fg} and the subsequent natural-traction
+derivation. In \path{sections/multicomponent_solids.tex}, see
+\path{eq:MC_energy_balance},
+\path{eq:MC_skeleton_rate_convention}, and
+\path{eq:MC_collected_observer_correction_reassembly}.
+The delivered fracture manuscript's Eq.~(24) is the complete capillary
+variation, Eq.~(25) gives the tractions, Eq.~(29) defines conservative rates,
+and Eq.~(32) contains both thermal corrections.\par}
+\end{document}

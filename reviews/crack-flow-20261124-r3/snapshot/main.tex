@@ -1,0 +1,38 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,bm,mathrsfs,graphicx,booktabs,longtable,array}
+\usepackage{fontspec,microtype}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\input{defs}
+\title{Phase-field fracture in four-phase compressible reacting porous media}
+\author{John T. Foster}
+\date{\today}
+\begin{document}
+\maketitle
+\begin{abstract}
+Reaction changes the amount, intrinsic volume, and mechanical response of a
+load-bearing solid mixture. A fracture model for this setting must account for
+the energy carried by conversion as well as the energy of a diffuse crack.
+We specialize a multicomponent reacting-mixture formulation to two compressible
+solids sharing a skeleton motion and two compressible mobile fluids. Each
+solid has its own degradation function and fracture toughness, while both
+contribute to one common damage field. Their crack energies are weighted by
+their respective current phase volumes.
+The derivation retains phase-volume weighting, the spatial crack-gradient
+metric, and the corresponding pressure, stress, and conversion derivatives.
+Hamilton--d'Alembert stationarity and the isothermal entropy inequality supply
+the balance equations, microtractions, and dissipative restrictions. The
+constitutive examples use scalar distension and an explicitly specified
+compressible elastic energy. A rate potential uses the loss of solid shear
+stiffness to couple Darcy resistance and viscous crack flow. The
+boundary-value setting is a closed material
+region; general reservoir boundaries require additional boundary data.
+\end{abstract}
+\input{sections/introduction}
+\input{sections/coupled_theory}
+\input{sections/crack_flow}
+\input{sections/verification}
+\input{sections/discussion}
+\bibliographystyle{plain}
+\bibliography{all}
+\end{document}

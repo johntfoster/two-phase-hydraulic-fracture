@@ -1,36 +1,27 @@
 # Fully compressible four-phase phase-field fracture
 
-Active research project. Start with GOAL.md and AGENTS.md. The new derivation
-specializes the multicomponent reactive-flow theory to reactant, product, gas
-and water, then develops two phase-field fracture constitutive constructions.
+Start with [AGENTS.md](AGENTS.md), [VISION.md](VISION.md), and the
+[context routing guide](agent_workflows/context-routing.md). The active
+manuscript specializes the pinned multicomponent theory to compressible
+reactant, product, gas, and water. It uses separate A and B degradation and
+fracture-energy contributions with one shared crack field.
 
-## Source layout
+- [Controlling parent sources](references/parent-theory/) and [provenance](provenance/parent-theory.json).
+- [Literature and related implementations](references/notes/literature-routing.md), including the Wilson–Landis journal version and Talha's two pinned revisions.
+- [Manuscript](main.tex), [implementation equation map](moose_app/EQUATION_MAP.md), and [verification scope](validation/README.md).
+- [Separate-solid review and delivery record](reviews/separate-solids-20261026-r3/delivery-summary.md). The two-model work in [GOAL.md](GOAL.md) is historical.
 
-- `references/parent-theory/`: exact controlling manuscript sources and macros.
-- `legacy/talha/`: complete 945-file original source tree, preserved unchanged.
-- `references/pdfs/`: seven source PDFs copied with hashes and original names.
-- `provenance/`: immutable source revisions and import manifests.
-- `.agent/shared/`: version-pinned research-agent workflows.
-- `sections/`, `moose_app/`, `validation/`: new theory, implementation and checks.
-
-The new manuscript derives both fracture constructions. The one-dimensional
-plane-strain MOOSE application retains full phase dynamics; local constitutive
-checks, an independent coupled homogeneous reference, manufactured-solution
-refinement, Jacobian comparisons and no-healing tests are provided. See
-`validation/README.md` for the scope and reproduction commands. Three independent final simulated-AI reviewers accepted the same frozen
-post-editorial snapshot after three Foster cycles. See
-`reviews/DELIVERY-SUMMARY.md` and `reviews/final-20261026-r1/acceptance.json`.
-The PDF, source/code archive and review records were delivered privately;
-`reviews/delivery-20261026.json` records receipts and verified artifact hashes.
-This repository is local and uses private upstream material. Publication is not
-configured. Initialize the shared dependency with `git submodule update --init`.
-Use `python3 tools/agentctl route "manuscript derivation"` for workflow routing.
+Initialize the pinned shared workflows with `git submodule update --init`.
+Run `python3 tools/agentctl route "manuscript derivation"` from the repository
+root. The project and private source material are local.
 
 ## Build and reproduce
 
 Build the manuscript with `latexmk -lualatex -outdir=build main.tex`.
 Install Python dependencies from `validation/requirements-local-checks.txt`.
-Run the actual-energy checks with `python3 validation/check_full_constitutive.py`.
+For the currently applicable recorded checks, run
+`python3 validation/summarize_constituent.py`. The full actual-energy checker
+reproduces the older two-model check set.
 Run the independent coupled reference with
 `python3 validation/homogeneous_reference.py`; use an output path outside the
 recorded evidence directory when reproducing rather than replacing old results.
@@ -46,7 +37,8 @@ are included under `licenses/`; third-party source rights remain unchanged.
 The tracked Git bundle preserves Talha's complete history; the parent-source
 archive preserves the exact inspected TeX. The expanded source trees are local
 readable copies. After a clean clone, run `python3 tools/restore_sources.py --restore`
-to restore missing files and verify all 970 source/reference hashes. The command
+to restore missing files and verify the 970 files in the original import manifests.
+Later reference intakes carry their own provenance records. The command
 refuses to overwrite a changed source. Run without `--restore` for verification only.
 
 Install tracked hooks after submodule initialization with

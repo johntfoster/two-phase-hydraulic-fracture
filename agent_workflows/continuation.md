@@ -1,13 +1,11 @@
-# Durable continuation
+# Research continuation
 
-Read GOAL.md and the runtime checkpoint before resuming. The named automation
-continues this work every 30 minutes; its actual Gateway ID is in the checkpoint.
-Native Codex Goal controls are unavailable, so this file does not claim native
-/goal state. The owner is the requesting conversation, not a detached replacement
-project. Verify child ownership and promised reports before starting work.
+The October 2026 goal is complete and its scheduled continuation is disabled.
+The separate-solid revision has its own review and delivery record under
+[reviews](../reviews/separate-solids-20261026-r3/delivery-summary.md).
 
-A native child completion is routed to its owning parent. Use native follow-up
-for that child, and yield through the supported session continuation surface when
-waiting. A scheduler run must not edit a file with an active writer. Preserve
-snapshots and all substantive reports. Resume the next incomplete acceptance gate;
-do not replace it with a summary or treat a checkpoint as completion.
+Start new work from the [context routing guide](context-routing.md). When
+resuming ongoing work, inspect .agent-runtime/goal-checkpoint.json if present.
+Reconcile its task, snapshot, owners, open reports, and live process state.
+Keep one writer per file scope and preserve review snapshots and reports.
+Resume only the work authorized for the current task.

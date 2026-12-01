@@ -1,0 +1,564 @@
+\section{Four compressible phases and a common solid motion}
+\label{sec:ct-setting}
+
+Reactant $A$ and product $B$ share a skeleton motion $\boldsymbol\chi$.
+Gas $g$ and water $w$ move through that skeleton. We write
+$\mathbf v_\xi$ for the phase velocity and $\mathbf v_{\mathcal S}$
+for the velocity shared by the solids.
+We use the phase notation of \cite{parent2026}, with
+$\mathcal S=\{A,B\}$, $\mathcal F=\{g,w\}$, and $\xi\in\{A,B,g,w\}$.
+Each phase contains one component, so the within-phase mass fraction is one
+and we suppress the component index. The crack phase field $\alpha$ follows
+the skeleton and ranges from zero in intact material to one in fully
+fractured material. It carries energy and microforce power. The four phase
+masses carry all the mixture mass.
+
+We consider neutral elastic phases at a common fixed temperature
+$\theta=\theta_{\mathcal S}=\theta_{\mathcal F}$, with scalar solid distension
+and equilibrium capillarity. Let $\mathcal B_0$ be the skeleton reference
+region and $\mathcal B(t)=\boldsymbol\chi(\mathcal B_0,t)$ its current image.
+Write $\mathbf X$ for the reference position and $\mathbf x$ for the
+current position. The current boundary is impermeable,
+$(\mathbf v_f-\mathbf v_{\mathcal S})\cdot\mathbf n=0$, where $\mathbf n$ is the
+outward unit normal. The fluid and skeleton maps have a common normal
+variation there and may vary independently in tangential directions.
+We prescribe either the common normal motion or its conjugate traction.
+
+The intrinsic density $\bar\rho_\xi$ measures mass per unit phase volume.
+The partial density $\rho_\xi$ measures that same mass per unit mixture
+volume. The current volume fraction $\phi_\xi$ connects these measures:
+\begin{equation}
+ \rho_\xi=\phi_\xi\bar\rho_\xi,\qquad
+ \sum_\xi\phi_\xi=1,\qquad
+ \mathbf F=\nabla_{\mathbf X}\boldsymbol\chi,\qquad J=\det\mathbf F>0.
+ \label{eq:ct-measures}
+\end{equation}
+We restrict the state to positive fractions and intrinsic densities.
+The pulled-back fluid mass $J\rho_f$ measures mass per unit skeleton reference
+volume. It can change through both relative transport and conversion. Material rates use $D_\xi/Dt=\partial_t+
+\mathbf v_\xi\cdot\nabla_{\mathbf x}$ and
+$D_{\mathcal S}/Dt=\partial_t+\mathbf v_{\mathcal S}\cdot\nabla_{\mathbf x}$.
+The current mass-production rate remains $\dot c_\xi$, while the accumulated
+phase-attached material insertion is $\mathcal C_\xi$. The balances are
+\begin{align}
+ \partial_t\rho_\xi+\nabla_{\mathbf x}\cdot(\rho_\xi\mathbf v_\xi)
+ &=\dot c_\xi,
+ &\dot c_\xi&=\sum_m\nu_{\xi(m)}r_{(m)},
+ &\sum_\xi\nu_{\xi(m)}&=0,
+ \label{eq:ct-current-mass}\\
+ \left.\partial_t(J\rho_s)\right|_{\mathbf X}&=J\dot c_s,
+ &\left.\partial_t(J\rho_f)\right|_{\mathbf X}
+       +\nabla_{\mathbf X}\cdot\mathbf W_f&=J\dot c_f,
+ &\mathbf W_f&=J\mathbf F^{-1}\mathbf w_f,
+ \label{eq:ct-reference-mass}
+\end{align}
+where $\mathbf w_f=\rho_f(\mathbf v_f-\mathbf v_{\mathcal S})$ is the
+current relative mass flux. For reaction $m$, $r_{(m)}$ is the current
+mass-based rate and $\nu_{\xi(m)}$ is the mass-based stoichiometric
+coefficient of phase $\xi$. Initial masses and fractions must satisfy
+the measures and constitutive restrictions.
+
+A change in mixture volume can be accommodated by a change in the mineral
+volume or by a change in the space occupied per unit mineral volume. For
+solid $s$, $\bar{\mathbf F}_s$ describes true mineral deformation, $\bar J_s$
+is its volume ratio, and $a_s$ describes scalar distension. The common
+deformation and the solid mass constraint give
+\begin{equation}
+ \begin{gathered}
+ \mathbf F=a_s^{1/3}\bar{\mathbf F}_s,\qquad
+ J=a_s\bar J_s,\qquad \bar J_s\bar\rho_s=\bar\rho_{s0},\qquad
+ a_s=\frac{J\bar\rho_s}{\bar\rho_{s0}},\\
+ a_s\phi_s\bar\rho_{s0}=J\rho_s
+   =\phi_{s0}\bar\rho_{s0}+\mathcal C_s.
+ \end{gathered}
+ \label{eq:ct-distension}
+\end{equation}
+Here $\bar\rho_{s0}>0$ is an intrinsic material constant. Constitutive
+partials are taken on the extended state
+$(\bar{\mathbf F}_s,a_s,\bar\rho_s)$ before imposing the identities.
+The intrinsic mineral volume may change, so $a_s=J/\bar J_s$ in the
+compressible setting.
+
+The crack phase field has reference and spatial gradients
+\begin{equation}
+ \mathbf q_\alpha=\nabla_{\mathbf X}\alpha,\qquad
+ \nabla_{\mathbf x}\alpha=\mathbf F^{-T}\mathbf q_\alpha.
+ \label{eq:ct-state}
+\end{equation}
+\section{Stored energy of the two solids and pore fluids}
+\label{sec:ct-energy}
+
+The same crack cuts through both solids. To keep their energetic
+contributions separate, write the specific Helmholtz energy of each solid
+as a bulk part $\psi_s^{\rm pf}$ and a crack part. We specify $h_s$ per
+current solid-phase volume and divide by the intrinsic density to obtain
+its contribution to the mass-specific energy $\psi_s$:
+\begin{equation}
+ \begin{split}
+ \psi_s&=\psi_s^{\rm pf}(\mathbf F,\bar\rho_s,\alpha)
+       +\frac{h_s(\alpha,\nabla_{\mathbf x}\alpha)}{\bar\rho_s},
+ \qquad \psi_f=\psi_f(\bar\rho_f),\\
+ \sum_\xi\rho_\xi\psi_\xi+\phi\gamma
+ &=\sum_s\rho_s\psi_s^{\rm pf}+\sum_s\phi_sh_s
+   +\sum_f\rho_f\psi_f+\phi\gamma,\qquad
+ \phi=\sum_f\phi_f,\quad S_f=\phi_f/\phi.
+ \end{split}
+ \label{eq:ct-energy-partition}
+\end{equation}
+Thus changing a solid's volume fraction changes its share of the crack
+energy per mixture volume. Gas and water store compressive energy, and
+the capillary energy is $\phi\gamma$ per mixture volume, with porosity
+$\phi$ and saturations $S_f$. The interfacial energy is homogeneous of
+degree one in the fluid fractions. With
+$\gamma_f=\partial(\phi\gamma)/\partial\phi_f$, its value, rate, and gradient
+are related by
+\begin{equation}
+ \sum_f\phi_f\gamma_f=\phi\gamma,\qquad
+ \sder{(\phi\gamma)}=\sum_f\gamma_f\sder{\phi_f},\qquad
+ \nabla_{\mathbf x}(\phi\gamma)=\sum_f\gamma_f\nabla_{\mathbf x}\phi_f.
+ \label{eq:ct-capillary-chain}
+\end{equation}
+
+\subsection{Constituent fracture and logarithmic distension energies}
+
+The constituent laws specify how a crack weakens each solid and how much
+energy it takes to create the crack. We assign each solid its own degradation
+$g_s(\alpha)$ with $g_s(0)=1$, toughness $G_{cs}$, and regularization length
+$\ell_s$. Both laws use the same $\alpha$. Following the finite-strain pressure-coupling
+construction of \cite{fosterBiotCoupling}, we assign separate elastic
+energies to changes in shape, distension, and intrinsic mineral volume.
+The phase field degrades shear and distension. Each mineral retains its
+intrinsic compression energy.
+\begin{equation}
+ \begin{split}
+ \psi_s^{\rm pf}={}&\frac{g_s(\alpha)}{2\bar\rho_{s0}}
+ \left(\shearmod\right)
+  \left(J^{-2/3}\operatorname{tr}(\mathbf F\mathbf F^T)-3\right)\\
+ &+\frac{g_s(\alpha)}{2\bar\rho_{s0}}
+     \left(\bulkmod\right)\left(\log\frac{J}{\bar J_s}\right)^2\\
+ &+\frac{\grainmod{s}}{2\bar\rho_{s0}}(\log\bar J_s)^2,
+ \qquad \bar J_s=\frac{\bar\rho_{s0}}{\bar\rho_s},\\
+ h_s={}&G_{cs}\left(\frac{\alpha^2}{2\ell_s}
+             +\frac{\ell_s}{2}|\nabla_{\mathbf x}\alpha|^2\right),
+ \qquad G_{cs}>0,\quad\ell_s>0.
+ \end{split}
+ \label{eq:ct-constituent-energy}
+\end{equation}
+Evaluation $|_0$ means the undeformed reference state,
+$\mathbf F=\mathbf I$, $\bar\rho_s=\bar\rho_{s0}$, $\alpha=0$, and
+$\nabla_{\mathbf x}\alpha=0$, with phase fractions fixed. The two positive
+elastic coefficients are written as reference derivatives of the specific
+energy multiplied by intrinsic reference density. The shear derivative
+varies $F_{12}$ with the other entries of $\mathbf F$ fixed. The volumetric
+derivative varies $J$ at fixed normalized shape $J^{-1/3}\mathbf F$ and fixed
+$\bar\rho_s$. It therefore measures the distension stiffness per reference
+mineral volume. The grain modulus $\grainmod{s}>0$ is the reference tangent
+of the intrinsic mineral mean stress at fixed distension. In the independent
+constitutive chart, $\bar J_s$ in \eqref{eq:ct-constituent-energy} depends on
+intrinsic density. On the mass constraint, $J/\bar J_s=a_s$. A density
+variation at fixed skeleton deformation changes both logarithmic terms.
+The quadratic crack regularization is a constitutive choice. The total crack
+storage per current mixture volume is explicitly
+\begin{equation}
+ \phi_A G_{cA}\left(\frac{\alpha^2}{2\ell_A}
+                   +\frac{\ell_A}{2}|\nabla_{\mathbf x}\alpha|^2\right)
+ +\phi_B G_{cB}\left(\frac{\alpha^2}{2\ell_B}
+                   +\frac{\ell_B}{2}|\nabla_{\mathbf x}\alpha|^2\right).
+ \label{eq:ct-two-fracture-terms}
+\end{equation}
+Conversion changes the weights $\phi_A$ and $\phi_B$ while the toughnesses
+and lengths remain fixed. Varying the shared field therefore adds the two
+constituent contributions to a single local energy derivative $Y$ and
+microstress $\boldsymbol\xi_\alpha$:
+\begin{equation}
+ \begin{split}
+ Y&=\sum_{s\in\{A,B\}}\left(
+       \rho_s\frac{\partial\psi_s^{\rm pf}}{\partial \alpha}
+       +\phi_s\frac{G_{cs}}{\ell_s}\alpha\right),\\
+ \boldsymbol\xi_\alpha&=(\phi_A G_{cA}\ell_A+\phi_B G_{cB}\ell_B)
+                    \nabla_{\mathbf x}\alpha.
+ \end{split}
+ \label{eq:ct-damage-force}
+\end{equation}
+The divergence of the microstress will differentiate the local phase
+fractions along with the crack gradient. Plastic and stress-free maps are
+the identity in this elastic specialization.
+\section{Pressure equilibrium, momentum, and crack evolution}
+\label{sec:ct-variation}
+
+The Hamilton--d'Alembert variation in Appendix~\ref{sec:ct-action-details}
+gives the reversible forces associated with the stored energy and the
+parent's transfer work. We first use intrinsic-density and phase-fraction
+variations to determine the pressures. Changes in phase mass, motion and
+damage then give insertion work, momentum and the common microforce balance.
+
+\subsection{Intrinsic pressures and conversion work}
+At fixed transported mass, changing intrinsic density changes the volume
+occupied by that mass. The corresponding intrinsic pressures $\bar p_\xi$,
+constraint multipliers $\pi_\xi$, and neutral mass potentials $\hat\mu_\xi$ are
+\begin{equation}
+ \begin{aligned}
+ \bar p_s&=\bar\rho_s^2
+       \frac{\partial\psi_s^{\rm pf}}{\partial\bar\rho_s}-h_s,
+ &\bar p_f&=\bar\rho_f^2\frac{\partial\psi_f}{\partial\bar\rho_f},\\
+ \pi_s&=\phi_s\bar p_s,
+ &\pi_f&=\phi_f\bar p_f,\\
+ \hat\mu_\xi&=\psi_\xi+\frac{\pi_\xi}{\rho_\xi},
+ &\hat\mu_f&=\psi_f+\frac{\bar p_f}{\bar\rho_f}.
+ \end{aligned}
+ \label{eq:ct-pressures-potentials}
+\end{equation}
+Thus $\hat\mu_s=\psi_s^{\rm pf}+\bar\rho_s
+\partial\psi_s^{\rm pf}/\partial\bar\rho_s$. The explicit crack contribution
+cancels between $h_s/\bar\rho_s$ and the pressure term
+$-h_s/\bar\rho_s$. The potentials are mass derivatives of total bulk storage
+at fixed fractions, other phase masses, mechanical maps, damage and its
+spatial gradient. The neutral branch has $\mu_\xi=\hat\mu_\xi$ in the
+parent's notation. Fracture still affects the equilibrated densities and
+fractions through $\bar p_s$.
+Redistributing current volume among phases at fixed phase masses gives
+a common equivalent pore pressure $\bar p_E$. The solid intrinsic pressures
+equal $\bar p_E$, and the fluid pressures include the capillary derivatives.
+Here $\lambda$ enforces the volume-filling constraint:
+\begin{equation}
+ \bar p_A=\bar p_B=\bar p_E,\qquad
+ \bar p_f=\bar p_E+\gamma_f,\qquad
+ \lambda=-\bar p_E,\qquad \sum_\xi\phi_\xi=1.
+ \label{eq:ct-fraction-equilibrium}
+\end{equation}
+Thus $\bar p_E=\sum_fS_f\bar p_f-\gamma$.
+The conversion force also requires the work of transferring mass between
+moving phases. The parent's insertion coefficient is $\psi_\xi+L_\xi$.
+Varying the accumulated insertion gives $L_\xi$ in terms of the transfer
+potential $\tau$ and the phase velocity:
+\begin{equation}
+ \frac{|\mathbf v_\xi|^2}{2}+L_\xi-\pder\xi\tau
+                 -\frac{\pi_\xi}{\rho_\xi}=0,\qquad
+ L_\xi=\hat\mu_\xi-\psi_\xi+\pder\xi\tau
+                 -\frac{|\mathbf v_\xi|^2}{2}.
+ \label{eq:ct-insertion}
+\end{equation}
+Choose $A$ as the transfer reference, $\psi_A+L_A=\hat\mu_A$. Then
+\begin{equation}
+ \begin{split}
+ \sder\tau&=\frac{|\mathbf v_{\mathcal S}|^2}{2},\qquad
+ \tau(\mathbf X,0)=0,\\
+ \pder f\tau-\frac{|\mathbf v_f|^2}{2}
+ &=\left(\mathbf v_f-\mathbf v_{\mathcal S}\right)\cdot
+              \left(\nabla_{\mathbf x}\tau-\mathbf v_{\mathcal S}\right)
+       -\frac12|\mathbf v_f-\mathbf v_{\mathcal S}|^2.
+ \end{split}
+ \label{eq:ct-tau}
+\end{equation}
+The kinetic offset vanishes for either solid because both follow the
+reference phase $A$. For a moving fluid it contributes to the reaction
+coefficient even when the mass potential is known.
+\subsection{Stress, momentum, and the common crack balance}
+Common-motion and damage-gradient variation give the aggregate effective stress:
+\begin{equation}
+ \sum_s\boldsymbol\sigma_s'
+ =\sum_s\rho_s\frac{\partial\psi_s^{\rm pf}}{\partial\mathbf F}\mathbf F^T
+       -\nabla_{\mathbf x}\alpha\otimes\boldsymbol\xi_\alpha.
+ \label{eq:ct-stress-microstress}
+\end{equation}
+The metric term follows by varying $\mathbf F$ at fixed $\mathbf q_\alpha$, or
+by using \eqref{eq:ct-gradient-rate}.
+The decomposition into solid and fluid traction follows from the
+phase-map boundary work. In particular, moving the skeleton boundary
+carries the capillary energy $\phi\gamma$ with it
+[Appendix~\ref{sec:ct-action-details}, \eqref{eq:ct-domain-variation}].
+The natural tractions are
+\begin{equation}
+ \sum_s\mathbf t_s=
+ \left[\sum_s\boldsymbol\sigma_s'
+       -(1-\phi)\bar p_E\mathbf I+\phi\gamma\mathbf I\right]\mathbf n,
+ \qquad \mathbf t_f=-\phi_f\bar p_f\mathbf n.
+ \label{eq:ct-tractions}
+\end{equation}
+In divergence form, the solid traction tensor is accompanied by the reversible
+force $\bar p_E\nabla_{\mathbf x}(1-\phi)-\nabla_{\mathbf x}(\phi\gamma)$;
+the fluid tensor is accompanied by $\bar p_f\nabla_{\mathbf x}\phi_f$.
+Their sum vanishes, while their total power is
+$\sum_f\bar p_f(\mathbf v_f-\mathbf v_{\mathcal S})\cdot
+\nabla_{\mathbf x}\phi_f$ and must be retained.
+
+The coordinate variations give momentum balances for the skeleton and for
+each fluid. Here $\mathbf g$ is gravitational acceleration and $\mathbf b_\xi$
+is the interphase force per current mixture volume, with
+$\sum_\xi\mathbf b_\xi=0$.
+\begin{equation}
+ \begin{split}
+ \sum_s\rho_s\mathbf a_{\mathcal S}
+ ={}&\nabla_{\mathbf x}\cdot\sum_s\boldsymbol\sigma_s'
+ -(1-\phi)\nabla_{\mathbf x}\bar p_E
+ +\sum_s(\rho_s\mathbf g+\mathbf b_s)
+ +\sum_s\dot c_s(\nabla_{\mathbf x}\tau-\mathbf v_{\mathcal S}),\\
+ \rho_f\mathbf a_f={}&-\phi_f\nabla_{\mathbf x}\bar p_f
+ +\rho_f\mathbf g+\mathbf b_f
+ +\dot c_f(\nabla_{\mathbf x}\tau-\mathbf v_f),\qquad f\in\mathcal F.
+ \end{split}
+ \label{eq:ct-momentum}
+\end{equation}
+Here $\mathbf a_\xi=D_\xi\mathbf v_\xi/Dt$ and
+$\rho=\sum_\xi\rho_\xi$ is total mixture density.
+Only the summed solid equation is independent. Summing all phases gives
+\begin{equation}
+ \begin{split}
+ \sum_\xi\rho_\xi\mathbf a_\xi
+ &=\nabla_{\mathbf x}\cdot
+  \left(\sum_s\boldsymbol\sigma_s'-\bar p_E\mathbf I\right)
+       +\rho\mathbf g-\sum_\xi\dot c_\xi\mathbf v_\xi,\\
+ \partial_t\sum_\xi\rho_\xi\mathbf v_\xi
+ +\nabla_{\mathbf x}\cdot\sum_\xi\rho_\xi\mathbf v_\xi\otimes\mathbf v_\xi
+ &=\nabla_{\mathbf x}\cdot
+  \left(\sum_s\boldsymbol\sigma_s'-\bar p_E\mathbf I\right)+\rho\mathbf g.
+ \end{split}
+ \label{eq:ct-total-momentum}
+\end{equation}
+The acceleration form retains the transferred momentum. On using the
+phase mass balances, the corresponding conversion terms cancel from
+conservative mixture momentum.
+In the phase-field variation, $Y$ acts locally and the divergence of
+the microstress redistributes crack driving force. The body microforce
+$b_\alpha$ and resistance $R_\alpha$ enter the virtual work with opposite
+signs. With referential microstress
+$\boldsymbol\Xi_\alpha=J\mathbf F^{-1}\boldsymbol\xi_\alpha$, the balance
+and natural boundary condition are written in terms of the reference unit
+normal $\mathbf N$ and the reference microtraction $t_{\alpha0}$:
+\begin{equation}
+ J(Y+R_\alpha-b_\alpha)-\nabla_{\mathbf X}\cdot\boldsymbol\Xi_\alpha=0,
+ \qquad \boldsymbol\Xi_\alpha\cdot\mathbf N=t_{\alpha0}.
+ \label{eq:ct-damage}
+\end{equation}
+In the current configuration the balance is
+$Y-\nabla_{\mathbf x}\cdot\boldsymbol\xi_\alpha+R_\alpha-b_\alpha=0$.
+Thus the signed internal scalar microforce is $-Y-R_\alpha$ in our
+phase-field convention.
+The microtraction supplies positive external power, with
+$t_{\alpha0}\,dA=t_\alpha\,da$.
+\subsection{Dissipation, reaction, and irreversibility}
+\label{sec:ct-closures}
+
+The first law and entropy inequality give the same reversible coefficients
+as the variational calculation (Appendix~\ref{sec:ct-thermodynamics}).
+The remaining powers describe resistance to relative motion, conversion,
+and crack growth. We take positive drag for the matrix and a linear
+reaction law driven by the signed sum of the insertion coefficients.
+For the phase field, the resistance restricts the direction and extent
+of growth and may include a viscous term. Here
+$\dot\alpha=D_{\mathcal S}\alpha/Dt$.
+\begin{align}
+ \mathbf b_f&=-\mathbf k_{f\mathcal S}^{-1}
+                    (\mathbf v_f-\mathbf v_{\mathcal S}),\qquad
+ \sum_s\mathbf b_s=-\sum_f\mathbf b_f,\qquad
+ \mathbf k_{f\mathcal S}^{-1}=(\mathbf k_{f\mathcal S}^{-1})^T>0,
+ \label{eq:ct-drag}\\
+ r_{(m)}&=-\frac{K_{(m)}}{\theta}
+                \sum_\xi\nu_{\xi(m)}(\psi_\xi+L_\xi),\qquad
+ K_{(m)}\geq0,\qquad \dot c_\xi=\sum_m\nu_{\xi(m)}r_{(m)},
+ \label{eq:ct-reaction}\\
+ R_\alpha&\in\eta_\alpha\dot \alpha+N_{[0,\infty)}(\dot \alpha)+N_{(-\infty,1]}(\alpha),
+ \qquad\eta_\alpha\geq0.
+ \label{eq:ct-irreversibility}
+\end{align}
+The resulting dissipation is
+\begin{equation}
+ \begin{split}
+ &-\sum_\xi\mathbf b_\xi\cdot\mathbf v_\xi
+   -\sum_\xi\dot c_\xi(\psi_\xi+L_\xi)+R_\alpha\dot \alpha\\
+ ={}&\sum_f(\mathbf v_f-\mathbf v_{\mathcal S})\cdot
+                 \mathbf k_{f\mathcal S}^{-1}(\mathbf v_f-\mathbf v_{\mathcal S})
+ +\sum_m\frac{K_{(m)}}{\theta}
+          \left[\sum_\xi\nu_{\xi(m)}(\psi_\xi+L_\xi)\right]^2
+ +\eta_\alpha\dot \alpha^2\geq0.
+ \end{split}
+ \label{eq:ct-dissipation}
+\end{equation}
+Here $N$ denotes the normal cone to the indicated interval.
+The cones impose a nonnegative phase-field rate and $\alpha\leq1$.
+Their products with admissible rates vanish almost everywhere. The initial
+phase field lies in $[0,1]$.
+Reaction mobility is restricted to the positive-phase domain. The recovery
+\eqref{eq:ct-insertion} retains the kinetic terms in the parent reaction coefficient.
+The numerical mobility used below is $K_{(m)}/\theta$.
+The fluid momentum can also be written directly in relative velocity:
+\begin{equation}
+ \left(\mathbf k_{f\mathcal S}^{-1}+\dot c_f\mathbf I\right)
+       (\mathbf v_f-\mathbf v_{\mathcal S})
+ =-\phi_f\nabla_{\mathbf x}\bar p_f+\rho_f(\mathbf g-\mathbf a_f)
+         +\dot c_f(\nabla_{\mathbf x}\tau-\mathbf v_{\mathcal S}).
+ \label{eq:ct-relative-flow}
+\end{equation}
+The shifted resistance must be nonsingular independently of drag positivity.
+The dynamic acceleration contains the fluid-velocity derivative, so this is
+implicit rather than an algebraic Darcy law.
+Under closed material boundaries, zero microtraction, no external mechanical
+or damage work, and zero gravity, integration of
+\eqref{eq:ct-total-energy} gives the rate of the stored-plus-kinetic energy:
+\begin{equation}
+ \begin{split}
+ \frac{d}{dt}\int_{\mathcal B_0}J
+ \left[\sum_\xi\rho_\xi\left(\psi_\xi+\tfrac12|\mathbf v_\xi|^2\right)
+                    +\phi\gamma\right]dV
+ ={}&\int_{\mathcal B_0}J\left[\sum_\xi\mathbf b_\xi\cdot\mathbf v_\xi
+     +\sum_\xi\dot c_\xi(\psi_\xi+L_\xi)-R_\alpha\dot \alpha\right]dV\leq0.
+ \end{split}
+ \label{eq:ct-closed-energy}
+\end{equation}
+Mechanical and microtraction work are restored for loaded boundaries.
+In the drag-only model, dropping $\mathbf a_f$ gives a Darcy approximation.
+Dropping all
+accelerations while retaining kinetic conversion terms does not yield the
+closed free-energy identity with kinetic energy simply deleted: its power
+contains $-\sum_\xi\dot c_\xi|\mathbf v_\xi|^2/2$.
+The nonreacting quasistatic limit does recover exact free-energy decay.
+A reacting slow-motion reduction needs a consistent inertial truncation.
+\section{Mineral compression and the pressure tangent}
+\label{sec:ct-mineral-coupling}
+The logarithmic energy \eqref{eq:ct-constituent-energy} satisfies the
+scalar-distension restriction \eqref{eq:ct-scalar-compatibility}. Its
+density and deformation derivatives give the solid intrinsic pressures
+and the aggregate effective stress:
+\begin{equation}
+ \begin{split}
+ \bar p_s={}&\frac{g_s\left(\bulkmod\right)\log(J/\bar J_s)
+                   -\grainmod{s}\log\bar J_s}{\bar J_s}-h_s,\\
+ \sum_s\boldsymbol\sigma_s'={}&
+ \sum_s\phi_s\frac{\bar\rho_s}{\bar\rho_{s0}}g_s
+ \left[\begin{aligned}
+ &\left(\shearmod\right)J^{-2/3}\operatorname{dev}(\mathbf F\mathbf F^T)\\
+ &{}+\left(\bulkmod\right)\log(J/\bar J_s)\,\mathbf I
+ \end{aligned}\right]\\
+ &-\nabla_{\mathbf x}\alpha\otimes\boldsymbol\xi_\alpha.
+ \end{split}
+ \label{eq:ct-compatible-family}
+\end{equation}
+The two logarithmic terms in $\bar p_s$ follow by differentiating at fixed
+$\mathbf F$, $\alpha$, and $\mathbf q_\alpha$. The term $-h_s$ follows from
+the current mineral volume used to measure the crack energy. Hence the local
+condition $\bar p_s=\bar p_E$ is
+\begin{equation}
+ \begin{split}
+ &\left[\grainmod{s}+g_s\left(\bulkmod\right)\right]\log\bar J_s
+  +(\bar p_E+h_s)\bar J_s\\
+ &\qquad{}-g_s\left(\bulkmod\right)\log J=0.
+ \end{split}
+ \label{eq:ct-mineral-pressure-residual}
+\end{equation}
+For prescribed deformation, phase field, and equivalent pressure, each
+solid has its own scalar mineral-volume equation. At nonnegative
+$\bar p_E+h_s$ the residual increases strictly from negative to positive
+infinity over positive $\bar J_s$. At negative effective loading we follow
+the branch connected to $\bar p_E+h_s=0$ while the residual derivative
+remains positive:
+\begin{equation}
+ \grainmod{s}+g_s\left(\bulkmod\right)
+                  +(\bar p_E+h_s)\bar J_s>0.
+ \label{eq:ct-mineral-branch}
+\end{equation}
+We retain $0<\bar J_s<\exp(1)$ so that the logarithmic mineral term has a
+positive stiffness at fixed distension. Phase fractions and densities
+remain positive on the admissible branch.
+The residual degradation $g_s\geq\kappa_s>0$ applies to both tension and
+compression of the distension response. The metric of the crack gradient
+continues to contribute stress as that response degrades.
+
+Both fluids may use the illustrative barotropic laws
+\begin{equation}
+ \psi_f=\frac{\grainmod{f}}{\bar\rho_{f0}}
+ \left[\log\frac{\bar\rho_f}{\bar\rho_{f0}}
+       +\frac{\bar\rho_{f0}}{\bar\rho_f}-1\right],\qquad
+ \bar p_f=\grainmod{f}\left(\frac{\bar\rho_f}{\bar\rho_{f0}}-1\right),
+ \qquad \grainmod{f},\bar\rho_{f0}>0.
+ \label{eq:ct-fluid-eos}
+\end{equation}
+These are illustrative, uncalibrated choices; recovered densities must
+remain positive. Here $\grainmod{f}$ evaluates the parent fluid bulk modulus
+at $\bar\rho_f=\bar\rho_{f0}$. The current tangent is
+$K_f=\bar\rho_f\,\partial\bar p_f/\partial\bar\rho_f
+=(\grainmod{f})\bar\rho_f/\bar\rho_{f0}$.
+For illustration, the nondimensional capillary closure used in the
+reference calculations is
+$\gamma=0.3+0.8S_gS_w$, so
+$\gamma_g=0.3+0.8S_w^2$ and $\gamma_w=0.3+0.8S_g^2$.
+The degradation is $g_s=\kappa_s+(1-\kappa_s)(1-\alpha)^2$, with
+$(\kappa_A,\kappa_B)=(0.015,0.025)$,
+$(G_{cA},G_{cB})=(0.7,1.1)$ and $(\ell_A,\ell_B)=(0.18,0.27)$.
+These are illustrative constituent parameters, not calibrated material data.
+\subsection{Finite-strain Biot limit and the crack-gradient term}
+For $\alpha=0$ and $\mathbf q_\alpha=0$, fracture storage vanishes and the compatible
+compressible elastic specialization is recovered with the stated capillary
+corrections. If both constituents have equal degradation, toughness, and
+regularization length, their crack storage reduces to $(\phi_A+\phi_B)h_A$. With $\phi\gamma=0$ as a
+constitutive choice, capillary forces vanish. At bounded pressure and crack
+energy, $\grainmod{s}\to\infty$ gives $\bar\rho_s\to\bar\rho_{s0}$ and
+$a_s\to J$; the finite-compressibility theory does not use that limit.
+
+To find how pore pressure enters incremental mixture stress, we first
+calculate how a mineral volume responds to deformation at prescribed
+pressure. At fixed $\bar p_E$, $\alpha$, and $\mathbf q_\alpha$,
+differentiating the
+mineral equation \eqref{eq:ct-mineral-pressure-residual} gives the
+deformation derivative of the parent's intrinsic specific volume
+$\bar v_s=\bar J_s/\bar\rho_{s0}$:
+\begin{equation}
+ \rho_s\frac{\partial\bar v_s}{\partial\mathbf F}\mathbf F^T
+ =\phi_s
+   \frac{g_s\left(\bulkmod\right)\mathbf I+
+         \bar J_s\nabla_{\mathbf x}\alpha\otimes
+                   \partial h_s/\partial(\nabla_{\mathbf x}\alpha)}
+        {\grainmod{s}+g_s\left(\bulkmod\right)
+                   +(\bar p_E+h_s)\bar J_s}.
+ \label{eq:ct-tensor-pressure-path}
+\end{equation}
+The spherical term comes from the dependence of the mineral equation on
+$\log J$. The second term follows from the deformation of the spatial
+crack gradient with its reference value held fixed.
+
+The parent pressure transform adds $\bar p_E\bar v_s$ to each
+mass-specific solid energy after solving its pressure equation. At fixed
+referential phase masses, the deformation derivative of
+$\sum_s J\rho_s(\psi_s+\bar p_E\bar v_s)-J\bar p_E$ recovers the reversible
+total stress in \eqref{eq:ct-total-momentum} by the cancellation
+$\partial\psi_s/\partial\bar v_s=-\bar p_E$. Differentiating the transformed
+energy with respect to $\bar p_E$ gives the negative reference pore volume,
+$-J+\sum_s J\rho_s\bar v_s$. Interchanging the pressure and deformation
+derivatives then gives
+\begin{equation}
+ \left.\frac{\partial}{\partial\bar p_E}
+         \left(\sum_s\boldsymbol\sigma_s'-\bar p_E\mathbf I\right)
+ \right|_{\mathbf F,\{J\rho_s\},\alpha,\mathbf q_\alpha}
+ =-\mathbf I+\sum_s
+     \rho_s\left.\frac{\partial\bar v_s}{\partial\mathbf F}
+                \right|_{\bar p_E,\alpha,\mathbf q_\alpha}\mathbf F^T.
+ \label{eq:ct-biot-pressure-tangent}
+\end{equation}
+The pressure sensitivity uses the current reacted masses held fixed
+during the increment. A spatially varying crack field contributes a tensor
+term to this sensitivity.
+
+In the nonreacting, intact solid--water limit with zero capillary energy,
+$\bar p_E$ is the water pressure and $J\rho_s=\phi_{s0}\bar\rho_{s0}$.
+The source's drained bulk modulus $K$ is then obtained by relaxing the
+mineral volume at zero pressure:
+\begin{equation}
+ K=\phi_{s0}\,
+   \frac{\left(\bulkmod\right)\grainmod{s}}
+        {\left(\bulkmod\right)+\grainmod{s}}.
+ \label{eq:ct-matched-drained-modulus}
+\end{equation}
+Multiplying the specific energy by $\phi_{s0}\bar\rho_{s0}$ and substituting
+this relation recovers the matched logarithmic energy of
+\cite{fosterBiotCoupling}. In the same limit the pressure tangent
+\eqref{eq:ct-biot-pressure-tangent} is $-B\mathbf I$, with
+\begin{equation}
+ B=1-\frac{K\bar J_s}
+ {J\left[\grainmod{s}
+     +\left(1-\dfrac{K}{\phi_{s0}(\grainmod{s})}\right)\bar p_E\bar J_s\right]}.
+ \label{eq:ct-biot-source-limit}
+\end{equation}
+At the reference state and zero pressure this gives
+$B_0=1-K/(\grainmod{s})$.
+This reduction concerns the solid energy, the mineral pressure equation,
+and the reversible stress tangent. The barotropic fluid law above supplies
+fluid storage independently.

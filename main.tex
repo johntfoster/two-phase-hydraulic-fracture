@@ -10,26 +10,35 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-Reaction changes the amount, intrinsic volume, and mechanical response of a
-load-bearing solid mixture. A fracture model for this setting must account for
-the energy carried by conversion as well as the energy of a diffuse crack.
-We specialize a multicomponent reacting-mixture formulation to two compressible
-solids sharing a skeleton motion and two compressible mobile fluids. Each
-solid has its own degradation function and fracture toughness, while both
-contribute to one common damage field. Their crack energies are weighted by
-their respective current phase volumes.
-The derivation retains phase-volume weighting, the spatial crack-gradient
-metric, and the corresponding pressure, stress, and conversion derivatives.
-Hamilton--d'Alembert stationarity and the isothermal entropy inequality supply
-the balance equations, microtractions, and dissipative restrictions. The
-constitutive examples use scalar distension and an explicitly specified
-compressible elastic energy. The boundary-value setting is a closed material
-region; general reservoir boundaries require additional boundary data.
+When a reaction consumes one mineral and forms another, it changes both
+the volume of the solid and the material through which a crack grows.
+We develop a finite-deformation theory for two compressible reacting
+solids and two compressible pore fluids. The solids share a motion and
+one crack phase field, with separate degradation functions and fracture
+toughnesses. Their current phase volumes weight the crack energy.
+Hamilton--d'Alembert stationarity and the isothermal entropy inequality
+give pressure equilibrium, momentum, conversion work, and the microforce
+balance. A dissipative phase-field law imposes irreversibility. The crack
+energy enters the intrinsic pressures and
+contributes stress through the spatial gradient of the phase field.
+Logarithmic distension and mineral compression recover the nonlinear
+Biot tangent in the intact solid--water limit. A rate potential uses
+the loss of solid shear stiffness to connect matrix drag with viscous
+flow in the crack. The closed material boundary fixes the scope of the
+balance and power identities. Local checks verify the logarithmic
+constitutive derivatives, while one-dimensional numerical tests address
+the separable drag-only example.
 \end{abstract}
 \input{sections/introduction}
 \input{sections/coupled_theory}
+\input{sections/crack_flow}
 \input{sections/verification}
 \input{sections/discussion}
+\appendix
+\input{sections/variational_details}
+\input{sections/thermodynamic_details}
+\input{sections/reference_equations}
+\input{sections/homogeneous_benchmark}
 \bibliographystyle{plain}
 \bibliography{all}
 \end{document}

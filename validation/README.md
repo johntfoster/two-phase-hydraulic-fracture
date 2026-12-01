@@ -26,8 +26,8 @@ The intended minimum evidence covers:
 
 1. Phase and total mass balance with compressible A/B/g/w and reaction stoichiometry.
 2. Finite-deformation stress and density derivatives at nonunit J.
-3. Phasewise versus common-solid fracture microforces, gradient boundary terms,
-   evolving-composition derivatives and irreversible damage dissipation.
+3. Constituent fracture microforces, gradient boundary terms, derivatives from
+   evolving phase volumes, and irreversible damage dissipation.
 4. Zero-damage, zero-reaction, pure-reactant/pure-product, incompressible-limit,
    fixed-composition and single-fluid reductions.
 5. Independent residual/Jacobian checks for adapted implementation paths.
@@ -47,11 +47,10 @@ separate evidence categories. No physical validation is presently claimed.
 3. Run `python3 validation/homogeneous_reference.py` to reproduce the independent
    reaction/damage reference, its energy identity and time-refinement series.
    The canonical result is `evidence/homogeneous-reference.json`.
-4. Follow `moose_app/README.md` to build the new app and run the compiled checks
-   in `validation/moose`. These use full phase dynamics, not a selectively
-   truncated reacting Darcy equation.
-5. Run `python3 validation/plot_homogeneous.py` only when regenerating the figure
-   from the unchanged canonical JSON. It records input and output hashes.
+4. Follow `moose_app/README.md` to run the active model. Use an isolated
+   checkout for the historical batch scripts, which regenerate recorded files.
+5. For figure reproduction, use `validation/plot_constituent.py` in an isolated
+   checkout. It regenerates the constituent figure and its provenance record.
 
 The compiled material and Jacobian tests, homogeneous comparison, manufactured
 spatial refinement, and active damage-bound tests have distinct artifacts in

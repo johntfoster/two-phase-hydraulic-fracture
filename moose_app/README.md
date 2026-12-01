@@ -47,7 +47,10 @@ Both physical decks impose PETSc variational-inequality damage bounds
 `d_old <= d <= 1`. The manufactured decks intentionally prescribe forced
 interior damage and are verification problems, not physical loading recipes.
 
-Reproduce the compiled checks with Python including NumPy and SciPy:
+Reproduce the historical two-model compiled check set in an isolated checkout
+with Python, NumPy, and SciPy. These scripts write decks and evidence JSON in
+the checkout. Use the constituent selection in `validation/README.md` for the
+active claims.
 
 ```bash
 python3 validation/moose/generate_homogeneous.py
@@ -59,8 +62,8 @@ python3 validation/moose/package_evidence.py
 
 The MMS generator also requires SymPy. The runners find `conda` on PATH,
 falling back to the user's `miniconda3/bin/conda`, and invoke the `moose`
-environment. Runtime outputs remain in the ignored `.agent-runtime` directory;
-the packaging command preserves selected reproducibility evidence separately.
+environment. Raw run outputs go to the ignored `.agent-runtime` directory. The packaging
+command writes selected outputs and binding records to `validation/moose/evidence`.
 
 Original constitutive and kernel code is Apache-2.0. Imported generic MOOSE
 application scaffolding retains its source notices; see root licensing records.

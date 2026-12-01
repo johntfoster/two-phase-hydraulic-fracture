@@ -1,0 +1,175 @@
+{
+  "category": "homogeneous coupled analytical reduction and time convergence",
+  "physical_validation": false,
+  "spatial_pde_validation": false,
+  "source_sha256": "b7e4929c3963c240d07266634a8ce1ce637a656a27f54ad21c4ab54ed8d3c02b",
+  "command": "python3 validation/homogeneous_reference.py --output validation/evidence/homogeneous-reference.json",
+  "parameters": {
+    "r0": [
+      2.0,
+      3.0,
+      0.8,
+      1.2
+    ],
+    "kg": [
+      10.0,
+      12.0,
+      4.0,
+      8.0
+    ],
+    "mu": [
+      1.4,
+      0.9
+    ],
+    "bulk": [
+      2.6,
+      1.8
+    ],
+    "stoichiometry": [
+      -1.0,
+      0.8,
+      0.0,
+      0.2
+    ],
+    "stretch": 1.35,
+    "rate_mobility": 0.08,
+    "damage_viscosity": 0.6,
+    "initial_mass": [
+      0.8262,
+      1.0293750000000002,
+      0.25633333333333336,
+      0.4383125
+    ],
+    "end_time": 1.0
+  },
+  "results": [
+    {
+      "model": "I",
+      "reference_method": "DOP853 rtol=2e-11 atol=2e-13",
+      "final_extent_damage": [
+        5.265197524434686e-05,
+        0.08128061680180863
+      ],
+      "final_p": 0.19458545150166365,
+      "final_phi": [
+        0.2997557946335666,
+        0.2498490898573759,
+        0.20023318823940373,
+        0.25016192726965375
+      ],
+      "energy_initial": 0.46383083811388337,
+      "energy_final": 0.45312841734199844,
+      "integrated_dissipation": 0.010702420771894722,
+      "energy_ledger_defect": 9.787309851461146e-15,
+      "mass_defect": 4.440892098500626e-16,
+      "backward_euler": [
+        {
+          "steps": 20,
+          "dt": 0.05,
+          "error_l2_state": 0.0003260637123653951,
+          "final": [
+            4.987175085317565e-05,
+            0.08095456494263001
+          ]
+        },
+        {
+          "steps": 40,
+          "dt": 0.025,
+          "error_l2_state": 0.00015135913122934472,
+          "final": [
+            5.1195400451827236e-05,
+            0.0811292646792719
+          ]
+        },
+        {
+          "steps": 80,
+          "dt": 0.0125,
+          "error_l2_state": 7.265858270865018e-05,
+          "final": [
+            5.190528305970007e-05,
+            0.08120796205597595
+          ]
+        },
+        {
+          "steps": 160,
+          "dt": 0.00625,
+          "error_l2_state": 3.556212375538061e-05,
+          "final": [
+            5.2273776300269306e-05,
+            0.08124505668916045
+          ]
+        }
+      ],
+      "observed_orders": [
+        1.1071781794335471,
+        1.0587705833651488,
+        1.0307917406656286
+      ],
+      "min_phase_fraction": 0.19999999999999998
+    },
+    {
+      "model": "II",
+      "reference_method": "DOP853 rtol=2e-11 atol=2e-13",
+      "final_extent_damage": [
+        8.840375377932132e-05,
+        0.07729764131116375
+      ],
+      "final_p": 0.19482467598615485,
+      "final_phi": [
+        0.2997426020248671,
+        0.2498739929174866,
+        0.20022264105022386,
+        0.2501607640074223
+      ],
+      "energy_initial": 0.46383083811388337,
+      "energy_final": 0.45373517559494225,
+      "integrated_dissipation": 0.010095662518950256,
+      "energy_ledger_defect": 9.13852327144582e-15,
+      "mass_defect": 4.440892098500626e-16,
+      "backward_euler": [
+        {
+          "steps": 20,
+          "dt": 0.05,
+          "error_l2_state": 0.00027175229496611056,
+          "final": [
+            8.571036153773966e-05,
+            0.07702590236390447
+          ]
+        },
+        {
+          "steps": 40,
+          "dt": 0.025,
+          "error_l2_state": 0.00012485190339189492,
+          "final": [
+            8.698581729943013e-05,
+            0.0771727974597464
+          ]
+        },
+        {
+          "steps": 80,
+          "dt": 0.0125,
+          "error_l2_state": 5.9594922339189344e-05,
+          "final": [
+            8.767499475760721e-05,
+            0.07723805084482137
+          ]
+        },
+        {
+          "steps": 160,
+          "dt": 0.00625,
+          "error_l2_state": 2.9081618163550087e-05,
+          "final": [
+            8.803414720902983e-05,
+            0.07726856204181265
+          ]
+        }
+      ],
+      "observed_orders": [
+        1.1220744033548447,
+        1.0669564963837066,
+        1.035081867973545
+      ],
+      "min_phase_fraction": 0.19999999999999998
+    }
+  ]
+}

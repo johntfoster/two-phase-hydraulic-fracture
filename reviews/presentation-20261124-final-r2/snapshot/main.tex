@@ -1,0 +1,44 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,bm,mathrsfs,graphicx,booktabs,longtable,array}
+\usepackage{fontspec,microtype}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\input{defs}
+\title{Phase-field fracture in four-phase compressible reacting porous media}
+\author{John T. Foster}
+\date{\today}
+\begin{document}
+\maketitle
+\begin{abstract}
+When a reaction consumes one mineral and forms another, it changes both
+the volume of the solid and the material through which a crack grows.
+We develop a finite-deformation theory for two compressible reacting
+solids and two compressible pore fluids. The solids share a motion and
+one crack phase field, with separate degradation functions and fracture
+toughnesses. Their current phase volumes weight the crack energy.
+Hamilton--d'Alembert stationarity and the isothermal entropy inequality
+give pressure equilibrium, momentum, conversion work, and the microforce
+balance. A dissipative phase-field law imposes irreversibility. The crack
+energy enters the intrinsic pressures and
+contributes stress through the spatial gradient of the phase field.
+Logarithmic distension and mineral compression recover the nonlinear
+Biot tangent in the intact solid--water limit. A rate potential uses
+the loss of solid shear stiffness to connect matrix drag with viscous
+flow in the crack. The closed material boundary fixes the scope of the
+balance and power identities. Local checks verify the logarithmic
+constitutive derivatives, while one-dimensional numerical tests address
+the separable drag-only example.
+\end{abstract}
+\input{sections/introduction}
+\input{sections/coupled_theory}
+\input{sections/crack_flow}
+\input{sections/verification}
+\input{sections/discussion}
+\appendix
+\input{sections/variational_details}
+\input{sections/thermodynamic_details}
+\input{sections/reference_equations}
+\input{sections/homogeneous_benchmark}
+\bibliographystyle{plain}
+\bibliography{all}
+\end{document}

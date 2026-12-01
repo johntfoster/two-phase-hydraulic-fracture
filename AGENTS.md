@@ -2,7 +2,9 @@
 
 Read GOAL.md, VISION.md, author_style_profile.md, agent-profile.json and
 .agent/shared/AGENTS.shared.md. This independent repository owns the new work.
-Use tools/agentctl route to select applicable shared skills. The shared core is
+Use tools/agentctl route to select applicable shared skills. Read
+agent_workflows/context-routing.md for task-specific sources and entry points.
+When the user names a task category, use it to select the route. The shared core is
 an exact-pinned submodule. Preserve all source repositories unchanged.
 
 ## Scientific authority
@@ -40,6 +42,8 @@ moose_app/: active implementation, only after equation traceability is establish
 validation/: analytic checks, verification matrix, independent reference solutions.
 agent_workflows/: project-specific runbooks and input recipes, not duplicated shared skills.
 references/pdfs/: original reference PDFs; references/notes/: durable source notes.
+references/sources/: revision-pinned related source and code archives. See
+references/notes/literature-routing.md for their roles and prerequisites.
 provenance/: source revisions, byte manifests and migration map.
 legacy/talha/: exact original tree; do not change or silently relicense it.
 reviews/: immutable snapshots, independent reports and disposition matrices.
@@ -47,8 +51,9 @@ reviews/: immutable snapshots, independent reports and disposition matrices.
 
 ## Review and execution
 
-Follow the independent-peer-review-cycle and source-specialization audit supplied
-in this session, together with .agent/shared/skills/manuscript-acceptance-cycle.
+Follow the review and source-specialization routes in
+agent_workflows/context-routing.md, together with the pinned
+.agent/shared/skills/manuscript-acceptance-cycle.
 Keep every old snapshot immutable; never delete or rewrite it. Require three
 independent exact ACCEPT verdicts on one scientific snapshot, three Foster
 editorial cycles, and fresh final three-reviewer acceptance. A positive vote
@@ -61,9 +66,10 @@ citations. Keep generated outputs in build/. Every implementation object must
 trace to a new manuscript equation and have proportionate verification evidence.
 Archived upstream runs do not verify new equations.
 
-Keep one writer per file scope. Read .agent-runtime/goal-checkpoint.json and
-reconcile native child ownership and process state before resuming; no duplicate
-writers or reviewer rounds. A saved checkpoint is not an active continuation.
+Keep one writer per file scope. When resuming an active task, read
+.agent-runtime/goal-checkpoint.json if present and reconcile live ownership
+and process state. A saved checkpoint does not start a continuation. See
+agent_workflows/continuation.md for the completed project's handoff.
 Use the six-section process-log commit convention enforced by the shared hooks.
 Current authorization includes new manuscript and implementation work here.
 Do not publish private source PDFs, private code or the new repository without
