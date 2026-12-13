@@ -95,12 +95,14 @@ evaluated at the root of Eq.~\eqref{eq:mineral-equation}. Carrying out the
 derivative of Eq.~\eqref{eq:solid-energy} and using the mineral equation to
 replace the bracket gives the explicit form
 \begin{equation}
- \mathbf P=g(\alpha)\frac{\partial W''_+}{\partial\mathbf F}
+ \begin{split}
+ \mathbf P&=g(\alpha)\frac{\partial W''_+}{\partial\mathbf F}
           +\frac{\partial W''_-}{\partial\mathbf F}
  +\frac K{K_s}\big(1-m(\alpha)\big)\left(\bar p_E+h_s\right)\bar J\,
-                  \mathbf F^{-T}
- -J\left(\nabla_{\mathbf x}\alpha\otimes\boldsymbol\xi_\alpha
+                  \mathbf F^{-T}\\
+ &\quad-J\left(\nabla_{\mathbf x}\alpha\otimes\boldsymbol\xi_\alpha
                    +\bar p_E\mathbf I\right)\mathbf F^{-T},
+ \end{split}
  \label{eq:total-stress-explicit}
 \end{equation}
 with the microstress
@@ -319,12 +321,14 @@ weights~\eqref{eq:flow-weights}, without a separate interpolation.
 For a closed region without external loads or gravity, the stored plus
 kinetic energy decays at the rate of dissipation,
 \begin{equation}
+ \begin{split}
  \frac{d}{dt}\left(\mathcal U+\mathcal K\right)
- =-\int_{\mathcal B}\left[\sum_f\left(g_D\phi_f^2\mu_f
+ &=-\int_{\mathcal B}\sum_f\left(g_D\phi_f^2\mu_f
    (\mathbf v_f-\mathbf v_s)\cdot\boldsymbol\kappa_f^{-1}
    (\mathbf v_f-\mathbf v_s)
-   +\boldsymbol\sigma_f^{\rm v}:\nabla_{\mathbf x}\mathbf v_f\right)
-   +R_\alpha\dot\alpha\right]dv\leq0,
+   +\boldsymbol\sigma_f^{\rm v}:\nabla_{\mathbf x}\mathbf v_f\right)dv\\
+ &\quad-\int_{\mathcal B}R_\alpha\dot\alpha\,dv\leq0,
+ \end{split}
  \label{eq:energy-balance}
 \end{equation}
 where $\mathcal K$ is the kinetic energy. The viscous term equals

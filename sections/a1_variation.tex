@@ -71,12 +71,14 @@ variation contains a boundary term. It also depends on $\alpha$, which is
 carried by the solid, so that its spatial variation is
 $\delta\alpha-\delta\mathbf x_s\cdot\nabla_{\mathbf x}\alpha$:
 \begin{equation}
+ \begin{split}
  \delta\int_{\mathcal B(t)}\phi\gamma\,dv
- =\int_{\mathcal B}\sum_f\gamma_f
+ &=\int_{\mathcal B}\sum_f\gamma_f
   \left(\delta_f\phi_f-\delta\mathbf x_f\cdot\nabla_{\mathbf x}\phi_f\right)dv
  +\int_{\mathcal B}\phi\frac{\partial\gamma}{\partial\alpha}
-  \left(\delta\alpha-\delta\mathbf x_s\cdot\nabla_{\mathbf x}\alpha\right)dv
- +\int_{\partial\mathcal B}\phi\gamma\,\delta\mathbf x_s\cdot\mathbf n\,da .
+  \left(\delta\alpha-\delta\mathbf x_s\cdot\nabla_{\mathbf x}\alpha\right)dv\\
+ &\quad+\int_{\partial\mathcal B}\phi\gamma\,\delta\mathbf x_s\cdot\mathbf n\,da .
+ \end{split}
  \label{eq:app-domain-variation}
 \end{equation}
 Collecting terms gives the phase momentum balances

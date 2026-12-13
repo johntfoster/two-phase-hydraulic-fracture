@@ -290,10 +290,10 @@ href="#XfosterBiotCoupling">11</a>]</span>, derived from first principles
 in <span class="cite">[<a
 href="#Xfoster2025">13</a>]</span>. Its state variables are the deformation gradient and the intrinsic mineral volume ratio \(\bar J\). With
 drained shear and bulk moduli \(G\) and \(K\), both per unit reference mixture volume, and mineral bulk modulus \(K_s\),
-the intact energy per unit reference volume is </p><div class="eqblock" id="eq:intact-energy" data-label="eq:intact-energy">\begin {equation}  W_s(\mathbf F,\bar J) =\frac G2\left [J^{-2/3}\operatorname {tr}(\mathbf F\mathbf F^T)-3\right ] +\frac {K}{2\left (1-K/(\phi _{s0}K_s)\right )} \left [\ln (J/\bar J)\right ]^2 +\frac {\phi _{s0}K_s}{2}(\ln \bar J)^2 . \tag {14}\label {eq:intact-energy}  \end {equation}</div><p class="cont">
+the intact energy per unit reference volume is </p><div class="eqblock" id="eq:intact-energy" data-label="eq:intact-energy">\begin {equation}  \begin {split} W_s(\mathbf F,\bar J) &amp;=\frac G2\left [J^{-2/3}\operatorname {tr}(\mathbf F\mathbf F^T)-3\right ] +\frac {K}{2\left (1-K/(\phi _{s0}K_s)\right )} \left [\ln (J/\bar J)\right ]^2\\ &amp;\quad +\frac {\phi _{s0}K_s}{2}(\ln \bar J)^2 . \end {split} \tag {14}\label {eq:intact-energy}  \end {equation}</div><p class="cont">
 The first term is the isochoric shear energy. The second penalizes distension, \(\ln a=\ln (J/\bar J)\), and the third compresses
 the mineral. Admissible moduli satisfy \(G&gt;0\) and \(0&lt;K&lt;\phi _{s0}K_s\).
-</p><!--l. 131--><p class="indent" >   At a prescribed pore pressure \(p\), the mineral volume adjusts until the energy plus the pressure work on
+</p><!--l. 133--><p class="indent" >   At a prescribed pore pressure \(p\), the mineral volume adjusts until the energy plus the pressure work on
 the grains is stationary, \(\partial W_s/\partial \bar J=-\phi _{s0}p\). This mineral equation is </p><div class="eqblock" id="eq:intact-mineral" data-label="eq:intact-mineral">\begin {equation}  K_s\ln \bar J+\left (1-\frac {K}{\phi _{s0}K_s}\right )p\bar J -\frac K{\phi _{s0}}\ln J=0 . \tag {15}\label {eq:intact-mineral}  \end {equation}</div><p class="cont">
 Following <span class="cite">[<a
 href="#XfosterBiotCoupling">11</a>]</span>, write \(\bar J(\mathbf F,p)\) for its root and define the pressure-transformed energies </p><div class="eqblock" id="eq:pressure-transform" data-label="eq:pressure-transform">\begin {equation}  W''(\mathbf F,p)=W_s\big (\mathbf F,\bar J(\mathbf F,p)\big ),\qquad W'(\mathbf F,p)=W''(\mathbf F,p)+\phi _{s0}p\bar J(\mathbf F,p). \tag {16}\label {eq:pressure-transform}  \end {equation}</div><p class="cont">
@@ -304,11 +304,11 @@ The coefficient depends on deformation and pressure, and it reduces to the class
 undeformed, unpressurized state. At zero pressure the mineral relaxes completely and the drained energy
 is </p><div class="eqblock" id="eq:drained-energy" data-label="eq:drained-energy">\begin {equation}  W''(\mathbf F,0) =\frac G2\left [J^{-2/3}\operatorname {tr}(\mathbf F\mathbf F^T)-3\right ] +\frac K2(\ln J)^2 . \tag {18}\label {eq:drained-energy}  \end {equation}</div><p class="cont">
 These are the properties that the damaged energy must preserve in intact material.
-</p><!--l. 170-->
+</p><!--l. 172-->
    <h4 class="subsectionHead"><span class="titlemark">3.3   </span> <a
  id="x1-100003.3"></a>Damage extension</h4>
 <p class="noindent" ><span class="lbl" id="sec:damage-energy"></span> <span class="lbl" id="sec:solid-energy"></span>
-</p><!--l. 174--><p class="indent" >   Fracture should degrade the stiffness of the skeleton in tension while leaving its resistance to
+</p><!--l. 176--><p class="indent" >   Fracture should degrade the stiffness of the skeleton in tension while leaving its resistance to
 compression intact. It should also change how pore pressure couples to deformation: in a fully
 broken region the solid no longer carries a drained load, so the pore pressure acts on the full
 mixture volume and the Biot coefficient tends to one. Wilson and Landis <span class="cite">[<a
@@ -391,7 +391,7 @@ No elastic modulus is added to those of the intact law. The first line holds the
 crack energy. The second line controls the mineral volume: it relates the compression of the grains to the
 bulk deformation through a coupling factor \((K/K_s)(1-m)\) that vanishes in a broken region and through a storage
 coefficient \(C(\alpha )\).
-</p><!--l. 296--><p class="indent" >   The energy satisfies the first requirement exactly. With \(\alpha =0\), \(g=1\), \(m=0\) and \(h_s=0\), the first line is the drained
+</p><!--l. 298--><p class="indent" >   The energy satisfies the first requirement exactly. With \(\alpha =0\), \(g=1\), \(m=0\) and \(h_s=0\), the first line is the drained
 energy <a class="eqref" href="#eq:drained-energy">(18)</a>. Expanding the square and collecting the coefficients of \((\ln J)^2\), \(\ln J\ln \bar J\) and \((\ln \bar J)^2\) recovers Eq. <a class="eqref" href="#eq:intact-energy">(14)</a> identically.
 Thus the intact finite mineral law and finite Biot coefficient <a class="eqref" href="#eq:intact-biot">(17)</a> are unchanged. The second requirement
 holds by construction. Section <a
@@ -455,7 +455,7 @@ incompressible. Positive porosity in either case requires the mixture volume to 
 </p><!--l. 86--><p class="indent" >   The total first Piola stress is the deformation derivative of the solid energy at fixed mineral volume
 and reference crack gradient, together with the equivalent pore pressure, </p><div class="eqblock" id="eq:total-stress" data-label="eq:total-stress">\begin {equation}  \mathbf P=\left .\frac {\partial W}{\partial \mathbf F}\right |_{\bar J,\alpha , \nabla _{\mathbf X}\alpha }-J\bar p_E\mathbf F^{-T} \tag {29}\label {eq:total-stress}  \end {equation}</div><p class="cont">
 evaluated at the root of Eq. <a class="eqref" href="#eq:mineral-equation">(27)</a>. Carrying out the derivative of Eq. <a class="eqref" href="#eq:solid-energy">(24)</a> and using the mineral equation
-to replace the bracket gives the explicit form </p><div class="eqblock" id="eq:total-stress-explicit" data-label="eq:total-stress-explicit">\begin {equation}  \mathbf P=g(\alpha )\frac {\partial W''_+}{\partial \mathbf F} +\frac {\partial W''_-}{\partial \mathbf F} +\frac K{K_s}\big (1-m(\alpha )\big )\left (\bar p_E+h_s\right )\bar J\, \mathbf F^{-T} -J\left (\nabla _{\mathbf x}\alpha \otimes \boldsymbol \xi _\alpha +\bar p_E\mathbf I\right )\mathbf F^{-T}, \tag {30}\label {eq:total-stress-explicit}  \end {equation}</div><p class="cont">
+to replace the bracket gives the explicit form </p><div class="eqblock" id="eq:total-stress-explicit" data-label="eq:total-stress-explicit">\begin {equation}  \begin {split} \mathbf P&amp;=g(\alpha )\frac {\partial W''_+}{\partial \mathbf F} +\frac {\partial W''_-}{\partial \mathbf F} +\frac K{K_s}\big (1-m(\alpha )\big )\left (\bar p_E+h_s\right )\bar J\, \mathbf F^{-T}\\ &amp;\quad -J\left (\nabla _{\mathbf x}\alpha \otimes \boldsymbol \xi _\alpha +\bar p_E\mathbf I\right )\mathbf F^{-T}, \end {split} \tag {30}\label {eq:total-stress-explicit}  \end {equation}</div><p class="cont">
 with the microstress </p><div class="eqblock" id="eq:microstress" data-label="eq:microstress">\begin {equation}  \boldsymbol \xi _\alpha =2\phi _sG_{cs}\ell _0\nabla _{\mathbf x}\alpha . \tag {31}\label {eq:microstress}  \end {equation}</div><p class="cont">
 The first two terms are the degraded drained stress. The third is the part of the pore pressure carried by
 the grains; it vanishes in a broken region, where the pore pressure acts on the whole mixture through the
@@ -463,7 +463,7 @@ last term. The crack-gradient term arises because stretching the solid at fixed 
 the spatial gradient in the crack energy. It is absent from small-strain theories and is of higher order in the
 limit of Section <a
 href="#x1-250005">5<!--tex4ht:ref: sec:wl-limit --></a>.
-</p><!--l. 119--><p class="indent" >   The capillary energy does not appear separately in the total stress. The phase pressure
+</p><!--l. 121--><p class="indent" >   The capillary energy does not appear separately in the total stress. The phase pressure
 forces on the solid and fluids include the reversible interaction forces \(\bar p_f\nabla _{\mathbf x}\phi _f\) arising from gradients of
 the volume fractions. These sum to zero over the phases, and Euler’s identity removes the
 capillary contribution from their sum. The aggregate quasistatic momentum balance is therefore
@@ -473,11 +473,11 @@ flow closure of Section <a
 href="#x1-210004.4">4.4<!--tex4ht:ref: sec:flow-closure --></a> completes. The fraction-gradient forces act on phases that move
 at different velocities, so their power appears in the energy balance even though their sum
 vanishes.
-</p><!--l. 136-->
+</p><!--l. 138-->
    <h4 class="subsectionHead"><span class="titlemark">4.3   </span> <a
  id="x1-200004.3"></a>Crack evolution</h4>
 <p class="noindent" ><span class="lbl" id="sec:crack-evolution"></span>
-</p><!--l. 139--><p class="indent" >   The crack field satisfies a microforce balance. Per unit reference volume, the energetic driving force
+</p><!--l. 141--><p class="indent" >   The crack field satisfies a microforce balance. Per unit reference volume, the energetic driving force
 and the reference microstress are </p><div class="eqblock" id="eq:damage-force-definition" data-label="eq:damage-force-definition">\begin {equation}  Y_0=\left .\frac {\partial \big (W+J\phi \gamma \big )}{\partial \alpha } \right |_{\mathbf F,\bar J,\nabla _{\mathbf X}\alpha ,S_g},\qquad \boldsymbol \Xi _\alpha =\frac {\partial W}{\partial \nabla _{\mathbf X}\alpha } =J\mathbf F^{-1}\boldsymbol \xi _\alpha . \tag {33}\label {eq:damage-force-definition}  \end {equation}</div><p class="cont">
 Using the mineral equation as for the stress gives </p><div class="eqblock" id="eq:damage-force" data-label="eq:damage-force">\begin {equation}  \begin {split} Y_0={}&amp;g'(\alpha )W''_+ -\frac K{K_s}m'(\alpha )\left (\bar p_E+h_s\right )\bar J\ln J -\frac 12\left (\bar p_E+h_s\right )^2\bar J^2C'(\alpha )\\ &amp;+\frac {\phi _{s0}\bar JG_{cs}}{2\ell _0}\alpha +J\phi \,m'(\alpha )\big [\gamma _F(S_g)-\gamma _R(S_g)\big ] . \end {split} \tag {34}\label {eq:damage-force}  \end {equation}</div><p class="cont">
 The first term releases tensile drained energy. The second and third account for the transfer of pressure
@@ -487,7 +487,7 @@ of the crack energy. The last term is the interfacial energy released when pore 
 negative for \(\gamma _F&lt;\gamma _R\) and so assists growth where two fluids are present, but only inside the damage band, because
 \(m'\) vanishes at \(\alpha =0\) and \(\alpha =1\). It has no counterpart in single-fluid models or in models with a single-phase
 matrix.
-</p><!--l. 169--><p class="indent" >   The microforce balance and its natural boundary condition are </p><div class="eqblock" id="eq:microforce-balance" data-label="eq:microforce-balance">\begin {equation}  Y_0+JR_\alpha -\nabla _{\mathbf X}\cdot \boldsymbol \Xi _\alpha =0 \quad \text {in }\mathcal B_0,\qquad \boldsymbol \Xi _\alpha \cdot \mathbf N=0 \quad \text {on }\partial \mathcal B_0 , \tag {35}\label {eq:microforce-balance}  \end {equation}</div><p class="cont">
+</p><!--l. 171--><p class="indent" >   The microforce balance and its natural boundary condition are </p><div class="eqblock" id="eq:microforce-balance" data-label="eq:microforce-balance">\begin {equation}  Y_0+JR_\alpha -\nabla _{\mathbf X}\cdot \boldsymbol \Xi _\alpha =0 \quad \text {in }\mathcal B_0,\qquad \boldsymbol \Xi _\alpha \cdot \mathbf N=0 \quad \text {on }\partial \mathcal B_0 , \tag {35}\label {eq:microforce-balance}  \end {equation}</div><p class="cont">
 where \(R_\alpha \) is the dissipative resistance per unit current volume. We take crack growth to be irreversible and
 rate independent, with the upper bound \(\alpha \leq 1\): </p><div class="eqblock" id="eq:irreversibility" data-label="eq:irreversibility">\begin {equation}  R_\alpha \in N_{[0,\infty )}(\dot \alpha )+N_{(-\infty ,1]}(\alpha ). \tag {36}\label {eq:irreversibility}  \end {equation}</div><p class="cont">
 Here \(N_I\) is the normal cone of the interval \(I\). The inclusion gives \(\dot \alpha \geq 0\) and \(\alpha \leq 1\) and does no work along an admissible
@@ -495,11 +495,11 @@ evolution. A viscous term \(\eta _\alpha \dot \alpha \) with \(\eta _\alpha \geq
 use a small value to regularize the onset of growth (Section <a
 href="#x1-520008">8<!--tex4ht:ref: sec:two-phase-fracture --></a>). In a time-discrete setting, Eq. <a class="eqref" href="#eq:irreversibility">(36)</a>
 becomes the bound constraint \(\alpha ^{n-1}\leq \alpha ^n\leq 1\).
-</p><!--l. 193-->
+</p><!--l. 195-->
    <h4 class="subsectionHead"><span class="titlemark">4.4   </span> <a
  id="x1-210004.4"></a>Flow through the matrix and the crack</h4>
 <p class="noindent" ><span class="lbl" id="sec:flow-closure"></span>
-</p><!--l. 196--><p class="indent" >   In the intact matrix the fluids move through pores and are resisted by drag against the solid. In an
+</p><!--l. 198--><p class="indent" >   In the intact matrix the fluids move through pores and are resisted by drag against the solid. In an
 open crack they move freely and are resisted by their own viscosity. Following the Darcy–Stokes transition
 of Wilson and Landis <span class="cite">[<a
 href="#Xwilson2016hydraulic">24</a>, Sec. 2.7]</span>, we combine both mechanisms in one rate potential per unit current
@@ -508,7 +508,7 @@ Here \(\mu _f\) is the dynamic viscosity of fluid \(f\) and \(\boldsymbol \kappa
 permeability. The first term is Darcy drag; its factor \(\phi _f^2\) makes the relative volume flux \(\mathbf q_f=\phi _f(\mathbf v_f-\mathbf v_s)\) obey Darcy’s law in
 intact material. The second term is Newtonian shear dissipation per unit fluid volume, weighted by the
 fluid fraction.
-</p><!--l. 218--><p class="indent" >   The weights \(g_D\) and \(g_S\) set the transition between the two mechanisms. We use the indicator functions of
+</p><!--l. 220--><p class="indent" >   The weights \(g_D\) and \(g_S\) set the transition between the two mechanisms. We use the indicator functions of
 Wilson and Landis <span class="cite">[<a
 href="#Xwilson2016hydraulic">24</a>, Eq. (2.62)]</span>, </p><div class="eqblock" id="eq:flow-weights" data-label="eq:flow-weights">\begin {equation}  g_D=(1-\alpha )^n,\qquad g_S=\alpha ^2,\qquad n=8. \tag {38}\label {eq:flow-weights}  \end {equation}</div><p class="cont">
 The drag weight is one in intact material and zero in a fully broken region, and the shear weight does the
@@ -521,7 +521,7 @@ to the elastic degradation, \(g_D=g(\alpha )\approx 4.6(1-\alpha )^2\) for \(\om
 href="#x1-520008">8<!--tex4ht:ref: sec:two-phase-fracture --></a> below
 the cubic law by about three orders of magnitude; with \(n=8\) the in-crack flow follows the cubic
 law.
-</p><!--l. 239--><p class="indent" >   Differentiating \(\mathcal R\) with respect to the fluid velocities gives the drag force and the viscous partial stress
+</p><!--l. 241--><p class="indent" >   Differentiating \(\mathcal R\) with respect to the fluid velocities gives the drag force and the viscous partial stress
 </p><div class="eqblock" id="eq:viscous-stress" data-label="eq:viscous-stress">\begin {equation}  \mathbf b_f=-g_D\phi _f^2\mu _f\boldsymbol \kappa _f^{-1}(\mathbf v_f-\mathbf v_s), \qquad \boldsymbol \sigma _f^{\rm v}=2g_S\phi _f\mu _f \dev \operatorname {sym}\nabla _{\mathbf x}\mathbf v_f . \tag {39}\label {eq:viscous-stress}  \end {equation}</div><p class="cont">
 Neglecting fluid inertia, the momentum balance of each fluid is the Brinkman-type equation
 </p><div class="eqblock" id="eq:brinkman" data-label="eq:brinkman">\begin {equation}  \mathbf 0=\nabla _{\mathbf x}\cdot \boldsymbol \sigma _f^{\rm v} -\phi _f\nabla _{\mathbf x}\bar p_f+\rho _f\mathbf g -g_D\phi _f^2\mu _f\boldsymbol \kappa _f^{-1}(\mathbf v_f-\mathbf v_s). \tag {40}\label {eq:brinkman}  \end {equation}</div><p class="cont">
@@ -568,7 +568,7 @@ interpolation.
  id="x1-240004.4"></a><span
 class="cmbx-10x-x-109">Energy balance.</span></span>
    For a closed region without external loads or gravity, the stored plus kinetic energy decays at the rate
-of dissipation, </p><div class="eqblock" id="eq:energy-balance" data-label="eq:energy-balance">\begin {equation}  \frac {d}{dt}\left (\mathcal U+\mathcal K\right ) =-\int _{\mathcal B}\left [\sum _f\left (g_D\phi _f^2\mu _f (\mathbf v_f-\mathbf v_s)\cdot \boldsymbol \kappa _f^{-1} (\mathbf v_f-\mathbf v_s) +\boldsymbol \sigma _f^{\rm v}:\nabla _{\mathbf x}\mathbf v_f\right ) +R_\alpha \dot \alpha \right ]dv\leq 0, \tag {44}\label {eq:energy-balance}  \end {equation}</div><p class="cont">
+of dissipation, </p><div class="eqblock" id="eq:energy-balance" data-label="eq:energy-balance">\begin {equation}  \begin {split} \frac {d}{dt}\left (\mathcal U+\mathcal K\right ) &amp;=-\int _{\mathcal B}\sum _f\left (g_D\phi _f^2\mu _f (\mathbf v_f-\mathbf v_s)\cdot \boldsymbol \kappa _f^{-1} (\mathbf v_f-\mathbf v_s) +\boldsymbol \sigma _f^{\rm v}:\nabla _{\mathbf x}\mathbf v_f\right )dv\\ &amp;\quad -\int _{\mathcal B}R_\alpha \dot \alpha \,dv\leq 0, \end {split} \tag {44}\label {eq:energy-balance}  \end {equation}</div><p class="cont">
 where \(\mathcal K\) is the kinetic energy. The viscous term equals \(2g_S\phi _f\mu _f\lVert \dev \operatorname {sym}\nabla _{\mathbf x}\mathbf v_f\rVert ^2\) and is nonnegative. Appendix <a
 href="#x1-60000B">B<!--tex4ht:ref: app:thermo --></a> derives Eq. <a class="eqref" href="#eq:energy-balance">(44)</a>
 from the separate free-energy and kinetic-energy identities, in which the fraction-gradient powers
@@ -595,7 +595,7 @@ mineral equation <a class="eqref" href="#eq:mineral-equation">(27)</a> gives </
 Substituting this root into the mixture potential \(W'-J\bar p_E\), with \(W'=W+\phi _{s0}\bar p_E\bar J\), and removing the constant initial pore-volume
 term gives </p><div class="eqblock" id="eq:wl-limit-energy" data-label="eq:wl-limit-energy">\begin {equation}  \begin {split} \lim _{\eta \to 0} \frac {W'-J\bar p_E+\eta (1-\phi _{s0})\widehat p}{\eta ^2} ={}&amp;g(\alpha )\Omega ^+(\widehat {\boldsymbol \varepsilon }) +\Omega ^-(\widehat {\boldsymbol \varepsilon }) -\big [B_0+(1-B_0)m(\alpha )\big ]\widehat p \operatorname {tr}\widehat {\boldsymbol \varepsilon }\\ &amp;-\frac {C(\alpha )}{2}\widehat p^2 +\phi _{s0}\widehat G_{cs} \left [\frac {\alpha ^2}{4\ell _0}+\ell _0|\nabla _{\mathbf X}\alpha |^2\right ]. \end {split} \tag {47}\label {eq:wl-limit-energy}  \end {equation}</div><p class="cont">
 With \(\beta _s=0\) the storage coefficient is \(C=(1-m)(\phi _{s0}-K/K_s)/K_s\), and Eq. <a class="eqref" href="#eq:wl-limit-energy">(47)</a> is Eq. (2.52) of Wilson and Landis under the identifications
-</p><div class="eqblock" id="eq:wl-parameter-map" data-label="eq:wl-parameter-map">\begin {equation}  \mu ^s=G,\qquad \alpha _{\rm WL}=B_0=1-\frac K{K_s},\qquad \varphi _0=1-\phi _{s0},\qquad \frac 1N=\frac {\phi _{s0}-K/K_s}{K_s},\qquad \widehat G_c=\phi _{s0}\widehat G_{cs}, \tag {48}\label {eq:wl-parameter-map}  \end {equation}</div><p class="cont">
+</p><div class="eqblock" id="eq:wl-parameter-map" data-label="eq:wl-parameter-map">\begin {equation}  \begin {gathered} \mu ^s=G,\qquad \alpha _{\rm WL}=B_0=1-\frac K{K_s},\qquad \varphi _0=1-\phi _{s0},\\ \frac 1N=\frac {\phi _{s0}-K/K_s}{K_s},\qquad \widehat G_c=\phi _{s0}\widehat G_{cs}, \end {gathered} \tag {48}\label {eq:wl-parameter-map}  \end {equation}</div><p class="cont">
 together with their integrity variable \(1-\alpha \). Here \(\alpha _{\rm WL}\) is their Biot coefficient, \(\varphi _0\) their initial porosity and \(N\) their
 Biot modulus. The last identification in Eq. <a class="eqref" href="#eq:wl-parameter-map">(48)</a> reproduces their relation \(1/N=(\alpha _{\rm WL}-\varphi _0)(1-\alpha _{\rm WL})/K\), so it introduces
 no new modulus. Differentiating Eq. <a class="eqref" href="#eq:wl-limit-energy">(47)</a> recovers their stress, increment of fluid content,
@@ -605,18 +605,18 @@ which is the third requirement of Section <a
 href="#x1-100003.3">3.3<!--tex4ht:ref: sec:damage-energy --></a>. Degrading only the distension penalty of the intact law
 would not produce both relations; the factor \(1-m(\alpha )\) inside the square and the storage interpolation in \(C(\alpha )\) are both
 necessary.
-</p><!--l. 81--><p class="indent" >   The finite theory differs from the Wilson–Landis model in three ways that vanish in this limit: the
+</p><!--l. 83--><p class="indent" >   The finite theory differs from the Wilson–Landis model in three ways that vanish in this limit: the
 logarithmic strain and its finite spectral split, the crack energy per current solid volume and its spatial
 gradient metric, and the nonlinear mineral equation. A fourth difference does not vanish: with the physical
 compliance \(\beta _s=1/K_s\), the fully broken material retains storage \(\phi _{s0}/K_s\) at first order in pressure. Recovering the
 Wilson–Landis model therefore requires both the small-strain limit and the choice \(\beta _s=0\). In the benchmarks we
 keep the finite material and make these two choices explicitly; no separate small-strain material is
 used.
-</p><!--l. 91-->
+</p><!--l. 93-->
    <h4 class="subsectionHead"><span class="titlemark">5.2   </span> <a
  id="x1-270005.2"></a>Hydraulic scaling</h4>
 <p class="noindent" ><span class="lbl" id="sec:hydraulic-scaling"></span>
-</p><!--l. 94--><p class="indent" >   The constitutive limit alone does not fix how a flow problem approaches the small-strain limit.
+</p><!--l. 96--><p class="indent" >   The constitutive limit alone does not fix how a flow problem approaches the small-strain limit.
 For a single incompressible fluid driven by an injection rate \(Q\) per unit out-of-plane length,
 the leading fluid content in a cell is \(O(\eta )\). If the injection, permeability and time also scale as
 </p><div class="eqblock" id="eq:hydraulic-scaling" data-label="eq:hydraulic-scaling">\begin {equation}  t=\eta ^{-3}\widehat t,\qquad Q=\eta ^4\widehat Q,\qquad \kappa =\eta ^3\widehat \kappa , \tag {50}\label {eq:hydraulic-scaling}  \end {equation}</div><p class="cont">
@@ -627,11 +627,11 @@ href="#Xdetournay2004">10</a>]</span> that distinguishes toughness- and viscosit
 family of finite-deformation calculations with decreasing \(\eta \) approaches one small-strain history. We compare
 such histories at matched \(\widehat t=\eta ^3t\) using the rescaled displacement \(\mathbf u/\eta \), pressure \(\bar p_E/\eta \) and the unscaled damage
 field.
-</p><!--l. 113-->
+</p><!--l. 115-->
    <h4 class="subsectionHead"><span class="titlemark">5.3   </span> <a
  id="x1-280005.3"></a>Flow in openings narrower than an element</h4>
 <p class="noindent" ><span class="lbl" id="sec:wl-flow-closure"></span>
-</p><!--l. 116--><p class="indent" >   The hydraulic scaling makes the crack opening \(w=O(\eta )\), while the element size \(h\) stays fixed. In the limit the
+</p><!--l. 118--><p class="indent" >   The hydraulic scaling makes the crack opening \(w=O(\eta )\), while the element size \(h\) stays fixed. In the limit the
 opening therefore lies inside one row of elements, and the shear term of Eq. <a class="eqref" href="#eq:brinkman">(40)</a> can resolve the velocity
 only on the element scale. Consider a fully damaged element of width \(h\), filled with one fluid, whose normal
 stretch is \(\lambda =1+w/h\), and let \(\phi _f\) be its fluid fraction. Pressure force and shear are both weighted by \(\phi _f\) in Eq. <a class="eqref" href="#eq:brinkman">(40)</a>, so the
@@ -639,7 +639,7 @@ element carries the volume flow \(\phi _f h^3/(12\mu _f)\) per unit pressure gra
 band of broken material with reference porosity \(\varphi _0\) conducts as if it were an open channel of width \(h\), and the
 conductance of the opening itself scales with \(h\) rather than \(w\). Both errors grow without bound as
 \(w/h\to 0\).
-</p><!--l. 129--><p class="indent" >   Wilson and Landis met the same difficulty with an apparent viscosity that depends on an element
+</p><!--l. 131--><p class="indent" >   Wilson and Landis met the same difficulty with an apparent viscosity that depends on an element
 estimate of the opening <span class="cite">[<a
 href="#Xwilson2016hydraulic">24</a>]</span>. We adopt their factor and weight it by the total fluid fraction \(\phi =\phi _g+\phi _w=1-\phi _s\):
 </p><div class="eqblock" id="eq:apparent-viscosity" data-label="eq:apparent-viscosity">\begin {equation}  \mu _f^{\rm app} =\mu _f\,\phi \left (\frac {\lambda }{\lambda -1}\right )^{3}, \qquad \lambda \geq \lambda _c . \tag {51}\label {eq:apparent-viscosity}  \end {equation}</div><p class="cont">
@@ -1397,7 +1397,7 @@ class="cmbx-10x-x-109">Motions.</span></span>
 </p><div class="eqblock" id="eq:app-effective-stress" data-label="eq:app-effective-stress">\begin {equation}  \boldsymbol \sigma _s'=\rho _s\frac {\partial \psi _s^{\rm b}}{\partial \mathbf F} \mathbf F^T-\nabla _{\mathbf x}\alpha \otimes \boldsymbol \xi _\alpha , \tag {60}\label {eq:app-effective-stress}  \end {equation}</div><p class="cont">
 where the second term comes from the deformation dependence of \(\nabla _{\mathbf x}\alpha \) in Eq. <a class="eqref" href="#eq:crack-gradient">(8)</a>. The capillary energy is
 integrated over a region that moves with the solid, so its variation contains a boundary term. It also
-depends on \(\alpha \), which is carried by the solid, so that its spatial variation is \(\delta \alpha -\delta \mathbf x_s\cdot \nabla _{\mathbf x}\alpha \): </p><div class="eqblock" id="eq:app-domain-variation" data-label="eq:app-domain-variation">\begin {equation}  \delta \int _{\mathcal B(t)}\phi \gamma \,dv =\int _{\mathcal B}\sum _f\gamma _f \left (\delta _f\phi _f-\delta \mathbf x_f\cdot \nabla _{\mathbf x}\phi _f\right )dv +\int _{\mathcal B}\phi \frac {\partial \gamma }{\partial \alpha } \left (\delta \alpha -\delta \mathbf x_s\cdot \nabla _{\mathbf x}\alpha \right )dv +\int _{\partial \mathcal B}\phi \gamma \,\delta \mathbf x_s\cdot \mathbf n\,da . \tag {61}\label {eq:app-domain-variation}  \end {equation}</div><p class="cont">
+depends on \(\alpha \), which is carried by the solid, so that its spatial variation is \(\delta \alpha -\delta \mathbf x_s\cdot \nabla _{\mathbf x}\alpha \): </p><div class="eqblock" id="eq:app-domain-variation" data-label="eq:app-domain-variation">\begin {equation}  \begin {split} \delta \int _{\mathcal B(t)}\phi \gamma \,dv &amp;=\int _{\mathcal B}\sum _f\gamma _f \left (\delta _f\phi _f-\delta \mathbf x_f\cdot \nabla _{\mathbf x}\phi _f\right )dv +\int _{\mathcal B}\phi \frac {\partial \gamma }{\partial \alpha } \left (\delta \alpha -\delta \mathbf x_s\cdot \nabla _{\mathbf x}\alpha \right )dv\\ &amp;\quad +\int _{\partial \mathcal B}\phi \gamma \,\delta \mathbf x_s\cdot \mathbf n\,da . \end {split} \tag {61}\label {eq:app-domain-variation}  \end {equation}</div><p class="cont">
 Collecting terms gives the phase momentum balances </p><div class="eqblock" id="eq:app-momentum" data-label="eq:app-momentum">\begin {equation}  \begin {aligned} \rho _s\mathbf a_s &amp;=\nabla _{\mathbf x}\cdot \boldsymbol \sigma _s' -(1-\phi )\nabla _{\mathbf x}\bar p_E +\phi \frac {\partial \gamma }{\partial \alpha }\nabla _{\mathbf x}\alpha +\rho _s\mathbf g+\mathbf b_s,\\ \rho _f\mathbf a_f&amp;=-\phi _f\nabla _{\mathbf x}\bar p_f +\rho _f\mathbf g+\mathbf b_f, \end {aligned} \tag {62}\label {eq:app-momentum}  \end {equation}</div><p class="cont">
 and the natural tractions </p><div class="eqblock" id="eq:app-tractions" data-label="eq:app-tractions">\begin {equation}  \mathbf t_s=\left [\boldsymbol \sigma _s'-(1-\phi )\bar p_E\mathbf I +\phi \gamma \mathbf I\right ]\mathbf n,\qquad \mathbf t_f=-\phi _f\bar p_f\mathbf n . \tag {63}\label {eq:app-tractions}  \end {equation}</div><p class="cont">
 Summing Eq. <a class="eqref" href="#eq:app-momentum">(62)</a> over the phases and using \(\bar p_f=\bar p_E+\gamma _f\) with \(\sum _f\phi _f\nabla _{\mathbf x}\gamma _f =\phi \,(\partial \gamma /\partial \alpha )\nabla _{\mathbf x}\alpha \), which follows from Euler’s identity and the chain
@@ -1443,7 +1443,7 @@ pressures, the effective stress <a class="eqref" href="#eq:app-effective-stress
 </p><div class="eqblock" id="eq:app-coleman-noll" data-label="eq:app-coleman-noll">\begin {equation}  \theta \Gamma =R_\alpha \dot \alpha -\sum _\xi \mathbf b_\xi \cdot \mathbf v_\xi +\sum _f\boldsymbol \sigma _f^{\rm v}:\nabla _{\mathbf x}\mathbf v_f\geq 0, \tag {70}\label {eq:app-coleman-noll}  \end {equation}</div><p class="cont">
 where \(\Gamma \) is the entropy production. Because \(\sum _\xi \mathbf b_\xi =\mathbf 0\), the drag term is \(-\sum _f\mathbf b_f\cdot (\mathbf v_f-\mathbf v_s)\). The closures of Section <a
 href="#x1-160004">4<!--tex4ht:ref: sec:governing --></a> give
-</p><div class="eqblock" id="eq:app-dissipation" data-label="eq:app-dissipation">\begin {equation}  \theta \Gamma =\sum _f\Big [g_D\phi _f^2\mu _f(\mathbf v_f-\mathbf v_s)\cdot \boldsymbol \kappa _f^{-1}(\mathbf v_f-\mathbf v_s) +2g_S\phi _f\mu _f\lVert \dev \operatorname {sym}\nabla _{\mathbf x} \mathbf v_f\rVert ^2\Big ]+\eta _\alpha \dot \alpha ^2\geq 0, \tag {71}\label {eq:app-dissipation}  \end {equation}</div><p class="cont">
+</p><div class="eqblock" id="eq:app-dissipation" data-label="eq:app-dissipation">\begin {equation}  \begin {split} \theta \Gamma &amp;=\sum _f g_D\phi _f^2\mu _f(\mathbf v_f-\mathbf v_s)\cdot \boldsymbol \kappa _f^{-1}(\mathbf v_f-\mathbf v_s)\\ &amp;\quad +\sum _f 2g_S\phi _f\mu _f\lVert \dev \operatorname {sym}\nabla _{\mathbf x} \mathbf v_f\rVert ^2+\eta _\alpha \dot \alpha ^2\geq 0, \end {split} \tag {71}\label {eq:app-dissipation}  \end {equation}</div><p class="cont">
 since the normal-cone forces in Eq. <a class="eqref" href="#eq:irreversibility">(36)</a> do no work along an admissible evolution. Each term is
 nonnegative for nonnegative weights, positive viscosities and positive definite permeabilities.
 </p>
@@ -1465,7 +1465,7 @@ which avoids subtracting a common continuous pressure. The damage is continuous,
 same value on both sides of a face. For the penalty mobility we hold the skeleton motion,
 porosity and damage fixed and take the principal part of Eq. <a class="eqref" href="#eq:brinkman">(40)</a> for a mode with wave vector \(\mathbf k\);
 divided by \(\phi _f\), the intrinsic viscous operator has symbol \(\mu _fg_S(|\mathbf k|^2\mathbf I+\mathbf k\otimes \mathbf k/3)\). Sampling the element scale with \(\mathbf k_i=\mathbf F^{-T}\mathbf e_i/h_E\) gives
-</p><div class="eqblock" id="eq:app-brinkman-mobility" data-label="eq:app-brinkman-mobility">\begin {equation}  \mathbf H_E=\sum _i\left (|\mathbf k_i|^2\mathbf I+ \mathbf k_i\otimes \mathbf k_i/3\right ),\qquad \mathbf D_f=\frac {\mu _fg_D}{\kappa k_{{\rm r}f}}\mathbf I +\frac {\mu _fg_S}{\phi _f}\mathbf H_E,\qquad \mathbf M_f=J\bar \rho _f\mathbf F^{-1}\mathbf D_f^{-1}\mathbf F^{-T}, \tag {73}\label {eq:app-brinkman-mobility}  \end {equation}</div><p class="cont">
+</p><div class="eqblock" id="eq:app-brinkman-mobility" data-label="eq:app-brinkman-mobility">\begin {equation}  \begin {gathered} \mathbf H_E=\sum _i\left (|\mathbf k_i|^2\mathbf I+ \mathbf k_i\otimes \mathbf k_i/3\right ),\qquad \mathbf D_f=\frac {\mu _fg_D}{\kappa k_{{\rm r}f}}\mathbf I +\frac {\mu _fg_S}{\phi _f}\mathbf H_E,\\ \mathbf M_f=J\bar \rho _f\mathbf F^{-1}\mathbf D_f^{-1}\mathbf F^{-T}, \end {gathered} \tag {73}\label {eq:app-brinkman-mobility}  \end {equation}</div><p class="cont">
 where \(\kappa \) is the absolute permeability and \(k_{{\rm r}f}\) the relative permeability. At \(g_S=0\) this is the Darcy mobility. At \(g_D=0\) it
 scales as \(\bar \rho _f\phi _fh_E^2/\mu _f\), so the pressure-jump coefficient remains finite. At a pressure reservoir with prescribed pressure \(p_{f,\partial }\)
 the same flux is used with the jump replaced by \(\bar p_f-p_{f,\partial }\).
