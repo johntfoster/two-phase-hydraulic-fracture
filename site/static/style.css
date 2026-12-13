@@ -116,7 +116,9 @@ article hr { display: none; }
   color: #fff; background: var(--accent);
   border-radius: 3px; padding: .08rem .3rem; margin-top: .05rem;
 }
-.mnote.repro .glyph { background: #2f5d50; }
+.mnote .repro .glyph { background: #2f5d50; }
+.mnote .proof .glyph { background: #3d4f7c; }
+.mnote button.inspect + button.inspect { margin-top: .15rem; }
 .mnote .what { display: block; color: var(--ink); }
 .mnote .where { display: block; font-family: var(--mono); font-size: .66rem; word-break: break-all; }
 
@@ -213,3 +215,12 @@ header.paper-head .affiliations { list-style: none; padding: 0; margin: 0 0 1rem
 header.paper-head .affiliations sup { margin-right: .3em; }
 article a.doi { font-family: var(--sans); font-size: .78rem; white-space: nowrap; }
 article .thebibliography p { text-align: left; hyphens: manual; }
+/* Equation preview shown after hovering an equation reference for one second. */
+.eqpop { position: absolute; z-index: 60; max-width: min(46rem, calc(100vw - 16px));
+  overflow-x: auto; overflow-y: hidden; background: var(--paper); border: 1px solid var(--rule); border-radius: 6px;
+  box-shadow: 0 6px 22px rgba(40, 30, 10, .18); padding: .35rem .9rem .5rem; }
+.eqpop[hidden] { display: none; }
+.eqpop-head { font: 600 .72rem/1.2 system-ui, sans-serif; letter-spacing: .04em;
+  text-transform: uppercase; color: var(--muted); margin-bottom: .1rem; }
+.eqpop mjx-container[display="true"] { display: inline-block !important; margin: .3rem 0 !important;
+  overflow: visible !important; min-width: 0 !important; padding: 0 !important; }

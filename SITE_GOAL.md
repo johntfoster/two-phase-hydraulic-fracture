@@ -23,6 +23,15 @@ margin notes:
    expected outputs, with every file viewable.
 4. Every figure is 100% reproducible from a clean clone with `moose_app/` as
    committed.
+5. Hovering an equation reference for one second shows that equation in a
+   popup; clicking still jumps to it (added 13 December 2026).
+6. Every equation with a symbolic (SymPy) derivation check carries a
+   **SymPy** margin note that opens the check at its line, with the identity
+   it proves and the command that runs it (added 13 December 2026).
+7. The tooling is portable: everything specific to this paper lives in
+   `site/site.json` and `site/data/`, so another repository reproduces the
+   same site by copying the generic tools (see the `paper-website-update`
+   skill, "Porting to another repository").
 
 ## How the site is built
 
@@ -33,7 +42,9 @@ margin notes:
 | Site assembly (standard-library Python) | CI and local | `python3 site/build_site.py [--output DIR]` |
 | Deployment | GitHub Actions `pages.yml`, shared `research-site.yml` | push to `main` |
 
-Data: `site/data/equation-anchors.json` binds equation labels to source lines;
+Data: `site/site.json` holds the per-repository settings;
+`site/data/equation-anchors.json` binds equation labels to source lines;
+`site/data/derivation-checks.json` binds them to symbolic checks;
 `examples/<id>/example.json` and `examples/<id>/README.md` describe each
 example. `site/build_site.py` drops any anchor whose file no longer exists;
 re-check anchors after editing an implementation.
@@ -44,6 +55,13 @@ re-check anchors after editing an implementation.
 - [x] Margin code notes for every implemented equation (59 of 83 at creation;
       23 are theory or derivation steps).
 - [x] One reproduction page per example; every listed file viewable.
+- [x] Equation-reference hover popups (1 s delay; keyboard focus too).
+- [x] SymPy margin notes: 15 equations from `reduction/proof.py` and
+      `reduction/verify_two_fluid_power.py` at creation.
+- [x] No display wider than the text column (checked 13 December 2026).
+- [ ] Derivation-check mappings marked `confidence: medium` reviewed by the author.
+- [ ] Generic tools moved to the shared workflow repository so other papers
+      pick them up by pin.
 - [ ] Every published figure regenerated with the committed `moose_app/`
       (see the status table).
 - [ ] Every required input tracked: no recipe depends on `.agent-runtime/`

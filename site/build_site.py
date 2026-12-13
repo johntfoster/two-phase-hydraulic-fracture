@@ -6,7 +6,9 @@ Inputs (all tracked):
   site/data/equation-anchors.json   equation label -> implementing source lines
   examples/<id>/example.json  reproduction recipe for each verified example
   examples/<id>/README.md     human instructions for that example
-  moose_app/                  C++ sources shown in the code viewer
+  site/site.json              per-repository settings (code directories, repository, text)
+  site/data/derivation-checks.json  symbolic derivation checks for margin notes
+  <code dirs>                 implementation sources shown in the code viewer
   site/static/                CSS, JS and vendored libraries
 
 Output: .agent-runtime/site/ (or --output DIR), ready for GitHub Pages.
@@ -23,16 +25,15 @@ import subprocess
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
-SITE = ROOT / "site"
-REPOSITORY = "https://github.com/johntfoster/two-phase-hydraulic-fracture"
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from siteconfig import CONFIG, ROOT, SITE  # noqa: E402
+
+REPOSITORY = CONFIG["repository"]
+CODE = CONFIG["code"]
 
 LANG = {".C": "cpp", ".h": "cpp", ".cpp": "cpp", ".py": "python", ".i": "ini",
         ".sh": "bash", ".md": "markdown", ".json": "json", ".yml": "yaml",
         ".yaml": "yaml", ".tex": "latex", ".csv": "plaintext", ".txt": "plaintext"}
-APP_SUFFIXES = {".C", ".h"}
-APP_EXTRA = ["moose_app/Makefile", "moose_app/build.sh", "moose_app/README.md",
-             "moose_app/EQUATION_MAP.md"]
 
 
 def revision() -> str:
@@ -69,7 +70,7 @@ def page(title: str, body: str, *, base: str, current: str = "", extra_head: str
 <link rel="stylesheet" href="{base}/static/vendor/hljs-github.min.css">
 {extra_head}</head>
 <body data-base="{base}" {attrs}>
-<nav class="sitebar"><a class="brand" href="{base}/index.html">Two-phase hydraulic fracture · companion</a>{links}
+<nav class="sitebar"><a class="brand" href="{base}/index.html">{html.escape(CONFIG["brand"])}</a>{links}
 <a href="{REPOSITORY}">GitHub</a></nav>
 {body}
 {scripts}
@@ -112,9 +113,37 @@ def load_anchors(meta: dict) -> list[dict]:
     return out
 
 
+def load_derivations(meta: dict) -> list[dict]:
+    """Flatten the derivation-check list, locating each check's line by its anchor text."""
+    path = SITE / "data" / "derivation-checks.json"
+    if not path.exists():
+        return []
+    checks, errors = [], []
+    for spec in json.loads(path.read_text())["scripts"]:
+        src = ROOT / spec["script"]
+        if not src.is_file():
+            errors.append(f"missing derivation script {spec['script']}")
+            continue
+        lines = src.read_text().splitlines()
+        for c in spec["checks"]:
+            hits = [i + 1 for i, text in enumerate(lines) if c["anchor_text"] in text]
+            if len(hits) != 1:
+                errors.append(f"{spec['script']}: anchor {c['anchor_text']!r} found {len(hits)} times")
+                continue
+            for label in c["labels"]:
+                if label not in meta["labels"]:
+                    errors.append(f"{spec['script']}: label {label} is not in the manuscript")
+            checks.append({"script": spec["script"], "title": spec["title"], "run": spec.get("run", ""),
+                           "name": c["name"], "statement": c["statement"], "labels": c["labels"],
+                           "confidence": c.get("confidence", ""), "line": hits[0]})
+    if errors:
+        sys.exit("derivation checks:\n  " + "\n  ".join(errors))
+    return checks
+
+
 def load_examples() -> list[dict]:
     examples = []
-    for spec in sorted((ROOT / "examples").glob("*/example.json")):
+    for spec in sorted((ROOT / CONFIG["examples_dir"]).glob("*/example.json")):
         ex = json.loads(spec.read_text())
         ex["dir"] = str(spec.parent.relative_to(ROOT))
         files = [{"path": f"{ex['dir']}/README.md", "role": "instructions"}]
@@ -140,7 +169,8 @@ def publish_file(rel: str, out: Path, group: str, catalog: dict) -> None:
 MANUSCRIPT_BODY = """<div class="page">
 <div class="status-banner">Working preprint, rendered from the LaTeX source at revision
 <a href="{repo}/tree/{rev}"><code>{rev_short}</code></a>. Margin notes marked
-<b>C++</b> open the implementing MOOSE source at the line that evaluates the equation;
+<b>{code_label}</b> open {code_description};
+notes marked <b>SymPy</b> open the symbolic check of a derivation;
 notes marked <b>RUN</b> open the complete recipe that regenerates a figure or table.</div>
 <article>
 <header class="paper-head"><h1>{title}</h1><p class="byline">{author}</p>{affiliations}
@@ -157,7 +187,7 @@ notes marked <b>RUN</b> open the complete recipe that regenerates a figure or ta
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--output", default=str(ROOT / ".agent-runtime" / "site"))
+    ap.add_argument("--output", default=str(ROOT / CONFIG["output"]))
     args = ap.parse_args()
     out = Path(args.output)
     if out.exists():
@@ -168,6 +198,7 @@ def main() -> int:
     meta = json.loads((SITE / "manuscript" / "meta.json").read_text())
     anchors = load_anchors(meta)
     examples = load_examples()
+    derivations = load_derivations(meta)
 
     shutil.copytree(SITE / "static", out / "static")
     shutil.copytree(SITE / "manuscript", out / "manuscript")
@@ -176,30 +207,37 @@ def main() -> int:
 
     # Source files: the whole app, then every file each example needs.
     catalog: dict[str, dict] = {}
-    for src in sorted((ROOT / "moose_app").rglob("*")):
-        rel = str(src.relative_to(ROOT))
-        if src.suffix in APP_SUFFIXES and "/build/" not in rel and tracked(rel):
-            publish_file(rel, out, "MOOSE application", catalog)
-    for rel in APP_EXTRA:
-        publish_file(rel, out, "MOOSE application", catalog)
+    for d in CODE["dirs"]:
+        for src in sorted((ROOT / d).rglob("*")):
+            rel = str(src.relative_to(ROOT))
+            if (src.suffix in CODE["suffixes"] and not any(x in rel for x in CODE["exclude"])
+                    and tracked(rel)):
+                publish_file(rel, out, CODE["name"], catalog)
+    for rel in CODE["extra"]:
+        publish_file(rel, out, CODE["name"], catalog)
+    for d in derivations:
+        publish_file(d["script"], out, "Derivation checks", catalog)
     for ex in examples:
         for f in ex["files"]:
             publish_file(f["path"], out, f"Example: {ex['title']}", catalog)
-    files = sorted(catalog.values(), key=lambda f: (f["group"] != "MOOSE application", f["group"], f["path"]))
+    files = sorted(catalog.values(), key=lambda f: (f["group"] != CODE["name"], f["group"], f["path"]))
 
     (out / "data" / "files.json").write_text(json.dumps(files, indent=1))
     (out / "data" / "equation-anchors.json").write_text(json.dumps(anchors, indent=1))
+    (out / "data" / "derivation-checks.json").write_text(json.dumps(derivations, indent=1))
     (out / "data" / "examples.json").write_text(json.dumps(
         [{k: ex.get(k) for k in ("id", "title", "labels", "status", "files", "summary")}
          for ex in examples], indent=1))
-    (out / "data" / "site.json").write_text(json.dumps({"repository": REPOSITORY, "revision": rev}))
+    (out / "data" / "site.json").write_text(json.dumps({"repository": REPOSITORY, "revision": rev,
+                                                         "code_label": CODE["label"]}))
 
     # Manuscript page.
     mathjax = ("<script>window.MathJax={tex:{macros:%s,tags:'none'},svg:{fontCache:'global'}};"
                "</script>\n<script defer src=\"static/vendor/tex-svg.js\"></script>"
                % json.dumps(meta["macros"]))
     body = MANUSCRIPT_BODY.format(
-        repo=REPOSITORY, rev=rev, rev_short=rev[:10], title=html.escape(meta["title"]),
+        repo=REPOSITORY, rev=rev, code_label=html.escape(CODE["label"]),
+        code_description=CODE["description"], rev_short=rev[:10], title=html.escape(meta["title"]),
         author=byline(meta), affiliations=affiliation_list(meta),
         body=(SITE / "manuscript" / "body.html").read_text().replace('src="fig/', 'src="manuscript/fig/'))
     (out / "index.html").write_text(page(meta["title"], body, base=".", current="Manuscript",
@@ -229,7 +267,7 @@ def main() -> int:
                     f'<td>{labels}</td><td><span class="badge {ex["status"]}">{ex["status"]}</span></td>'
                     f'<td>{html.escape(ex.get("cost", ""))}</td></tr>')
         doc = f"""<div class="doc"><p><span id="status" class="badge"></span>
-<a href="{REPOSITORY}/tree/{rev}/{ex['dir']}">examples/{ex['id']}/ on GitHub</a></p>
+<a href="{REPOSITORY}/tree/{rev}/{ex['dir']}">{ex['dir']}/ on GitHub</a></p>
 <div id="readme"></div>
 <h2>Every file this example uses</h2>
 <table><tbody id="files"></tbody></table></div>"""
@@ -239,16 +277,12 @@ def main() -> int:
                     '<script src="../static/vendor/highlight.min.js"></script>'
                     '<script src="../static/example.js"></script>'))
     index = f"""<div class="doc"><h1>Reproducing the manuscript</h1>
-<p>Each verified example below has a page with the complete recipe: the MOOSE input files,
-the input generators, the post-processing and plotting scripts, the commands and the expected
-cost. Every file opens in the source viewer. Examples still running are marked; their
-instructions are final, and the figure appears once the run completes.</p>
-<p>All examples use the application in <code>moose_app/</code>; see
-<a href="setup.html">building the application</a> first.</p>
+<p>{CONFIG["examples_intro"]}</p>
+<p>{CONFIG["examples_setup_note"]}</p>
 <table><thead><tr><th>Example</th><th>Manuscript items</th><th>Status</th><th>Cost</th></tr></thead>
 <tbody>{''.join(rows)}</tbody></table></div>"""
     (rdir / "index.html").write_text(page("Reproduce", index, base="..", current="Reproduce"))
-    setup_md = ROOT / "examples" / "SETUP.md"
+    setup_md = ROOT / CONFIG["examples_dir"] / "SETUP.md"
     if setup_md.exists():
         shutil.copy2(setup_md, rdir / "setup.md")
         (rdir / "setup.html").write_text(page(
@@ -263,7 +297,9 @@ instructions are final, and the figure appears once the run completes.</p>
 
     linked = sum(1 for a in anchors if a["implementations"])
     missing = sum(len(e["missing"]) for e in examples)
+    checked = len({l for d in derivations for l in d["labels"]})
     print(f"site: {out} | {linked}/{len(anchors)} equations linked to code | "
+          f"{checked} equations with derivation checks | "
           f"{len(examples)} examples | {len(files)} source files | {missing} missing example files")
     for e in examples:
         for m in e["missing"]:

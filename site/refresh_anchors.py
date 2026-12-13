@@ -21,20 +21,24 @@ import re
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from siteconfig import CONFIG, ROOT  # noqa: E402
+
 DATA = ROOT / "site" / "data" / "equation-anchors.json"
+PREFIX = CONFIG["equation_label_prefix"]
+MACROS = Path(CONFIG["macros_tex"]).stem
 
 
 def active_labels() -> set[str]:
     labels: set[str] = set()
 
     def walk(text: str) -> None:
-        labels.update(re.findall(r"\\label\{(eq:[^}]+)\}", text))
+        labels.update(re.findall(r"\\label\{(" + re.escape(PREFIX) + r"[^}]+)\}", text))
         for name in re.findall(r"\\input\{([^}]+)\}", text):
-            if name != "defs":
+            if name != MACROS:
                 walk((ROOT / f"{name}.tex").read_text())
 
-    walk((ROOT / "main.tex").read_text())
+    walk((ROOT / CONFIG["main_tex"]).read_text())
     return labels
 
 

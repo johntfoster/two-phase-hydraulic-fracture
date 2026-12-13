@@ -1,0 +1,62 @@
+{
+ "description": "Symbolic (SymPy) derivation checks shown as margin notes beside the equations they verify. Each check locates its line by anchor_text, which must occur exactly once in the script; site/build_site.py fails if it does not. Labels are manuscript \\label keys.",
+ "scripts": [
+  {
+   "script": "validation/reference_model/reduction/proof.py",
+   "title": "Exact constitutive identities",
+   "run": "python3 validation/reference_model/reduction/proof.py",
+   "writes": "build/reference-model/reduction/symbolic.json",
+   "summary": "SymPy proof of ten exact identities of the damaged solid energy. All differences simplify to 0. The damaged energy is written with broken-grain compliance beta_s = 0 (the Wilson-Landis case), and chi stands for the coupling function m(alpha).",
+   "checks": [
+    {"name": "Intact volumetric energy recovered", "anchor_text": "checks={",
+     "labels": ["eq:solid-energy", "eq:intact-energy"], "confidence": "high",
+     "statement": "At alpha = 0 the volumetric part of the damaged energy equals the volumetric part of the intact energy exactly."},
+    {"name": "Damaged mineral equation", "anchor_text": "'exact_mineral_equilibrium'",
+     "labels": ["eq:mineral-equation"], "confidence": "high",
+     "statement": "Stationarity of the energy in the mineral volume, dW/dJbar = -phi_s0 p, is the mineral equation (beta_s = 0)."},
+    {"name": "Intact mineral law", "anchor_text": "checks['exact_intact_reference_mineral_law']",
+     "labels": ["eq:intact-mineral"], "confidence": "high",
+     "statement": "At alpha = 0 the damaged mineral equation reduces to the intact mineral law."},
+    {"name": "Intact Biot coefficient", "anchor_text": "checks['intact_reference_B']",
+     "labels": ["eq:intact-biot"], "confidence": "high",
+     "statement": "Implicit differentiation of the mineral equation gives the deformation- and pressure-dependent Biot coefficient."},
+    {"name": "Damaged Biot coefficient", "anchor_text": "checks['damaged_reference_B']",
+     "labels": ["eq:damaged-biot"], "confidence": "high",
+     "statement": "At the reference state B(alpha) = B0 + (1 - B0) m(alpha)."},
+    {"name": "Damaged storage coefficient", "anchor_text": "checks['damaged_reference_storage']",
+     "labels": ["eq:damaged-biot", "eq:storage-coefficient"], "confidence": "medium",
+     "statement": "At the reference state the pressure derivative of pore volume is C(alpha); checked for beta_s = 0 only."},
+    {"name": "Linearized mineral volume", "anchor_text": "r1star=(x*e-compliance*ph)/phi",
+     "labels": ["eq:mineral-linearized"], "confidence": "medium",
+     "statement": "The O(eta) root of the mineral equation used in the small-deformation limit."},
+    {"name": "Small-strain pressure potential", "anchor_text": "checks['small_strain_pressure_potential']",
+     "labels": ["eq:wl-limit-energy"], "confidence": "high",
+     "statement": "The O(eta^2) limit of the mixture potential has the Wilson-Landis pressure coupling and storage terms."},
+    {"name": "Split sums to the drained energy", "anchor_text": "checks['exact_split_partition']",
+     "labels": ["eq:finite-split"], "confidence": "high",
+     "statement": "The tensile and compressive parts add to the drained energy exactly."},
+    {"name": "Pure compression is undegraded", "anchor_text": "checks['pure_compression_undegraded']",
+     "labels": ["eq:finite-split"], "confidence": "high",
+     "statement": "With no tensile content the degraded drained energy equals the undegraded energy."}
+   ]
+  },
+  {
+   "script": "validation/reference_model/reduction/verify_two_fluid_power.py",
+   "title": "Viscous power and free-energy rate identities",
+   "run": "python3 validation/reference_model/reduction/verify_two_fluid_power.py",
+   "writes": "validation/evidence/reference-model/one-solid-two-fluid-power-r1.json (the script refuses to overwrite it; move it aside to rerun)",
+   "summary": "Exact SymPy identities on manufactured polynomial fields for one solid and two fluids with variable fractions, plus Gauss-quadrature integrals with negative controls that fail if the fraction-gradient term is dropped.",
+   "checks": [
+    {"name": "Viscous power equals heating", "anchor_text": "zero(flux_power+dot(sigma,grad(vs))-heating)",
+     "labels": ["eq:viscous-stress", "eq:energy-balance", "eq:app-dissipation"], "confidence": "high",
+     "statement": "The viscous stress power over flux and solid velocity equals 2 g_S phi_f mu_f |dev sym grad v_f|^2, the viscous dissipation."},
+    {"name": "Variation of the viscous potential", "anchor_text": "zero(direct-transformed)",
+     "labels": ["eq:brinkman"], "confidence": "medium",
+     "statement": "Varying the viscous potential with respect to the relative flux gives the Brinkman viscous term, including the fraction-gradient part."},
+    {"name": "Fraction-rate cancellation", "anchor_text": "raw=-(1-fg-fw)*pe*ds",
+     "labels": ["eq:app-free-rate"], "confidence": "medium",
+     "statement": "With phase conservation, the fraction-rate terms of the stored-energy rate leave only the relative-advection powers."}
+   ]
+  }
+ ]
+}

@@ -1,9 +1,11 @@
 // Margin notes and the inspector panel for the manuscript page.
 (async function () {
   const base = document.body.dataset.base || ".";
-  const [anchors, repro] = await Promise.all([
+  const [anchors, repro, derivations, siteInfo] = await Promise.all([
     fetch(`${base}/data/equation-anchors.json`).then(r => r.ok ? r.json() : []),
     fetch(`${base}/data/examples.json`).then(r => r.ok ? r.json() : []),
+    fetch(`${base}/data/derivation-checks.json`).then(r => r.ok ? r.json() : []),
+    fetch(`${base}/data/site.json`).then(r => r.ok ? r.json() : {}),
   ]);
 
   const panel = document.querySelector(".inspector");
@@ -73,32 +75,55 @@
 
   function note(host, kind, glyph, what, where, onClick) {
     host.classList.add("mnote-host");
-    const aside = document.createElement("aside");
-    aside.className = `mnote ${kind}`;
+    // One margin column per host; several notes stack inside it.
+    let aside = [...host.children].find(c => c.matches("aside.mnote"));
+    if (!aside) { aside = document.createElement("aside"); aside.className = "mnote"; host.prepend(aside); }
     const b = document.createElement("button");
-    b.className = "inspect";
+    b.className = `inspect ${kind}`;
     b.innerHTML = `<span class="glyph">${glyph}</span><span><span class="what"></span><span class="where"></span></span>`;
     b.querySelector(".what").textContent = what;
     b.querySelector(".where").textContent = where;
     b.onclick = () => onClick(b);
     aside.append(b);
-    host.prepend(aside);
   }
 
-  // Equations with a C++ implementation.
+  const eqBlock = id => { const el = document.getElementById(id); return el && (el.closest(".eqblock") || el); };
+
+  // Equations with an implementation in code.
   for (const eq of anchors) {
     const impls = (eq.implementations || []).filter(i => i.line);
     if (!impls.length) continue;
-    const block = document.getElementById(eq.label);
+    const block = eqBlock(eq.label);
     if (!block) continue;
     const objs = [...new Set(impls.map(i => i.object))];
     const first = impls[0];
-    note(block, "code", "C++", objs.join(", "), `${first.file.split("/").pop()}:${first.line}`, btn =>
+    note(block, "code", siteInfo.code_label || "CODE", objs.join(", "), `${first.file.split("/").pop()}:${first.line}`, btn =>
       open(`Eq. ${eq.number || ""} — ${objs.join(", ")}`,
         impls.map(i => ({
           tab: `${i.object}${i.method ? "::" + i.method : ""}`,
           url: viewerUrl(i),
           role: i.role,
+        })), btn));
+  }
+
+  // Equations with a symbolic (SymPy) derivation check.
+  const byLabel = new Map();
+  for (const d of derivations) for (const l of d.labels) {
+    if (!byLabel.has(l)) byLabel.set(l, []);
+    byLabel.get(l).push(d);
+  }
+  const numberOf = new Map(anchors.map(a => [a.label, a.number]));
+  for (const [label, checks] of byLabel) {
+    const block = eqBlock(label);
+    if (!block) continue;
+    const scripts = [...new Set(checks.map(c => c.script.split("/").pop()))];
+    note(block, "proof", "SymPy", checks.length === 1 ? checks[0].name : `${checks.length} symbolic checks`,
+      scripts.join(", "), btn =>
+      open(`Eq. ${numberOf.get(label) || ""} — derivation check`,
+        checks.map(c => ({
+          tab: c.name,
+          url: viewerUrl({ file: c.script, line: c.line }),
+          role: `${c.statement} Run: ${c.run}`,
         })), btn));
   }
 
@@ -119,15 +144,77 @@
   const want = new URLSearchParams(location.search).get("inspect");
   if (want) {
     const host = document.getElementById(want);
-    const btn = host && (host.querySelector(".mnote button") ||
+    const kind = new URLSearchParams(location.search).get("kind");
+    const pick = h => h && (kind ? h.querySelector(`.mnote button.${kind}`) : h.querySelector(".mnote button"));
+    const btn = host && (pick(host) ||
       host.closest(".mnote-host")?.querySelector(".mnote button"));
     if (btn) { if (!new URLSearchParams(location.search).get("noscroll")) host.scrollIntoView({ block: "center" }); btn.click(); }
   }
+
+  // Equation reference links: hovering 1 s shows the equation in a popup.
+  const HOVER_MS = 1000, LEAVE_MS = 250;
+  const pop = document.createElement("div");
+  pop.className = "eqpop"; pop.setAttribute("role", "tooltip"); pop.hidden = true;
+  document.body.append(pop);
+  let showTimer = 0, hideTimer = 0, popFor = null;
+  function showPop(a) {
+    const el = document.getElementById(decodeURIComponent(a.hash.slice(1)));
+    const target = el && (el.closest(".eqblock") || el);
+    const math = target && target.querySelector("mjx-container");
+    if (!math) return;
+    const copy = math.cloneNode(true);
+    copy.querySelectorAll("[id]").forEach(el => el.removeAttribute("id"));
+    copy.removeAttribute("id");
+    const head = document.createElement("div");
+    head.className = "eqpop-head";
+    head.textContent = `Equation ${a.textContent.trim()}`;
+    pop.replaceChildren(head, copy);
+    pop.hidden = false; popFor = a;
+    a.setAttribute("aria-describedby", "eqpop");
+    pop.id = "eqpop";
+    // Place below the link, or above it when there is no room; keep inside the window.
+    const r = a.getBoundingClientRect();
+    const w = Math.min(pop.scrollWidth, window.innerWidth - 16);
+    const left = Math.max(8, Math.min(r.left, window.innerWidth - w - 8));
+    const below = r.bottom + 6, h = pop.offsetHeight;
+    const top = below + h > window.innerHeight - 8 && r.top - 6 - h > 8 ? r.top - 6 - h : below;
+    pop.style.left = `${left + scrollX}px`;
+    pop.style.top = `${top + scrollY}px`;
+  }
+  function hidePop() {
+    clearTimeout(showTimer); clearTimeout(hideTimer);
+    if (popFor) popFor.removeAttribute("aria-describedby");
+    pop.hidden = true; popFor = null;
+  }
+  function arm(a) {
+    clearTimeout(hideTimer);
+    if (popFor === a) return;
+    clearTimeout(showTimer);
+    showTimer = setTimeout(() => showPop(a), HOVER_MS);
+  }
+  function disarm() {
+    clearTimeout(showTimer);
+    clearTimeout(hideTimer);
+    hideTimer = setTimeout(hidePop, LEAVE_MS);
+  }
+  document.addEventListener("mouseover", e => {
+    const a = e.target.closest("a.eqref");
+    if (a) arm(a); else if (e.target.closest(".eqpop")) clearTimeout(hideTimer);
+  });
+  document.addEventListener("mouseout", e => {
+    const from = e.target.closest("a.eqref, .eqpop");
+    if (from && !from.contains(e.relatedTarget)) disarm();
+  });
+  document.addEventListener("focusin", e => { const a = e.target.closest("a.eqref"); if (a) arm(a); });
+  document.addEventListener("focusout", e => { if (e.target.closest("a.eqref")) disarm(); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape") hidePop(); });
+  window.addEventListener("resize", hidePop);
 
   // Equation reference links: scroll and flash the target block.
   document.addEventListener("click", e => {
     const a = e.target.closest("a.eqref");
     if (!a) return;
+    hidePop();
     const target = document.getElementById(decodeURIComponent(a.hash.slice(1)));
     if (!target) return;
     e.preventDefault();

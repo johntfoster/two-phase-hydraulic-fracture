@@ -1,0 +1,23 @@
+{
+ "repository": "https://github.com/johntfoster/two-phase-hydraulic-fracture",
+ "brand": "Two-phase hydraulic fracture · companion",
+ "main_tex": "main.tex",
+ "macros_tex": "defs.tex",
+ "bib": "all.bib",
+ "build_dir": "build",
+ "html_drop_preamble_lines": ["\\usepackage{fontspec,microtype}"],
+ "equation_label_prefix": "eq:",
+ "code": {
+  "name": "MOOSE application",
+  "label": "C++",
+  "description": "the implementing MOOSE source at the line that evaluates the equation",
+  "dirs": ["moose_app"],
+  "suffixes": [".C", ".h"],
+  "exclude": ["/build/"],
+  "extra": ["moose_app/Makefile", "moose_app/build.sh", "moose_app/README.md", "moose_app/EQUATION_MAP.md"]
+ },
+ "examples_dir": "examples",
+ "examples_intro": "Each verified example below has a page with the complete recipe: the MOOSE input files, the input generators, the post-processing and plotting scripts, the commands and the expected cost. Every file opens in the source viewer. Examples still running are marked; their instructions are final, and the figure appears once the run completes.",
+ "examples_setup_note": "All examples use the application in <code>moose_app/</code>; see <a href=\"setup.html\">building the application</a> first.",
+ "output": ".agent-runtime/site"
+}

@@ -29,10 +29,16 @@ import sys
 import tempfile
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from siteconfig import CONFIG, ROOT  # noqa: E402
+
 OUT = ROOT / "site" / "manuscript"
-AUX = ROOT / "build" / "main.aux"
-BBL = ROOT / "build" / "main.bbl"
+MAIN = Path(CONFIG["main_tex"]).stem
+BUILD = ROOT / CONFIG["build_dir"]
+AUX = BUILD / f"{MAIN}.aux"
+BBL = BUILD / f"{MAIN}.bbl"
+MACROS = Path(CONFIG["macros_tex"]).stem
+PREFIX = CONFIG["equation_label_prefix"]
 
 
 def active_sections(main: str) -> list[str]:
@@ -41,7 +47,7 @@ def active_sections(main: str) -> list[str]:
 
     def walk(text: str) -> None:
         for name in re.findall(r"\\input\{([^}]+)\}", text):
-            if name == "defs" or name in seen:
+            if name == MACROS or name in seen:
                 continue
             seen.append(name)
             walk((ROOT / f"{name}.tex").read_text())
@@ -105,7 +111,7 @@ def prepare_source(text: str, labels: dict[str, str], stage: Path, figures: list
         number = labels.get(label)
         return (f"\\tag{{{number}}}\\label{{{label}}}" if number else m.group(0))
 
-    text = re.sub(r"\\label\{(eq:[^}]+)\}", tag, text)
+    text = re.sub(r"\\label\{(" + re.escape(PREFIX) + r"[^}]+)\}", tag, text)
 
     # Non-equation labels: leave a stable element id for site anchors.
     text = re.sub(
@@ -208,11 +214,14 @@ def postprocess(raw: str, title: str) -> str:
     # Pull each display equation out of its paragraph into an anchored block.
     def eqblock(m: re.Match) -> str:
         math = m.group(0)
-        label = re.search(r"\\label \{([^}]+)\}", math)
-        ident = f' id="{label.group(1)}" data-label="{label.group(1)}"' if label else ""
-        return f'</p><div class="eqblock"{ident}>{math}</div><p class="cont">'
+        found = re.findall(r"\\label \{([^}]+)\}", math)
+        ident = f' id="{found[0]}" data-label="{found[0]}"' if found else ""
+        # Further labels (rows of align, gather, ...) anchor inside the same block.
+        extra = "".join(f'<span class="lbl" id="{l}" data-label="{l}"></span>' for l in found[1:])
+        return f'</p><div class="eqblock"{ident}>{extra}{math}</div><p class="cont">'
 
-    body = re.sub(r"\\begin \{equation\}.*?\\end \{equation\}", eqblock, body, flags=re.S)
+    envs = r"(?:equation|align|gather|multline|flalign|eqnarray)\*?"
+    body = re.sub(r"\\begin \{(" + envs + r")\}.*?\\end \{\1\}", eqblock, body, flags=re.S)
     body = re.sub(r'<p class="(?:cont|noindent|indent)"\s*>\s*</p>', "", body)
     # Title footnotes (\\thanks, author email) belong to the stripped title block.
     body = re.sub(r'<p class="indent"\s*>\s*<a\s+href="#kt-\d+"[^>]*>.*?</p>', "", body, flags=re.S)
@@ -227,7 +236,7 @@ def main() -> int:
         if not need.exists():
             print(f"missing {need.relative_to(ROOT)}; build the PDF first", file=sys.stderr)
             return 1
-    main_tex = (ROOT / "main.tex").read_text()
+    main_tex = (ROOT / CONFIG["main_tex"]).read_text()
     labels = aux_labels()
     sections = active_sections(main_tex)
     title = re.search(r"\\title\{([^}]*)\}", main_tex).group(1)
@@ -242,24 +251,28 @@ def main() -> int:
         stage = Path(tmp)
         (stage / "fig").mkdir()
         (stage / "sections").mkdir()
-        shutil.copy(ROOT / "defs.tex", stage / "defs.tex")
+        if (ROOT / CONFIG["macros_tex"]).exists():
+            shutil.copy(ROOT / CONFIG["macros_tex"], stage / f"{MACROS}.tex")
         shutil.copy(BBL, stage / "main.bbl")
         for name in sections:
             text = (ROOT / f"{name}.tex").read_text()
             (stage / f"{name}.tex").write_text(prepare_source(text, labels, stage, figures))
         eqnums = "".join(
             f"\\expandafter\\def\\csname eqnum@{k}\\endcsname{{{v}}}\n"
-            for k, v in labels.items() if k.startswith("eq:")
+            for k, v in labels.items() if k.startswith(PREFIX)
         )
         (stage / "eqnums.tex").write_text(eqnums)
-        wrapper = main_tex.replace("\\usepackage{fontspec,microtype}\n", "")
-        wrapper = wrapper.replace(
-            "\\input{defs}",
-            "\\input{defs}\n\\input{eqnums}\n"
-            "\\renewcommand{\\eqref}[1]{\\HCode{<a class=\"eqref\" href=\"\\##1\">}"
-            "(\\csname eqnum@#1\\endcsname)\\HCode{</a>}}\n",
-            1,
-        )
+        wrapper = main_tex
+        for line in CONFIG["html_drop_preamble_lines"]:
+            wrapper = wrapper.replace(line + "\n", "")
+        inject = ("\\input{eqnums}\n"
+                  "\\renewcommand{\\eqref}[1]{\\HCode{<a class=\"eqref\" href=\"\\##1\">}"
+                  "(\\csname eqnum@#1\\endcsname)\\HCode{</a>}}\n")
+        macros_input = f"\\input{{{MACROS}}}"
+        if macros_input in wrapper:   # after the macros, so \eqref is not redefined again
+            wrapper = wrapper.replace(macros_input, macros_input + "\n" + inject, 1)
+        else:
+            wrapper = wrapper.replace("\\begin{document}", inject + "\\begin{document}", 1)
         (stage / "main.tex").write_text(wrapper)
         (stage / "html.cfg").write_text(CFG)
         log = subprocess.run(
@@ -273,11 +286,11 @@ def main() -> int:
         errors = re.findall(r"^! .*", (stage / "main.log").read_text(errors="replace"), re.M)
         body = postprocess(html_file.read_text(errors="replace"), title)
         unresolved = body.count("??")
-        body, doi_links = link_dois(body, bib_dois((ROOT / "all.bib").read_text()))
+        body, doi_links = link_dois(body, bib_dois((ROOT / CONFIG["bib"]).read_text() if (ROOT / CONFIG["bib"]).exists() else ""))
 
     (OUT / "body.html").write_text(body)
-    shutil.copy2(ROOT / "build" / "main.pdf", OUT / "main.pdf")
-    defs = (ROOT / "defs.tex").read_text()
+    shutil.copy2(BUILD / f"{MAIN}.pdf", OUT / "main.pdf")
+    defs = (ROOT / CONFIG["macros_tex"]).read_text() if (ROOT / CONFIG["macros_tex"]).exists() else ""
     meta = {
         "title": title,
         "author": author,
