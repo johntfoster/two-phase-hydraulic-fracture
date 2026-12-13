@@ -123,6 +123,71 @@ def prepare_source(text: str, labels: dict[str, str], stage: Path, figures: list
     return re.sub(r"\\includegraphics(?:\[([^\]]*)\])?\{([^}]+\.pdf)\}", graphic, text)
 
 
+def tex_text(tex: str) -> str:
+    """Plain text of a short LaTeX string (names, affiliations)."""
+    tex = re.sub(r"\\footnote\{.*\}", "", tex)
+    tex = tex.replace("\\&", "&").replace("~", " ")
+    tex = re.sub(r"\\[a-zA-Z]+\*?", "", tex)
+    return re.sub(r"\s+", " ", tex.replace("{", "").replace("}", "")).strip()
+
+
+def authors_and_affiliations(main: str) -> tuple[list, dict]:
+    """Authors (with affiliation keys) from authblk or a plain \\author."""
+    authors = []
+    for m in re.finditer(r"\\author(?:\[([^\]]*)\])?\{", main):
+        body, _ = braced(main, m.end() - 1)
+        email = re.search(r"mailto:([^}]+)\}", body)
+        names = [n for n in re.split(r"\\and", body)] if not m.group(1) else [body]
+        for name in names:
+            authors.append({"name": tex_text(name),
+                            "affiliations": [a.strip() for a in (m.group(1) or "").split(",") if a.strip()],
+                            "email": email.group(1) if email and name is names[0] else None})
+    affils = {}
+    for m in re.finditer(r"\\affil(?:\[([^\]]*)\])?\{", main):
+        body, _ = braced(main, m.end() - 1)
+        affils[m.group(1) or str(len(affils) + 1)] = tex_text(body)
+    return authors, affils
+
+
+def bib_dois(bib: str) -> dict[str, str]:
+    """Map citation key -> DOI for every entry of all.bib that has one."""
+    dois = {}
+    for m in re.finditer(r"@\w+\s*\{\s*([^,\s]+)\s*,", bib):
+        start = bib.index("{", m.start())
+        depth, k = 0, start
+        while k < len(bib):
+            depth += bib[k] == "{"
+            depth -= bib[k] == "}"
+            k += 1
+            if depth == 0:
+                break
+        entry = bib[start:k]
+        d = re.search(r"\bdoi\s*=\s*[{\"]\s*([^}\"]+?)\s*[}\"]", entry, re.I)
+        if d:
+            dois[m.group(1)] = re.sub(r"^https?://(dx\.)?doi\.org/", "", d.group(1))
+    return dois
+
+
+def link_dois(body: str, dois: dict[str, str]) -> tuple[str, int]:
+    """Append a DOI hyperlink to each bibliography item whose entry has a DOI."""
+    linked = 0
+
+    def item(m: re.Match) -> str:
+        nonlocal linked
+        para = m.group(0)
+        key = re.search(r'id="X([^"]+)"', para)
+        doi = dois.get(key.group(1)) if key else None
+        if not doi or "doi.org" in para:
+            return para
+        linked += 1
+        link = (f' <a class="doi" href="https://doi.org/{html.escape(doi)}">'
+                f"doi:{html.escape(doi)}</a>")
+        return para[: -len("</p>")] + link + "</p>"
+
+    body = re.sub(r'<p class="bibitem"\s*>.*?</p>', item, body, flags=re.S)
+    return body, linked
+
+
 CFG = r"""\Preamble{xhtml,mathjax,charset=utf-8,fn-in}
 \begin{document}
 \EndPreamble
@@ -149,6 +214,9 @@ def postprocess(raw: str, title: str) -> str:
 
     body = re.sub(r"\\begin \{equation\}.*?\\end \{equation\}", eqblock, body, flags=re.S)
     body = re.sub(r'<p class="(?:cont|noindent|indent)"\s*>\s*</p>', "", body)
+    # Title footnotes (\\thanks, author email) belong to the stripped title block.
+    body = re.sub(r'<p class="indent"\s*>\s*<a\s+href="#kt-\d+"[^>]*>.*?</p>', "", body, flags=re.S)
+    body = re.sub(r'<div class="footnotes">(?:\s|<p>|</p>|<!--.*?-->)*</div>', "", body)
     body = re.sub(r"\n\s*\n+", "\n", body)
     body = "\n".join(line.rstrip() for line in body.split("\n")).strip() + "\n"
     return body
@@ -163,7 +231,8 @@ def main() -> int:
     labels = aux_labels()
     sections = active_sections(main_tex)
     title = re.search(r"\\title\{([^}]*)\}", main_tex).group(1)
-    author = re.search(r"\\author\{([^}]*)\}", main_tex).group(1)
+    authors, affiliations = authors_and_affiliations(main_tex)
+    author = ", ".join(a["name"] for a in authors)
     abstract_tex = ""
 
     OUT.mkdir(parents=True, exist_ok=True)
@@ -204,6 +273,7 @@ def main() -> int:
         errors = re.findall(r"^! .*", (stage / "main.log").read_text(errors="replace"), re.M)
         body = postprocess(html_file.read_text(errors="replace"), title)
         unresolved = body.count("??")
+        body, doi_links = link_dois(body, bib_dois((ROOT / "all.bib").read_text()))
 
     (OUT / "body.html").write_text(body)
     shutil.copy2(ROOT / "build" / "main.pdf", OUT / "main.pdf")
@@ -211,6 +281,9 @@ def main() -> int:
     meta = {
         "title": title,
         "author": author,
+        "authors": authors,
+        "affiliations": affiliations,
+        "doi_links": doi_links,
         "sections": sections,
         "labels": labels,
         "figures": figures,
@@ -225,7 +298,7 @@ def main() -> int:
     nblocks = body.count('class="eqblock"')
     print(f"wrote {OUT.relative_to(ROOT)}: {len(body)} bytes, {len(figures)} figures, "
           f"{nblocks} equation blocks, {len(errors)} TeX errors, "
-          f"{unresolved} unresolved references")
+          f"{unresolved} unresolved references, {doi_links} DOI links")
     return 0
 
 

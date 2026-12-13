@@ -34,6 +34,11 @@ paper" in `SITE_GOAL.md`.
    report 0 TeX errors and 0 unresolved references. The number of equation
    blocks must equal the number of `\label{eq:` in the active sections. Figures
    are rasterized from the `build/` PDFs named in `\includegraphics`.
+   The title, authors and affiliations come from `\title`, `\author` and
+   `\affil` (authblk) in `main.tex`. Each bibliography entry gets a DOI link
+   from the `doi` field of `all.bib`, so add a verified DOI there rather than
+   editing the HTML. The renderer reports the count; it should equal the
+   number of cited entries that have a DOI.
 3. **Refresh anchors.** Run `python3 site/refresh_anchors.py`. Shifted code is
    relocated automatically. For each **broken** anchor, open the equation and
    the code, then fix `file`/`line`/`line_end`/`role`. Delete `anchor_text` so

@@ -77,6 +77,27 @@ def page(title: str, body: str, *, base: str, current: str = "", extra_head: str
 """
 
 
+def byline(meta: dict) -> str:
+    """Author names with superscript affiliation numbers, from the LaTeX \\author list."""
+    authors = meta.get("authors") or [{"name": meta["author"], "affiliations": []}]
+    parts = []
+    for a in authors:
+        name = html.escape(a["name"])
+        if a.get("email"):
+            name = f'<a href="mailto:{html.escape(a["email"])}">{name}</a>'
+        sup = ",".join(a.get("affiliations", []))
+        parts.append(name + (f"<sup>{sup}</sup>" if sup else ""))
+    return ", ".join(parts[:-1]) + (" and " if len(parts) > 1 else "") + parts[-1]
+
+
+def affiliation_list(meta: dict) -> str:
+    affils = meta.get("affiliations") or {}
+    if not affils:
+        return ""
+    items = "".join(f"<li><sup>{html.escape(k)}</sup>{html.escape(v)}</li>" for k, v in affils.items())
+    return f'<ol class="affiliations">{items}</ol>'
+
+
 def load_anchors(meta: dict) -> list[dict]:
     raw = json.loads((SITE / "data" / "equation-anchors.json").read_text())
     equations = raw["equations"] if isinstance(raw, dict) else raw
@@ -122,7 +143,7 @@ MANUSCRIPT_BODY = """<div class="page">
 <b>C++</b> open the implementing MOOSE source at the line that evaluates the equation;
 notes marked <b>RUN</b> open the complete recipe that regenerates a figure or table.</div>
 <article>
-<header class="paper-head"><h1>{title}</h1><p class="byline">{author}</p>
+<header class="paper-head"><h1>{title}</h1><p class="byline">{author}</p>{affiliations}
 <p class="links"><a href="manuscript/main.pdf">PDF</a><a href="reproduce/index.html">Reproduce every figure</a>
 <a href="{repo}">Source repository</a></p></header>
 {body}
@@ -179,7 +200,7 @@ def main() -> int:
                % json.dumps(meta["macros"]))
     body = MANUSCRIPT_BODY.format(
         repo=REPOSITORY, rev=rev, rev_short=rev[:10], title=html.escape(meta["title"]),
-        author=html.escape(meta["author"]),
+        author=byline(meta), affiliations=affiliation_list(meta),
         body=(SITE / "manuscript" / "body.html").read_text().replace('src="fig/', 'src="manuscript/fig/'))
     (out / "index.html").write_text(page(meta["title"], body, base=".", current="Manuscript",
                                          extra_head=mathjax,

@@ -63,7 +63,7 @@ article h3, article .sectionHead { font-weight: 400; font-size: 1.45rem; margin:
 article h4, article .subsectionHead { font-weight: 400; font-style: italic; font-size: 1.15rem; margin: 2rem 0 .6rem; }
 article h5, article .subsubsectionHead { font-weight: 600; font-size: 1rem; margin: 1.4rem 0 .4rem; }
 article .titlemark { color: var(--muted); margin-right: .35rem; }
-article p { margin: 0 0 .9rem; text-align: left; hyphens: auto; }
+article p { margin: 0 0 .9rem; text-align: justify; hyphens: auto; -webkit-hyphens: auto; text-justify: inter-word; }
 article p.cont { margin-top: 0; }
 article .abstract { font-size: .95rem; margin: 0 0 2rem; }
 article .abstract .abstracttitle, article .abstracttitle { font-variant: small-caps; letter-spacing: .05em; }
@@ -206,3 +206,10 @@ body.embedded .viewer-head { top: 0; }
 .codebody .ln.hl { background: #fbf0dc; }
 .codebody .ln.principal { background: #f6dfb8; box-shadow: inset 3px 0 0 var(--accent); }
 .codebody .ln:target { background: #e9f1ec; }
+
+/* authors, affiliations and DOI links */
+header.paper-head .byline sup, header.paper-head .affiliations sup { font-size: .7em; margin-left: .08em; }
+header.paper-head .affiliations { list-style: none; padding: 0; margin: 0 0 1rem; font-size: .82rem; color: var(--muted); }
+header.paper-head .affiliations sup { margin-right: .3em; }
+article a.doi { font-family: var(--sans); font-size: .78rem; white-space: nowrap; }
+article .thebibliography p { text-align: left; hyphens: manual; }
