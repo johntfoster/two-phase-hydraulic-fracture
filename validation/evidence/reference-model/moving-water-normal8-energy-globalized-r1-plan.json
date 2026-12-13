@@ -1,0 +1,89 @@
+{
+  "invariant_config": "moving-water-normal14-traction-free-preparation-r3-input-r1",
+  "invariant_source": "moving-water-normal14-traction-free-preparation-r3-prepare",
+  "invariant_source_qualification": "moving-water-normal14-traction-free-preparation-r3-equilibrium-r1",
+  "fine_config": "moving-water-normal8-via-bridge-traction-free-preparation-r1-input-r1",
+  "fine_source": "moving-water-normal8-second-sweep-mechanics-r1",
+  "numerical_pseudo_dt": 0.001,
+  "numerical_steps": 5,
+  "numerical_rate_coefficient": 1.0,
+  "source_beta_s": 3.3333333333333335e-05,
+  "physical_material_changed": false,
+  "physical_damage_viscosity_changed": false,
+  "physical_time_advanced": false,
+  "all_original_static_gates_required": true,
+  "stop_if_any_control_or_audit_fails": true,
+  "scope": "Conditionally repeat the unchanged65376-element physical-water static preparation with energy globalization after coarse original-static and compiled held-history controls pass. No physical propagation or model change.",
+  "created_unix": 1796989286.029887,
+  "dependency_owner": "static-energy-merit-controls-r3-scaled-r1",
+  "dependency_handle": {
+    "pid": 4058002,
+    "birth_ticks": 43933714,
+    "script": ".agent-runtime/queue-static-energy-merit-controls-r3-scaled-r1.py",
+    "script_sha256": "861ce6ecdc66635f01501226ae0e397ce88615c919a0f208658e9673a606b08e",
+    "command": [
+      "/home/jfoster/miniconda3/envs/moose/bin/python",
+      ".agent-runtime/queue-static-energy-merit-controls-r3-scaled-r1.py"
+    ],
+    "started_unix": 1796987052.4471288
+  },
+  "cpu_release_owner": "KGD-coarse-temporal-recovered-r1",
+  "cpu_release_handle": {
+    "pid": 4027521,
+    "birth_ticks": 43815112,
+    "script": ".agent-runtime/queue-KGD-coarse-temporal-recovered-r1.py",
+    "script_sha256": "c479a1b7a51092dde29928514891a2fa43ffca00b79f4cbdb0046fe797c789a4",
+    "command": [
+      "/home/jfoster/miniconda3/envs/moose/bin/python",
+      ".agent-runtime/queue-KGD-coarse-temporal-recovered-r1.py"
+    ],
+    "started_unix": 1796985866.427167
+  },
+  "invariant_case": "static-energy-merit-scaled-mpi3-invariant-r1",
+  "invariant_wall_seconds": 300,
+  "fine_case": "moving-water-normal8-energy-globalized-r1",
+  "cpus": [
+    2,
+    3,
+    4
+  ],
+  "mpi_ranks": 3,
+  "fine_wall_seconds": 14400,
+  "polish_wall_seconds": 7200,
+  "minimum_available_memory_GiB": 24,
+  "build_receipt": "validation/evidence/reference-model/static-energy-merit-source-r3-build-r1.json",
+  "uniform_scale": 0.0009999999999999998,
+  "numerical_norm_interpretation_changed": true,
+  "independent_physical_gates_unchanged": true,
+  "prototype_source_unchanged": true,
+  "physical_opening_gate9_qualified": false,
+  "physical_propagation_started": false,
+  "required_completed_controls": [
+    "static-energy-merit-scaled-invariant-r1-independent-audit-r1",
+    "static-energy-merit-scaled-invariant-r1-compiled-merit-r1",
+    "static-energy-merit-scaled-parallel-invariant-r1-independent-audit-r1",
+    "static-energy-merit-scaled-parallel-invariant-r1-compiled-merit-r1",
+    "static-merit-zero-rate-damage-derivative-r2",
+    "static-merit-held-history-r1",
+    "static-energy-merit-scaled-coarse-r1-independent-audit-r1",
+    "static-energy-merit-scaled-coarse-r1-compiled-merit-r1"
+  ],
+  "bindings": {
+    ".agent-runtime/queue-moving-water-normal8-energy-globalized-r1.py": "ce7cc2a07389cec7ebf515ed31c1f962bfee522c4cf1de8f10470b21321a0f08",
+    "validation/reference_model/prepare_static_energy_merit_initializer_r6.py": "59d4b881a2078cbbd5dc5a1e7d08dbae62ce60659d1e036833b491158566ab96",
+    "validation/reference_model/prepare_static_energy_merit_initializer_r5.py": "fb8a4280737c43f181c13ffd85d55bebbc350130392bb3dde6399e7ce70b817d",
+    "validation/evidence/reference-model/moving-water-normal8-via-bridge-traction-free-preparation-r1-input-r1.json": "32043e77525ff4ed3c688efaa989d231f2d993eeb70413d59faffa134627fa9b",
+    "validation/evidence/reference-model/moving-water-normal8-second-sweep-mechanics-r1.json": "ffc478a431668e80ac14817c5273b4136f26dd0cd557d39ca26ed2971803e5a2",
+    "validation/evidence/reference-model/static-energy-merit-source-r3-build-r1.json": "19a0d8f0f684eedd3191322dce304c6dc7729019da5c85b82ef295d1b7650bd3",
+    "validation/evidence/reference-model/static-energy-merit-controls-r3-scaled-r1-plan.json": "6dabe455d9b9670445ac9c987abd6a878609e2e2387491bcd6ba2397d56d327f",
+    "validation/evidence/reference-model/static-merit-held-history-r1-owner-execution.json": "60814d196aac9d18e8d6670f8ad6192a0b7cc79db3aeca8270715b380fcc0142",
+    "validation/evidence/reference-model/static-energy-merit-scaled-invariant-r1-independent-audit-r1.json": "61e10f2844604bb1783720be97edf6a4ee4beafe9674f99fea2dec5f82c0b40f",
+    "validation/evidence/reference-model/static-energy-merit-scaled-invariant-r1-compiled-merit-r1.json": "77e8f02a85d6b9df664eaeffc352fb2c5870bec275ad15dc48e5431128d583ce",
+    "validation/evidence/reference-model/static-energy-merit-scaled-parallel-invariant-r1-independent-audit-r1.json": "85005ca995d4662d57e2e0fbcaa19d21e439cc50cdb81a029527fb303fee8060",
+    "validation/evidence/reference-model/static-energy-merit-scaled-parallel-invariant-r1-compiled-merit-r1.json": "a2d917ccf00462725271aff9d4e5f362f0f29d8e2f3b495329fc2ad29ef7bcaf",
+    "validation/evidence/reference-model/static-merit-zero-rate-damage-derivative-r2.json": "cabb8a632cc0e924e77dd71651fdb6500ae35a9e52e04e4322d233cd0d6f0c37",
+    "validation/evidence/reference-model/static-merit-held-history-r1.json": "e8b35403c2e08a1bee7109feb18fee79f6e7a3d0072afd2945e1a2202e37f87f",
+    "validation/evidence/reference-model/static-energy-merit-scaled-coarse-r1-independent-audit-r1.json": "694ca7bf4aae2e6191bfea062d3173e347795af3ecd83eac8bf16dd60891187f",
+    "validation/evidence/reference-model/static-energy-merit-scaled-coarse-r1-compiled-merit-r1.json": "c70016aa82ae014297db4aeec4840bb5ed31fede0b3626368f86c9b57940be50"
+  }
+}

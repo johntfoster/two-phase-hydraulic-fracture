@@ -1,0 +1,54 @@
+{
+  "passed": true,
+  "scope": "Known mismatched adaptive histories select exact retained stages, always include initial time, and reject missing, duplicate or merely nearby stages; no interpolation.",
+  "selected": [
+    {
+      "requested_normalized_time": 0.0,
+      "indices": [
+        0,
+        0
+      ],
+      "actual_normalized_times": [
+        0.0,
+        0.0
+      ],
+      "absolute_time_difference": 0.0,
+      "normalized_time_matching_tolerance": 1e-12
+    },
+    {
+      "requested_normalized_time": 0.05002,
+      "indices": [
+        3,
+        5
+      ],
+      "actual_normalized_times": [
+        0.05002,
+        0.05002
+      ],
+      "absolute_time_difference": 0.0,
+      "normalized_time_matching_tolerance": 1e-12
+    },
+    {
+      "requested_normalized_time": 0.15002,
+      "indices": [
+        5,
+        7
+      ],
+      "actual_normalized_times": [
+        0.15002,
+        0.15002
+      ],
+      "absolute_time_difference": 0.0,
+      "normalized_time_matching_tolerance": 1e-12
+    }
+  ],
+  "rejection_controls": {
+    "missing_stage": true,
+    "duplicate_time": true,
+    "near_but_distinct_stage": true,
+    "nonfinite_stage": true
+  },
+  "bindings": {
+    "validation/reference_model/wilson_landis/kgd_saved_stage_selection.py": "ceb8401ccac97fa335b5d3bd75a3589e2796f5160f6f038d872cf859b6af29d0"
+  }
+}

@@ -1,0 +1,91 @@
+{
+  "case": "physical-grain-gas-water-source-aligned-n96-two-step-r1",
+  "passed": true,
+  "history": [
+    {
+      "time": 0.0,
+      "minimum_J": 0.9975685559206469,
+      "minimum_pore_by_entity": {
+        "volume": 0.19998912218681764,
+        "facet": 0.19805310199648785,
+        "corner": 0.19805308022891444
+      },
+      "minimum_density_ratio": 1.0,
+      "raw_saturation_bounds": [
+        0.24999999999999994,
+        0.25
+      ],
+      "raw_damage_bounds": [
+        0.0,
+        1.0
+      ],
+      "passed": true
+    },
+    {
+      "time": 0.05,
+      "minimum_J": 0.9975685559206469,
+      "minimum_pore_by_entity": {
+        "volume": 0.19998912218681764,
+        "facet": 0.19805310199648785,
+        "corner": 0.19805308022891444
+      },
+      "minimum_density_ratio": 1.0,
+      "raw_saturation_bounds": [
+        0.24999999999999994,
+        0.25
+      ],
+      "raw_damage_bounds": [
+        0.0,
+        1.0
+      ],
+      "passed": true
+    },
+    {
+      "time": 0.1,
+      "minimum_J": 0.9975512189654006,
+      "minimum_pore_by_entity": {
+        "volume": 0.1999892085940529,
+        "facet": 0.19803919057871222,
+        "corner": 0.19803916856662362
+      },
+      "minimum_density_ratio": 1.0000000000114808,
+      "raw_saturation_bounds": [
+        0.24668453707677188,
+        0.24999998037374815
+      ],
+      "raw_damage_bounds": [
+        0.0,
+        1.0
+      ],
+      "passed": true
+    }
+  ],
+  "every_saved_state": true,
+  "phase_field_storage": {
+    "pw": "nodal_CG1",
+    "sg": "nodal_CG1"
+  },
+  "polynomial_positivity_certificate": false,
+  "points_per_element": 36,
+  "samples_per_entity": {
+    "volume": 552960,
+    "facet": 552960,
+    "corner": 138240
+  },
+  "scope": "Batch every saved-state domain sample using the qualified mineral root.\n\nPreserve the scalar audit's quadrature, actual Q2/Q1 map, EG enrichments and\n32-epsilon bounds. Cache only reference geometry and omit unused energy.\nPositive samples remain distinct from a polynomial positivity certificate.\n",
+  "elapsed_seconds": 7.5992324389990245,
+  "beta_s": 0.04,
+  "grain_compliance_choice": "physical",
+  "bound_tolerance": 7.105427357601002e-15,
+  "scalar_history_equivalence_qualified": false,
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/diagnose_compliant_admissibility_batched.py": "2702c0fe2530c976cf35cb30fdc01c36d4743261a0761a1a0dbb5fff69a26d47",
+    "validation/evidence/reference-model/physical-grain-gas-water-source-aligned-n96-two-step-r1.json": "c051dbc6143469544896887143c54d73661182ea9d8a03779fde636124ba2605",
+    "validation/evidence/reference-model/finite-grain-compliance-field-reference-r1.json": "457c9acaa25a0a101643aa9d7b0ba248b092d1b4261945ee0cb1d6f7d73701f6",
+    "validation/evidence/reference-model/finite-grain-compliance-mass-reader-r1.json": "a46e0ec8e5197b01105298a7e48ffe3b447704b5d5e58ac19c7b87115e3f35bb",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/damaged_grain_field_reference.py": "aa25527946fc578eea6ad57527803521a32dfd19c3229f3e9dc69aebd104e95f",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/model.py": "800a8ab8b723017ef1f7bc79df5a0ec383c7756217aa466d593c714122ff2bc5",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/circular_mesh.py": "b93ee25666c89977c9bf878dc921084b26c6c168be343f2b7f016c90ccda209f",
+    "build/reference-model/physical-grain-gas-water-source-aligned-n96-two-step-r1.e": "9b5e3b680e59f320700e330ff6feb3610d244976dd9b4546e13ee5d34ee7d06b"
+  }
+}

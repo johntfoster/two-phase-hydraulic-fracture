@@ -1,0 +1,78 @@
+{
+  "scope": "Check a loaded fracture restart on one previously solved interval.\n\nDecode the starting checkpoint without advancing, then restart the same\ninterval with an explicit endpoint and inactive prepared-state ICs. Preserve\nraw output and construct a separately identified full history for the six\nindependent physical audits. This executable alone does not qualify them.\n",
+  "passed": false,
+  "runs": [
+    {
+      "label": "zero",
+      "command": [
+        "/home/jfoster/miniconda3/envs/moose/bin/mpiexec",
+        "--bind-to",
+        "none",
+        "-n",
+        "2",
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/moose_app/four_phase_fracture-opt",
+        "--n-threads=1",
+        "-i",
+        ".agent-runtime/reference-model/wilson-landis/KGD-matched-history-fracture-restart-overlap-r2/flow.i",
+        "Problem/restart_file_base=/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.archive/KGD-matched-history-fracture-restart-overlap-r2-native-source/0013",
+        "Outputs/file_base=build/reference-model/wilson-landis/KGD-matched-history-fracture-restart-overlap-r2-zero",
+        "Executioner/num_steps=13"
+      ],
+      "exit_code": 1,
+      "resource_guard": "unexpected advance in zero-advance control",
+      "all_ranks_library_verified": true,
+      "observed_rank_processes": {
+        "2938544": {
+          "rank": 1,
+          "birth_ticks": 39232268,
+          "libraries": {
+            "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "cb6505b0ff7d14ca2996518c4870e46be9d4275824941f7e224341fa62e19844"
+          }
+        },
+        "2938543": {
+          "rank": 0,
+          "birth_ticks": 39232268,
+          "libraries": {
+            "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "cb6505b0ff7d14ca2996518c4870e46be9d4275824941f7e224341fa62e19844"
+          }
+        }
+      },
+      "elapsed_seconds": 42.21486735343933
+    }
+  ],
+  "original_source_unchanged": false,
+  "physical_audits_still_required": true,
+  "fracture_restart_qualified": false,
+  "full_KGD_validation": false,
+  "error": "AssertionError({'label': 'zero', 'command': ['/home/jfoster/miniconda3/envs/moose/bin/mpiexec', '--bind-to', 'none', '-n', '2', '/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/moose_app/four_phase_fracture-opt', '--n-threads=1', '-i', '.agent-runtime/reference-model/wilson-landis/KGD-matched-history-fracture-restart-overlap-r2/flow.i', 'Problem/restart_file_base=/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.archive/KGD-matched-history-fracture-restart-overlap-r2-native-source/0013', 'Outputs/file_base=build/reference-model/wilson-landis/KGD-matched-history-fracture-restart-overlap-r2-zero', 'Executioner/num_steps=13'], 'exit_code': 1, 'resource_guard': 'unexpected advance in zero-advance control', 'all_ranks_library_verified': True, 'observed_rank_processes': {'2938544': {'rank': 1, 'birth_ticks': 39232268, 'libraries': {'/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0': 'cb6505b0ff7d14ca2996518c4870e46be9d4275824941f7e224341fa62e19844'}}, '2938543': {'rank': 0, 'birth_ticks': 39232268, 'libraries': {'/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0': 'cb6505b0ff7d14ca2996518c4870e46be9d4275824941f7e224341fa62e19844'}}}, 'elapsed_seconds': 42.21486735343933})",
+  "traceback": "Traceback (most recent call last):\n  File \"/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/run_kgd_sequence_restart_overlap_r2.py\", line 228, in main\n    _, zero, _ = execute('zero', plan['zero_advance_wall_limit_seconds'], zero=True)\n                 ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/run_kgd_sequence_restart_overlap_r2.py\", line 193, in execute\n    assert child.returncode == 0 and guard is None and verified, row\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: {'label': 'zero', 'command': ['/home/jfoster/miniconda3/envs/moose/bin/mpiexec', '--bind-to', 'none', '-n', '2', '/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/moose_app/four_phase_fracture-opt', '--n-threads=1', '-i', '.agent-runtime/reference-model/wilson-landis/KGD-matched-history-fracture-restart-overlap-r2/flow.i', 'Problem/restart_file_base=/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.archive/KGD-matched-history-fracture-restart-overlap-r2-native-source/0013', 'Outputs/file_base=build/reference-model/wilson-landis/KGD-matched-history-fracture-restart-overlap-r2-zero', 'Executioner/num_steps=13'], 'exit_code': 1, 'resource_guard': 'unexpected advance in zero-advance control', 'all_ranks_library_verified': True, 'observed_rank_processes': {'2938544': {'rank': 1, 'birth_ticks': 39232268, 'libraries': {'/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0': 'cb6505b0ff7d14ca2996518c4870e46be9d4275824941f7e224341fa62e19844'}}, '2938543': {'rank': 0, 'birth_ticks': 39232268, 'libraries': {'/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0': 'cb6505b0ff7d14ca2996518c4870e46be9d4275824941f7e224341fa62e19844'}}}, 'elapsed_seconds': 42.21486735343933}\n",
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/run_kgd_sequence_restart_overlap_r2.py": "c1cebb8fd4c511ce02bcd2562fd349b02b8872905fffa6312968f033142dbd06",
+    "validation/evidence/reference-model/KGD-matched-history-fracture-restart-overlap-r2-plan.json": "8cf79776b27a8b3ed7df47572d793023b611f9c098bf1d0048d4efb5eac54492",
+    "validation/evidence/reference-model/KGD-coarse-fine-history-through0p09002-r2.json": "78e2b6c781870f2c97e3c1c22d1e276bba2b8567daf4d408d781b2fee441b50e",
+    "validation/evidence/reference-model/KGD-coarse-fine-history-through0p09002-r2-constraint-audits-r3-execution.json": "9e8ddccc3f9b5e15245c9c6879deadb11a846bac4149907c1b6be6653ee87ff4",
+    "validation/evidence/reference-model/KGD-coarse-fine-history-through0p09002-r2-original-audits-r2-common-damage.json": "ba5b3226947ce30ba86d3a49182bad42ca7180db3fe63b0babd3774a5b90ab80",
+    "validation/evidence/reference-model/KGD-coarse-fine-history-through0p09002-r2-original-audits-r2-damage-history.json": "239636491527f3cbe2b6359f91a77c08eb56841896ee719c6f1b744cc120fcd4",
+    "validation/evidence/reference-model/KGD-coarse-fine-history-through0p09002-r2-stable-enrichment-mass-r1.json": "54a200274e393eb4a59b2c787968587bf109b86ba642f10cc5ec8e1815193bb9",
+    "validation/evidence/reference-model/KGD-coarse-fine-history-through0p09002-r2-original-audits-r2-admissibility.json": "e7bf7a9959c375552200e0ab146b60896b2359b05a3da88616516c044f7c780a",
+    "validation/evidence/reference-model/KGD-coarse-fine-history-through0p09002-r2-stable-enrichment-constraint-work-r1.json": "422d8dc5deefec949b130524a4d4462bf8f94a1c50ff34066947b5e97a3eb58e",
+    "validation/evidence/reference-model/KGD-coarse-fine-history-through0p09002-r2-original-audits-r2-matrix-storage.json": "e8a6a84d2ae10b6b1e587b88d70c45f6b0b065b82ea7dd9cc671814b056b93fe",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/moose_app/four_phase_fracture-opt": "7ac436fb61aabde7950da0afb253c1204dbb400ac2e36f334ba610dfeaabf373",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/moose_app/lib/libfour_phase_fracture-opt.so.0": "cb6505b0ff7d14ca2996518c4870e46be9d4275824941f7e224341fa62e19844",
+    "build/reference-model/wilson-landis/KGD-coarse-fine-history-through0p09002-r2.e": "b5b5c360c9c4ad6adfc8c506a39351277ff6673d5c7cd3f515d378a155882113",
+    ".archive/KGD-matched-history-fracture-restart-overlap-r2-native-source/0013-restart-1.rd/data": "eb99c4b28b667768576d653cc1d6860a5cd83c9893a0e53c233eb4c184f8b6e7",
+    ".archive/KGD-matched-history-fracture-restart-overlap-r2-native-source/0013-restart-1.rd/header": "477eefee406f53bec3b7b8fe9fc3e8510ad63599ca4a38ee2547aa481ab6b51b",
+    ".archive/KGD-matched-history-fracture-restart-overlap-r2-native-source/0013-restart-0.rd/data": "35ec8f3876e15a20df0c0708bbb98c8fea1723910e1946f8fa99b757f9adfe96",
+    ".archive/KGD-matched-history-fracture-restart-overlap-r2-native-source/0013-restart-0.rd/header": "d4a620d06015fca5e6a704dbe1087d58108253c682151a503df8a5a74ca25a65",
+    ".archive/KGD-matched-history-fracture-restart-overlap-r2-native-source/0013-mesh.cpa.gz/1/split-1-0.gz": "63765dc438145d5de17bde086886cbadb61f9857f0e9ff3d460da6e87c6ed144",
+    ".archive/KGD-matched-history-fracture-restart-overlap-r2-native-source/0013-mesh.cpa.gz/1/header.gz": "2af46d1e78dc69163785c104be5661a20456ec91eb59f15fbe9fb73254d81c0b",
+    ".archive/KGD-matched-history-fracture-restart-overlap-r2-native-source/0013-mesh.cpa.gz/meta_data_mesh.rd/data": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    ".archive/KGD-matched-history-fracture-restart-overlap-r2-native-source/0013-mesh.cpa.gz/meta_data_mesh.rd/header": "70e855853010fe14d9c70093dcebe8d3a822efa3818ec930873f36ca16db23c1",
+    ".agent-runtime/reference-model/wilson-landis/KGD-coarse-fine-history-through0p09002-r2/flow.i": "17538eadf298d5c2a2671fbff1c6b64897b1d0e52f7f378444b2e9614d81a007",
+    ".agent-runtime/reference-model/wilson-landis/KGD-matched-history-fracture-restart-overlap-r2/flow.i": "90d387fc7036476211e720abbb4af6aa3ac0f1c1eb4a9d86a1b82e1654b2fd62",
+    ".agent-runtime/reference-model/wilson-landis/KGD-matched-history-fracture-restart-overlap-r2/zero.log": "eb7f9e2c39ac276200d725c8605f874505ad484f08b3af29a609dd61500f5508",
+    ".agent-runtime/reference-model/wilson-landis/KGD-matched-history-fracture-restart-overlap-r2/zero-handle.json": "1fd9c2d8631bbe522a9e245902fec130ddaa55b4d02619291eda5b095d3ea17f",
+    "build/reference-model/wilson-landis/KGD-matched-history-fracture-restart-overlap-r2-zero.e": "2322478aa1bc65278941e47e0ed5e2319a32cbd371384453760a6e86d693a8de",
+    "build/reference-model/wilson-landis/KGD-matched-history-fracture-restart-overlap-r2-zero.csv": "27dfd5085d2b6db62503d93077058fc7e4a20f9432c930787d770e1e2aa86d23"
+  }
+}

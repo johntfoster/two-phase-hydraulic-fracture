@@ -1,0 +1,143 @@
+{
+  "passed": true,
+  "scope": "Consolidate audited closed-core refinements and plot labeled reference comparisons.",
+  "records": [
+    {
+      "case": "two-phase-EV-matrix-stiff-n16-r1",
+      "cells": 16,
+      "dt": 0.0125,
+      "steps": 16,
+      "errors": {
+        "saturation_L1": 0.0004555062753052709,
+        "mean_free_pressure_L2": 5.081604285468378e-05,
+        "g_physical_flux_L2": 0.0001611226268251812,
+        "w_physical_flux_L2": 0.0001611226268251783
+      },
+      "phase_mass_defects": {
+        "gas": {
+          "global_mass": 2.7755575615628914e-17,
+          "elemental_rate": 3.694961003830599e-15,
+          "constitutive_cell_to_global": 1.3877787807814457e-16,
+          "boundary_physical_flux": 0.0
+        },
+        "water": {
+          "global_mass": 2.7755575615628914e-17,
+          "elemental_rate": 4.119968255444917e-16,
+          "constitutive_cell_to_global": 1.3877787807814457e-16,
+          "boundary_physical_flux": 0.0
+        }
+      },
+      "relative_energy_work_defect": 1.5507607708263656e-11,
+      "relative_stored_energy_error": 7.919324893790309e-15,
+      "entropy_residual_reconstruction_error": 5.015085569048949e-15,
+      "pore_fraction_bounds": [
+        0.2500000000000002,
+        0.2500000000000002
+      ],
+      "raw_saturation_bounds": [
+        0.4,
+        0.6
+      ],
+      "maximum_entropy_viscosity": 0.0
+    },
+    {
+      "case": "two-phase-EV-matrix-stiff-n32-r1",
+      "cells": 32,
+      "dt": 0.00625,
+      "steps": 32,
+      "errors": {
+        "saturation_L1": 0.00025488767224505446,
+        "mean_free_pressure_L2": 2.833512780194074e-05,
+        "g_physical_flux_L2": 8.918067050583816e-05,
+        "w_physical_flux_L2": 8.918067050584262e-05
+      },
+      "phase_mass_defects": {
+        "gas": {
+          "global_mass": 5.551115123125783e-17,
+          "elemental_rate": 7.216422555009205e-15,
+          "constitutive_cell_to_global": 1.6653345369377348e-16,
+          "boundary_physical_flux": 0.0
+        },
+        "water": {
+          "global_mass": 2.7755575615628914e-17,
+          "elemental_rate": 4.614364446098307e-16,
+          "constitutive_cell_to_global": 1.3877787807814457e-16,
+          "boundary_physical_flux": 0.0
+        }
+      },
+      "relative_energy_work_defect": 4.7267199194654734e-11,
+      "relative_stored_energy_error": 8.362891469977945e-15,
+      "entropy_residual_reconstruction_error": 1.6877992059516345e-14,
+      "pore_fraction_bounds": [
+        0.2500000000000002,
+        0.2500000000000002
+      ],
+      "raw_saturation_bounds": [
+        0.4,
+        0.6
+      ],
+      "maximum_entropy_viscosity": 0.0
+    },
+    {
+      "case": "two-phase-EV-matrix-stiff-n64-r1",
+      "cells": 64,
+      "dt": 0.003125,
+      "steps": 64,
+      "errors": {
+        "saturation_L1": 0.00013413828906550288,
+        "mean_free_pressure_L2": 1.4901853444746489e-05,
+        "g_physical_flux_L2": 4.6834735921424615e-05,
+        "w_physical_flux_L2": 4.6834735921433546e-05
+      },
+      "phase_mass_defects": {
+        "gas": {
+          "global_mass": 5.551115123125783e-17,
+          "elemental_rate": 1.564747680385392e-14,
+          "constitutive_cell_to_global": 1.6653345369377348e-16,
+          "boundary_physical_flux": 0.0
+        },
+        "water": {
+          "global_mass": 8.326672684688674e-17,
+          "elemental_rate": 8.46761896711179e-16,
+          "constitutive_cell_to_global": 1.6653345369377348e-16,
+          "boundary_physical_flux": 0.0
+        }
+      },
+      "relative_energy_work_defect": 9.721590887861056e-11,
+      "relative_stored_energy_error": 8.091241656109515e-15,
+      "entropy_residual_reconstruction_error": 4.085403890186079e-14,
+      "pore_fraction_bounds": [
+        0.2500000000000002,
+        0.2500000000000002
+      ],
+      "raw_saturation_bounds": [
+        0.4,
+        0.6
+      ],
+      "maximum_entropy_viscosity": 0.0
+    }
+  ],
+  "library_sha256": "408407bfbc8c7418a47549e6bae7287f000c549ab13a405c85c10a8e5adccb16",
+  "joint_mesh_time_convergence_verified": true,
+  "spatial_order_isolated": false,
+  "constant_mobility_capillary_matrix_only": true,
+  "compressible_capillary_or_fracture_verified": false,
+  "artifacts": {
+    "build/reference-model/two-phase-EV-matrix-stiff-figure-r1.pdf": "eb2eb33d15dcb0e592c3d3ea170ca5a2f3dee741e2ec8456d8723e81491662e6",
+    "build/reference-model/two-phase-EV-matrix-stiff-figure-r1.png": "6356cbe3c77953d16004bb8fbce2cb3d7ebc068c89677fbf9d88d6cec36b64a1"
+  },
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/reference-model/two-phase-EV-paper/stiff_matrix_figure.py": "60ab0e911f71bce847e19ee379e43ee7b68a7781816f29a132d25d49ef720402",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/reference-model/two-phase-EV-paper/verify_core_flood.py": "01f7cc0407c7acd63b351ada1e574ed7999453767ef42256a25c64c6ca3cc2c7",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/reference-model/two-phase-EV-paper/capillary_matrix_redistribution.py": "74ce2b8cf3d1735eaa48c0db2c39668e6871913eb4e08299833ab633a1a29adb",
+    "validation/evidence/reference-model/two-phase-EV-matrix-stiff-n16-r1.json": "c15da79d9c367d3236fd3a9edb3f75f6539144a99c3cfe94407f9374363e7c29",
+    "validation/evidence/reference-model/two-phase-EV-matrix-stiff-n16-r1-audit.json": "c9fd003490ca35a75db694161d93e0583beb5c05999fe2fa69af3afd9f433cae",
+    "validation/evidence/reference-model/two-phase-EV-matrix-stiff-n16-r1-material.json": "abf3c804ec9e63e775f101f71ba598899ac292f852d58769db8a757df36c1d2f",
+    "validation/evidence/reference-model/two-phase-EV-matrix-stiff-n32-r1.json": "7727bb2953305bba6d148dcc351f5ef22361c9919ed5899f6ba78545a6893147",
+    "validation/evidence/reference-model/two-phase-EV-matrix-stiff-n32-r1-audit.json": "265ddc303df6f26f23be94b9d568deb5d0bb7be59b126ee7f545e085e21dcd1f",
+    "validation/evidence/reference-model/two-phase-EV-matrix-stiff-n32-r1-material.json": "0438d52ac1a87633acdd4f2b096594da6502fecd178e6c490cc5440f935a0cce",
+    "validation/evidence/reference-model/two-phase-EV-matrix-stiff-n64-r1.json": "887288096bd21eb7879ff9148889d4b498dae86c5d5695483359db1e9293c089",
+    "validation/evidence/reference-model/two-phase-EV-matrix-stiff-n64-r1-audit.json": "3cd7bec67313970cf7431791cd4648aab6e825e7667f9e91744fa9eace1fca85",
+    "validation/evidence/reference-model/two-phase-EV-matrix-stiff-n64-r1-material.json": "d2198fbacec91a613fed297a39b39d6e6b9340c67dfa485fc19b6aafff155649"
+  }
+}

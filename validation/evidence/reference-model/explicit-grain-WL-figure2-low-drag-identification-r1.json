@@ -1,0 +1,92 @@
+{
+  "scope": "Test lower positive drag exponents in a conditional Figure2 reconstruction.\n\nThis reconstructs unspecified benchmark parameters. The open profile is a\nholdout. No fitted parameter enters the physical flow model or KGD inputs.\n",
+  "exponent4_exact_replay_cases": 18,
+  "cutoff_search_range": [
+    1.0001,
+    11.0
+  ],
+  "fixed_mesh": 0.25,
+  "fixed_permeability": 0.001,
+  "records": [
+    {
+      "darcy_exponent": 1,
+      "fitted_cutoff": 1.3440639820417668,
+      "panels": [
+        {
+          "panel": "closed",
+          "used_for_identification": true,
+          "peak_normalized_maximum_error": 0.49111207826586706,
+          "RMS_peak_normalized_error": 0.16657344470561575,
+          "points_within_digitized_half_stroke": 145,
+          "points": 198
+        },
+        {
+          "panel": "open",
+          "used_for_identification": false,
+          "peak_normalized_maximum_error": 0.08104419106324294,
+          "RMS_peak_normalized_error": 0.012297552958773078,
+          "points_within_digitized_half_stroke": 513,
+          "points": 636
+        }
+      ]
+    },
+    {
+      "darcy_exponent": 2,
+      "fitted_cutoff": 1.131976005728536,
+      "panels": [
+        {
+          "panel": "closed",
+          "used_for_identification": true,
+          "peak_normalized_maximum_error": 0.04779142523965521,
+          "RMS_peak_normalized_error": 0.019881871298701306,
+          "points_within_digitized_half_stroke": 143,
+          "points": 198
+        },
+        {
+          "panel": "open",
+          "used_for_identification": false,
+          "peak_normalized_maximum_error": 0.09808114178893725,
+          "RMS_peak_normalized_error": 0.009185608473815509,
+          "points_within_digitized_half_stroke": 631,
+          "points": 636
+        }
+      ]
+    },
+    {
+      "darcy_exponent": 3,
+      "fitted_cutoff": 1.0707584679619093,
+      "panels": [
+        {
+          "panel": "closed",
+          "used_for_identification": true,
+          "peak_normalized_maximum_error": 0.29714303630281147,
+          "RMS_peak_normalized_error": 0.11627931565822135,
+          "points_within_digitized_half_stroke": 86,
+          "points": 198
+        },
+        {
+          "panel": "open",
+          "used_for_identification": false,
+          "peak_normalized_maximum_error": 0.10632955064107515,
+          "RMS_peak_normalized_error": 0.009855035518565468,
+          "points_within_digitized_half_stroke": 606,
+          "points": 636
+        }
+      ]
+    }
+  ],
+  "open_profile_is_holdout": true,
+  "source_input_identified": false,
+  "compiled_new_exponents_verified": false,
+  "physical_or_KGD_parameters_changed": false,
+  "figure2_recovery_verified": false,
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/identify_figure2_low_drag_exponents.py": "2b1d18c269231f73531b183a9c76a1545a33d24ab0b1983657a8554d786abf60",
+    "validation/evidence/reference-model/explicit-grain-WL-fixed-strip-independent-operator-r1.json": "badb4105c7ec926e1907212f4fef7e6577cbeafee1cc9ea5778dd8cb220b3ef3",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/identify_fixed_strip_cutoff.py": "db8ecc0579222169b427780c1c60fe0299ef646069c7568cd17627f4f6cbb562",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/reference_strip_drag_exponent.py": "a3d676394190d863b15fb9b87c1739d015bdb2dffe692674cf65f6da64f9d3ed",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/verify_explicit_grain_fixed_strip.py": "3a5e7fe0f1f114a687aa3c5f1e15cd2b5eda83505117b73733311ade902ae767",
+    "references/data/wilson-landis-published-curves/fig2-closed-flux.csv": "e9c498bb7843762787864af938492656d9a01cd8f933b82bba0d99cdfc6846a9",
+    "references/data/wilson-landis-published-curves/fig2-open-flux.csv": "275f883799f5c85e382b013959eeb2d1805e36fa412a787a662c310c04350cff"
+  }
+}

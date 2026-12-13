@@ -1,0 +1,73 @@
+{
+  "scope": "Prepare and solve a fresh small matched circular control with the original C3 library for an explicit native compatibility study. No cross-library checkpoint is reused in this source run; all subsequent physics gates remain required.",
+  "command": [
+    ".agent/shared/skills/setup-moose-conda/scripts/moose_conda_env.sh",
+    "run",
+    "--",
+    "python3",
+    "validation/reference_model/wilson_landis/circular_fraction_gradient_control.py",
+    "--reference-source",
+    ".agent-runtime/both-phase-ev-validation-cohort-r1/reference_model",
+    "--source-manifest",
+    ".agent-runtime/both-phase-ev-validation-cohort-r1/source-manifest.json",
+    "--gradient-evaluation",
+    "default",
+    "--name",
+    "WL-native-gradient-source-r1",
+    "--spacing",
+    "1",
+    "--radius",
+    "30",
+    "--half-width",
+    "9",
+    "--core-height",
+    "4",
+    "--radial-cells",
+    "4",
+    "--modes",
+    "2",
+    "--mpi-ranks",
+    "1",
+    "--app",
+    ".agent-runtime/vi-field-split-cohort-r3/moose_app/four_phase_fracture-opt"
+  ],
+  "process_address_space_limit_bytes": 4294967296,
+  "local_MUMPS_factor_caps_MB": {
+    "solid_damage": 2048,
+    "fluid": 2048
+  },
+  "global_memory_floor_bytes": 6442450944,
+  "global_disk_floor_bytes": 2147483648,
+  "worker_placements": [
+    {
+      "pid": 919741,
+      "birth_ticks": 15297573,
+      "rank": 0,
+      "cpu": 13,
+      "limits": "Limit                     Soft Limit           Hard Limit           Units     \nMax cpu time              unlimited            unlimited            seconds   \nMax file size             unlimited            unlimited            bytes     \nMax data size             unlimited            unlimited            bytes     \nMax stack size            8388608              unlimited            bytes     \nMax core file size        0                    unlimited            bytes     \nMax resident set          unlimited            unlimited            bytes     \nMax processes             254756               254756               processes \nMax open files            1048576              1048576              files     \nMax locked memory         8414863360           8414863360           bytes     \nMax address space         4294967296           4294967296           bytes     \nMax file locks            unlimited            unlimited            locks     \nMax pending signals       254756               254756               signals   \nMax msgqueue size         819200               819200               bytes     \nMax nice priority         0                    0                    \nMax realtime priority     0                    0                    \nMax realtime timeout      unlimited            unlimited            us        \n"
+    },
+    {
+      "pid": 920283,
+      "birth_ticks": 15298422,
+      "rank": 0,
+      "cpu": 13,
+      "limits": "Limit                     Soft Limit           Hard Limit           Units     \nMax cpu time              unlimited            unlimited            seconds   \nMax file size             unlimited            unlimited            bytes     \nMax data size             unlimited            unlimited            bytes     \nMax stack size            8388608              unlimited            bytes     \nMax core file size        0                    unlimited            bytes     \nMax resident set          unlimited            unlimited            bytes     \nMax processes             254756               254756               processes \nMax open files            1048576              1048576              files     \nMax locked memory         8414863360           8414863360           bytes     \nMax address space         4294967296           4294967296           bytes     \nMax file locks            unlimited            unlimited            locks     \nMax pending signals       254756               254756               signals   \nMax msgqueue size         819200               819200               bytes     \nMax nice priority         0                    0                    \nMax realtime priority     0                    0                    \nMax realtime timeout      unlimited            unlimited            us        \n"
+    }
+  ],
+  "started_unix": 1796700647.3376431,
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/run-WL-native-gradient-source-r1.py": "1e7c6034dcff3f399d7cf5d808dfefc2a75b6fe688fd27f0561e296a7aa7e12b",
+    "validation/reference_model/continue_audited_compliant_water.py": "7a96e2bba7e060ca69c38b335348a7968daf11ccf8b3d5430e22d86bd31402b7"
+  },
+  "child": {
+    "pid": 914623,
+    "birth_ticks": 15293204
+  },
+  "observed_unix": 1796700740.8167288,
+  "MemAvailable_bytes": 18220998656,
+  "disk_available_bytes": 5700022272,
+  "stage": "diagnostic_terminal",
+  "wrapper_exit_code": 0,
+  "finished_unix": 1796700741.8235881,
+  "loaded_flow_accepted": false
+}

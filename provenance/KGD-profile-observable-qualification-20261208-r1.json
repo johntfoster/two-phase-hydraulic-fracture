@@ -1,0 +1,105 @@
+{
+  "recorded_utc": "2026-12-08T16:57:45.246507+00:00",
+  "goal_status": "active",
+  "previous_goal_turn_classification": "progress: compiled joint limit and all six startup gates passed; full KGD native continuation launched",
+  "this_goal_turn_classification": "progress: sharp-crack elastic height reference independently verified; labeled four-panel diagnostic inspected; actual-field profile comparison controls passed; full qualified postprocessing queue launched",
+  "analytical_reference_passed": true,
+  "analytical_reference_scope": "Uniform-pressure infinite-domain sharp-crack plane strain, not an alternative MOOSE material",
+  "sampling_bias_at_half_length25_height2": {
+    "center_percent": -2.7724848869664704,
+    "x_over_a0p9_percent": -7.346924695839455,
+    "x_over_a0p99_percent": 31.625055005025715
+  },
+  "renderer": {
+    "pdf": "build/reference-model/wilson-landis/KGD-elastic-sampling-height-panels-r1/kgd-elastic-sampling-height.pdf",
+    "png_visually_inspected": true,
+    "canonical_manuscript_changed": false
+  },
+  "actual_field_reader_controls": {
+    "passed": true,
+    "receipt": "validation/evidence/reference-model/KGD-comparison-reader-controls-r1.json",
+    "full_profiles25_50_75_unavailable_on_startup": true,
+    "physical_surface_agreement_not_inferred": true
+  },
+  "full_forward": {
+    "case": "KGD-preserved-porosity-pressure-rows-full-toughness-r1",
+    "verified_live_mpi": {
+      "pid": 257765,
+      "birth_ticks": 20088475,
+      "command": [
+        "/home/jfoster/miniconda3/envs/moose/bin/mpiexec",
+        "--bind-to",
+        "none",
+        "-n",
+        "1",
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/damaged-grain-compliance-cohort-r1/moose_app/four_phase_fracture-opt",
+        "--n-threads=1",
+        "-i",
+        ".agent-runtime/reference-model/wilson-landis/KGD-preserved-porosity-pressure-rows-full-toughness-r1/flow.i",
+        "--recover",
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.archive/KGD-preserved-porosity-pressure-rows-full-toughness-r1-native-source/0002",
+        "Outputs/file_base=build/reference-model/wilson-landis/KGD-preserved-porosity-pressure-rows-full-toughness-r1"
+      ]
+    },
+    "actual_worker": {
+      "pid": 257779,
+      "birth_ticks": 20088479,
+      "state": "R",
+      "cpu_affinity": [
+        1
+      ],
+      "loaded_library_sha256": "f79f04a964e664433c6c673316f7dcf7b783399ac11807743939f6bba34284a5"
+    },
+    "last_logged_step": 3,
+    "last_logged_trial_time": 32.0,
+    "full_KGD_agreement_verified": false
+  },
+  "full_profile_postprocessing_queue": {
+    "launch": {
+      "pid": 274560,
+      "birth_ticks": 20125968,
+      "script": ".agent-runtime/queue-KGD-qualified-full-profile-comparisons-r1.py",
+      "script_sha256": "0ff3f103a12639d3798140c85fdecef01ffa324f335113183e4b57631411a8a1"
+    },
+    "requires_full_forward_and_all_original_physical_gates": true,
+    "targets": [
+      25,
+      50,
+      75
+    ],
+    "pressure_and_threshold_length_source_comparisons": true,
+    "offset_profiles_compared_at_their_recorded_heights": true
+  },
+  "item9": {
+    "physical_opening_range_verified": null,
+    "near_tip_resolution_limit_verified": null
+  },
+  "item10": {
+    "matched_benchmark_beta_s": 0,
+    "physical_mineral_compliance_retained": true,
+    "physical_mineral_Ks_Pa": 30000000000.0,
+    "first_outstanding": "Accepted propagating physical-water loading and approximately8/finer independently measured opening profiles; then capillary gas-water."
+  },
+  "user_core_flood_scope_untouched": true,
+  "current_manuscript_manifest": "validation/evidence/reference-model/KGD-matched-storage-diagnosis-r1-manuscript.json",
+  "gas_water_fracture_production_deferred": true,
+  "next": "Collect complete KGD forward and original audits, then queued pressure/length/profile comparison. Establish actual opening observable and spatial/temporal/exterior convergence before claiming agreement.",
+  "bindings": {
+    "validation/evidence/reference-model/KGD-elastic-height-trace-reference-r1.json": "e6d3a1f582a11d2d4900d7681e3d558d49d8d1abc9dbdb4e1931917a24a42d4e",
+    "validation/evidence/reference-model/KGD-elastic-sampling-height-panels-r1.json": "f3d2672a41c233f8bd5ef761c5c8f4a289a8e3512e5f2160eb63fdff72f8f87c",
+    "validation/evidence/reference-model/KGD-preserved-porosity-short-comparison-interface-r1.json": "f46c66e99444c459801f3ab1dc143e251761da533fee6300721199c91811f770",
+    "validation/evidence/reference-model/KGD-preserved-porosity-attained-profile-comparison-control-r1.json": "d02a2c45f13d73d303073b02c503cd58747ef7d1cebd03a8a0376321742ac7a2",
+    "validation/evidence/reference-model/KGD-comparison-reader-controls-r1.json": "76ae1885275affb164584a7a600e6f22535425e5f99dca079d1ddb817bbe4edb",
+    "validation/evidence/reference-model/KGD-preserved-porosity-short-profiles-r1.json": "afeaf06baa7e95209c1e1baebd3622e90efddb07a19a5fe008470b00dbf5779b",
+    "validation/evidence/reference-model/KGD-preserved-porosity-short-attained-profile-control-r1.json": "71da5df2571a3f223e013bd9e1dcb581c84879ba9e9bf46e068304bb2c87943c",
+    "agent_workflows/kgd-profile-observables.md": "1c66786b355a5bf3225902b43801c25a1cf22fcd4b4158027a564b378efd526d",
+    "validation/reference_model/wilson_landis/compare_completed_kgd_observables.py": "de6a6ccd92a5f88bdf52f0818493578f93f592ea62b28386a521689118da272b",
+    "validation/reference_model/wilson_landis/kgd_elastic_trace_reference.py": "d0019d96530d4ceb19031034dff99dbd15c4da846e2db5a5a4ec258b639c9339",
+    "validation/reference_model/wilson_landis/plot_kgd_elastic_trace_reference.py": "56f1c1c04d080daf279b6883d66ccca4959ddb77b6cae1a1445370ec9f7d8574",
+    ".agent-runtime/queue-KGD-qualified-full-profile-comparisons-r1.py": "0ff3f103a12639d3798140c85fdecef01ffa324f335113183e4b57631411a8a1",
+    ".agent-runtime/detached-launches/KGD-qualified-full-profile-comparisons-r1-launch.json": "e16c37dba3cc147077cfb4b059a3bb684836d6d7e889ae66e81c33d03251163b",
+    ".agent-runtime/reference-model/wilson-landis/KGD-preserved-porosity-pressure-rows-full-toughness-r1/handle.json": "933524419d59c67f866fc8695f664775cfacfc0596a62e548ee8bdc0bda6d1f4",
+    ".agent-runtime/KGD-profile-observable-qualification-20261208-r1/full-forward-log-at-checkpoint.txt": "78722b98c12b63d3fa2bdb3914892a5995bcb88e9a3d705da3dc563575a6ba99",
+    ".agent-runtime/KGD-profile-observable-qualification-20261208-r1/KGD-qualified-full-profile-comparisons-r1-state.json": "439919584dc3e5e2ae9743b3f294e9afad16967a277bada04768d922711f27ad"
+  }
+}

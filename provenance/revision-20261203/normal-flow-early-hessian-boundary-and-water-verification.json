@@ -1,0 +1,183 @@
+{
+  "timestamp": "2026-12-04T20:15:23.350526+00:00",
+  "goal_status": "active_incomplete",
+  "classification_of_previous_turn": "progress",
+  "scientific_change": false,
+  "numerical_change": "Early lower-dimensional FE Hessian registration for the existing damage/displacement FE types in active-material initialSetup. No framework edit or volume-equation arithmetic change.",
+  "root_cause": "Pinned Assembly requests lower FE get_d2phi after reinit; this violates libMesh calculations_started prerequest assertion. Standalone late-request negative control fails; early request passes straight/curved quadratic edges.",
+  "compilation": "passed",
+  "library_sha256": "5e2fe9ea7ebc9858879ed12768aded234d875c0ce87a55c40e793284580bdd64",
+  "candidate_cohort": ".agent-runtime/normal-flow-boundary-cohort-r3",
+  "fixed_boundary_maximum_solution_defect": 2.148142002225281e-15,
+  "coupled_state_maximum_Jacobian_defect": 1.20709e-08,
+  "coupled_boundary_MPI_solution_difference": 1.0658141036401503e-14,
+  "storage_history": true,
+  "storage_Jacobian_scope": "One-Newton-matrix fixture, intentionally not a converged physical run",
+  "pure_water_mass_and_power": [
+    {
+      "cells": 20,
+      "maximum_cell_mass_residual": 8.694353518289414e-13,
+      "relative_power_defect": 1.1545140896334287e-15,
+      "normal_to_total_boundary_velocity_L2_ratio": 0.0988368637474246
+    },
+    {
+      "cells": 80,
+      "maximum_cell_mass_residual": 1.0936124187721712e-14,
+      "relative_power_defect": 1.16908005936082e-16,
+      "normal_to_total_boundary_velocity_L2_ratio": 0.014839996383997803
+    },
+    {
+      "cells": 320,
+      "maximum_cell_mass_residual": 4.529757548990516e-15,
+      "relative_power_defect": 4.444213741019967e-15,
+      "normal_to_total_boundary_velocity_L2_ratio": 0.001808112975694116
+    }
+  ],
+  "pure_water_MPI_field_difference": 2.930988785010413e-14,
+  "figure_inspection": "Standalone pure-water trace-refinement plot visually inspected; no new source-figure agreement claim",
+  "remaining": [
+    "Physical gas-water EG/EV and moving-solid phase/chemical work on the new boundary",
+    "Combined interior/circular exterior work and source-specific loading/domain/mode convergence",
+    "Full source-figure ranges, merger failures, mesh/time convergence and final independent scientific/editorial acceptance"
+  ],
+  "process_reconciliation": [
+    {
+      "pid": 3833540,
+      "expected_birth": "46121727",
+      "state": "S",
+      "birth": "46121727",
+      "same_process": true
+    },
+    {
+      "pid": 3561896,
+      "expected_birth": "45774533",
+      "state": "S",
+      "birth": "45774533",
+      "same_process": true
+    },
+    {
+      "pid": 3110899,
+      "expected_birth": "44929760",
+      "state": "S",
+      "birth": "44929760",
+      "same_process": true
+    },
+    {
+      "pid": 2893306,
+      "expected_birth": "44337247",
+      "state": "absent"
+    },
+    {
+      "pid": 3620439,
+      "expected_birth": null,
+      "state": "absent"
+    }
+  ],
+  "actual_live_workers": [
+    {
+      "pid": "74467",
+      "birth": "46728458",
+      "state": "R",
+      "output_base": "build/reference-model/wilson-landis/kgd-printed-viscosity-R40-h0p2-L7-recovered-fields-storagewide-t0p001",
+      "libraries": {
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/entropy-restart-cohort/moose_app/lib/libfour_phase_fracture-opt.so.0": "9e02c91a7ef6b58d54ad990141b363f37bd6f8049a18937ad7f1ce1b39a4e8a1"
+      },
+      "last_saved_CSV_time": 0.0001875
+    },
+    {
+      "pid": "74468",
+      "birth": "46728458",
+      "state": "R",
+      "output_base": "build/reference-model/wilson-landis/kgd-printed-viscosity-R40-h0p2-L7-recovered-fields-storagewide-t0p001",
+      "libraries": {
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/entropy-restart-cohort/moose_app/lib/libfour_phase_fracture-opt.so.0": "9e02c91a7ef6b58d54ad990141b363f37bd6f8049a18937ad7f1ce1b39a4e8a1"
+      },
+      "last_saved_CSV_time": 0.0001875
+    },
+    {
+      "pid": "74469",
+      "birth": "46728458",
+      "state": "R",
+      "output_base": "build/reference-model/wilson-landis/kgd-printed-viscosity-R40-h0p2-L7-recovered-fields-storagewide-t0p001",
+      "libraries": {
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/entropy-restart-cohort/moose_app/lib/libfour_phase_fracture-opt.so.0": "9e02c91a7ef6b58d54ad990141b363f37bd6f8049a18937ad7f1ce1b39a4e8a1"
+      },
+      "last_saved_CSV_time": 0.0001875
+    },
+    {
+      "pid": "74470",
+      "birth": "46728458",
+      "state": "R",
+      "output_base": "build/reference-model/wilson-landis/kgd-printed-viscosity-R40-h0p2-L7-recovered-fields-storagewide-t0p001",
+      "libraries": {
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/entropy-restart-cohort/moose_app/lib/libfour_phase_fracture-opt.so.0": "9e02c91a7ef6b58d54ad990141b363f37bd6f8049a18937ad7f1ce1b39a4e8a1"
+      },
+      "last_saved_CSV_time": 0.0001875
+    },
+    {
+      "pid": "210342",
+      "birth": "47031703",
+      "state": "R",
+      "output_base": "build/reference-model/finite-well-water-n16-dt0p005-fixedstart-mpi2-t3p2",
+      "libraries": {
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/finite-well-cohort/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "6a230aaef6c774f084b74d08ed82241a8f04bb19b92055122f51b065a08c2b87"
+      },
+      "last_saved_CSV_time": 2.105
+    },
+    {
+      "pid": "210343",
+      "birth": "47031703",
+      "state": "R",
+      "output_base": "build/reference-model/finite-well-water-n16-dt0p005-fixedstart-mpi2-t3p2",
+      "libraries": {
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/finite-well-cohort/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "6a230aaef6c774f084b74d08ed82241a8f04bb19b92055122f51b065a08c2b87"
+      },
+      "last_saved_CSV_time": 2.105
+    },
+    {
+      "pid": "3542261",
+      "birth": "45744084",
+      "state": "R",
+      "output_base": "build/reference-model/wilson-landis/figure5-a10-h0p2-lobatto7-stable-storage-through-peak",
+      "libraries": {
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/positive-figure5-cohort/moose_app/lib/libfour_phase_fracture-opt.so.0": "b385311a0e65a10232fee91d103e045fcf9009256fd953be882966d9dd10f221"
+      },
+      "last_saved_CSV_time": 0.6
+    }
+  ],
+  "bindings": {
+    "validation/evidence/reference-model/lower-dimension-hessian-prerequest-r1.json": "b38e921aa63a40f6efe516124fafed6d682f27cc17da00e7705f0fcf101334d1",
+    "validation/evidence/reference-model/lower-hessian-setup-general-storage-r1.json": "63c734fdd296f68077ca4218e23cf19be247776093a9189caa3fba2d7fa2eef6",
+    "validation/evidence/reference-model/lower-hessian-setup-storage-jacobian-r1.json": "81fb7f5f907263dd12fb213659baafebab3085df3e023d37e8d95724c7966ce1",
+    "validation/evidence/reference-model/normal-flow-boundary-discrete-r3.json": "abd66c2282776a6fbe4c3d34b3aa030da6027240d961b08a7a4d2281a66f96ad",
+    "validation/evidence/reference-model/normal-flow-boundary-coupled-state-r3.json": "633d96ea30178a8446d01943f1a7e464d076e1a8132183ac79bd75278f96f7df",
+    "validation/evidence/reference-model/normal-flow-boundary-coupled-state-mpi2-r3.json": "376123dc4a5be4b7d2f6749b1b20cf11ee5b12ffe053fcde5bdb2f58e83811d7",
+    "validation/evidence/reference-model/normal-flow-coupled-first-fixture-failures-r1.json": "eb0eb0e71e3405f07e3d44fccea6c62d786a4a1cb668cd2a2d107f87c0a626f4",
+    "validation/evidence/reference-model/normal-flow-coupled-pressure-space-and-output-check-r1.json": "cce699d6921875abf791e285b83bfa7a086b2cc2fb9bcaf8d0bf97984ca06306",
+    "validation/evidence/reference-model/circular-water-flow-n2-r2.json": "cf1168aef0ecc10228ddea0b3980e7acc323db96af071c44b68081e95e31ef5d",
+    "validation/evidence/reference-model/circular-water-flow-n4-r2.json": "d1489a0f07d6381eb6b09d5d95251f1c6fa27d3bedd54400846e70c4c606acfa",
+    "validation/evidence/reference-model/circular-water-flow-n4-mpi2-r3.json": "dccfc2c4e794cc55a1d006c706e90dd6dbc5adfe37beaae0c79afc1791fb0a1f",
+    "validation/evidence/reference-model/circular-water-flow-n8-r3.json": "fcedf73b25fec94a6b9d0f4ebce30eef4a43860411b4b79116fe0bdaa250f75b",
+    "validation/evidence/reference-model/circular-water-boundary-trace-refinement-r1.json": "3ce662cdc8b74dfb1d4ad0a31e376859166eed91c7686fe070c0aa66f345d505",
+    "moose_app/src/materials/ADReferenceDamageEnergy.C": "35105d622ecc056b919614606655262f4132f39e0fd08aa6d4c26afc05acc780",
+    "moose_app/include/bcs/ADPhaseNoNormalFlow.h": "8f37ee2e1a582cecb2fb676a78625d661e08565162db9978e7423888def5aaa9",
+    "moose_app/src/bcs/ADPhaseNoNormalFlow.C": "b8cf3f1e9237f29cf03418bfb247ced71079bf59ce916c2b166a00d80b048d0d",
+    "moose_app/EQUATION_MAP.md": "ff81ac48a59fbd5e0ff66e7838802f32623c3f2e6f318e141038c5b4e6a7199f",
+    "validation/theory_traceability.yml": "f3d9730bacf73e3042deda4fb0444d0bd0a92de6d2bfd73fe9fb5baaa832399a",
+    "validation/verification-matrix.md": "d12c4d2c5c483c3123cc0afb22fbf7dab1c2ef990e291969cd3d6b8dd17e603b",
+    "references/notes/circular-normal-flow.md": "a0776a0a328e9d6f8670dfed41d81142893c881282afc488ada8a3cee64ad835",
+    "validation/reference_model/wilson_landis/CIRCULAR_BOUNDARY.md": "90a67d4be168c6cc69a3c3a0590cfaba11fb6751ec51e6d0118eec369cc79f99",
+    "validation/reference_model/wilson_landis/verify_normal_flow_boundary.py": "b87d360d7be9fedb1ac6a1cf0fb091d16f177bdb9d82f9bdf45cd9072ea3575c",
+    "validation/reference_model/wilson_landis/verify_circular_water_flow.py": "7f2a8f97a0edd9c3fabad90d5d57826bb20bd4a4190ade0b651c8b2311661447",
+    "validation/reference_model/wilson_landis/compare_circular_water_trace.py": "176f3a16659668316a854ed7980f15a207508e624c7abb804d203a15ef51827a",
+    "validation/reference_model/verify_lower_dimension_hessian_setup.py": "ae3adcf66af03d032f89e36dace600686bd79c7c741ff2f3f4ea252fe3fe2518",
+    "validation/reference_model/lower_dimension_hessian_probe.C": "dca55c57cb1b50bb38dfa90d77796bd431b001c6e0457b37f29fe8003a16e0d3",
+    ".agent-runtime/lower-map-isolation/application-early-request-build.log": "d296be88c308b7501fd073b6b3bf1fa1775cea3283654cca7bea3db268dce1e9",
+    ".agent-runtime/moose/framework/src/base/Assembly.C": "8c40229a084a3f548afc2b99fcc9ac03b407beeb942e91cb5d37af63ab5d2ba2",
+    ".agent-runtime/moose/framework/include/base/Assembly.h": "a040436e0e394fc92987692f29f737514d3dda29a3bc87d9e9d95ed6c2ea534b",
+    "/home/jfoster/miniconda3/envs/moose/libmesh/include/libmesh/fe_base.h": "978de460dee5f13b059eab12a1321e49e2052425d3b3a4cc76521b9dd42ebadf",
+    "build/reference-model/wilson-landis/circular-water-boundary-trace-refinement-r1.pdf": "36550c3a435dc45f1c7bd59f1300037b0c1993d88459f2df5da3aec1617a80e9",
+    "build/reference-model/wilson-landis/circular-water-boundary-trace-refinement-r1.png": "176535669407424aa6de150988a3df53fd20542ac12084965a4b181442c2d443",
+    ".agent-runtime/normal-flow-boundary-cohort-r3/manifest.json": "9e5f3f6f46aa8f2ce71e0dfebd0b592053e106681c2efa351748aaca3165abeb"
+  }
+}

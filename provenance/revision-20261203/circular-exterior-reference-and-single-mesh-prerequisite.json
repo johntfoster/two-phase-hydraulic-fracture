@@ -1,0 +1,313 @@
+{
+  "updated_at": "2026-12-04T18:31:17.123944+00:00",
+  "scope": "Independent circular exterior analytical reference and conforming Q2 mesh/material prerequisites; no active MOOSE object, constitutive law, manuscript or frozen study changes.",
+  "classification": "Progress: new analytical evidence and compiled mesh prerequisite toward the unmatched infinite-domain benchmark boundary.",
+  "bindings": {
+    "validation/evidence/reference-model/circular-exterior-reference-r1.json": "87d0b5610b574ccd7a83f65abbbab795a8be0b47542b29162f86ae68688fd202",
+    "validation/evidence/reference-model/circular-mesh-material-r1.json": "580859f9512ebe5ca2a9a6765f889c28b5d71a75c43ce6493cd2acf24e51212b",
+    "validation/reference_model/wilson_landis/verify_circular_exterior.py": "3f0c03d29cfe85e9e9146238b394813c3dd403d6de99b7177c1b9c969fa71706",
+    "validation/reference_model/wilson_landis/circular_mesh.py": "b93ee25666c89977c9bf878dc921084b26c6c168be343f2b7f016c90ccda209f",
+    "validation/reference_model/wilson_landis/verify_circular_mesh.py": "651410102bade124c2c209a11fe7d8a43a710df9c4254b694f2705944a1de8f0",
+    "references/notes/circular-exterior-boundary.md": "5aaeca4c6f028a830ad891a28248afec68156fe3274d6d870147b1238a30161c",
+    "provenance/revision-20261203/circular-exterior-source-audit.json": "ea334c56e8e0e70eee0ef551f514b2acf34b496d2ca97f445a0748e4f319003c"
+  },
+  "actual_controller_processes": [
+    {
+      "pid": 3793637,
+      "present": true,
+      "state": "R",
+      "birth": "46047599",
+      "command": "/usr/bin/python3 .agent-runtime/orientation-fullrange-cohort-v1/validation/reference_model/wilson_landis/run_orientation_fullrange.py "
+    },
+    {
+      "pid": 3620439,
+      "present": true,
+      "state": "S",
+      "birth": "45848506",
+      "command": "python3 validation/reference_model/wilson_landis/run_merger_h1_study.py "
+    },
+    {
+      "pid": 3833540,
+      "present": true,
+      "state": "S",
+      "birth": "46121727",
+      "command": "/usr/bin/python3 .agent-runtime/recovered-r40-runner-cohort/validation/reference_model/wilson_landis/run_staged_r40_restart.py "
+    },
+    {
+      "pid": 3550153,
+      "present": true,
+      "state": "S",
+      "birth": "45755051",
+      "command": "/usr/bin/python3 validation/reference_model/wilson_landis/restart_interrupted_kgd.py "
+    },
+    {
+      "pid": 3561896,
+      "present": true,
+      "state": "S",
+      "birth": "45774533",
+      "command": "/usr/bin/python3 .agent-runtime/finite-well-time-study-cohort/run_finite_well_time_study.py "
+    },
+    {
+      "pid": 2972454,
+      "present": true,
+      "state": "S",
+      "birth": "44539555",
+      "command": "python3 .agent-runtime/run-figure5-integration-study.py --name figure5-a5-h0p2-lobatto9-through-peak --order FIFTEENTH --end 1 --parent figure5-a5-h0p2-lobatto9-prefix-t0p25 --capacity 15 "
+    },
+    {
+      "pid": 3110899,
+      "present": true,
+      "state": "S",
+      "birth": "44929760",
+      "command": "python3 .agent-runtime/run-figure5-a10-integration-study.py --name figure5-a10-h0p2-lobatto7-stable-storage-through-peak --order ELEVENTH --end 1 --capacity 15 "
+    },
+    {
+      "pid": 2893306,
+      "present": true,
+      "state": "S",
+      "birth": "44337247",
+      "command": "python3 .agent-runtime/continue-spectral-corrected-merger.py "
+    }
+  ],
+  "study_states": {
+    "orientation-fullrange-v1-study-state": {
+      "status": "running_flow",
+      "pid": 3793637,
+      "completed": [
+        "orientation-fullrange-v1-k00-p1q0",
+        "orientation-fullrange-v1-k00-p2q1",
+        "orientation-fullrange-v1-k00-p1q1",
+        "orientation-fullrange-v1-k01-p1q0",
+        "orientation-fullrange-v1-k01-p2q1",
+        "orientation-fullrange-v1-k01-p1q1",
+        "orientation-fullrange-v1-k02-p1q0",
+        "orientation-fullrange-v1-k02-p2q1",
+        "orientation-fullrange-v1-k02-p1q1",
+        "orientation-fullrange-v1-k03-p1q0",
+        "orientation-fullrange-v1-k03-p2q1",
+        "orientation-fullrange-v1-k03-p1q1",
+        "orientation-fullrange-v1-k04-p1q0",
+        "orientation-fullrange-v1-k04-p2q1",
+        "orientation-fullrange-v1-k04-p1q1",
+        "orientation-fullrange-v1-k05-p1q0",
+        "orientation-fullrange-v1-k05-p2q1",
+        "orientation-fullrange-v1-k05-p1q1",
+        "orientation-fullrange-v1-k06-p1q0",
+        "orientation-fullrange-v1-k06-p2q1",
+        "orientation-fullrange-v1-k06-p1q1",
+        "orientation-fullrange-v1-k07-p1q0",
+        "orientation-fullrange-v1-k07-p2q1",
+        "orientation-fullrange-v1-k07-p1q1",
+        "orientation-fullrange-v1-k08-p1q0",
+        "orientation-fullrange-v1-k08-p2q1",
+        "orientation-fullrange-v1-k08-p1q1",
+        "orientation-fullrange-v1-k09-p1q0",
+        "orientation-fullrange-v1-k09-p2q1",
+        "orientation-fullrange-v1-k09-p1q1",
+        "orientation-fullrange-v1-k10-p1q0",
+        "orientation-fullrange-v1-k10-p2q1",
+        "orientation-fullrange-v1-k10-p1q1",
+        "orientation-fullrange-v1-k11-p1q0",
+        "orientation-fullrange-v1-k11-p2q1",
+        "orientation-fullrange-v1-k11-p1q1",
+        "orientation-fullrange-v1-k12-p1q0",
+        "orientation-fullrange-v1-k12-p2q1",
+        "orientation-fullrange-v1-k12-p1q1",
+        "orientation-fullrange-v1-k13-p1q0",
+        "orientation-fullrange-v1-k13-p2q1",
+        "orientation-fullrange-v1-k13-p1q1",
+        "orientation-fullrange-v1-k14-p1q0",
+        "orientation-fullrange-v1-k14-p2q1",
+        "orientation-fullrange-v1-k14-p1q1",
+        "orientation-fullrange-v1-k15-p1q0",
+        "orientation-fullrange-v1-k15-p2q1",
+        "orientation-fullrange-v1-k15-p1q1",
+        "orientation-fullrange-v1-k16-p1q0",
+        "orientation-fullrange-v1-k16-p2q1",
+        "orientation-fullrange-v1-k16-p1q1",
+        "orientation-fullrange-v1-k17-p1q0"
+      ],
+      "plan_sha256": "623de52b28e3efbce16d220038ac36682890424c3612f4541c5598a50d636325",
+      "updated_at": "2026-12-04T18:31:05.467422+00:00",
+      "case": "orientation-fullrange-v1-k17-p2q1",
+      "child_pid": 7891,
+      "command": [
+        ".agent/shared/skills/setup-moose-conda/scripts/moose_conda_env.sh",
+        "run",
+        "--",
+        "python3",
+        ".agent-runtime/orientation-fullrange-cohort-v1/validation/reference_model/wilson_landis/orientation.py",
+        "--name",
+        "orientation-fullrange-v1-k17-p2q1",
+        "--p",
+        "2",
+        "--q",
+        "1",
+        "--opening",
+        "2.62144",
+        "--spacing",
+        ".25",
+        "--half-width",
+        "4",
+        "--repeat",
+        "48",
+        "--printed-trace",
+        "--app",
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/wide-storage-cohort/moose_app/four_phase_fracture-opt"
+      ],
+      "log": ".agent-runtime/orientation-fullrange-v1-k17-p2q1-flow.log"
+    },
+    "merger-h1-storagewide-study-state": {
+      "status": "running_simulation",
+      "pid": 3620439,
+      "controller_sha256": "88bc877c48ae3af9674e35dbdfc37c4a38bf86f79a8f0fa8c1ed7853e7731edb",
+      "updated_at": "2026-12-04T17:45:36.915981+00:00",
+      "completed": [
+        "merger-printed-storagewide-h1-Eprime-mpi2-preflight",
+        "merger-printed-storagewide-h1-sigma0-mpi2-preflight"
+      ],
+      "case": "merger-printed-storagewide-h1-Eprime-mpi2-t0p1",
+      "child_pid": 3998295,
+      "command": [
+        "python3",
+        ".agent-runtime/wide-storage-cohort/validation/reference_model/wilson_landis/merger.py",
+        "--name",
+        "merger-printed-storagewide-h1-Eprime-mpi2-t0p1",
+        "--spacing",
+        "1",
+        "--dt",
+        ".005",
+        "--end",
+        ".1",
+        "--compressibility-unit",
+        "Eprime",
+        "--ranks",
+        "2",
+        "--printed-trace",
+        "--nl-rel-tol",
+        "1e-10",
+        "--nl-abs-tol",
+        "1e-12",
+        "--app",
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/wide-storage-cohort/moose_app/four_phase_fracture-opt",
+        "--restart-from",
+        "merger-printed-storagewide-h1-Eprime-mpi2-preflight"
+      ],
+      "log": ".agent-runtime/merger-printed-storagewide-h1-Eprime-mpi2-t0p1-simulation-h1-queue.log"
+    },
+    "kgd-printed-viscosity-R40-h0p2-L7-recovered-fields-storagewide-t0p001-state": {
+      "status": "verified_wait_for_four_workers",
+      "pid": 3833540,
+      "case": "kgd-printed-viscosity-R40-h0p2-L7-recovered-fields-storagewide-t0p001",
+      "updated_at": "2026-12-04T18:31:11.430853+00:00",
+      "staging_sha256": "b6456cc81b48a1acf42567b776316ee228275d9d64d172f8e08dba1636a0e50d",
+      "actual_app_workers": [
+        {
+          "pid": 3407413,
+          "state": "R",
+          "birth": "45482444"
+        },
+        {
+          "pid": 3407414,
+          "state": "R",
+          "birth": "45482444"
+        },
+        {
+          "pid": 3407415,
+          "state": "R",
+          "birth": "45482444"
+        },
+        {
+          "pid": 3407416,
+          "state": "R",
+          "birth": "45482444"
+        },
+        {
+          "pid": 3540820,
+          "state": "R",
+          "birth": "45743207"
+        },
+        {
+          "pid": 3542261,
+          "state": "R",
+          "birth": "45744084"
+        },
+        {
+          "pid": 3553153,
+          "state": "R",
+          "birth": "45761028"
+        },
+        {
+          "pid": 3553154,
+          "state": "R",
+          "birth": "45761028"
+        },
+        {
+          "pid": 3553155,
+          "state": "R",
+          "birth": "45761028"
+        },
+        {
+          "pid": 3553156,
+          "state": "R",
+          "birth": "45761028"
+        },
+        {
+          "pid": 3563240,
+          "state": "R",
+          "birth": "45776088"
+        },
+        {
+          "pid": 3563241,
+          "state": "R",
+          "birth": "45776088"
+        },
+        {
+          "pid": 4000960,
+          "state": "R",
+          "birth": "46348089"
+        },
+        {
+          "pid": 4000961,
+          "state": "R",
+          "birth": "46348090"
+        }
+      ],
+      "required_workers": 4,
+      "reserved_orientation_worker": 1
+    }
+  },
+  "latest_saved_states": {
+    "kgd-printed-viscosity-R400-h0p5-storage-adaptive-restart1-t0p1": {
+      "path": "build/reference-model/wilson-landis/kgd-printed-viscosity-R400-h0p5-storage-adaptive-restart1-t0p1.csv",
+      "states": 35,
+      "last_time": 0.090359375
+    },
+    "merger-printed-storagewide-h1-Eprime-mpi2-t0p1": {
+      "path": "build/reference-model/wilson-landis/merger-printed-storagewide-h1-Eprime-mpi2-t0p1.csv",
+      "states": 16,
+      "last_time": 0.085
+    },
+    "finite-well-gas-water-n16-dt0p005-fixedstart-mpi2-t3p2": {
+      "path": "build/reference-model/finite-well-gas-water-n16-dt0p005-fixedstart-mpi2-t3p2.csv",
+      "states": 387,
+      "last_time": 1.93
+    },
+    "figure5-a5-h0p2-lobatto9-through-peak": {
+      "path": "build/reference-model/wilson-landis/figure5-a5-h0p2-lobatto9-through-peak.csv",
+      "states": 54,
+      "last_time": 0.58125
+    },
+    "figure5-a10-h0p2-lobatto7-stable-storage-through-peak": {
+      "path": "build/reference-model/wilson-landis/figure5-a10-h0p2-lobatto7-stable-storage-through-peak.csv",
+      "states": 51,
+      "last_time": 0.3125
+    }
+  },
+  "remaining": [
+    "Trace the selected exterior variational work and discretization in the active manuscript before any new MOOSE object.",
+    "Keep the finite-deformation interior; specify linearized far-field tangent, pressure/prestress and remote loads explicitly. Do not claim source equivalence from a publisher preview.",
+    "Implement consistent nonlocal boundary residual/Jacobian on the verified single Q2 mesh, then manufactured modal/work and mode/radius convergence gates.",
+    "Finish source-range trajectories and all required figures/convergence, phase transport and final reviews."
+  ]
+}

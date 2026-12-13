@@ -1,0 +1,82 @@
+{
+  "recorded_utc": "2026-12-09T17:00:31.925020+00:00",
+  "scope": "Discriminate a hypothesized default active-bound classification mismatch without a new fracture solve.",
+  "diagnostic_passed": true,
+  "default": {
+    "version": [
+      3,
+      24,
+      4
+    ],
+    "default_tolerance": 1e-08,
+    "configured_tolerance": 1e-08,
+    "inactive_norm": 31.064449134018133,
+    "active": [
+      0,
+      1,
+      3
+    ]
+  },
+  "zero_tolerance_counterfactual": {
+    "version": [
+      3,
+      24,
+      4
+    ],
+    "default_tolerance": 1e-08,
+    "configured_tolerance": 0,
+    "inactive_norm": 31.984371183438952,
+    "active": [
+      0
+    ]
+  },
+  "independent_expected_inactive_norms": [
+    31.064449134018133,
+    31.984371183438952
+  ],
+  "actual_fine_worker_library_identity_verified": [
+    {
+      "pid": 3572821,
+      "birth_ticks": 23900720,
+      "linked_petsc": "/home/jfoster/miniconda3/envs/moose/petsc/lib/libpetsc.so.3.24.4",
+      "actual_command_has_no_vi_tolerance_override": true,
+      "selected_petsc_environment": {}
+    },
+    {
+      "pid": 3572822,
+      "birth_ticks": 23900720,
+      "linked_petsc": "/home/jfoster/miniconda3/envs/moose/petsc/lib/libpetsc.so.3.24.4",
+      "actual_command_has_no_vi_tolerance_override": true,
+      "selected_petsc_environment": {}
+    }
+  ],
+  "independent_damage_audit_bound_tolerance": 1e-08,
+  "source_urls": [
+    "https://raw.githubusercontent.com/petsc/petsc/v3.24.4/src/snes/impls/vi/vi.c",
+    "https://raw.githubusercontent.com/petsc/petsc/v3.24.4/src/snes/interface/snes.c"
+  ],
+  "disposition": "Linked PETSc defaults and documented fine-run settings use the same active-bound tolerance as the independent audit. No evidence supports changing this tolerance to address slow damage convergence.",
+  "live_snes_context_memory_introspected": false,
+  "root_cause_of_slow_convergence_established": false,
+  "physical_or_nonlinear_gates_changed": false,
+  "new_physical_simulation": false,
+  "full_KGD_agreement_verified": false,
+  "bindings": {
+    "validation/reference_model/wilson_landis/probe_petsc_vi_defaults.c": "25a83499117107ec08560a108f86855d199dc6e76debee48a5a595ce2d3cccf4",
+    ".agent-runtime/petsc-vi-default-controls-r2/probe": "339ca61906d367e7a14389460f282d46bf22166d84031de1415a7b4b5985e63b",
+    ".agent-runtime/petsc-vi-default-controls-r2/compile.json": "9e336560f5787a00783d871231daf2733fdac9746dfad2c1b2320a75f71f7d5f",
+    ".agent-runtime/petsc-vi-default-controls-r2/compile.log": "fc2e01edabf49b2258f8e7506eb11b0dfa07a8d503b5bd71f3497e2423627969",
+    ".agent-runtime/petsc-vi-default-controls-r2/default.json": "607f309c8851072c73514aca4c070898705bb717c23c64a647b0713c6d3e3f6e",
+    ".agent-runtime/petsc-vi-default-controls-r2/default.log": "8db49bad9f87cbb04abee91e53dc604ec58fef70d1eb6907bc9a868fc1bf12f0",
+    ".agent-runtime/petsc-vi-default-controls-r2/zero.json": "b5eeb878119669087d1a4245d488758401d3a19df1fcdd3956031992500bf49a",
+    ".agent-runtime/petsc-vi-default-controls-r2/zero.log": "ed4f4dfb2f2d99b2f298a09d812941546993d83ca14262c719191439f8f5cb5a",
+    ".agent-runtime/petsc-vi-default-controls-r2/ldd.log": "9bf518356700fcd54539fcdd9c6d9098d998dd54dab4b1f3d4d1158b5050588e",
+    "/home/jfoster/miniconda3/envs/moose/petsc/lib/libpetsc.so.3.24.4": "d1d87bc5296334aa881d1d98be92657d0546649c28afb389c515646ceffce4bd",
+    "/home/jfoster/miniconda3/envs/moose/petsc/include/petsc/private/snesimpl.h": "c31a29ed2a7a7a8016ac1c991d4be512f32ddba9af0bd137318234dce567402d",
+    ".agent-runtime/reference-model/wilson-landis/KGD-fine-profile-range-mpi2-t0p05002-r3/flow.i": "dc2c9546bf53951669fa1df753e2b8bbf3f94fd2af614eb9358a5e6f58c3e4ea",
+    "validation/reference_model/wilson_landis/verify_saved_damage_kkt.py": "714c4e1f2e7e3a40b3c3d2cec4ddc95f4289e3d82178909c84d933f8fa6b1a35",
+    ".agent-runtime/petsc-vi-default-controls-r1/failure.json": "a61482e57a06ede6835eb55714057374aaac72ada28984c3bb8db4d7cde7fdb5",
+    ".agent-runtime/petsc-vi-default-controls-r1/probe-source.c": "0e2bdfb3e3855d7447b9cde00dc322cd40ddda2ff27f20f53b4057dbbe255d7d",
+    ".agent-runtime/petsc-vi-default-controls-r1/default.log": "6b47cfff800b3a499c4a134a5077751e944da0461425c448058407e55746f8da"
+  }
+}

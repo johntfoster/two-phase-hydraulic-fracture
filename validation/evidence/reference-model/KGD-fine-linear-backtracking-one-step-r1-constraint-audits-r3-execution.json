@@ -1,0 +1,57 @@
+{
+  "scope": "Run the KGD physical suite with discrete damage-cone work accounted for.\n\nPreserve original short-run work results, including failures when nodes first\nreach full damage. Damage, domain and storage checks are unchanged. The mass checker uses\nsymbolic continuous-pressure trace cancellation, matching the actual DG input.\nThe work check adds the independently reconstructed endpoint constraint term\nat the original 2e-6 relative tolerance. This is an explicit audit extension;\nit does not label the original six-check suite as passed.\n",
+  "case": "KGD-fine-linear-backtracking-one-step-r1",
+  "passed": true,
+  "stages": [
+    {
+      "label": "common-damage",
+      "exit_code": 0,
+      "receipt": "validation/evidence/reference-model/KGD-fine-linear-backtracking-one-step-r1-original-audits-r2-common-damage.json"
+    },
+    {
+      "label": "damage-history",
+      "exit_code": 0,
+      "receipt": "validation/evidence/reference-model/KGD-fine-linear-backtracking-one-step-r1-original-audits-r2-damage-history.json"
+    },
+    {
+      "label": "mass",
+      "exit_code": 0,
+      "receipt": "validation/evidence/reference-model/KGD-fine-linear-backtracking-one-step-r1-stable-enrichment-mass-r1.json"
+    },
+    {
+      "label": "admissibility",
+      "exit_code": 0,
+      "receipt": "validation/evidence/reference-model/KGD-fine-linear-backtracking-one-step-r1-original-audits-r2-admissibility.json"
+    },
+    {
+      "label": "work",
+      "exit_code": 0,
+      "receipt": "validation/evidence/reference-model/KGD-fine-linear-backtracking-one-step-r1-stable-enrichment-constraint-work-r1.json"
+    },
+    {
+      "label": "matrix-storage",
+      "exit_code": 0,
+      "receipt": "validation/evidence/reference-model/KGD-fine-linear-backtracking-one-step-r1-original-audits-r2-matrix-storage.json"
+    }
+  ],
+  "original_physical_gates_unchanged": false,
+  "physical_tolerances_unchanged": true,
+  "damage_constraint_work_accounted": true,
+  "continuous_pressure_cancelled_symbolically_on_facets": true,
+  "original_short_run_work": "validation/evidence/reference-model/KGD-fine-linear-backtracking-one-step-r1-stable-enrichment-work-r1.json",
+  "original_short_run_work_passed": false,
+  "full_KGD_agreement_verified": false,
+  "bindings": {
+    "validation/evidence/reference-model/KGD-enrichment-cancellation-controls-r1.json": "0ad78bf6c1f4bd6fc5793c7e2c17074ce6aeb9ee5a316bad3f95ca49064e6d43",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/audit_kgd_stable_enrichment_mass.py": "f437e15e30bf516f8651497d54a454cc0aa935fc01482e5b6d8e73002b79efcb",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/audit_kgd_with_constraint_work_r3.py": "ed03b3c6b73b926c8500e37647de67191766851efafd42e7a01d77b2713c0432",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/verify_kgd_constraint_work_r2.py": "88fb2cfad147abcf3302093f34eb82598c1fdb9ad7119bff7b7aca135c6c6a76",
+    "validation/evidence/reference-model/KGD-fine-linear-backtracking-one-step-r1-stable-enrichment-work-r1.json": "46f612058bbad8a4ebc3f763b7a1f85949a275bba26dcb3103ed043e7fa6a8e4",
+    "validation/evidence/reference-model/KGD-fine-linear-backtracking-one-step-r1-original-audits-r2-common-damage.json": "4d1b260e4d676ae4c5b84bb0fc990a543c4306f9bfdfcc6c9f3a2a35a868944c",
+    "validation/evidence/reference-model/KGD-fine-linear-backtracking-one-step-r1-original-audits-r2-damage-history.json": "548db9ab20526ad2b2f8d8b96ee533aa5b6d3aa732464358ffe467c1ef0d7a6a",
+    "validation/evidence/reference-model/KGD-fine-linear-backtracking-one-step-r1-stable-enrichment-mass-r1.json": "41c10ebaa77cf6c7ed9f289f6bb4d7e38ba2aa60b7697b01ae1ad5c71b4049fc",
+    "validation/evidence/reference-model/KGD-fine-linear-backtracking-one-step-r1-original-audits-r2-admissibility.json": "a3ae9c8d78009df470d5ed52acec36fccfe3fe7fbcc02230f6d11b44c126e40e",
+    "validation/evidence/reference-model/KGD-fine-linear-backtracking-one-step-r1-stable-enrichment-constraint-work-r1.json": "8a230f1d383ccd9f8e7fb17662494de511a9a4a5c0604c764bada7ec9daf0e62",
+    "validation/evidence/reference-model/KGD-fine-linear-backtracking-one-step-r1-original-audits-r2-matrix-storage.json": "9da143c31249556602d29458b167fa605671f34a2ca41b6a96a4150948bac94c"
+  }
+}

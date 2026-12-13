@@ -1,0 +1,177 @@
+\section{First law and isothermal Coleman--Noll restrictions}
+\label{sec:ct-thermodynamics}
+
+The local power balance must account for the transport of both phase energy
+and capillary energy through a volume that follows the skeleton. We first
+collect the reversible coefficients and then combine the free-energy and
+kinetic-energy rates.
+
+For a phase-specific scalar $\Upsilon_\xi$, conservation of phase mass gives
+\begin{equation}
+ \begin{split}
+ &\sder{(\rho_\xi\Upsilon_\xi)}
+  +\rho_\xi\Upsilon_\xi\nabla_{\mathbf x}\cdot\mathbf v_s
+  +\nabla_{\mathbf x}\cdot
+     [\rho_\xi\Upsilon_\xi(\mathbf v_\xi-\mathbf v_s)]\\
+ &\hspace{3em}=\rho_\xi\pder\xi{\Upsilon_\xi}.
+ \end{split}
+ \label{eq:ct-conservative-rate}
+\end{equation}
+This identity keeps the transport relative to the skeleton explicit.
+Because the phase field follows the solid, we write
+$\dot\alpha=D_s\alpha/Dt$. The spatial phase-field gradient obeys
+\begin{equation}
+ \sder{(\nabla_{\mathbf x}\alpha)}
+ =\nabla_{\mathbf x}\left(\sder \alpha\right)
+  -(\nabla_{\mathbf x}\mathbf v_s)^T\nabla_{\mathbf x}\alpha.
+ \label{eq:ct-gradient-rate}
+\end{equation}
+
+The last term is the change in the crack gradient caused by deformation. Its
+contraction with the microstress gives the second term in
+\eqref{eq:ct-stress-microstress}. Before imposing fraction equilibrium,
+differentiating the stored energy gives
+\begin{equation}
+ \begin{split}
+ &\sum_\xi\rho_\xi\pder\xi{\psi_\xi}
+ +\sder{(\phi\gamma)}+\phi\gamma\nabla_{\mathbf x}\cdot\mathbf v_s\\
+ ={}&\boldsymbol\sigma_s':\nabla_{\mathbf x}\mathbf v_s
+ +\frac{\phi_s\bar p_s}{\bar\rho_s}\sder{\bar\rho_s}
+ +\sum_f\frac{\phi_f\bar p_f}{\bar\rho_f}\pder f{\bar\rho_f}\\
+ &+Y\dot \alpha+\boldsymbol\xi_\alpha\cdot\nabla_{\mathbf x}\dot \alpha
+ +\sum_f\gamma_f\sder{\phi_f}
+ +\phi\gamma\nabla_{\mathbf x}\cdot\mathbf v_s.
+ \end{split}
+ \label{eq:ct-raw-rate}
+\end{equation}
+The caloric energies are
+$e_\xi=\psi_\xi+\theta\mathfrak s_\xi$ and
+$u_\gamma=\gamma+\theta\mathfrak s_\gamma$.
+Isothermal conditions do not make the entropy zero. A smooth thermal extension
+of each specific energy supplies the entropy
+$\mathfrak s_\xi=-\partial\psi_\xi/\partial\theta$ and a positive heat
+capacity. The fracture and capillary parameters do not depend on temperature in
+this example. The entropy inequality at uniform temperature is
+\begin{equation}
+ \begin{split}
+ &\sum_\xi\rho_\xi\pder\xi{\mathfrak s_\xi}
+ +\sder{(\phi\mathfrak s_\gamma)}
+ +\phi\mathfrak s_\gamma\nabla_{\mathbf x}\cdot\mathbf v_s\\
+ &\qquad+\sum_\xi\nabla_{\mathbf x}\cdot(\mathbf q_\xi/\theta)
+          -\sum_\xi\rho_\xi r_\xi/\theta\geq0.
+ \end{split}
+ \label{eq:ct-entropy}
+\end{equation}
+Here $\mathbf q_\xi$ and $\rho_\xi r_\xi$ are the phase heat flux and
+external heat supply. A compatible thermal first law, written for the
+whole mixture, is
+\begin{equation}
+ \begin{split}
+ &\sum_\xi\rho_\xi\pder\xi{e_\xi}
+ +\sder{(\phi u_\gamma)}+\phi u_\gamma\nabla_{\mathbf x}\cdot\mathbf v_s\\
+ ={}&\boldsymbol\sigma_s':\nabla_{\mathbf x}\mathbf v_s
+ +\sum_\xi\frac{\pi_\xi}{\bar\rho_\xi}\pder\xi{\bar\rho_\xi}
+ +\sum_\xi\left(\frac{\pi_\xi}{\phi_\xi}+\lambda\right)\sder{\phi_\xi}\\
+ &+a_\alpha\dot \alpha+\boldsymbol\xi_\alpha^{\rm a}\cdot\nabla_{\mathbf x}\dot \alpha
+ +\sum_\xi\rho_\xi e_\xi^{\rm int}
+ +\phi\gamma\nabla_{\mathbf x}\cdot\mathbf v_s
+ -\sum_\xi\nabla_{\mathbf x}\cdot\mathbf q_\xi+\sum_\xi\rho_\xi r_\xi.
+ \end{split}
+ \label{eq:ct-thermal-first-law}
+\end{equation}
+The actual phase-field power coefficients obey
+$a_\alpha-\nabla_{\mathbf x}\cdot\boldsymbol\xi_\alpha^{\rm a}=b_\alpha$.
+In this balance the mechanical stresses are constitutive coefficients until we
+impose \eqref{eq:ct-stress-microstress}. The interaction-energy condition is
+$\sum_\xi\rho_\xi e_\xi^{\rm int}=-\sum_\xi\mathbf b_\xi\cdot\mathbf v_\xi$:
+ordinary transfers sum to zero, while drag converts mechanical energy into heat.
+
+Interfacial storage and entropy use conservative rates over the volume
+following the solid. The corresponding reversible power is
+$\phi\gamma\nabla_{\mathbf x}\cdot\mathbf v_s$. Intrinsic-density work
+follows the phase that carries the mass, whereas fraction work follows the
+solid. Thus the fluid-density rates are $D_f\bar\rho_f/Dt$. Replacing them
+by $D_s\bar\rho_f/Dt$ would omit
+$\sum_f\phi_f\bar p_f(\mathbf v_f-\mathbf v_s)\cdot
+\nabla_{\mathbf x}\log\bar\rho_f$.
+
+Subtracting the free-energy rate from the first law and using the entropy
+inequality determines the reversible coefficients. Independent intrinsic-density
+rates give $\pi_\xi$ in Eq.~\eqref{eq:ct-primitive-variation}. Fraction rates
+sum to zero; their coefficients therefore agree up to the multiplier
+$\lambda$ in that equation. Independent deformation and crack-gradient rates
+give Eq.~\eqref{eq:ct-stress-microstress} and
+$\boldsymbol\xi_\alpha^{\rm a}=\boldsymbol\xi_\alpha$. The deformation and
+scalar-distension restrictions agree by Eq.~\eqref{eq:ct-scalar-compatibility}.
+The remaining inequality is
+\begin{equation}
+ 0\leq(a_\alpha-Y)\dot\alpha+\sum_\xi\rho_\xi e_\xi^{\rm int}
+ =R_\alpha\dot\alpha-\sum_\xi\mathbf b_\xi\cdot\mathbf v_\xi.
+ \label{eq:ct-coleman-noll}
+\end{equation}
+The right side is temperature times entropy production. The actual microforce
+balance gives $a_\alpha-Y=R_\alpha$. Equation~\eqref{eq:ct-dissipation}
+satisfies this restriction. Intrinsic Newtonian shear adds the nonnegative
+heating in Eq.~\eqref{eq:ct-flow-viscous-dissipation}. Thermal gradients,
+plasticity and within-phase diffusion are excluded by the stated assumptions.
+
+For the following power identities, denote the reversible solid partial
+stress, including its pressure and capillary contributions, by
+\begin{equation}
+ \mathbf T_s=\boldsymbol\sigma_s'-(1-\phi)\bar p_E\mathbf I+\phi\gamma\mathbf I.
+ \label{eq:ct-reversible-solid-stress}
+\end{equation}
+Its traction is $\mathbf T_s\mathbf n$, as in Eq.~\eqref{eq:ct-tractions}.
+
+Using the mass balances and fraction equilibrium gives the equivalent
+free-energy identity
+\begin{equation}
+ \begin{split}
+ &\sum_\xi\rho_\xi\pder\xi{\psi_\xi}
+       +\sder{(\phi\gamma)}+\phi\gamma\nabla_{\mathbf x}\cdot\mathbf v_s\\
+ ={}&\mathbf T_s
+                         :\nabla_{\mathbf x}\mathbf v_s
+       -\sum_f\phi_f\bar p_f\nabla_{\mathbf x}\cdot\mathbf v_f\\
+ &-\sum_f\bar p_f(\mathbf v_f-\mathbf v_s)\cdot\nabla_{\mathbf x}\phi_f
+       +Y\dot \alpha+\boldsymbol\xi_\alpha\cdot\nabla_{\mathbf x}\dot \alpha.
+ \end{split}
+ \label{eq:ct-free-rate}
+\end{equation}
+Independently, multiplying each momentum equation by its phase velocity
+gives the kinetic-energy identity
+\begin{equation}
+ \begin{split}
+ \sum_\xi\rho_\xi\pder\xi{\left(\tfrac12|\mathbf v_\xi|^2\right)}
+ ={}&\nabla_{\mathbf x}\cdot
+ \left(\mathbf T_s^T\mathbf v_s-\sum_f\phi_f\bar p_f\mathbf v_f\right)\\
+ &-\mathbf T_s:\nabla_{\mathbf x}\mathbf v_s
+       +\sum_f\phi_f\bar p_f\nabla_{\mathbf x}\cdot\mathbf v_f\\
+ &+\sum_f\bar p_f(\mathbf v_f-\mathbf v_s)\cdot\nabla_{\mathbf x}\phi_f
+       +\sum_\xi\mathbf b_\xi\cdot\mathbf v_\xi
+       +\sum_\xi\rho_\xi\mathbf g\cdot\mathbf v_\xi.
+ \end{split}
+ \label{eq:ct-kinetic-rate}
+\end{equation}
+The fraction-gradient power has the opposite sign to its contribution in
+Eq.~\eqref{eq:ct-free-rate}. Adding the two identities and using the
+microforce balance gives
+\begin{equation}
+ \begin{split}
+ &\sum_\xi\rho_\xi\pder\xi{\left(\psi_\xi+\tfrac12|\mathbf v_\xi|^2\right)}
+       +\sder{(\phi\gamma)}+\phi\gamma\nabla_{\mathbf x}\cdot\mathbf v_s\\
+ ={}&\nabla_{\mathbf x}\cdot
+ \left(\mathbf T_s^T\mathbf v_s-\sum_f\phi_f\bar p_f\mathbf v_f+\boldsymbol\xi_\alpha\dot\alpha\right)\\
+ &+\sum_\xi\rho_\xi\mathbf g\cdot\mathbf v_\xi+b_\alpha\dot\alpha
+       +\sum_\xi\mathbf b_\xi\cdot\mathbf v_\xi-R_\alpha\dot\alpha.
+ \end{split}
+ \label{eq:ct-total-energy}
+\end{equation}
+These identities describe the drag-only momentum law. Adding viscous phase
+stresses adds the traction power and removes mechanical energy at the heating
+rate derived in Eq.~\eqref{eq:ct-flow-viscous-power}.
+Adding the kinetic energy to the thermal first law instead gives the balance
+of internal plus kinetic energy. It contains the heat flux
+$-\sum_\xi\mathbf q_\xi$ and the heat supply $\sum_\xi\rho_\xi r_\xi$, and it
+omits the dissipative terms in the last line. An isothermal bath removes the
+generated heat as needed. A closed material boundary does not imply thermal
+insulation.

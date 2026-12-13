@@ -1,0 +1,67 @@
+{
+  "stage": "stopped_for_inspection",
+  "passed": false,
+  "started_unix": 1796985866.5794806,
+  "stages": [
+    {
+      "label": "KGD-coarse-temporal-dt0p01-to0p292743-resumed-r1-solve",
+      "exit_code": 0
+    },
+    {
+      "label": "KGD-coarse-temporal-dt0p01-to0p292743-resumed-r1-audits",
+      "exit_code": 0
+    },
+    {
+      "label": "KGD-coarse-temporal-dt0p01-to0p292743-resumed-r1-native",
+      "exit_code": 0
+    },
+    {
+      "label": "KGD-coarse-temporal-dt0p005-to0p292743-r1-solve",
+      "exit_code": 0
+    },
+    {
+      "label": "KGD-coarse-temporal-dt0p005-to0p292743-r1-audits",
+      "exit_code": 0
+    },
+    {
+      "label": "KGD-coarse-temporal-dt0p005-to0p292743-r1-native",
+      "exit_code": 0
+    },
+    {
+      "label": "matched_comparison",
+      "exit_code": 1
+    }
+  ],
+  "qualified_cases": [
+    "KGD-coarse-temporal-dt0p02-to0p292743-r1",
+    "KGD-coarse-temporal-dt0p01-to0p292743-resumed-r1",
+    "KGD-coarse-temporal-dt0p005-to0p292743-r1"
+  ],
+  "physical_and_nonlinear_tolerances_unchanged": true,
+  "observed_unix": 1796991261.138825,
+  "active_case": "KGD-coarse-temporal-dt0p005-to0p292743-r1",
+  "error": "AssertionError(('matched_comparison', 1))",
+  "traceback": "Traceback (most recent call last):\n  File \"/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/queue-KGD-coarse-temporal-recovered-r1.py\", line 39, in <module>\n    report=execute('matched_comparison','compare_kgd_temporal_refinement_r1.py',['--plan',str(plan_path),'--qualification',str(qualification),'--name',comparison,'--cpu','2'],comparison);assert report['passed']\n  File \"/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/queue-KGD-coarse-temporal-recovered-r1.py\", line 18, in execute\n    state.pop('active_child');state['stages'].append(dict(label=label,exit_code=code));paths.append(log);save();assert code==0,(label,code)\n                                                                                                                       ^^^^^^^\nAssertionError: ('matched_comparison', 1)\n",
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/queue-KGD-coarse-temporal-recovered-r1.py": "c479a1b7a51092dde29928514891a2fa43ffca00b79f4cbdb0046fe797c789a4",
+    "validation/evidence/reference-model/KGD-coarse-temporal-refinement-recovered-r1-plan.json": "18a50aa0b619be1bb1ed4dd1589b4f85f2ab3bba3c1b6a1f365929731d763307",
+    "validation/evidence/reference-model/KGD-coarse-temporal-dt0p01-prefix-qualification-r1.json": "de829a4fa80df765d8f9f315ffa094e750b172345f07817803f3cf82cb2a14c6",
+    "validation/evidence/reference-model/KGD-coarse-temporal-dt0p02-to0p292743-r1-constraint-audits-r3-execution.json": "9f4dd2042deb30ecac0fa38654370436a5bf209c7cd54c6d508c5c17301df85d",
+    "validation/evidence/reference-model/KGD-coarse-temporal-dt0p02-to0p292743-r1-end-explicit-native-readback-r1.json": "a3e047a520f9eb9e1b8f62d42f956e7841a964b5032f4e6a20efe2f94244cb17",
+    ".agent-runtime/detached-launches/KGD-coarse-temporal-recovered-r1-KGD-coarse-temporal-dt0p01-to0p292743-resumed-r1-solve.log": "281f1c73bdf2ed50159efb64f2101bc3da17ec143f41f53f00976e1d79a22aac",
+    "validation/evidence/reference-model/KGD-coarse-temporal-dt0p01-to0p292743-resumed-r1.json": "e4c1c035671de60b3b79050f7790678832260c0a286469e308bd442ef80e8743",
+    ".agent-runtime/detached-launches/KGD-coarse-temporal-recovered-r1-KGD-coarse-temporal-dt0p01-to0p292743-resumed-r1-audits.log": "27e048debc5255d00b5f19e6a126d174e283bed1a8ea596880a6645c5af2264b",
+    "validation/evidence/reference-model/KGD-coarse-temporal-dt0p01-to0p292743-resumed-r1-constraint-audits-r3-execution.json": "233a428676600b222953eae5b5b9a5688ba4037384400c94b391af29e845d97f",
+    ".agent-runtime/detached-launches/KGD-coarse-temporal-recovered-r1-KGD-coarse-temporal-dt0p01-to0p292743-resumed-r1-native.log": "8d01a5c0e1e5d7315012214953ed666e257289ac09a020c4008dbe582e476aa7",
+    "validation/evidence/reference-model/KGD-coarse-temporal-dt0p01-to0p292743-resumed-r1-end-explicit-native-readback-r1.json": "944e91d7c2bbc22a158ec52559f04b16defd76d8a10bd39773baacbccdf6e071",
+    ".agent-runtime/detached-launches/KGD-coarse-temporal-recovered-r1-KGD-coarse-temporal-dt0p005-to0p292743-r1-solve.log": "f2d1f7f685989afa17d55e6b2601ed2a38275c14a0e7c0b06a55aec12a0b5024",
+    "validation/evidence/reference-model/KGD-coarse-temporal-dt0p005-to0p292743-r1.json": "047cbd45d651faca29943c8adb87c3930f13e2c2c371b0a29d0275a34d26b4da",
+    ".agent-runtime/detached-launches/KGD-coarse-temporal-recovered-r1-KGD-coarse-temporal-dt0p005-to0p292743-r1-audits.log": "ee0dfe5ea70f1a08224f59554fca04761a0c8f8fe45d3f4ab7d58f1122ef2bb6",
+    "validation/evidence/reference-model/KGD-coarse-temporal-dt0p005-to0p292743-r1-constraint-audits-r3-execution.json": "7e2fcc599950468654e203e95b394816d6634ea6fbc06a1f8d1beef840a049dc",
+    ".agent-runtime/detached-launches/KGD-coarse-temporal-recovered-r1-KGD-coarse-temporal-dt0p005-to0p292743-r1-native.log": "4f03af635b705df935b9f6043b922420c1f2f539f91e3d747a479d2c98ddac34",
+    "validation/evidence/reference-model/KGD-coarse-temporal-dt0p005-to0p292743-r1-end-explicit-native-readback-r1.json": "2ec42b71ac19bfce56b9edf0161bf18fbc11c4213a45531429519dc6aa6bfdf5",
+    "validation/evidence/reference-model/KGD-coarse-temporal-recovered-qualified-histories-r1.json": "735c98c339aade375cd751ea899474755575ff6e78de5c175545dc875af5a4e7",
+    ".agent-runtime/detached-launches/KGD-coarse-temporal-recovered-r1-matched_comparison.log": "07afda36c4b13e1a0e6742c4eac59e6521d456479734fd3cdecb039673071493",
+    ".agent-runtime/detached-launches/KGD-coarse-temporal-recovered-r1-state.json": "b8f36483caa35167980314a2fced98d501aaf244e60c65e92ea223e4a46c83ae"
+  }
+}

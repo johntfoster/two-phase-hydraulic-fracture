@@ -1,0 +1,30 @@
+{
+  "passed": true,
+  "scope": "Exact compact-source quadrature after inserting only support edges into the old reference mesh; not physical flow verification.",
+  "negative_control": {
+    "cells": 11328,
+    "quadrature_points_per_axis": 3,
+    "support_faces_aligned": false,
+    "exact_integral": 1.0000000000000004,
+    "quadrature_integral": 0.9999040109824611,
+    "maximum_cell_weight_error": 3.73224803748077e-06,
+    "passed": false
+  },
+  "corrected": {
+    "cells": 11520,
+    "quadrature_points_per_axis": 3,
+    "support_faces_aligned": true,
+    "exact_integral": 1.0000000000000004,
+    "quadrature_integral": 1.0,
+    "maximum_cell_weight_error": 8.023096076392733e-18,
+    "passed": true
+  },
+  "parent_edges_preserved": true,
+  "central_spacing_unchanged": 0.0015625,
+  "bindings": {
+    "build/reference-model/physical-water-mesh-r1/normal32-nx96.msh": "d8119dedc7587d776d54dc7eeab69136cacc108772bd5bb9ae6ee98d65ec675a",
+    "build/reference-model/physical-water-mesh-r2/source-aligned-normal32-nx96.msh": "e61d8452e246d244bea12a4d04da6f2f316fc8261363810420d966620b8bce85",
+    "validation/reference_model/compact_well_quadrature.py": "3c392f5af44dc4ee8064c7ac38b84a29f40213a3aeacba6ae9641d8d3e6c39b0",
+    "validation/reference_model/nested_opening_mesh.py": "6e11a48b3b5039c295f40b5b41a1c4b4babbdca332462471bf7b0a8c415fd33a"
+  }
+}

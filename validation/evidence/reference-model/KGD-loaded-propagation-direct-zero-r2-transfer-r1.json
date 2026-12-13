@@ -1,0 +1,166 @@
+{
+  "scope": "Check a zero-advance, same-mesh transfer of a loaded KGD solution.\n\nCheck physical degrees of freedom, phase inventory and exterior modes against\nthe audited source. A SolutionIC transfer is evaluated at field locations;\nit is not a native checkpoint replay. This check establishes no new trajectory.\n",
+  "case": "KGD-loaded-propagation-direct-zero-r2",
+  "source": "KGD-constraint-profile-range-mpi4-t0p31002-r1",
+  "passed": true,
+  "metrics": {
+    "ux": {
+      "maximum_absolute_difference": 8.470329472543003e-21,
+      "normalization": 0.01,
+      "normalized_maximum_difference": 8.470329472543003e-19,
+      "gate": 2e-11,
+      "passed": true
+    },
+    "uy": {
+      "maximum_absolute_difference": 4.0657581468206416e-20,
+      "normalization": 0.01,
+      "normalized_maximum_difference": 4.065758146820642e-18,
+      "gate": 2e-11,
+      "passed": true
+    },
+    "qx": {
+      "maximum_absolute_difference": 3.308722450212111e-24,
+      "normalization": 1e-08,
+      "normalized_maximum_difference": 3.3087224502121107e-16,
+      "gate": 2e-11,
+      "passed": true
+    },
+    "qy": {
+      "maximum_absolute_difference": 2.481541837659083e-24,
+      "normalization": 1e-08,
+      "normalized_maximum_difference": 2.481541837659083e-16,
+      "gate": 2e-11,
+      "passed": true
+    },
+    "d": {
+      "maximum_absolute_difference": 1.1102230246251565e-16,
+      "normalization": 1.0,
+      "normalized_maximum_difference": 1.1102230246251565e-16,
+      "gate": 2e-11,
+      "passed": true
+    },
+    "pw": {
+      "maximum_absolute_difference": 2.439454888092385e-19,
+      "normalization": 0.01,
+      "normalized_maximum_difference": 2.439454888092385e-17,
+      "gate": 2e-11,
+      "passed": true
+    },
+    "pressure_cell@eb1": {
+      "maximum_absolute_difference": 1.5777218104420236e-30,
+      "normalization": 0.01,
+      "normalized_maximum_difference": 1.5777218104420236e-28,
+      "gate": 2e-11,
+      "passed": true
+    },
+    "water_mass_cell@eb1": {
+      "maximum_absolute_difference": 4.401860820291148e-17,
+      "normalization": 0.01,
+      "normalized_maximum_difference": 4.401860820291148e-15,
+      "gate": 2e-11,
+      "passed": true
+    },
+    "cell_h@eb1": {
+      "maximum_absolute_difference": 0.0,
+      "normalization": 1.0,
+      "normalized_maximum_difference": 0.0,
+      "gate": 2e-11,
+      "passed": true
+    },
+    "normal_reaction_w@eb2": {
+      "maximum_absolute_difference": 6.162975822039155e-33,
+      "normalization": 0.01,
+      "normalized_maximum_difference": 6.162975822039155e-31,
+      "gate": 2e-11,
+      "passed": true
+    },
+    "pressure_gauge": {
+      "maximum_absolute_difference": 0.0,
+      "normalization": 0.01,
+      "normalized_maximum_difference": 0.0,
+      "gate": 2e-11,
+      "passed": true
+    },
+    "amplitudes_0": {
+      "maximum_absolute_difference": 0.0,
+      "normalization": 0.01,
+      "normalized_maximum_difference": 0.0,
+      "gate": 2e-11,
+      "passed": true
+    },
+    "amplitudes_1": {
+      "maximum_absolute_difference": 0.0,
+      "normalization": 0.01,
+      "normalized_maximum_difference": 0.0,
+      "gate": 2e-11,
+      "passed": true
+    },
+    "amplitudes_2": {
+      "maximum_absolute_difference": 0.0,
+      "normalization": 0.01,
+      "normalized_maximum_difference": 0.0,
+      "gate": 2e-11,
+      "passed": true
+    },
+    "amplitudes_3": {
+      "maximum_absolute_difference": 0.0,
+      "normalization": 0.01,
+      "normalized_maximum_difference": 0.0,
+      "gate": 2e-11,
+      "passed": true
+    },
+    "amplitudes_4": {
+      "maximum_absolute_difference": 0.0,
+      "normalization": 0.01,
+      "normalized_maximum_difference": 0.0,
+      "gate": 2e-11,
+      "passed": true
+    },
+    "amplitudes_5": {
+      "maximum_absolute_difference": 0.0,
+      "normalization": 0.01,
+      "normalized_maximum_difference": 0.0,
+      "gate": 2e-11,
+      "passed": true
+    },
+    "amplitudes_6": {
+      "maximum_absolute_difference": 0.0,
+      "normalization": 0.01,
+      "normalized_maximum_difference": 0.0,
+      "gate": 2e-11,
+      "passed": true
+    },
+    "amplitudes_7": {
+      "maximum_absolute_difference": 0.0,
+      "normalization": 0.01,
+      "normalized_maximum_difference": 0.0,
+      "gate": 2e-11,
+      "passed": true
+    },
+    "amplitudes_8": {
+      "maximum_absolute_difference": 0.0,
+      "normalization": 0.01,
+      "normalized_maximum_difference": 0.0,
+      "gate": 2e-11,
+      "passed": true
+    }
+  },
+  "same_reference_mesh_verified": true,
+  "physical_degrees_of_freedom_checked": true,
+  "auxiliary_phase_inventory_checked": true,
+  "all_exterior_modes_checked": true,
+  "zero_new_advances": true,
+  "native_checkpoint_replay": false,
+  "initial_loaded_fields_verified": true,
+  "new_physical_trajectory_verified": false,
+  "production_promoted": false,
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/verify_loaded_kgd_transfer.py": "99900bcf4744f7607f2b666acdd1c455bd70184a1f0d34b5ebdff3f1fcbab5ae",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/verify_unused_gradient_coupled_parity.py": "48e393ab88afdd2a1a98c25885f1b6fad777212315cc60a7b6fc21a435710db2",
+    "validation/evidence/reference-model/KGD-loaded-propagation-direct-zero-r2.json": "09f5df411c6bda21a11574687eff149ff1849d6e6efc1b4548c7d9e2e696dada",
+    "validation/evidence/reference-model/KGD-constraint-profile-range-mpi4-t0p31002-r1.json": "34a8e388b7770e8d83cd060e693bf2d8b540f0c8b3573a791e160a0018cd1c02",
+    "build/reference-model/wilson-landis/KGD-constraint-profile-range-mpi4-t0p31002-r1.e": "309bdbbeb6cd63e4445adb47f93bd19431c612bd79e0de4ccebce2b8bcfd62f4",
+    "build/reference-model/wilson-landis/KGD-loaded-propagation-direct-zero-r2.e": "285b64f30163760ef4ea9fe011c55d035a7941f5393a52b53b005608ee39ff4c",
+    ".agent-runtime/reference-model/wilson-landis/KGD-loaded-propagation-direct-zero-r2/KGD-loaded-propagation-direct-zero-r2.log": "30080c30dd2a5822761672a0581e3ecaf45a7d9b31d0b072565ed8095710cd09"
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "passed": true,
+  "scope": "Compare all saved coupled compression-box fields with a homogeneous reference.",
+  "cases": [
+    {
+      "case": "one-solid-capillary-box-velocity-r2",
+      "states": 4,
+      "maximum_field_errors": {
+        "displacement": 1.431146867680866e-17,
+        "pressure": 2.7200464103316335e-15,
+        "saturation": 2.220446049250313e-16,
+        "fluid_velocity_or_relative_flux": 1.2698175844150228e-15,
+        "solid_velocity": 1.43982048506075e-16
+      }
+    },
+    {
+      "case": "one-solid-capillary-box-relative-r2",
+      "states": 4,
+      "maximum_field_errors": {
+        "displacement": 1.0408340855860843e-17,
+        "pressure": 2.4980018054066022e-15,
+        "saturation": 1.942890293094024e-16,
+        "fluid_velocity_or_relative_flux": 3.584753954449794e-17,
+        "solid_velocity": 0.0
+      }
+    }
+  ],
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/verify_one_solid_closed_fields.py": "6d31a701a787ff71a8cde427a57371d9058e8bae7d94580f1b9eb11433f79d71",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/model.py": "800a8ab8b723017ef1f7bc79df5a0ec383c7756217aa466d593c714122ff2bc5",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/generate_one_solid_probe.py": "11325fcf92332d7ec9aa57e6651c4a2b0678a3ee118e366109613cdecabe19ad",
+    "validation/evidence/reference-model/one-solid-capillary-box-velocity-r2.json": "339f2ca809d443bbabdd07620d937bd221699df820a0e5892b137d36d466bc66",
+    "build/reference-model/one-solid-capillary-box-velocity-r2.e": "35ded18b931f7901b3f8c5763772bef09940b2193070b65780891b1893beefc8",
+    "build/reference-model/one-solid-capillary-box-velocity-r2.csv": "c2f45f73c5c9fd0a650eab33b65bf4b5dc20ed79442ac5c5a194c8764dabdebb",
+    "validation/evidence/reference-model/one-solid-capillary-box-relative-r2.json": "3c9c460973827dca7aba167306c02d5ec6841910adf571803ca27a7c0eb5baa8",
+    "build/reference-model/one-solid-capillary-box-relative-r2.e": "6c658b00f44258ef059a7b6efb1fefb90d2b1163474ec32089a93be09aa530ec",
+    "build/reference-model/one-solid-capillary-box-relative-r2.csv": "2c717dc01d284e3d810d033685b468bd29b407ba2c5d45480e0f1d5dcaa17975"
+  }
+}

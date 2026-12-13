@@ -1,0 +1,116 @@
+{
+  "scope": "Completed full-range coarse toughness solve; qualification remains pending on the current independent suite and fresh native readback.",
+  "recorded_utc": "2026-12-10T23:45:10.173664+00:00",
+  "classification": "progress",
+  "previous_user_reply_classification": "no progress: clarification only; revalidated actual forward workers and advanced to the completed full-range solve evidence",
+  "case": "KGD-toughness-continued-profile-t3p51002-r1",
+  "accepted_states": 227,
+  "normalized_volume_endpoint": 3.51002,
+  "exit_code": 0,
+  "resource_guard": null,
+  "all_ranks_library_verified": true,
+  "exact_inherited_prefix": {
+    "variables": 47,
+    "time_dependent_variables": 13,
+    "static_variables": 34,
+    "prefix_frames": 211,
+    "complete_frames": 227
+  },
+  "completed_audits_at_checkpoint": [
+    {
+      "path": "validation/evidence/reference-model/KGD-toughness-continued-profile-t3p51002-r1-original-audits-r2-damage-history.json",
+      "passed": true,
+      "sha256": "a0807c4ce968eae4a1df22f9d0f9d0e4d584641ae38f9ecb0491a5882ed0bc31"
+    },
+    {
+      "path": "validation/evidence/reference-model/KGD-toughness-continued-profile-t3p51002-r1-original-audits-r2-common-damage.json",
+      "passed": true,
+      "sha256": "f218685da08dd9d9e1eaf7641714510c0b51a8f81d964751fb5b8d249fb104b0"
+    }
+  ],
+  "live_owner_stage": "KGD-toughness-continued-profile-t3p51002-r1-audits",
+  "live_owners": [
+    {
+      "name": "KGD-low-storage-viscosity-profiles-r1",
+      "owner_pid": 3448839,
+      "stage": "KGD-low-storage-viscosity-profile-t2p51002-r1",
+      "actual_MOOSE_ranks": [
+        {
+          "pid": 407844,
+          "birth_ticks": 34661383,
+          "rank": 0
+        }
+      ]
+    },
+    {
+      "name": "KGD-fine-predictor-profiles-r3",
+      "owner_pid": 2843284,
+      "stage": "KGD-fine-continued-profile-t0p51002-r1",
+      "actual_MOOSE_ranks": [
+        {
+          "pid": 2999905,
+          "birth_ticks": 39476057,
+          "rank": 1
+        },
+        {
+          "pid": 2999904,
+          "birth_ticks": 39476057,
+          "rank": 0
+        }
+      ]
+    },
+    {
+      "name": "KGD-predictor-profiles-r3",
+      "owner_pid": 2977598,
+      "stage": "KGD-toughness-continued-profile-t3p51002-r1-audits",
+      "actual_MOOSE_ranks": []
+    },
+    {
+      "name": "KGD-matched-mesh-through0p15002-r1",
+      "owner_pid": 3009794,
+      "stage": "extend_exact_history",
+      "actual_MOOSE_ranks": [
+        {
+          "pid": 3010836,
+          "birth_ticks": 39538184,
+          "rank": 1
+        },
+        {
+          "pid": 3010835,
+          "birth_ticks": 39538183,
+          "rank": 0
+        }
+      ]
+    }
+  ],
+  "canonical_manuscript_changed": false,
+  "full_KGD_agreement_verified": false,
+  "full_goal_complete": false,
+  "physical_opening_gate9_complete": false,
+  "next_action": "Finish the existing physical audit suite and exact native readback, then execute the full-range summary and inspect the generated labeled comparison. Continue the current fine, viscosity and matched-history cohorts.",
+  "preserved_checkpoint": [
+    {
+      "original": ".agent-runtime/goal-checkpoint.json",
+      "archived": ".archive/KGD-full-toughness-range-solve-checkpoint-20261210-r1/.agent-runtime/goal-checkpoint.json",
+      "sha256": "af7611588ef242fcec3edfcb7ce628752ba9f9e4bbd0188123c94605ca4cc816"
+    },
+    {
+      "original": ".agent-runtime/detached-launches/KGD-predictor-profiles-r3-state.json",
+      "archived": ".archive/KGD-full-toughness-range-solve-checkpoint-20261210-r1/.agent-runtime/detached-launches/KGD-predictor-profiles-r3-state.json",
+      "sha256": "f02b4c0917130389be7a749bf29b34a4fa5c304bb8f6f7fe8d758b61fef3f491"
+    },
+    {
+      "original": ".agent-runtime/KGD-turn-runtime-r41-latest.json",
+      "archived": ".archive/KGD-full-toughness-range-solve-checkpoint-20261210-r1/.agent-runtime/KGD-turn-runtime-r41-latest.json",
+      "sha256": "639f2a2d075e962306bff1f44b51c4db496d6250c8dba48b65c87d27dc54e0c2"
+    }
+  ],
+  "bindings": {
+    "validation/evidence/reference-model/KGD-toughness-continued-profile-t3p51002-r1.json": "bed7a8ab651107631ac0caca6e7bd1b0f60f85dfba67a9e62bc4b56699f459d1",
+    "validation/reference_model/wilson_landis/summarize_kgd_toughness_full_range_r1.py": "7a72facdb0d2a05d01401391532c22d3a67f1c0af3a5e76ac16211b9bc7bbd72",
+    "build/reference-model/wilson-landis/KGD-toughness-continued-profile-t3p51002-r1.e": "0a94973bd821c573b9f0dc1a0d7d5d17bd88bba97fabe0d6bd23b61390be667a",
+    ".archive/KGD-full-toughness-range-solve-checkpoint-20261210-r1/.agent-runtime/goal-checkpoint.json": "af7611588ef242fcec3edfcb7ce628752ba9f9e4bbd0188123c94605ca4cc816",
+    ".archive/KGD-full-toughness-range-solve-checkpoint-20261210-r1/.agent-runtime/detached-launches/KGD-predictor-profiles-r3-state.json": "f02b4c0917130389be7a749bf29b34a4fa5c304bb8f6f7fe8d758b61fef3f491",
+    ".archive/KGD-full-toughness-range-solve-checkpoint-20261210-r1/.agent-runtime/KGD-turn-runtime-r41-latest.json": "639f2a2d075e962306bff1f44b51c4db496d6250c8dba48b65c87d27dc54e0c2"
+  }
+}

@@ -1,0 +1,113 @@
+{
+  "scope": "Independently sample finite circular KGD states at volume, face and corner points.\n\nThese samples supplement solver-point checks; they do not certify positivity\nat every point of a quadratic cell. No clipping or phase appearance is used.\n",
+  "case": "KGD-viscosity-target50-three-rank-ordinary-overlap-r1",
+  "passed": true,
+  "execution_exit_code": 0,
+  "accepted_steps": 2,
+  "requested_end": 2118837.757368653,
+  "last_accepted_time": 2118837.757368653,
+  "requested_time_reached": true,
+  "diagnostic_scope": "completed_execution",
+  "records": [
+    {
+      "time": 2088881.5441327773,
+      "minimum_pore_fraction": {
+        "volume": 0.0009992007173705328,
+        "face": 0.0009135333656790119,
+        "corner": 0.0009135591281939859
+      },
+      "minimum_J": 0.9999134507829851,
+      "raw_damage_range": [
+        6.363009063803082e-06,
+        1.0
+      ],
+      "worst": {
+        "element": 0,
+        "kind": "face",
+        "local_coordinates": [
+          -0.7745966692414834,
+          1.0
+        ],
+        "reference_position": [
+          0.056350832689629135,
+          0.5
+        ],
+        "pore_fraction": 0.0009135333656790119,
+        "J": 0.9999134507829851,
+        "damage": 0.9963132518171626,
+        "pressure": 1.858424175254754e-06
+      },
+      "passed": true
+    },
+    {
+      "time": 2103859.6507507153,
+      "minimum_pore_fraction": {
+        "volume": 0.0009992020296304492,
+        "face": 0.0009133136417291874,
+        "corner": 0.0009133385348443311
+      },
+      "minimum_J": 0.9999132309033693,
+      "raw_damage_range": [
+        6.463359841460992e-06,
+        1.0
+      ],
+      "worst": {
+        "element": 0,
+        "kind": "face",
+        "local_coordinates": [
+          -0.7745966692414834,
+          1.0
+        ],
+        "reference_position": [
+          0.056350832689629135,
+          0.5
+        ],
+        "pore_fraction": 0.0009133136417291874,
+        "J": 0.9999132309033693,
+        "damage": 0.9963316553689653,
+        "pressure": 1.8544444768178346e-06
+      },
+      "passed": true
+    },
+    {
+      "time": 2118837.757368653,
+      "minimum_pore_fraction": {
+        "volume": 0.0009992033353778147,
+        "face": 0.0009130950245137829,
+        "corner": 0.0009131190624187361
+      },
+      "minimum_J": 0.9999130121311114,
+      "raw_damage_range": [
+        6.564674150835214e-06,
+        1.0
+      ],
+      "worst": {
+        "element": 0,
+        "kind": "face",
+        "local_coordinates": [
+          -0.7745966692414834,
+          1.0
+        ],
+        "reference_position": [
+          0.056350832689629135,
+          0.5
+        ],
+        "pore_fraction": 0.0009130950245137829,
+        "J": 0.9999130121311114,
+        "damage": 0.9963498297790679,
+        "pressure": 1.850497977260103e-06
+      },
+      "passed": true
+    }
+  ],
+  "points_per_element_per_state": 25,
+  "raw_fields_used_without_clipping": true,
+  "global_polynomial_positivity_certificate": false,
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/verify_circular_kgd_admissibility.py": "799305e53f9436da6a7ddbaae911c1bb490e1652579dfc63c9ba05de509c5138",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/circular_kgd_fields.py": "119d62f335eec0be4f7ab3dd709559cb5eb7ee26a0bdd961b80c51c824cad520",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/batched_pressure_potential.py": "2baa47fcebd1e163fb37d81a18c929f89560c941bcdca8813921f5b8729d6cde",
+    "validation/evidence/reference-model/KGD-viscosity-target50-three-rank-ordinary-overlap-r1.json": "c1a8ac0eba54017c348d9742608bb0d1a6d76ce3aae516aaea11c45d4ebaf279",
+    "build/reference-model/wilson-landis/KGD-viscosity-target50-three-rank-ordinary-overlap-r1.e": "2db9803f6a9169ac4e4eadd064f27f4ef2a93cb109aa0bbdc5a95609d2359a75"
+  }
+}

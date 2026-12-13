@@ -1,0 +1,163 @@
+{
+  "scope": "Current one-solid diffuse-surface curves in Figure4(c,d), without fitting.\n\nThe same-mesh reservoir boundary assumptions and zero damaged compliance\nremain explicit. Geometry schematics(a,b) are not numerical result panels.\n",
+  "boundary_scope": "Same-mesh prescribed pressure/damage reservoir with recorded additional motion assumption; no fitted ordinates",
+  "cases": [
+    {
+      "case": "explicit-grain-WL-reservoir-n400-t80-r1",
+      "comparisons": {
+        "settlement": {
+          "maximum_absolute_published_difference": 0.00571189907537184,
+          "rms_published_difference": 0.004592934910814654,
+          "maximum_published_half_stroke": 0.00593798573349818,
+          "maximum_uniform_Biot_series_difference": 0.012622651154243103
+        },
+        "pressure": {
+          "maximum_absolute_published_difference": 0.005994924177858518,
+          "rms_published_difference": 0.003110561045966168,
+          "maximum_published_half_stroke": 0.016356627498257458,
+          "maximum_uniform_Biot_series_difference": 0.010110626111628107
+        }
+      }
+    },
+    {
+      "case": "explicit-grain-WL-reservoir-n800-t160-r1",
+      "comparisons": {
+        "settlement": {
+          "maximum_absolute_published_difference": 0.0058417263645904605,
+          "rms_published_difference": 0.005085877138769761,
+          "maximum_published_half_stroke": 0.00593798573349818,
+          "maximum_uniform_Biot_series_difference": 0.012786221944972365
+        },
+        "pressure": {
+          "maximum_absolute_published_difference": 0.008638810507490935,
+          "rms_published_difference": 0.00432194050323067,
+          "maximum_published_half_stroke": 0.016356627498257458,
+          "maximum_uniform_Biot_series_difference": 0.010748189084194726
+        }
+      }
+    },
+    {
+      "case": "explicit-grain-WL-reservoir-n800-t320-r1",
+      "comparisons": {
+        "settlement": {
+          "maximum_absolute_published_difference": 0.006167581109224107,
+          "rms_published_difference": 0.005430895111014497,
+          "maximum_published_half_stroke": 0.00593798573349818,
+          "maximum_uniform_Biot_series_difference": 0.01293782808524957
+        },
+        "pressure": {
+          "maximum_absolute_published_difference": 0.012923671104369316,
+          "rms_published_difference": 0.0057395204199318555,
+          "maximum_published_half_stroke": 0.016356627498257458,
+          "maximum_uniform_Biot_series_difference": 0.012617901538653276
+        }
+      }
+    },
+    {
+      "case": "explicit-grain-WL-reservoir-n1600-t320-r1",
+      "comparisons": {
+        "settlement": {
+          "maximum_absolute_published_difference": 0.006156695190474348,
+          "rms_published_difference": 0.0054202046426938,
+          "maximum_published_half_stroke": 0.00593798573349818,
+          "maximum_uniform_Biot_series_difference": 0.012926467679681197
+        },
+        "pressure": {
+          "maximum_absolute_published_difference": 0.012917670940376325,
+          "rms_published_difference": 0.005736863302130731,
+          "maximum_published_half_stroke": 0.016356627498257458,
+          "maximum_uniform_Biot_series_difference": 0.01261090598312331
+        }
+      }
+    }
+  ],
+  "consecutive_case_differences": [
+    {
+      "first": 400,
+      "second": 800,
+      "first_steps": 80,
+      "second_steps": 160,
+      "first_printed": true,
+      "second_printed": true,
+      "maximum_interpolated_change": {
+        "settlement": 0.0027733492388180014,
+        "pressure": 0.00904176337508067
+      }
+    },
+    {
+      "first": 800,
+      "second": 800,
+      "first_steps": 160,
+      "second_steps": 320,
+      "first_printed": true,
+      "second_printed": true,
+      "maximum_interpolated_change": {
+        "settlement": 0.0014568866243352963,
+        "pressure": 0.00469136238191592
+      }
+    },
+    {
+      "first": 800,
+      "second": 1600,
+      "first_steps": 320,
+      "second_steps": 320,
+      "first_printed": true,
+      "second_printed": true,
+      "maximum_interpolated_change": {
+        "settlement": 8.934392095127919e-05,
+        "pressure": 7.169757139990907e-06
+      }
+    }
+  ],
+  "matched_pair_differences": [
+    {
+      "varied": "steps",
+      "first": {
+        "cells": 800,
+        "steps": 160,
+        "printed_trace": true
+      },
+      "second": {
+        "cells": 800,
+        "steps": 320,
+        "printed_trace": true
+      },
+      "maximum_interpolated_change": {
+        "settlement": 0.0014568866243352963,
+        "pressure": 0.00469136238191592
+      }
+    },
+    {
+      "varied": "cells",
+      "first": {
+        "cells": 800,
+        "steps": 320,
+        "printed_trace": true
+      },
+      "second": {
+        "cells": 1600,
+        "steps": 320,
+        "printed_trace": true
+      },
+      "maximum_interpolated_change": {
+        "settlement": 8.934392095127919e-05,
+        "pressure": 7.169757139990907e-06
+      }
+    }
+  ],
+  "source_sha256": {
+    "validation/evidence/reference-model/explicit-grain-WL-reservoir-n400-t80-r1.json": "d002800d44c2fb01c87adad844e260da8ae24d2f2239fa4485911316983a4edd",
+    "validation/evidence/reference-model/explicit-grain-WL-reservoir-n400-t80-r1-mass-reservoir.json": "0df42e49d1528569cf3e33d4c2f55bbf0b76054e98fa79c5067087e88e55b2a4",
+    "references/data/wilson-landis-published-curves/fig4-diffuse-settlement.csv": "72e7e3b12f1fd192bc2e280af5751c1c10cd70ca99fe37974bc11ac58cdbfdee",
+    "references/data/wilson-landis-published-curves/fig4-diffuse-pressure.csv": "447e4286183d11fb6f84136e0de03bac4c558512a5c9e7d78d8cc88cdb1cc079",
+    "validation/evidence/reference-model/explicit-grain-WL-reservoir-n800-t160-r1.json": "7d4da865f7c55555ac7f9c3d3cbaa3d5688cae43cec059c74e4ff2d0add3a38e",
+    "validation/evidence/reference-model/explicit-grain-WL-reservoir-n800-t160-r1-mass-reservoir.json": "b08cbe4f3053bf462f537fd8c4ee970aa82c877ba32d2cbd95c71f7acd110e79",
+    "validation/evidence/reference-model/explicit-grain-WL-reservoir-n800-t320-r1.json": "21f9f3e2c12344aa3c04e4e8c0df106b5f0998dc802e3d9ee5968626ed80ec54",
+    "validation/evidence/reference-model/explicit-grain-WL-reservoir-n800-t320-r1-mass-reservoir.json": "faf9b0c315ac6f5a9c621e710e17132575e4ca3052d314d9a18affbe87393c7e",
+    "validation/evidence/reference-model/explicit-grain-WL-reservoir-n1600-t320-r1.json": "b442f1736656db3b59805f3d8172d77bf0814504b77e082fdeac292324d83e85",
+    "validation/evidence/reference-model/explicit-grain-WL-reservoir-n1600-t320-r1-mass-reservoir.json": "29f72e0269671f2050a421e4423f55ddd2ecb51f0c08e10195a4d8f0890904d3"
+  },
+  "artifact": "build/reference-model/wilson-landis/explicit-grain-WL-figure04-diffuse-labeled-r2.pdf",
+  "artifact_sha256": "18ab562035f46851beadf9353c3da9a06c34fb10c7cce97fe23e59bfba6e699b",
+  "driver_sha256": "66937658e88d03e40db61b86093f3e73c8b6908c912c94953df8f89a38d161a2"
+}

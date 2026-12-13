@@ -1,0 +1,97 @@
+{
+  "case": "WL-viscosity-target12-t6-r1",
+  "signal": "SIGTERM",
+  "reason": "Consolidate redundant viscosity jobs after exact input/starting checkpoint verification and exact saved-field parity. No saved progress lost.",
+  "old_worker": {
+    "pid": 3124013,
+    "birth_ticks": 13749153,
+    "parent": 3124002,
+    "library_sha256": "f79f04a964e664433c6c673316f7dcf7b783399ac11807743939f6bba34284a5",
+    "command": [
+      "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/damaged-grain-compliance-cohort-r1/moose_app/four_phase_fracture-opt",
+      "--n-threads=1",
+      "-i",
+      ".agent-runtime/reference-model/wilson-landis/WL-viscosity-target12-t6-r1/flow.i",
+      "--recover",
+      "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.archive/WL-viscosity-target12-t6-r1-native-source/0072",
+      "Outputs/file_base=build/reference-model/wilson-landis/WL-viscosity-target12-t6-r1"
+    ]
+  },
+  "retained_worker": {
+    "pid": 1961700,
+    "birth_ticks": 16994351,
+    "parent": 1961689,
+    "library_sha256": "c9da357938612ff358132c3dc45de695a745f98daf73c3b662e35a6c8ddc1358",
+    "command": [
+      "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/fraction-gradient-elision-cohort-r2/moose_app/four_phase_fracture-opt",
+      "--n-threads=1",
+      "-i",
+      ".agent-runtime/reference-model/wilson-landis/WL-viscosity-qualified-unused-gradient-target12-t6-r2/flow.i",
+      "--recover",
+      "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.archive/WL-viscosity-qualified-unused-gradient-target12-t6-r2-native-source/0072",
+      "Outputs/file_base=build/reference-model/wilson-landis/WL-viscosity-qualified-unused-gradient-target12-t6-r2"
+    ]
+  },
+  "source_latest_time": 49778.98571022119,
+  "retained_latest_time": 49778.98571022119,
+  "compared_saved_states": 101,
+  "maximum_absolute_saved_field_differences": {
+    "vals_elem_var1eb1": 0.0,
+    "vals_elem_var2eb2": 0.0,
+    "vals_elem_var3eb1": 0.0,
+    "vals_elem_var4eb1": 0.0,
+    "vals_glo_var": 0.0,
+    "vals_nod_var1": 0.0,
+    "vals_nod_var2": 0.0,
+    "vals_nod_var3": 0.0,
+    "vals_nod_var4": 0.0,
+    "vals_nod_var5": 0.0,
+    "vals_nod_var6": 0.0,
+    "vals_nod_var7": 0.0
+  },
+  "all_compared_saved_fields_exactly_equal": true,
+  "source_exodus": "build/reference-model/wilson-landis/WL-viscosity-target12-t6-r1.e",
+  "source_exodus_sha256_at_capture": "10a8892afad63c4b800435f7989b0f96688496406f149035c489d66d9e4fefe9",
+  "retained_exodus_sha256_at_capture": "10a8892afad63c4b800435f7989b0f96688496406f149035c489d66d9e4fefe9",
+  "frozen_latest_checkpoint_prefix": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.archive/WL-viscosity-duplicate-retirement-20261208-r1/0100",
+  "frozen_checkpoint_files": {
+    ".archive/WL-viscosity-duplicate-retirement-20261208-r1/0100-mesh.cpa.gz/1/header.gz": "2af46d1e78dc69163785c104be5661a20456ec91eb59f15fbe9fb73254d81c0b",
+    ".archive/WL-viscosity-duplicate-retirement-20261208-r1/0100-mesh.cpa.gz/1/split-1-0.gz": "af5ea1122cc8617b953c783a80f07215fb01bea39b89ad05a6c3cf4dd9fa7571",
+    ".archive/WL-viscosity-duplicate-retirement-20261208-r1/0100-mesh.cpa.gz/meta_data_mesh.rd/data": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    ".archive/WL-viscosity-duplicate-retirement-20261208-r1/0100-mesh.cpa.gz/meta_data_mesh.rd/header": "c163a910625e340d8ef23bacac17fe23a6f11c7967e7367f7b1377576475114e",
+    ".archive/WL-viscosity-duplicate-retirement-20261208-r1/0100-restart-0.rd/data": "9594906153e5757182d81978e74432efe6d43a1d6d171c353cead214e7b3072e",
+    ".archive/WL-viscosity-duplicate-retirement-20261208-r1/0100-restart-0.rd/header": "8726ea4cb5f30880095669893a94ad10ae7d31074c2a701d6e4df56dba7b65d2"
+  },
+  "inputs_logs_CSV_Exodus_and_source_checkpoints_preserved": true,
+  "original_starting_checkpoint_hashes": {
+    "0072-restart-0.rd/data": "6a48e29ccceb24bbd7f8fad0a9d3780fc0ebfb761938d96243f0e4b2fa960049",
+    "0072-restart-0.rd/header": "31c80880aa10d46a4b00039e2c21cee3da9b0fd4adc6033faa1e39fd070a00f6",
+    "0072-mesh.cpa.gz/1/split-1-0.gz": "36470ff9f3225abbcf6d3664741f5a945f242844069597a8c8b984bb4382f251",
+    "0072-mesh.cpa.gz/1/header.gz": "2af46d1e78dc69163785c104be5661a20456ec91eb59f15fbe9fb73254d81c0b",
+    "0072-mesh.cpa.gz/meta_data_mesh.rd/data": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "0072-mesh.cpa.gz/meta_data_mesh.rd/header": "c163a910625e340d8ef23bacac17fe23a6f11c7967e7367f7b1377576475114e"
+  },
+  "only_input_differences": "qualified unused fraction-gradient settings and an alternate textual representation of the same floating-point endpoint",
+  "compatibility": "validation/evidence/reference-model/unused-fraction-gradient-WL-native-full-control-r1.json",
+  "compatibility_sha256": "0b94763b2bc662529077f643215a30f445368835c652dafe6c3a0dfb39d1e2bc",
+  "long_trajectory_independent_physics_acceptance": false,
+  "retirement_is_not_a_model_failure": true,
+  "retirement_is_not_due_to_observation_timeout": true,
+  "owned_MPI": {
+    "pid": 3124002,
+    "birth_ticks": 13749149
+  },
+  "recorded_unix": 1796745764.7845998,
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/retire-duplicate-WL-viscosity-r1.py": "ffe8b3b561b31d380810db6df159f95574ad396000a3f3f2b80f483f866b6ca0",
+    ".agent-runtime/reference-model/wilson-landis/WL-viscosity-target12-t6-r1/flow.i": "d6f6875fd169ce926734219b659abc1a1c653dc31a453a815d00811aa7ee8494",
+    ".agent-runtime/reference-model/wilson-landis/WL-viscosity-qualified-unused-gradient-target12-t6-r2/flow.i": "61a77febcc58b454fafe0218d5f6c57d093673859e9a4f242c73aa098cd5a011",
+    "validation/evidence/reference-model/unused-fraction-gradient-WL-native-full-control-r1.json": "0b94763b2bc662529077f643215a30f445368835c652dafe6c3a0dfb39d1e2bc",
+    ".archive/WL-viscosity-duplicate-retirement-20261208-r1/0100-mesh.cpa.gz/1/header.gz": "2af46d1e78dc69163785c104be5661a20456ec91eb59f15fbe9fb73254d81c0b",
+    ".archive/WL-viscosity-duplicate-retirement-20261208-r1/0100-mesh.cpa.gz/1/split-1-0.gz": "af5ea1122cc8617b953c783a80f07215fb01bea39b89ad05a6c3cf4dd9fa7571",
+    ".archive/WL-viscosity-duplicate-retirement-20261208-r1/0100-mesh.cpa.gz/meta_data_mesh.rd/data": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    ".archive/WL-viscosity-duplicate-retirement-20261208-r1/0100-mesh.cpa.gz/meta_data_mesh.rd/header": "c163a910625e340d8ef23bacac17fe23a6f11c7967e7367f7b1377576475114e",
+    ".archive/WL-viscosity-duplicate-retirement-20261208-r1/0100-restart-0.rd/data": "9594906153e5757182d81978e74432efe6d43a1d6d171c353cead214e7b3072e",
+    ".archive/WL-viscosity-duplicate-retirement-20261208-r1/0100-restart-0.rd/header": "8726ea4cb5f30880095669893a94ad10ae7d31074c2a701d6e4df56dba7b65d2"
+  }
+}

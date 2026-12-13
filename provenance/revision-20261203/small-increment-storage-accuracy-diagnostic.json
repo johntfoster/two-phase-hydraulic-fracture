@@ -1,0 +1,25 @@
+{
+  "created_at": "2026-12-04T13:14:47.100623+00:00",
+  "scope": "Verified production-material accuracy counterexample and scalar identity candidate; no production equation or solver tolerance change",
+  "source_sha256": {
+    "validation/evidence/reference-model/storage-small-increment-original.json": "d7eac53a19aaeee8ae8b8d1fd0fe37a66541e3d3130b9a357f3790ddc8221007",
+    "validation/evidence/reference-model/storage-small-increment-scalar-identity.json": "c1a9533f48c36e9040c4a799a1f040ddec746068c236dca5af35221acec5a434",
+    "references/notes/storage-increment-precision.md": "b3a25a6dfed11eef0292a6737e95eadf8f44c9ec250b76537ccde1276307e94d",
+    "moose_app/EQUATION_MAP.md": "1adccc7d76509b7f09c72c9489e5a5e14fde8f88b800e22bb7f903ca070c187e",
+    "validation/theory_traceability.yml": "ccf44ca46eff79d3a13292eb7b486c76aa6297863374b442429f2f70e6a508cc",
+    ".agent-runtime/storage-small-increment-original-controller.log": "1336c754857cdfac284f4f11f809c5f171ae3cdbf293bf0af060ae67583306b1",
+    ".agent-runtime/direction-export-cohort/manifest.json": "25c224bf75712adbb8413c5533afa512900846cd37f680237a1f932b68a0aa3d"
+  },
+  "original_material_source_resolution": {
+    "moose_app/src/materials/ADReferenceDamageEnergy.C": ".agent-runtime/direction-export-cohort/moose_app/src/materials/ADReferenceDamageEnergy.C",
+    "moose_app/include/utils/ReferenceDamageConstitutive.h": ".agent-runtime/direction-export-cohort/moose_app/include/utils/ReferenceDamageConstitutive.h"
+  },
+  "measured_intact_water_relative_rate_error_at_1em14": 0.6132928326576298,
+  "maximum_scalar_identity_relative_error": 1.1632227364018328e-14,
+  "limitations": [
+    "Not a PDE residual-floor measurement",
+    "No causal attribution of the large-domain solver stall",
+    "Scalar identity is not the general active implementation",
+    "Full multiphase arithmetic, AD and balance verification required before new benchmarks"
+  ]
+}

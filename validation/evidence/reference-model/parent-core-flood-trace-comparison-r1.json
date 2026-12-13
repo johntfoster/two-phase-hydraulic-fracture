@@ -1,0 +1,103 @@
+{
+  "parent_run": "../4phase_reacting_mixture/output/adaptive-eg-2026-11-04/core-final",
+  "parent_checks": "Verified manuscript figure and plotting scripts against manifest, raw Exodus against application evidence, and all saved Q1+P0 corner values against plotted inventory archive (bitwise equality). At x=0.25 m each edge midpoint is the mean of its two corner traces within one cell.",
+  "parent_cells": 160,
+  "parent_frames": 242,
+  "plotted_frames": [
+    {
+      "time_s": 20,
+      "maximum_absolute_jump": 2.90862961982441e-06,
+      "face_y_m": 0.225,
+      "lower_cell_upper_trace": 0.36093342631401165,
+      "upper_cell_lower_trace": 0.3609305176843918
+    },
+    {
+      "time_s": 100,
+      "maximum_absolute_jump": 3.0726346550435935e-07,
+      "face_y_m": 0.8125,
+      "lower_cell_upper_trace": 0.34206736054460785,
+      "upper_cell_lower_trace": 0.34206705328114234
+    },
+    {
+      "time_s": 300,
+      "maximum_absolute_jump": 1.1331763416499996e-07,
+      "face_y_m": 1.9875,
+      "lower_cell_upper_trace": 0.30034373878948306,
+      "upper_cell_lower_trace": 0.3003438521071172
+    },
+    {
+      "time_s": 800,
+      "maximum_absolute_jump": 1.4493068738463677e-06,
+      "face_y_m": 1.9875,
+      "lower_cell_upper_trace": 0.303792140561155,
+      "upper_cell_lower_trace": 0.30379358986802885
+    },
+    {
+      "time_s": 1500,
+      "maximum_absolute_jump": 1.179238053705678e-06,
+      "face_y_m": 1.9875,
+      "lower_cell_upper_trace": 0.30346874636778326,
+      "upper_cell_lower_trace": 0.30346992560583697
+    }
+  ],
+  "all_frames_largest_jump": {
+    "value": 6.149784230025102e-05,
+    "time_s": 0.125,
+    "face_y_m": 0.0125
+  },
+  "current_flood_at_half_time": [
+    {
+      "cells": 16,
+      "peak_jump": 0.02808605013138843,
+      "peak_smooth_fan_jump": 0.0170275581739604,
+      "maximum_physical_gas_flux_jump_all_frames": 0.0
+    },
+    {
+      "cells": 32,
+      "peak_jump": 0.03108375598962765,
+      "peak_smooth_fan_jump": 0.010222156862550569,
+      "maximum_physical_gas_flux_jump_all_frames": 0.0
+    },
+    {
+      "cells": 64,
+      "peak_jump": 0.03750787498465019,
+      "peak_smooth_fan_jump": 0.0055745801518289895,
+      "maximum_physical_gas_flux_jump_all_frames": 0.0
+    }
+  ],
+  "current_smooth_pulse_cells": [
+    16,
+    32,
+    64
+  ],
+  "current_smooth_pulse_L2": [
+    0.004414920673949208,
+    0.0013894272460194279,
+    0.0004974738453068378
+  ],
+  "current_smooth_pulse_L2_rates": [
+    1.667897222871546,
+    1.4817977102427298
+  ],
+  "parent_smooth_MMS_saturation_L2": [
+    0.0040157932571874,
+    0.0011644235081226,
+    0.00031790256186274,
+    7.4677527121847e-05
+  ],
+  "source_sha256": {
+    "../4phase_reacting_mixture/output/adaptive-eg-2026-11-04/core-final/solution.e": "0e45f5636cb43f7fe3a35f11b12cfc2fb21b2af27e197abeec47686e7c5532b4",
+    "../4phase_reacting_mixture/output/adaptive-eg-2026-11-04/core-final/audit/inventory.npz": "468885515f8d9742ba703e3f010b80158395ad742d822418660e250a11dc6b81",
+    "../4phase_reacting_mixture/figs/shared-eg/core.pgf": "611d3f8e915da0b0377f313ae0c5beaebada05287f5c86c1140d2b86d958be54",
+    "../4phase_reacting_mixture/figs/shared-eg/generate.py": "b08f6f059e03b1b5b20c5cb093d338fa37dbd87060352283443021ae00790d8a",
+    "../4phase_reacting_mixture/figs/chemical-potential-closure/scripts/plot_core_flood_paper.py": "18189bbae192337a1652bdfab68b8f785dbe1a9ff60d580cbb68d241f253523c",
+    "../4phase_reacting_mixture/figs/chemical-potential-closure/scripts/plot_support.py": "cacbac66e09853fb0194eef54bad7b2d87fcfdd899f2de7860a7f6efe1f36bbf",
+    "../4phase_reacting_mixture/figs/shared-eg/mms-data.json": "324c4faad42403f6a814bf16eaaf6d3c501930479be7ffc1217cac941f1b7cbd",
+    ".agent-runtime/core-flood-penalty-check-20261207/smooth16.e": "cc1388c820d4cbdcded9db8cdfd9c9f86e0b0ab262152dac6579224a16ad4f95",
+    "build/reference-model/explicit-physical-grain-P0-core-flood-r1-16.e": "e0f245a314d429f4ca9756c3e6c7d2d60bd81b758a193ce2fffdeecd2971542b",
+    ".agent-runtime/core-flood-penalty-check-20261207/smooth32.e": "3467ffb11a07f316a5b414b0cc47da8b816cda317393946f644977f0b9d96a77",
+    "build/reference-model/explicit-physical-grain-P0-core-flood-r1-32.e": "b45a4639db84cf8cbcc298d1ca1724ead17b97efce186bc537021ad0bc9c5c0e",
+    ".agent-runtime/core-flood-penalty-check-20261207/smooth64.e": "235567c4dd6e45882851c685778ff23741898dc27a150f164890ae6f3ae66c73",
+    "build/reference-model/explicit-physical-grain-P0-core-flood-r1-64.e": "f957074159a22b2f0cf66ce14820123e4aefcf7172769782d02989a1746a8143"
+  }
+}

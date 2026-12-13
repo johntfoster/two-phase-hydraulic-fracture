@@ -1,0 +1,24 @@
+{
+  "stage": "stopped_for_inspection",
+  "passed": false,
+  "started_unix": 1796996222.705394,
+  "stages": [
+    {
+      "label": "KGD-coarse-coupled-q3-step-r2-solve",
+      "exit_code": 1
+    }
+  ],
+  "production_promotion": false,
+  "observed_unix": 1796996224.9170787,
+  "error": "AssertionError(('KGD-coarse-coupled-q3-step-r2-solve', 1))",
+  "traceback": "Traceback (most recent call last):\n  File \"/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/queue-KGD-coupled-quadrature-step-r2.py\", line 32, in <module>\n    r=execute(case+'-solve','run_coupled_quadrature_step_r1.py',[case],case+'-field-assessment-r1');assert r['passed']\n  File \"/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/queue-KGD-coupled-quadrature-step-r2.py\", line 23, in execute\n    state.pop('active_child');state['stages'].append(dict(label=label,exit_code=code));paths.append(log);save();assert code==0,(label,code)\n                                                                                                                       ^^^^^^^\nAssertionError: ('KGD-coarse-coupled-q3-step-r2-solve', 1)\n",
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/queue-KGD-coupled-quadrature-step-r2.py": "a3b50359524dcd08b4f816bf822a305e4fd2b23a9e4747f249ba46d128a1acd7",
+    "validation/evidence/reference-model/KGD-coarse-coupled-quadrature-step-r2-plan.json": "62c5075862dc7f5ddbe7b78743e71c7b2524a5e349f8f416d68fb23c234a569f",
+    ".agent-runtime/detached-launches/KGD-fine-cutback-recovery-r1-handle.json": "8775552ac87c7b2e2900b0c9d0c8ee12a36a34eb9af3db42b3b2426ca2959e87",
+    ".agent-runtime/goal-workers-observation-r87.json": "5425892747abafc1f65121203fdbc6e5359bfbe41d5fcebcf63b0cccd7d6b6d9",
+    "validation/evidence/reference-model/KGD-fine-four-rank-cutback-recovery-to0p51002-r1.json": "9d8adca155ac97e33fd4d646113ebb53c2217d043a5c9cc5b0a20fb8ea4c207c",
+    ".agent-runtime/detached-launches/KGD-coupled-quadrature-step-r2-KGD-coarse-coupled-q3-step-r2-solve.log": "5e04dda99e7939b053c4d98c43d21d17bf55e1e4f9a7715331aea375fe6f2c7e",
+    ".agent-runtime/detached-launches/KGD-coupled-quadrature-step-r2-state.json": "f976a00309d08856cd745f0aa4e6bca14a5f007a905b1d4862beab317aed48bb"
+  }
+}

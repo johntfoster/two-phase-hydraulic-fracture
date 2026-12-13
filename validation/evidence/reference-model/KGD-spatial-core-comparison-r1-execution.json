@@ -1,0 +1,27 @@
+{
+  "stage": "stopped_for_inspection",
+  "passed": false,
+  "started_unix": 1796775071.4023879,
+  "spatial_convergence_verified": false,
+  "full_KGD_agreement_verified": false,
+  "observed_unix": 1796777571.5463836,
+  "verified_launcher_live": true,
+  "existing_launcher": {
+    "pid": 3107953,
+    "birth_ticks": 22264150,
+    "command": [
+      "/home/jfoster/miniconda3/envs/moose/bin/mpiexec",
+      "--bind-to",
+      "none",
+      "-n",
+      "1",
+      "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/damaged-grain-compliance-cohort-r1/moose_app/four_phase_fracture-opt",
+      "--n-threads=1",
+      "-i",
+      ".agent-runtime/reference-model/wilson-landis/KGD-source-resolution-h0p2-cold-r1/flow.i",
+      "Outputs/file_base=build/reference-model/wilson-landis/KGD-source-resolution-h0p2-cold-r1"
+    ]
+  },
+  "error": "AssertionError('AssertionError()')",
+  "traceback": "Traceback (most recent call last):\n  File \"/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/queue-KGD-spatial-core-comparison-r1.py\", line 19, in <module>\n    result=json.loads(controller.read_text());assert result['passed'],result.get('error')\n                                                     ~~~~~~^^^^^^^^^^\nAssertionError: AssertionError()\n"
+}

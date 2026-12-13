@@ -1,0 +1,57 @@
+{
+  "scope": "Run the KGD physical suite with discrete damage-cone work accounted for.\n\nPreserve original short-run work results, including failures when nodes first\nreach full damage. Damage, domain and storage checks are unchanged. The mass checker uses\nsymbolic continuous-pressure trace cancellation, matching the actual DG input.\nThe work check adds the independently reconstructed endpoint constraint term\nat the original 2e-6 relative tolerance. This is an explicit audit extension;\nit does not label the original six-check suite as passed.\n",
+  "case": "KGD-toughness-continued-profile-t3p51002-r1",
+  "passed": true,
+  "stages": [
+    {
+      "label": "common-damage",
+      "exit_code": 0,
+      "receipt": "validation/evidence/reference-model/KGD-toughness-continued-profile-t3p51002-r1-original-audits-r2-common-damage.json"
+    },
+    {
+      "label": "damage-history",
+      "exit_code": 0,
+      "receipt": "validation/evidence/reference-model/KGD-toughness-continued-profile-t3p51002-r1-original-audits-r2-damage-history.json"
+    },
+    {
+      "label": "mass",
+      "exit_code": 0,
+      "receipt": "validation/evidence/reference-model/KGD-toughness-continued-profile-t3p51002-r1-stable-enrichment-mass-r1.json"
+    },
+    {
+      "label": "admissibility",
+      "exit_code": 0,
+      "receipt": "validation/evidence/reference-model/KGD-toughness-continued-profile-t3p51002-r1-original-audits-r2-admissibility.json"
+    },
+    {
+      "label": "work",
+      "exit_code": 0,
+      "receipt": "validation/evidence/reference-model/KGD-toughness-continued-profile-t3p51002-r1-stable-enrichment-constraint-work-r1.json"
+    },
+    {
+      "label": "matrix-storage",
+      "exit_code": 0,
+      "receipt": "validation/evidence/reference-model/KGD-toughness-continued-profile-t3p51002-r1-original-audits-r2-matrix-storage.json"
+    }
+  ],
+  "original_physical_gates_unchanged": false,
+  "physical_tolerances_unchanged": true,
+  "damage_constraint_work_accounted": true,
+  "continuous_pressure_cancelled_symbolically_on_facets": true,
+  "original_short_run_work": "validation/evidence/reference-model/KGD-toughness-continued-profile-t3p51002-r1-stable-enrichment-work-r1.json",
+  "original_short_run_work_passed": false,
+  "full_KGD_agreement_verified": false,
+  "bindings": {
+    "validation/evidence/reference-model/KGD-enrichment-cancellation-controls-r1.json": "0ad78bf6c1f4bd6fc5793c7e2c17074ce6aeb9ee5a316bad3f95ca49064e6d43",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/audit_kgd_stable_enrichment_mass.py": "f437e15e30bf516f8651497d54a454cc0aa935fc01482e5b6d8e73002b79efcb",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/audit_kgd_with_constraint_work_r3.py": "ed03b3c6b73b926c8500e37647de67191766851efafd42e7a01d77b2713c0432",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/verify_kgd_constraint_work_r2.py": "88fb2cfad147abcf3302093f34eb82598c1fdb9ad7119bff7b7aca135c6c6a76",
+    "validation/evidence/reference-model/KGD-toughness-continued-profile-t3p51002-r1-stable-enrichment-work-r1.json": "4f42ced38b98208db26fd274a6170fee7f5f4f2841eb48a99a5d759e41430e45",
+    "validation/evidence/reference-model/KGD-toughness-continued-profile-t3p51002-r1-original-audits-r2-common-damage.json": "f218685da08dd9d9e1eaf7641714510c0b51a8f81d964751fb5b8d249fb104b0",
+    "validation/evidence/reference-model/KGD-toughness-continued-profile-t3p51002-r1-original-audits-r2-damage-history.json": "a0807c4ce968eae4a1df22f9d0f9d0e4d584641ae38f9ecb0491a5882ed0bc31",
+    "validation/evidence/reference-model/KGD-toughness-continued-profile-t3p51002-r1-stable-enrichment-mass-r1.json": "00131f2553db8008c165b1fe5d4a40244da68a39e00e29dfd063c97e65f5a0a8",
+    "validation/evidence/reference-model/KGD-toughness-continued-profile-t3p51002-r1-original-audits-r2-admissibility.json": "4b15b9b401394b8341509cc9966dbc91a0f3e7b42ce423300bf0efa5a5618a2c",
+    "validation/evidence/reference-model/KGD-toughness-continued-profile-t3p51002-r1-stable-enrichment-constraint-work-r1.json": "52949f2fcea0cfb50dd2ab8585db45e82d88ffb490d6f10b35536831fd5df996",
+    "validation/evidence/reference-model/KGD-toughness-continued-profile-t3p51002-r1-original-audits-r2-matrix-storage.json": "7526e8b4ff0698f15616088965dc23a8f139efffc14ef0b8c59d2b9a5f62c855"
+  }
+}

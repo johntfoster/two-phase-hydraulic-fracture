@@ -1,0 +1,151 @@
+{
+  "case": "physical-compliant-skeleton-water-n24-low-permeability-two-step-r1",
+  "started_unix": 1796681412.607471,
+  "stage": "complete_short_loading_gates_passed",
+  "stages": [
+    {
+      "label": "transfer",
+      "command": [
+        "/home/jfoster/miniconda3/envs/moose/bin/python",
+        "validation/reference_model/verify_prepared_intrinsic_transfer.py",
+        "physical-compliant-skeleton-water-n24-low-permeability-two-step-r1",
+        "--require-exact-boundary",
+        "--require-exact-seed",
+        "--name",
+        "physical-compliant-skeleton-water-n24-low-permeability-two-step-r1-transfer-r1"
+      ],
+      "exit_code": 0,
+      "receipt": "validation/evidence/reference-model/physical-compliant-skeleton-water-n24-low-permeability-two-step-r1-transfer-r1.json"
+    },
+    {
+      "label": "domain",
+      "command": [
+        "/home/jfoster/miniconda3/envs/moose/bin/python",
+        "validation/reference_model/audit_qualified_compliant_domain.py",
+        "physical-compliant-skeleton-water-n24-low-permeability-two-step-r1",
+        "--name",
+        "physical-compliant-skeleton-water-n24-low-permeability-two-step-r1-domain-r1"
+      ],
+      "exit_code": 0,
+      "receipt": "validation/evidence/reference-model/physical-compliant-skeleton-water-n24-low-permeability-two-step-r1-domain-r1.json"
+    },
+    {
+      "label": "mass",
+      "command": [
+        "/home/jfoster/miniconda3/envs/moose/bin/python",
+        "validation/reference_model/audit_batched_compliant_mass_r2.py",
+        "physical-compliant-skeleton-water-n24-low-permeability-two-step-r1",
+        "--name",
+        "physical-compliant-skeleton-water-n24-low-permeability-two-step-r1-mass-r1"
+      ],
+      "exit_code": 0,
+      "receipt": "validation/evidence/reference-model/physical-compliant-skeleton-water-n24-low-permeability-two-step-r1-mass-r1.json"
+    },
+    {
+      "label": "mechanical",
+      "command": [
+        "/home/jfoster/miniconda3/envs/moose/bin/python",
+        "validation/reference_model/audit_scalar_root_batched_mechanical.py",
+        "physical-compliant-skeleton-water-n24-low-permeability-two-step-r1",
+        "--name",
+        "physical-compliant-skeleton-water-n24-low-permeability-two-step-r1-mechanical-r1"
+      ],
+      "exit_code": 1,
+      "receipt": "validation/evidence/reference-model/physical-compliant-skeleton-water-n24-low-permeability-two-step-r1-mechanical-r1.json"
+    },
+    {
+      "label": "damage-ledger",
+      "command": [
+        "/home/jfoster/miniconda3/envs/moose/bin/python",
+        "validation/reference_model/measure_damage_bound_work_r2.py",
+        "physical-compliant-skeleton-water-n24-low-permeability-two-step-r1",
+        "--mechanical",
+        "physical-compliant-skeleton-water-n24-low-permeability-two-step-r1-mechanical-r1",
+        "--states",
+        "1",
+        "2",
+        "--name",
+        "physical-compliant-skeleton-water-n24-low-permeability-two-step-r1-damage-ledger-r1"
+      ],
+      "exit_code": 0,
+      "receipt": "validation/evidence/reference-model/physical-compliant-skeleton-water-n24-low-permeability-two-step-r1-damage-ledger-r1.json"
+    },
+    {
+      "label": "constrained-work",
+      "command": [
+        "/home/jfoster/miniconda3/envs/moose/bin/python",
+        "validation/reference_model/audit_constrained_mechanical_work.py",
+        "physical-compliant-skeleton-water-n24-low-permeability-two-step-r1",
+        "--raw-mechanical",
+        "physical-compliant-skeleton-water-n24-low-permeability-two-step-r1-mechanical-r1",
+        "--nodal-ledger",
+        "physical-compliant-skeleton-water-n24-low-permeability-two-step-r1-damage-ledger-r1",
+        "--domain-gate",
+        "physical-compliant-skeleton-water-n24-low-permeability-two-step-r1-domain-r1",
+        "--name",
+        "physical-compliant-skeleton-water-n24-low-permeability-two-step-r1-constrained-work-r1"
+      ],
+      "exit_code": 0,
+      "receipt": "validation/evidence/reference-model/physical-compliant-skeleton-water-n24-low-permeability-two-step-r1-constrained-work-r1.json"
+    },
+    {
+      "label": "fluid-work",
+      "command": [
+        "/home/jfoster/miniconda3/envs/moose/bin/python",
+        "validation/reference_model/audit_cached_scalar_root_fluid_work.py",
+        "physical-compliant-skeleton-water-n24-low-permeability-two-step-r1",
+        "--mechanical",
+        "physical-compliant-skeleton-water-n24-low-permeability-two-step-r1-constrained-work-r1",
+        "--name",
+        "physical-compliant-skeleton-water-n24-low-permeability-two-step-r1-fluid-work-r1"
+      ],
+      "exit_code": 0,
+      "receipt": "validation/evidence/reference-model/physical-compliant-skeleton-water-n24-low-permeability-two-step-r1-fluid-work-r1.json"
+    },
+    {
+      "label": "fluid-constraint-work",
+      "command": [
+        "/home/jfoster/miniconda3/envs/moose/bin/python",
+        "validation/reference_model/audit_fluid_damage_constraint_work.py",
+        "physical-compliant-skeleton-water-n24-low-permeability-two-step-r1",
+        "--fluid",
+        "physical-compliant-skeleton-water-n24-low-permeability-two-step-r1-fluid-work-r1",
+        "--mechanical",
+        "physical-compliant-skeleton-water-n24-low-permeability-two-step-r1-constrained-work-r1",
+        "--name",
+        "physical-compliant-skeleton-water-n24-low-permeability-two-step-r1-fluid-constraint-work-r1"
+      ],
+      "exit_code": 0,
+      "receipt": "validation/evidence/reference-model/physical-compliant-skeleton-water-n24-low-permeability-two-step-r1-fluid-constraint-work-r1.json"
+    }
+  ],
+  "verified_live_source_handles": [
+    {
+      "pid": 2535030,
+      "birth_ticks": 13369694,
+      "entrypoint": ".agent-runtime/run-compliant-skeleton-low-permeability-two-step-r1.py",
+      "entrypoint_sha256": "33a45419b71595967f15d8cbce7a531fc09aec5b21f33f782247b429ee0429ef",
+      "started_unix": 1796681412.2528806
+    },
+    {
+      "pid": 2549503,
+      "birth_ticks": 13377911,
+      "rank": 0,
+      "cpu": 10,
+      "limits": "Limit                     Soft Limit           Hard Limit           Units     \nMax cpu time              unlimited            unlimited            seconds   \nMax file size             unlimited            unlimited            bytes     \nMax data size             unlimited            unlimited            bytes     \nMax stack size            8388608              unlimited            bytes     \nMax core file size        0                    unlimited            bytes     \nMax resident set          unlimited            unlimited            bytes     \nMax processes             254756               254756               processes \nMax open files            1048576              1048576              files     \nMax locked memory         8414863360           8414863360           bytes     \nMax address space         4294967296           4294967296           bytes     \nMax file locks            unlimited            unlimited            locks     \nMax pending signals       254756               254756               signals   \nMax msgqueue size         819200               819200               bytes     \nMax nice priority         0                    0                    \nMax realtime priority     0                    0                    \nMax realtime timeout      unlimited            unlimited            us        \n"
+    },
+    {
+      "pid": 2535059,
+      "birth_ticks": 13369724
+    },
+    {
+      "pid": 2549473,
+      "birth_ticks": 13377893
+    }
+  ],
+  "source_receipt_present_but_incomplete": false,
+  "observed_unix": 1796681889.3846257,
+  "passed": true,
+  "propagation_verified": false,
+  "physical_opening_resolution_verified": false
+}

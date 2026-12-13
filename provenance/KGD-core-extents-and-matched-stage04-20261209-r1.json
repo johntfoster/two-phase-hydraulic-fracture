@@ -1,0 +1,162 @@
+{
+  "recorded_utc": "2026-12-09T19:54:47.790100+00:00",
+  "scope": "Extend same-spacing core-extent and different-spacing matched-history diagnostics without a new solver run.",
+  "coarse_extent": {
+    "case": "KGD-target25-core40-h0p5-sequence-step36-r1",
+    "volume": 0.40017625,
+    "compared_states": 37,
+    "damage_contour_half_length": 24.054125582424305,
+    "contour_is_not_physical_surface": true,
+    "endpoint_metrics": {
+      "displacement": {
+        "absolute_reference_core_L2_difference": 5.1857851351251697e-11,
+        "fine_reference_core_L2_norm": 0.0004308673541348398,
+        "relative_L2_difference": 1.2035688212066955e-07,
+        "maximum_sampled_absolute_difference": 2.2725786289204953e-11
+      },
+      "displacement_increment": {
+        "absolute_reference_core_L2_difference": 5.185784404061121e-11,
+        "fine_reference_core_L2_norm": 0.00043086674094415647,
+        "relative_L2_difference": 1.203570364400263e-07,
+        "maximum_sampled_absolute_difference": 2.2725782542142953e-11
+      },
+      "pressure": {
+        "absolute_reference_core_L2_difference": 1.430807073590369e-13,
+        "fine_reference_core_L2_norm": 1.642988326887773e-05,
+        "relative_L2_difference": 8.708565059014583e-09,
+        "maximum_sampled_absolute_difference": 1.1448624158272975e-14
+      },
+      "relative_volume_flux": {
+        "absolute_reference_core_L2_difference": 2.13482043558409e-15,
+        "fine_reference_core_L2_norm": 1.1209192618101211e-08,
+        "relative_L2_difference": 1.9045264974184373e-07,
+        "maximum_sampled_absolute_difference": 2.2249008963065408e-15
+      },
+      "damage": {
+        "absolute_reference_core_L2_difference": 5.286544158886425e-06,
+        "fine_reference_core_L2_norm": 5.6512634341360295,
+        "relative_L2_difference": 9.354623475793845e-07,
+        "maximum_sampled_absolute_difference": 3.7877996211046507e-06
+      }
+    },
+    "complete_inherited_prefix": {
+      "variables": 47,
+      "time_dependent_variables": 13,
+      "static_variables": 34,
+      "prefix_frames": 32,
+      "complete_frames": 37
+    },
+    "target25_extent_verified": false
+  },
+  "fine_extent": {
+    "cases": [
+      "KGD-fine-controller-accepted-prefix-closure-r1",
+      "KGD-fine-core40-matched-step04-r2"
+    ],
+    "compared_history_frame_counts": [
+      11,
+      5
+    ],
+    "compared_states": 5,
+    "normalized_end": 0.03502,
+    "spacing": 0.2,
+    "core_widths": [
+      120,
+      40
+    ],
+    "bulk_cells": [
+      26880,
+      9280
+    ],
+    "maximum_relative_L2_over_compared_states": {
+      "displacement_increment": 1.0966378283245387e-08,
+      "pressure": 9.192867978808805e-11,
+      "relative_volume_flux": 7.930653519882703e-07,
+      "damage": 1.4518424822674616e-09
+    },
+    "later_extent_verified": false
+  },
+  "matched_mesh": {
+    "cases": [
+      "KGD-spatial-core40-h0p5-matched-step04-r1",
+      "KGD-fine-core40-matched-step04-r2"
+    ],
+    "normalized_end": 0.03502,
+    "identical_complete_time_histories": true,
+    "compared_states": 5,
+    "endpoint_metrics": {
+      "displacement": {
+        "absolute_reference_core_L2_difference": 6.956252105769809e-06,
+        "fine_reference_core_L2_norm": 7.39740043972906e-05,
+        "relative_L2_difference": 0.09403644107746303,
+        "maximum_sampled_absolute_difference": 8.239095871561128e-06
+      },
+      "displacement_increment": {
+        "absolute_reference_core_L2_difference": 6.956028187473954e-06,
+        "fine_reference_core_L2_norm": 7.397264978790418e-05,
+        "relative_L2_difference": 0.0940351360593194,
+        "maximum_sampled_absolute_difference": 8.238894813608292e-06
+      },
+      "pressure": {
+        "absolute_reference_core_L2_difference": 2.101114671693152e-06,
+        "fine_reference_core_L2_norm": 2.832027849123116e-05,
+        "relative_L2_difference": 0.07419117267309792,
+        "maximum_sampled_absolute_difference": 1.6610847136532606e-07
+      },
+      "relative_volume_flux": {
+        "absolute_reference_core_L2_difference": 3.6774789166506098e-09,
+        "fine_reference_core_L2_norm": 5.5391116165406104e-09,
+        "relative_L2_difference": 0.6639113221096883,
+        "maximum_sampled_absolute_difference": 1.8767640910634174e-08
+      },
+      "damage": {
+        "absolute_reference_core_L2_difference": 0.16166731344721877,
+        "fine_reference_core_L2_norm": 2.3955116157497813,
+        "relative_L2_difference": 0.0674875932073566,
+        "maximum_sampled_absolute_difference": 0.07379651015597044
+      }
+    },
+    "fraction_squared_flux_error_X0_to1": 0.9075082334356106
+  },
+  "all_comparison_histories_all_six_physical_checks_passed": true,
+  "spatial_or_temporal_convergence_verified": false,
+  "full_KGD_profile_recovery_verified": false,
+  "physical_opening_gate_verified": false,
+  "production_meshes_changed": false,
+  "bindings": {
+    "validation/evidence/reference-model/KGD-target25-core40-h0p5-sequence-step36-r1-core120-vs40-all-saved-stages-r1.json": "91d2c946d84fed04ea21d99e4b1d4a04cc1b4cba2ec86b5ec2133e98c35a9228",
+    "validation/evidence/reference-model/KGD-spatial-core40-h0p5-matched-step04-r1-h0p5-vs0p2-matched-history-r1.json": "ef71a725f7763528787043716894983bf1598bd302268a00b9e4dcc1f2485124",
+    "validation/evidence/reference-model/KGD-fine-h0p2-core120-vs40-through0p03502-r1.json": "81d91f98f535bf4058e515ffa00a24269572d568182519dfa7a8d20e5f41358c",
+    "validation/evidence/reference-model/KGD-spatial-matched-step04-flux-localization-r1.json": "5289c8b59be513be0b8c3ddcb1cbf7712377b85ff67cc3c158c78ee37977dc47",
+    "validation/evidence/reference-model/KGD-target25-core40-h0p5-sequence-step36-r1-constraint-audits-r3-execution.json": "0a5d77b7cddd58f9171551992e511ab0ad9eb01b04074168a844ab6d503634c0",
+    "validation/evidence/reference-model/KGD-target25-core40-h0p5-sequence-step36-r1-original-audits-r2-common-damage.json": "3b8234220c87daf86d5742e808fb609575268a6c89b3c83c18887fe805909e57",
+    "validation/evidence/reference-model/KGD-target25-core40-h0p5-sequence-step36-r1-original-audits-r2-damage-history.json": "ef37d170d2bc376cd3afac78d5947725db7168d671367ed7085d445939b98e1e",
+    "validation/evidence/reference-model/KGD-target25-core40-h0p5-sequence-step36-r1-stable-enrichment-mass-r1.json": "fc817aedca538575e9915a9e3718d409535cdde494cdde022913ba5c2defe870",
+    "validation/evidence/reference-model/KGD-target25-core40-h0p5-sequence-step36-r1-original-audits-r2-admissibility.json": "588bbd9fb5e0abcdb30d9097694ec11a1d18416640c092e551365e39e6b4a3e5",
+    "validation/evidence/reference-model/KGD-target25-core40-h0p5-sequence-step36-r1-stable-enrichment-constraint-work-r1.json": "c8ff432e63742c40c8b8fb17ecc877e3f98d44abe9a7d484edabab0dafb7d2d1",
+    "validation/evidence/reference-model/KGD-target25-core40-h0p5-sequence-step36-r1-original-audits-r2-matrix-storage.json": "5eae4e8c0d1876d1d476494d24cfcf35ab8de33a65f6c4d23925d221d0f21036",
+    "validation/evidence/reference-model/KGD-spatial-core40-h0p5-matched-step04-r1-constraint-audits-r3-execution.json": "65fcd8560a1cb2170640537b1e9369fbd75d27cf4208e00f84cac2d411b8a144",
+    "validation/evidence/reference-model/KGD-spatial-core40-h0p5-matched-step04-r1-original-audits-r2-common-damage.json": "ee9fc549ee75efd4c95e122fa250dbcce72ac5f7f3c9be9782f50dd85db86278",
+    "validation/evidence/reference-model/KGD-spatial-core40-h0p5-matched-step04-r1-original-audits-r2-damage-history.json": "431bbcbb08500e4d807df1a96c6eb84944fc7a6b24573e76503f752ba12f1b55",
+    "validation/evidence/reference-model/KGD-spatial-core40-h0p5-matched-step04-r1-stable-enrichment-mass-r1.json": "61a4ba8e79add1db57582c96ff748602216e07da1614e0957a6ceb7f9dc915d7",
+    "validation/evidence/reference-model/KGD-spatial-core40-h0p5-matched-step04-r1-original-audits-r2-admissibility.json": "f44c581731d976677e6775a4a2a101afad8af94fe0b13173f7b7bc49b5253f3d",
+    "validation/evidence/reference-model/KGD-spatial-core40-h0p5-matched-step04-r1-stable-enrichment-constraint-work-r1.json": "b3c1eb2844a7d2b9d0e3324849c0097fc70deecfadc42cc8812b3fb5fb93b297",
+    "validation/evidence/reference-model/KGD-spatial-core40-h0p5-matched-step04-r1-original-audits-r2-matrix-storage.json": "f5bddf97f1e051c9fd3174e1c833fcc9b09e764b4fdf6051d5015c296c2cad8b",
+    "validation/evidence/reference-model/KGD-fine-core40-matched-step04-r2-constraint-audits-r3-execution.json": "66df8e20d268ba68b803b29bc69c2eaba09fea5fcd9474e8b4dec568727f8813",
+    "validation/evidence/reference-model/KGD-fine-core40-matched-step04-r2-original-audits-r2-common-damage.json": "0bed29d783825ea7d6511d98a9eb3b9782d667eaa48de0c10058ffe52a8d0715",
+    "validation/evidence/reference-model/KGD-fine-core40-matched-step04-r2-original-audits-r2-damage-history.json": "a5a938d7f1ebf83250ccbfc1fdfea42e57b3658a1f9bb796bb15f483b4e98254",
+    "validation/evidence/reference-model/KGD-fine-core40-matched-step04-r2-stable-enrichment-mass-r1.json": "f3542d791ed1335758c06797f7018b7d1d7463d18ddf97174c7e689d01daa1d4",
+    "validation/evidence/reference-model/KGD-fine-core40-matched-step04-r2-original-audits-r2-admissibility.json": "c53b2e3529580344b995729b934572337fe0e7062ab120640571935723171f0b",
+    "validation/evidence/reference-model/KGD-fine-core40-matched-step04-r2-stable-enrichment-constraint-work-r1.json": "797cfd50fcce5c64b81c98b877983b3e96f94d4588ac7c37d1f3e49d7de4b223",
+    "validation/evidence/reference-model/KGD-fine-core40-matched-step04-r2-original-audits-r2-matrix-storage.json": "cc57c069b59e4f04cab3211bd0ea56398eeeddd108fa8a128ffc6d95077dfbb5",
+    "validation/evidence/reference-model/KGD-fine-controller-accepted-prefix-closure-r1-constraint-audits-r3-execution.json": "1b61a091fcc65d39e560a3dc4ae406c8bbc59adab25439c873da578e2bafefe9",
+    "validation/evidence/reference-model/KGD-fine-controller-accepted-prefix-closure-r1-original-audits-r2-common-damage.json": "766d562f260719878d5eefce4b1d43b5adbe3a1cb34139ba32360960d780e9fd",
+    "validation/evidence/reference-model/KGD-fine-controller-accepted-prefix-closure-r1-original-audits-r2-damage-history.json": "cc4e3c24cbb80ed0c9d07933ad0d0a7b4067ad4e59efbce71caf9eec25e2f3b5",
+    "validation/evidence/reference-model/KGD-fine-controller-accepted-prefix-closure-r1-stable-enrichment-mass-r1.json": "49dfeaa7eb8ea766783912a52c31fea3f319f84d9734ead2b78b8004cd85af79",
+    "validation/evidence/reference-model/KGD-fine-controller-accepted-prefix-closure-r1-original-audits-r2-admissibility.json": "6a822439c89f64658c88bba5cf385bebb8b0a225a107dd575ae10a5f80a7663e",
+    "validation/evidence/reference-model/KGD-fine-controller-accepted-prefix-closure-r1-stable-enrichment-constraint-work-r1.json": "cc08408a997915a6f3377e3c7da682b8787f8516c989ef681923e17b1ad80e03",
+    "validation/evidence/reference-model/KGD-fine-controller-accepted-prefix-closure-r1-original-audits-r2-matrix-storage.json": "c5034bf49a765e38db8a391fa899d8afc78daf3d98ccaedbd370531e0e1b854f",
+    ".archive/KGD-core-extents-and-matched-stage04-20261209-r1/verification-matrix-current.md": "ff33135b1d5d979fc3ce5649f5d142628847c7798ec9aa5ce3e13956c8a3069d",
+    "validation/reference_model/wilson_landis/extract_graded_circular_kgd_profiles.py": "1c3b01324f6c0a21da7f1ccf1c6afd281786b55f384d9ef03d42a73234164ec0"
+  }
+}

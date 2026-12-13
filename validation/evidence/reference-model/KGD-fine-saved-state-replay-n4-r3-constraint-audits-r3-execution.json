@@ -1,0 +1,60 @@
+{
+  "scope": "Run the original six physical checks on an explicitly qualified known-step replay.\n\nPreserve original short-run work results, including failures when nodes first\nreach full damage. Damage, domain and storage checks are unchanged. The mass checker uses\nsymbolic continuous-pressure trace cancellation, matching the actual DG input.\nThe work check adds the independently reconstructed endpoint constraint term\nat the original 2e-6 relative tolerance. This is an explicit audit extension;\nit does not label the original six-check suite as passed.\n",
+  "metadata_eligibility": "known_accepted_step_replay with exact independent-DOF evidence",
+  "case": "KGD-fine-saved-state-replay-n4-r3",
+  "passed": true,
+  "stages": [
+    {
+      "label": "common-damage",
+      "exit_code": 0,
+      "receipt": "validation/evidence/reference-model/KGD-fine-saved-state-replay-n4-r3-original-audits-r2-common-damage.json"
+    },
+    {
+      "label": "damage-history",
+      "exit_code": 0,
+      "receipt": "validation/evidence/reference-model/KGD-fine-saved-state-replay-n4-r3-original-audits-r2-damage-history.json"
+    },
+    {
+      "label": "mass",
+      "exit_code": 0,
+      "receipt": "validation/evidence/reference-model/KGD-fine-saved-state-replay-n4-r3-replay-initial-source-mass-r1.json"
+    },
+    {
+      "label": "admissibility",
+      "exit_code": 0,
+      "receipt": "validation/evidence/reference-model/KGD-fine-saved-state-replay-n4-r3-original-audits-r2-admissibility.json"
+    },
+    {
+      "label": "work",
+      "exit_code": 0,
+      "receipt": "validation/evidence/reference-model/KGD-fine-saved-state-replay-n4-r3-stable-enrichment-constraint-work-r1.json"
+    },
+    {
+      "label": "matrix-storage",
+      "exit_code": 0,
+      "receipt": "validation/evidence/reference-model/KGD-fine-saved-state-replay-n4-r3-original-audits-r2-matrix-storage.json"
+    }
+  ],
+  "original_physical_gates_unchanged": false,
+  "physical_tolerances_unchanged": true,
+  "damage_constraint_work_accounted": true,
+  "continuous_pressure_cancelled_symbolically_on_facets": true,
+  "original_short_run_work": "validation/evidence/reference-model/KGD-fine-saved-state-replay-n4-r3-replay-initial-source-work-r1.json",
+  "original_short_run_work_passed": false,
+  "full_KGD_agreement_verified": false,
+  "bindings": {
+    "validation/evidence/reference-model/KGD-enrichment-cancellation-controls-r1.json": "0ad78bf6c1f4bd6fc5793c7e2c17074ce6aeb9ee5a316bad3f95ca49064e6d43",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/audit_kgd_replay_enrichment_mass_r2.py": "4fb551489cea2a6fca0ca7843846b128e34ead04d038142fd6c144c6f1ca4d1a",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/audit_kgd_replay_with_constraint_work_r2.py": "7ae830812a657b00742921df58a27b2c9878dcb4a2cc8bc9957cd4d7821d56b1",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/verify_kgd_constraint_work_r2.py": "88fb2cfad147abcf3302093f34eb82598c1fdb9ad7119bff7b7aca135c6c6a76",
+    "validation/evidence/reference-model/KGD-fine-saved-state-replay-n4-r3-replay-initial-source-work-r1.json": "9c4fd89a70020678f81c7a44b05308378e90beac5407beb1bc21f28e26b6d8e7",
+    "validation/evidence/reference-model/KGD-fine-saved-state-replay-n4-r3-original-audits-r2-common-damage.json": "c00c4490c46cc5e7ce1c5147868e4eb0378867a3aa884b4dba9e5762bb2c3e70",
+    "validation/evidence/reference-model/KGD-fine-saved-state-replay-n4-r3-original-audits-r2-damage-history.json": "63e8cd0e28a87e284f19efcd089f8fdc3ccc74f7b84f36bd270e4dd389a6d81b",
+    "validation/evidence/reference-model/KGD-fine-saved-state-replay-n4-r3-replay-initial-source-mass-r1.json": "833b9bd5f7126e75cccca7d79a1bdb1c77abdec831e3e91cf889da880626526e",
+    "validation/evidence/reference-model/KGD-fine-saved-state-replay-n4-r3-original-audits-r2-admissibility.json": "2b9aedf675d8cf27d450ab6142079c8f7dce69a0092f55c4257686ecedefa747",
+    "validation/evidence/reference-model/KGD-fine-saved-state-replay-n4-r3-stable-enrichment-constraint-work-r1.json": "a552759f08231fe681ada94ea77a60ce911e93073ee7546beec069ef1a1b0f15",
+    "validation/evidence/reference-model/KGD-fine-saved-state-replay-n4-r3-original-audits-r2-matrix-storage.json": "3f54c0dff5243216f542a60506ba70592a7151038865749b2936305ab2141385",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/kgd_replay_metadata_r2.py": "4a7a6cb73e0647bfe8f89c7ddf43a37ab5f36de509938c0b0d74fd773fc042af",
+    "validation/evidence/reference-model/KGD-fine-saved-state-replay-n4-r3-independent-field-assessment-r1.json": "c5567c44a9831a608cdb88f82ce265037719da91a04c1fe40a6253cc3778fe0c"
+  }
+}

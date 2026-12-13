@@ -1,0 +1,106 @@
+{
+  "recorded_utc": "2026-12-08T18:36:44.916342+00:00",
+  "goal_status": "active",
+  "previous_goal_turn_classification": "progress: qualified startup evidence recorded; solver-cost control prepared and queued",
+  "this_goal_turn_classification": "progress: actual accepted-step controller diagnosis proves seven consecutive work-based halvings after successful viscosity solves",
+  "diagnostic": "validation/evidence/reference-model/KGD-viscosity-successful-step-cutback-diagnosis-r1.json",
+  "successful_solve_Newton_counts": [
+    20,
+    19,
+    21,
+    21,
+    18,
+    16,
+    15
+  ],
+  "successful_cutback_interval_ratio": 0.5,
+  "seven_pair_solve_failures": false,
+  "time_accuracy_requirement_established": false,
+  "production_inputs_or_solver_changed": false,
+  "workers": [
+    {
+      "pid": 1113144,
+      "birth_ticks": 20642101,
+      "state": "R",
+      "cpu_ticks": 86363,
+      "affinity": [
+        0
+      ]
+    },
+    {
+      "pid": 1090724,
+      "birth_ticks": 20629054,
+      "state": "R",
+      "cpu_ticks": 97864,
+      "affinity": [
+        4
+      ]
+    },
+    {
+      "pid": 1189544,
+      "birth_ticks": 20698419,
+      "state": "S",
+      "cpu_ticks": 17,
+      "affinity": [
+        4
+      ]
+    },
+    {
+      "pid": 257779,
+      "birth_ticks": 20088479,
+      "state": "R",
+      "cpu_ticks": 637504,
+      "affinity": [
+        1
+      ]
+    },
+    {
+      "pid": 1961700,
+      "birth_ticks": 16994351,
+      "state": "R",
+      "cpu_ticks": 3529540,
+      "affinity": [
+        6
+      ]
+    }
+  ],
+  "queues": [
+    {
+      "name": "KGD-time-qualified-adaptive-forward-r2",
+      "stage": "adaptive_prefix",
+      "frozen_state": ".agent-runtime/KGD-successful-cutback-diagnosis-checkpoint-20261208-r1/KGD-time-qualified-adaptive-forward-r2-state.json"
+    },
+    {
+      "name": "KGD-porosity-path-startup-r1",
+      "stage": "fresh_coupled_startup",
+      "frozen_state": ".agent-runtime/KGD-successful-cutback-diagnosis-checkpoint-20261208-r1/KGD-porosity-path-startup-r1-state.json"
+    },
+    {
+      "name": "KGD-startup-jacobian-lag2-r1",
+      "stage": "waiting_for_cpu4_resource_release",
+      "frozen_state": ".agent-runtime/KGD-successful-cutback-diagnosis-checkpoint-20261208-r1/KGD-startup-jacobian-lag2-r1-state.json"
+    }
+  ],
+  "next": "Collect short coupled histories and unchanged original physical gates; execute queued Jacobian control after CPU4 resource release. Separate future controller and timestep-accuracy qualification.",
+  "full_KGD_agreement_verified": false,
+  "item9": {
+    "verified_physical_opening_range": null,
+    "near_tip_resolution_limit": null,
+    "approximately8_finer_gate": "outstanding"
+  },
+  "item10": {
+    "physical_mineral_Ks_Pa": 30000000000.0,
+    "matched_WL_beta_s": 0
+  },
+  "canonical_manuscript_manifest": "validation/evidence/reference-model/joint-undrained-limit-r1-manuscript.json",
+  "user_core_flood_scope_untouched": true,
+  "full_goal_completed": false,
+  "bindings": {
+    "validation/evidence/reference-model/KGD-viscosity-successful-step-cutback-diagnosis-r1.json": "ee38013c7f8c6e276e3022f077a6d8f7bc24e6282ba2dc7cefb135f9e91ffd1d",
+    "agent_workflows/kgd-iteration-count-cutbacks.md": "bc1410e882336669c0ed89635c5ec186f078f6ca3dac76b900d396fc9a407adc",
+    ".agent-runtime/KGD-successful-cutback-diagnosis-checkpoint-20261208-r1/KGD-time-qualified-adaptive-forward-r2-state.json": "976f3e46ca0a41bcd4233bdf638403bf97f37c9fcb67f515ef2e7fd704be927c",
+    ".agent-runtime/KGD-successful-cutback-diagnosis-checkpoint-20261208-r1/KGD-porosity-path-startup-r1-state.json": "fe12dcd1c3dd533edcf1a48605450a406e60086e5fc7340bb6f1d2e291788a8e",
+    ".agent-runtime/KGD-successful-cutback-diagnosis-checkpoint-20261208-r1/KGD-startup-jacobian-lag2-r1-state.json": "df95fcf40893b67d473cb5843a719309a62916330ff3ff8ac388172ae4305605",
+    ".agent-runtime/KGD-successful-cutback-diagnosis-checkpoint-20261208-r1/goal-checkpoint-before.json": "2c366d6cb2c87e312e24e5418ffc76cb45272e767fd2702181c095bf1291a587"
+  }
+}

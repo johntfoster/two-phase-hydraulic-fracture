@@ -1,0 +1,27 @@
+{
+  "diagnostic_completed": true,
+  "scope": "Compare far-intact water inventory with the finite law's Biot linearization.\n\nThis diagnostic uses solved frozen fields. It does not assert that a prefix\nreproduces KGD or that matrix storage is the sole cause of a discrepancy.\n",
+  "capture": "validation/evidence/reference-model/KGD-priority-viscosity-diagnostic-states-r1.json",
+  "regime": "viscosity",
+  "reference_storage": 0.014255999999999838,
+  "intact_B": 0.009999999999999898,
+  "equation": "Delta m_w/rho_w0 = B div_X(Delta u) + c Delta p + higher-order terms, in far-intact cells",
+  "selected_cells": 6695,
+  "selected_reference_area": 18280.286494613105,
+  "maximum_corner_damage": 1e-06,
+  "solved_inventory_increment": -8.282148802177161e-11,
+  "linear_pressure_increment": -2.9065491444587507e-08,
+  "linear_strain_increment": 2.898276535156734e-08,
+  "linear_prediction_increment": -8.27260930201767e-11,
+  "integrated_difference": -9.53950015949136e-14,
+  "sum_absolute_cell_difference_over_absolute_inventory": 0.006502061317480533,
+  "selected_inventory_fraction_of_injection": -7.173868185616439e-07,
+  "KGD_agreement_verified": false,
+  "sole_cause_of_discrepancy_established": false,
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/audit_kgd_matrix_storage.py": "986b9d0ad846e9d467fd771f91752b515abd33e7b6918488627d7d8a05264974",
+    "validation/evidence/reference-model/KGD-priority-viscosity-diagnostic-states-r1.json": "fdc714ce40600d34d012b70c836b4a30a96a2943f9f2cde2a7df2711538cc1b8",
+    "build/reference-model/wilson-landis/KGD-priority-viscosity-diagnostic-states-r1/states.npz": "97637320de689208d5d3d9095b21693eb5f58a38be531d129ca2ef8772046347",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/circular_kgd_fields.py": "119d62f335eec0be4f7ab3dd709559cb5eb7ee26a0bdd961b80c51c824cad520"
+  }
+}

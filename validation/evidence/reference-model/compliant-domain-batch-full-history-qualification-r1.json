@@ -1,0 +1,106 @@
+{
+  "scope": "Compare complete batched domain histories with independent scalar audits.\n\nCover prescribed Aux fields, EG flow, both compliance choices, capillarity,\ngraded geometry and long histories. Keep physical bounds unchanged. Include\nboth signs of pore volume adjacent to the fully damaged admissibility boundary.\n",
+  "passed": true,
+  "history_comparisons": [
+    {
+      "case": "compliant-water-n24-two-step-physical-r1-prepare",
+      "saved_states": 2,
+      "samples_per_entity": {
+        "volume": 18432,
+        "facet": 18432,
+        "corner": 4608
+      },
+      "maximum_absolute_diagnostic_difference": 0.0,
+      "batch_elapsed_seconds": 0.352331669000705
+    },
+    {
+      "case": "enrichment-jump-gas-water-n24-two-step-physical-r1",
+      "saved_states": 3,
+      "samples_per_entity": {
+        "volume": 27648,
+        "facet": 27648,
+        "corner": 6912
+      },
+      "maximum_absolute_diagnostic_difference": 8.881784197001252e-16,
+      "batch_elapsed_seconds": 0.7333184630006144
+    },
+    {
+      "case": "enrichment-jump-water-n24-two-step-zero-r1",
+      "saved_states": 3,
+      "samples_per_entity": {
+        "volume": 27648,
+        "facet": 27648,
+        "corner": 6912
+      },
+      "maximum_absolute_diagnostic_difference": 2.220446049250313e-16,
+      "batch_elapsed_seconds": 0.447752345000481
+    },
+    {
+      "case": "physical-grain-water-n24-native-t10-r1",
+      "saved_states": 181,
+      "samples_per_entity": {
+        "volume": 1668096,
+        "facet": 1668096,
+        "corner": 417024
+      },
+      "maximum_absolute_diagnostic_difference": 1.1102230246251565e-15,
+      "batch_elapsed_seconds": 17.6725787189971
+    },
+    {
+      "case": "physical-grain-gas-water-source-aligned-n96-two-step-r1",
+      "saved_states": 3,
+      "samples_per_entity": {
+        "volume": 552960,
+        "facet": 552960,
+        "corner": 138240
+      },
+      "maximum_absolute_diagnostic_difference": 5.551115123125783e-16,
+      "batch_elapsed_seconds": 7.5992324389990245
+    }
+  ],
+  "near_boundary_checks": [
+    {
+      "beta_s": 0.0,
+      "scalar_pore_volume": [
+        -1.0000000161269895e-08,
+        9.99999993922529e-09
+      ],
+      "batched_pore_volume": [
+        -1.0000000161269895e-08,
+        9.99999993922529e-09
+      ]
+    },
+    {
+      "beta_s": 0.04,
+      "scalar_pore_volume": [
+        -1.0000000161269895e-08,
+        9.99999993922529e-09
+      ],
+      "batched_pore_volume": [
+        -9.99999993922529e-09,
+        1.0000000050247593e-08
+      ]
+    }
+  ],
+  "absolute_diagnostic_comparison_gate": 1e-12,
+  "physical_admissibility_gates_unchanged": true,
+  "original_live_audits_unchanged": true,
+  "polynomial_positivity_certificate": false,
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/verify_batched_compliant_admissibility.py": "b04dac566852fbdab798adbc11a3711722836f80ba8c426e628816aaa2293e13",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/diagnose_compliant_admissibility_batched.py": "2702c0fe2530c976cf35cb30fdc01c36d4743261a0761a1a0dbb5fff69a26d47",
+    "validation/evidence/reference-model/compliant-domain-batch-prepare-control-r1.json": "645dc3d0be43068bdd654614df49e16780499267083080f4707a15f34f2871fb",
+    "validation/evidence/reference-model/compliant-water-n24-two-step-physical-r1-prepare-admissibility-r3.json": "0596d5f0170c0b163413b745dd6e8a1a9605f3a3bd48f6003027044b0fa4b2b6",
+    "validation/evidence/reference-model/compliant-domain-batch-capillary-control-r1.json": "97f9d650a13b27f1eb68a10676fad58ede0e063ff375afb12fa4322887057abf",
+    "validation/evidence/reference-model/enrichment-jump-gas-water-n24-two-step-physical-r1-admissibility-r1.json": "ba1de79fd8e28d72f4b6abe49a3752e5d08ca2c62d33bfef7250aeeb1477b1e9",
+    "validation/evidence/reference-model/compliant-domain-batch-zero-control-r1.json": "f0b5bbb9cdd3d1ede96c5536a66c9415bf52163205285082c9e8e41e93976477",
+    "validation/evidence/reference-model/enrichment-jump-water-n24-two-step-zero-r1-admissibility-r1.json": "c4fd76d7e59780b508567e1617fd2401919d6d3dad2e9e91dd4b690d058558a0",
+    "validation/evidence/reference-model/compliant-domain-batch-water100ms-control-r1.json": "16a488c016813ff07ce87b7648eb3706d55a6b8ce7d1bf1db21955ea8e59a02d",
+    "validation/evidence/reference-model/physical-grain-water-n24-t10-admissibility-r1.json": "fed4e12757d2282b53daae541d67cbeb1dfb8881d2d53e3f8b262326eab875c3",
+    "validation/evidence/reference-model/compliant-domain-batch-fine-capillary-control-r1.json": "53501a69438df41519dbcd98371fcd08303572826f0c7e12b2222295dec8db0f",
+    "validation/evidence/reference-model/physical-grain-gas-water-n96-two-step-admissibility-r1.json": "c375be0c3884b52e5c67ba08e85bcb629af92a6a95c2730dfde80a0a4fc6736f",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/fracture_case_data.py": "0b13341c6bb3e6598637e5cc889ee674bdbc18522ecc9d6cdee8fbf2437b8766",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/damaged_grain_reference.py": "801f602854ce7e51656d179aa31e6a507041de67dc73c48d70b2eef8123512f5",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/damaged_grain_field_reference.py": "aa25527946fc578eea6ad57527803521a32dfd19c3229f3e9dc69aebd104e95f"
+  }
+}

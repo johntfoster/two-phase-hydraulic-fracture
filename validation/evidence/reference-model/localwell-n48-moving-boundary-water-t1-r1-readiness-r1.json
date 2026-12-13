@@ -1,0 +1,20 @@
+{
+  "input_syntax_checked": true,
+  "input_syntax_exit_code": 0,
+  "application_advanced": false,
+  "work_equations": [
+    "eq:ct-momentum-weak",
+    "eq:ct-flow-reference-weak",
+    "eq:ct-damage-weak"
+  ],
+  "admissible_tests": "solid velocity minus three-pin lift; intrinsic phase velocity minus solid velocity plus that lift",
+  "boundary_condition": "Zero relative phase velocity; free exterior aggregate traction with three rigid pins",
+  "work_acceptance": "Retain relative aggregate defect, absolute-sum essential-work bound and damage row power gates 2e-6",
+  "scope": "Readiness only; no physical qualification",
+  "bindings": {
+    "validation/reference_model/prepare_moving_boundary_localwell_flow.py": "fc83fc858579df367d18bac0d52e4c30572c50edc4ac247566d4b61b899b5cf4",
+    "validation/reference_model/moving_boundary_tests.py": "00a2f167db01c301a43f8821e0319478065b7fae2de9714f2a0573bfd6fa4d16",
+    "validation/reference_model/audit_moving_boundary_pressure_gradient_mechanical.py": "fda76292811e8a06b3c8c6011365fcc3d904ddc241f954f04c17d1e46cb510f6",
+    "validation/evidence/reference-model/localwell-n48-moving-boundary-water-t1-r1-input-r1.json": "22261a511e2449fbe4859cde1e8663771ee4c96840e72a0da520974c168bcbdc"
+  }
+}

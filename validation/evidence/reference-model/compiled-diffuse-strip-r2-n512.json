@@ -1,0 +1,75 @@
+{
+  "scope": "Observed MPI execution and exact-input replay of a completed MOOSE case.\n\nRank processes, loaded application libraries, inputs and outputs are recorded.\nA successful replay is an execution control, not propagation convergence.\n",
+  "parameters": {
+    "stage": "fixed_state_diffuse_strip",
+    "parameters_SI": {
+      "permeability": 1e-14,
+      "length": 0.0001,
+      "fraction": 0.2,
+      "viscosity": 0.001,
+      "pressure_gradient_magnitude": 1000000.0,
+      "shape": 1.01,
+      "relative_permeability": 1.0001,
+      "half_width_over_length": 5.0
+    },
+    "cells": 512,
+    "mpi_entrypoint_source": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/verify_compiled_diffuse_strip.py",
+    "pressure_and_saturation_balances_solved": false,
+    "weights_prescribed_at_quadrature": true,
+    "mpi_ranks": 1
+  },
+  "exit_code": 0,
+  "history": [
+    {
+      "time": "0",
+      "drag": "0",
+      "flux": "0",
+      "pressure_power": "0",
+      "shear": "0",
+      "tau_left": "0",
+      "tau_right": "0"
+    },
+    {
+      "time": "1",
+      "drag": "0.034196048343282",
+      "flux": "4.2021537857936e-08",
+      "pressure_power": "0.042021537857936",
+      "shear": "0.0078254895146493",
+      "tau_left": "4.2083396915593e-11",
+      "tau_right": "-4.2083396917865e-11"
+    }
+  ],
+  "input_sha256": "5f0db5b06a877cb99095d8ce0af4b3567a0340a844a2b921ff68013c1790adc3",
+  "library_sha256": "c23032c94e99bd4a5e6e97035f155068b681ff973b3c889793ac2fc3254c1870",
+  "library_unchanged": true,
+  "observed_rank_processes": {
+    "3060763": {
+      "birth_ticks": 55757255,
+      "rank": 0,
+      "libraries": {
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/shifted-elastic-spectrum-cohort-r1/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "c23032c94e99bd4a5e6e97035f155068b681ff973b3c889793ac2fc3254c1870"
+      }
+    }
+  },
+  "all_ranks_library_verified": true,
+  "command": [
+    "mpiexec",
+    "-n",
+    "1",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/shifted-elastic-spectrum-cohort-r1/moose_app/four_phase_fracture-opt",
+    "--n-threads=1",
+    "-i",
+    ".agent-runtime/reference-model/compiled-diffuse-strip-r2/n512.i",
+    "Outputs/file_base=build/reference-model/compiled-diffuse-strip-r2-n512"
+  ],
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/mpi_case_runner.py": "19fb17064d7a7439c5c1cec4bcd59c17c4d58b99b39d60573f80da21ad286d49",
+    ".agent-runtime/reference-model/compiled-diffuse-strip-r2/n512.i": "5f0db5b06a877cb99095d8ce0af4b3567a0340a844a2b921ff68013c1790adc3",
+    ".agent-runtime/reference-model/compiled-diffuse-strip-r2/compiled-diffuse-strip-r2-n512.log": "ce86c86b02e7b4ef0eb0f248c4a3d48e5019be6aa3e39efd2fb3be141a82f454",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/shifted-elastic-spectrum-cohort-r1/moose_app/four_phase_fracture-opt": "d9d8f942ab783815dc51303a6bfed19f27508f4966e891a7750967b6aa9b8164",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/shifted-elastic-spectrum-cohort-r1/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "c23032c94e99bd4a5e6e97035f155068b681ff973b3c889793ac2fc3254c1870",
+    "build/reference-model/compiled-diffuse-strip-r2-n512.e": "b8e4473783bfe6a94087c9d66b95681902b43b32689426e0fedc4a0bf4d6b80a",
+    "build/reference-model/compiled-diffuse-strip-r2-n512.csv": "013b9a412f6f05d8f02d88d1170be1472843982c543e222a37a8f2090aecf59e",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/verify_compiled_diffuse_strip.py": "43827d919dde66ffa0320011f9ae75bb1449a6801521c6b6d997f4147635cd2b"
+  }
+}

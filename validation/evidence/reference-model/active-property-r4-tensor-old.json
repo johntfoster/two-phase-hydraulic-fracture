@@ -1,0 +1,56 @@
+{
+  "scope": "Prescribed-flow old/new active-property comparison; no source-figure agreement or general speedup claim",
+  "parameters": {
+    "lattice_p": 1,
+    "lattice_q": 0,
+    "angle_degrees": 0.0,
+    "opening": 0.01024,
+    "spacing": 0.25,
+    "half_width": 2,
+    "repeat": 4,
+    "length": 1.0,
+    "fully_damaged_band": [
+      -0.125,
+      0.125
+    ],
+    "critical_stretch": 1.0001,
+    "damage_decay_length": 2.0,
+    "nominal_pressure_gradient": -1.0,
+    "mineral_bulk": 100000000000000.0,
+    "displacement": "Q1 step interpolated exactly into continuous Q2; full Q2 physical deformation",
+    "boundary": "Finite reservoirs p=-x, pressure-only fluid traction; closed far walls; no periodic identification",
+    "closure": "Named legacy comparison with corner aperture; sole active finite solid material",
+    "linear_solver": "MUMPS with ICNTL14=400 workspace allowance",
+    "pressure_penalty": 4.0,
+    "printed_trace": true
+  },
+  "exit_code": 0,
+  "history": [
+    {
+      "time": "0",
+      "dissipation": "0",
+      "enrichment_mean": "0",
+      "flow": "0",
+      "pressure_gauge": "0"
+    },
+    {
+      "time": "1",
+      "dissipation": "8.5959975776551e-08",
+      "enrichment_mean": "-3.4694469519536e-18",
+      "flow": "8.9485635869678e-08",
+      "pressure_gauge": "7.3321390438004e-24"
+    }
+  ],
+  "library_sha256": "9e02c91a7ef6b58d54ad990141b363f37bd6f8049a18937ad7f1ce1b39a4e8a1",
+  "library_unchanged_during_run": true,
+  "input_sha256": "c83af781fa8a190444b63ade825f9012d13f580b87df49cb7fa9c9fb76470e70",
+  "mesh_sha256": "f4ca50fef0728e98f16b8f3770a9ea1cbadaef6a3d94331f8f8ad76332d0099d",
+  "actual_loader": {
+    "4052347": {
+      "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/entropy-restart-cohort/moose_app/lib/libfour_phase_fracture-opt.so.0": "9e02c91a7ef6b58d54ad990141b363f37bd6f8049a18937ad7f1ce1b39a4e8a1"
+    }
+  },
+  "wall_seconds": 3.7837085429928266,
+  "child_cpu_seconds": 1.723687,
+  "mean_reference_flow": 8.9485635869678e-08
+}

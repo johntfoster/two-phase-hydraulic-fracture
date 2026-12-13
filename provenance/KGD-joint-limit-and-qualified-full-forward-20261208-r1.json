@@ -1,0 +1,115 @@
+{
+  "recorded_utc": "2026-12-08T16:50:52.151979+00:00",
+  "goal_status": "active",
+  "previous_goal_turn_classification": "verified wait: inspected live worker4160449 and queue135000 for status response",
+  "this_goal_turn_classification": "progress: all six original short physical gates passed; full native KGD continuation started and actual worker/library/CPU verified; compiled joint-family material verification completed",
+  "joint_material_limit": {
+    "analytical_passed": true,
+    "compiled_values_and_forces_passed": true,
+    "compiled_states": 36,
+    "maximum_normalized_defect": 2.205839380085269e-10,
+    "gate": 2e-06,
+    "positive_pore_fractions": true,
+    "constitutive_model_changed": false,
+    "transient_storage_verified": false,
+    "coupled_KGD_verified": false
+  },
+  "pressure_row_control": {
+    "all_six_original_physical_gates_passed": true,
+    "receipt": "validation/evidence/reference-model/KGD-low-storage-pressure-rows-original-audits-r1-execution.json",
+    "full_KGD_verified": false
+  },
+  "preserved_porosity_short": {
+    "case": "KGD-preserved-porosity-pressure-rows-short-r1",
+    "execution_exit_code": 0,
+    "all_ranks_library_verified": true,
+    "all_six_original_physical_gates_passed": true,
+    "receipt": "validation/evidence/reference-model/KGD-preserved-porosity-short-original-audits-r1-execution.json",
+    "full_KGD_agreement_verified": false
+  },
+  "full_forward": {
+    "case": "KGD-preserved-porosity-pressure-rows-full-toughness-r1",
+    "target_comparison_end": 3.5,
+    "source_all_six_original_physical_gates": true,
+    "only_input_change": "end_time",
+    "same_rank_same_library_native_recovery": true,
+    "handle": {
+      "pid": 257765,
+      "birth_ticks": 20088475,
+      "command": [
+        "/home/jfoster/miniconda3/envs/moose/bin/mpiexec",
+        "--bind-to",
+        "none",
+        "-n",
+        "1",
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/damaged-grain-compliance-cohort-r1/moose_app/four_phase_fracture-opt",
+        "--n-threads=1",
+        "-i",
+        ".agent-runtime/reference-model/wilson-landis/KGD-preserved-porosity-pressure-rows-full-toughness-r1/flow.i",
+        "--recover",
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.archive/KGD-preserved-porosity-pressure-rows-full-toughness-r1-native-source/0002",
+        "Outputs/file_base=build/reference-model/wilson-landis/KGD-preserved-porosity-pressure-rows-full-toughness-r1"
+      ]
+    },
+    "actual_workers": [
+      {
+        "pid": 257779,
+        "birth_ticks": 20088479,
+        "state": "R",
+        "cpu_affinity": [
+          1
+        ],
+        "loaded_library_sha256": "f79f04a964e664433c6c673316f7dcf7b783399ac11807743939f6bba34284a5"
+      }
+    ],
+    "launch_manifest": ".agent-runtime/detached-launches/KGD-preserved-porosity-full-forward-r1-launch.json",
+    "full_KGD_agreement_verified": false
+  },
+  "item9": {
+    "physical_opening_range_verified": null,
+    "near_tip_resolution_limit_verified": null,
+    "approximately8_versus_finer_propagating_comparison": "outstanding"
+  },
+  "item10": {
+    "benchmark_beta_s": 0,
+    "physical_mineral_compliance_retained": true,
+    "physical_mineral_Ks_Pa": 30000000000.0,
+    "first_outstanding": "Complete accepted propagating physical-water opening profiles and eight/finer comparison; then capillary gas-water with physical grain compliance and viscosities."
+  },
+  "canonical_manuscript_changed": false,
+  "current_manuscript_manifest": "validation/evidence/reference-model/KGD-matched-storage-diagnosis-r1-manuscript.json",
+  "user_core_flood_scope_untouched": true,
+  "gas_water_fracture_production_deferred": true,
+  "next": "Collect full KGD continuation and original physical gates, then compare complete profiles and pressure/length curves and verify convergence.",
+  "bindings": {
+    "validation/evidence/reference-model/KGD-joint-material-compiled-values-and-forces-r3.json": "3c090d259c9cadae97c7998abee079e10acee70666a29c053fdcae2272dfc58d",
+    "validation/evidence/reference-model/KGD-joint-material-small-opening-constitutive-limit-r1.json": "0624671e65320d8a42753dc383c081be1c555951cbcb77e5bc83559cc69a8d46",
+    "validation/evidence/reference-model/KGD-low-storage-pressure-rows-original-audits-r1-execution.json": "a27773a22b8ba37cfbf5556c387bb5f330a483e7ff16732d183952134d6bea34",
+    "validation/evidence/reference-model/KGD-preserved-porosity-pressure-rows-short-r1.json": "c379b8b887918623437957f5e7b87465fa9f804f72a36a4791ad3a43b309b018",
+    "validation/evidence/reference-model/KGD-preserved-porosity-short-original-audits-r1-execution.json": "3fcf864394d37fd2a07a9238f571066bb681af3bbf786cd88654a26326fb8638",
+    "validation/evidence/reference-model/KGD-preserved-porosity-short-original-audits-r1-common-damage.json": "5f6faaecac40d21816461e5e7c232d7849273dfe15eb7c2b535533a46c3c0b0b",
+    "validation/evidence/reference-model/KGD-preserved-porosity-short-original-audits-r1-damage-history.json": "9c079a72a185bbb98750aaf0a3f0da29918c2fa16ced801b53f58151ad11bfc5",
+    "validation/evidence/reference-model/KGD-preserved-porosity-short-original-audits-r1-mass.json": "4eb5b120fa32c4c5d5c61a9abd0cc0c65094b7974ed6a60d62a8ec919782a1e6",
+    "validation/evidence/reference-model/KGD-preserved-porosity-short-original-audits-r1-admissibility.json": "4bed9859b82227be33c6697e15bf88d2ba922961ae255c89f9defb55a33d4727",
+    "validation/evidence/reference-model/KGD-preserved-porosity-short-original-audits-r1-work.json": "1e5087b2ef77a6e9a8f0babdd91a16d3432ca73dc68726da97e81fbe0c5b0bc0",
+    "validation/evidence/reference-model/KGD-preserved-porosity-short-original-audits-r1-matrix-storage.json": "2c028d958545ca8f6aa9e6187af6c44ea4f6492050b40802bbeb47614b0fc865",
+    "validation/evidence/reference-model/KGD-joint-material-compiled-preflight-dispositions-r1.json": "85f373abdea2ab79936c7dcc042f50362887a9606944b1f0969e732e2cdd1b28",
+    "validation/reference_model/wilson_landis/continue_verified_low_storage_kgd.py": "f85a07b112f56636021b3733cdbe102c34884c2d787bf093e6e637b866e0fec5",
+    "validation/reference_model/wilson_landis/verify_compiled_joint_limit.py": "167a738a60d321d4e83962603aadf79ca5812477a4b1d9cbf1f1fe97466e02e0",
+    "agent_workflows/joint-impermeable-benchmark-limit.md": "4e354de907d9172b56740dd3c97e7e1f871a2c74126c1cbbf5c755f3a2f913a2",
+    "validation/verification-matrix.md": "ae06792fd16cb1486d56e0896d7b8353bcf275125bf1b704e77253830d0b212d",
+    ".agent-runtime/queue-KGD-preserved-porosity-full-forward-r1.py": "016e4266254b2fe99ba64d191b7b2b1c00b0f3979a911111583d8e3f6c44be12",
+    ".agent-runtime/reference-model/wilson-landis/KGD-low-storage-full-continuation-input-check-r1/input-only.json": "111b89a12f0ea96c5edf31718e1af90cbd57731b81da99e2b2761d0d7b96899a",
+    ".agent-runtime/reference-model/wilson-landis/KGD-preserved-porosity-pressure-rows-full-toughness-r1/input-control.json": "181e180c724009aaf120dc709496e55225852505ac50ae159253a0bbf21657f3",
+    ".agent-runtime/reference-model/wilson-landis/KGD-preserved-porosity-pressure-rows-full-toughness-r1/flow.i": "dbbed54db8c632e12c757b21d0ca75a1e22c0d991d673d710598692a01756cf4",
+    ".agent-runtime/KGD-joint-limit-and-qualified-full-forward-20261208-r1/KGD-preserved-porosity-full-forward-r1-state.json": "d38f9ef918d0c7b237721c49de6986f45067b66595f11a3eca2b82cdbf38c66d",
+    ".agent-runtime/KGD-joint-limit-and-qualified-full-forward-20261208-r1/KGD-preserved-porosity-pressure-rows-full-toughness-r1.log": "8706df1d327a9e7568e5eea61823b221e0d08064ae080ddda02b623242fee5ba",
+    ".agent-runtime/KGD-joint-limit-and-qualified-full-forward-20261208-r1/handle.json": "933524419d59c67f866fc8695f664775cfacfc0596a62e548ee8bdc0bda6d1f4",
+    ".archive/KGD-preserved-porosity-pressure-rows-full-toughness-r1-native-source/0002-mesh.cpa.gz/1/header.gz": "2af46d1e78dc69163785c104be5661a20456ec91eb59f15fbe9fb73254d81c0b",
+    ".archive/KGD-preserved-porosity-pressure-rows-full-toughness-r1-native-source/0002-mesh.cpa.gz/1/split-1-0.gz": "9259904a7182108cb194c5943dc109d75faf7e0983bbee8dc825cec408722c7a",
+    ".archive/KGD-preserved-porosity-pressure-rows-full-toughness-r1-native-source/0002-mesh.cpa.gz/meta_data_mesh.rd/data": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    ".archive/KGD-preserved-porosity-pressure-rows-full-toughness-r1-native-source/0002-mesh.cpa.gz/meta_data_mesh.rd/header": "c163a910625e340d8ef23bacac17fe23a6f11c7967e7367f7b1377576475114e",
+    ".archive/KGD-preserved-porosity-pressure-rows-full-toughness-r1-native-source/0002-restart-0.rd/data": "59c0c26b37fa43bff14045ea3a51acef1a492d5d0a82814da9aed2e511a04aec",
+    ".archive/KGD-preserved-porosity-pressure-rows-full-toughness-r1-native-source/0002-restart-0.rd/header": "d0ff59c5d1a8ded5b058325e28fb152b02ac8f598433fb1fc4c23112dd825da6"
+  }
+}

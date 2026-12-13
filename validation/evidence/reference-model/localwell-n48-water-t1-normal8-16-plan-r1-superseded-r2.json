@@ -1,0 +1,48 @@
+{
+  "scope": "Preserve a superseded mesh-only planning process after its verified replacement produced all final chord targets.",
+  "old_handle": {
+    "pid": 3766484,
+    "birth_ticks": 32797178,
+    "command": [
+      "/home/jfoster/miniconda3/envs/moose/bin/python3",
+      "validation/reference_model/plan_loaded_opening_mesh_r2.py",
+      "pressure-work-compliant-skeleton-low-permeability-localwell-n48-t1-r1",
+      "--opening",
+      "localwell-n48-water-t1-deformed-normal-opening-r1",
+      "--gates",
+      "localwell-n48-stationary-ledger-audits-r2-execution",
+      "pressure-work-compliant-skeleton-low-permeability-localwell-n48-t1-r1-mass-r1",
+      "pressure-work-compliant-skeleton-low-permeability-localwell-n48-t1-r1-domain-r1",
+      "pressure-work-compliant-skeleton-low-permeability-localwell-n48-t1-r1-constrained-work-r2",
+      "pressure-work-compliant-skeleton-low-permeability-localwell-n48-t1-r1-fluid-work-r2",
+      "pressure-work-compliant-skeleton-low-permeability-localwell-n48-t1-r1-fluid-constraint-work-r2",
+      "--stations",
+      "4.04392815507142",
+      "4.0193762967800515",
+      "3.9692755704193146",
+      "3.868213434681908",
+      "3.5662790808218396",
+      "--name",
+      "localwell-n48-water-t1-normal8-16-plan-r1"
+    ],
+    "script": "validation/reference_model/plan_loaded_opening_mesh_r2.py",
+    "script_sha256": "4b1eb252dc38ddcf650d28256fb51023a69172cd3eccffe04c3622693ef174b0",
+    "cpu_seconds": 202.24,
+    "affinity": [
+      8
+    ]
+  },
+  "reason": "Repeated geometric calculations avoided by forecast and cache; replacement plan and independent curved/affine controls already pass.",
+  "observed_cpu_seconds": 518.26,
+  "observed_unix": 1796876205.488126,
+  "signal": "SIGTERM",
+  "physical_simulation_interrupted": false,
+  "old_result_not_claimed": true,
+  "replacement_plan": "validation/evidence/reference-model/localwell-n48-water-t1-normal8-16-plan-r2.json",
+  "observed_old_planner_exit_code": 143,
+  "original_record": "validation/evidence/reference-model/localwell-n48-water-t1-normal8-16-plan-r1-superseded.json",
+  "record_correction": "Correct the negated old_result_not_claimed metadata flag; neither record claims an old planner result.",
+  "bindings": {
+    "validation/evidence/reference-model/localwell-n48-water-t1-normal8-16-plan-r1-superseded.json": "6b86263c52de44054b7ce483cde54942c35931239f86f2fcf361e3516d2b7829"
+  }
+}

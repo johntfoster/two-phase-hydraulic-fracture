@@ -1,0 +1,164 @@
+{
+  "scope": "Resolve displacement/damage curvature along an accepted numerical update.\n\nDamage directions are zero on active bounds. Backward one-sided differences\nstay between old and new damage values. This tests a two-dimensional\nprojection at fixed zero pressure, not the complete Hessian or flow stability.\n",
+  "diagnostic_completed": true,
+  "derivative_controls_passed": true,
+  "numerical_damage_stiffness": 1000.0,
+  "damage_direction_reference_L2_squared": 1.7484373447736483e-08,
+  "displacement_direction_reference_L2_squared": 1.5495225319994155e-08,
+  "base_projected_physical_forces": [
+    1.9836594901781852e-17,
+    -1.7484373447749233e-05
+  ],
+  "base_projected_numerical_damage_force": -1.2749539922071729e-17,
+  "relative_compiled_energy_error": 9.992007221626409e-15,
+  "minimum_sampled_trial_J": 0.9950414644098109,
+  "active_damage_direction_zeroed": true,
+  "records": [
+    {
+      "difference_step": 0.0001,
+      "physical_projected_Hessian": [
+        [
+          0.000163596747537273,
+          -0.00013215362676210674
+        ],
+        [
+          -0.00013215362676210674,
+          0.00010824654811085539
+        ]
+      ],
+      "numerical_projected_Hessian": [
+        [
+          0.000163596747537273,
+          -0.00013215362676210674
+        ],
+        [
+          -0.00013215362676210674,
+          0.00012573092155859187
+        ]
+      ],
+      "physical_eigenvalues": [
+        9.013078359192009e-07,
+        0.0002709419878122092
+      ],
+      "numerical_eigenvalues": [
+        1.1160889784005382e-05,
+        0.0002781667793118595
+      ],
+      "cross_derivatives": [
+        -0.0001321536269550265,
+        -0.00013215362656918698
+      ],
+      "relative_cross_asymmetry": 2.3584792018773154e-09,
+      "energy_second_difference_diagonals": [
+        0.00016359656684894475,
+        0.00010824605101156237
+      ],
+      "energy_difference_roundoff_allowance": 3.4913368970560025e-08,
+      "energy_difference_controls_passed": true,
+      "required_damage_mass_stiffness_for_this_projection": 0.0,
+      "required_displacement_mass_stiffness_at_current_damage_stiffness": 0.0
+    },
+    {
+      "difference_step": 5e-05,
+      "physical_projected_Hessian": [
+        [
+          0.000163596748855001,
+          -0.00013215362690670592
+        ],
+        [
+          -0.00013215362690670592,
+          0.00010824654811124502
+        ]
+      ],
+      "numerical_projected_Hessian": [
+        [
+          0.000163596748855001,
+          -0.00013215362690670592
+        ],
+        [
+          -0.00013215362690670592,
+          0.0001257309215589815
+        ]
+      ],
+      "physical_eigenvalues": [
+        9.013082184416109e-07,
+        0.0002709419887478044
+      ],
+      "numerical_eigenvalues": [
+        1.116089020651638e-05,
+        0.0002781667802074661
+      ],
+      "cross_derivatives": [
+        -0.00013215362695511557,
+        -0.00013215362685829626
+      ],
+      "relative_cross_asymmetry": 5.918168233213303e-10,
+      "energy_second_difference_diagonals": [
+        0.00016359413823607838,
+        0.00010826478602510292
+      ],
+      "energy_difference_roundoff_allowance": 1.396534758822401e-07,
+      "energy_difference_controls_passed": true,
+      "required_damage_mass_stiffness_for_this_projection": 0.0,
+      "required_displacement_mass_stiffness_at_current_damage_stiffness": 0.0
+    },
+    {
+      "difference_step": 2e-05,
+      "physical_projected_Hessian": [
+        [
+          0.00016359674922479048,
+          -0.00013215362694750442
+        ],
+        [
+          -0.00013215362694750442,
+          0.00010824654811114337
+        ]
+      ],
+      "numerical_projected_Hessian": [
+        [
+          0.00016359674922479048,
+          -0.00013215362694750442
+        ],
+        [
+          -0.00013215362694750442,
+          0.00012573092155887986
+        ]
+      ],
+      "physical_eigenvalues": [
+        9.013083254449657e-07,
+        0.00027094198901048887
+      ],
+      "numerical_eigenvalues": [
+        1.1160890324745821e-05,
+        0.00027816678045892453
+      ],
+      "cross_derivatives": [
+        -0.00013215362695524497,
+        -0.0001321536269397639
+      ],
+      "relative_cross_asymmetry": 9.462950180116292e-11,
+      "energy_second_difference_diagonals": [
+        0.000163575750167233,
+        0.00010820337681405333
+      ],
+      "energy_difference_roundoff_allowance": 8.728342242640005e-07,
+      "energy_difference_controls_passed": true,
+      "required_damage_mass_stiffness_for_this_projection": 0.0,
+      "required_displacement_mass_stiffness_at_current_damage_stiffness": 0.0
+    }
+  ],
+  "displacement_only_direction_negative": false,
+  "current_numerical_projection_positive": true,
+  "complete_Hessian_certified": false,
+  "physical_initialization_qualified": false,
+  "physical_opening_gate9_qualified": false,
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/check_static_proximal_projected_curvature_r2.py": "0a6af2537cfb9aee790aab22dc2f357424a7e4549f8b944f5d5fd9a46e7f5c30",
+    "validation/reference_model/damaged_grain_field_reference.py": "aa25527946fc578eea6ad57527803521a32dfd19c3229f3e9dc69aebd104e95f",
+    "validation/reference_model/verify_traction_free_preparation_equilibrium_r2.py": "187f581fe08ce0485f2db2993ddefa899cd12d586b5e565cb36075c8e5df7b30",
+    "validation/reference_model/wilson_landis/circular_kgd_fields.py": "119d62f335eec0be4f7ab3dd709559cb5eb7ee26a0bdd961b80c51c824cad520",
+    "validation/evidence/reference-model/moving-water-proximal-live-prefix-snapshot-r1.json": "aabd37c6d494a42541ba73fd0e2d3fda68a38ab9568ebc0324467369978d64e4",
+    ".archive/moving-water-proximal-live-prefix-20261211-r1/validation/evidence/reference-model/moving-water-normal8-proximal-tau1em3-r1-input-r1.json": "a4672ef1562e48af24338bb8c6e8a89e65042c37228428eb536eff8c2ad984d7",
+    ".archive/moving-water-proximal-live-prefix-20261211-r1/build/reference-model/moving-water-normal8-proximal-tau1em3-r1.e": "dca7f7a1e1703016d929819bec6da6ec3f64729d38489d33a75f9682b8017494"
+  }
+}

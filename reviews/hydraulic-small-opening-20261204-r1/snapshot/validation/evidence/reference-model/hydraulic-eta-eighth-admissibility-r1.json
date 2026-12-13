@@ -1,0 +1,107 @@
+{
+  "scope": "Independently sample finite circular KGD states at volume, face and corner points.\n\nThese samples supplement solver-point checks; they do not certify positivity\nat every point of a quadratic cell. No clipping or phase appearance is used.\n",
+  "case": "circular-kgd-hydraulic-eta0p125-two-step-r1",
+  "passed": true,
+  "records": [
+    {
+      "time": 0.0,
+      "minimum_pore_fraction": {
+        "volume": 0.0009999973908207179,
+        "face": 0.0009999799967208966,
+        "corner": 0.0009999800014897794
+      },
+      "minimum_J": 0.9999999770681779,
+      "raw_damage_range": [
+        9.539805005619784e-08,
+        1.0
+      ],
+      "worst": {
+        "element": 0,
+        "kind": "face",
+        "local_coordinates": [
+          -0.7745966692414834,
+          1.0
+        ],
+        "reference_position": [
+          0.056350832689629135,
+          0.5
+        ],
+        "pore_fraction": 0.0009999799967208966,
+        "J": 0.9999999770681779,
+        "damage": 0.7764553962716754,
+        "pressure": 0.0
+      },
+      "passed": true
+    },
+    {
+      "time": 0.00512,
+      "minimum_pore_fraction": {
+        "volume": 0.0009966452945011717,
+        "face": 0.0009946225007769465,
+        "corner": 0.0009931672132938892
+      },
+      "minimum_J": 0.9999931604204477,
+      "raw_damage_range": [
+        9.539879184998559e-08,
+        1.0
+      ],
+      "worst": {
+        "element": 0,
+        "kind": "corner",
+        "local_coordinates": [
+          1.0,
+          -1.0
+        ],
+        "reference_position": [
+          0.5,
+          0.0
+        ],
+        "pore_fraction": 0.0009931672132938892,
+        "J": 0.9999931604204477,
+        "damage": 1.0,
+        "pressure": -3.8851684454535805e-06
+      },
+      "passed": true
+    },
+    {
+      "time": 0.01024,
+      "minimum_pore_fraction": {
+        "volume": 0.0009932161504392525,
+        "face": 0.0009891842296931796,
+        "corner": 0.0009862216228709619
+      },
+      "minimum_J": 0.999986208020923,
+      "raw_damage_range": [
+        9.540055836873967e-08,
+        1.0
+      ],
+      "worst": {
+        "element": 0,
+        "kind": "corner",
+        "local_coordinates": [
+          1.0,
+          -1.0
+        ],
+        "reference_position": [
+          0.5,
+          0.0
+        ],
+        "pore_fraction": 0.0009862216228709619,
+        "J": 0.999986208020923,
+        "damage": 1.0,
+        "pressure": -7.722173339865829e-06
+      },
+      "passed": true
+    }
+  ],
+  "points_per_element_per_state": 25,
+  "raw_fields_used_without_clipping": true,
+  "global_polynomial_positivity_certificate": false,
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/verify_circular_kgd_admissibility.py": "05ca07faff24d330f10883978ed82269bd74700969a5b435cf1863ecf76d4623",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/circular_kgd_fields.py": "8fb9f42a9f2e9be1e1a953d65358431fe63ecbbca5b88a20ec57d5867038fdcc",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/batched_pressure_potential.py": "2baa47fcebd1e163fb37d81a18c929f89560c941bcdca8813921f5b8729d6cde",
+    "validation/evidence/reference-model/circular-kgd-hydraulic-eta0p125-two-step-r1.json": "7326125ddb0cf88a39b68e49868600329631c5d5ad9e1dc5664aa68f35a06313",
+    "build/reference-model/wilson-landis/circular-kgd-hydraulic-eta0p125-two-step-r1.e": "4094d3b3e3f33a13bfe7eb7018c71c89f640dde2340b361bf6bbdaabfb8212a4"
+  }
+}

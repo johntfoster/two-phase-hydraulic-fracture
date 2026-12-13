@@ -1,0 +1,34 @@
+{
+  "scope": "One fine-mesh KGD predictor increment, preserving all original physical equations and audit thresholds",
+  "source": "KGD-fine-iteration80-accepted-through0p10002-r1",
+  "source_suite": "validation/evidence/reference-model/KGD-fine-iteration80-accepted-through0p10002-r1-constraint-audits-r3-execution.json",
+  "native_readback": "validation/evidence/reference-model/KGD-fine-predictor-native-readback-r1.json",
+  "projected_state": "validation/evidence/reference-model/KGD-fine-projected-predictor-state-r2.json",
+  "syntax_log": ".agent-runtime/detached-launches/KGD-fine-predictor-one-step-r1-syntax.log",
+  "prepared_deck": ".agent-runtime/reference-model/wilson-landis/KGD-fine-predictor-one-step-r1-input-r1/flow.i",
+  "normalized_increment": 0.005,
+  "target_normalized_time": 0.10502,
+  "wall_limit_seconds": 1800,
+  "cpus": [
+    2,
+    3
+  ],
+  "stop_on_first_nonlinear_failure": true,
+  "automatic_retry": false,
+  "all_six_physical_gates_required": true,
+  "accepted_fields_clipped": false,
+  "raw_extrapolated_damage_maximum": 1.0920708278831568,
+  "raw_prediction_domain_passed": false,
+  "bounded_Newton_initial_guess_only": true,
+  "projected_independent_damage_dofs": 4,
+  "production_equivalence_or_mesh_convergence_claimed": false,
+  "bindings": {
+    ".agent-runtime/queue-KGD-fine-predictor-one-step-r1.py": "03fada800ead1c199758f9f502ad9f0a06223ace31df84435e47e3f2cbb44280",
+    "validation/reference_model/wilson_landis/continue_kgd_predictor_control_r2.py": "8ca769ff1dee7bd6cab37e3f2fe440c37316fdc6a21eaf62bebc273d22cefdb9",
+    "validation/reference_model/wilson_landis/check_kgd_linear_predictor_state_r2.py": "074865358e983d45dded9caeea382b78a0ca7746509f10600975e81229ee1202",
+    "validation/evidence/reference-model/KGD-fine-iteration80-accepted-through0p10002-r1-constraint-audits-r3-execution.json": "8e1e5755d7b2b3f1d73d48a8b9a35558697ec052535e6ca705bbd69126772416",
+    "validation/evidence/reference-model/KGD-fine-predictor-native-readback-r1.json": "0673542725b8684bcb12f7de9d4650e59a36fef8bc487c841f468aac6a7d043d",
+    "validation/evidence/reference-model/KGD-fine-projected-predictor-state-r2.json": "38b439616de7f7c84728d1ae81e1519020ee9617a1e31d950fd5218865e8068e",
+    ".agent-runtime/reference-model/wilson-landis/KGD-fine-predictor-one-step-r1-input-r1/flow.i": "0f88e67507849a406cd9939009a6727e123834723465ab874303153d66bbe2bf"
+  }
+}

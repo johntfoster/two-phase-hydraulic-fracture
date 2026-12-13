@@ -1,0 +1,37 @@
+{
+  "scope": "One fully implicit KGD increment with a different Newton starting guess",
+  "source": "KGD-main-accepted-through2p03308-r1",
+  "reference": "KGD-main-iteration80-accepted-step-r1",
+  "physical_increment": 1525.87890625,
+  "predictor": "SimplePredictor",
+  "scale": 1.0,
+  "source_fields_and_physical_audits_required": true,
+  "raw_predictor_domain_check_passed": true,
+  "zero_advance_readback_required_before_advance": true,
+  "readback_wall_limit_seconds": 300,
+  "advance_wall_limit_seconds": 1800,
+  "stop_on_first_nonlinear_failure": true,
+  "one_pair_no_automatic_retry": true,
+  "all_six_original_physical_gates_required": true,
+  "field_comparison_gate": 5e-11,
+  "cpus": [
+    8,
+    9,
+    12,
+    13
+  ],
+  "hardware_shared": true,
+  "physics_or_tolerances_changed": false,
+  "production_adoption_verified": false,
+  "bindings": {
+    "validation/reference_model/wilson_landis/replay_predictor_kgd_native_r1.py": "e02f818e9167cfd3c753529f487531aeb62e374f3b8cb20c7b0ca98fb0ee4d3e",
+    "validation/reference_model/wilson_landis/continue_kgd_predictor_control_r1.py": "5fa12fd8bcd84468ed169b2be4a300c03b0ea3397412f664bd0d86eac1566258",
+    "validation/reference_model/wilson_landis/compare_kgd_predictor_solution_r1.py": "42ad428a392b81387fb2640235b0ea91ba5e1d22a50d192c60f1c7ee941303dd",
+    "validation/reference_model/wilson_landis/check_kgd_linear_predictor_state_r1.py": "0faa7182821cf61cddbf3b7bdefac966f75fec98377a631835802f03acc045c7",
+    "validation/evidence/reference-model/KGD-main-linear-predictor-state-r1.json": "fb8571e18a511a337904f154fa3662616b35bb479f7a591c891281b2192814c5",
+    "validation/evidence/reference-model/KGD-main-accepted-through2p03308-r1-constraint-audits-r3-execution.json": "b8e1cd55841323a1ceffd5a313938b94cd9b42e20a4b1648ef399ba0b2cf0704",
+    "validation/evidence/reference-model/KGD-main-iteration80-accepted-step-r1-constraint-audits-r3-execution.json": "52ecba04a20c1332452ec14abcdbf1abeb8a690105e39767d9346a9ec7ea3c51",
+    ".agent-runtime/moose/framework/src/predictors/SimplePredictor.C": "a69a2a86549e1efcfd4317c0cd7fcb4baf0544205d5035dc1e327263498bb8bf",
+    ".agent-runtime/moose/framework/src/predictors/Predictor.C": "db7ddfd64b120427dc61c7c391b7bca2daff0483c924af9960f5725e8e63db8c"
+  }
+}

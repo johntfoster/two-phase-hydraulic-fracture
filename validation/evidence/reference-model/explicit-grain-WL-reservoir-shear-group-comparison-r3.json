@@ -1,0 +1,86 @@
+{
+  "scope": "Measure paired flow-coefficient sensitivity without fitting source curves.",
+  "cases": [
+    "explicit-grain-WL-reservoir-n400-t80-r1",
+    "explicit-grain-WL-reservoir-shear-kappa1em4-r2"
+  ],
+  "matched_times": true,
+  "identical_initial_profile": true,
+  "changed_parameter_keys": [
+    "fixed_Darcy_ratio",
+    "flow_group_scope",
+    "mpi_entrypoint_sha256",
+    "mpi_entrypoint_source",
+    "name",
+    "permeability",
+    "permeability_over_ell0_squared",
+    "preceding_permeability_entrypoint",
+    "viscosity"
+  ],
+  "maximum_normalized_coefficient_effect": {
+    "settlement": 0.0014267639030128842,
+    "pressure": 1.2707717199633706e-06
+  },
+  "source_scores": [
+    {
+      "quantity": "settlement",
+      "runs": [
+        {
+          "maximum_absolute_source_difference": 0.00571189907537184,
+          "points": 401,
+          "points_inside_half_stroke": 149,
+          "maximum_difference_over_local_half_stroke": 1.6681887088813092
+        },
+        {
+          "maximum_absolute_source_difference": 0.005712720264096638,
+          "points": 401,
+          "points_inside_half_stroke": 149,
+          "maximum_difference_over_local_half_stroke": 1.670001135275928
+        }
+      ]
+    },
+    {
+      "quantity": "pressure",
+      "runs": [
+        {
+          "maximum_absolute_source_difference": 0.005994924177858574,
+          "points": 401,
+          "points_inside_half_stroke": 401,
+          "maximum_difference_over_local_half_stroke": 0.6941335677952309
+        },
+        {
+          "maximum_absolute_source_difference": 0.0059957056104291695,
+          "points": 401,
+          "points_inside_half_stroke": 401,
+          "maximum_difference_over_local_half_stroke": 0.6941775583263441
+        }
+      ]
+    }
+  ],
+  "display_time_ranges": {
+    "top": [
+      0.0001,
+      1
+    ],
+    "bottom": [
+      1.0000000000000072e-05,
+      1
+    ]
+  },
+  "interval_scope": "Digitized stroke bookkeeping, not statistical confidence or convergence bounds.",
+  "bindings": {
+    "validation/evidence/reference-model/explicit-grain-WL-reservoir-shear-group-parity-r2.json": "5f65be9929298aac718fcdaa329f1e13daa74554999c737b5289485f4c27af6e",
+    "validation/evidence/reference-model/explicit-grain-WL-reservoir-n400-t80-r1.json": "d002800d44c2fb01c87adad844e260da8ae24d2f2239fa4485911316983a4edd",
+    "validation/evidence/reference-model/explicit-grain-WL-reservoir-n400-t80-r1-mass-reservoir.json": "0df42e49d1528569cf3e33d4c2f55bbf0b76054e98fa79c5067087e88e55b2a4",
+    "validation/evidence/reference-model/explicit-grain-WL-reservoir-shear-kappa1em4-r2.json": "951c64f75fd7a0a225e936ea95f21bded69264793a598362d8794d2bcb51193e",
+    "validation/evidence/reference-model/explicit-grain-WL-reservoir-shear-kappa1em4-r2-mass-reservoir.json": "495c8284456728cb1e81be55ec17b0c8cc4ba2accdd3f51585955dffb3f5f092",
+    "references/data/wilson-landis-published-curves/fig4-diffuse-settlement.csv": "72e7e3b12f1fd192bc2e280af5751c1c10cd70ca99fe37974bc11ac58cdbfdee",
+    "references/data/wilson-landis-published-curves/fig4-diffuse-pressure.csv": "447e4286183d11fb6f84136e0de03bac4c558512a5c9e7d78d8cc88cdb1cc079"
+  },
+  "driver_sha256": "bd083bff046293ead6b9db7281b2a4ee4db7d0d083d83fe154a006a28df0b3d8",
+  "artifact": "build/reference-model/wilson-landis/explicit-grain-WL-reservoir-shear-group-comparison-r3.pdf",
+  "artifact_sha256": "774a6f3881d7f45548064ae22ce0a601c563477d4007a2446edcee24f930266f",
+  "source_input_identified": false,
+  "exact_published_recovery_established": false,
+  "propagation_verified": false
+}

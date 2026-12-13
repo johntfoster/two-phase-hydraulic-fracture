@@ -1,0 +1,2115 @@
+{
+ "generated": "2026-12-13",
+ "description": "Equation label -> MOOSE C++ implementation anchors for the companion site. tex_line is the \\label line. line = principal evaluation line; line_end = end of relevant block. file without a path (line null) = MOOSE framework object or input-file construct.",
+ "summary": {
+  "labeled_equations": 83,
+  "by_best_confidence": {
+   "high": 44,
+   "medium": 11,
+   "none": 23,
+   "low": 5
+  }
+ },
+ "equations": [
+  {
+   "label": "eq:kinematics",
+   "section_file": "sections/s2_mixture.tex",
+   "tex_line": 23,
+   "latex_excerpt": "\\mathbf F=\\nabla_{\\mathbf X}\\mathbf x_s,\\qquad J=\\det\\mathbf F>0 .",
+   "implementations": [
+    {
+     "file": "moose_app/src/materials/ADReferenceDamageEnergy.C",
+     "line": 306,
+     "line_end": 317,
+     "object": "ADReferenceDamageEnergy",
+     "method": "computeQpProperties",
+     "role": "Forms F = I + grad u and J = det F at each quadrature point (log J at line 316 via logVolumeFromGradient).",
+     "confidence": "high",
+     "anchor_text": "const auto F = I+H;"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "label": "eq:fractions",
+   "section_file": "sections/s2_mixture.tex",
+   "tex_line": 33,
+   "latex_excerpt": "\\rho_\\xi=\\phi_\\xi\\bar\\rho_\\xi,\\qquad \\phi_s+\\phi_g+\\phi_w=1 .",
+   "implementations": [
+    {
+     "file": "moose_app/src/materials/ADReferenceDamageEnergy.C",
+     "line": 466,
+     "line_end": 466,
+     "object": "ADReferenceDamageEnergy",
+     "method": "computeQpProperties",
+     "role": "Fluid volume fractions phi_g = phi S_g, phi_w = phi (1-S_g); with pore = 1 - phi_s (line 443) they sum to one with the solid fraction.",
+     "confidence": "high",
+     "anchor_text": "_gas_fraction[_qp]=pore*S; _water_fraction[_qp]=pore*(1-S);"
+    },
+    {
+     "file": "moose_app/src/materials/ADReferenceDamageEnergy.C",
+     "line": 477,
+     "line_end": 477,
+     "object": "ADReferenceDamageEnergy",
+     "method": "computeQpProperties",
+     "role": "Intrinsic fluid densities that multiply the fractions to give partial densities rho_f = phi_f rhobar_f (line 489).",
+     "confidence": "medium",
+     "anchor_text": "rho[f]=_rho0[f+1]*(_fluid_bulk[f]>0 ? 1+pressure/_fluid_bulk[f] : ADReal(1));"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "label": "eq:distension",
+   "section_file": "sections/s2_mixture.tex",
+   "tex_line": 47,
+   "latex_excerpt": "\\bar J=\\frac{\\bar\\rho_{s0}}{\\bar\\rho_s},\\qquad a=\\frac{J}{\\bar J}.",
+   "implementations": [
+    {
+     "file": "moose_app/src/materials/ADReferenceDamageEnergy.C",
+     "line": 405,
+     "line_end": 405,
+     "object": "ADReferenceDamageEnergy",
+     "method": "computeQpProperties",
+     "role": "Mineral volume ratio Jbar = exp(z) from the mineral equation; stored as fracture_mineral_volume (line 444). The distension a = J/Jbar is not formed explicitly.",
+     "confidence": "medium",
+     "anchor_text": "const ADReal z=mineralLogVolume(_phi0[s],c*(pE+h),x*logJ), r=exp(z);"
+    }
+   ],
+   "notes": "Jbar is computed; a is implicit."
+  },
+  {
+   "label": "eq:pore-volume",
+   "section_file": "sections/s2_mixture.tex",
+   "tex_line": 58,
+   "latex_excerpt": "J\\phi_s=\\phi_{s0}\\bar J,\\qquad J\\phi=J-\\phi_{s0}\\bar J,\\qquad J\\phi_f=S_f\\left(J-\\phi_{s0}\\bar J\\right),",
+   "implementations": [
+    {
+     "file": "moose_app/src/materials/ADReferenceDamageEnergy.C",
+     "line": 428,
+     "line_end": 428,
+     "object": "ADReferenceDamageEnergy",
+     "method": "computeQpProperties",
+     "role": "Solid fraction phi_s = phi_s0 Jbar / J (mass*r/(J rho0)); pore fraction phi = 1 - phi_s at line 443 and phi_f = S_f phi at line 466.",
+     "confidence": "high",
+     "anchor_text": "const ADReal phi=mass*r/(J*_rho0[s]), factor=mass/(_phi0[s]*_rho0[s]);"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "label": "eq:mass-current",
+   "section_file": "sections/s2_mixture.tex",
+   "tex_line": 75,
+   "latex_excerpt": "\\partial_t\\rho_\\xi+\\nabla_{\\mathbf x}\\cdot(\\rho_\\xi\\mathbf v_\\xi)=0, \\qquad \\xi\\in\\{s,g,w\\}.",
+   "implementations": [],
+   "notes": "Spatial balance; implemented only in its reference (pulled-back) form eq:mass-reference."
+  },
+  {
+   "label": "eq:mass-reference",
+   "section_file": "sections/s2_mixture.tex",
+   "tex_line": 85,
+   "latex_excerpt": "\\left.\\partial_t(J\\rho_s)\\right|_{\\mathbf X}=0,\\qquad \\left.\\partial_t(J\\rho_f)\\right|_{\\mathbf X} +\\nabla_{\\mathbf X}\\cdot\\mathbf W_f=0,...",
+   "implementations": [
+    {
+     "file": "moose_app/src/kernels/ADFractureWeakBalance.C",
+     "line": 84,
+     "line_end": 96,
+     "object": "ADFractureWeakBalance",
+     "method": "computeQpResidual",
+     "role": "Assembles the weak mass balance: test * d(J rho_f)/dt (local = fracture_<f>_mass_rate) plus grad(test) . (-W_f) (gradient = fracture_mass_gradient_<f>).",
+     "confidence": "high",
+     "anchor_text": "ADReal residual = 0;"
+    },
+    {
+     "file": "moose_app/src/materials/ADReferenceDamageEnergy.C",
+     "line": 500,
+     "line_end": 502,
+     "object": "ADReferenceDamageEnergy",
+     "method": "computeQpProperties",
+     "role": "Backward-Euler increment of J rho_f = J phi_f rhobar_f, the storage term d(J rho_f)/dt; solid mass fixed at phi_s0 rhobar_s0 (line 394).",
+     "confidence": "high",
+     "anchor_text": "const ADReal rate=(old_fraction*old_density*delta_pore_volume+"
+    },
+    {
+     "file": "moose_app/src/materials/ADFractureFluidBalance.C",
+     "line": 269,
+     "line_end": 271,
+     "object": "ADFractureFluidBalance",
+     "method": "computeQpProperties",
+     "role": "Reference mass flux W_f = J F^{-1} rhobar_f phi_f (v_f - v_s), stored with negative sign as the gradient coefficient.",
+     "confidence": "high",
+     "anchor_text": "const auto reference_volume_flux = inverse * relative_volume_flux * jacobian;"
+    }
+   ],
+   "notes": "Binding of rows is in the input file (ADFractureWeakBalance local/gradient parameters); EG face fluxes add ADEGPhaseMassFlux."
+  },
+  {
+   "label": "eq:fluid-content",
+   "section_file": "sections/s2_mixture.tex",
+   "tex_line": 92,
+   "latex_excerpt": "J\\rho_f=\\bar\\rho_f\\,S_f\\left(J-\\phi_{s0}\\bar J\\right).",
+   "implementations": [
+    {
+     "file": "moose_app/src/materials/ADReferenceDamageEnergy.C",
+     "line": 489,
+     "line_end": 489,
+     "object": "ADReferenceDamageEnergy",
+     "method": "computeQpProperties",
+     "role": "Fluid content J rho_f = J phi_f rhobar_f with phi_f = S_f(1 - phi_s0 Jbar/J).",
+     "confidence": "high",
+     "anchor_text": "_gas_mass[_qp]=J*_gas_fraction[_qp]*rho[0]; _water_mass[_qp]=J*_water_fraction[_qp]*rho[1];"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "label": "eq:crack-gradient",
+   "section_file": "sections/s2_mixture.tex",
+   "tex_line": 109,
+   "latex_excerpt": "\\nabla_{\\mathbf x}\\alpha=\\mathbf F^{-T}\\nabla_{\\mathbf X}\\alpha .",
+   "implementations": [
+    {
+     "file": "moose_app/src/materials/ADReferenceDamageEnergy.C",
+     "line": 329,
+     "line_end": 330,
+     "object": "ADReferenceDamageEnergy",
+     "method": "computeQpProperties",
+     "role": "Spatial damage gradient F^{-T} grad_X alpha and its squared norm.",
+     "confidence": "high",
+     "anchor_text": "const auto spatial = Finv.transpose() * _d_gradient[_qp];"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "label": "eq:stored-energy",
+   "section_file": "sections/s3_energy.tex",
+   "tex_line": 12,
+   "latex_excerpt": "\\mathcal U=\\int_{\\mathcal B_0} \\Big[W(\\mathbf F,\\bar J,\\alpha,\\nabla_{\\mathbf X}\\alpha) +\\sum_fJ\\rho_f\\psi_f(\\bar\\rho_f) +J\\phi\\gamma(S_g...",
+   "implementations": [
+    {
+     "file": "moose_app/src/materials/ADReferenceDamageEnergy.C",
+     "line": 433,
+     "line_end": 433,
+     "object": "ADReferenceDamageEnergy",
+     "method": "computeQpProperties",
+     "role": "Solid part W (elastic + storage at the mineral root + crack density) of the energy density fracture_reference_energy.",
+     "confidence": "medium",
+     "anchor_text": "_energy[_qp] += factor*(local.energy+c*Pvol*Pvol/2)+J*phi*h;"
+    },
+    {
+     "file": "moose_app/src/materials/ADReferenceDamageEnergy.C",
+     "line": 483,
+     "line_end": 483,
+     "object": "ADReferenceDamageEnergy",
+     "method": "computeQpProperties",
+     "role": "Adds the fluid free energies J rho_f psi_f(rhobar_f).",
+     "confidence": "high",
+     "anchor_text": "_energy[_qp]+=J*phi*ratio*_fluid_bulk[f]*(log(ratio)+1/ratio-1);"
+    },
+    {
+     "file": "moose_app/src/materials/ADReferenceDamageEnergy.C",
+     "line": 486,
+     "line_end": 486,
+     "object": "ADReferenceDamageEnergy",
+     "method": "computeQpProperties",
+     "role": "Adds the capillary energy J phi gamma(S_g, alpha).",
+     "confidence": "high",
+     "anchor_text": "_energy[_qp]+=J*pore*(_capillary_offset+cap*S*S/2);"
+    }
+   ],
+   "notes": "fracture_reference_energy is a diagnostic integrand; the residuals use its analytic derivatives."
+  },
+  {
+   "label": "eq:fluid-eos",
+   "section_file": "sections/s3_energy.tex",
+   "tex_line": 32,
+   "latex_excerpt": "\\psi_f=\\frac{K_f}{\\bar\\rho_{f0}} \\left[\\ln\\frac{\\bar\\rho_f}{\\bar\\rho_{f0}} +\\frac{\\bar\\rho_{f0}}{\\bar\\rho_f}-1\\right],\\qquad \\bar\\rho_f=\\...",
+   "implementations": [
+    {
+     "file": "moose_app/src/materials/ADReferenceDamageEnergy.C",
+     "line": 477,
+     "line_end": 477,
+     "object": "ADReferenceDamageEnergy",
+     "method": "computeQpProperties",
+     "role": "Linear EOS rhobar_f = rhobar_f0 (1 + p_f/K_f); K_f = 0 selects the incompressible limit.",
+     "confidence": "high",
+     "anchor_text": "rho[f]=_rho0[f+1]*(_fluid_bulk[f]>0 ? 1+pressure/_fluid_bulk[f] : ADReal(1));"
+    },
+    {
+     "file": "moose_app/src/materials/ADReferenceDamageEnergy.C",
+     "line": 480,
+     "line_end": 484,
+     "object": "ADReferenceDamageEnergy",
+     "method": "computeQpProperties",
+     "role": "Fluid free energy J phi_f rhobar_f psi_f = J phi_f (rhobar/rhobar0) K_f [ln ratio + 1/ratio - 1].",
+     "confidence": "high",
+     "anchor_text": "if (_fluid_bulk[f]>0)"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "label": "eq:capillary-derivatives",
+   "section_file": "sections/s3_energy.tex",
+   "tex_line": 54,
+   "latex_excerpt": "\\gamma_g=\\gamma+S_w\\gamma',\\qquad \\gamma_w=\\gamma-S_g\\gamma',\\qquad \\sum_f\\phi_f\\gamma_f=\\phi\\gamma,",
+   "implementations": [
+    {
+     "file": "moose_app/src/materials/ADReferenceDamageEnergy.C",
+     "line": 322,
+     "line_end": 323,
+     "object": "ADReferenceDamageEnergy",
+     "method": "computeQpProperties",
+     "role": "gamma_w = gamma - S_g gamma' = offset - c S^2/2 and gamma_g = gamma_w + gamma' for the quadratic gamma.",
+     "confidence": "high",
+     "anchor_text": "const ADReal gamma_w = _capillary_offset - cap*S*S/2;"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "label": "eq:crack-capillary",
+   "section_file": "sections/s3_energy.tex",
+   "tex_line": 71,
+   "latex_excerpt": "\\gamma(S_g,\\alpha)=\\big[1-m(\\alpha)\\big]\\gamma_R(S_g) +m(\\alpha)\\,\\gamma_F(S_g),",
+   "implementations": [
+    {
+     "file": "moose_app/src/materials/ADReferenceDamageEnergy.C",
+     "line": 320,
+     "line_end": 321,
+     "object": "ADReferenceDamageEnergy",
+     "method": "computeQpProperties",
+     "role": "Interpolation gamma = (1-m) gamma_R + m gamma_F, implemented only for the quadratic family via c(alpha).",
+     "confidence": "medium",
+     "anchor_text": "const Real cap_jump=_crack_capillary_curvature-_capillary_curvature;"
+    }
+   ],
+   "notes": "Code implements the quadratic specialization eq:crack-capillary-quadratic, not general gamma_R, gamma_F."
+  },
+  {
+   "label": "eq:crack-capillary-quadratic",
+   "section_file": "sections/s3_energy.tex",
+   "tex_line": 96,
+   "latex_excerpt": "\\gamma=\\tfrac12c(\\alpha)S_g^2,\\qquad c(\\alpha)=c_R+m(\\alpha)\\,(c_F-c_R),",
+   "implementations": [
+    {
+     "file": "moose_app/src/materials/ADReferenceDamageEnergy.C",
+     "line": 321,
+     "line_end": 321,
+     "object": "ADReferenceDamageEnergy",
+     "method": "computeQpProperties",
+     "role": "c(alpha) = c_R + m(alpha)(c_F - c_R) with m = alpha^2(3-2alpha), and its derivative cap_d.",
+     "confidence": "high",
+     "anchor_text": "const ADReal cap=_capillary_curvature+cap_jump*d*d*(3-2*d), cap_d=cap_jump*6*d*(1-d);"
+    },
+    {
+     "file": "moose_app/src/materials/ADFracturePhasePressureGradient.C",
+     "line": 53,
+     "line_end": 57,
+     "object": "ADFracturePhasePressureGradient",
+     "method": "computeQpProperties",
+     "role": "Same c(alpha) in the gas pressure gradient grad p_g = grad p_w + c grad S + c' S grad alpha.",
+     "confidence": "high",
+     "anchor_text": "const ADReal d = _damage[_qp], S = _sg[_qp] + _saturation_enrichment[_qp];"
+    }
+   ],
+   "notes": "c_F is input crack_capillary_curvature; c_R is capillary_curvature."
+  },
+  {
+   "label": "eq:intact-energy",
+   "section_file": "sections/s3_energy.tex",
+   "tex_line": 125,
+   "latex_excerpt": "W_s(\\mathbf F,\\bar J) =\\frac G2\\left[J^{-2/3}\\operatorname{tr}(\\mathbf F\\mathbf F^T)-3\\right] +\\frac{K}{2\\left(1-K/(\\phi_{s0}K_s)\\right)}...",
+   "implementations": [
+    {
+     "file": "moose_app/src/materials/ADReferenceDamageEnergy.C",
+     "line": 433,
+     "line_end": 433,
+     "object": "ADReferenceDamageEnergy",
+     "method": "computeQpProperties",
+     "role": "Evaluated in the algebraically equivalent split form W''(F,0) + [ (K/K_s) ln J - phi_s0 ln Jbar ]^2/(2C_0) (alpha = 0 branch of the solid energy).",
+     "confidence": "medium",
+     "anchor_text": "_energy[_qp] += factor*(local.energy+c*Pvol*Pvol/2)+J*phi*h;"
+    }
+   ],
+   "notes": "No code evaluates the printed intact form directly; equivalence of the quadratic coefficients checked by hand."
+  },
+  {
+   "label": "eq:intact-mineral",
+   "section_file": "sections/s3_energy.tex",
+   "tex_line": 137,
+   "latex_excerpt": "K_s\\ln\\bar J+\\left(1-\\frac{K}{\\phi_{s0}K_s}\\right)p\\bar J -\\frac K{\\phi_{s0}}\\ln J=0 .",
+   "implementations": [
+    {
+     "file": "moose_app/src/materials/ADReferenceDamageEnergy.C",
+     "line": 405,
+     "line_end": 405,
+     "object": "ADReferenceDamageEnergy",
+     "method": "computeQpProperties",
+     "role": "alpha = 0 (m = 0) branch of the general mineral root solve.",
+     "confidence": "medium",
+     "anchor_text": "const ADReal z=mineralLogVolume(_phi0[s],c*(pE+h),x*logJ), r=exp(z);"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "label": "eq:pressure-transform",
+   "section_file": "sections/s3_energy.tex",
+   "tex_line": 144,
+   "latex_excerpt": "W''(\\mathbf F,p)=W_s\\big(\\mathbf F,\\bar J(\\mathbf F,p)\\big),\\qquad W'(\\mathbf F,p)=W''(\\mathbf F,p)+\\phi_{s0}p\\bar J(\\mathbf F,p).",
+   "implementations": [],
+   "notes": "Theory only: Legendre-type transform motivating the drained energy."
+  },
+  {
+   "label": "eq:intact-biot",
+   "section_file": "sections/s3_energy.tex",
+   "tex_line": 156,
+   "latex_excerpt": "B=1-\\phi_{s0}\\left.\\frac{\\partial\\bar J}{\\partial J}\\right|_p =1-\\frac{K\\bar J} {J\\left[K_s+\\left(1-\\dfrac K{\\phi_{s0}K_s}\\right)p\\bar J\\...",
+   "implementations": [],
+   "notes": "Theory only: Biot coefficient derived, not computed (B_0 = 1 - K/K_s enters only through input data)."
+  },
+  {
+   "label": "eq:drained-energy",
+   "section_file": "sections/s3_energy.tex",
+   "tex_line": 165,
+   "latex_excerpt": "W''(\\mathbf F,0) =\\frac G2\\left[J^{-2/3}\\operatorname{tr}(\\mathbf F\\mathbf F^T)-3\\right] +\\frac K2(\\ln J)^2 .",
+   "implementations": [
+    {
+     "file": "moose_app/include/utils/ReferenceDamageConstitutive.h",
+     "line": 150,
+     "line_end": 152,
+     "object": "ReferenceDamage::elastic",
+     "method": "elastic (header helper)",
+     "role": "Drained neo-Hookean energy G/2 [J^{-2/3} tr C - 3] + K/2 (ln J)^2, written in principal log stretches without cancellation.",
+     "confidence": "high",
+     "anchor_text": "// The reference neo-Hookean energy is evaluated without subtracting 3"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "label": "eq:spectral-energy",
+   "section_file": "sections/s3_energy.tex",
+   "tex_line": 203,
+   "latex_excerpt": "\\Omega^\\pm(\\mathbf A) =\\frac{K-2G/3}{2}\\langle\\operatorname{tr}\\mathbf A\\rangle_\\pm^2 +G\\,\\mathbf A_\\pm:\\mathbf A_\\pm,",
+   "implementations": [
+    {
+     "file": "moose_app/include/utils/ReferenceDamageConstitutive.h",
+     "line": 140,
+     "line_end": 146,
+     "object": "ReferenceDamage::elastic",
+     "method": "elastic (header helper)",
+     "role": "Tensile/compressive spectral energies Omega^\u00b1 = (K-2G/3)/2 <tr E>^2_\u00b1 + G E_\u00b1:E_\u00b1 from principal log stretches.",
+     "confidence": "high",
+     "anchor_text": "const EnergyJet lambda(K - 2 * G / 3);"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "label": "eq:finite-split",
+   "section_file": "sections/s3_energy.tex",
+   "tex_line": 213,
+   "latex_excerpt": "W''_\\pm(\\mathbf F) =W''(\\mathbf F,0)\\, \\frac{\\Omega^\\pm(\\mathbf E_{\\ln})} {\\Omega^+(\\mathbf E_{\\ln})+\\Omega^-(\\mathbf E_{\\ln})} .",
+   "implementations": [
+    {
+     "file": "moose_app/include/utils/ReferenceDamageConstitutive.h",
+     "line": 153,
+     "line_end": 158,
+     "object": "ReferenceDamage::elastic",
+     "method": "elastic (header helper)",
+     "role": "Ratio split W''_\u00b1 = W''(F,0) Omega^\u00b1/(Omega^+ + Omega^-), returned already degraded as g W''_+ + W''_-.",
+     "confidence": "high",
+     "anchor_text": "const EnergyJet spectral = tensile + compressive;"
+    },
+    {
+     "file": "moose_app/src/materials/ADReferenceDamageEnergy.C",
+     "line": 92,
+     "line_end": 148,
+     "object": "ADReferenceDamageEnergy",
+     "method": "elastic (anonymous namespace)",
+     "role": "Lifts the local spectral energy and its derivatives to the AD Piola stress and damage derivative.",
+     "confidence": "medium",
+     "anchor_text": "ElasticAD elastic(const ADRankTwoTensor & H, const ADReal & d, Real G, Real K, Real shape)"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "label": "eq:degradation-functions",
+   "section_file": "sections/s3_energy.tex",
+   "tex_line": 235,
+   "latex_excerpt": "g(\\alpha)=\\omega\\left[1- \\exp\\left((1-\\alpha)^2\\ln\\frac{\\omega-1}{\\omega}\\right)\\right], \\qquad m(\\alpha)=\\alpha^2(3-2\\alpha).",
+   "implementations": [
+    {
+     "file": "moose_app/src/materials/ADReferenceDamageEnergy.C",
+     "line": 445,
+     "line_end": 445,
+     "object": "ADReferenceDamageEnergy",
+     "method": "computeQpProperties",
+     "role": "g(alpha) = omega[1 - exp((1-alpha)^2 ln((omega-1)/omega))] via expm1.",
+     "confidence": "high",
+     "anchor_text": "const ADReal g=-_shape[s]*expm1(std::log((_shape[s]-1)/_shape[s])*(1-d)*(1-d));"
+    },
+    {
+     "file": "moose_app/src/materials/ADReferenceDamageEnergy.C",
+     "line": 344,
+     "line_end": 344,
+     "object": "ADReferenceDamageEnergy",
+     "method": "computeQpProperties",
+     "role": "m(alpha) = alpha^2(3-2alpha) (chi) and its derivative.",
+     "confidence": "high",
+     "anchor_text": "const ADReal chi=d*d*(3-2*d), chi_d=6*d*(1-d);"
+    },
+    {
+     "file": "moose_app/include/utils/ReferenceDamageConstitutive.h",
+     "line": 138,
+     "line_end": 139,
+     "object": "ReferenceDamage::elastic",
+     "method": "elastic (header helper)",
+     "role": "Same g(alpha) used inside the degraded elastic energy.",
+     "confidence": "high",
+     "anchor_text": "const EnergyJet g = EnergyJet(shape) *"
+    }
+   ],
+   "notes": "omega is input degradation_shape."
+  },
+  {
+   "label": "eq:storage-coefficient",
+   "section_file": "sections/s3_energy.tex",
+   "tex_line": 252,
+   "latex_excerpt": "C(\\alpha)=\\frac{\\phi_{s0}-K/K_s}{K_s}\\left[1-m(\\alpha)\\right] +\\phi_{s0}\\beta_s\\,m(\\alpha).",
+   "implementations": [
+    {
+     "file": "moose_app/src/materials/ADReferenceDamageEnergy.C",
+     "line": 400,
+     "line_end": 404,
+     "object": "ADReferenceDamageEnergy",
+     "method": "computeQpProperties",
+     "role": "C(alpha) = (phi_s0 - K/K_s)/K_s (1-m) + phi_s0 beta_s m, and its derivative.",
+     "confidence": "high",
+     "anchor_text": "const Real compression=(_phi0[s]-_K[s]/_Ks[s])/_Ks[s];"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "label": "eq:crack-density",
+   "section_file": "sections/s3_energy.tex",
+   "tex_line": 264,
+   "latex_excerpt": "h_s=G_{cs}\\left(\\frac{\\alpha^2}{4\\ell_0} +\\ell_0|\\nabla_{\\mathbf x}\\alpha|^2\\right),",
+   "implementations": [
+    {
+     "file": "moose_app/src/materials/ADReferenceDamageEnergy.C",
+     "line": 395,
+     "line_end": 395,
+     "object": "ADReferenceDamageEnergy",
+     "method": "computeQpProperties",
+     "role": "h_s = G_cs (alpha^2/l_s + l_s |grad_x alpha|^2)/2 with l_s = 2 l_0, equal to the printed form.",
+     "confidence": "high",
+     "anchor_text": "const ADReal h=_Gc[s]*(d*d/_ell[s]+_ell[s]*grad_squared)/2;"
+    }
+   ],
+   "notes": "Input length = l_s = 2 l_0."
+  },
+  {
+   "label": "eq:solid-energy",
+   "section_file": "sections/s3_energy.tex",
+   "tex_line": 288,
+   "latex_excerpt": "W(\\mathbf F,\\bar J,\\alpha,\\nabla_{\\mathbf X}\\alpha) ={}&g(\\alpha)W''_+(\\mathbf F)+W''_-(\\mathbf F) +\\phi_{s0}\\bar J\\,h_s\\big(\\alpha,\\math...",
+   "implementations": [
+    {
+     "file": "moose_app/src/materials/ADReferenceDamageEnergy.C",
+     "line": 433,
+     "line_end": 433,
+     "object": "ADReferenceDamageEnergy",
+     "method": "computeQpProperties",
+     "role": "g W''_+ + W''_- + C (p_E+h_s)^2 Jbar^2/2 + J phi_s h_s: the solid energy with the square bracket evaluated at the mineral root.",
+     "confidence": "medium",
+     "anchor_text": "_energy[_qp] += factor*(local.energy+c*Pvol*Pvol/2)+J*phi*h;"
+    },
+    {
+     "file": "moose_app/include/utils/ReferenceDamageConstitutive.h",
+     "line": 158,
+     "line_end": 158,
+     "object": "ReferenceDamage::elastic",
+     "method": "elastic (header helper)",
+     "role": "Degraded elastic part g W''_+ + W''_-.",
+     "confidence": "high",
+     "anchor_text": "return drained * (g * tensile + compressive) / spectral;"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "label": "eq:pressure-equilibrium",
+   "section_file": "sections/s4_governing.tex",
+   "tex_line": 25,
+   "latex_excerpt": "\\bar p_s=\\bar p_E,\\qquad \\bar p_f=\\bar p_E+\\gamma_f,\\qquad \\bar p_E=\\sum_fS_f\\bar p_f-\\gamma .",
+   "implementations": [
+    {
+     "file": "moose_app/src/materials/ADReferenceDamageEnergy.C",
+     "line": 324,
+     "line_end": 325,
+     "object": "ADReferenceDamageEnergy",
+     "method": "computeQpProperties",
+     "role": "p_E = p_w - gamma_w and p_g = p_w + gamma_g - gamma_w.",
+     "confidence": "high",
+     "anchor_text": "const ADReal pE = pw - gamma_w, pg = pw + gamma_g - gamma_w;"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "label": "eq:capillary-pressure",
+   "section_file": "sections/s4_governing.tex",
+   "tex_line": 36,
+   "latex_excerpt": "\\bar p_g-\\bar p_w=\\gamma_g-\\gamma_w =\\frac{\\partial\\gamma}{\\partial S_g}(S_g,\\alpha).",
+   "implementations": [
+    {
+     "file": "moose_app/src/materials/ADReferenceDamageEnergy.C",
+     "line": 323,
+     "line_end": 324,
+     "object": "ADReferenceDamageEnergy",
+     "method": "computeQpProperties",
+     "role": "p_g - p_w = gamma_g - gamma_w = c(alpha) S_g.",
+     "confidence": "high",
+     "anchor_text": "const ADReal gamma_g = gamma_w + cap*S;"
+    },
+    {
+     "file": "moose_app/src/materials/ADFracturePhasePressureGradient.C",
+     "line": 49,
+     "line_end": 57,
+     "object": "ADFracturePhasePressureGradient",
+     "method": "computeQpProperties",
+     "role": "Gradient of the gas pressure from the capillary relation.",
+     "confidence": "high",
+     "anchor_text": "_gradient[_qp] = _pw_gradient[_qp] + _pressure_enrichment_gradient[_qp];"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "label": "eq:mineral-equation",
+   "section_file": "sections/s4_governing.tex",
+   "tex_line": 54,
+   "latex_excerpt": "\\phi_{s0}\\ln\\bar J-\\frac K{K_s}\\big(1-m(\\alpha)\\big)\\ln J +C(\\alpha)\\left(\\bar p_E+h_s\\right)\\bar J=0 .",
+   "implementations": [
+    {
+     "file": "moose_app/src/materials/ADReferenceDamageEnergy.C",
+     "line": 405,
+     "line_end": 405,
+     "object": "ADReferenceDamageEnergy",
+     "method": "computeQpProperties",
+     "role": "Solves phi_s0 z + C(p_E+h_s) e^z = (K/K_s)(1-m) ln J for z = ln Jbar.",
+     "confidence": "high",
+     "anchor_text": "const ADReal z=mineralLogVolume(_phi0[s],c*(pE+h),x*logJ), r=exp(z);"
+    },
+    {
+     "file": "moose_app/src/materials/ADReferenceDamageEnergy.C",
+     "line": 60,
+     "line_end": 86,
+     "object": "ADReferenceDamageEnergy",
+     "method": "mineralLogVolume",
+     "role": "Bracketed Newton root with AD implicit-derivative correction (line 79).",
+     "confidence": "high",
+     "anchor_text": "ADReal mineralLogVolume(Real phi0, const ADReal & b, const ADReal & target)"
+    },
+    {
+     "file": "moose_app/src/materials/ADReferenceDamageEnergy.C",
+     "line": 419,
+     "line_end": 426,
+     "object": "ADReferenceDamageEnergy",
+     "method": "computeQpProperties",
+     "role": "Incremental form of the same equation for the storage increment.",
+     "confidence": "medium",
+     "anchor_text": "const ADReal delta_b=c*(delta_pE+delta_h)+delta_c*(old_pE+old_h);"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "label": "eq:broken-mineral",
+   "section_file": "sections/s4_governing.tex",
+   "tex_line": 68,
+   "latex_excerpt": "\\ln\\bar J+\\beta_s\\left(\\bar p_E+h_s\\right)\\bar J=0 .",
+   "implementations": [
+    {
+     "file": "moose_app/src/materials/ADReferenceDamageEnergy.C",
+     "line": 405,
+     "line_end": 405,
+     "object": "ADReferenceDamageEnergy",
+     "method": "computeQpProperties",
+     "role": "m = 1 limit of the same root solve: C = phi_s0 beta_s and zero strain coefficient.",
+     "confidence": "medium",
+     "anchor_text": "const ADReal z=mineralLogVolume(_phi0[s],c*(pE+h),x*logJ), r=exp(z);"
+    }
+   ],
+   "notes": "No separate code path; obtained when alpha = 1."
+  },
+  {
+   "label": "eq:total-stress",
+   "section_file": "sections/s4_governing.tex",
+   "tex_line": 92,
+   "latex_excerpt": "\\mathbf P=\\left.\\frac{\\partial W}{\\partial\\mathbf F}\\right|_{\\bar J,\\alpha, \\nabla_{\\mathbf X}\\alpha}-J\\bar p_E\\mathbf F^{-T}",
+   "implementations": [
+    {
+     "file": "moose_app/src/materials/ADReferenceDamageEnergy.C",
+     "line": 432,
+     "line_end": 432,
+     "object": "ADReferenceDamageEnergy",
+     "method": "computeQpProperties",
+     "role": "Accumulates dW/dF at fixed Jbar into the Piola stress.",
+     "confidence": "medium",
+     "anchor_text": "_P[_qp] += (local.piola + Finv.transpose()*(Pvol*x))*factor;"
+    },
+    {
+     "file": "moose_app/src/materials/ADReferenceDamageEnergy.C",
+     "line": 453,
+     "line_end": 453,
+     "object": "ADReferenceDamageEnergy",
+     "method": "computeQpProperties",
+     "role": "Subtracts J (grad alpha x xi + p_E I) F^{-T}.",
+     "confidence": "medium",
+     "anchor_text": "_P[_qp] -= (ADRankTwoTensor::outerProduct(spatial,spatial_micro)+I*pE)*Finv.transpose()*J;"
+    }
+   ],
+   "notes": "Explicit form is eq:total-stress-explicit."
+  },
+  {
+   "label": "eq:total-stress-explicit",
+   "section_file": "sections/s4_governing.tex",
+   "tex_line": 104,
+   "latex_excerpt": "\\mathbf P=g(\\alpha)\\frac{\\partial W''_+}{\\partial\\mathbf F} +\\frac{\\partial W''_-}{\\partial\\mathbf F} +\\frac K{K_s}\\big(1-m(\\alpha)\\big)\\...",
+   "implementations": [
+    {
+     "file": "moose_app/src/materials/ADReferenceDamageEnergy.C",
+     "line": 432,
+     "line_end": 432,
+     "object": "ADReferenceDamageEnergy",
+     "method": "computeQpProperties",
+     "role": "g dW''_+/dF + dW''_-/dF + (K/K_s)(1-m)(p_E+h_s) Jbar F^{-T}.",
+     "confidence": "high",
+     "anchor_text": "_P[_qp] += (local.piola + Finv.transpose()*(Pvol*x))*factor;"
+    },
+    {
+     "file": "moose_app/src/materials/ADReferenceDamageEnergy.C",
+     "line": 453,
+     "line_end": 453,
+     "object": "ADReferenceDamageEnergy",
+     "method": "computeQpProperties",
+     "role": "- J (grad_x alpha x xi_alpha + p_E I) F^{-T}.",
+     "confidence": "high",
+     "anchor_text": "_P[_qp] -= (ADRankTwoTensor::outerProduct(spatial,spatial_micro)+I*pE)*Finv.transpose()*J;"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "label": "eq:microstress",
+   "section_file": "sections/s4_governing.tex",
+   "tex_line": 109,
+   "latex_excerpt": "\\boldsymbol\\xi_\\alpha=2\\phi_sG_{cs}\\ell_0\\nabla_{\\mathbf x}\\alpha .",
+   "implementations": [
+    {
+     "file": "moose_app/src/materials/ADReferenceDamageEnergy.C",
+     "line": 436,
+     "line_end": 436,
+     "object": "ADReferenceDamageEnergy",
+     "method": "computeQpProperties",
+     "role": "xi_alpha = phi_s G_cs l_s grad_x alpha = 2 phi_s G_cs l_0 grad_x alpha.",
+     "confidence": "high",
+     "anchor_text": "spatial_micro += spatial*(phi*_Gc[s]*_ell[s]);"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "label": "eq:total-momentum",
+   "section_file": "sections/s4_governing.tex",
+   "tex_line": 128,
+   "latex_excerpt": "\\nabla_{\\mathbf X}\\cdot\\mathbf P+J\\rho\\,\\mathbf g=\\mathbf 0, \\qquad \\rho=\\sum_\\xi\\rho_\\xi,",
+   "implementations": [
+    {
+     "file": "moose_app/src/kernels/ADFractureMixtureMomentum.C",
+     "line": 38,
+     "line_end": 52,
+     "object": "ADFractureMixtureMomentum",
+     "method": "computeQpResidual",
+     "role": "Weak form grad(test):P (solid Piola + fluid viscous Piola) + test*(inertia - J rho g).",
+     "confidence": "high",
+     "anchor_text": "ADReal ADFractureMixtureMomentum::computeQpResidual()"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "label": "eq:damage-force-definition",
+   "section_file": "sections/s4_governing.tex",
+   "tex_line": 146,
+   "latex_excerpt": "Y_0=\\left.\\frac{\\partial\\big(W+J\\phi\\gamma\\big)}{\\partial\\alpha} \\right|_{\\mathbf F,\\bar J,\\nabla_{\\mathbf X}\\alpha,S_g},\\qquad \\boldsymb...",
+   "implementations": [
+    {
+     "file": "moose_app/src/materials/ADReferenceDamageEnergy.C",
+     "line": 434,
+     "line_end": 435,
+     "object": "ADReferenceDamageEnergy",
+     "method": "computeQpProperties",
+     "role": "Y_0 as the alpha-derivative of the solid energy at fixed F, Jbar.",
+     "confidence": "high",
+     "anchor_text": "_damage_force[_qp] += factor*(local.damage+Pvol*x_d*logJ-Pvol*Pvol*c_d/2)+"
+    },
+    {
+     "file": "moose_app/src/materials/ADReferenceDamageEnergy.C",
+     "line": 454,
+     "line_end": 454,
+     "object": "ADReferenceDamageEnergy",
+     "method": "computeQpProperties",
+     "role": "Reference microstress Xi_alpha = J F^{-1} xi_alpha.",
+     "confidence": "high",
+     "anchor_text": "_microstress[_qp]=Finv*spatial_micro*J;"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "label": "eq:damage-force",
+   "section_file": "sections/s4_governing.tex",
+   "tex_line": 157,
+   "latex_excerpt": "Y_0={}&g'(\\alpha)W''_+ -\\frac K{K_s}m'(\\alpha)\\left(\\bar p_E+h_s\\right)\\bar J\\ln J -\\frac12\\left(\\bar p_E+h_s\\right)^2\\bar J^2C'(\\alpha)\\...",
+   "implementations": [
+    {
+     "file": "moose_app/src/materials/ADReferenceDamageEnergy.C",
+     "line": 434,
+     "line_end": 435,
+     "object": "ADReferenceDamageEnergy",
+     "method": "computeQpProperties",
+     "role": "g' W''_+ - (K/K_s) m' (p_E+h_s) Jbar ln J - C'(p_E+h_s)^2 Jbar^2/2 + phi_s0 Jbar G_cs alpha/(2 l_0).",
+     "confidence": "high",
+     "anchor_text": "_damage_force[_qp] += factor*(local.damage+Pvol*x_d*logJ-Pvol*Pvol*c_d/2)+"
+    },
+    {
+     "file": "moose_app/src/materials/ADReferenceDamageEnergy.C",
+     "line": 488,
+     "line_end": 488,
+     "object": "ADReferenceDamageEnergy",
+     "method": "computeQpProperties",
+     "role": "Capillary term J phi m'(alpha)(gamma_F - gamma_R) = J phi c'(alpha) S^2/2.",
+     "confidence": "high",
+     "anchor_text": "_damage_force[_qp]+=J*pore*cap_d*S*S/2;"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "label": "eq:microforce-balance",
+   "section_file": "sections/s4_governing.tex",
+   "tex_line": 175,
+   "latex_excerpt": "Y_0+JR_\\alpha-\\nabla_{\\mathbf X}\\cdot\\boldsymbol\\Xi_\\alpha=0 \\quad\\text{in }\\mathcal B_0,\\qquad \\boldsymbol\\Xi_\\alpha\\cdot\\mathbf N=0 \\qu...",
+   "implementations": [
+    {
+     "file": "moose_app/src/kernels/ADFractureWeakBalance.C",
+     "line": 84,
+     "line_end": 96,
+     "object": "ADFractureWeakBalance",
+     "method": "computeQpResidual",
+     "role": "Damage row: test*Y_0 (local = fracture_damage_force) + grad(test).Xi_alpha (gradient = fracture_microstress); Xi.N = 0 is natural.",
+     "confidence": "high",
+     "anchor_text": "ADReal residual = 0;"
+    },
+    {
+     "file": "VariableOldValueBounds",
+     "line": null,
+     "line_end": null,
+     "object": "VariableOldValueBounds",
+     "method": null,
+     "role": "R_alpha supplied by the variational-inequality solve (vinewtonrsls) with bounds; see eq:irreversibility.",
+     "confidence": "medium"
+    }
+   ],
+   "notes": "Binding of local/gradient properties is in the input file."
+  },
+  {
+   "label": "eq:irreversibility",
+   "section_file": "sections/s4_governing.tex",
+   "tex_line": 182,
+   "latex_excerpt": "R_\\alpha\\in N_{[0,\\infty)}(\\dot\\alpha)+N_{(-\\infty,1]}(\\alpha).",
+   "implementations": [
+    {
+     "file": "VariableOldValueBounds",
+     "line": null,
+     "line_end": null,
+     "object": "VariableOldValueBounds",
+     "method": null,
+     "role": "Lower bound alpha >= alpha_old (irreversibility) for the vinewtonrsls variational-inequality solver.",
+     "confidence": "high"
+    },
+    {
+     "file": "ConstantBounds",
+     "line": null,
+     "line_end": null,
+     "object": "ConstantBounds",
+     "method": null,
+     "role": "Upper bound alpha <= 1.",
+     "confidence": "high"
+    }
+   ],
+   "notes": "Enforced through MOOSE [Bounds] in the input file, not app code."
+  },
+  {
+   "label": "eq:rate-potential",
+   "section_file": "sections/s4_governing.tex",
+   "tex_line": 209,
+   "latex_excerpt": "\\mathcal R=\\sum_f\\left[ \\frac{g_D\\,\\phi_f^2\\mu_f}{2} (\\mathbf v_f-\\mathbf v_s)\\cdot\\boldsymbol\\kappa_f^{-1} (\\mathbf v_f-\\mathbf v_s) +g_...",
+   "implementations": [
+    {
+     "file": "moose_app/src/materials/ADFractureFluidBalance.C",
+     "line": 345,
+     "line_end": 346,
+     "object": "ADFractureFluidBalance",
+     "method": "computeQpProperties",
+     "role": "Shear dissipation 2 g_S mu dev sym grad v : dev sym grad v (times phi at line 355).",
+     "confidence": "medium",
+     "anchor_text": "auto viscous_stress_over_fraction = deviatoric_rate * (2 * shear_weight * apparent_viscosity);"
+    },
+    {
+     "file": "moose_app/src/materials/ADFractureFluidBalance.C",
+     "line": 364,
+     "line_end": 368,
+     "object": "ADFractureFluidBalance",
+     "method": "computeQpProperties",
+     "role": "Drag coefficient g_D mu/(kappa k_r) on phi_f (v_f - v_s).",
+     "confidence": "medium",
+     "anchor_text": "_flow_drag_coefficient[_qp] = drag_weight * _viscosity / (_permeability * relative_permeability);"
+    }
+   ],
+   "notes": "Potential itself is not evaluated; its derivatives are."
+  },
+  {
+   "label": "eq:flow-weights",
+   "section_file": "sections/s4_governing.tex",
+   "tex_line": 223,
+   "latex_excerpt": "g_D=(1-\\alpha)^n,\\qquad g_S=\\alpha^2,\\qquad n=8.",
+   "implementations": [
+    {
+     "file": "moose_app/src/materials/ADReferenceDamageEnergy.C",
+     "line": 455,
+     "line_end": 465,
+     "object": "ADReferenceDamageEnergy",
+     "method": "computeQpProperties",
+     "role": "g_D = (1-alpha)^n, g_S = alpha^2 when flow_drag_exponent = n > 0; n = 0 falls back to legacy g, 1-g.",
+     "confidence": "high",
+     "anchor_text": "if (_flow_drag_exponent)"
+    },
+    {
+     "file": "moose_app/src/materials/ADFractureFluidBalance.C",
+     "line": 277,
+     "line_end": 281,
+     "object": "ADFractureFluidBalance",
+     "method": "computeQpProperties",
+     "role": "Optional override with wilson_landis_drag_exponent.",
+     "confidence": "medium",
+     "anchor_text": "if (_wilson_landis_drag_exponent)"
+    }
+   ],
+   "notes": "Paper value n = 8 must be set in the input (default 0 is the legacy closure)."
+  },
+  {
+   "label": "eq:viscous-stress",
+   "section_file": "sections/s4_governing.tex",
+   "tex_line": 246,
+   "latex_excerpt": "\\mathbf b_f=-g_D\\phi_f^2\\mu_f\\boldsymbol\\kappa_f^{-1}(\\mathbf v_f-\\mathbf v_s), \\qquad \\boldsymbol\\sigma_f^{\\rm v}=2g_S\\phi_f\\mu_f \\dev\\o...",
+   "implementations": [
+    {
+     "file": "moose_app/src/materials/ADFractureFluidBalance.C",
+     "line": 345,
+     "line_end": 345,
+     "object": "ADFractureFluidBalance",
+     "method": "computeQpProperties",
+     "role": "sigma_f^v/phi_f = 2 g_S mu^app dev sym grad_x v_f.",
+     "confidence": "high",
+     "anchor_text": "auto viscous_stress_over_fraction = deviatoric_rate * (2 * shear_weight * apparent_viscosity);"
+    },
+    {
+     "file": "moose_app/src/materials/ADFractureFluidBalance.C",
+     "line": 367,
+     "line_end": 368,
+     "object": "ADFractureFluidBalance",
+     "method": "computeQpProperties",
+     "role": "Drag b_f/phi_f = -g_D mu/(kappa k_r) phi_f (v_f - v_s).",
+     "confidence": "high",
+     "anchor_text": "const auto unit_fraction_momentum ="
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "label": "eq:brinkman",
+   "section_file": "sections/s4_governing.tex",
+   "tex_line": 254,
+   "latex_excerpt": "\\mathbf 0=\\nabla_{\\mathbf x}\\cdot\\boldsymbol\\sigma_f^{\\rm v} -\\phi_f\\nabla_{\\mathbf x}\\bar p_f+\\rho_f\\mathbf g -g_D\\phi_f^2\\mu_f\\boldsymb...",
+   "implementations": [
+    {
+     "file": "moose_app/src/materials/ADFractureFluidBalance.C",
+     "line": 356,
+     "line_end": 390,
+     "object": "ADFractureFluidBalance",
+     "method": "computeQpProperties",
+     "role": "Assembles the phase momentum: Piola of phi_f sigma_f^v, pressure force -phi_f grad p_f, drag and body force.",
+     "confidence": "high",
+     "anchor_text": "_viscous_piola[_qp] = viscous_stress_over_fraction * inverse.transpose() * (jacobian * phi_shear);"
+    },
+    {
+     "file": "moose_app/src/kernels/ADFractureWeakBalance.C",
+     "line": 84,
+     "line_end": 96,
+     "object": "ADFractureWeakBalance",
+     "method": "computeQpResidual",
+     "role": "Weak residual from local/gradient momentum properties.",
+     "confidence": "high",
+     "anchor_text": "ADReal residual = 0;"
+    },
+    {
+     "file": "moose_app/src/dgkernels/ADFracturePressureJumpFace.C",
+     "line": 31,
+     "line_end": 40,
+     "object": "ADFracturePressureJumpFace",
+     "method": "computeQpResidual",
+     "role": "Centered face work of pressure jumps for the integrated pressure force.",
+     "confidence": "medium",
+     "anchor_text": "ADReal ADFracturePressureJumpFace::computeQpResidual(Moose::DGResidualType type)"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "label": "eq:cubic-law",
+   "section_file": "sections/s4_governing.tex",
+   "tex_line": 272,
+   "latex_excerpt": "\\int_{-w/2}^{w/2}\\phi_fv_{f,1}\\,dx_2 =-\\frac{\\phi_fw^3}{12\\mu_f}\\frac{\\partial\\bar p_f}{\\partial x_1}.",
+   "implementations": [],
+   "notes": "Analytic limit used for verification (s7); recovered by the Brinkman closure, no direct code."
+  },
+  {
+   "label": "eq:slit-relperm",
+   "section_file": "sections/s4_governing.tex",
+   "tex_line": 295,
+   "latex_excerpt": "k_w=\\tfrac12S_w^2(3-S_w),\\qquad k_g=S_g^3+\\tfrac32\\frac{\\mu_g}{\\mu_w}S_g\\big(1-S_g^2\\big).",
+   "implementations": [
+    {
+     "file": "moose_app/src/materials/ADFractureFluidBalance.C",
+     "line": 340,
+     "line_end": 342,
+     "object": "ADFractureFluidBalance",
+     "method": "computeQpProperties",
+     "role": "k_w = S^2(3-S)/2 (wall layer) and k_g = S^3 + 1.5 (mu_g/mu_w) S (1-S^2) (core layer).",
+     "confidence": "high",
+     "anchor_text": "const ADReal k = _slit_layer == \"wall\""
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "label": "eq:slit-multiplier",
+   "section_file": "sections/s4_governing.tex",
+   "tex_line": 306,
+   "latex_excerpt": "r_f=\\frac{S_f+\\epsilon_k}{k_f+\\epsilon_k},",
+   "implementations": [
+    {
+     "file": "moose_app/src/materials/ADFractureFluidBalance.C",
+     "line": 343,
+     "line_end": 343,
+     "object": "ADFractureFluidBalance",
+     "method": "computeQpProperties",
+     "role": "Shear viscosity multiplied by r_f = (S + eps_k)/(k_f + eps_k).",
+     "confidence": "high",
+     "anchor_text": "apparent_viscosity *= (S + _slit_floor) / (k + _slit_floor);"
+    }
+   ],
+   "notes": "eps_k = slit_permeability_floor (default 1e-4)."
+  },
+  {
+   "label": "eq:energy-balance",
+   "section_file": "sections/s4_governing.tex",
+   "tex_line": 328,
+   "latex_excerpt": "\\frac{d}{dt}\\left(\\mathcal U+\\mathcal K\\right) =-\\int_{\\mathcal B}\\left[\\sum_f\\left(g_D\\phi_f^2\\mu_f (\\mathbf v_f-\\mathbf v_s)\\cdot\\bolds...",
+   "implementations": [],
+   "notes": "Theory only: dissipation inequality."
+  },
+  {
+   "label": "eq:wl-scaling",
+   "section_file": "sections/s5_wl_limit.tex",
+   "tex_line": 22,
+   "latex_excerpt": "\\mathbf F=\\mathbf I+\\eta\\nabla_{\\mathbf X}\\widehat{\\mathbf u},\\qquad \\bar p_E=\\eta\\widehat p,\\qquad G_{cs}=\\eta^2\\widehat G_{cs},\\qquad \\...",
+   "implementations": [],
+   "notes": "Theory only: small-strain scaling."
+  },
+  {
+   "label": "eq:mineral-linearized",
+   "section_file": "sections/s5_wl_limit.tex",
+   "tex_line": 34,
+   "latex_excerpt": "\\phi_{s0}(\\bar J-1) =\\eta\\frac K{K_s}\\big(1-m(\\alpha)\\big) \\operatorname{tr}\\widehat{\\boldsymbol\\varepsilon} -\\eta\\,C(\\alpha)\\,\\widehat p...",
+   "implementations": [],
+   "notes": "Theory only."
+  },
+  {
+   "label": "eq:wl-limit-energy",
+   "section_file": "sections/s5_wl_limit.tex",
+   "tex_line": 51,
+   "latex_excerpt": "\\lim_{\\eta\\to0} \\frac{W'-J\\bar p_E+\\eta(1-\\phi_{s0})\\widehat p}{\\eta^2} ={}&g(\\alpha)\\Omega^+(\\widehat{\\boldsymbol\\varepsilon}) +\\Omega^-...",
+   "implementations": [],
+   "notes": "Theory only: limit energy; Wilson-Landis parameters enter via input data."
+  },
+  {
+   "label": "eq:wl-parameter-map",
+   "section_file": "sections/s5_wl_limit.tex",
+   "tex_line": 61,
+   "latex_excerpt": "\\mu^s=G,\\qquad \\alpha_{\\rm WL}=B_0=1-\\frac K{K_s},\\qquad \\varphi_0=1-\\phi_{s0},\\qquad \\frac1N=\\frac{\\phi_{s0}-K/K_s}{K_s},\\qquad \\widehat...",
+   "implementations": [],
+   "notes": "Parameter map applied in validation drivers (Python), not C++."
+  },
+  {
+   "label": "eq:damaged-biot",
+   "section_file": "sections/s5_wl_limit.tex",
+   "tex_line": 74,
+   "latex_excerpt": "B(\\alpha)=B_0+(1-B_0)m(\\alpha),\\qquad \\left.\\frac{\\partial(J\\phi)}{\\partial\\bar p_E}\\right|_{\\mathbf F,\\alpha} =C(\\alpha),",
+   "implementations": [
+    {
+     "file": "moose_app/src/materials/ADReferenceDamageEnergy.C",
+     "line": 403,
+     "line_end": 403,
+     "object": "ADReferenceDamageEnergy",
+     "method": "computeQpProperties",
+     "role": "C(alpha) appears as the pore-storage coefficient; B(alpha) itself is not formed.",
+     "confidence": "low",
+     "anchor_text": "const ADReal c=compression*(1-chi)+damaged_compliance*chi, x=(_K[s]/_Ks[s])*(1-chi);"
+    }
+   ],
+   "notes": "Derived identity."
+  },
+  {
+   "label": "eq:hydraulic-scaling",
+   "section_file": "sections/s5_wl_limit.tex",
+   "tex_line": 101,
+   "latex_excerpt": "t=\\eta^{-3}\\widehat t,\\qquad Q=\\eta^4\\widehat Q,\\qquad \\kappa=\\eta^3\\widehat\\kappa,",
+   "implementations": [],
+   "notes": "Theory only."
+  },
+  {
+   "label": "eq:apparent-viscosity",
+   "section_file": "sections/s5_wl_limit.tex",
+   "tex_line": 137,
+   "latex_excerpt": "\\mu_f^{\\rm app} =\\mu_f\\,\\phi\\left(\\frac{\\lambda}{\\lambda-1}\\right)^{3}, \\qquad \\lambda\\geq\\lambda_c .",
+   "implementations": [
+    {
+     "file": "moose_app/src/materials/ADFractureFluidBalance.C",
+     "line": 305,
+     "line_end": 331,
+     "object": "ADFractureFluidBalance",
+     "method": "computeQpProperties",
+     "role": "mu^app = mu (lambda/(lambda-1))^3, times the fluid fraction phi = 1 - phi_s for the intrinsic closure, with lambda >= lambda_c.",
+     "confidence": "high",
+     "anchor_text": "if (_minimum_open_stretch)"
+    }
+   ],
+   "notes": "Active when minimum_open_stretch = lambda_c > 1."
+  },
+  {
+   "label": "eq:eg-flux",
+   "section_file": "sections/s6_numerics.tex",
+   "tex_line": 68,
+   "latex_excerpt": "\\widehat{\\mathbf W_f}\\cdot\\mathbf N =\\{\\mathbf W_f\\}\\cdot\\mathbf N -\\frac{\\gamma_p}{h_e}\\{\\mathbf N\\cdot\\mathbf M_f\\mathbf N\\}[\\bar p_f],",
+   "implementations": [
+    {
+     "file": "moose_app/src/dgkernels/ADEGPhaseMassFlux.C",
+     "line": 28,
+     "line_end": 36,
+     "object": "ADEGPhaseMassFlux",
+     "method": "computeQpResidual",
+     "role": "Centered face flux {W_f}.N plus penalty gamma_p/h_e {N.M_f N}[p_f].",
+     "confidence": "high",
+     "anchor_text": "ADReal ADEGPhaseMassFlux::computeQpResidual(Moose::DGResidualType type)"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "label": "eq:capillary-diffusion",
+   "section_file": "sections/s7_verification.tex",
+   "tex_line": 115,
+   "latex_excerpt": "S_g=0.5+0.1\\cos(\\pi x)\\,e^{-0.4\\pi^2t},\\qquad \\bar p_w-\\langle\\bar p_w\\rangle=-\\tfrac{c}{2}\\left(S_g-0.5\\right).",
+   "implementations": [],
+   "notes": "Manufactured verification solution (s7), no C++."
+  },
+  {
+   "label": "eq:kgd-toughness",
+   "section_file": "sections/s7_kgd.tex",
+   "tex_line": 9,
+   "latex_excerpt": "\\mathcal K=K'\\left(E'^3\\mu'Q\\right)^{-1/4},\\qquad K'=4\\sqrt{2/\\pi}\\,K_{Ic},\\qquad \\mu'=12\\mu_w,",
+   "implementations": [],
+   "notes": "Analytic KGD reference; evaluated in validation/application/kgd_*.py, not C++."
+  },
+  {
+   "label": "eq:kgd-k-vertex",
+   "section_file": "sections/s7_kgd.tex",
+   "tex_line": 19,
+   "latex_excerpt": "\\ell=\\left(\\frac{E'Qt}{2\\sqrt\\pi K_{Ic}}\\right)^{2/3},\\qquad p=\\frac{K_{Ic}}{\\sqrt{\\pi\\ell}},\\qquad w(0)=\\frac{4p\\ell}{E'} .",
+   "implementations": [],
+   "notes": "Analytic KGD reference; evaluated in validation/application/kgd_*.py, not C++."
+  },
+  {
+   "label": "eq:app-action",
+   "section_file": "sections/a1_variation.tex",
+   "tex_line": 12,
+   "latex_excerpt": "\\delta\\int_{t_1}^{t_2}(T-U)\\,dt+ \\int_{t_1}^{t_2}(\\delta W+\\delta C_1+\\delta C_2)\\,dt=0,",
+   "implementations": [],
+   "notes": "Theory only / derivation step."
+  },
+  {
+   "label": "eq:app-constraints",
+   "section_file": "sections/a1_variation.tex",
+   "tex_line": 26,
+   "latex_excerpt": "C_1=\\int_{\\mathcal B}\\lambda\\left(\\sum_\\xi\\phi_\\xi-1\\right)dv,\\qquad C_2=\\sum_\\xi\\int_{\\mathcal B_{\\xi0}}\\pi_\\xi \\left(J_\\xi-\\frac{\\rho_{...",
+   "implementations": [],
+   "notes": "Theory only / derivation step."
+  },
+  {
+   "label": "eq:app-virtual-work",
+   "section_file": "sections/a1_variation.tex",
+   "tex_line": 36,
+   "latex_excerpt": "\\delta W= \\int_{\\mathcal B}\\sum_\\xi \\left(\\rho_\\xi\\mathbf g+\\mathbf b_\\xi\\right)\\cdot\\delta\\mathbf x_\\xi\\,dv +\\int_{\\partial\\mathcal B}\\s...",
+   "implementations": [],
+   "notes": "Theory only / derivation step."
+  },
+  {
+   "label": "eq:app-pressures",
+   "section_file": "sections/a1_variation.tex",
+   "tex_line": 49,
+   "latex_excerpt": "\\bar p_s=\\bar\\rho_s^2\\frac{\\partial\\psi_s^{\\rm b}}{\\partial\\bar\\rho_s}-h_s, \\qquad \\bar p_f=\\bar\\rho_f^2\\frac{d\\psi_f}{d\\bar\\rho_f}.",
+   "implementations": [],
+   "notes": "Theory only / derivation step."
+  },
+  {
+   "label": "eq:app-effective-stress",
+   "section_file": "sections/a1_variation.tex",
+   "tex_line": 65,
+   "latex_excerpt": "\\boldsymbol\\sigma_s'=\\rho_s\\frac{\\partial\\psi_s^{\\rm b}}{\\partial\\mathbf F} \\mathbf F^T-\\nabla_{\\mathbf x}\\alpha\\otimes\\boldsymbol\\xi_\\al...",
+   "implementations": [
+    {
+     "file": "moose_app/src/materials/ADReferenceDamageEnergy.C",
+     "line": 453,
+     "line_end": 453,
+     "object": "ADReferenceDamageEnergy",
+     "method": "computeQpProperties",
+     "role": "Microstress contribution -grad alpha x xi_alpha to the stress (in the total Piola form).",
+     "confidence": "low",
+     "anchor_text": "_P[_qp] -= (ADRankTwoTensor::outerProduct(spatial,spatial_micro)+I*pE)*Finv.transpose()*J;"
+    }
+   ],
+   "notes": "Derivation step; implemented only inside eq:total-stress-explicit."
+  },
+  {
+   "label": "eq:app-domain-variation",
+   "section_file": "sections/a1_variation.tex",
+   "tex_line": 80,
+   "latex_excerpt": "\\delta\\int_{\\mathcal B(t)}\\phi\\gamma\\,dv =\\int_{\\mathcal B}\\sum_f\\gamma_f \\left(\\delta_f\\phi_f-\\delta\\mathbf x_f\\cdot\\nabla_{\\mathbf x}\\p...",
+   "implementations": [],
+   "notes": "Theory only / derivation step."
+  },
+  {
+   "label": "eq:app-momentum",
+   "section_file": "sections/a1_variation.tex",
+   "tex_line": 93,
+   "latex_excerpt": "\\rho_s\\mathbf a_s &=\\nabla_{\\mathbf x}\\cdot\\boldsymbol\\sigma_s' -(1-\\phi)\\nabla_{\\mathbf x}\\bar p_E +\\phi\\frac{\\partial\\gamma}{\\partial\\a...",
+   "implementations": [
+    {
+     "file": "moose_app/src/materials/ADFractureFluidBalance.C",
+     "line": 262,
+     "line_end": 264,
+     "object": "ADFractureFluidBalance",
+     "method": "computeQpProperties",
+     "role": "Fluid inertia and body force rho_f (a_f - g).",
+     "confidence": "low",
+     "anchor_text": "if (_include_inertia)"
+    }
+   ],
+   "notes": "Derivation step; the quasistatic implemented balances are eq:brinkman and eq:total-momentum."
+  },
+  {
+   "label": "eq:app-tractions",
+   "section_file": "sections/a1_variation.tex",
+   "tex_line": 100,
+   "latex_excerpt": "\\mathbf t_s=\\left[\\boldsymbol\\sigma_s'-(1-\\phi)\\bar p_E\\mathbf I +\\phi\\gamma\\mathbf I\\right]\\mathbf n,\\qquad \\mathbf t_f=-\\phi_f\\bar p_f\\...",
+   "implementations": [
+    {
+     "file": "moose_app/src/bcs/ADFracturePressureExteriorWork.C",
+     "line": 27,
+     "line_end": 31,
+     "object": "ADFracturePressureExteriorWork",
+     "method": "computeQpResidual",
+     "role": "Exterior partial-pressure work -phi_f p_f n pulled back to the reference surface.",
+     "confidence": "medium",
+     "anchor_text": "ADReal ADFracturePressureExteriorWork::computeQpResidual()"
+    },
+    {
+     "file": "moose_app/src/bcs/ADFractureReservoirTraction.C",
+     "line": 32,
+     "line_end": 39,
+     "object": "ADFractureReservoirTraction",
+     "method": "computeQpResidual",
+     "role": "Prescribed reservoir pressure traction phi p J F^{-T} N.",
+     "confidence": "low",
+     "anchor_text": "ADReal"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "label": "eq:app-total-momentum",
+   "section_file": "sections/a1_variation.tex",
+   "tex_line": 112,
+   "latex_excerpt": "\\sum_\\xi\\rho_\\xi\\mathbf a_\\xi =\\nabla_{\\mathbf x}\\cdot\\left(\\boldsymbol\\sigma_s'-\\bar p_E\\mathbf I\\right) +\\rho\\mathbf g .",
+   "implementations": [
+    {
+     "file": "moose_app/src/kernels/ADFractureMixtureMomentum.C",
+     "line": 38,
+     "line_end": 52,
+     "object": "ADFractureMixtureMomentum",
+     "method": "computeQpResidual",
+     "role": "Reference weak form of the total momentum.",
+     "confidence": "medium",
+     "anchor_text": "ADReal ADFractureMixtureMomentum::computeQpResidual()"
+    }
+   ],
+   "notes": "Spatial derivation of eq:total-momentum."
+  },
+  {
+   "label": "eq:app-damage-force",
+   "section_file": "sections/a1_variation.tex",
+   "tex_line": 129,
+   "latex_excerpt": "Y=\\rho_s\\frac{\\partial\\psi_s^{\\rm b}}{\\partial\\alpha} +\\phi_s\\frac{G_{cs}}{2\\ell_0}\\alpha +\\phi\\frac{\\partial\\gamma}{\\partial\\alpha},\\qqu...",
+   "implementations": [
+    {
+     "file": "moose_app/src/materials/ADReferenceDamageEnergy.C",
+     "line": 434,
+     "line_end": 435,
+     "object": "ADReferenceDamageEnergy",
+     "method": "computeQpProperties",
+     "role": "Same damage force, in reference form eq:damage-force.",
+     "confidence": "low",
+     "anchor_text": "_damage_force[_qp] += factor*(local.damage+Pvol*x_d*logJ-Pvol*Pvol*c_d/2)+"
+    }
+   ],
+   "notes": "Derivation step."
+  },
+  {
+   "label": "eq:app-gradient-rate",
+   "section_file": "sections/a2_thermo.tex",
+   "tex_line": 13,
+   "latex_excerpt": "\\frac{D_s(\\nabla_{\\mathbf x}\\alpha)}{Dt} =\\nabla_{\\mathbf x}\\dot\\alpha -(\\nabla_{\\mathbf x}\\mathbf v_s)^T\\nabla_{\\mathbf x}\\alpha .",
+   "implementations": [],
+   "notes": "Theory only / derivation step."
+  },
+  {
+   "label": "eq:app-free-rate",
+   "section_file": "sections/a2_thermo.tex",
+   "tex_line": 32,
+   "latex_excerpt": "&\\sum_\\xi\\rho_\\xi\\frac{D_\\xi\\psi_\\xi}{Dt} +\\frac{D_s(\\phi\\gamma)}{Dt}+\\phi\\gamma\\nabla_{\\mathbf x}\\cdot\\mathbf v_s\\\\ &\\qquad=\\mathbf T_s:...",
+   "implementations": [],
+   "notes": "Theory only / derivation step."
+  },
+  {
+   "label": "eq:app-kinetic-rate",
+   "section_file": "sections/a2_thermo.tex",
+   "tex_line": 50,
+   "latex_excerpt": "\\sum_\\xi\\rho_\\xi\\frac{D_\\xi}{Dt}\\left(\\tfrac12|\\mathbf v_\\xi|^2\\right) ={}&\\nabla_{\\mathbf x}\\cdot \\left(\\mathbf T_s^T\\mathbf v_s-\\sum_f\\...",
+   "implementations": [],
+   "notes": "Theory only / derivation step."
+  },
+  {
+   "label": "eq:app-total-energy",
+   "section_file": "sections/a2_thermo.tex",
+   "tex_line": 65,
+   "latex_excerpt": "&\\sum_\\xi\\rho_\\xi\\frac{D_\\xi}{Dt}\\left(\\psi_\\xi+\\tfrac12|\\mathbf v_\\xi|^2\\right) +\\frac{D_s(\\phi\\gamma)}{Dt}+\\phi\\gamma\\nabla_{\\mathbf x}...",
+   "implementations": [],
+   "notes": "Theory only / derivation step."
+  },
+  {
+   "label": "eq:app-coleman-noll",
+   "section_file": "sections/a2_thermo.tex",
+   "tex_line": 84,
+   "latex_excerpt": "\\theta\\Gamma=R_\\alpha\\dot\\alpha-\\sum_\\xi\\mathbf b_\\xi\\cdot\\mathbf v_\\xi +\\sum_f\\boldsymbol\\sigma_f^{\\rm v}:\\nabla_{\\mathbf x}\\mathbf v_f\\...",
+   "implementations": [],
+   "notes": "Theory only / derivation step."
+  },
+  {
+   "label": "eq:app-dissipation",
+   "section_file": "sections/a2_thermo.tex",
+   "tex_line": 95,
+   "latex_excerpt": "\\theta\\Gamma=\\sum_f\\Big[g_D\\phi_f^2\\mu_f(\\mathbf v_f-\\mathbf v_s)\\cdot \\boldsymbol\\kappa_f^{-1}(\\mathbf v_f-\\mathbf v_s) +2g_S\\phi_f\\mu_f...",
+   "implementations": [
+    {
+     "file": "moose_app/src/materials/ADFractureFluidBalance.C",
+     "line": 345,
+     "line_end": 355,
+     "object": "ADFractureFluidBalance",
+     "method": "computeQpProperties",
+     "role": "Viscous dissipation property fracture_viscous_dissipation_<f>.",
+     "confidence": "low",
+     "anchor_text": "auto viscous_stress_over_fraction = deviatoric_rate * (2 * shear_weight * apparent_viscosity);"
+    },
+    {
+     "file": "moose_app/src/kernels/ADFractureWeakBalance.C",
+     "line": 94,
+     "line_end": 95,
+     "object": "ADFractureWeakBalance",
+     "method": "computeQpResidual",
+     "role": "Optional damage viscosity eta_alpha alpha_dot (rate_coefficient on the damage row).",
+     "confidence": "low",
+     "anchor_text": "if (_rate)"
+    }
+   ],
+   "notes": "Diagnostic only."
+  },
+  {
+   "label": "eq:app-enrichment-jumps",
+   "section_file": "sections/a3_discretization.tex",
+   "tex_line": 19,
+   "latex_excerpt": "[\\bar p_w]=[p^0],\\qquad [\\bar p_g]=[p^0]+c(\\alpha)[S^0],",
+   "implementations": [
+    {
+     "file": "moose_app/src/materials/ADReferenceDamageEnergy.C",
+     "line": 318,
+     "line_end": 324,
+     "object": "ADReferenceDamageEnergy",
+     "method": "computeQpProperties",
+     "role": "p_w and S include the cell enrichments, so p_g = p_w + c(alpha) S carries [p^0] + c[S^0].",
+     "confidence": "medium",
+     "anchor_text": "const ADReal pw = _pw[_qp] + _pw_enrichment[_qp];"
+    },
+    {
+     "file": "ParsedMaterial",
+     "line": null,
+     "line_end": null,
+     "object": "ParsedMaterial",
+     "method": null,
+     "role": "Input-file material eg_pressure_enrichment_g = pressure_cell + c(d) saturation_cell (gas_water_fracture.py).",
+     "confidence": "medium"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "label": "eq:app-brinkman-mobility",
+   "section_file": "sections/a3_discretization.tex",
+   "tex_line": 34,
+   "latex_excerpt": "\\mathbf H_E=\\sum_i\\left(|\\mathbf k_i|^2\\mathbf I+ \\mathbf k_i\\otimes\\mathbf k_i/3\\right),\\qquad \\mathbf D_f=\\frac{\\mu_fg_D}{\\kappa k_{{\\r...",
+   "implementations": [
+    {
+     "file": "moose_app/src/materials/ReferenceEGBrinkmanTransport.C",
+     "line": 66,
+     "line_end": 73,
+     "object": "ReferenceEGBrinkmanTransport",
+     "method": "computeQpProperties",
+     "role": "H_E from F^{-T}F^{-1}/h^2, D_f = mu g_D/(kappa k_r) I + mu^app g_S/phi_f H_E, M_f = J rhobar F^{-1} D^{-1} F^{-T}.",
+     "confidence": "high",
+     "anchor_text": "const auto metric = inverse.transpose() * reference_projector * inverse / (h * h);"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "label": "eq:app-paired-rows",
+   "section_file": "sections/a3_discretization.tex",
+   "tex_line": 49,
+   "latex_excerpt": "R_p(v)=R_g(v)+R_w(v)+\\mathcal D_g(S_g,v)+\\mathcal D_w(S_w,v),\\qquad R_{S}(v)=R_g(v)+\\mathcal D_g(S_g,v),",
+   "implementations": [
+    {
+     "file": "moose_app/src/kernels/ADEGEntropyDiffusion.C",
+     "line": 17,
+     "line_end": 18,
+     "object": "ADEGEntropyDiffusion",
+     "method": "computeQpResidual",
+     "role": "Volume part of D_f, added to both total (R_p) and gas (R_S) rows.",
+     "confidence": "medium",
+     "anchor_text": "ADReal ADEGEntropyDiffusion::computeQpResidual()"
+    },
+    {
+     "file": "input file row assembly",
+     "line": null,
+     "line_end": null,
+     "object": "input file row assembly",
+     "method": null,
+     "role": "Pairing of R_g, R_w and D_f on the pressure and saturation rows is set by kernel blocks in the input.",
+     "confidence": "medium"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "label": "eq:app-entropy-form",
+   "section_file": "sections/a3_discretization.tex",
+   "tex_line": 63,
+   "latex_excerpt": "\\mathcal D_f(S_f,v) ={}&\\sum_E\\int_E\\bar\\rho_f\\nu_h\\nabla S_f\\cdot\\nabla v\\,dV +\\sum_e\\int_e\\{\\bar\\rho_f\\nu_h\\nabla v\\}\\cdot\\mathbf N[S_f...",
+   "implementations": [
+    {
+     "file": "moose_app/src/kernels/ADEGEntropyDiffusion.C",
+     "line": 17,
+     "line_end": 18,
+     "object": "ADEGEntropyDiffusion",
+     "method": "computeQpResidual",
+     "role": "Volume term rhobar_f nu_h grad S . grad v.",
+     "confidence": "high",
+     "anchor_text": "ADReal ADEGEntropyDiffusion::computeQpResidual()"
+    },
+    {
+     "file": "moose_app/src/dgkernels/ADEGEntropyDiffusionFace.C",
+     "line": 24,
+     "line_end": 35,
+     "object": "ADEGEntropyDiffusionFace",
+     "method": "computeQpResidual",
+     "role": "SIPG face terms: average flux, adjoint term and penalty gamma_nu/h_e {rho nu}[S].",
+     "confidence": "high",
+     "anchor_text": "ADReal ADEGEntropyDiffusionFace::computeQpResidual(Moose::DGResidualType type)"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "label": "eq:app-volume-residual",
+   "section_file": "sections/a3_discretization.tex",
+   "tex_line": 74,
+   "latex_excerpt": "r_{f,E}=\\delta_t(J\\rho_f)+\\nabla\\cdot\\mathcal P_E(\\mathbf W_f)-s_f ,",
+   "implementations": [
+    {
+     "file": "moose_app/src/auxkernels/ReferenceEGEntropyViscosityAux.C",
+     "line": 58,
+     "line_end": 95,
+     "object": "ReferenceEGEntropyViscosityAux",
+     "method": "computeValue",
+     "role": "delta_t(J rho_f) + div P_E(W_f) - s_f with P_E an affine flux fit (divergence at line 73).",
+     "confidence": "high",
+     "anchor_text": "for(unsigned q=0;q<_qrule->n_points();++q)"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "label": "eq:app-facet-detector",
+   "section_file": "sections/a3_discretization.tex",
+   "tex_line": 83,
+   "latex_excerpt": "j_{f,E}=\\max_{e\\ni E,\\ \\mathbf X\\in e} \\left(\\frac{|[\\mathbf W_f]\\cdot\\mathbf N|} {h_e\\min_\\pm(J\\phi\\bar\\rho_f)^\\pm} +\\frac{\\max_\\pm|\\mat...",
+   "implementations": [
+    {
+     "file": "moose_app/src/userobjects/ReferenceEGFluxJumpIndicator.C",
+     "line": 25,
+     "line_end": 38,
+     "object": "ReferenceEGFluxJumpIndicator",
+     "method": "execute",
+     "role": "|[W_f].N|/(h min J phi rho) + max|a.N| |[S]|/h, maximized over element faces.",
+     "confidence": "high",
+     "anchor_text": "void ReferenceEGFluxJumpIndicator::execute()"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "label": "eq:app-transport-speed",
+   "section_file": "sections/a3_discretization.tex",
+   "tex_line": 95,
+   "latex_excerpt": "\\mathbf a_f=\\mathbf F^{-1} \\left[\\mathbf I+\\frac{\\mu_fg_D}{\\kappa k_{{\\rm r}f}}\\mathbf D_f^{-1} \\left(S_f\\frac{\\partial\\ln k_{{\\rm r}f}}{...",
+   "implementations": [
+    {
+     "file": "moose_app/src/materials/ReferenceEGBrinkmanTransport.C",
+     "line": 74,
+     "line_end": 79,
+     "object": "ReferenceEGBrinkmanTransport",
+     "method": "computeQpProperties",
+     "role": "a_f = F^{-1}[I + mu g_D/(kappa k_r) D^{-1}(S d ln k_r/dS - 1)] q_f/phi_f.",
+     "confidence": "high",
+     "anchor_text": "const ADReal saturation = fraction / _porosity[_qp];"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "label": "eq:app-entropy-viscosity",
+   "section_file": "sections/a3_discretization.tex",
+   "tex_line": 104,
+   "latex_excerpt": "R_{f,E}=|E'(S_f)|\\max\\left(\\frac{|r_{f,E}|}{J\\bar\\rho_f\\max(\\phi,\\phi_{\\min})}, j_{f,E}\\right),\\qquad \\nu_{f,E}=\\Pi_E\\min\\left(\\lambda_{\\...",
+   "implementations": [
+    {
+     "file": "moose_app/src/auxkernels/ReferenceEGEntropyViscosityAux.C",
+     "line": 83,
+     "line_end": 102,
+     "object": "ReferenceEGEntropyViscosityAux",
+     "method": "computeValue",
+     "role": "R = |E'(S)| max(|r|/(J rho max(phi,phi_min)), j); nu = min(lambda_L h |a|, lambda_E h^2 R/N).",
+     "confidence": "high",
+     "anchor_text": "const Real s=std::clamp(_S[_qp]+_enrichment[_qp],0.,1.);"
+    },
+    {
+     "file": "moose_app/src/postprocessors/ReferenceEGEntropySpread.C",
+     "line": 17,
+     "line_end": 26,
+     "object": "ReferenceEGEntropySpread",
+     "method": "execute",
+     "role": "Entropy spread N used to normalize the residual.",
+     "confidence": "high",
+     "anchor_text": "void ReferenceEGEntropySpread::execute()"
+    },
+    {
+     "file": "ParsedAux",
+     "line": null,
+     "line_end": null,
+     "object": "ParsedAux",
+     "method": null,
+     "role": "Phase maximum Pi_E over the two phase viscosities, in the input file.",
+     "confidence": "medium"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "label": "eq:app-corner-aperture",
+   "section_file": "sections/a3_discretization.tex",
+   "tex_line": 127,
+   "latex_excerpt": "\\lambda=0.7\\operatorname{avg}_EJ^{Q1} +0.3\\max_{a}J^{Q1}(\\boldsymbol\\xi_a),",
+   "implementations": [
+    {
+     "file": "moose_app/src/materials/ADQ1ApparentViscosityStretch.C",
+     "line": 84,
+     "line_end": 84,
+     "object": "ADQ1ApparentViscosityStretch",
+     "method": "computeQpProperties",
+     "role": "lambda = 0.7 avg J^{Q1} + 0.3 max over corners J^{Q1}.",
+     "confidence": "high",
+     "anchor_text": "_effective_jacobian[_qp] = 0.7 * average + 0.3 * maximum;"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "label": "eq:app-smooth-aperture",
+   "section_file": "sections/a3_discretization.tex",
+   "tex_line": 135,
+   "latex_excerpt": "\\frac{(\\lambda-1)^2+4\\lambda_c(\\lambda_c-1)} {(\\lambda-1)^2+4(\\lambda_c-1)^2},",
+   "implementations": [
+    {
+     "file": "moose_app/src/materials/ADFractureFluidBalance.C",
+     "line": 310,
+     "line_end": 322,
+     "object": "ADFractureFluidBalance",
+     "method": "computeQpProperties",
+     "role": "Smooth cubic-base factor [(lambda-1)^2 + 4 lambda_c(lambda_c-1)]/[(lambda-1)^2 + 4(lambda_c-1)^2] below 2(lambda_c-1).",
+     "confidence": "high",
+     "anchor_text": "if (_smooth_viscosity_scaling && normal_stretch > 1)"
+    }
+   ],
+   "notes": "Selected by smooth_viscosity_scaling = true."
+  },
+  {
+   "label": "eq:app-exterior-stiffness",
+   "section_file": "sections/a4_exterior.tex",
+   "tex_line": 24,
+   "latex_excerpt": "\\mathbf D_n=\\frac GR \\begin{bmatrix} n+1+(n-1)/\\kappa_{\\rm e} & n+1-(n-1)/\\kappa_{\\rm e}\\\\ n+1-(n-1)/\\kappa_{\\rm e} & n+1+(n-1)/\\kappa_{\\...",
+   "implementations": [
+    {
+     "file": "moose_app/src/userobjects/QuarterCircleExteriorData.C",
+     "line": 70,
+     "line_end": 84,
+     "object": "QuarterCircleExteriorData",
+     "method": "stiffness",
+     "role": "D_n = G/R [n+1 \u00b1 (n-1)/kappa_e] with kappa_e = (lambda+3G)/(lambda+G).",
+     "confidence": "high",
+     "anchor_text": "Real"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "label": "eq:app-exterior-functional",
+   "section_file": "sections/a4_exterior.tex",
+   "tex_line": 42,
+   "latex_excerpt": "\\mathscr E_\\Gamma(\\mathbf u_h,\\mathbf c) =\\mathbf c^T\\mathbf D\\mathbf b(\\mathbf u_h) -\\tfrac12\\mathbf c^T\\mathbf L\\mathbf D\\mathbf c .",
+   "implementations": [
+    {
+     "file": "moose_app/src/bcs/ADQuarterCircleExterior.C",
+     "line": 62,
+     "line_end": 74,
+     "object": "ADQuarterCircleExterior",
+     "method": "computeQpResidual",
+     "role": "Displacement row: variation of c^T D b(u_h) (modal traction) minus far-field traction.",
+     "confidence": "high",
+     "anchor_text": "ADReal"
+    },
+    {
+     "file": "moose_app/src/bcs/ADQuarterCircleExterior.C",
+     "line": 76,
+     "line_end": 96,
+     "object": "ADQuarterCircleExterior",
+     "method": "modalResiduals",
+     "role": "Modal rows: D b(u_h - u_far).",
+     "confidence": "high",
+     "anchor_text": "void"
+    },
+    {
+     "file": "moose_app/src/scalarkernels/ADQuarterCircleExteriorModes.C",
+     "line": 23,
+     "line_end": 30,
+     "object": "ADQuarterCircleExteriorModes",
+     "method": "computeQpResidual",
+     "role": "Self-stiffness -L D c.",
+     "confidence": "high",
+     "anchor_text": "ADReal"
+    }
+   ],
+   "notes": ""
+  }
+ ],
+ "moose_app_files": [
+  {
+   "file": "moose_app/include/auxkernels/ReferenceEGEntropyViscosityAux.h",
+   "lines": 24
+  },
+  {
+   "file": "moose_app/include/base/FourPhaseFractureApp.h",
+   "lines": 24
+  },
+  {
+   "file": "moose_app/include/bcs/ADEGPhaseReservoirMassFlux.h",
+   "lines": 17
+  },
+  {
+   "file": "moose_app/include/bcs/ADFluidFollowsSolidBC.h",
+   "lines": 15
+  },
+  {
+   "file": "moose_app/include/bcs/ADFracturePressureExteriorWork.h",
+   "lines": 17
+  },
+  {
+   "file": "moose_app/include/bcs/ADFractureReservoirTraction.h",
+   "lines": 21
+  },
+  {
+   "file": "moose_app/include/bcs/ADPhaseNoNormalFlow.h",
+   "lines": 31
+  },
+  {
+   "file": "moose_app/include/bcs/ADQuarterCircleExterior.h",
+   "lines": 32
+  },
+  {
+   "file": "moose_app/include/convergence/AcceleratedFlowMechanicsSplitConvergence.h",
+   "lines": 19
+  },
+  {
+   "file": "moose_app/include/convergence/DamageProjectedAcceleratedSplitConvergence.h",
+   "lines": 20
+  },
+  {
+   "file": "moose_app/include/convergence/FlowMechanicsSplitConvergence.h",
+   "lines": 21
+  },
+  {
+   "file": "moose_app/include/dampers/FracturePositivityDamper.h",
+   "lines": 21
+  },
+  {
+   "file": "moose_app/include/dgkernels/ADEGEntropyDiffusionFace.h",
+   "lines": 16
+  },
+  {
+   "file": "moose_app/include/dgkernels/ADEGPhaseMassFlux.h",
+   "lines": 16
+  },
+  {
+   "file": "moose_app/include/dgkernels/ADFracturePressureFractionFace.h",
+   "lines": 18
+  },
+  {
+   "file": "moose_app/include/dgkernels/ADFracturePressureJumpFace.h",
+   "lines": 18
+  },
+  {
+   "file": "moose_app/include/dirackernels/ADReferenceEGPointVolumeInjection.h",
+   "lines": 18
+  },
+  {
+   "file": "moose_app/include/dirackernels/ReferenceEGPointMassInjection.h",
+   "lines": 14
+  },
+  {
+   "file": "moose_app/include/kernels/ADEGEntropyDiffusion.h",
+   "lines": 14
+  },
+  {
+   "file": "moose_app/include/kernels/ADFlowMechanicsSplitStabilization.h",
+   "lines": 18
+  },
+  {
+   "file": "moose_app/include/kernels/ADFractureMixtureMomentum.h",
+   "lines": 20
+  },
+  {
+   "file": "moose_app/include/kernels/ADFractureSolidKinematics.h",
+   "lines": 17
+  },
+  {
+   "file": "moose_app/include/kernels/ADFractureWeakBalance.h",
+   "lines": 25
+  },
+  {
+   "file": "moose_app/include/kernels/ADUniformScalarField.h",
+   "lines": 16
+  },
+  {
+   "file": "moose_app/include/kernels/PrescribedNodalValue.h",
+   "lines": 21
+  },
+  {
+   "file": "moose_app/include/materials/ADFractureFluidBalance.h",
+   "lines": 58
+  },
+  {
+   "file": "moose_app/include/materials/ADFractureNormalStretch.h",
+   "lines": 22
+  },
+  {
+   "file": "moose_app/include/materials/ADFracturePhasePressureGradient.h",
+   "lines": 20
+  },
+  {
+   "file": "moose_app/include/materials/ADQ1ApparentViscosityStretch.h",
+   "lines": 20
+  },
+  {
+   "file": "moose_app/include/materials/ADReferenceDamageEnergy.h",
+   "lines": 54
+  },
+  {
+   "file": "moose_app/include/materials/ReferenceEGBrinkmanTransport.h",
+   "lines": 22
+  },
+  {
+   "file": "moose_app/include/materials/ReferenceEGDarcyTransport.h",
+   "lines": 18
+  },
+  {
+   "file": "moose_app/include/materials/ReferenceEGLegacyFluxTransport.h",
+   "lines": 19
+  },
+  {
+   "file": "moose_app/include/postprocessors/ReferenceEGEntropySpread.h",
+   "lines": 19
+  },
+  {
+   "file": "moose_app/include/postprocessors/ReferenceEGReservoirOutflow.h",
+   "lines": 17
+  },
+  {
+   "file": "moose_app/include/preconditioners/VIReducedFieldSplitPreconditioner.h",
+   "lines": 33
+  },
+  {
+   "file": "moose_app/include/problems/FractureBoundedLateJacobianProbeProblem.h",
+   "lines": 24
+  },
+  {
+   "file": "moose_app/include/problems/FractureJacobianProbeProblem.h",
+   "lines": 20
+  },
+  {
+   "file": "moose_app/include/problems/FractureLateJacobianProbeProblem.h",
+   "lines": 19
+  },
+  {
+   "file": "moose_app/include/problems/FractureProblem.h",
+   "lines": 29
+  },
+  {
+   "file": "moose_app/include/problems/FractureResidualExportProblem.h",
+   "lines": 18
+  },
+  {
+   "file": "moose_app/include/scalarkernels/ADQuarterCircleExteriorModes.h",
+   "lines": 15
+  },
+  {
+   "file": "moose_app/include/timesteppers/FractureTimeSequenceStepper.h",
+   "lines": 14
+  },
+  {
+   "file": "moose_app/include/userobjects/AcceleratedFlowMechanicsSplitLag.h",
+   "lines": 11
+  },
+  {
+   "file": "moose_app/include/userobjects/AccurateResidualKSPConvergence.h",
+   "lines": 18
+  },
+  {
+   "file": "moose_app/include/userobjects/ExactZeroLURegistration.h",
+   "lines": 14
+  },
+  {
+   "file": "moose_app/include/userobjects/FlowMechanicsSplitLag.h",
+   "lines": 13
+  },
+  {
+   "file": "moose_app/include/userobjects/QuarterCircleExteriorData.h",
+   "lines": 33
+  },
+  {
+   "file": "moose_app/include/userobjects/ReferenceEGFluxJumpIndicator.h",
+   "lines": 21
+  },
+  {
+   "file": "moose_app/include/userobjects/ReferenceEGPointMassSource.h",
+   "lines": 28
+  },
+  {
+   "file": "moose_app/include/userobjects/ReleasedReliableLURegistration.h",
+   "lines": 14
+  },
+  {
+   "file": "moose_app/include/userobjects/ReliableExactZeroLURegistration.h",
+   "lines": 14
+  },
+  {
+   "file": "moose_app/include/userobjects/TrueResidualKSPConvergence.h",
+   "lines": 18
+  },
+  {
+   "file": "moose_app/include/utils/AccurateLinearResidual.h",
+   "lines": 143
+  },
+  {
+   "file": "moose_app/include/utils/ReferenceDamageConstitutive.h",
+   "lines": 160
+  },
+  {
+   "file": "moose_app/include/utils/ReferenceEGReservoirFlux.h",
+   "lines": 13
+  },
+  {
+   "file": "moose_app/src/auxkernels/ReferenceEGEntropyViscosityAux.C",
+   "lines": 103
+  },
+  {
+   "file": "moose_app/src/base/FourPhaseFractureApp.C",
+   "lines": 51
+  },
+  {
+   "file": "moose_app/src/bcs/ADEGPhaseReservoirMassFlux.C",
+   "lines": 26
+  },
+  {
+   "file": "moose_app/src/bcs/ADFluidFollowsSolidBC.C",
+   "lines": 30
+  },
+  {
+   "file": "moose_app/src/bcs/ADFracturePressureExteriorWork.C",
+   "lines": 31
+  },
+  {
+   "file": "moose_app/src/bcs/ADFractureReservoirTraction.C",
+   "lines": 39
+  },
+  {
+   "file": "moose_app/src/bcs/ADPhaseNoNormalFlow.C",
+   "lines": 112
+  },
+  {
+   "file": "moose_app/src/bcs/ADQuarterCircleExterior.C",
+   "lines": 130
+  },
+  {
+   "file": "moose_app/src/convergence/AcceleratedFlowMechanicsSplitConvergence.C",
+   "lines": 158
+  },
+  {
+   "file": "moose_app/src/convergence/DamageProjectedAcceleratedSplitConvergence.C",
+   "lines": 210
+  },
+  {
+   "file": "moose_app/src/convergence/FlowMechanicsSplitConvergence.C",
+   "lines": 73
+  },
+  {
+   "file": "moose_app/src/dampers/FracturePositivityDamper.C",
+   "lines": 142
+  },
+  {
+   "file": "moose_app/src/dgkernels/ADEGEntropyDiffusionFace.C",
+   "lines": 35
+  },
+  {
+   "file": "moose_app/src/dgkernels/ADEGPhaseMassFlux.C",
+   "lines": 36
+  },
+  {
+   "file": "moose_app/src/dgkernels/ADFracturePressureFractionFace.C",
+   "lines": 36
+  },
+  {
+   "file": "moose_app/src/dgkernels/ADFracturePressureJumpFace.C",
+   "lines": 40
+  },
+  {
+   "file": "moose_app/src/dirackernels/ADReferenceEGPointVolumeInjection.C",
+   "lines": 44
+  },
+  {
+   "file": "moose_app/src/dirackernels/ReferenceEGPointMassInjection.C",
+   "lines": 27
+  },
+  {
+   "file": "moose_app/src/kernels/ADEGEntropyDiffusion.C",
+   "lines": 18
+  },
+  {
+   "file": "moose_app/src/kernels/ADFlowMechanicsSplitStabilization.C",
+   "lines": 39
+  },
+  {
+   "file": "moose_app/src/kernels/ADFractureMixtureMomentum.C",
+   "lines": 52
+  },
+  {
+   "file": "moose_app/src/kernels/ADFractureSolidKinematics.C",
+   "lines": 30
+  },
+  {
+   "file": "moose_app/src/kernels/ADFractureWeakBalance.C",
+   "lines": 97
+  },
+  {
+   "file": "moose_app/src/kernels/ADUniformScalarField.C",
+   "lines": 27
+  },
+  {
+   "file": "moose_app/src/kernels/PrescribedNodalValue.C",
+   "lines": 77
+  },
+  {
+   "file": "moose_app/src/main.C",
+   "lines": 18
+  },
+  {
+   "file": "moose_app/src/materials/ADFractureFluidBalance.C",
+   "lines": 399
+  },
+  {
+   "file": "moose_app/src/materials/ADFractureNormalStretch.C",
+   "lines": 55
+  },
+  {
+   "file": "moose_app/src/materials/ADFracturePhasePressureGradient.C",
+   "lines": 59
+  },
+  {
+   "file": "moose_app/src/materials/ADQ1ApparentViscosityStretch.C",
+   "lines": 85
+  },
+  {
+   "file": "moose_app/src/materials/ADReferenceDamageEnergy.C",
+   "lines": 512
+  },
+  {
+   "file": "moose_app/src/materials/ReferenceEGBrinkmanTransport.C",
+   "lines": 80
+  },
+  {
+   "file": "moose_app/src/materials/ReferenceEGDarcyTransport.C",
+   "lines": 33
+  },
+  {
+   "file": "moose_app/src/materials/ReferenceEGLegacyFluxTransport.C",
+   "lines": 47
+  },
+  {
+   "file": "moose_app/src/postprocessors/ReferenceEGEntropySpread.C",
+   "lines": 31
+  },
+  {
+   "file": "moose_app/src/postprocessors/ReferenceEGReservoirOutflow.C",
+   "lines": 24
+  },
+  {
+   "file": "moose_app/src/preconditioners/VIReducedFieldSplitPreconditioner.C",
+   "lines": 254
+  },
+  {
+   "file": "moose_app/src/problems/FractureBoundedLateJacobianProbeProblem.C",
+   "lines": 186
+  },
+  {
+   "file": "moose_app/src/problems/FractureJacobianProbeProblem.C",
+   "lines": 146
+  },
+  {
+   "file": "moose_app/src/problems/FractureLateJacobianProbeProblem.C",
+   "lines": 35
+  },
+  {
+   "file": "moose_app/src/problems/FractureProblem.C",
+   "lines": 131
+  },
+  {
+   "file": "moose_app/src/problems/FractureResidualExportProblem.C",
+   "lines": 64
+  },
+  {
+   "file": "moose_app/src/scalarkernels/ADQuarterCircleExteriorModes.C",
+   "lines": 30
+  },
+  {
+   "file": "moose_app/src/timesteppers/FractureTimeSequenceStepper.C",
+   "lines": 31
+  },
+  {
+   "file": "moose_app/src/userobjects/AcceleratedFlowMechanicsSplitLag.C",
+   "lines": 32
+  },
+  {
+   "file": "moose_app/src/userobjects/AccurateResidualKSPConvergence.C",
+   "lines": 114
+  },
+  {
+   "file": "moose_app/src/userobjects/ExactZeroLURegistration.C",
+   "lines": 105
+  },
+  {
+   "file": "moose_app/src/userobjects/FlowMechanicsSplitLag.C",
+   "lines": 30
+  },
+  {
+   "file": "moose_app/src/userobjects/QuarterCircleExteriorData.C",
+   "lines": 119
+  },
+  {
+   "file": "moose_app/src/userobjects/ReferenceEGFluxJumpIndicator.C",
+   "lines": 50
+  },
+  {
+   "file": "moose_app/src/userobjects/ReferenceEGPointMassSource.C",
+   "lines": 47
+  },
+  {
+   "file": "moose_app/src/userobjects/ReleasedReliableLURegistration.C",
+   "lines": 157
+  },
+  {
+   "file": "moose_app/src/userobjects/ReliableExactZeroLURegistration.C",
+   "lines": 148
+  },
+  {
+   "file": "moose_app/src/userobjects/TrueResidualKSPConvergence.C",
+   "lines": 111
+  }
+ ]
+}

@@ -1,0 +1,30 @@
+{
+  "scope": "Observe nonlinear iteration caps separately from physical acceptance thresholds",
+  "case": "KGD-constraint-profile-range-mpi4-t2p51002-r3",
+  "observed_unix": 1796899079.063605,
+  "nonlinear_iteration_cap": 40,
+  "adaptive_optimal_iterations": 40,
+  "max_iteration_failures_in_captured_log": 7,
+  "all_reported_failed_iteration_counts": [
+    40,
+    40,
+    40,
+    40,
+    40,
+    40,
+    40
+  ],
+  "last_failed_solve_seconds": 1358.39,
+  "source_log_prefix_bytes": 1189212,
+  "source_log_prefix_sha256": "c3eb17e82087587a04503cd0cda73d7a1a07d8fb37007e188c3d309a0db46ecf",
+  "same_iteration_cap_and_adaptive_target": true,
+  "physical_acceptance_tolerance_changed": false,
+  "live_input_or_solver_changed": false,
+  "interpretation": "The adaptive target equals the hard nonlinear iteration cap; attempts that need more iterations fail and are retried at smaller time steps. More iteration headroom is a numerical control to test, not a relaxation of physical acceptance.",
+  "speedup_from_larger_budget_verified": false,
+  "next_action": "Use a separately qualified native continuation and bounded comparison before changing the pinned running cohort; retain original residual and physical gates.",
+  "bindings": {
+    ".archive/KGD-main-iteration-cap-observation-20261210-r1/log-prefix.log": "c3eb17e82087587a04503cd0cda73d7a1a07d8fb37007e188c3d309a0db46ecf",
+    ".archive/KGD-main-iteration-cap-observation-20261210-r1/flow.i": "62b72daa10d7d141993a9909550a06b1913012342eb6ac8e4f1aaa2e86292783"
+  }
+}

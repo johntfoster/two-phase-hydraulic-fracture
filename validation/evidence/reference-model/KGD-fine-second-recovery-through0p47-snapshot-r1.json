@@ -1,0 +1,186 @@
+{
+  "scope": "Freeze an explicitly selected accepted KGD checkpoint without stopping it.\n\nThe producer must still be running its next step. Validate actual MPI birth\nidentities, convergence, saved history, checkpoint counter and stable bytes.\nThis snapshot requires separate physical audits and native decoding.\n",
+  "snapshot_integrity_verified": true,
+  "source_case": "KGD-fine-second-recovery-to0p51002-r1",
+  "source_still_running": true,
+  "source_application_exit_code": null,
+  "source_MPI_processes_confirmed_live": [
+    {
+      "pid": 106133,
+      "birth_ticks": 44941157,
+      "rank": 0,
+      "libraries": {
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "cb6505b0ff7d14ca2996518c4870e46be9d4275824941f7e224341fa62e19844"
+      }
+    },
+    {
+      "pid": 106134,
+      "birth_ticks": 44941157,
+      "rank": 1,
+      "libraries": {
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "cb6505b0ff7d14ca2996518c4870e46be9d4275824941f7e224341fa62e19844"
+      }
+    },
+    {
+      "pid": 106135,
+      "birth_ticks": 44941157,
+      "rank": 2,
+      "libraries": {
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "cb6505b0ff7d14ca2996518c4870e46be9d4275824941f7e224341fa62e19844"
+      }
+    },
+    {
+      "pid": 106136,
+      "birth_ticks": 44941157,
+      "rank": 3,
+      "libraries": {
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "cb6505b0ff7d14ca2996518c4870e46be9d4275824941f7e224341fa62e19844"
+      }
+    }
+  ],
+  "producer_interrupted": false,
+  "accepted_saved_states": 16,
+  "accepted_physical_times": [
+    252743.08349609372,
+    272743.0834960937,
+    292743.0834960937,
+    312743.0834960937,
+    332743.0834960937,
+    352743.0834960937,
+    372743.0834960937,
+    382743.0834960937,
+    395243.0834960937,
+    410868.0834960937,
+    430399.3334960937,
+    435399.3334960937,
+    441649.3334960937,
+    449461.8334960937,
+    459227.4584960937,
+    471434.4897460937
+  ],
+  "accepted_normalized_endpoint": 0.47143448974609375,
+  "actual_Newton_updates": 11,
+  "final_projected_residual": 7.827722e-14,
+  "native_checkpoint_counter": "0015",
+  "archived_native_checkpoint": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.archive/KGD-fine-second-recovery-through0p47-native-20261211-r1/build/reference-model/wilson-landis/KGD-fine-second-recovery-to0p51002-r1_cp/0015",
+  "archived_field": ".archive/KGD-fine-second-recovery-through0p47-native-20261211-r1/build/reference-model/wilson-landis/KGD-fine-second-recovery-to0p51002-r1.e",
+  "inherited_two_state_prefix_exact": {
+    "variables": 47,
+    "time_dependent_variables": 13,
+    "static_variables": 34,
+    "prefix_frames": 11,
+    "complete_frames": 16
+  },
+  "all_source_bytes_stable_during_snapshot": true,
+  "nonlinear_convergence_witness": true,
+  "full_physical_audits_still_required": true,
+  "exact_native_readback_still_required": true,
+  "physical_history_qualified": false,
+  "full_KGD_agreement_verified": false,
+  "preserved_files": [
+    {
+      "source": "build/reference-model/wilson-landis/KGD-fine-second-recovery-to0p51002-r1.e",
+      "archived": ".archive/KGD-fine-second-recovery-through0p47-native-20261211-r1/build/reference-model/wilson-landis/KGD-fine-second-recovery-to0p51002-r1.e",
+      "sha256": "e7f035cee926ddb1bc7c3414ece44ae9ab4a8e55a63a231c57abe04109a25566"
+    },
+    {
+      "source": "build/reference-model/wilson-landis/KGD-fine-second-recovery-to0p51002-r1.csv",
+      "archived": ".archive/KGD-fine-second-recovery-through0p47-native-20261211-r1/build/reference-model/wilson-landis/KGD-fine-second-recovery-to0p51002-r1.csv",
+      "sha256": "001866ba11dae063286695f9bc4aee6609ee615a5cbce83fee4fb4fd943e7d27"
+    },
+    {
+      "source": "validation/evidence/reference-model/KGD-fine-second-recovery-to0p51002-r1-input.json",
+      "archived": ".archive/KGD-fine-second-recovery-through0p47-native-20261211-r1/validation/evidence/reference-model/KGD-fine-second-recovery-to0p51002-r1-input.json",
+      "sha256": "cb193ecf6e708d4d18ba505eeaa4f6374bb277a233225b25ce2b91fd8c7cb4c3"
+    },
+    {
+      "source": ".agent-runtime/reference-model/wilson-landis/KGD-fine-second-recovery-to0p51002-r1/flow.i",
+      "archived": ".archive/KGD-fine-second-recovery-through0p47-native-20261211-r1/.agent-runtime/reference-model/wilson-landis/KGD-fine-second-recovery-to0p51002-r1/flow.i",
+      "sha256": "3d8f3b9d12f655dc14883619a832b34bb2f7362cd2cf22aff2af5c8ae63cb20c"
+    },
+    {
+      "source": "build/reference-model/wilson-landis/KGD-fine-second-recovery-to0p51002-r1_cp/0015-restart-1.rd/data",
+      "archived": ".archive/KGD-fine-second-recovery-through0p47-native-20261211-r1/build/reference-model/wilson-landis/KGD-fine-second-recovery-to0p51002-r1_cp/0015-restart-1.rd/data",
+      "sha256": "e3888894e25a9bbffcd249958e2b17917764a7e823a25c14ecbf1e6e04ebc8c8"
+    },
+    {
+      "source": "build/reference-model/wilson-landis/KGD-fine-second-recovery-to0p51002-r1_cp/0015-restart-1.rd/header",
+      "archived": ".archive/KGD-fine-second-recovery-through0p47-native-20261211-r1/build/reference-model/wilson-landis/KGD-fine-second-recovery-to0p51002-r1_cp/0015-restart-1.rd/header",
+      "sha256": "d2412d6a4ad89b660d7a808344994a54439d9fefe08ad416cf6bdf05e3fa2dcd"
+    },
+    {
+      "source": "build/reference-model/wilson-landis/KGD-fine-second-recovery-to0p51002-r1_cp/0015-restart-0.rd/data",
+      "archived": ".archive/KGD-fine-second-recovery-through0p47-native-20261211-r1/build/reference-model/wilson-landis/KGD-fine-second-recovery-to0p51002-r1_cp/0015-restart-0.rd/data",
+      "sha256": "f4ffbf53c81572983f4d53ab64231bfd15433a5eaadce6cce5c49596ce0b9493"
+    },
+    {
+      "source": "build/reference-model/wilson-landis/KGD-fine-second-recovery-to0p51002-r1_cp/0015-restart-0.rd/header",
+      "archived": ".archive/KGD-fine-second-recovery-through0p47-native-20261211-r1/build/reference-model/wilson-landis/KGD-fine-second-recovery-to0p51002-r1_cp/0015-restart-0.rd/header",
+      "sha256": "424212b0d9f9edc4d78de52104753a06e2c531be98bb69c9b019291bc0f2534c"
+    },
+    {
+      "source": "build/reference-model/wilson-landis/KGD-fine-second-recovery-to0p51002-r1_cp/0015-restart-3.rd/data",
+      "archived": ".archive/KGD-fine-second-recovery-through0p47-native-20261211-r1/build/reference-model/wilson-landis/KGD-fine-second-recovery-to0p51002-r1_cp/0015-restart-3.rd/data",
+      "sha256": "6e72d860551d41f53f43290e88857b36603d5a1671f6336321afa83c596bb10f"
+    },
+    {
+      "source": "build/reference-model/wilson-landis/KGD-fine-second-recovery-to0p51002-r1_cp/0015-restart-3.rd/header",
+      "archived": ".archive/KGD-fine-second-recovery-through0p47-native-20261211-r1/build/reference-model/wilson-landis/KGD-fine-second-recovery-to0p51002-r1_cp/0015-restart-3.rd/header",
+      "sha256": "eeb146bb55553009b1e295b75f77a2dd6a48fe331678ec6db91ec4d7931973cf"
+    },
+    {
+      "source": "build/reference-model/wilson-landis/KGD-fine-second-recovery-to0p51002-r1_cp/0015-mesh.cpa.gz/1/split-1-0.gz",
+      "archived": ".archive/KGD-fine-second-recovery-through0p47-native-20261211-r1/build/reference-model/wilson-landis/KGD-fine-second-recovery-to0p51002-r1_cp/0015-mesh.cpa.gz/1/split-1-0.gz",
+      "sha256": "640b9f49981bedf892b8696db759760c6c353a736248b1161468ebc02be0186a"
+    },
+    {
+      "source": "build/reference-model/wilson-landis/KGD-fine-second-recovery-to0p51002-r1_cp/0015-mesh.cpa.gz/1/header.gz",
+      "archived": ".archive/KGD-fine-second-recovery-through0p47-native-20261211-r1/build/reference-model/wilson-landis/KGD-fine-second-recovery-to0p51002-r1_cp/0015-mesh.cpa.gz/1/header.gz",
+      "sha256": "cd248315ce3e6f885d47f7244c37d1badbf01bb42d836c37341c0232e0c70b1b"
+    },
+    {
+      "source": "build/reference-model/wilson-landis/KGD-fine-second-recovery-to0p51002-r1_cp/0015-mesh.cpa.gz/meta_data_mesh.rd/data",
+      "archived": ".archive/KGD-fine-second-recovery-through0p47-native-20261211-r1/build/reference-model/wilson-landis/KGD-fine-second-recovery-to0p51002-r1_cp/0015-mesh.cpa.gz/meta_data_mesh.rd/data",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "source": "build/reference-model/wilson-landis/KGD-fine-second-recovery-to0p51002-r1_cp/0015-mesh.cpa.gz/meta_data_mesh.rd/header",
+      "archived": ".archive/KGD-fine-second-recovery-through0p47-native-20261211-r1/build/reference-model/wilson-landis/KGD-fine-second-recovery-to0p51002-r1_cp/0015-mesh.cpa.gz/meta_data_mesh.rd/header",
+      "sha256": "cd4949de555a87fbb1b71eb4560e7188af2cc180f6e560eae71ffe486e62f2ee"
+    },
+    {
+      "source": "build/reference-model/wilson-landis/KGD-fine-second-recovery-to0p51002-r1_cp/0015-restart-2.rd/data",
+      "archived": ".archive/KGD-fine-second-recovery-through0p47-native-20261211-r1/build/reference-model/wilson-landis/KGD-fine-second-recovery-to0p51002-r1_cp/0015-restart-2.rd/data",
+      "sha256": "19b44c2aa512c095f7756ec4a7d8abf936bdc32732327c93ecd15646d915fc05"
+    },
+    {
+      "source": "build/reference-model/wilson-landis/KGD-fine-second-recovery-to0p51002-r1_cp/0015-restart-2.rd/header",
+      "archived": ".archive/KGD-fine-second-recovery-through0p47-native-20261211-r1/build/reference-model/wilson-landis/KGD-fine-second-recovery-to0p51002-r1_cp/0015-restart-2.rd/header",
+      "sha256": "e742540463db5756ab378044a73f9da7fb83198fcaf82e20dc923bd0f05e0dab"
+    }
+  ],
+  "observed_unix": 1797003182.0445542,
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/snapshot_running_kgd_accepted_state_r2.py": "df98bf0051300bf7405fe6f4168ef926381bf6651c8201b4305b6c7f212c3a2c",
+    ".agent-runtime/detached-launches/KGD-fine-second-recovery-r1-handle.json": "c43adc75568e211bb820432bfc52adca5e9408ef9be426006cd2067f45a3ce4d",
+    ".agent-runtime/queue-KGD-fine-second-recovery-r1.py": "2eae0d2fe6f468e63e095e17407ad825900369b80beb5325a5d7c561a34eed4f",
+    ".archive/KGD-fine-second-recovery-through0p47-native-20261211-r1/accepted-step15.log": "fde16b6704fb1ffff13af9c880ef90b8340e6e27288a1e76f6e7ab808c70eaa7",
+    "build/reference-model/wilson-landis/KGD-fine-first-target25-accepted-prefix-r1.e": "153b8a51f354c952a4fc9f46b39ed641140a5fd6a52c39abd07b59543ca14377",
+    ".archive/KGD-fine-second-recovery-through0p47-native-20261211-r1/build/reference-model/wilson-landis/KGD-fine-second-recovery-to0p51002-r1.e": "e7f035cee926ddb1bc7c3414ece44ae9ab4a8e55a63a231c57abe04109a25566",
+    ".archive/KGD-fine-second-recovery-through0p47-native-20261211-r1/build/reference-model/wilson-landis/KGD-fine-second-recovery-to0p51002-r1.csv": "001866ba11dae063286695f9bc4aee6609ee615a5cbce83fee4fb4fd943e7d27",
+    ".archive/KGD-fine-second-recovery-through0p47-native-20261211-r1/validation/evidence/reference-model/KGD-fine-second-recovery-to0p51002-r1-input.json": "cb193ecf6e708d4d18ba505eeaa4f6374bb277a233225b25ce2b91fd8c7cb4c3",
+    ".archive/KGD-fine-second-recovery-through0p47-native-20261211-r1/.agent-runtime/reference-model/wilson-landis/KGD-fine-second-recovery-to0p51002-r1/flow.i": "3d8f3b9d12f655dc14883619a832b34bb2f7362cd2cf22aff2af5c8ae63cb20c",
+    ".archive/KGD-fine-second-recovery-through0p47-native-20261211-r1/build/reference-model/wilson-landis/KGD-fine-second-recovery-to0p51002-r1_cp/0015-restart-1.rd/data": "e3888894e25a9bbffcd249958e2b17917764a7e823a25c14ecbf1e6e04ebc8c8",
+    ".archive/KGD-fine-second-recovery-through0p47-native-20261211-r1/build/reference-model/wilson-landis/KGD-fine-second-recovery-to0p51002-r1_cp/0015-restart-1.rd/header": "d2412d6a4ad89b660d7a808344994a54439d9fefe08ad416cf6bdf05e3fa2dcd",
+    ".archive/KGD-fine-second-recovery-through0p47-native-20261211-r1/build/reference-model/wilson-landis/KGD-fine-second-recovery-to0p51002-r1_cp/0015-restart-0.rd/data": "f4ffbf53c81572983f4d53ab64231bfd15433a5eaadce6cce5c49596ce0b9493",
+    ".archive/KGD-fine-second-recovery-through0p47-native-20261211-r1/build/reference-model/wilson-landis/KGD-fine-second-recovery-to0p51002-r1_cp/0015-restart-0.rd/header": "424212b0d9f9edc4d78de52104753a06e2c531be98bb69c9b019291bc0f2534c",
+    ".archive/KGD-fine-second-recovery-through0p47-native-20261211-r1/build/reference-model/wilson-landis/KGD-fine-second-recovery-to0p51002-r1_cp/0015-restart-3.rd/data": "6e72d860551d41f53f43290e88857b36603d5a1671f6336321afa83c596bb10f",
+    ".archive/KGD-fine-second-recovery-through0p47-native-20261211-r1/build/reference-model/wilson-landis/KGD-fine-second-recovery-to0p51002-r1_cp/0015-restart-3.rd/header": "eeb146bb55553009b1e295b75f77a2dd6a48fe331678ec6db91ec4d7931973cf",
+    ".archive/KGD-fine-second-recovery-through0p47-native-20261211-r1/build/reference-model/wilson-landis/KGD-fine-second-recovery-to0p51002-r1_cp/0015-mesh.cpa.gz/1/split-1-0.gz": "640b9f49981bedf892b8696db759760c6c353a736248b1161468ebc02be0186a",
+    ".archive/KGD-fine-second-recovery-through0p47-native-20261211-r1/build/reference-model/wilson-landis/KGD-fine-second-recovery-to0p51002-r1_cp/0015-mesh.cpa.gz/1/header.gz": "cd248315ce3e6f885d47f7244c37d1badbf01bb42d836c37341c0232e0c70b1b",
+    ".archive/KGD-fine-second-recovery-through0p47-native-20261211-r1/build/reference-model/wilson-landis/KGD-fine-second-recovery-to0p51002-r1_cp/0015-mesh.cpa.gz/meta_data_mesh.rd/data": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    ".archive/KGD-fine-second-recovery-through0p47-native-20261211-r1/build/reference-model/wilson-landis/KGD-fine-second-recovery-to0p51002-r1_cp/0015-mesh.cpa.gz/meta_data_mesh.rd/header": "cd4949de555a87fbb1b71eb4560e7188af2cc180f6e560eae71ffe486e62f2ee",
+    ".archive/KGD-fine-second-recovery-through0p47-native-20261211-r1/build/reference-model/wilson-landis/KGD-fine-second-recovery-to0p51002-r1_cp/0015-restart-2.rd/data": "19b44c2aa512c095f7756ec4a7d8abf936bdc32732327c93ecd15646d915fc05",
+    ".archive/KGD-fine-second-recovery-through0p47-native-20261211-r1/build/reference-model/wilson-landis/KGD-fine-second-recovery-to0p51002-r1_cp/0015-restart-2.rd/header": "e742540463db5756ab378044a73f9da7fb83198fcaf82e20dc923bd0f05e0dab"
+  }
+}

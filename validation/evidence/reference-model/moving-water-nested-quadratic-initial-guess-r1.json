@@ -1,0 +1,26 @@
+{
+  "passed": true,
+  "scope": "Check the imported initial guess against the source Q2 field independently.\n\nThe two Cartesian grids share every tangential nodal coordinate. Reconstruct\nthe source's quadratic normal restriction at every target node, including\nnodes that were not source nodes. Retain a linear-interpolation control.\n",
+  "source_case": "moving-water-normal106-traction-free-preparation-r1-prepare",
+  "target_case": "moving-water-normal8-candidate-traction-free-preparation-r1-prepare",
+  "target_nodes": 264325,
+  "target_nodes_outside_source_normal_nodes": 222130,
+  "maximum_Q2_restriction_errors": [
+    3.2612801348363973e-16,
+    1.5378323614534395e-15
+  ],
+  "maximum_linear_normal_interpolation_differences": [
+    0.00010092156947432373,
+    0.00020656939210677086
+  ],
+  "actual_import_preserves_quadratic_displacement": true,
+  "lower_order_initial_guess_defect_demonstrated": false,
+  "static_equilibrium_or_opening_qualified": false,
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/verify_nested_quadratic_guess_r1.py": "44123fbda3b80fa4e78d166d7efe3c2f32daded1502cced1235095e7f1c46419",
+    "validation/evidence/reference-model/moving-water-normal106-traction-free-preparation-r1-prepare.json": "0840d2a65df8dbb16c96a557eeef2ebf581147f148dbde2f3f22243e3de558ed",
+    "build/reference-model/moving-water-normal106-traction-free-preparation-r1-prepare.e": "8183f19085869f865f5bc8e1d221553ddba2a203961bb2247db0bd09428adaa3",
+    "validation/evidence/reference-model/moving-water-normal8-candidate-traction-free-preparation-r1-prepare.json": "286034c272f4ca11c8df7797368482e2549be23af6edc541b35792420dbeff1b",
+    "build/reference-model/moving-water-normal8-candidate-traction-free-preparation-r1-prepare.e": "3b5dd4824797352e40baf1c8c358c49b1539eff228b33ebd4c8db7e95af3090f"
+  }
+}

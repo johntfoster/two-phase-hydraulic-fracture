@@ -1,0 +1,99 @@
+{
+  "scope": "Check fresh hydraulic initialization against its own prepared finite state.\n\nMatch exact coordinates without interpolating fields. Keep displacements,\ndamage and every exterior mode; verify zero initial pressure and flux.\nThis initialization check supplies no propagation or convergence evidence.\n",
+  "case": "KGD-target25-core40-h0p5-sequence-t0p05002-r1",
+  "prepared_case": "KGD-target25-core40-h0p5-preparation-r1",
+  "passed": true,
+  "metrics": {
+    "ux": {
+      "maximum_absolute_difference": 5.169878828456423e-26,
+      "reference_maximum": 2.79435747654296e-10,
+      "relative_difference": 1.8501136206997895e-16,
+      "passed": true
+    },
+    "uy": {
+      "maximum_absolute_difference": 2.5849394142282115e-25,
+      "reference_maximum": 2.538142572846341e-10,
+      "relative_difference": 1.018437436053638e-15,
+      "passed": true
+    },
+    "d": {
+      "maximum_absolute_difference": 4.163336342344337e-17,
+      "reference_maximum": 1.0,
+      "relative_difference": 4.163336342344337e-17,
+      "passed": true
+    },
+    "modal_0": {
+      "maximum_absolute_difference": 0.0,
+      "reference_maximum": 3.1301635189401254e-12,
+      "passed": true
+    },
+    "modal_1": {
+      "maximum_absolute_difference": 0.0,
+      "reference_maximum": 5.402456014824277e-12,
+      "passed": true
+    },
+    "modal_2": {
+      "maximum_absolute_difference": 0.0,
+      "reference_maximum": 1.803619619934318e-12,
+      "passed": true
+    },
+    "modal_3": {
+      "maximum_absolute_difference": 0.0,
+      "reference_maximum": 2.5707808107734183e-15,
+      "passed": true
+    },
+    "modal_4": {
+      "maximum_absolute_difference": 0.0,
+      "reference_maximum": 5.294651158592212e-16,
+      "passed": true
+    },
+    "modal_5": {
+      "maximum_absolute_difference": 0.0,
+      "reference_maximum": 3.846791236516415e-18,
+      "passed": true
+    },
+    "modal_6": {
+      "maximum_absolute_difference": 0.0,
+      "reference_maximum": 1.1192471918216674e-17,
+      "passed": true
+    },
+    "modal_7": {
+      "maximum_absolute_difference": 0.0,
+      "reference_maximum": 1.7607663141416888e-18,
+      "passed": true
+    },
+    "modal_8": {
+      "maximum_absolute_difference": 0.0,
+      "reference_maximum": 4.882188523807553e-18,
+      "passed": true
+    },
+    "initial_qx": {
+      "maximum_absolute_value": 0.0,
+      "passed": true
+    },
+    "initial_qy": {
+      "maximum_absolute_value": 0.0,
+      "passed": true
+    },
+    "initial_pw": {
+      "maximum_absolute_value": 0.0,
+      "passed": true
+    },
+    "initial_pressure_cell": {
+      "maximum_absolute_value": 0.0,
+      "passed": true
+    }
+  },
+  "exact_coordinate_mapping": true,
+  "solution_values_interpolated": false,
+  "own_prepared_state_used": true,
+  "propagation_or_spatial_convergence_verified": false,
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/verify_prepared_kgd_transfer.py": "5af83fa681f4cfa3fa80f5df14f901fe143661ca8dee260dee432562da3ea5ce",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/verify_unused_gradient_coupled_parity.py": "48e393ab88afdd2a1a98c25885f1b6fad777212315cc60a7b6fc21a435710db2",
+    "validation/evidence/reference-model/KGD-target25-core40-h0p5-sequence-t0p05002-r1.json": "2231b8128e23f7dfa1c6f6e0ae6af5f891c88dfc805f1bbec7bac1eaf52903d8",
+    "validation/evidence/reference-model/KGD-target25-core40-h0p5-preparation-r1.json": "ac75c25f1f6d8de51e45b2695a1bc27fc12c4eca68b3d56777ea611aed6528d0",
+    "build/reference-model/wilson-landis/KGD-target25-core40-h0p5-preparation-r1.e": "b6e6439b964fb60c894cf71d3d34e324de89d99cf5e02d8d006dee2e8cc4ef36",
+    "build/reference-model/wilson-landis/KGD-target25-core40-h0p5-sequence-t0p05002-r1.e": "5aede23c0d8e670ec9f09419cc8835806540127c6ffdc58f1a823ce598f72c34"
+  }
+}

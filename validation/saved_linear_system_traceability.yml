@@ -1,0 +1,33 @@
+scope: Numerical diagnostics of the unchanged assembled finite-deformation system
+new_MOOSE_objects: none
+equations:
+  - eq:ct-constituent-energy
+  - eq:ct-flow-reference-weak
+  - eq:ct-damage
+  - eq:ct-damaged-grain-compliance
+standalone_reader: validation/reference_model/petsc_saved_linear_system.C
+residual_evaluation_bound: validation/reference_model/saved_linear_roundoff.py
+qualified_executable: build/reference-model/saved-linear-system-probe-r2/saved-linear-system
+standalone_controls: saved-linear-system-probe-controls-r2
+converged_MOOSE_export_controls: small-MOOSE-linear-export-qualification-r1
+first_loaded_export_entrypoint: validation/reference_model/capture_first_intrinsic_linear_system_r2.py
+first_loaded_export_qualification: first-intrinsic-linear-capture-qualification-r3
+capture_changes:
+  - Use PC none and one Krylov iteration to avoid a full-matrix factorization
+  - Permit only one Newton iteration and prevent time-step cutback
+  - Export the actual matrix, RHS and trial correction; disable checkpoint output
+input_contract: Restore only diagnostic options to recover the original input byte for byte
+source_free_fields: Exact agreement with the qualified small source
+capture_acceptance: Diagnostic I/O only; no accepted loaded physical state
+linear_solution_acceptance:
+  relative_true_residual: 1e-11
+  absolute_true_residual: 1e-16
+  requires_positive_convergence_reason: true
+monitor_comparison: Bound floating-point evaluation of the same saved A, x and b
+monitor_comparison_is_a_linear_convergence_gate: false
+negative_controls:
+  - Zero correction fails on the nonzero actual right-hand side
+  - Zero reported residual is inconsistent with the unconverged captured system
+  - One-percent perturbed reported residual is inconsistent with the captured system
+fine_loaded_solve_verified: false
+propagating_physical_opening_range_verified: false

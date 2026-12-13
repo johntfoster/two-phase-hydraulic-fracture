@@ -1,0 +1,90 @@
+{
+  "scope": "The 16GiB aggregate resident-memory guard stopped the fine factorization; retain independently observed per-rank peaks and all original failure records.",
+  "case": "pressure-work-stiff-water-low-permeability-target8-superlu-vm16-mpi4-r1",
+  "controlled_stop": true,
+  "application_exit_code": 1,
+  "all_rank_libraries_verified": true,
+  "all_workers_terminal": true,
+  "guard_aggregate_RSS_ceiling_bytes": 17179869184,
+  "maximum_guard_observed_aggregate_RSS_bytes": 18574987264,
+  "independent_observer_maximum_aggregate_RSS_bytes": 16939270144,
+  "independently_retained_rank_observations": {
+    "2483257": {
+      "pid": 2483257,
+      "birth_ticks": 17893401,
+      "rank": 0,
+      "maximum_observed_VmPeak_bytes": 5570600960,
+      "maximum_observed_VmSize_bytes": 5570600960,
+      "maximum_observed_VmHWM_bytes": 4280066048,
+      "maximum_observed_VmRSS_bytes": 4280066048,
+      "last_live_sample": {
+        "VmPeak_bytes": 5570600960,
+        "VmSize_bytes": 5570600960,
+        "VmHWM_bytes": 4279877632,
+        "VmRSS_bytes": 4191170560
+      },
+      "last_live_observed_unix": 1796727585.9051182
+    },
+    "2483259": {
+      "pid": 2483259,
+      "birth_ticks": 17893402,
+      "rank": 1,
+      "maximum_observed_VmPeak_bytes": 5481689088,
+      "maximum_observed_VmSize_bytes": 5481689088,
+      "maximum_observed_VmHWM_bytes": 4260933632,
+      "maximum_observed_VmRSS_bytes": 4260933632,
+      "last_live_sample": {
+        "VmPeak_bytes": 5481689088,
+        "VmSize_bytes": 5481689088,
+        "VmHWM_bytes": 4260933632,
+        "VmRSS_bytes": 4260933632
+      },
+      "last_live_observed_unix": 1796727585.905348
+    },
+    "2483260": {
+      "pid": 2483260,
+      "birth_ticks": 17893402,
+      "rank": 2,
+      "maximum_observed_VmPeak_bytes": 5417013248,
+      "maximum_observed_VmSize_bytes": 5417013248,
+      "maximum_observed_VmHWM_bytes": 4192542720,
+      "maximum_observed_VmRSS_bytes": 4192542720,
+      "last_live_sample": {
+        "VmPeak_bytes": 5417013248,
+        "VmSize_bytes": 5417013248,
+        "VmHWM_bytes": 4192542720,
+        "VmRSS_bytes": 4192542720
+      },
+      "last_live_observed_unix": 1796727585.9055789
+    },
+    "2483261": {
+      "pid": 2483261,
+      "birth_ticks": 17893402,
+      "rank": 3,
+      "maximum_observed_VmPeak_bytes": 5497810944,
+      "maximum_observed_VmSize_bytes": 5497810944,
+      "maximum_observed_VmHWM_bytes": 4294623232,
+      "maximum_observed_VmRSS_bytes": 4294623232,
+      "last_live_sample": {
+        "VmPeak_bytes": 5497810944,
+        "VmSize_bytes": 5497810944,
+        "VmHWM_bytes": 4294623232,
+        "VmRSS_bytes": 4294623232
+      },
+      "last_live_observed_unix": 1796727585.905804
+    }
+  },
+  "observations_are_sampled_lower_bounds": true,
+  "per_rank_virtual_address_limit_bytes": 17179869184,
+  "previous_8GiB_address_cap_cause_established": false,
+  "accepted_loaded_state": false,
+  "physical_opening_range_verified": null,
+  "first_outstanding": "Capture the original first loaded Jacobian/RHS without a factorization; use independently verified offline solves to investigate ordering/memory before another refined coupled trial.",
+  "bindings": {
+    "validation/evidence/reference-model/pressure-work-stiff-water-low-permeability-target8-superlu-vm16-mpi4-r1.json": "6f7f88a61d9bcbe439db2ecd45ef7749407668a3bd00474d8a57de0dca5eaba4",
+    "validation/evidence/reference-model/pressure-work-stiff-water-low-permeability-target8-superlu-vm16-mpi4-r1-resource-control.json": "d6d157cfa306834462425f2711deb2c4487f838747c4799b3f73e386fd38f0b5",
+    ".agent-runtime/detached-launches/pressure-work-stiff-water-low-permeability-target8-superlu-vm16-mpi4-r1-memory-observer-r1.json": "9cde748d778f15d91951af035c59f1188ad7a370119c10e3bb3804bab0bd2811",
+    ".agent-runtime/run-pressure-work-stiff-water-low-permeability-target8-superlu-vm16-mpi4-r1.py": "22f739edc701036449618017892b48f69b60526ff03b34fe3bc6f8f18d6fa477",
+    ".agent-runtime/observe-graded-superlu-memory-r1.py": "9480332af7c57b44740a62dfed25d60e2efcd911368dc8934c92717a19b3b41f"
+  }
+}

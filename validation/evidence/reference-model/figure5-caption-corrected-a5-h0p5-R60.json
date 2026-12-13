@@ -1,0 +1,65 @@
+{
+  "scope": "new finite-material prescribed-pressure center crack; preliminary benchmark, not a claim of figure reproduction",
+  "parameters": {
+    "half_length": 5.0,
+    "spacing": 0.5,
+    "radius": 60.0,
+    "pressure_max": 0.0006,
+    "small_opening_scale": 1,
+    "G": 0.375,
+    "K": 0.625,
+    "K_s": 0.6313131313131313,
+    "calibration_solid_fraction": 0.999,
+    "intact_B": 0.01,
+    "Gc_reference": 9.374999999999999e-07,
+    "sqrt_toughness_ratio": 0.001,
+    "caption_sqrt_toughness_ratio": 0.001,
+    "ell0": 1.0,
+    "ell_s": 2.0,
+    "damage_frozen": false,
+    "null_pivot_solver": true,
+    "analytic_initial_guess": true,
+    "null_pivot_tolerance": 1e-12,
+    "starter_band_half_width": 0.25,
+    "seed_damage": 1.0,
+    "target_half_opening": 0.004,
+    "outer_boundary": "clamped finite square quarter domain",
+    "flow": "prescribed uniform pressure; single water, gas and solid B absent",
+    "published_boundary_difference": "published circular infinite-domain DtN not implemented in this fixture"
+  },
+  "exit_code": -15,
+  "history": [
+    {
+      "time": "0",
+      "opening_at_half_crack": "0.00015468440053471",
+      "opening_at_length": "0.00016304828894134",
+      "pressure": "0",
+      "propagation_damage": "0.60653065971263",
+      "tip_damage": "0.7788007830714",
+      "pressure_load": "0"
+    },
+    {
+      "time": "0.0041666666666667",
+      "opening_at_half_crack": "1.6128188826716e-05",
+      "opening_at_length": "1.6666666666667e-05",
+      "pressure": "1.6823557987026e-06",
+      "propagation_damage": "0.60653065971263",
+      "tip_damage": "0.7788007830714",
+      "pressure_load": "1.6823557987026e-06"
+    },
+    {
+      "time": "0.00625",
+      "opening_at_half_crack": "2.4187427734221e-05",
+      "opening_at_length": "2.5e-05",
+      "pressure": "2.5262519930394e-06",
+      "propagation_damage": "0.60653065971263",
+      "tip_damage": "0.7788007830714",
+      "pressure_load": "2.5262519930394e-06"
+    }
+  ],
+  "input_sha256": "3df9b1cc90ff952e4539d1d88765425f35e36cdeef5c0307fc2673198071a0b8",
+  "library_sha256": "27bb551f4fbdd9ddfb197998dbef87aa308ebb3753d0120f9c12bf1658ecb79e",
+  "library_unchanged_during_run": true,
+  "app_sha256": "7ac436fb61aabde7950da0afb253c1204dbb400ac2e36f334ba610dfeaabf373",
+  "driver_sha256": "964e0cb02352999ea03895d0506c18ba7e60a0acf3c58b1a1521762b710a3944"
+}

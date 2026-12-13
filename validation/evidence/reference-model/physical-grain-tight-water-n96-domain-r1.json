@@ -1,0 +1,92 @@
+{
+  "case": "physical-grain-tight-water-n96-two-step-r1",
+  "passed": true,
+  "history": [
+    {
+      "time": 0.0,
+      "minimum_J": 0.9975781309438317,
+      "minimum_pore_by_entity": {
+        "volume": 0.19998908488044498,
+        "facet": 0.19806071458690389,
+        "corner": 0.19806069290873118
+      },
+      "minimum_density_ratio": 1.0,
+      "raw_saturation_bounds": [
+        0.0,
+        0.0
+      ],
+      "raw_damage_bounds": [
+        0.0,
+        1.0
+      ],
+      "passed": true
+    },
+    {
+      "time": 0.05,
+      "minimum_J": 0.9975781309438317,
+      "minimum_pore_by_entity": {
+        "volume": 0.19998908488044498,
+        "facet": 0.19806071458690389,
+        "corner": 0.19806069290873118
+      },
+      "minimum_density_ratio": 1.0,
+      "raw_saturation_bounds": [
+        0.0,
+        0.0
+      ],
+      "raw_damage_bounds": [
+        0.0,
+        1.0
+      ],
+      "passed": true
+    },
+    {
+      "time": 0.1,
+      "minimum_J": 0.9959768955876865,
+      "minimum_pore_by_entity": {
+        "volume": 0.19997369940016796,
+        "facet": 0.19677725340415564,
+        "corner": 0.1967834549021651
+      },
+      "minimum_density_ratio": 0.9546746050767222,
+      "raw_saturation_bounds": [
+        0.0,
+        0.0
+      ],
+      "raw_damage_bounds": [
+        0.0,
+        1.0
+      ],
+      "passed": true
+    }
+  ],
+  "every_saved_state": true,
+  "phase_field_storage": {
+    "pw": "nodal_CG1",
+    "sg": "nodal_CG1"
+  },
+  "polynomial_positivity_certificate": false,
+  "points_per_element": 36,
+  "samples_per_entity": {
+    "volume": 552960,
+    "facet": 552960,
+    "corner": 138240
+  },
+  "scope": "Run the complete batched domain audit after source-bound qualification.\n\nThe scalar comparison covers every saved state and each entity class in five\ncompleted histories. Preserve its original physical bounds and every current\nsample. This reader does not replace mass, work or opening-resolution gates.\n",
+  "beta_s": 0.04,
+  "grain_compliance_choice": "physical",
+  "elapsed_seconds": 3.56079947300168,
+  "bound_tolerance": 7.105427357601002e-15,
+  "scalar_history_equivalence_qualified": true,
+  "qualification": "validation/evidence/reference-model/compliant-domain-batch-full-history-qualification-r1.json",
+  "original_scalar_audits_unchanged": true,
+  "opening_resolution_item9": "outstanding",
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/audit_qualified_compliant_domain.py": "80d96b5efa10c22bd05e94752ffff458b4dbc368306259e6dc0a7198b474ef61",
+    "validation/evidence/reference-model/physical-grain-tight-water-n96-two-step-r1.json": "029f51f0198bc46c8ed8449ab7983b0c71db95505a36915f4fc58b14ac090c7c",
+    "validation/evidence/reference-model/compliant-domain-batch-full-history-qualification-r1.json": "909ae31228badc8f29ccbffa090fca496bc51396a1e6cce0a45b18ee626e0e87",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/diagnose_compliant_admissibility_batched.py": "2702c0fe2530c976cf35cb30fdc01c36d4743261a0761a1a0dbb5fff69a26d47",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/damaged_grain_field_reference.py": "aa25527946fc578eea6ad57527803521a32dfd19c3229f3e9dc69aebd104e95f",
+    "build/reference-model/physical-grain-tight-water-n96-two-step-r1.e": "a10ccd140f98878bae0a9d1ba8efe1f396e7b21ec52a9a422ffc747875a04e58"
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "scope": "Short physical-water loading from independently passed own compliant-skeleton equilibrium; physical mineral compliance and viscosities retained. Full initial-transfer, mass, work and domain gates required. No propagation or opening-resolution acceptance.",
+  "command": [
+    ".agent/shared/skills/setup-moose-conda/scripts/moose_conda_env.sh",
+    "run",
+    "--",
+    "python3",
+    "validation/reference_model/prepared_pressure_component_gauge.py",
+    "--name",
+    "physical-stiff-water-low-permeability-n24-component-gauge-r1",
+    "--prepared-from",
+    "physical-stiff-water-low-permeability-n24-preparation-r1-prepare",
+    "--cells",
+    "24",
+    "--gas",
+    "0",
+    "--grain-compliance",
+    "physical",
+    "--physical-data-json",
+    "validation/reference_model/cases/physical-stiff-water-low-permeability-r1.json",
+    "--scale-pressure",
+    "1200000000",
+    "--scale-time",
+    ".01",
+    "--mpi-ranks",
+    "2",
+    "--well-half-width",
+    ".75",
+    "--quadrature-order",
+    "SEVENTH",
+    "--dt",
+    ".05",
+    "--end",
+    ".1",
+    "--rate",
+    ".01",
+    "--source-start-time",
+    ".05",
+    "--app",
+    ".agent-runtime/vi-field-split-cohort-r3/moose_app/four_phase_fracture-opt"
+  ],
+  "process_address_space_limit_bytes": 4294967296,
+  "local_MUMPS_factor_caps_MB": {
+    "solid_damage": 2048,
+    "fluid": 2048
+  },
+  "global_memory_floor_bytes": 6442450944,
+  "worker_placements": [
+    {
+      "pid": 3254846,
+      "birth_ticks": 14011301,
+      "rank": 0,
+      "cpu": 10,
+      "limits": "Limit                     Soft Limit           Hard Limit           Units     \nMax cpu time              unlimited            unlimited            seconds   \nMax file size             unlimited            unlimited            bytes     \nMax data size             unlimited            unlimited            bytes     \nMax stack size            8388608              unlimited            bytes     \nMax core file size        0                    unlimited            bytes     \nMax resident set          unlimited            unlimited            bytes     \nMax processes             254756               254756               processes \nMax open files            1048576              1048576              files     \nMax locked memory         8414863360           8414863360           bytes     \nMax address space         4294967296           4294967296           bytes     \nMax file locks            unlimited            unlimited            locks     \nMax pending signals       254756               254756               signals   \nMax msgqueue size         819200               819200               bytes     \nMax nice priority         0                    0                    \nMax realtime priority     0                    0                    \nMax realtime timeout      unlimited            unlimited            us        \n"
+    },
+    {
+      "pid": 3254847,
+      "birth_ticks": 14011301,
+      "rank": 1,
+      "cpu": 11,
+      "limits": "Limit                     Soft Limit           Hard Limit           Units     \nMax cpu time              unlimited            unlimited            seconds   \nMax file size             unlimited            unlimited            bytes     \nMax data size             unlimited            unlimited            bytes     \nMax stack size            8388608              unlimited            bytes     \nMax core file size        0                    unlimited            bytes     \nMax resident set          unlimited            unlimited            bytes     \nMax processes             254756               254756               processes \nMax open files            1048576              1048576              files     \nMax locked memory         8414863360           8414863360           bytes     \nMax address space         4294967296           4294967296           bytes     \nMax file locks            unlimited            unlimited            locks     \nMax pending signals       254756               254756               signals   \nMax msgqueue size         819200               819200               bytes     \nMax nice priority         0                    0                    \nMax realtime priority     0                    0                    \nMax realtime timeout      unlimited            unlimited            us        \n"
+    }
+  ],
+  "started_unix": 1796687796.0475554,
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/run-stiff-water-component-gauge-r1.py": "b2b613eaa783d3af7a0265812f964c23497f4ecea251ab0a4b70252618354205",
+    "validation/reference_model/prepared_pressure_component_gauge.py": "ef0b9d255e8c3a9d958bf9315c96c95e70398391dbd86f357fa65ba7f80efa53"
+  },
+  "child": {
+    "pid": 3252957,
+    "birth_ticks": 14008074
+  },
+  "observed_unix": 1796688131.1629927,
+  "MemAvailable_bytes": 20418752512,
+  "owned_mpi": {
+    "pid": 3254833,
+    "birth_ticks": 14011294
+  },
+  "stage": "diagnostic_terminal",
+  "wrapper_exit_code": 0,
+  "finished_unix": 1796688132.165593,
+  "loaded_flow_accepted": false
+}

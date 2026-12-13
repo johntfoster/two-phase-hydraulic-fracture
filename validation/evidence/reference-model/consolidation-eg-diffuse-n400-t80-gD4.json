@@ -1,0 +1,1492 @@
+{
+  "scope": "Finite-solid diffuse-surface consolidation with prescribed damage and centered EG pressure; condensed reservoir and explicitly compressible water",
+  "parameters": {
+    "G": 1.0,
+    "K": 1.452380952380952,
+    "Ku": 1.75,
+    "Ks": 2.64069264069264,
+    "storage": 0.6803999999999994,
+    "Kfluid": 0.18252871086853764,
+    "B": 0.45,
+    "porosity": 0.1,
+    "Cd": 2.7857142857142856,
+    "diffusivity": 1.3278584707156145,
+    "L": 200.0,
+    "pressure_load": 0.0001,
+    "initial_stretch": 0.9999675691047641,
+    "initial_pressure": 2.1451054541057517e-05,
+    "initial_displacement": 0.006486179047171525,
+    "cells": 400,
+    "steps": 80,
+    "prescribed_damage": "exp(-X/(2 ell0))",
+    "ell0": 1.0,
+    "darcy_exponent": 4,
+    "reference_mesh_width": 0.5,
+    "initial_undrained_profile": "local traction and fixed water mass, integrated strain; interpolation error decreases with mesh refinement",
+    "maximum_local_initial_equilibrium_defect": 6.5569972411763655e-15,
+    "initial_diffuse_surface_displacement": 0.006469422949962028,
+    "interface": "condensed reservoir at fully damaged left trace; total pressure traction and EG reservoir mass flux",
+    "flow": "named Wilson-Landis shear, unscaled viscosity; comparison exponent is recorded explicitly"
+  },
+  "exit_code": 0,
+  "history": [
+    {
+      "time": "0",
+      "integral_pressure_cell": "0",
+      "pressure_right": "3.9589972638132e-05",
+      "surface_displacement": "0.006469422949962",
+      "water_mass": "20.005378819692",
+      "water_outflow": "-9.0634695194625e-05",
+      "pressure_gauge": "0"
+    },
+    {
+      "time": "1.2049476923077",
+      "integral_pressure_cell": "2.5529895630684e-21",
+      "pressure_right": "5.7221653026723e-05",
+      "surface_displacement": "0.0052769240683305",
+      "water_mass": "20.005482310652",
+      "water_outflow": "-8.5888342030594e-05",
+      "pressure_gauge": "1.2962254268192e-22"
+    },
+    {
+      "time": "1.3939889575043",
+      "integral_pressure_cell": "-1.6233419521353e-22",
+      "pressure_right": "5.7221652296561e-05",
+      "surface_displacement": "0.0052736771513463",
+      "water_mass": "20.005494522062",
+      "water_outflow": "-6.459653385212e-05",
+      "pressure_gauge": "1.4416064335904e-23"
+    },
+    {
+      "time": "1.6126884395473",
+      "integral_pressure_cell": "2.1144804408387e-23",
+      "pressure_right": "5.7221652544649e-05",
+      "surface_displacement": "0.0052709250422425",
+      "water_mass": "20.00550509175",
+      "water_outflow": "-4.8329734475776e-05",
+      "pressure_gauge": "-1.4507985220767e-23"
+    },
+    {
+      "time": "1.8656991427721",
+      "integral_pressure_cell": "1.5354540120516e-22",
+      "pressure_right": "5.7221652625335e-05",
+      "surface_displacement": "0.0052685353960016",
+      "water_mass": "20.005514512059",
+      "water_outflow": "-3.7232848288998e-05",
+      "pressure_gauge": "1.9863914562503e-24"
+    },
+    {
+      "time": "2.1584040698634",
+      "integral_pressure_cell": "-4.7666282798368e-23",
+      "pressure_right": "5.7221652663101e-05",
+      "surface_displacement": "0.0052664032019775",
+      "water_mass": "20.005523155208",
+      "water_outflow": "-2.9528540485211e-05",
+      "pressure_gauge": "3.0826889764114e-23"
+    },
+    {
+      "time": "2.4970307494921",
+      "integral_pressure_cell": "-8.8560024331459e-23",
+      "pressure_right": "5.7221652685189e-05",
+      "surface_displacement": "0.0052644461658871",
+      "water_mass": "20.00553131335",
+      "water_outflow": "-2.4091843847406e-05",
+      "pressure_gauge": "2.5279396536586e-23"
+    },
+    {
+      "time": "2.8887837319097",
+      "integral_pressure_cell": "-2.6779972331404e-23",
+      "pressure_right": "5.7221652699719e-05",
+      "surface_displacement": "0.0052625928161092",
+      "water_mass": "20.005539223447",
+      "water_outflow": "-2.0191542849954e-05",
+      "pressure_gauge": "3.2844221574381e-23"
+    },
+    {
+      "time": "3.3419978714493",
+      "integral_pressure_cell": "9.2980270729789e-23",
+      "pressure_right": "5.7221652709902e-05",
+      "surface_displacement": "0.0052607790115191",
+      "water_mass": "20.005547081112",
+      "water_outflow": "-1.7337644701866e-05",
+      "pressure_gauge": "-1.2116737871543e-23"
+    },
+    {
+      "time": "3.8663156571392",
+      "integral_pressure_cell": "-3.0631532058604e-23",
+      "pressure_right": "5.7221652717558e-05",
+      "surface_displacement": "0.0052589815598268",
+      "water_mass": "20.005555019071",
+      "water_outflow": "-1.5139593584624e-05",
+      "pressure_gauge": "-1.8704788425172e-23"
+    },
+    {
+      "time": "4.4728923642783",
+      "integral_pressure_cell": "2.7684701126384e-23",
+      "pressure_right": "5.7221652723424e-05",
+      "surface_displacement": "0.0052571677219937",
+      "water_mass": "20.005563153281",
+      "water_outflow": "-1.3410027657943e-05",
+      "pressure_gauge": "-1.750885377402e-23"
+    },
+    {
+      "time": "5.1746333917347",
+      "integral_pressure_cell": "-5.6351679230175e-24",
+      "pressure_right": "5.7221652728048e-05",
+      "surface_displacement": "0.005255309033973",
+      "water_mass": "20.005571580765",
+      "water_outflow": "-1.2009393308567e-05",
+      "pressure_gauge": "-2.309575691199e-23"
+    },
+    {
+      "time": "5.9864688345069",
+      "integral_pressure_cell": "-7.996510077915e-23",
+      "pressure_right": "5.7221652731717e-05",
+      "surface_displacement": "0.0052533821309376",
+      "water_mass": "20.005580382274",
+      "water_outflow": "-1.0841493380219e-05",
+      "pressure_gauge": "5.9709962835155e-23"
+    },
+    {
+      "time": "6.9256711332951",
+      "integral_pressure_cell": "3.2182495707141e-24",
+      "pressure_right": "5.722165273487e-05",
+      "surface_displacement": "0.0052513680954335",
+      "water_mass": "20.005589626206",
+      "water_outflow": "-9.8423225673613e-06",
+      "pressure_gauge": "4.0024319046451e-23"
+    },
+    {
+      "time": "8.0122225593292",
+      "integral_pressure_cell": "-1.2717901918003e-23",
+      "pressure_right": "5.7221652737406e-05",
+      "surface_displacement": "0.0052492513030104",
+      "water_mass": "20.005599372683",
+      "water_outflow": "-8.9701024812931e-06",
+      "pressure_gauge": "4.114011699619e-23"
+    },
+    {
+      "time": "9.2692403529824",
+      "integral_pressure_cell": "-1.9774786518846e-24",
+      "pressure_right": "5.7221652739623e-05",
+      "surface_displacement": "0.0052470182128915",
+      "water_mass": "20.005609677244",
+      "water_outflow": "-8.1976248453493e-06",
+      "pressure_gauge": "-5.0500615151668e-24"
+    },
+    {
+      "time": "10.723468561331",
+      "integral_pressure_cell": "-1.7816694912568e-23",
+      "pressure_right": "5.7221652741565e-05",
+      "surface_displacement": "0.0052446563279259",
+      "water_mass": "20.005620593852",
+      "water_outflow": "-7.5068056577536e-06",
+      "pressure_gauge": "1.1817779350959e-23"
+    },
+    {
+      "time": "12.405847038896",
+      "integral_pressure_cell": "1.3493383742271e-23",
+      "pressure_right": "5.7221652743069e-05",
+      "surface_displacement": "0.0052421534134721",
+      "water_mass": "20.005632177148",
+      "water_outflow": "-6.8850712842007e-06",
+      "pressure_gauge": "8.7292131827446e-24"
+    },
+    {
+      "time": "14.352169717498",
+      "integral_pressure_cell": "-2.8014280901698e-24",
+      "pressure_right": "5.7221652744467e-05",
+      "surface_displacement": "0.0052394969694165",
+      "water_mass": "20.005644484",
+      "water_outflow": "-6.323130266159e-06",
+      "pressure_gauge": "-9.1824713844971e-24"
+    },
+    {
+      "time": "16.603846150452",
+      "integral_pressure_cell": "3.8871026441457e-24",
+      "pressure_right": "5.7221652745616e-05",
+      "surface_displacement": "0.0052366738963481",
+      "water_mass": "20.005657574554",
+      "water_outflow": "-5.8136924781721e-06",
+      "pressure_gauge": "-1.2596836783159e-23"
+    },
+    {
+      "time": "19.208782533541",
+      "integral_pressure_cell": "-1.4827858714867e-23",
+      "pressure_right": "5.7221652746675e-05",
+      "surface_displacement": "0.0052336702849264",
+      "water_mass": "20.005671512965",
+      "water_outflow": "-5.3507683676569e-06",
+      "pressure_gauge": "9.5275175010248e-24"
+    },
+    {
+      "time": "22.222400947193",
+      "integral_pressure_cell": "3.10031170994e-24",
+      "pressure_right": "5.7221652747615e-05",
+      "surface_displacement": "0.0052304712712009",
+      "water_mass": "20.005686367959",
+      "water_outflow": "-4.9292880926797e-06",
+      "pressure_gauge": "1.8767310216712e-23"
+    },
+    {
+      "time": "25.708818505051",
+      "integral_pressure_cell": "-1.3732490638087e-23",
+      "pressure_right": "5.7221652748463e-05",
+      "surface_displacement": "0.0052270609216546",
+      "water_mass": "20.00570221332",
+      "water_outflow": "-4.5448834889644e-06",
+      "pressure_gauge": "3.288913042311e-24"
+    },
+    {
+      "time": "29.742211496241",
+      "integral_pressure_cell": "-9.3485949502697e-24",
+      "pressure_right": "5.7221652749199e-05",
+      "surface_displacement": "0.0052234221288993",
+      "water_mass": "20.005719128364",
+      "water_outflow": "-4.1937504372359e-06",
+      "pressure_gauge": "-1.0369151756281e-23"
+    },
+    {
+      "time": "34.408393544546",
+      "integral_pressure_cell": "-1.7058984546772e-23",
+      "pressure_right": "5.7221652749805e-05",
+      "surface_displacement": "0.0052195365091639",
+      "water_mass": "20.005737198399",
+      "water_outflow": "-3.8725526560756e-06",
+      "pressure_gauge": "1.0976824971582e-23"
+    },
+    {
+      "time": "39.806641361084",
+      "integral_pressure_cell": "2.7702270636465e-24",
+      "pressure_right": "5.7221652750408e-05",
+      "surface_displacement": "0.0052153842976606",
+      "water_mass": "20.005756515216",
+      "water_outflow": "-3.5783492620611e-06",
+      "pressure_gauge": "6.3716266272192e-24"
+    },
+    {
+      "time": "46.051806934797",
+      "integral_pressure_cell": "1.0961758703462e-24",
+      "pressure_right": "5.7221652750996e-05",
+      "surface_displacement": "0.0052109442398576",
+      "water_mass": "20.005777177581",
+      "water_outflow": "-3.3085377059171e-06",
+      "pressure_gauge": "-5.5337548402577e-24"
+    },
+    {
+      "time": "53.276761099296",
+      "integral_pressure_cell": "-1.1559727891394e-23",
+      "pressure_right": "5.7221652751495e-05",
+      "surface_displacement": "0.0052061934773423",
+      "water_mass": "20.005799291776",
+      "water_outflow": "-3.0608075556279e-06",
+      "pressure_gauge": "-6.3799365157977e-24"
+    },
+    {
+      "time": "61.635220464861",
+      "integral_pressure_cell": "-8.7213432455359e-24",
+      "pressure_right": "5.7221652751948e-05",
+      "surface_displacement": "0.0052011074271733",
+      "water_mass": "20.005822972146",
+      "water_outflow": "-2.8331023229483e-06",
+      "pressure_gauge": "2.5189759781683e-24"
+    },
+    {
+      "time": "71.305017860822",
+      "integral_pressure_cell": "2.4783106633913e-24",
+      "pressure_right": "5.7221652752374e-05",
+      "surface_displacement": "0.0051956596536458",
+      "water_mass": "20.005848341705",
+      "water_outflow": "-2.62358743969e-06",
+      "pressure_gauge": "-3.0049033142014e-24"
+    },
+    {
+      "time": "82.491885869555",
+      "integral_pressure_cell": "-2.8167761679418e-24",
+      "pressure_right": "5.7221652752722e-05",
+      "surface_displacement": "0.0051898217314384",
+      "water_mass": "20.005875532764",
+      "water_outflow": "-2.4306230465064e-06",
+      "pressure_gauge": "-9.5106410112675e-24"
+    },
+    {
+      "time": "95.433833949779",
+      "integral_pressure_cell": "-6.8714959772288e-24",
+      "pressure_right": "5.7221652753112e-05",
+      "surface_displacement": "0.0051835630990409",
+      "water_mass": "20.005904687617",
+      "water_outflow": "-2.252740631134e-06",
+      "pressure_gauge": "-7.9611404409196e-24"
+    },
+    {
+      "time": "110.40621227591",
+      "integral_pressure_cell": "3.2275157303309e-20",
+      "pressure_right": "5.7221652753413e-05",
+      "surface_displacement": "0.0051768508933044",
+      "water_mass": "20.00593595932",
+      "water_outflow": "-2.0886229369381e-06",
+      "pressure_gauge": "-1.8246153289926e-23"
+    },
+    {
+      "time": "127.72757003064",
+      "integral_pressure_cell": "1.1536809333871e-19",
+      "pressure_right": "5.7221652753704e-05",
+      "surface_displacement": "0.005169649801499",
+      "water_mass": "20.005969512328",
+      "water_outflow": "-1.9370856698688e-06",
+      "pressure_gauge": "1.515405035856e-24"
+    },
+    {
+      "time": "147.76643279059",
+      "integral_pressure_cell": "4.0011388619915e-22",
+      "pressure_right": "5.7221652754003e-05",
+      "surface_displacement": "0.0051619218640018",
+      "water_mass": "20.006005523492",
+      "water_outflow": "-1.7970633896028e-06",
+      "pressure_gauge": "1.993296619346e-24"
+    },
+    {
+      "time": "170.94914319922",
+      "integral_pressure_cell": "6.413093565164e-20",
+      "pressure_right": "5.7221652754527e-05",
+      "surface_displacement": "0.0051536262768484",
+      "water_mass": "20.006044182927",
+      "water_outflow": "-1.6675950582517e-06",
+      "pressure_gauge": "1.3140085885637e-23"
+    },
+    {
+      "time": "197.76893174353",
+      "integral_pressure_cell": "2.4138124668178e-20",
+      "pressure_right": "5.7221652757608e-05",
+      "surface_displacement": "0.0051447191831223",
+      "water_mass": "20.006085694995",
+      "water_outflow": "-1.547812389338e-06",
+      "pressure_gauge": "8.6226685909068e-26"
+    },
+    {
+      "time": "228.79641062252",
+      "integral_pressure_cell": "5.5994815419344e-20",
+      "pressure_right": "5.7221652782919e-05",
+      "surface_displacement": "0.0051351534448391",
+      "water_mass": "20.006130279365",
+      "water_outflow": "-1.4369294794632e-06",
+      "pressure_gauge": "-9.9406123589919e-24"
+    },
+    {
+      "time": "264.69171397273",
+      "integral_pressure_cell": "-1.1743368045832e-19",
+      "pressure_right": "5.7221652967668e-05",
+      "surface_displacement": "0.0051248783970004",
+      "water_mass": "20.006178172165",
+      "water_outflow": "-1.334233677569e-06",
+      "pressure_gauge": "-1.0258865753437e-23"
+    },
+    {
+      "time": "306.21854274371",
+      "integral_pressure_cell": "2.080495717294e-20",
+      "pressure_right": "5.7221654114089e-05",
+      "surface_displacement": "0.0051138395824984",
+      "water_mass": "20.006229627209",
+      "water_outflow": "-1.2390775585534e-06",
+      "pressure_gauge": "2.4584847825999e-23"
+    },
+    {
+      "time": "354.26041303938",
+      "integral_pressure_cell": "1.5174085823126e-19",
+      "pressure_right": "5.7221660192822e-05",
+      "surface_displacement": "0.0051019784664419",
+      "water_mass": "20.006284917334",
+      "water_outflow": "-1.1508718722517e-06",
+      "pressure_gauge": "2.5539364742702e-23"
+    },
+    {
+      "time": "409.83945362143",
+      "integral_pressure_cell": "-4.5371510507426e-20",
+      "pressure_right": "5.7221687991642e-05",
+      "surface_displacement": "0.0050892321284093",
+      "water_mass": "20.006344335834",
+      "water_outflow": "-1.0690793507118e-06",
+      "pressure_gauge": "9.3139093712219e-24"
+    },
+    {
+      "time": "474.1381525066",
+      "integral_pressure_cell": "8.4597606650202e-20",
+      "pressure_right": "5.722179867827e-05",
+      "surface_displacement": "0.0050755329310003",
+      "water_mass": "20.006408198",
+      "water_outflow": "-9.9320926882283e-07",
+      "pressure_gauge": "-9.53514501073e-24"
+    },
+    {
+      "time": "548.5245153338",
+      "integral_pressure_cell": "-6.1371655402516e-20",
+      "pressure_right": "5.7222185915559e-05",
+      "surface_displacement": "0.0050608081629518",
+      "water_mass": "20.006476842787",
+      "water_outflow": "-9.2281266456551e-07",
+      "pressure_gauge": "-1.1846281772898e-24"
+    },
+    {
+      "time": "634.58117076541",
+      "integral_pressure_cell": "8.5863589210153e-20",
+      "pressure_right": "5.7223386709526e-05",
+      "surface_displacement": "0.005044979654972",
+      "water_mass": "20.006550634605",
+      "water_outflow": "-8.5747813535247e-07",
+      "pressure_gauge": "-5.6381309532856e-24"
+    },
+    {
+      "time": "734.13904216285",
+      "integral_pressure_cell": "6.9449240085675e-21",
+      "pressure_right": "5.7226714903695e-05",
+      "surface_displacement": "0.0050279633662672",
+      "water_mass": "20.006629965245",
+      "water_outflow": "-7.9682813652178e-07",
+      "pressure_gauge": "-4.1271379254716e-24"
+    },
+    {
+      "time": "849.31630192826",
+      "integral_pressure_cell": "6.5568474178165e-20",
+      "pressure_right": "5.7235026579967e-05",
+      "surface_displacement": "0.005009668939621",
+      "water_mass": "20.006715255953",
+      "water_outflow": "-7.405157163841e-07",
+      "pressure_gauge": "8.8355794258871e-24"
+    },
+    {
+      "time": "982.56343729651",
+      "integral_pressure_cell": "-1.484905683365e-20",
+      "pressure_right": "5.7253874179793e-05",
+      "surface_displacement": "0.0049899992227721",
+      "water_mass": "20.006806959659",
+      "water_outflow": "-6.8822162873674e-07",
+      "pressure_gauge": "-1.4545194515236e-23"
+    },
+    {
+      "time": "1136.7153863879",
+      "integral_pressure_cell": "-5.9255079545165e-20",
+      "pressure_right": "5.7292968907921e-05",
+      "surface_displacement": "0.0049688497540302",
+      "water_mass": "20.006905563383",
+      "water_outflow": "-6.3965176356826e-07",
+      "pressure_gauge": "-1.5897162279818e-23"
+    },
+    {
+      "time": "1315.0518537574",
+      "integral_pressure_cell": "-4.4153618321896e-20",
+      "pressure_right": "5.7367672712664e-05",
+      "surface_displacement": "0.0049461082117932",
+      "water_mass": "20.007011590791",
+      "water_outflow": "-5.9453481502162e-07",
+      "pressure_gauge": "-1.939643732384e-23"
+    },
+    {
+      "time": "1521.3670887011",
+      "integral_pressure_cell": "-7.0513331607232e-20",
+      "pressure_right": "5.750006324735e-05",
+      "surface_displacement": "0.0049216538351673",
+      "water_mass": "20.007125604904",
+      "water_outflow": "-5.5262002603866e-07",
+      "pressure_gauge": "-2.0827990538869e-23"
+    },
+    {
+      "time": "1760.0506109092",
+      "integral_pressure_cell": "-1.2297579137022e-19",
+      "pressure_right": "5.7719064145528e-05",
+      "surface_displacement": "0.0048953568490824",
+      "water_mass": "20.007248210777",
+      "water_outflow": "-5.1367465118855e-07",
+      "pressure_gauge": "4.0122452641979e-22"
+    },
+    {
+      "time": "2036.1806009663",
+      "integral_pressure_cell": "8.7512390392137e-20",
+      "pressure_right": "5.8059276331605e-05",
+      "surface_displacement": "0.0048670780016387",
+      "water_mass": "20.007380057656",
+      "water_outflow": "-4.7748042140761e-07",
+      "pressure_gauge": "1.8651596902644e-22"
+    },
+    {
+      "time": "2355.6319426575",
+      "integral_pressure_cell": "-8.8123093637859e-20",
+      "pressure_right": "5.8558461449792e-05",
+      "surface_displacement": "0.0048366684959267",
+      "water_mass": "20.007521839303",
+      "water_outflow": "-4.4382787414887e-07",
+      "pressure_gauge": "-1.1425692358251e-21"
+    },
+    {
+      "time": "2725.2012157639",
+      "integral_pressure_cell": "-4.8577525640672e-20",
+      "pressure_right": "5.9254004504802e-05",
+      "surface_displacement": "0.0048039709343654",
+      "water_mass": "20.007674289594",
+      "water_outflow": "-4.1250730779817e-07",
+      "pressure_gauge": "-8.7390653024747e-23"
+    },
+    {
+      "time": "3152.7512986696",
+      "integral_pressure_cell": "1.5829902239298e-19",
+      "pressure_right": "6.0178974816071e-05",
+      "surface_displacement": "0.0047688224108151",
+      "water_mass": "20.007838168108",
+      "water_outflow": "-3.8329594551335e-07",
+      "pressure_gauge": "-5.2063880416009e-22"
+    },
+    {
+      "time": "3647.3786573139",
+      "integral_pressure_cell": "-9.1761122829159e-20",
+      "pressure_right": "6.135850638177e-05",
+      "surface_displacement": "0.0047310614811684",
+      "water_mass": "20.008014227632",
+      "water_outflow": "-3.5594306418362e-07",
+      "pressure_gauge": "-5.0175939913185e-22"
+    },
+    {
+      "time": "4219.6068796934",
+      "integral_pressure_cell": "2.0639485426733e-19",
+      "pressure_right": "6.2807106920865e-05",
+      "surface_displacement": "0.0046905411328875",
+      "water_mass": "20.008203153693",
+      "water_outflow": "-3.3015788139303e-07",
+      "pressure_gauge": "-3.4472416730229e-22"
+    },
+    {
+      "time": "4881.6105735149",
+      "integral_pressure_cell": "-1.3983368701761e-20",
+      "pressure_right": "6.4527233968351e-05",
+      "surface_displacement": "0.0046471496467282",
+      "water_mass": "20.008405467289",
+      "water_outflow": "-3.0560724366907e-07",
+      "pressure_gauge": "6.7245531073801e-22"
+    },
+    {
+      "time": "5647.4743905962",
+      "integral_pressure_cell": "8.2161703129591e-20",
+      "pressure_right": "6.6509143701446e-05",
+      "surface_displacement": "0.0046008400663911",
+      "water_mass": "20.008621387479",
+      "water_outflow": "-2.8192955159132e-07",
+      "pressure_gauge": "-2.2954788554547e-22"
+    },
+    {
+      "time": "6533.4926889664",
+      "integral_pressure_cell": "-1.5614320069297e-19",
+      "pressure_right": "6.8731724354335e-05",
+      "surface_displacement": "0.0045516668734489",
+      "water_mass": "20.008850660381",
+      "water_outflow": "-2.5876697183702e-07",
+      "pressure_gauge": "2.7240131839263e-23"
+    },
+    {
+      "time": "7558.5162082108",
+      "integral_pressure_cell": "8.8805902152953e-20",
+      "pressure_right": "7.1163851697624e-05",
+      "surface_displacement": "0.0044998258865203",
+      "water_mass": "20.009092373119",
+      "water_outflow": "-2.3581120188794e-07",
+      "pressure_gauge": "-1.2701293644283e-21"
+    },
+    {
+      "time": "8744.3531338556",
+      "integral_pressure_cell": "2.5522643260039e-20",
+      "pressure_right": "7.3765798354652e-05",
+      "surface_displacement": "0.0044456911610055",
+      "water_mass": "20.009344781763",
+      "water_outflow": "-2.1285208432197e-07",
+      "pressure_gauge": "-6.1798172400516e-22"
+    },
+    {
+      "time": "10116.233083751",
+      "integral_pressure_cell": "1.5857959010141e-19",
+      "pressure_right": "7.649039754804e-05",
+      "surface_displacement": "0.0043898414824507",
+      "water_mass": "20.009605187776",
+      "water_outflow": "-1.898162981211e-07",
+      "pressure_gauge": "-4.5033438007567e-22"
+    },
+    {
+      "time": "11703.343888132",
+      "integral_pressure_cell": "2.391497411869e-20",
+      "pressure_right": "7.928395349843e-05",
+      "surface_displacement": "0.0043330692202177",
+      "water_mass": "20.009869896707",
+      "water_outflow": "-1.6678612466698e-07",
+      "pressure_gauge": "4.8490195951981e-22"
+    },
+    {
+      "time": "13539.452583776",
+      "integral_pressure_cell": "-8.2009915487188e-20",
+      "pressure_right": "8.2087197285294e-05",
+      "surface_displacement": "0.0042763656610823",
+      "water_mass": "20.010134286553",
+      "water_outflow": "-1.439941853048e-07",
+      "pressure_gauge": "-2.7731623430496e-22"
+    },
+    {
+      "time": "15663.623834401",
+      "integral_pressure_cell": "1.3387424975419e-19",
+      "pressure_right": "8.4836778531616e-05",
+      "surface_displacement": "0.0042208791268509",
+      "water_mass": "20.010393003021",
+      "water_outflow": "-1.217960336509e-07",
+      "pressure_gauge": "1.5364328527258e-21"
+    },
+    {
+      "time": "18121.051062256",
+      "integral_pressure_cell": "-9.8981789999081e-20",
+      "pressure_right": "8.7467764350091e-05",
+      "surface_displacement": "0.0041678450764502",
+      "water_mass": "20.010640285426",
+      "water_outflow": "-1.0062623213102e-07",
+      "pressure_gauge": "-2.5932764527522e-22"
+    },
+    {
+      "time": "20964.017973906",
+      "integral_pressure_cell": "-1.5243607809061e-19",
+      "pressure_right": "8.991737114999e-05",
+      "surface_displacement": "0.0041184912260606",
+      "water_mass": "20.010870409096",
+      "water_outflow": "-8.0944666566318e-08",
+      "pressure_gauge": "-2.4878032694787e-22"
+    },
+    {
+      "time": "24253.010937411",
+      "integral_pressure_cell": "-3.9734868765046e-20",
+      "pressure_right": "9.2129749011753e-05",
+      "surface_displacement": "0.0040739257098545",
+      "water_mass": "20.011078206859",
+      "water_outflow": "-6.3179589255765e-08",
+      "pressure_gauge": "-1.6832374843375e-21"
+    },
+    {
+      "time": "28058.005877609",
+      "integral_pressure_cell": "5.1422863369657e-20",
+      "pressure_right": "9.4061192344911e-05",
+      "surface_displacement": "0.0040350220376545",
+      "water_mass": "20.011259605494",
+      "water_outflow": "-4.7673709775976e-08",
+      "pressure_gauge": "4.8612528556193e-22"
+    },
+    {
+      "time": "32459.95706923",
+      "integral_pressure_cell": "-3.9521035710455e-20",
+      "pressure_right": "9.5684800913752e-05",
+      "surface_displacement": "0.004002319604398",
+      "water_mass": "20.011412089666",
+      "water_outflow": "-3.4640066508264e-08",
+      "pressure_gauge": "-9.1464954303684e-22"
+    },
+    {
+      "time": "37552.519503075",
+      "integral_pressure_cell": "-9.9650921963242e-20",
+      "pressure_right": "9.6993488651213e-05",
+      "surface_displacement": "0.003975960396565",
+      "water_mass": "20.011534997089",
+      "water_outflow": "-2.413465443182e-08",
+      "pressure_gauge": "-1.3872835513676e-21"
+    },
+    {
+      "time": "43444.041469961",
+      "integral_pressure_cell": "8.7166816708094e-21",
+      "pressure_right": "9.8000424884292e-05",
+      "surface_displacement": "0.0039556789843696",
+      "water_mass": "20.011629565217",
+      "water_outflow": "-1.605154271954e-08",
+      "pressure_gauge": "5.6680443186417e-22"
+    },
+    {
+      "time": "50259.869756253",
+      "integral_pressure_cell": "-3.4804764423301e-20",
+      "pressure_right": "9.8736508572457e-05",
+      "surface_displacement": "0.003940852989229",
+      "water_mass": "20.011698695939",
+      "water_outflow": "-1.0142664962272e-08",
+      "pressure_gauge": "-2.7482547489862e-22"
+    },
+    {
+      "time": "58145.01649581",
+      "integral_pressure_cell": "-1.4220112548958e-20",
+      "pressure_right": "9.9245216091783e-05",
+      "surface_displacement": "0.003930606732126",
+      "water_mass": "20.011746472288",
+      "water_outflow": "-6.0590273996309e-09",
+      "pressure_gauge": "1.9032946113127e-22"
+    },
+    {
+      "time": "67267.244417747",
+      "integral_pressure_cell": "1.8189536829666e-20",
+      "pressure_right": "9.9575896345555e-05",
+      "surface_displacement": "0.0039239462501199",
+      "water_mass": "20.011777528872",
+      "water_outflow": "-3.4044941952598e-09",
+      "pressure_gauge": "-1.3558125935264e-22"
+    },
+    {
+      "time": "77820.636131095",
+      "integral_pressure_cell": "-2.5204299034961e-21",
+      "pressure_right": "9.9777027265847e-05",
+      "surface_displacement": "0.0039198951178862",
+      "water_mass": "20.011796418554",
+      "water_outflow": "-1.789915354818e-09",
+      "pressure_gauge": "4.5892983296724e-23"
+    },
+    {
+      "time": "90029.723385703",
+      "integral_pressure_cell": "3.2330662780912e-21",
+      "pressure_right": "9.9890890123405e-05",
+      "surface_displacement": "0.0039176017181956",
+      "water_mass": "20.011807112257",
+      "water_outflow": "-8.7588050112465e-10",
+      "pressure_gauge": "6.2617821564946e-23"
+    },
+    {
+      "time": "104154.26416268",
+      "integral_pressure_cell": "-5.26969194729e-22",
+      "pressure_right": "9.9950568239351e-05",
+      "surface_displacement": "0.0039163996951012",
+      "water_mass": "20.011812717072",
+      "water_outflow": "-3.9681390706561e-10",
+      "pressure_gauge": "6.8923365090591e-25"
+    },
+    {
+      "time": "120494.76923077",
+      "integral_pressure_cell": "-4.9431504855296e-22",
+      "pressure_right": "9.9979374989553e-05",
+      "surface_displacement": "0.0039158194760498",
+      "water_mass": "20.011815422528",
+      "water_outflow": "-1.6556745553177e-10",
+      "pressure_gauge": "1.6263097975871e-23"
+    }
+  ],
+  "records": [
+    {
+      "tau": 1.0000000000000072e-05,
+      "settlement": 0.8135257938676187,
+      "pressure": 0.57221653026723,
+      "reference_settlement": 0.9972079220028411,
+      "reference_pressure": 0.21450021450021461,
+      "settlement_error": 0.18368212813522244,
+      "pressure_error": 0.35771631576701535
+    },
+    {
+      "tau": 1.156887528316321e-05,
+      "settlement": 0.8130252274992212,
+      "pressure": 0.57221652296561,
+      "reference_settlement": 0.9969968770296748,
+      "reference_pressure": 0.21450021450021461,
+      "settlement_error": 0.18397164953045353,
+      "pressure_error": 0.35771630846539537
+    },
+    {
+      "tau": 1.3383887531737679e-05,
+      "settlement": 0.8126009440123854,
+      "pressure": 0.5722165254464899,
+      "reference_settlement": 0.9967698797870005,
+      "reference_pressure": 0.21450021450021473,
+      "settlement_error": 0.18416893577461513,
+      "pressure_error": 0.3577163109462752
+    },
+    {
+      "tau": 1.5483652565854957e-05,
+      "settlement": 0.8122325402169133,
+      "pressure": 0.57221652625335,
+      "reference_settlement": 0.9965257244896307,
+      "reference_pressure": 0.21450021450021461,
+      "settlement_error": 0.18429318427271746,
+      "pressure_error": 0.35771631175313534
+    },
+    {
+      "tau": 1.7912844546219827e-05,
+      "settlement": 0.8119038269715312,
+      "pressure": 0.57221652663101,
+      "reference_settlement": 0.9962631142106186,
+      "reference_pressure": 0.21450021450021461,
+      "settlement_error": 0.18435928723908745,
+      "pressure_error": 0.35771631213079536
+    },
+    {
+      "tau": 2.0723146452190278e-05,
+      "settlement": 0.8116021172409278,
+      "pressure": 0.57221652685189,
+      "reference_settlement": 0.9959806539921193,
+      "reference_pressure": 0.2145002145002144,
+      "settlement_error": 0.18437853675119154,
+      "pressure_error": 0.35771631235167556
+    },
+    {
+      "tau": 2.3974349678011e-05,
+      "settlement": 0.8113163924835016,
+      "pressure": 0.57221652699719,
+      "reference_settlement": 0.9956768434355224,
+      "reference_pressure": 0.21450021450021428,
+      "settlement_error": 0.1843604509520208,
+      "pressure_error": 0.35771631249697566
+    },
+    {
+      "tau": 2.7735626141984417e-05,
+      "settlement": 0.8110367642758612,
+      "pressure": 0.57221652709902,
+      "reference_settlement": 0.995350068731495,
+      "reference_pressure": 0.21450021450021484,
+      "settlement_error": 0.18431330445563376,
+      "pressure_error": 0.3577163125988052
+    },
+    {
+      "tau": 3.2086999973704336e-05,
+      "settlement": 0.8107596571399649,
+      "pressure": 0.57221652717558,
+      "reference_settlement": 0.9949985940875972,
+      "reference_pressure": 0.21450021450021484,
+      "settlement_error": 0.18423893694763227,
+      "pressure_error": 0.3577163126753652
+    },
+    {
+      "tau": 3.7121050090663326e-05,
+      "settlement": 0.8104800238073621,
+      "pressure": 0.57221652723424,
+      "reference_settlement": 0.9946205525079387,
+      "reference_pressure": 0.21450021450021428,
+      "settlement_error": 0.18414052870057662,
+      "pressure_error": 0.3577163127340257
+    },
+    {
+      "tau": 4.2944879887892446e-05,
+      "settlement": 0.8101934760708375,
+      "pressure": 0.57221652728048,
+      "reference_settlement": 0.9942139358758939,
+      "reference_pressure": 0.2145002145002144,
+      "settlement_error": 0.18402045980505644,
+      "pressure_error": 0.3577163127802656
+    },
+    {
+      "tau": 4.968239594734387e-05,
+      "settlement": 0.80989641185288,
+      "pressure": 0.57221652731717,
+      "reference_settlement": 0.9937765842872018,
+      "reference_pressure": 0.2145002145002144,
+      "settlement_error": 0.18388017243432186,
+      "pressure_error": 0.3577163128169556
+    },
+    {
+      "tau": 5.747694424835317e-05,
+      "settlement": 0.8095859147126645,
+      "pressure": 0.5722165273487,
+      "reference_settlement": 0.9933061745767834,
+      "reference_pressure": 0.21450021450021473,
+      "settlement_error": 0.18372025986411888,
+      "pressure_error": 0.35771631284848526
+    },
+    {
+      "tau": 6.64943599666501e-05,
+      "settlement": 0.8092595758807699,
+      "pressure": 0.57221652737406,
+      "reference_settlement": 0.9928002079783365,
+      "reference_pressure": 0.21450021450021473,
+      "settlement_error": 0.18354063209756655,
+      "pressure_error": 0.3577163128738453
+    },
+    {
+      "tau": 7.69264957487917e-05,
+      "settlement": 0.8089153078207729,
+      "pressure": 0.57221652739623,
+      "reference_settlement": 0.9922559968511544,
+      "reference_pressure": 0.21450021450021461,
+      "settlement_error": 0.18334068903038148,
+      "pressure_error": 0.35771631289601535
+    },
+    {
+      "tau": 8.89953035288497e-05,
+      "settlement": 0.8085511838885763,
+      "pressure": 0.57221652741565,
+      "reference_settlement": 0.9916706504036664,
+      "reference_pressure": 0.2145002145002144,
+      "settlement_error": 0.18311946651509015,
+      "pressure_error": 0.3577163129154356
+    },
+    {
+      "tau": 0.00010295755673125173,
+      "settlement": 0.808165317910282,
+      "pressure": 0.57221652743069,
+      "reference_settlement": 0.9910410593378585,
+      "reference_pressure": 0.21450021450021473,
+      "settlement_error": 0.18287574142757645,
+      "pressure_error": 0.35771631293047523
+    },
+    {
+      "tau": 0.00011911031332829905,
+      "settlement": 0.8077557827850437,
+      "pressure": 0.57221652744467,
+      "reference_settlement": 0.9903638793330153,
+      "reference_pressure": 0.21450021450021473,
+      "settlement_error": 0.1826080965479716,
+      "pressure_error": 0.3577163129444553
+    },
+    {
+      "tau": 0.00013779723598335335,
+      "settlement": 0.807320559020332,
+      "pressure": 0.57221652745616,
+      "reference_settlement": 0.989635513281043,
+      "reference_pressure": 0.21450021450021473,
+      "settlement_error": 0.1823149542607111,
+      "pressure_error": 0.3577163129559453
+    },
+    {
+      "tau": 0.00015941590374560352,
+      "settlement": 0.8068575022594866,
+      "pressure": 0.57221652746675,
+      "reference_settlement": 0.9888520921790145,
+      "reference_pressure": 0.21450021450021473,
+      "settlement_error": 0.18199458991952788,
+      "pressure_error": 0.3577163129665353
+    },
+    {
+      "tau": 0.00018442627085855576,
+      "settlement": 0.8063643209768053,
+      "pressure": 0.5722165274761499,
+      "reference_settlement": 0.9880094545774387,
+      "reference_pressure": 0.21450021450021484,
+      "settlement_error": 0.1816451336006334,
+      "pressure_error": 0.3577163129759351
+    },
+    {
+      "tau": 0.00021336045265013946,
+      "settlement": 0.8058385587550841,
+      "pressure": 0.57221652748463,
+      "reference_settlement": 0.9871031244750825,
+      "reference_pressure": 0.2145002145002144,
+      "settlement_error": 0.18126456571999838,
+      "pressure_error": 0.35771631298441564
+    },
+    {
+      "tau": 0.00024683404670686844,
+      "settlement": 0.8052775782053088,
+      "pressure": 0.5722165274919899,
+      "reference_settlement": 0.986128287542929,
+      "reference_pressure": 0.21450021450021428,
+      "settlement_error": 0.18085070933762026,
+      "pressure_error": 0.35771631299177564
+    },
+    {
+      "tau": 0.0002855592301990117,
+      "settlement": 0.8046785451627678,
+      "pressure": 0.57221652749805,
+      "reference_settlement": 0.9850797655509753,
+      "reference_pressure": 0.21450021450021461,
+      "settlement_error": 0.1804012203882075,
+      "pressure_error": 0.35771631299783535
+    },
+    {
+      "tau": 0.000330359912012837,
+      "settlement": 0.8040384125560092,
+      "pressure": 0.5722165275040799,
+      "reference_settlement": 0.983951988862025,
+      "reference_pressure": 0.2145002145002144,
+      "settlement_error": 0.1799135763060158,
+      "pressure_error": 0.3577163130038655
+    },
+    {
+      "tau": 0.0003821892620633142,
+      "settlement": 0.8033539036447133,
+      "pressure": 0.57221652750996,
+      "reference_settlement": 0.9827389668463685,
+      "reference_pressure": 0.2145002145002144,
+      "settlement_error": 0.17938506320165526,
+      "pressure_error": 0.3577163130097456
+    },
+    {
+      "tau": 0.000442149990737452,
+      "settlement": 0.8026214944236045,
+      "pressure": 0.57221652751495,
+      "reference_settlement": 0.981434256060196,
+      "reference_pressure": 0.21450021450021461,
+      "settlement_error": 0.17881276163659143,
+      "pressure_error": 0.3577163130147354
+    },
+    {
+      "tau": 0.0005115178099293129,
+      "settlement": 0.8018373950225504,
+      "pressure": 0.5722165275194799,
+      "reference_settlement": 0.98003092601871,
+      "reference_pressure": 0.2145002145002144,
+      "settlement_error": 0.17819353099615964,
+      "pressure_error": 0.35771631301926554
+    },
+    {
+      "tau": 0.0005917685748188792,
+      "settlement": 0.8009975299370607,
+      "pressure": 0.57221652752374,
+      "reference_settlement": 0.9785215223821272,
+      "reference_pressure": 0.2145002145002144,
+      "settlement_error": 0.17752399244506645,
+      "pressure_error": 0.3577163130235256
+    },
+    {
+      "tau": 0.0006846096838574644,
+      "settlement": 0.8000975169300866,
+      "pressure": 0.57221652752722,
+      "reference_settlement": 0.9768980273590204,
+      "reference_pressure": 0.21450021450021484,
+      "settlement_error": 0.17680051042893385,
+      "pressure_error": 0.35771631302700513
+    },
+    {
+      "tau": 0.0007920164050192589,
+      "settlement": 0.799132644435472,
+      "pressure": 0.57221652753112,
+      "reference_settlement": 0.9751518171166624,
+      "reference_pressure": 0.2145002145002144,
+      "settlement_error": 0.17601917268119038,
+      "pressure_error": 0.35771631303090556
+    },
+    {
+      "tau": 0.0009162739011887084,
+      "settlement": 0.798097846051095,
+      "pressure": 0.57221652753413,
+      "reference_settlement": 0.9732736159721462,
+      "reference_pressure": 0.2145002145002144,
+      "settlement_error": 0.17517576992105122,
+      "pressure_error": 0.3577163130339156
+    },
+    {
+      "tau": 0.0010600258488069197,
+      "settlement": 0.7969876777310958,
+      "pressure": 0.57221652753704,
+      "reference_settlement": 0.9712534471209443,
+      "reference_pressure": 0.21450021450021484,
+      "settlement_error": 0.1742657693898485,
+      "pressure_error": 0.35771631303682516
+    },
+    {
+      "tau": 0.0012263306841775903,
+      "settlement": 0.7957962873669441,
+      "pressure": 0.5722165275400299,
+      "reference_settlement": 0.9690805796411848,
+      "reference_pressure": 0.21450021450021473,
+      "settlement_error": 0.1732842922742407,
+      "pressure_error": 0.3577163130398152
+    },
+    {
+      "tau": 0.0014187266741166305,
+      "settlement": 0.7945173843474616,
+      "pressure": 0.57221652754527,
+      "reference_settlement": 0.9667434714921362,
+      "reference_pressure": 0.21450021450021461,
+      "settlement_error": 0.1722260871446747,
+      "pressure_error": 0.35771631304505536
+    },
+    {
+      "tau": 0.001641307195375153,
+      "settlement": 0.7931442073980212,
+      "pressure": 0.57221652757608,
+      "reference_settlement": 0.9642297082041182,
+      "reference_pressure": 0.2145002145002144,
+      "settlement_error": 0.17108550080609708,
+      "pressure_error": 0.3577163130758656
+    },
+    {
+      "tau": 0.0018988078244652573,
+      "settlement": 0.7916694894126945,
+      "pressure": 0.57221652782919,
+      "reference_settlement": 0.9615259369341581,
+      "reference_pressure": 0.21450021450021517,
+      "settlement_error": 0.16985644752146356,
+      "pressure_error": 0.3577163133289748
+    },
+    {
+      "tau": 0.0021967070907932752,
+      "settlement": 0.7900854195375616,
+      "pressure": 0.57221652967668,
+      "reference_settlement": 0.9586177955371101,
+      "reference_pressure": 0.21450021450028633,
+      "settlement_error": 0.1685323759995485,
+      "pressure_error": 0.3577163151763937
+    },
+    {
+      "tau": 0.002541343036702667,
+      "settlement": 0.7883836023018366,
+      "pressure": 0.5722165411408899,
+      "reference_settlement": 0.955489836275473,
+      "reference_pressure": 0.21450021450387102,
+      "settlement_error": 0.16710623397363644,
+      "pressure_error": 0.3577163266370189
+    },
+    {
+      "tau": 0.0029400480643347066,
+      "settlement": 0.7865550135764595,
+      "pressure": 0.57221660192822,
+      "reference_settlement": 0.9521254437626487,
+      "reference_pressure": 0.2145002146103342,
+      "settlement_error": 0.16557043018618922,
+      "pressure_error": 0.3577163873178858
+    },
+    {
+      "tau": 0.003401304938279219,
+      "settlement": 0.784589953129767,
+      "pressure": 0.57221687991642,
+      "reference_settlement": 0.9485067467037797,
+      "reference_pressure": 0.21450021660926955,
+      "settlement_error": 0.16391679357401268,
+      "pressure_error": 0.35771666330715046
+    },
+    {
+      "tau": 0.00393492726309588,
+      "settlement": 0.7824779935292129,
+      "pressure": 0.5722179867827,
+      "reference_settlement": 0.9446145229653317,
+      "reference_pressure": 0.21450024181048866,
+      "settlement_error": 0.16213652943611878,
+      "pressure_error": 0.3577177449722113
+    },
+    {
+      "tau": 0.00455226827550727,
+      "settlement": 0.7802079251217358,
+      "pressure": 0.57222185915559,
+      "reference_settlement": 0.9404280974691714,
+      "reference_pressure": 0.21450046660446342,
+      "settlement_error": 0.16022017234743569,
+      "pressure_error": 0.35772139255112656
+    },
+    {
+      "tau": 0.0052664623934842595,
+      "settlement": 0.7777676968081833,
+      "pressure": 0.5722338670952599,
+      "reference_settlement": 0.9359252323687448,
+      "reference_pressure": 0.21450195120915672,
+      "settlement_error": 0.15815753556056156,
+      "pressure_error": 0.3577319158861032
+    },
+    {
+      "tau": 0.006092704661368676,
+      "settlement": 0.7751443522995265,
+      "pressure": 0.57226714903695,
+      "reference_settlement": 0.9310820089240108,
+      "reference_pressure": 0.21450950293627813,
+      "settlement_error": 0.15593765662448433,
+      "pressure_error": 0.35775764610067184
+    },
+    {
+      "tau": 0.007048574036451877,
+      "settlement": 0.7723239615249041,
+      "pressure": 0.57235026579967,
+      "reference_settlement": 0.925872700447637,
+      "reference_pressure": 0.21454012323387728,
+      "settlement_error": 0.1535487389227329,
+      "pressure_error": 0.3578101425657927
+    },
+    {
+      "tau": 0.008154407395185134,
+      "settlement": 0.7692915468440321,
+      "pressure": 0.57253874179793,
+      "reference_settlement": 0.9202696356475756,
+      "reference_pressure": 0.21464209606408702,
+      "settlement_error": 0.15097808880354346,
+      "pressure_error": 0.35789664573384294
+    },
+    {
+      "tau": 0.00943373221629966,
+      "settlement": 0.7660310037463225,
+      "pressure": 0.5729296890792099,
+      "reference_settlement": 0.914243051640116,
+      "reference_pressure": 0.21492836355286982,
+      "settlement_error": 0.1482120478937935,
+      "pressure_error": 0.3580013255263401
+    },
+    {
+      "tau": 0.01091376714651272,
+      "settlement": 0.7625250159847848,
+      "pressure": 0.57367672712664,
+      "reference_settlement": 0.9077609358529937,
+      "reference_pressure": 0.2156213174199264,
+      "settlement_error": 0.14523591986820883,
+      "pressure_error": 0.35805540970671357
+    },
+    {
+      "tau": 0.012626001098748183,
+      "settlement": 0.7587549662549586,
+      "pressure": 0.5750006324735,
+      "reference_settlement": 0.9007888559877335,
+      "reference_pressure": 0.21709645398071775,
+      "settlement_error": 0.14203388973277487,
+      "pressure_error": 0.3579041784927822
+    },
+    {
+      "tau": 0.014606863203649834,
+      "settlement": 0.75470084756687,
+      "pressure": 0.57719064145528,
+      "reference_settlement": 0.8932897772765945,
+      "reference_pressure": 0.21990569023107798,
+      "settlement_error": 0.13858892970972458,
+      "pressure_error": 0.357284951224202
+    },
+    {
+      "tau": 0.016898497868124453,
+      "settlement": 0.7503411919192995,
+      "pressure": 0.5805927633160499,
+      "reference_settlement": 0.8852238674693048,
+      "reference_pressure": 0.22476337420303072,
+      "settlement_error": 0.13488267555000533,
+      "pressure_error": 0.3558293891130192
+    },
+    {
+      "tau": 0.01954966143091275,
+      "settlement": 0.7456530597886994,
+      "pressure": 0.58558461449792,
+      "reference_settlement": 0.8765482982443173,
+      "reference_pressure": 0.2324894919680759,
+      "settlement_error": 0.1308952384556179,
+      "pressure_error": 0.3530951225298441
+    },
+    {
+      "tau": 0.02261675949222866,
+      "settlement": 0.7406121857146657,
+      "pressure": 0.5925400450480199,
+      "reference_settlement": 0.867217089477383,
+      "reference_pressure": 0.24391957580800727,
+      "settlement_error": 0.12660490376271727,
+      "pressure_error": 0.34862046924001266
+    },
+    {
+      "tau": 0.026165046987488016,
+      "settlement": 0.7351934550006611,
+      "pressure": 0.60178974816071,
+      "reference_settlement": 0.85718116318625,
+      "reference_pressure": 0.25980187163965596,
+      "settlement_error": 0.1219877081855889,
+      "pressure_error": 0.341987876521054
+    },
+    {
+      "tau": 0.03027001653763504,
+      "settlement": 0.729371978346795,
+      "pressure": 0.6135850638177,
+      "reference_settlement": 0.8463890429490761,
+      "reference_pressure": 0.28070500611494587,
+      "settlement_error": 0.11701706460228112,
+      "pressure_error": 0.3328800577027541
+    },
+    {
+      "tau": 0.03501900461431727,
+      "settlement": 0.7231250913201562,
+      "pressure": 0.62807106920865,
+      "reference_settlement": 0.8347890380515913,
+      "reference_pressure": 0.30695409729131184,
+      "settlement_error": 0.1116639467314351,
+      "pressure_error": 0.3211169719173381
+    },
+    {
+      "tau": 0.04051304969235418,
+      "settlement": 0.7164355705372641,
+      "pressure": 0.6452723396835099,
+      "reference_settlement": 0.8223340779454665,
+      "reference_pressure": 0.3386036192732468,
+      "settlement_error": 0.10589850740820239,
+      "pressure_error": 0.30666872041026316
+    },
+    {
+      "tau": 0.04686904192314166,
+      "settlement": 0.7092961769019612,
+      "pressure": 0.6650914370144599,
+      "reference_settlement": 0.8089902355881426,
+      "reference_pressure": 0.3754454216316502,
+      "settlement_error": 0.09969405868618142,
+      "pressure_error": 0.28964601538280976
+    },
+    {
+      "tau": 0.054222210065016076,
+      "settlement": 0.7017153096567054,
+      "pressure": 0.6873172435433499,
+      "reference_settlement": 0.7947491338964828,
+      "reference_pressure": 0.41704257663702815,
+      "settlement_error": 0.09303382423977746,
+      "pressure_error": 0.27027466690632174
+    },
+    {
+      "tau": 0.06272899858196236,
+      "settlement": 0.6937231575052129,
+      "pressure": 0.71163851697624,
+      "reference_settlement": 0.7796430306889273,
+      "reference_pressure": 0.46277488471763417,
+      "settlement_error": 0.08591987318371441,
+      "pressure_error": 0.24886363225860586
+    },
+    {
+      "tau": 0.07257039612324243,
+      "settlement": 0.6853773873216812,
+      "pressure": 0.7376579835465199,
+      "reference_settlement": 0.7637600227146221,
+      "reference_pressure": 0.5118803582195708,
+      "settlement_error": 0.07838263539294088,
+      "pressure_error": 0.22577762532694912
+    },
+    {
+      "tau": 0.08395578619995192,
+      "settlement": 0.6767672285444829,
+      "pressure": 0.7649039754804,
+      "reference_settlement": 0.7472561576731597,
+      "reference_pressure": 0.5634802501417809,
+      "settlement_error": 0.07048892912867677,
+      "pressure_error": 0.20142372533861908
+    },
+    {
+      "tau": 0.09712740198471181,
+      "settlement": 0.6680148381168954,
+      "pressure": 0.7928395349842999,
+      "reference_settlement": 0.7303615476931766,
+      "reference_pressure": 0.616584254089936,
+      "settlement_error": 0.06234670957628119,
+      "pressure_error": 0.17625528089436393
+    },
+    {
+      "tau": 0.11236548001387109,
+      "settlement": 0.6592730394168546,
+      "pressure": 0.82087197285294,
+      "reference_settlement": 0.7133785092435879,
+      "reference_pressure": 0.6700849919725358,
+      "settlement_error": 0.054105469826733366,
+      "pressure_error": 0.1507869808804042
+    },
+    {
+      "tau": 0.12999422244132725,
+      "settlement": 0.6507188653895136,
+      "pressure": 0.84836778531616,
+      "reference_settlement": 0.6966706807003646,
+      "reference_pressure": 0.7227605738630061,
+      "settlement_error": 0.04595181531085102,
+      "pressure_error": 0.1256072114531539
+    },
+    {
+      "tau": 0.15038869469554259,
+      "settlement": 0.6425427826194058,
+      "pressure": 0.8746776435009099,
+      "reference_settlement": 0.68064262411313,
+      "reference_pressure": 0.7733050198205296,
+      "settlement_error": 0.03809984149372425,
+      "pressure_error": 0.10137262368038036
+    },
+    {
+      "tau": 0.17398280529303423,
+      "settlement": 0.6349340640176758,
+      "pressure": 0.8991737114999,
+      "reference_settlement": 0.6657098963850541,
+      "reference_pressure": 0.8203980813807056,
+      "settlement_error": 0.030775832367378242,
+      "pressure_error": 0.07877563011919442
+    },
+    {
+      "tau": 0.20127853758499775,
+      "settlement": 0.628063546935902,
+      "pressure": 0.9212974901175299,
+      "reference_settlement": 0.6522607159577937,
+      "reference_pressure": 0.8628129836603281,
+      "settlement_error": 0.024197169021891618,
+      "pressure_error": 0.058484506457201824
+    },
+    {
+      "tau": 0.23285662984982256,
+      "settlement": 0.6220658974717354,
+      "pressure": 0.9406119234491099,
+      "reference_settlement": 0.6406126268314288,
+      "reference_pressure": 0.8995478155514202,
+      "settlement_error": 0.01854672935969348,
+      "pressure_error": 0.04106410789768977
+    },
+    {
+      "tau": 0.269388930959014,
+      "settlement": 0.6170242723446917,
+      "pressure": 0.95684800913752,
+      "reference_settlement": 0.6309706035446633,
+      "reference_pressure": 0.9299560794935238,
+      "settlement_error": 0.013946331199971573,
+      "pressure_error": 0.026891929643996226
+    },
+    {
+      "tau": 0.3116526944929466,
+      "settlement": 0.6129605611371042,
+      "pressure": 0.9699348865121299,
+      "reference_settlement": 0.6233956322368737,
+      "reference_pressure": 0.953845435827447,
+      "settlement_error": 0.010435071099769488,
+      "pressure_error": 0.016089450684682927
+    },
+    {
+      "tau": 0.3605471154250509,
+      "settlement": 0.6098338434236467,
+      "pressure": 0.9800042488429199,
+      "reference_settlement": 0.6177933158482978,
+      "reference_pressure": 0.9715135862612129,
+      "settlement_error": 0.007959472424651115,
+      "pressure_error": 0.008490662581707054
+    },
+    {
+      "tau": 0.4171124612056505,
+      "settlement": 0.6075481691728041,
+      "pressure": 0.9873650857245699,
+      "reference_settlement": 0.6139290995708204,
+      "reference_pressure": 0.9837002515198686,
+      "settlement_error": 0.006380930398016349,
+      "pressure_error": 0.003664834204701317
+    },
+    {
+      "tau": 0.48255220427412776,
+      "settlement": 0.605968537869425,
+      "pressure": 0.9924521609178301,
+      "reference_settlement": 0.6114700150444035,
+      "reference_pressure": 0.9914555213635537,
+      "settlement_error": 0.0055014771749785085,
+      "pressure_error": 0.000996639554276313
+    },
+    {
+      "tau": 0.5582586268862687,
+      "settlement": 0.6049417135601511,
+      "pressure": 0.9957589634555499,
+      "reference_settlement": 0.6100440793939597,
+      "reference_pressure": 0.9959525265010858,
+      "settlement_error": 0.00510236583380852,
+      "pressure_error": 0.00019356304553586057
+    },
+    {
+      "tau": 0.6458424430197006,
+      "settlement": 0.6043171640074558,
+      "pressure": 0.99777027265847,
+      "reference_settlement": 0.6093013742819078,
+      "reference_pressure": 0.998294812216103,
+      "settlement_error": 0.00498421027445195,
+      "pressure_error": 0.0005245395576329859
+    },
+    {
+      "tau": 0.7471670675868086,
+      "settlement": 0.6039635982218217,
+      "pressure": 0.99890890123405,
+      "reference_settlement": 0.6089595859325332,
+      "reference_pressure": 0.9993727177741889,
+      "settlement_error": 0.004995987710711525,
+      "pressure_error": 0.00046381654013893936
+    },
+    {
+      "tau": 0.86438826205979,
+      "settlement": 0.6037782863281016,
+      "pressure": 0.99950568239351,
+      "reference_settlement": 0.6088232287600936,
+      "reference_pressure": 0.9998027504371702,
+      "settlement_error": 0.00504494243199205,
+      "pressure_error": 0.0002970680436601425
+    },
+    {
+      "tau": 1.000000000000007,
+      "settlement": 0.6036888358910109,
+      "pressure": 0.9997937498955299,
+      "reference_settlement": 0.6087770865611865,
+      "reference_pressure": 0.9999482701213704,
+      "settlement_error": 0.005088250670175598,
+      "pressure_error": 0.0001545202258405043
+    }
+  ],
+  "input_sha256": "eab4719c0515436bf00106ebd1165a6aab90f768f8ca690279d76c5d5a2f041e",
+  "library_sha256": "27bb551f4fbdd9ddfb197998dbef87aa308ebb3753d0120f9c12bf1658ecb79e",
+  "library_unchanged_during_run": true,
+  "app_sha256": "7ac436fb61aabde7950da0afb253c1204dbb400ac2e36f334ba610dfeaabf373",
+  "driver_sha256": "d5e530f0409017564aa6ea951653a06aa3330f2b644e2ea0e40f85577f4bc7ad",
+  "driver_unchanged_during_run": true,
+  "maximum_global_water_mass_defect": 1.3544826128752963e-08
+}

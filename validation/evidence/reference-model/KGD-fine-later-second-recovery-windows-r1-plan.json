@@ -1,0 +1,41 @@
+{
+  "scope": "Continue fine matched KGD through the full published loading range after qualified recovery.",
+  "dependency_owner": "KGD-fine-second-recovery-r1",
+  "normalized_endpoints": [
+    0.71002,
+    0.91002,
+    1.11002,
+    1.31002,
+    1.51002,
+    1.71002,
+    1.91002,
+    2.11002,
+    2.31002,
+    2.51002,
+    2.71002,
+    2.91002,
+    3.11002,
+    3.31002,
+    3.51002
+  ],
+  "normalized_window_size": 0.2,
+  "wall_budget_per_window_seconds": 28800,
+  "cpus": [
+    0,
+    1,
+    5,
+    7
+  ],
+  "audit_cpu": 5,
+  "required_after_each_window": [
+    "six physical checks",
+    "actual exact native readback",
+    "qualified profiles and observables"
+  ],
+  "stop_on_any_failed_window": true,
+  "physical_and_nonlinear_tolerances_unchanged": true,
+  "bindings": {
+    ".agent-runtime/queue-KGD-fine-later-second-recovery-windows-r1.py": "4512af034db3a7ef60626e543ef938a0f2b1522ee4769ab2b70f0726b6cad0c6",
+    "validation/evidence/reference-model/KGD-fine-second-recovery-r1-plan.json": "821068b8f04b653187b5574f0ca36243f966a574fa34e301f7b84c0e842269b4"
+  }
+}

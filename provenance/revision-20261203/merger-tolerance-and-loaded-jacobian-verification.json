@@ -1,0 +1,772 @@
+{
+  "scope": "Verified tighter-solver correction of one merger step; distributed loaded tangent measurements and pressure increment check; fresh full merger stages prepared with immutable source binding. Full goal remains active.",
+  "created_at": "2026-12-04T11:38:02.646743+00:00",
+  "source_sha256": {
+    "validation/evidence/reference-model/merger-step81-tolerance-comparison.json": "964553f318d09f948b4f2d95f7fc4638541d2bb7b02609a0229d4a137524a570",
+    "validation/evidence/reference-model/merger-sigma0-step81-tolerance-original-cell-ledger-localization.json": "80c32124ef2a64eb2d8333c0cc5ca0b8460dc9dd67ded187d9e99252338f7794",
+    "validation/evidence/reference-model/merger-sigma0-step81-tolerance-tight-cell-ledger-localization.json": "9397eda6f60493330c712edbbea1963a93eafd3131449d14fc2dc253b12430bc",
+    "validation/evidence/reference-model/merger-sigma0-step81-tolerance-tight-mass-power.json": "b73d552ee704e8ee5cdd7e52298687191eccb322a20bfa980d75c053c6e2c074",
+    "validation/evidence/reference-model/merger-sigma0-step81-tolerance-original-admissibility-all-states.json": "ea7e55430927f1d5fa3d67290eb9240e929c73c59355487aa175f7b71b1670d1",
+    "validation/evidence/reference-model/merger-sigma0-step81-tolerance-tight-admissibility-all-states.json": "676ed4934e8f285e127eae400a90dc3a081937e1584b67c6068eef8f590daa7e",
+    "validation/evidence/reference-model/kgd-lobatto7-loaded-jacobian-action-probe-replay.json": "2fecaa189a8c4a4775f4b52a34d8726b14584966311be59ab2090cae71c6dfbd",
+    "validation/evidence/reference-model/kgd-loaded-jacobian-action-analysis.json": "e2a1a6a6894ac1977180300c56ae8514bc47d646873110b5b71a56a2b9d46a4f",
+    "validation/evidence/reference-model/kgd-lobatto7-jacobian-pressure-larger-steps.json": "b7ba7ad755e6747d5819de5e0c176885b5c469a4f0561866d45744bbfce76e0a",
+    "validation/evidence/reference-model/kgd-loaded-jacobian-pressure-scale-check.json": "24830e4b0fdfce636271e38c56a8e270803f4daa5e22e8f866cfa7e34dcca50c",
+    "validation/reference_model/wilson_landis/analyze_loaded_jacobian_action.py": "4ba881284f951980b0c5d9b7b108c05a30b2093b1e8a9046cc842501f37cdf57",
+    "validation/reference_model/wilson_landis/merger.py": "e3c471f38d45c43fdf7296df7fde75cda535fd32716a7f2827dbd725b339e37b",
+    "validation/reference_model/wilson_landis/verify_merger_tolerance.py": "4ac37888bbbe29a59d4a3b414c215997aa4a3a30fa4e74ef290f1c1d4af711c5",
+    "provenance/revision-20261203/merger-nonlinear-tolerance-default-preservation.json": "2d4f9983353b018c8bbf6f5ad90a33c875feb00fda31f76067d47bc7e8b8f392",
+    ".agent-runtime/merger-tight-cohort/manifest.json": "8816491e993ffca447a4893bc469f38962d15feb45610f07d26edfb8fa1d32d2",
+    ".agent-runtime/continue-merger-tight.py": "ef63cbfae023c94d307e4df84e1b09e0cce16262cb59040a2e1f7c717a690133",
+    ".agent-runtime/merger-tight-detached-handle.json": "1090fb98dfa7baefb83bf6f314a46aa2c33dd1011162f541f8c0b5f90c8e75d6",
+    ".agent-runtime/continue-loaded-jacobian-scale-study.py": "6235c33a6cc3f715e620ce3e567182e1a745820a804660fb9ba16c70ac36c90d",
+    ".agent-runtime/run-loaded-jacobian-pressure-larger-steps.py": "7e08e126eb7908cb5a510df0038b38ac801e6073b33ca2e970e48556a136d23d",
+    ".agent-runtime/run-loaded-jacobian-displacement-smaller-steps.py": "fa03f35713a7077eb8e39ff873e629ed38ec0dab6cd67085f325b520d1c06530",
+    ".agent-runtime/loaded-jacobian-scale-detached-handle.json": "f8db85ced2f99ee6064a9ac9bd1be43db2ef572b3ede93ab980a10325ffe17fb",
+    "references/notes/newton-domain-recovery.md": "1215d01678aba5d55642c79615cf5e5498a36ec1cd6d52d68cf00bb2a93122ff",
+    "references/notes/merger-interrupted-prefixes.md": "6273bba371f500c06d8895b5a4fb52c714020ef2e087079f3601b16261ae4787",
+    "validation/verification-matrix.md": "bdbebf9817195e6671f72f7ef020e1d301e6695fb3753587d9536cd55b6e268f",
+    "validation/reference_model/wilson_landis/STATUS.md": "9bb23041e2a64192fddcd5d7000e5dc81d05d38c445fa9632dc3ba441a564cac",
+    "validation/theory_traceability.yml": "ff987eab9339c84be65c937cc50e9189e55584724d2dcf991eda69db12eca87e",
+    "validation/reference_model/wilson_landis/bundle_current_comparisons.py": "5245c5a51d821446efc7374c88392e47849017a48b3ef59c000ad91c9ff1b157",
+    "validation/evidence/reference-model/current-benchmark-comparison-bundle.json": "56f18c1b6ade8b4d5db299a9ad9c75ae993dc7dafbbfafdd82c791048dcf4c8c",
+    "build/reference-model/wilson-landis-benchmark-comparison.pdf": "b0c86fd55f65755f35573f658f4251c886049091c4faaddfacdd1437c6d17a43",
+    ".agent-runtime/merger-tolerance-cover-inspection-final.png": "604561bc9bac9c83bf1d38c2c323a81353409eb6019b29c9e431d55164adc800",
+    ".archive/20261203-previous-work/merger-nonlinear-tolerance-source/merger-e21a49c52fa61630.py": "e21a49c52fa61630888a5fd1a29b8df67a2a418cab2045226827b26eab4b1b17"
+  },
+  "merger_replay": {
+    "scope": "One-step solver sensitivity with unchanged strict cell ledger and physical equations",
+    "cases": [
+      {
+        "case": "merger-sigma0-step81-tolerance-original",
+        "audit_exit_code": 1,
+        "continuity_defect": 3.552713678800501e-15,
+        "cell_defect": 6.136667305651858e-08,
+        "passed": false,
+        "execution_receipt_sha256": "e07603a0a1cb360fb8c77ac606546dc7e1ff8202fe0041d19e005cd6f19b36ae",
+        "cell_diagnostic_sha256": "80c32124ef2a64eb2d8333c0cc5ca0b8460dc9dd67ded187d9e99252338f7794"
+      },
+      {
+        "case": "merger-sigma0-step81-tolerance-tight",
+        "audit_exit_code": 0,
+        "continuity_defect": 3.552713678800501e-15,
+        "cell_defect": 6.596821087528575e-10,
+        "passed": true,
+        "execution_receipt_sha256": "a616b47894612ff31180224ae9ad146ea38cf7fe59d623b36fc9fb86dd52d726",
+        "cell_diagnostic_sha256": "9397eda6f60493330c712edbbea1963a93eafd3131449d14fc2dc253b12430bc"
+      }
+    ],
+    "library_sha256": "4c4c58d33ad2a2972de04ef9ff8bbf321652f5e34bc1af739082597858d9b736",
+    "driver_sha256": "4ac37888bbbe29a59d4a3b414c215997aa4a3a30fa4e74ef290f1c1d4af711c5",
+    "limitation": "The original interrupted trajectory remains failed; a one-step replay does not validate its full history."
+  },
+  "cell_defect_reduction_factor": 93.02461328310619,
+  "physical_input_preservation": "Paired input files differ only by the absolute/relative nonlinear tolerances; independent cell threshold remains3e-8.",
+  "default_merger_families_byte_preserved": 4,
+  "loaded_tangent_analysis": {
+    "scope": "Eighteen unique distributed Jacobian-action measurements at a loaded accepted crack state; no blanket tangent or physical-convergence verdict",
+    "initial_field_enrichment_inventory_continuity_defect": 0.0,
+    "ranks": 4,
+    "exact_duplicate_reports_per_measurement": 4,
+    "variables": [
+      {
+        "variable": "ux",
+        "rows": [
+          {
+            "variable": "ux",
+            "step": 1e-08,
+            "action_norm": 13263.63522703622,
+            "fd_norm": 13263.634536170124,
+            "error_norm": 1.3472811288742608,
+            "relative_error": 0.00010157706434266232
+          },
+          {
+            "variable": "ux",
+            "step": 3e-09,
+            "action_norm": 13263.63522703622,
+            "fd_norm": 13263.635281271409,
+            "error_norm": 0.39190585866437305,
+            "relative_error": 2.9547394206493495e-05
+          },
+          {
+            "variable": "ux",
+            "step": 1e-09,
+            "action_norm": 13263.63522703622,
+            "fd_norm": 13263.635058302738,
+            "error_norm": 0.16088334486054884,
+            "relative_error": 1.2129656923360555e-05
+          }
+        ],
+        "minimum_relative_error": 1.2129656923360555e-05,
+        "maximum_relative_error": 0.00010157706434266232
+      },
+      {
+        "variable": "uy",
+        "rows": [
+          {
+            "variable": "uy",
+            "step": 1e-08,
+            "action_norm": 22144.929407215684,
+            "fd_norm": 22144.927694738737,
+            "error_norm": 4.625513170159127,
+            "relative_error": 0.0002088745954029528
+          },
+          {
+            "variable": "uy",
+            "step": 3e-09,
+            "action_norm": 22144.929407215684,
+            "fd_norm": 22144.9315317844,
+            "error_norm": 2.429657174280856,
+            "relative_error": 0.00010971618511862037
+          },
+          {
+            "variable": "uy",
+            "step": 1e-09,
+            "action_norm": 22144.929407215684,
+            "fd_norm": 22144.9305529478,
+            "error_norm": 1.786738699658673,
+            "relative_error": 8.068387425414342e-05
+          }
+        ],
+        "minimum_relative_error": 8.068387425414342e-05,
+        "maximum_relative_error": 0.0002088745954029528
+      },
+      {
+        "variable": "qx",
+        "rows": [
+          {
+            "variable": "qx",
+            "step": 1e-08,
+            "action_norm": 291.98644770528057,
+            "fd_norm": 291.98644770528125,
+            "error_norm": 2.7945283662109683e-09,
+            "relative_error": 9.570746821207446e-12
+          },
+          {
+            "variable": "qx",
+            "step": 3e-09,
+            "action_norm": 291.98644770528057,
+            "fd_norm": 291.98644770528233,
+            "error_norm": 6.105052150885786e-09,
+            "relative_error": 2.0908683258642134e-11
+          },
+          {
+            "variable": "qx",
+            "step": 1e-09,
+            "action_norm": 291.98644770528057,
+            "fd_norm": 291.9864477052793,
+            "error_norm": 1.4316145896316397e-08,
+            "relative_error": 4.903017249200052e-11
+          }
+        ],
+        "minimum_relative_error": 9.570746821207446e-12,
+        "maximum_relative_error": 4.903017249200052e-11
+      },
+      {
+        "variable": "qy",
+        "rows": [
+          {
+            "variable": "qy",
+            "step": 1e-08,
+            "action_norm": 247.23042343152827,
+            "fd_norm": 247.2304234315284,
+            "error_norm": 1.6515191421117894e-09,
+            "relative_error": 6.680080546677485e-12
+          },
+          {
+            "variable": "qy",
+            "step": 3e-09,
+            "action_norm": 247.23042343152827,
+            "fd_norm": 247.23042343152454,
+            "error_norm": 4.437794845910417e-09,
+            "relative_error": 1.795003537313233e-11
+          },
+          {
+            "variable": "qy",
+            "step": 1e-09,
+            "action_norm": 247.23042343152827,
+            "fd_norm": 247.23042343151928,
+            "error_norm": 3.056960052542439e-08,
+            "relative_error": 1.2364821489654084e-10
+          }
+        ],
+        "minimum_relative_error": 6.680080546677485e-12,
+        "maximum_relative_error": 1.2364821489654084e-10
+      },
+      {
+        "variable": "pw",
+        "rows": [
+          {
+            "variable": "pw",
+            "step": 1e-08,
+            "action_norm": 9150.044919063854,
+            "fd_norm": 9150.045005862079,
+            "error_norm": 0.0007206487808193903,
+            "relative_error": 7.875904295485364e-08
+          },
+          {
+            "variable": "pw",
+            "step": 3e-09,
+            "action_norm": 9150.044919063854,
+            "fd_norm": 9150.045198394204,
+            "error_norm": 0.0021695895556081484,
+            "relative_error": 2.3711244860534744e-07
+          },
+          {
+            "variable": "pw",
+            "step": 1e-09,
+            "action_norm": 9150.044919063854,
+            "fd_norm": 9150.044161437603,
+            "error_norm": 0.005352181362470966,
+            "relative_error": 5.849349822665734e-07
+          }
+        ],
+        "minimum_relative_error": 7.875904295485364e-08,
+        "maximum_relative_error": 5.849349822665734e-07
+      },
+      {
+        "variable": "pressure_cell",
+        "rows": [
+          {
+            "variable": "pressure_cell",
+            "step": 1e-08,
+            "action_norm": 14066.18284134039,
+            "fd_norm": 14066.182721421768,
+            "error_norm": 0.0007042483339959226,
+            "relative_error": 5.006676949528502e-08
+          },
+          {
+            "variable": "pressure_cell",
+            "step": 3e-09,
+            "action_norm": 14066.18284134039,
+            "fd_norm": 14066.183141643362,
+            "error_norm": 0.002122041601759543,
+            "relative_error": 1.5086122693662713e-07
+          },
+          {
+            "variable": "pressure_cell",
+            "step": 1e-09,
+            "action_norm": 14066.18284134039,
+            "fd_norm": 14066.180057934895,
+            "error_norm": 0.006637308378210964,
+            "relative_error": 4.7186279697033174e-07
+          }
+        ],
+        "minimum_relative_error": 5.006676949528502e-08,
+        "maximum_relative_error": 4.7186279697033174e-07
+      }
+    ],
+    "interpretation": {
+      "flux": "Maximum relative error1.24e-10 in the checked directions.",
+      "pressure": "Relative errors5.01e-8 to5.85e-7 grow as the increment decreases; larger increments are needed to distinguish cancellation from truncation.",
+      "displacement": "Errors decrease with the increment, reaching1.21e-5 and8.07e-5. Finer increments and branch-sensitive checks remain required; these results do not establish either a tangent defect or its absence."
+    },
+    "source_sha256": {
+      "validation/evidence/reference-model/kgd-lobatto7-loaded-jacobian-action-probe-replay.json": "2fecaa189a8c4a4775f4b52a34d8726b14584966311be59ab2090cae71c6dfbd",
+      "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/analyze_loaded_jacobian_action.py": "4ba881284f951980b0c5d9b7b108c05a30b2093b1e8a9046cc842501f37cdf57"
+    }
+  },
+  "pressure_increment_check": {
+    "scope": "Larger-increment pressure tangent check at the same sharp loaded state; not full tangent or physical convergence",
+    "rows": [
+      {
+        "variable": "pw",
+        "step": 1e-06,
+        "action_norm": 9150.044919063854,
+        "fd_norm": 9150.044922908499,
+        "error_norm": 1.0331162017863384e-05,
+        "relative_error": 1.129083202240757e-09
+      },
+      {
+        "variable": "pw",
+        "step": 3e-07,
+        "action_norm": 9150.044919063854,
+        "fd_norm": 9150.044913641288,
+        "error_norm": 2.816978819518484e-05,
+        "relative_error": 3.078650262852142e-09
+      },
+      {
+        "variable": "pw",
+        "step": 1e-07,
+        "action_norm": 9150.044919063854,
+        "fd_norm": 9150.044923572092,
+        "error_norm": 7.587243265854478e-05,
+        "relative_error": 8.292028435889616e-09
+      },
+      {
+        "variable": "pressure_cell",
+        "step": 1e-06,
+        "action_norm": 14066.18284134039,
+        "fd_norm": 14066.182845213134,
+        "error_norm": 7.901014359071855e-06,
+        "relative_error": 5.617028051029482e-10
+      },
+      {
+        "variable": "pressure_cell",
+        "step": 3e-07,
+        "action_norm": 14066.18284134039,
+        "fd_norm": 14066.18286333126,
+        "error_norm": 3.95290083130854e-05,
+        "relative_error": 2.8102157322248074e-09
+      },
+      {
+        "variable": "pressure_cell",
+        "step": 1e-07,
+        "action_norm": 14066.18284134039,
+        "fd_norm": 14066.182817136745,
+        "error_norm": 8.75666480047432e-05,
+        "relative_error": 6.225331278034122e-09
+      }
+    ],
+    "maximum_relative_error": 8.292028435889616e-09,
+    "interpretation": "Pressure errors decrease strongly when using larger increments; this is consistent with cancellation at the earlier very small increments.",
+    "source_sha256": {
+      "validation/evidence/reference-model/kgd-lobatto7-jacobian-pressure-larger-steps.json": "b7ba7ad755e6747d5819de5e0c176885b5c469a4f0561866d45744bbfce76e0a"
+    }
+  },
+  "states_at_observation": {
+    ".agent-runtime/merger-tolerance-control-state.json": {
+      "status": "completed_tolerance_measurements",
+      "pid": 2788753,
+      "updated_at": "2026-12-04T11:32:57.693840+00:00",
+      "results": [
+        {
+          "case": "merger-sigma0-step81-tolerance-original",
+          "audit_exit_code": 1,
+          "continuity_defect": 3.552713678800501e-15,
+          "cell_defect": 6.136667305651858e-08,
+          "passed": false,
+          "execution_receipt_sha256": "e07603a0a1cb360fb8c77ac606546dc7e1ff8202fe0041d19e005cd6f19b36ae",
+          "cell_diagnostic_sha256": "80c32124ef2a64eb2d8333c0cc5ca0b8460dc9dd67ded187d9e99252338f7794"
+        },
+        {
+          "case": "merger-sigma0-step81-tolerance-tight",
+          "audit_exit_code": 0,
+          "continuity_defect": 3.552713678800501e-15,
+          "cell_defect": 6.596821087528575e-10,
+          "passed": true,
+          "execution_receipt_sha256": "a616b47894612ff31180224ae9ad146ea38cf7fe59d623b36fc9fb86dd52d726",
+          "cell_diagnostic_sha256": "9397eda6f60493330c712edbbea1963a93eafd3131449d14fc2dc253b12430bc"
+        }
+      ]
+    },
+    ".agent-runtime/merger-tight-continuation-state.json": {
+      "status": "verified_wait_for_live_tangent_scale_study",
+      "pid": 2806099,
+      "updated_at": "2026-12-04T11:37:53.365735+00:00",
+      "completed": [
+        "merger-sigma0-step81-tolerance-original-positive-pore-samples",
+        "merger-sigma0-step81-tolerance-tight-positive-pore-samples"
+      ],
+      "study_pid": 2801329
+    },
+    ".agent-runtime/loaded-jacobian-scale-study-state.json": {
+      "status": "running_diagnostic",
+      "pid": 2801329,
+      "updated_at": "2026-12-04T11:36:30.718927+00:00",
+      "completed": [
+        ".agent-runtime/run-loaded-jacobian-pressure-larger-steps.py"
+      ],
+      "script": ".agent-runtime/run-loaded-jacobian-displacement-smaller-steps.py",
+      "child_pid": 2808947
+    },
+    ".agent-runtime/kgd-lobatto7-loaded-jacobian-action-probe-replay-state.json": {
+      "status": "completed_measurement",
+      "pid": 2783114,
+      "updated_at": "2026-12-04T11:30:28.950414+00:00",
+      "receipt": "validation/evidence/reference-model/kgd-lobatto7-loaded-jacobian-action-probe-replay.json",
+      "diagnostic_exit_code": 1,
+      "mapped_libraries": {
+        "2784252": {
+          "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/jacobian-action-probe-cohort/moose_app/lib/libfour_phase_fracture-opt.so.0": "989eeca1ae56cd56f874567f4f94d42034257d5af5feae3cca441d987f665f17"
+        },
+        "2784256": {
+          "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/jacobian-action-probe-cohort/moose_app/lib/libfour_phase_fracture-opt.so.0": "989eeca1ae56cd56f874567f4f94d42034257d5af5feae3cca441d987f665f17"
+        },
+        "2784258": {
+          "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/jacobian-action-probe-cohort/moose_app/lib/libfour_phase_fracture-opt.so.0": "989eeca1ae56cd56f874567f4f94d42034257d5af5feae3cca441d987f665f17"
+        },
+        "2784259": {
+          "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/jacobian-action-probe-cohort/moose_app/lib/libfour_phase_fracture-opt.so.0": "989eeca1ae56cd56f874567f4f94d42034257d5af5feae3cca441d987f665f17"
+        }
+      },
+      "initial_nodal_field_continuity_defect": 0.0
+    },
+    ".agent-runtime/figure5-a5-h0p2-lobatto7-through-peak-state.json": {
+      "status": "running_control",
+      "pid": 2739611,
+      "case": "figure5-a5-h0p2-lobatto7-through-peak",
+      "updated_at": "2026-12-04T11:07:15.771582+00:00",
+      "wrapper_pid": 2739648,
+      "command": [
+        "python3",
+        ".agent-runtime/mechanical-lobatto-cohort/validation/reference_model/wilson_landis/pressurized_crack.py",
+        "--name",
+        "figure5-a5-h0p2-lobatto7-through-peak",
+        "--half-length",
+        "5",
+        "--spacing",
+        ".2",
+        "--radius",
+        "120",
+        "--target-opening",
+        "0.004242640687119286",
+        "--steps",
+        "160",
+        "--stop-probe",
+        "propagation_damage",
+        "--stop-tip-damage",
+        ".98",
+        "--null-pivots",
+        "--newton-predictor",
+        "--displacement-increment",
+        ".0001",
+        "--line-search",
+        "basic",
+        "--quadrature-order",
+        "ELEVENTH",
+        "--quadrature-type",
+        "GAUSS_LOBATTO",
+        "--end-time",
+        "1.0",
+        "--app",
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/source-time-refinement-cohort/moose_app/four_phase_fracture-opt",
+        "--restart-from",
+        "figure5-a5-h0p2-lobatto7-prefix-t0p25"
+      ],
+      "mapped_libraries": {
+        "2739661": {
+          "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/source-time-refinement-cohort/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "90a317baa42ca5fdc0df6a7d7136aace28b5f68e6b7042c01c0c452e114e4bbe"
+        }
+      }
+    },
+    ".agent-runtime/figure5-a5-h0p2-lobatto9-prefix-t0p25-state.json": {
+      "status": "running_control",
+      "pid": 2744609,
+      "case": "figure5-a5-h0p2-lobatto9-prefix-t0p25",
+      "updated_at": "2026-12-04T11:09:45.398951+00:00",
+      "wrapper_pid": 2744650,
+      "command": [
+        "python3",
+        ".agent-runtime/mechanical-lobatto-cohort/validation/reference_model/wilson_landis/pressurized_crack.py",
+        "--name",
+        "figure5-a5-h0p2-lobatto9-prefix-t0p25",
+        "--half-length",
+        "5",
+        "--spacing",
+        ".2",
+        "--radius",
+        "120",
+        "--target-opening",
+        "0.004242640687119286",
+        "--steps",
+        "160",
+        "--stop-probe",
+        "propagation_damage",
+        "--stop-tip-damage",
+        ".98",
+        "--null-pivots",
+        "--newton-predictor",
+        "--displacement-increment",
+        ".0001",
+        "--line-search",
+        "basic",
+        "--quadrature-order",
+        "FIFTEENTH",
+        "--quadrature-type",
+        "GAUSS_LOBATTO",
+        "--end-time",
+        "0.25",
+        "--app",
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/source-time-refinement-cohort/moose_app/four_phase_fracture-opt"
+      ],
+      "mapped_libraries": {
+        "2744670": {
+          "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/source-time-refinement-cohort/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "90a317baa42ca5fdc0df6a7d7136aace28b5f68e6b7042c01c0c452e114e4bbe"
+        }
+      }
+    },
+    ".agent-runtime/finite-well-gas-water-n32-study-state.json": {
+      "status": "running_simulation",
+      "pid": 2771886,
+      "updated_at": "2026-12-04T11:19:39.274659+00:00",
+      "completed": [],
+      "case": "finite-well-gas-water-n32-dt0p01-mpi4-t3p2",
+      "child_pid": 2771898,
+      "command": [
+        "python3",
+        ".agent-runtime/finite-well-cohort/validation/reference_model/run_finite_well.py",
+        "--cells",
+        "32",
+        "--ranks",
+        "4",
+        "--gas",
+        "0.1",
+        "--end",
+        "3.2",
+        "--name",
+        "finite-well-gas-water-n32-dt0p01-mpi4-t3p2"
+      ],
+      "log": ".agent-runtime/finite-well-gas-water-n32-dt0p01-mpi4-t3p2-simulation-study.log"
+    }
+  },
+  "live_processes_from_proc": [
+    {
+      "pid": 2033293,
+      "command": "python3 .agent-runtime/continue-toughness-workspace-kgd.py",
+      "state": "T (stopped)"
+    },
+    {
+      "pid": 2141831,
+      "command": "python3 .agent-runtime/continue-finite-well-n32.py",
+      "state": "S (sleeping)"
+    },
+    {
+      "pid": 2267034,
+      "command": "python3 .agent-runtime/continue-printed-large-kgd.py",
+      "state": "T (stopped)"
+    },
+    {
+      "pid": 2358472,
+      "command": "python3 .agent-runtime/toughness-workspace-cohort/validation/reference_model/wilson_landis/kgd.py --name kgd-printed-toughness-corner-R40-h0p5-mpi2-workspace400-t0p1 --regime toughness --aperture-estimator corner --spacing .5 --radius 40 --refined-length 15 --porosity .01 --biot .02 --exponent 8 --dt .001 --end .1 --ranks 2 --printed-trace --mumps-workspace-percent 400 --app .agent-runtime/toughness-workspace-cohort/moose_app/four_phase_fracture-opt --restart-from kgd-printed-toughness-corner-R40-h0p5-mpi2-workspace400-t0p01",
+      "state": "S (sleeping)"
+    },
+    {
+      "pid": 2360163,
+      "command": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/toughness-workspace-cohort/moose_app/four_phase_fracture-opt --n-threads=1 -i .agent-runtime/reference-model/wilson-landis/kgd-printed-toughness-corner-R40-h0p5-mpi2-workspace400-t0p1.i Outputs/file_base=build/reference-model/wilson-landis/kgd-printed-toughness-corner-R40-h0p5-mpi2-workspace400-t0p1",
+      "state": "R (running)",
+      "mapped_libraries": {
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/toughness-workspace-cohort/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "6a230aaef6c774f084b74d08ed82241a8f04bb19b92055122f51b065a08c2b87"
+      }
+    },
+    {
+      "pid": 2360164,
+      "command": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/toughness-workspace-cohort/moose_app/four_phase_fracture-opt --n-threads=1 -i .agent-runtime/reference-model/wilson-landis/kgd-printed-toughness-corner-R40-h0p5-mpi2-workspace400-t0p1.i Outputs/file_base=build/reference-model/wilson-landis/kgd-printed-toughness-corner-R40-h0p5-mpi2-workspace400-t0p1",
+      "state": "R (running)",
+      "mapped_libraries": {
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/toughness-workspace-cohort/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "6a230aaef6c774f084b74d08ed82241a8f04bb19b92055122f51b065a08c2b87"
+      }
+    },
+    {
+      "pid": 2394064,
+      "command": "python3 .agent-runtime/toughness-workspace-cohort/validation/reference_model/wilson_landis/kgd.py --name kgd-printed-viscosity-corner-R400-x120-h0p5-mpi4-basic-t0p01 --regime viscosity --aperture-estimator corner --spacing .5 --radius 400 --refined-length 120 --porosity .01 --biot .02 --exponent 8 --dt .00025 --end .01 --ranks 4 --printed-trace --mumps-workspace-percent 400 --line-search basic --restart-from kgd-printed-viscosity-corner-R400-x120-h0p5-mpi4-basic-preflight --app .agent-runtime/toughness-workspace-cohort/moose_app/four_phase_fracture-opt",
+      "state": "S (sleeping)"
+    },
+    {
+      "pid": 2395897,
+      "command": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/toughness-workspace-cohort/moose_app/four_phase_fracture-opt --n-threads=1 -i .agent-runtime/reference-model/wilson-landis/kgd-printed-viscosity-corner-R400-x120-h0p5-mpi4-basic-t0p01.i Outputs/file_base=build/reference-model/wilson-landis/kgd-printed-viscosity-corner-R400-x120-h0p5-mpi4-basic-t0p01",
+      "state": "R (running)",
+      "mapped_libraries": {
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/toughness-workspace-cohort/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "6a230aaef6c774f084b74d08ed82241a8f04bb19b92055122f51b065a08c2b87"
+      }
+    },
+    {
+      "pid": 2395898,
+      "command": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/toughness-workspace-cohort/moose_app/four_phase_fracture-opt --n-threads=1 -i .agent-runtime/reference-model/wilson-landis/kgd-printed-viscosity-corner-R400-x120-h0p5-mpi4-basic-t0p01.i Outputs/file_base=build/reference-model/wilson-landis/kgd-printed-viscosity-corner-R400-x120-h0p5-mpi4-basic-t0p01",
+      "state": "R (running)",
+      "mapped_libraries": {
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/toughness-workspace-cohort/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "6a230aaef6c774f084b74d08ed82241a8f04bb19b92055122f51b065a08c2b87"
+      }
+    },
+    {
+      "pid": 2395899,
+      "command": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/toughness-workspace-cohort/moose_app/four_phase_fracture-opt --n-threads=1 -i .agent-runtime/reference-model/wilson-landis/kgd-printed-viscosity-corner-R400-x120-h0p5-mpi4-basic-t0p01.i Outputs/file_base=build/reference-model/wilson-landis/kgd-printed-viscosity-corner-R400-x120-h0p5-mpi4-basic-t0p01",
+      "state": "R (running)",
+      "mapped_libraries": {
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/toughness-workspace-cohort/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "6a230aaef6c774f084b74d08ed82241a8f04bb19b92055122f51b065a08c2b87"
+      }
+    },
+    {
+      "pid": 2395900,
+      "command": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/toughness-workspace-cohort/moose_app/four_phase_fracture-opt --n-threads=1 -i .agent-runtime/reference-model/wilson-landis/kgd-printed-viscosity-corner-R400-x120-h0p5-mpi4-basic-t0p01.i Outputs/file_base=build/reference-model/wilson-landis/kgd-printed-viscosity-corner-R400-x120-h0p5-mpi4-basic-t0p01",
+      "state": "R (running)",
+      "mapped_libraries": {
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/toughness-workspace-cohort/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "6a230aaef6c774f084b74d08ed82241a8f04bb19b92055122f51b065a08c2b87"
+      }
+    },
+    {
+      "pid": 2603318,
+      "command": "python3 .agent-runtime/gate-kgd-admissibility.py .agent-runtime/printed-large-kgd-continuation-state.json continue-printed-large-kgd.py",
+      "state": "S (sleeping)"
+    },
+    {
+      "pid": 2611005,
+      "command": "python3 .agent-runtime/gate-kgd-admissibility.py .agent-runtime/toughness-workspace-kgd-continuation-state.json continue-toughness-workspace-kgd.py",
+      "state": "S (sleeping)"
+    },
+    {
+      "pid": 2706683,
+      "command": "python3 .agent-runtime/domain-recovery-ready-cohort/validation/reference_model/wilson_landis/kgd.py --name kgd-printed-viscosity-corner-R40-h0p2-lobatto7-recovery-ready-mpi4-preflight --regime viscosity --aperture-estimator corner --spacing .2 --radius 40 --refined-length 15 --porosity .01 --biot .02 --exponent 8 --dt .000125 --end .001 --ranks 4 --printed-trace --mumps-workspace-percent 400 --line-search bt --quadrature-order ELEVENTH --quadrature-type GAUSS_LOBATTO --recover-function-domain-errors --app .agent-runtime/domain-recovery-ready-cohort/moose_app/four_phase_fracture-opt",
+      "state": "S (sleeping)"
+    },
+    {
+      "pid": 2706820,
+      "command": "python3 .agent-runtime/continue-kgd-domain-recovery-ready.py",
+      "state": "S (sleeping)"
+    },
+    {
+      "pid": 2707827,
+      "command": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/domain-recovery-ready-cohort/moose_app/four_phase_fracture-opt --n-threads=1 -i .agent-runtime/reference-model/wilson-landis/kgd-printed-viscosity-corner-R40-h0p2-lobatto7-recovery-ready-mpi4-preflight.i Outputs/file_base=build/reference-model/wilson-landis/kgd-printed-viscosity-corner-R40-h0p2-lobatto7-recovery-ready-mpi4-preflight",
+      "state": "R (running)",
+      "mapped_libraries": {
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/domain-recovery-ready-cohort/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "a669ae2a0788f79b8ead0792e75b07c260a560f8a8a6f2f2109ef5926e428a1e"
+      }
+    },
+    {
+      "pid": 2707828,
+      "command": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/domain-recovery-ready-cohort/moose_app/four_phase_fracture-opt --n-threads=1 -i .agent-runtime/reference-model/wilson-landis/kgd-printed-viscosity-corner-R40-h0p2-lobatto7-recovery-ready-mpi4-preflight.i Outputs/file_base=build/reference-model/wilson-landis/kgd-printed-viscosity-corner-R40-h0p2-lobatto7-recovery-ready-mpi4-preflight",
+      "state": "R (running)",
+      "mapped_libraries": {
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/domain-recovery-ready-cohort/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "a669ae2a0788f79b8ead0792e75b07c260a560f8a8a6f2f2109ef5926e428a1e"
+      }
+    },
+    {
+      "pid": 2707829,
+      "command": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/domain-recovery-ready-cohort/moose_app/four_phase_fracture-opt --n-threads=1 -i .agent-runtime/reference-model/wilson-landis/kgd-printed-viscosity-corner-R40-h0p2-lobatto7-recovery-ready-mpi4-preflight.i Outputs/file_base=build/reference-model/wilson-landis/kgd-printed-viscosity-corner-R40-h0p2-lobatto7-recovery-ready-mpi4-preflight",
+      "state": "R (running)",
+      "mapped_libraries": {
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/domain-recovery-ready-cohort/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "a669ae2a0788f79b8ead0792e75b07c260a560f8a8a6f2f2109ef5926e428a1e"
+      }
+    },
+    {
+      "pid": 2707830,
+      "command": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/domain-recovery-ready-cohort/moose_app/four_phase_fracture-opt --n-threads=1 -i .agent-runtime/reference-model/wilson-landis/kgd-printed-viscosity-corner-R40-h0p2-lobatto7-recovery-ready-mpi4-preflight.i Outputs/file_base=build/reference-model/wilson-landis/kgd-printed-viscosity-corner-R40-h0p2-lobatto7-recovery-ready-mpi4-preflight",
+      "state": "R (running)",
+      "mapped_libraries": {
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/domain-recovery-ready-cohort/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "a669ae2a0788f79b8ead0792e75b07c260a560f8a8a6f2f2109ef5926e428a1e"
+      }
+    },
+    {
+      "pid": 2739611,
+      "command": "python3 .agent-runtime/run-figure5-integration-study.py --name figure5-a5-h0p2-lobatto7-through-peak --order ELEVENTH --end 1 --parent figure5-a5-h0p2-lobatto7-prefix-t0p25",
+      "state": "S (sleeping)"
+    },
+    {
+      "pid": 2739648,
+      "command": "python3 .agent-runtime/mechanical-lobatto-cohort/validation/reference_model/wilson_landis/pressurized_crack.py --name figure5-a5-h0p2-lobatto7-through-peak --half-length 5 --spacing .2 --radius 120 --target-opening 0.004242640687119286 --steps 160 --stop-probe propagation_damage --stop-tip-damage .98 --null-pivots --newton-predictor --displacement-increment .0001 --line-search basic --quadrature-order ELEVENTH --quadrature-type GAUSS_LOBATTO --end-time 1.0 --app /home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/source-time-refinement-cohort/moose_app/four_phase_fracture-opt --restart-from figure5-a5-h0p2-lobatto7-prefix-t0p25",
+      "state": "S (sleeping)"
+    },
+    {
+      "pid": 2739661,
+      "command": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/source-time-refinement-cohort/moose_app/four_phase_fracture-opt --n-threads=1 -i .agent-runtime/reference-model/wilson-landis/figure5-a5-h0p2-lobatto7-through-peak.i Outputs/file_base=build/reference-model/wilson-landis/figure5-a5-h0p2-lobatto7-through-peak",
+      "state": "R (running)",
+      "mapped_libraries": {
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/source-time-refinement-cohort/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "90a317baa42ca5fdc0df6a7d7136aace28b5f68e6b7042c01c0c452e114e4bbe"
+      }
+    },
+    {
+      "pid": 2744609,
+      "command": "python3 .agent-runtime/run-figure5-integration-study.py --name figure5-a5-h0p2-lobatto9-prefix-t0p25 --order FIFTEENTH --end .25 --capacity 15",
+      "state": "S (sleeping)"
+    },
+    {
+      "pid": 2744650,
+      "command": "python3 .agent-runtime/mechanical-lobatto-cohort/validation/reference_model/wilson_landis/pressurized_crack.py --name figure5-a5-h0p2-lobatto9-prefix-t0p25 --half-length 5 --spacing .2 --radius 120 --target-opening 0.004242640687119286 --steps 160 --stop-probe propagation_damage --stop-tip-damage .98 --null-pivots --newton-predictor --displacement-increment .0001 --line-search basic --quadrature-order FIFTEENTH --quadrature-type GAUSS_LOBATTO --end-time 0.25 --app /home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/source-time-refinement-cohort/moose_app/four_phase_fracture-opt",
+      "state": "S (sleeping)"
+    },
+    {
+      "pid": 2744670,
+      "command": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/source-time-refinement-cohort/moose_app/four_phase_fracture-opt --n-threads=1 -i .agent-runtime/reference-model/wilson-landis/figure5-a5-h0p2-lobatto9-prefix-t0p25.i Outputs/file_base=build/reference-model/wilson-landis/figure5-a5-h0p2-lobatto9-prefix-t0p25",
+      "state": "R (running)",
+      "mapped_libraries": {
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/source-time-refinement-cohort/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "90a317baa42ca5fdc0df6a7d7136aace28b5f68e6b7042c01c0c452e114e4bbe"
+      }
+    },
+    {
+      "pid": 2771886,
+      "command": "python3 .agent-runtime/run-finite-well-n32-study.py --gas 0.1",
+      "state": "S (sleeping)"
+    },
+    {
+      "pid": 2771898,
+      "command": "python3 .agent-runtime/finite-well-cohort/validation/reference_model/run_finite_well.py --cells 32 --ranks 4 --gas 0.1 --end 3.2 --name finite-well-gas-water-n32-dt0p01-mpi4-t3p2",
+      "state": "S (sleeping)"
+    },
+    {
+      "pid": 2773545,
+      "command": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/finite-well-cohort/moose_app/four_phase_fracture-opt --n-threads=1 -i .agent-runtime/reference-model/finite-well-gas-water-n32-dt0p01-mpi4-t3p2.i Outputs/file_base=build/reference-model/finite-well-gas-water-n32-dt0p01-mpi4-t3p2",
+      "state": "R (running)",
+      "mapped_libraries": {
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/finite-well-cohort/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "6a230aaef6c774f084b74d08ed82241a8f04bb19b92055122f51b065a08c2b87"
+      }
+    },
+    {
+      "pid": 2773547,
+      "command": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/finite-well-cohort/moose_app/four_phase_fracture-opt --n-threads=1 -i .agent-runtime/reference-model/finite-well-gas-water-n32-dt0p01-mpi4-t3p2.i Outputs/file_base=build/reference-model/finite-well-gas-water-n32-dt0p01-mpi4-t3p2",
+      "state": "R (running)",
+      "mapped_libraries": {
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/finite-well-cohort/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "6a230aaef6c774f084b74d08ed82241a8f04bb19b92055122f51b065a08c2b87"
+      }
+    },
+    {
+      "pid": 2773548,
+      "command": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/finite-well-cohort/moose_app/four_phase_fracture-opt --n-threads=1 -i .agent-runtime/reference-model/finite-well-gas-water-n32-dt0p01-mpi4-t3p2.i Outputs/file_base=build/reference-model/finite-well-gas-water-n32-dt0p01-mpi4-t3p2",
+      "state": "R (running)",
+      "mapped_libraries": {
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/finite-well-cohort/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "6a230aaef6c774f084b74d08ed82241a8f04bb19b92055122f51b065a08c2b87"
+      }
+    },
+    {
+      "pid": 2773549,
+      "command": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/finite-well-cohort/moose_app/four_phase_fracture-opt --n-threads=1 -i .agent-runtime/reference-model/finite-well-gas-water-n32-dt0p01-mpi4-t3p2.i Outputs/file_base=build/reference-model/finite-well-gas-water-n32-dt0p01-mpi4-t3p2",
+      "state": "R (running)",
+      "mapped_libraries": {
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/finite-well-cohort/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "6a230aaef6c774f084b74d08ed82241a8f04bb19b92055122f51b065a08c2b87"
+      }
+    },
+    {
+      "pid": 2801329,
+      "command": "python3 .agent-runtime/continue-loaded-jacobian-scale-study.py",
+      "state": "S (sleeping)"
+    },
+    {
+      "pid": 2806099,
+      "command": "python3 .agent-runtime/continue-merger-tight.py",
+      "state": "S (sleeping)"
+    },
+    {
+      "pid": 2808947,
+      "command": "python3 .agent-runtime/run-loaded-jacobian-displacement-smaller-steps.py",
+      "state": "S (sleeping)"
+    },
+    {
+      "pid": 2809877,
+      "command": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/jacobian-action-probe-cohort/moose_app/four_phase_fracture-opt --n-threads=1 -i .agent-runtime/reference-model/wilson-landis/kgd-lobatto7-jacobian-displacement-smaller-steps.i Outputs/file_base=build/reference-model/wilson-landis/kgd-lobatto7-jacobian-displacement-smaller-steps",
+      "state": "R (running)",
+      "mapped_libraries": {
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/jacobian-action-probe-cohort/moose_app/lib/libfour_phase_fracture-opt.so.0": "989eeca1ae56cd56f874567f4f94d42034257d5af5feae3cca441d987f665f17"
+      }
+    },
+    {
+      "pid": 2809878,
+      "command": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/jacobian-action-probe-cohort/moose_app/four_phase_fracture-opt --n-threads=1 -i .agent-runtime/reference-model/wilson-landis/kgd-lobatto7-jacobian-displacement-smaller-steps.i Outputs/file_base=build/reference-model/wilson-landis/kgd-lobatto7-jacobian-displacement-smaller-steps",
+      "state": "R (running)",
+      "mapped_libraries": {
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/jacobian-action-probe-cohort/moose_app/lib/libfour_phase_fracture-opt.so.0": "989eeca1ae56cd56f874567f4f94d42034257d5af5feae3cca441d987f665f17"
+      }
+    },
+    {
+      "pid": 2809879,
+      "command": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/jacobian-action-probe-cohort/moose_app/four_phase_fracture-opt --n-threads=1 -i .agent-runtime/reference-model/wilson-landis/kgd-lobatto7-jacobian-displacement-smaller-steps.i Outputs/file_base=build/reference-model/wilson-landis/kgd-lobatto7-jacobian-displacement-smaller-steps",
+      "state": "R (running)",
+      "mapped_libraries": {
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/jacobian-action-probe-cohort/moose_app/lib/libfour_phase_fracture-opt.so.0": "989eeca1ae56cd56f874567f4f94d42034257d5af5feae3cca441d987f665f17"
+      }
+    },
+    {
+      "pid": 2809880,
+      "command": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/jacobian-action-probe-cohort/moose_app/four_phase_fracture-opt --n-threads=1 -i .agent-runtime/reference-model/wilson-landis/kgd-lobatto7-jacobian-displacement-smaller-steps.i Outputs/file_base=build/reference-model/wilson-landis/kgd-lobatto7-jacobian-displacement-smaller-steps",
+      "state": "R (running)",
+      "mapped_libraries": {
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/jacobian-action-probe-cohort/moose_app/lib/libfour_phase_fracture-opt.so.0": "989eeca1ae56cd56f874567f4f94d42034257d5af5feae3cca441d987f665f17"
+      }
+    }
+  ],
+  "rendered_inspection": "Regenerated33page dossier scope cover inspected; reduced paragraph gaps retain all text within the page. Historical figures and failed prefix labels preserved.",
+  "limits": [
+    "One-step correction does not validate the old interrupted full merger trajectory.",
+    "Displacement tangent increment study remains in progress; checked pressure/flux directions do not prove every Jacobian block.",
+    "Fresh printed merger controls still require every stage to complete with source-bound mass/work and all-state sampled pore checks.",
+    "Original full figure ranges, mesh/time/geometry convergence and final review gates remain unmet."
+  ]
+}

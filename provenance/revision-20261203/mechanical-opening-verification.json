@@ -1,0 +1,90 @@
+{
+  "scope": "Three finite static mechanical relaxations and three separately audited EG flows; fixed damage, zero pressure and zero toughness for the mechanical diagnostic; no coupled pressure-driven fracture claim",
+  "updated_at": "2026-12-04T07:14:38.126133+00:00",
+  "evidence": [
+    {
+      "path": "validation/evidence/reference-model/figure-11-mechanical-opening-diagnostic-labeled.json",
+      "sha256": "25c81db73adb2755a4ec765ee29f736f2aa4a1331bbaa7f05b53548479b37f8c"
+    },
+    {
+      "path": "validation/evidence/reference-model/relaxed-orientation-default-input-preservation.json",
+      "sha256": "20e663d3f6627c4625f104d68a9ae6cfef2d83d6e41bddb745cbd739b06edbda"
+    },
+    {
+      "path": "validation/evidence/reference-model/orientation-relaxed-p1q0-a0p01024-repeat96-width4-verification.json",
+      "sha256": "2736b5477a3b1315b1875dfc35d9c3b3027ced406c9277f1aa3df10f3d508242"
+    },
+    {
+      "path": "validation/evidence/reference-model/orientation-flow-relaxed-printed-p1q0-a0p01024-repeat96-width4-mass-work.json",
+      "sha256": "4e681a5356aa342463236ebedfae30f873f236f632624827e845eef5617a6720"
+    },
+    {
+      "path": "validation/evidence/reference-model/orientation-relaxed-p2q1-a0p01024-repeat48-width4-verification.json",
+      "sha256": "dd1b9506cff4bfb8eb250313efe5018e8a1612aa710021e5251a66a49ae63c86"
+    },
+    {
+      "path": "validation/evidence/reference-model/orientation-flow-relaxed-printed-p2q1-a0p01024-repeat48-width4-mass-work.json",
+      "sha256": "5a452caa22be43990681e10a0b33c16ba103525a76bb2fe4a7909d1caa2ee740"
+    },
+    {
+      "path": "validation/evidence/reference-model/orientation-relaxed-p1q1-a0p01024-repeat68-width4-verification.json",
+      "sha256": "a6530ae9e309f84f2e0989a57b615cc2f58f2f4add17b2bae73d39bfcfba001c"
+    },
+    {
+      "path": "validation/evidence/reference-model/orientation-flow-relaxed-printed-p1q1-a0p01024-repeat68-width4-mass-work.json",
+      "sha256": "f25f13c68ff2640462da22a01956c6b1e4658604527a67e912033cfd3e5aae30"
+    }
+  ],
+  "cohort_manifest": {
+    "path": ".agent-runtime/mechanical-opening-cohort/manifest.json",
+    "sha256": "964f9aad467c8184aacc8e376cae8479770862aee1aa2863db131a1eb54d967c"
+  },
+  "cohort_supported_scope": "Orientation opening/flow/reference workflows only. Library6a predates arithmetic point-source controls; use arithmetic/source-time cohorts for point injection.",
+  "source_versions": [
+    {
+      "path": "validation/reference_model/wilson_landis/orientation.py",
+      "archive": ".archive/20261203-previous-work/orientation-relaxation-source-versions/orientation-7248ba157b21929b.py",
+      "sha256": "7248ba157b21929bc8e43646361ce48bd798b88b576269e67adace2b5ff93417"
+    },
+    {
+      "path": "validation/reference_model/wilson_landis/verify_orientation.py",
+      "archive": ".archive/20261203-previous-work/orientation-relaxation-source-versions/verify_orientation-02dca7b303f82c78.py",
+      "sha256": "02dca7b303f82c78cc9880710e79b642e45251b5300834c9373de2ca979c445d"
+    }
+  ],
+  "implementation_sources": [
+    {
+      "path": "validation/reference_model/wilson_landis/relax_orientation_opening.py",
+      "sha256": "dd30d9d0fa012da7c99d64c7b7a3d06c83a9a9a047a739583cceb1ceca31d07c"
+    },
+    {
+      "path": "validation/reference_model/wilson_landis/verify_orientation_relaxation.py",
+      "sha256": "187bd2719fc68e44bdf19bf0863842ceda3a5fb668e34f3d0f06893c15a9448b"
+    },
+    {
+      "path": "validation/reference_model/wilson_landis/measure_orientation_opening.py",
+      "sha256": "1c312527fb9479f593546b40469b8d5c7048d99f3c076b46719313b3c50a403b"
+    },
+    {
+      "path": "validation/reference_model/wilson_landis/orientation.py",
+      "sha256": "2033ddd71eba2445b803797d11efce8c5b1514113a94cc0e3c8b991c7ca4a88a"
+    },
+    {
+      "path": "validation/reference_model/wilson_landis/verify_orientation.py",
+      "sha256": "b5baeda065532fca30061528a1ef22c660ad03d01a44c4e89daed46c145eece8"
+    }
+  ],
+  "max_cell_mass_rate_defect": 6.747643128840068e-20,
+  "max_relative_flow_work_defect": 4.668432971246792e-13,
+  "max_displacement_transfer_defect": 1.0408340855860843e-16,
+  "limitations": [
+    "Volume-equivalent band opening is not a uniform physical slit width",
+    "Q1 vertex apparent-viscosity estimate is retained with Q2 physical displacement",
+    "Published geometry and complete source aperture sweep remain unmatched",
+    "Static zero-pressure zero-toughness relaxation does not verify coupled fracture or fluid mass histories"
+  ],
+  "bundle": {
+    "path": "validation/evidence/reference-model/current-benchmark-comparison-bundle.json",
+    "sha256": "701fab5e43b316726b1d074fcdbb4f2478f709f30f56aaf18baaeebcb39d7257"
+  }
+}

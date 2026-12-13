@@ -1,0 +1,19 @@
+name: Companion website
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  site:
+    uses: johntfoster/research-agent-workflows/.github/workflows/research-site.yml@26bba699cacd51085390f2857791d1ecac2ee3c3
+    with:
+      build-argv: '["python3", "site/build_site.py"]'
+      deploy: ${{ github.ref == 'refs/heads/main' && github.event_name != 'pull_request' }}

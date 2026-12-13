@@ -1,0 +1,23 @@
+{
+  "stage": "stopped_for_inspection",
+  "passed": false,
+  "started_unix": 1796981694.8929324,
+  "stages": [
+    {
+      "label": "recovered_forward_window",
+      "exit_code": 1
+    }
+  ],
+  "new_physical_prediction_started": true,
+  "observed_unix": 1796996113.5652516,
+  "error": "AssertionError(('recovered_forward_window', 1))",
+  "traceback": "Traceback (most recent call last):\n  File \"/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/queue-KGD-fine-cutback-recovery-r1.py\", line 27, in <module>\n    run=execute('recovered_forward_window','continue_partial_kgd_native_seed_step_r2.py',arguments,case)\n  File \"/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/queue-KGD-fine-cutback-recovery-r1.py\", line 19, in execute\n    state.pop('active_child');state['stages'].append(dict(label=label,exit_code=code));paths.append(log);save();assert code==0,(label,code)\n                                                                                                                       ^^^^^^^\nAssertionError: ('recovered_forward_window', 1)\n",
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/queue-KGD-fine-cutback-recovery-r1.py": "8b8733b6e57d741d175e4cad5cd03f7463d56eb1c0e544efb3029290810b97fb",
+    "validation/evidence/reference-model/KGD-fine-terminal-source-recovery-r1.json": "5809eabbb40b5e9af2b2b38d785adbfc47ae89f621385481d7ca96d87a42bb1a",
+    "validation/evidence/reference-model/KGD-fine-cutback-recovery-input-zero-r1.json": "a2b86f545a4845de1235770f6c44ddd84721f215a3fec9980f7ada00c906995c",
+    "validation/evidence/reference-model/KGD-fine-four-rank-cutback-recovery-to0p51002-r1-input.json": "5ed148432eea6172c9fa0734b76ac122ae4b325b3b1310322d353cdca28080ec",
+    ".agent-runtime/detached-launches/KGD-fine-cutback-recovery-r1-recovered_forward_window.log": "9564580417d7a3124a7899763fc0ec50d727bcf8a7ed008e809f74ae64734d29",
+    ".agent-runtime/detached-launches/KGD-fine-cutback-recovery-r1-state.json": "a7a4089092eb1c45cc85b2b274e9d141a1970eefec24f65b131b94315da2daed"
+  }
+}

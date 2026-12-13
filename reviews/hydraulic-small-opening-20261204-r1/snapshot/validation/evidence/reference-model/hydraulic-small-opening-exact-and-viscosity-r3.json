@@ -1,0 +1,154 @@
+{
+  "scope": "Exact and numerical checks of the named single-fluid hydraulic scaling.\n\nThis checks input scaling and the source viscosity formula, not propagation\nconvergence or the active intrinsic-shear physical opening study.\n",
+  "passed": true,
+  "exact_checks": {
+    "compressed_cutoff": true,
+    "smooth_transition": true,
+    "open_branch": true,
+    "source_transition_at_zero": true,
+    "source_transition_at_two_cutoffs": true,
+    "toughness_fourth_power": true,
+    "balance_exponents": true,
+    "fixed_cutoff_negative_control_detected": true,
+    "unscaled_permeability_negative_control_detected": true
+  },
+  "balance_exponents": {
+    "mass_rate": 4,
+    "mass_flux": 4,
+    "Darcy_force": 1,
+    "viscous_force": 1,
+    "source_power": 5,
+    "viscous_heating": 5,
+    "energy_rate": 5,
+    "pressure_penalty_flux": 4,
+    "pressure_penalty_power": 5,
+    "volume_injection": 1,
+    "slit_flux": 4
+  },
+  "numerical_viscosity_checks": [
+    {
+      "normalized_opening_coefficient": -0.004,
+      "cutoff": 0.002,
+      "scales": [
+        1.0,
+        0.5,
+        0.25,
+        0.125
+      ],
+      "relative_scaled_viscosity_errors": [
+        0.006012007999997325,
+        0.0030030010003310637,
+        0.001500750125330733,
+        0.0007501875146226337
+      ]
+    },
+    {
+      "normalized_opening_coefficient": 0.0,
+      "cutoff": 0.002,
+      "scales": [
+        1.0,
+        0.5,
+        0.25,
+        0.125
+      ],
+      "relative_scaled_viscosity_errors": [
+        0.006012007999997325,
+        0.0030030010003310637,
+        0.001500750125330733,
+        0.0007501875146226337
+      ]
+    },
+    {
+      "normalized_opening_coefficient": 0.001,
+      "cutoff": 0.002,
+      "scales": [
+        1.0,
+        0.5,
+        0.25,
+        0.125
+      ],
+      "relative_scaled_viscosity_errors": [
+        0.006388556470766848,
+        0.0031908879187097527,
+        0.0015945968299634697,
+        0.0007970866866632496
+      ]
+    },
+    {
+      "normalized_opening_coefficient": 0.002,
+      "cutoff": 0.002,
+      "scales": [
+        1.0,
+        0.5,
+        0.25,
+        0.125
+      ],
+      "relative_scaled_viscosity_errors": [
+        0.0075187656249943,
+        0.003754689453568116,
+        0.0018761721199741926,
+        0.0009377929972671361
+      ]
+    },
+    {
+      "normalized_opening_coefficient": 0.003,
+      "cutoff": 0.002,
+      "scales": [
+        1.0,
+        0.5,
+        0.25,
+        0.125
+      ],
+      "relative_scaled_viscosity_errors": [
+        0.009404327392650865,
+        0.004694828033551267,
+        0.0023455815315240884,
+        0.0011723328212753367
+      ]
+    },
+    {
+      "normalized_opening_coefficient": 0.004,
+      "cutoff": 0.002,
+      "scales": [
+        1.0,
+        0.5,
+        0.25,
+        0.125
+      ],
+      "relative_scaled_viscosity_errors": [
+        0.012048063999997314,
+        0.006012007999997325,
+        0.0030030010003310637,
+        0.0015007501256042875
+      ]
+    },
+    {
+      "normalized_opening_coefficient": 0.008,
+      "cutoff": 0.002,
+      "scales": [
+        1.0,
+        0.5,
+        0.25,
+        0.125
+      ],
+      "relative_scaled_viscosity_errors": [
+        0.024192511999997293,
+        0.012048063999997314,
+        0.006012007999997325,
+        0.0030030010003310637
+      ]
+    }
+  ],
+  "fixed_cutoff_wrong_to_correct_scaled_viscosity_ratio": 1.206670424229812e-12,
+  "physical_viscosity_fixed": true,
+  "propagation_convergence_verified": false,
+  "active_intrinsic_opening_resolution_verified": false,
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/verify_hydraulic_scaling.py": "25a4d2d282aeec365e57336a42a9f93ec7ae7025992b141159dc61860cef0983",
+    "sections/wl_hydraulic_scaling.tex": "3be185d8116ed983fefa0c88f7e6345dd7377a2516fe33cb7ca3e512adf9c9c1",
+    "sections/coupled_theory.tex": "7c485d40607d941656fb265b717941c7907c5cb8c8c85064ec39e8c209b5a00f",
+    "sections/eg_discretization.tex": "e68fe7e8d3edcec93c9fb8769a0c166d1352b678f33967381969ff18aa2532c7",
+    "moose_app/src/materials/ADFractureFluidBalance.C": "e5eaf2762e535545c0d631ad82f4c9945577780b6ffdace8a1825ee6715f3718",
+    "references/pdfs/wilson-landis-2016-phase-field-modeling-hydraulic-fracture-journal.pdf": "c09f70bfe707a969e22cabc0fbe376154824f3523e86d92400dc50d152580d6a"
+  }
+}

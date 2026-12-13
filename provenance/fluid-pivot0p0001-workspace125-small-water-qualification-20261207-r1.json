@@ -1,0 +1,94 @@
+{
+  "scope": "Small physical-water solver qualification only; no refined capacity or opening claim.",
+  "checked_at_utc": "2026-12-07T17:12:10.444102+00:00",
+  "passed": true,
+  "serial_and_MPI2_qualified": true,
+  "fluid_MUMPS_CNTL1": 0.0001,
+  "fluid_MUMPS_ICNTL14": 125,
+  "library_sha256": "6163b11dd70814a69d2da37efe6e5456a51b6d0fbd1b778d15df848e58493da6",
+  "metrics": {
+    "MPI2": {
+      "maximum_field_difference": 6.189232945338298e-15,
+      "solver_counters": {
+        "linear_iterations": {
+          "reference": [
+            0.0,
+            0.0,
+            17.0
+          ],
+          "current": [
+            0.0,
+            0.0,
+            17.0
+          ]
+        },
+        "nonlinear_iterations": {
+          "reference": [
+            0.0,
+            0.0,
+            4.0
+          ],
+          "current": [
+            0.0,
+            0.0,
+            4.0
+          ]
+        }
+      }
+    },
+    "serial": {
+      "maximum_field_difference": 7.431069327110896e-15,
+      "solver_counters": {
+        "linear_iterations": {
+          "reference": [
+            0.0,
+            0.0,
+            17.0
+          ],
+          "current": [
+            0.0,
+            0.0,
+            17.0
+          ]
+        },
+        "nonlinear_iterations": {
+          "reference": [
+            0.0,
+            0.0,
+            4.0
+          ],
+          "current": [
+            0.0,
+            0.0,
+            4.0
+          ]
+        }
+      }
+    }
+  },
+  "refined_factorization_capacity_verified": false,
+  "physical_opening_resolution_verified": false,
+  "bindings": {
+    "validation/reference_model/replay_fluid_pivot0p0001_control.py": "6d7365e54d1f3b88214865a7b07914fb7eaedbbefe1bb95e994e6011eb90db4d",
+    "validation/evidence/reference-model/solid-fluid-a11-water-n24-pivot0p0001-workspace125-audits-r1-execution.json": "f7138cacfc33aba225aff38af345f76ae910063268c64de2cc2c2315fdf8dcfc",
+    "validation/evidence/reference-model/solid-fluid-a11-water-n24-pivot0p0001-workspace125-field-control-r1.json": "4e5181680f853421bbe327c3df234b2219c972ac65984fefdf33b22fe591a2a6",
+    "validation/evidence/reference-model/solid-fluid-a11-water-n24-pivot0p0001-workspace125-true-residuals-r1.json": "3fcaea05c20e1c7568039baedd923e2db33e5e81d530025ec59299bc49274a1a",
+    "validation/evidence/reference-model/solid-fluid-a11-water-n24-pivot0p0001-workspace125-transfer-r1.json": "6cffc349e8af10ec75336e9bb496cedded2461b44ba5bf4339a8f65670ef1085",
+    "validation/evidence/reference-model/solid-fluid-a11-water-n24-pivot0p0001-workspace125-domain-r1.json": "953105ebccea08474bbd3fa12bd3fc3519127dc8fd641ce67d1d6d361555f6ab",
+    "validation/evidence/reference-model/solid-fluid-a11-water-n24-pivot0p0001-workspace125-mass-r1.json": "742ef8c1031e072dedb8c3ac1bd10b65862b051318075e2646d706650ac17464",
+    "validation/evidence/reference-model/solid-fluid-a11-water-n24-pivot0p0001-workspace125-mechanical-r1.json": "4a4e09fb8a5320a782641969f7b7b48a7439b607524d3dd000656f8f225c0044",
+    "validation/evidence/reference-model/solid-fluid-a11-water-n24-pivot0p0001-workspace125-essential-work-r1.json": "049996490bfe71bde4849cd49879cc8bc411021ab21c4871e68417320652d218",
+    "validation/evidence/reference-model/solid-fluid-a11-water-n24-pivot0p0001-workspace125-fluid-work-r1.json": "d3295d665760fc70f3e3493da468d165f53627a2545db463e2292e602649250a",
+    "validation/evidence/reference-model/solid-fluid-a11-water-n24-pivot0p0001-workspace125-mpi2-r1.json": "a0f3196a5f684f716b3b715b0bf628334f448fde38cd60742c7ca3ee471db1fa",
+    "validation/evidence/reference-model/solid-fluid-a11-water-n24-pivot0p0001-workspace125-serial-audits-r1-execution.json": "4c59e43f9e4dec82e2afcb4b918b4ab7a78d9fe4be107c3fc649f8dee1fbfb8c",
+    "validation/evidence/reference-model/solid-fluid-a11-water-n24-pivot0p0001-workspace125-serial-field-control-r1.json": "07cb4d631a1708b0d3370a837ef09f91fecdca06ef7c0adae66e1f12b5dc3e62",
+    "validation/evidence/reference-model/solid-fluid-a11-water-n24-pivot0p0001-workspace125-serial-true-residuals-r1.json": "4a1791a1aca3b01ef7badab651e4c589459307d298b6b7dfe9480f67886f3ee3",
+    "validation/evidence/reference-model/solid-fluid-a11-water-n24-pivot0p0001-workspace125-serial-transfer-r1.json": "def14a979b4be76ba760fe75e31aa9e74f43ec95359952d4e004cdd4d042175a",
+    "validation/evidence/reference-model/solid-fluid-a11-water-n24-pivot0p0001-workspace125-serial-domain-r1.json": "fda9982ed47ae0c0b76c11cc510e6551be50a6a1483fe31c054be0adc552186a",
+    "validation/evidence/reference-model/solid-fluid-a11-water-n24-pivot0p0001-workspace125-serial-mass-r1.json": "d42a6daf9c4d35806af400c2625d56c9f565041b9234b25abaccdaccb458ef24",
+    "validation/evidence/reference-model/solid-fluid-a11-water-n24-pivot0p0001-workspace125-serial-mechanical-r1.json": "4027f3706b4f1fd95454dbf47890bcbe1f18dafe19cd5a6dff425400da149548",
+    "validation/evidence/reference-model/solid-fluid-a11-water-n24-pivot0p0001-workspace125-serial-essential-work-r1.json": "e051b5ad1d802d649e266b022e7d5b00e60c5ba501b8ff70ea5f9e5bc79b638b",
+    "validation/evidence/reference-model/solid-fluid-a11-water-n24-pivot0p0001-workspace125-serial-fluid-work-r1.json": "02aa4c38a92e6c9ee21e35c848cd1be55dd924da799bca4dd746e92a2507ffcc",
+    "validation/evidence/reference-model/solid-fluid-a11-water-n24-pivot0p0001-workspace125-mpi1-r1.json": "a26d84f7debf3122585850dee5e23da32f8f2450711eaf5551dd386ac52c7777"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "scope": "Closed-core spatial capillary redistribution candidate; no fracture or incompressible-reference agreement claimed before audits.",
+  "command": [
+    ".agent/shared/skills/setup-moose-conda/scripts/moose_conda_env.sh",
+    "run",
+    "--",
+    "python3",
+    "validation/reference_model/capillary_matrix_redistribution.py",
+    "--name",
+    "physical-grain-capillary-redistribution-n16-r1",
+    "--cells",
+    "16",
+    "--app",
+    ".agent-runtime/damaged-grain-compliance-cohort-r1/moose_app/four_phase_fracture-opt"
+  ],
+  "process_address_space_limit_bytes": 8589934592,
+  "global_memory_floor_bytes": 6442450944,
+  "worker_placements": [
+    {
+      "pid": 279510,
+      "birth_ticks": 9914469,
+      "rank": 0,
+      "cpu": 7,
+      "limits": "Limit                     Soft Limit           Hard Limit           Units     \nMax cpu time              unlimited            unlimited            seconds   \nMax file size             unlimited            unlimited            bytes     \nMax data size             unlimited            unlimited            bytes     \nMax stack size            8388608              unlimited            bytes     \nMax core file size        0                    unlimited            bytes     \nMax resident set          unlimited            unlimited            bytes     \nMax processes             254756               254756               processes \nMax open files            1048576              1048576              files     \nMax locked memory         8414863360           8414863360           bytes     \nMax address space         8589934592           8589934592           bytes     \nMax file locks            unlimited            unlimited            locks     \nMax pending signals       254756               254756               signals   \nMax msgqueue size         819200               819200               bytes     \nMax nice priority         0                    0                    \nMax realtime priority     0                    0                    \nMax realtime timeout      unlimited            unlimited            us        \n"
+    }
+  ],
+  "started_unix": 1796646823.070331,
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/run-capillary-redistribution-n16-r1.py": "355d14e95261242873b34982bce0d667ea4f852fc53d51c9c2ef6b9824402149",
+    "validation/reference_model/capillary_matrix_redistribution.py": "74ce2b8cf3d1735eaa48c0db2c39668e6871913eb4e08299833ab633a1a29adb"
+  },
+  "child": {
+    "pid": 277828,
+    "birth_ticks": 9910777
+  },
+  "observed_unix": 1796646866.2497702,
+  "MemAvailable_bytes": 35550482432,
+  "owned_mpi": {
+    "pid": 279501,
+    "birth_ticks": 9914462
+  },
+  "stage": "opening_history_terminal",
+  "wrapper_exit_code": 0,
+  "finished_unix": 1796646867.2535927,
+  "source_figure_agreement_verified": false
+}

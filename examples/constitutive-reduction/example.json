@@ -1,0 +1,37 @@
+{
+ "id": "constitutive-reduction",
+ "title": "Reduction to the Wilson\u2013Landis poro-enthalpy",
+ "order": 1,
+ "section": "sec:reduction-check",
+ "labels": [
+  "tab:reduction"
+ ],
+ "status": "complete",
+ "summary": "Discretization-free check that the finite-deformation damaged poro-energy reduces to the Wilson-Landis poro-enthalpy as eta goes to 0. A SymPy proof confirms ten exact identities. A NumPy/SciPy check solves the mineral equation by bracketed root search, forms stress, fluid content, damage force and microstress by centered differences at eight states, and shows the scaled differences from the linear limit decreasing in proportion to eta (1e-2, 1e-3, 1e-4). Pure Python, no MOOSE.",
+ "cost": "1 core, seconds (cheap Python/SymPy)",
+ "binary": [
+  "none (pure Python; no MOOSE)"
+ ],
+ "files": [
+  {
+   "path": "validation/reference_model/reduction/proof.py",
+   "role": "SymPy symbolic proof: 10 exact identities (intact energy, mineral law, B, damaged B/storage, pressure potential, split partition...), all 0;"
+  },
+  {
+   "path": "validation/reference_model/reduction/check.py",
+   "role": "Numerical check: bracketed mineral root + centered differences, 4 deformation cases (tension, compression, mixed, rotation) x 2 damage value"
+  },
+  {
+   "path": "validation/reference_model/reduction/README.md",
+   "role": "runbook (numpy, scipy, sympy; run from repo root)"
+  },
+  {
+   "path": "examples/constitutive-reduction/inputs/reference-model/reduction/evidence.json",
+   "role": "generated output, input_sha256 of check.py matches current file (copy of build/reference-model/reduction/evidence.json)"
+  },
+  {
+   "path": "examples/constitutive-reduction/inputs/reference-model/reduction/symbolic.json",
+   "role": "generated output, 10 checks = 0 (copy of build/reference-model/reduction/symbolic.json)"
+  }
+ ]
+}

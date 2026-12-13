@@ -1,0 +1,75 @@
+{
+  "recorded_utc": "2026-12-10T03:36:53.774787+00:00",
+  "scope": "Qualified source-specific maintained-app recovery and bounded forward fine continuation; no duplicate previous advance.",
+  "source": "KGD-fine-profile-growth-t0p07002-r1",
+  "target": "KGD-fine-maintained-profile-growth-t0p09002-r1",
+  "source_all_six_audits_passed": true,
+  "fresh_decoded_endpoint_exact": true,
+  "moose_input_check_passed": true,
+  "only_input_changes": [
+    "endpoint",
+    "guarded unused fraction-gradient evaluation and request"
+  ],
+  "normalized_interval": [
+    0.07002,
+    0.09002
+  ],
+  "handle": {
+    "pid": 3712627,
+    "birth_ticks": 32603196,
+    "script": ".agent-runtime/queue-KGD-fine-maintained-profile-growth-t0p09002-r1.py",
+    "script_sha256": "2c0546f09b1363828269f6528b120c576b079950e434260e86a681c9a9c5b516",
+    "command": [
+      "/home/jfoster/miniconda3/envs/moose/bin/python3",
+      "-u",
+      ".agent-runtime/queue-KGD-fine-maintained-profile-growth-t0p09002-r1.py"
+    ],
+    "started_unix": 1796873747.2673008
+  },
+  "actual_workers": [
+    {
+      "pid": 3712875,
+      "birth_ticks": 32604109,
+      "affinity": [
+        2
+      ],
+      "libraries": {
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "cb6505b0ff7d14ca2996518c4870e46be9d4275824941f7e224341fa62e19844"
+      }
+    },
+    {
+      "pid": 3712876,
+      "birth_ticks": 32604109,
+      "affinity": [
+        3
+      ],
+      "libraries": {
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "cb6505b0ff7d14ca2996518c4870e46be9d4275824941f7e224341fa62e19844"
+      }
+    }
+  ],
+  "wall_cap_seconds": 14400,
+  "nonlinear_iteration_budget": 80,
+  "physical_and_nonlinear_tolerances_unchanged": true,
+  "next_required_checks": [
+    "exact 14-state inherited prefix",
+    "one new endpoint",
+    "all six physical audits",
+    "initial transfer"
+  ],
+  "new_trajectory_qualified": false,
+  "performance_speedup_verified": false,
+  "canonical_manuscript_changed": false,
+  "physical_opening_range_verified": false,
+  "bindings": {
+    "validation/evidence/reference-model/KGD-fine-through0p07002-maintained-native-r1.json": "e34a0a1d6a6b9051867445eefaba2e83bdaf30f4d353704b6d33792158ab53c7",
+    "validation/evidence/reference-model/KGD-fine-maintained-profile-growth-t0p09002-plan-r1.json": "8ed16e0ea898db9df3fd9045cb6ccc55fafb5822f95af237c7c020941694bd90",
+    "validation/evidence/reference-model/KGD-fine-maintained-profile-growth-t0p09002-input-qualification-r1.json": "9f75bd9f5a665c379c7cdbd608cd330d3ca7923259a7f7c3e50c82cda467eea3",
+    ".agent-runtime/queue-KGD-fine-maintained-profile-growth-t0p09002-r1.py": "2c0546f09b1363828269f6528b120c576b079950e434260e86a681c9a9c5b516",
+    "agent_workflows/maintained-kgd-continuation.md": "c2aaa6ebc30007d5fa8109ecc2ebf9dc9ae3829c8ed13a0a74d6b6a937c2df6b",
+    ".archive/KGD-maintained-fine-through0p09002-start-20261209-r1/verification-matrix-predecessor.md": "95d999e0ef72b571289244cb5cc4d5e83b74459d4f1f82a869bf4f4878d8bde5",
+    ".archive/KGD-maintained-fine-through0p09002-start-20261209-r1/verification-matrix-current.md": "abb926750cd18a11ee9ae2500f2317e3f6d7dc8c2af549f6302491cd78329a05",
+    ".archive/KGD-maintained-fine-through0p09002-start-20261209-r1/owner-ack-predecessor.md": "06a03489bcfdcf3f8841f3a8d90f905294c50fed0327451880a1fa0e9a69bf99",
+    ".archive/KGD-maintained-fine-through0p09002-start-20261209-r1/owner-ack-current.md": "562fc082966aa39100c8062f115d1b16e398383bb6ffa43a4bef03d98cb61ed0"
+  }
+}

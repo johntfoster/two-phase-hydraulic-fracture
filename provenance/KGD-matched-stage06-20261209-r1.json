@@ -1,0 +1,109 @@
+{
+  "recorded_utc": "2026-12-09T22:18:06.767925+00:00",
+  "scope": "Advance the matched-history spacing diagnostic to seven fully audited states without another solver trial.",
+  "comparison": "validation/evidence/reference-model/KGD-spatial-core40-h0p5-matched-step06-r1-h0p5-vs0p2-matched-history-r1.json",
+  "localization": "validation/evidence/reference-model/KGD-spatial-matched-step06-flux-localization-r1.json",
+  "all_bound_source_hashes_verified": true,
+  "both_complete_histories_have_seven_matching_saved_times": true,
+  "original_normalized_time_matching_tolerance": 1e-12,
+  "maximum_normalized_saved_time_difference": 6.938893903907228e-18,
+  "time_guard_note": "Use the qualified reader tolerance; binary equality across separate mesh histories is not required. No interpolation or acceptance tolerance change.",
+  "endpoint": {
+    "requested_normalized_time": 0.04251999999999999,
+    "indices": [
+      6,
+      6
+    ],
+    "actual_normalized_times": [
+      0.04251999999999998,
+      0.04251999999999999
+    ],
+    "absolute_time_difference": 6.938893903907228e-18,
+    "normalized_time_matching_tolerance": 1e-12,
+    "metrics": {
+      "displacement": {
+        "absolute_reference_core_L2_difference": 8.19316504176014e-06,
+        "fine_reference_core_L2_norm": 8.824377649692465e-05,
+        "relative_L2_difference": 0.09284694475927917,
+        "maximum_sampled_absolute_difference": 9.674824025786117e-06
+      },
+      "displacement_increment": {
+        "absolute_reference_core_L2_difference": 8.192943798556601e-06,
+        "fine_reference_core_L2_norm": 8.82424205053661e-05,
+        "relative_L2_difference": 0.0928458642865353,
+        "maximum_sampled_absolute_difference": 9.674622967833282e-06
+      },
+      "pressure": {
+        "absolute_reference_core_L2_difference": 1.7981631841956962e-06,
+        "fine_reference_core_L2_norm": 3.128185194760678e-05,
+        "relative_L2_difference": 0.05748263201320037,
+        "maximum_sampled_absolute_difference": 1.421578599626125e-07
+      },
+      "relative_volume_flux": {
+        "absolute_reference_core_L2_difference": 4.050339437433892e-09,
+        "fine_reference_core_L2_norm": 6.16917125631656e-09,
+        "relative_L2_difference": 0.656545145069005,
+        "maximum_sampled_absolute_difference": 1.8983793162903947e-08
+      },
+      "damage": {
+        "absolute_reference_core_L2_difference": 0.18632883789869958,
+        "fine_reference_core_L2_norm": 2.4746882966793597,
+        "relative_L2_difference": 0.07529386151327558,
+        "maximum_sampled_absolute_difference": 0.08571501751094579
+      }
+    }
+  },
+  "inlet_fraction_of_squared_flux_error": 0.8287213214483697,
+  "sections": [
+    {
+      "reference_x": 1.0,
+      "reference_y_range": [
+        0,
+        4.0
+      ],
+      "upper_core_integrated_Piola_flux": [
+        1.9656921657569465e-09,
+        2.1046666296928037e-09
+      ],
+      "relative_integrated_flux_difference": 0.06603158047701928,
+      "relative_section_L2_difference": 0.6330937263475923
+    },
+    {
+      "reference_x": 3.0,
+      "reference_y_range": [
+        0,
+        4.0
+      ],
+      "upper_core_integrated_Piola_flux": [
+        1.3108924267732554e-09,
+        1.329310686633584e-09
+      ],
+      "relative_integrated_flux_difference": 0.013855496721366158,
+      "relative_section_L2_difference": 0.384385281296149
+    },
+    {
+      "reference_x": 5.0,
+      "reference_y_range": [
+        0,
+        4.0
+      ],
+      "upper_core_integrated_Piola_flux": [
+        5.440198196403578e-10,
+        5.832950059385368e-10
+      ],
+      "relative_integrated_flux_difference": 0.06733331487209335,
+      "relative_section_L2_difference": 0.2224986337771481
+    }
+  ],
+  "spatial_convergence_verified": false,
+  "physical_opening_range_verified": false,
+  "full_KGD_agreement_verified": false,
+  "canonical_manuscript_unchanged": true,
+  "bindings": {
+    "validation/evidence/reference-model/KGD-spatial-core40-h0p5-matched-step06-r1-h0p5-vs0p2-matched-history-r1.json": "0e64768d69caabe1a7811ba93f86569641ab37c37db4d9e5e3bbccd46788cb85",
+    "validation/evidence/reference-model/KGD-spatial-matched-step06-flux-localization-r1.json": "88a6b52057ee3bc50666926c76e7cc0803c9147196d85fa0dbaa58fd184227c0",
+    "validation/verification-matrix.md": "c66b7b01a3ca82a09736db7efd2b84ef4ff96f36cbab4524cd6c08911c563399",
+    ".archive/KGD-matched-stage06-20261209-r1/verification-matrix-predecessor.md": "1e3f35841064354b2879fb82772f2a4ed86a2c5a701dc2319d3d0c8a6b649dc6",
+    ".archive/KGD-matched-stage06-20261209-r1/verification-matrix-current.md": "c66b7b01a3ca82a09736db7efd2b84ef4ff96f36cbab4524cd6c08911c563399"
+  }
+}

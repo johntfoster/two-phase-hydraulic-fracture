@@ -1,0 +1,65 @@
+{
+  "scope": "Copy a live native checkpoint with closed output, without qualifying restart.\n\nVerify source bytes and live-library identities before and after capture.\nThe copied checkpoint must pass a native initialization and overlapping-step\nreplay before it can supply a time-refinement campaign.\n",
+  "snapshot_case": "physical-water-scalar-last-n24-native-capture-r1",
+  "source_case": "physical-water-scalar-last-n24-growth-r1",
+  "copy_complete": true,
+  "expected_initial_time": 4.499999999999992,
+  "checkpoint_prefix": "0088",
+  "checkpoint_base": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/reference-model/physical-water-scalar-last-n24-native-capture-r1/native-checkpoint/0088",
+  "checkpoint_mesh": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/reference-model/physical-water-scalar-last-n24-native-capture-r1/native-checkpoint/0088-mesh.cpa.gz",
+  "library_sha256": "6163b11dd70814a69d2da37efe6e5456a51b6d0fbd1b778d15df848e58493da6",
+  "native_restart_qualified": false,
+  "checkpoint_time_and_fields_verified": false,
+  "material_history_replay_verified": false,
+  "source_application_exit_code": null,
+  "source_run_completion_verified": false,
+  "captured_unix": 1796668706.1738493,
+  "before_and_after_live_library_witnesses": [
+    {
+      "pid": 1652848,
+      "birth_ticks": 11832928,
+      "rank": 0,
+      "library_sha256": "6163b11dd70814a69d2da37efe6e5456a51b6d0fbd1b778d15df848e58493da6"
+    },
+    {
+      "pid": 1652849,
+      "birth_ticks": 11832928,
+      "rank": 1,
+      "library_sha256": "6163b11dd70814a69d2da37efe6e5456a51b6d0fbd1b778d15df848e58493da6"
+    }
+  ],
+  "source_files_sha256_at_capture": {
+    "build/reference-model/physical-water-scalar-last-n24-growth-r1_cp/0088-mesh.cpa.gz/1/split-1-0.gz": "d232db0b30a69b0975e5b33e51966bd3e81138179226cbc61094187f8204fd95",
+    "build/reference-model/physical-water-scalar-last-n24-growth-r1_cp/0088-mesh.cpa.gz/1/header.gz": "c977260c2de73a09a5fe744d804c7ecdacb71821a649ae070bea8c8c72db6a83",
+    "build/reference-model/physical-water-scalar-last-n24-growth-r1_cp/0088-mesh.cpa.gz/meta_data_mesh.rd/data": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "build/reference-model/physical-water-scalar-last-n24-growth-r1_cp/0088-mesh.cpa.gz/meta_data_mesh.rd/header": "70e855853010fe14d9c70093dcebe8d3a822efa3818ec930873f36ca16db23c1",
+    "build/reference-model/physical-water-scalar-last-n24-growth-r1_cp/0088-restart-0.rd/data": "9c90d2a468fe1dd980b7227cb05878e5cb7bad9a76f603f25dcdf15267eb73e7",
+    "build/reference-model/physical-water-scalar-last-n24-growth-r1_cp/0088-restart-0.rd/header": "58cf8a97a2e58e83b41a7e087c6ea89d84c0e63c14c4f0b9e8f7da8f0ffd6b0a",
+    "build/reference-model/physical-water-scalar-last-n24-growth-r1_cp/0088-restart-1.rd/data": "7c1bf30b9a1f30d493f8dcced90fa2c7879d7e0c28b73e125f11715fc50f7bb9",
+    "build/reference-model/physical-water-scalar-last-n24-growth-r1_cp/0088-restart-1.rd/header": "9901539b0c9bcbe9fe1540851957fbb0950244518d1c09597e314e6847ca625f"
+  },
+  "immutable_checkpoint_files_sha256": {
+    ".agent-runtime/reference-model/physical-water-scalar-last-n24-native-capture-r1/native-checkpoint/0088-restart-0.rd/data": "9c90d2a468fe1dd980b7227cb05878e5cb7bad9a76f603f25dcdf15267eb73e7",
+    ".agent-runtime/reference-model/physical-water-scalar-last-n24-native-capture-r1/native-checkpoint/0088-restart-0.rd/header": "58cf8a97a2e58e83b41a7e087c6ea89d84c0e63c14c4f0b9e8f7da8f0ffd6b0a",
+    ".agent-runtime/reference-model/physical-water-scalar-last-n24-native-capture-r1/native-checkpoint/0088-restart-1.rd/data": "7c1bf30b9a1f30d493f8dcced90fa2c7879d7e0c28b73e125f11715fc50f7bb9",
+    ".agent-runtime/reference-model/physical-water-scalar-last-n24-native-capture-r1/native-checkpoint/0088-restart-1.rd/header": "9901539b0c9bcbe9fe1540851957fbb0950244518d1c09597e314e6847ca625f",
+    ".agent-runtime/reference-model/physical-water-scalar-last-n24-native-capture-r1/native-checkpoint/0088-mesh.cpa.gz/1/split-1-0.gz": "d232db0b30a69b0975e5b33e51966bd3e81138179226cbc61094187f8204fd95",
+    ".agent-runtime/reference-model/physical-water-scalar-last-n24-native-capture-r1/native-checkpoint/0088-mesh.cpa.gz/1/header.gz": "c977260c2de73a09a5fe744d804c7ecdacb71821a649ae070bea8c8c72db6a83",
+    ".agent-runtime/reference-model/physical-water-scalar-last-n24-native-capture-r1/native-checkpoint/0088-mesh.cpa.gz/meta_data_mesh.rd/data": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    ".agent-runtime/reference-model/physical-water-scalar-last-n24-native-capture-r1/native-checkpoint/0088-mesh.cpa.gz/meta_data_mesh.rd/header": "70e855853010fe14d9c70093dcebe8d3a822efa3818ec930873f36ca16db23c1"
+  },
+  "required_next_test": "Same-library native initialization and overlapping-step replay, followed by independent phase/work gates.",
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/capture_live_native_checkpoint.py": "f972ac1a4b64a196bfd9d08de90c30a87c34d5098f615921e46c4d2981eb96c7",
+    "validation/evidence/reference-model/physical-water-scalar-last-n24-native-capture-r1.json": "65ff03e085c8f77dbdc2989c931358111bbd8fd27e091752f6196c31bd822042",
+    ".agent-runtime/reference-model/physical-water-scalar-last-n24-native-capture-r1/capture-manifest.json": "5cb2a508b5627449b0ab6053241b2d369e8bbf621fdc02d341d8a15f5ab39b65",
+    ".agent-runtime/reference-model/physical-water-scalar-last-n24-native-capture-r1/native-checkpoint/0088-restart-0.rd/data": "9c90d2a468fe1dd980b7227cb05878e5cb7bad9a76f603f25dcdf15267eb73e7",
+    ".agent-runtime/reference-model/physical-water-scalar-last-n24-native-capture-r1/native-checkpoint/0088-restart-0.rd/header": "58cf8a97a2e58e83b41a7e087c6ea89d84c0e63c14c4f0b9e8f7da8f0ffd6b0a",
+    ".agent-runtime/reference-model/physical-water-scalar-last-n24-native-capture-r1/native-checkpoint/0088-restart-1.rd/data": "7c1bf30b9a1f30d493f8dcced90fa2c7879d7e0c28b73e125f11715fc50f7bb9",
+    ".agent-runtime/reference-model/physical-water-scalar-last-n24-native-capture-r1/native-checkpoint/0088-restart-1.rd/header": "9901539b0c9bcbe9fe1540851957fbb0950244518d1c09597e314e6847ca625f",
+    ".agent-runtime/reference-model/physical-water-scalar-last-n24-native-capture-r1/native-checkpoint/0088-mesh.cpa.gz/1/split-1-0.gz": "d232db0b30a69b0975e5b33e51966bd3e81138179226cbc61094187f8204fd95",
+    ".agent-runtime/reference-model/physical-water-scalar-last-n24-native-capture-r1/native-checkpoint/0088-mesh.cpa.gz/1/header.gz": "c977260c2de73a09a5fe744d804c7ecdacb71821a649ae070bea8c8c72db6a83",
+    ".agent-runtime/reference-model/physical-water-scalar-last-n24-native-capture-r1/native-checkpoint/0088-mesh.cpa.gz/meta_data_mesh.rd/data": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    ".agent-runtime/reference-model/physical-water-scalar-last-n24-native-capture-r1/native-checkpoint/0088-mesh.cpa.gz/meta_data_mesh.rd/header": "70e855853010fe14d9c70093dcebe8d3a822efa3818ec930873f36ca16db23c1"
+  }
+}

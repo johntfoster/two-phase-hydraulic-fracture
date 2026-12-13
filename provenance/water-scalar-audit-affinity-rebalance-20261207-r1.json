@@ -1,0 +1,75 @@
+{
+  "observed_unix": 1796659736.4675422,
+  "scope": "Spread the two long independent audits across CPU6/7 after the fit-window measurements finish. No numerical configuration or simulation worker is changed.",
+  "before": {
+    "pid": 505890,
+    "birth_ticks": 10544645,
+    "state": "R",
+    "affinity": [
+      7
+    ],
+    "command": "/home/jfoster/miniconda3/envs/moose/bin/python validation/reference_model/audit_accepted_history.py physical-water-n24-growth-accepted-snapshot-r1 --mode mass --name physical-water-n24-growth-snapshot-mass-r1 --domain-gate physical-water-n24-growth-snapshot-domain-r1 "
+  },
+  "after": {
+    "pid": 505890,
+    "birth_ticks": 10544645,
+    "state": "R",
+    "affinity": [
+      6
+    ],
+    "command": "/home/jfoster/miniconda3/envs/moose/bin/python validation/reference_model/audit_accepted_history.py physical-water-n24-growth-accepted-snapshot-r1 --mode mass --name physical-water-n24-growth-snapshot-mass-r1 --domain-gate physical-water-n24-growth-snapshot-domain-r1 "
+  },
+  "mechanical_audit": {
+    "pid": 581672,
+    "birth_ticks": 10738125,
+    "state": "R",
+    "affinity": [
+      7
+    ],
+    "command": "/home/jfoster/miniconda3/envs/moose/bin/python validation/reference_model/audit_accepted_history.py physical-water-n24-growth-accepted-snapshot-r1 --mode mechanical --name physical-water-n24-growth-snapshot-mechanical-r2 --domain-gate physical-water-n24-growth-snapshot-domain-r1 "
+  },
+  "simulation_workers": [
+    {
+      "pid": 429871,
+      "birth_ticks": 10330586,
+      "state": "R",
+      "affinity": [
+        5
+      ],
+      "command": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/vi-field-split-cohort-r3/moose_app/four_phase_fracture-opt --n-threads=1 -i .agent-runtime/reference-model/physical-water-normal8-fluid-workspace125-r1/flow.i Outputs/file_base=build/reference-model/physical-water-normal8-fluid-workspace125-r1 "
+    },
+    {
+      "pid": 429872,
+      "birth_ticks": 10330586,
+      "state": "R",
+      "affinity": [
+        6
+      ],
+      "command": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/vi-field-split-cohort-r3/moose_app/four_phase_fracture-opt --n-threads=1 -i .agent-runtime/reference-model/physical-water-normal8-fluid-workspace125-r1/flow.i Outputs/file_base=build/reference-model/physical-water-normal8-fluid-workspace125-r1 "
+    },
+    {
+      "pid": 429873,
+      "birth_ticks": 10330586,
+      "state": "R",
+      "affinity": [
+        7
+      ],
+      "command": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/vi-field-split-cohort-r3/moose_app/four_phase_fracture-opt --n-threads=1 -i .agent-runtime/reference-model/physical-water-normal8-fluid-workspace125-r1/flow.i Outputs/file_base=build/reference-model/physical-water-normal8-fluid-workspace125-r1 "
+    },
+    {
+      "pid": 429874,
+      "birth_ticks": 10330586,
+      "state": "R",
+      "affinity": [
+        4
+      ],
+      "command": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/vi-field-split-cohort-r3/moose_app/four_phase_fracture-opt --n-threads=1 -i .agent-runtime/reference-model/physical-water-normal8-fluid-workspace125-r1/flow.i Outputs/file_base=build/reference-model/physical-water-normal8-fluid-workspace125-r1 "
+    }
+  ],
+  "processes_stopped_or_restarted": false,
+  "numerical_inputs_changed": false,
+  "matched_wall_time_performance_claim": false,
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/rebalance-water-scalar-audit-r1.py": "c05efb0b670b2383b9491e4b6a16e4277364f7033144a8b828d2a1047b8110ab"
+  }
+}

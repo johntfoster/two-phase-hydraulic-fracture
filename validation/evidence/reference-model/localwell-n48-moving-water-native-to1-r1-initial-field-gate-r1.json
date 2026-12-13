@@ -1,0 +1,52 @@
+{
+  "scope": "Freeze native initial fields and gauges while the water continuation is live.",
+  "passed": true,
+  "source": "localwell-n48-moving-native-overlap0p25-0p30-r1",
+  "case": "localwell-n48-moving-water-native-to1-r1",
+  "initial_time": 0.3,
+  "maximum_absolute_field_difference": 0.0,
+  "absolute_gate": 5e-11,
+  "errors": {
+    "vals_nod_var1": 0.0,
+    "vals_nod_var2": 0.0,
+    "vals_nod_var3": 0.0,
+    "vals_nod_var4": 0.0,
+    "vals_nod_var5": 0.0,
+    "vals_nod_var6": 0.0,
+    "vals_nod_var7": 0.0,
+    "vals_nod_var8": 0.0,
+    "vals_elem_var1eb1": 0.0,
+    "vals_elem_var2eb1": 0.0,
+    "vals_elem_var3eb1": 0.0,
+    "global_pressure_gauge": 0.0
+  },
+  "stable_double_capture": true,
+  "pressure_and_saturation_gauges_included": true,
+  "initial_snapshot": "build/reference-model/localwell-n48-moving-water-native-to1-r1-initial-fields.npz",
+  "observed_rank_processes": [
+    {
+      "pid": 458522,
+      "birth_ticks": 34898588,
+      "libraries": {
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/solid-following-fluid-boundary-cohort-r1/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "69d1c7fffe336a6ecc2ad586427a25acd06f4d66d9467c7e2adbe04844fc9235"
+      },
+      "affinity": [
+        14
+      ]
+    }
+  ],
+  "subsequent_loading_or_work_qualified": false,
+  "full_T1_completed": false,
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/verify_moving_water_live_initial.py": "3b4c5cb4eba8356771681144417df9cce1d5f00cb4e329c7a36669d522988b25",
+    "validation/evidence/reference-model/localwell-n48-moving-native-overlap0p25-0p30-r1.json": "b3412e1cd5c979bc1bed7c2cd62f55a588ba29c302f81ee2e8b256b657b79230",
+    "validation/evidence/reference-model/localwell-n48-moving-native-overlap0p25-0p30-r1-native-qualified-r1.json": "0904ade77ab9847f519e5aa95b369bea99249095d7b7def6a47123e5e17767cd",
+    "build/reference-model/localwell-n48-moving-native-overlap0p25-0p30-r1.e": "60f138ba4e54650be52e09a4e652fd9165389afad1af104c8fc4826dc468fefd",
+    ".agent-runtime/reference-model/localwell-n48-moving-water-native-to1-r1/input-control.json": "39db10f9b420e1fcfdab2d6263ad857080266ce1fce0834e1f62c6b7acc7f6c6",
+    ".agent-runtime/reference-model/localwell-n48-moving-water-native-to1-r1/flow.i": "163b952c9fac1cbbe440c75de6ff5f845f4d255b324bab6002f5771601fba504",
+    ".agent-runtime/reference-model/localwell-n48-moving-water-native-to1-r1/localwell-n48-moving-water-native-to1-r1-handle.json": "b382d69aaa6e2affdc915a07e803d439f8cb41331aa29165b2a7c651adc35faa",
+    "build/reference-model/localwell-n48-moving-water-native-to1-r1-initial-fields.npz": "d5aaa3f37cd821e15c79897a4346ab12b81bfdd5de05d3370068eacce8dd2ac7",
+    "validation/reference_model/verify_captured_native_replay.py": "94ad2c2e17af097a6434c0235956ea30eadd5fbbe1cc7299e06b1ebff316af75",
+    "validation/reference_model/verify_live_native_initial_fields.py": "917104a0899c509ac98cf2fa5d785939a92ca7afbc8d1479d67acd4eeedac456"
+  }
+}

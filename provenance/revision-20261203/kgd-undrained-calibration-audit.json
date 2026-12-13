@@ -1,0 +1,55 @@
+{
+  "scope": "Intact undrained stiffness audit for the KGD input family; small pressure storage alone does not recover a specified elastic modulus",
+  "equation": "K_u=K+B_0^2/c_0, c_0=(B_0-porosity)/K_s for incompressible fluid",
+  "drained_bulk": 0.625,
+  "cases": [
+    {
+      "calibration_margin": 0.0001,
+      "B0": 0.0010999999999999899,
+      "storage_at_reference": 0.0001598239999999824,
+      "undrained_bulk": 0.6325708279107025,
+      "undrained_Eprime": 1.0033423198461986,
+      "measured_undrained_bulk": 0.6325708263509999,
+      "undrained_bulk_relative_defect": 2.465656789851778e-09
+    },
+    {
+      "calibration_margin": 1e-06,
+      "B0": 0.0010010000000000296,
+      "storage_at_reference": 1.598398400045963e-06,
+      "undrained_bulk": 1.251878129990149,
+      "undrained_Eprime": 1.1789160213997518,
+      "measured_undrained_bulk": 1.2518779816376944,
+      "undrained_bulk_relative_defect": 1.185039110174202e-07
+    },
+    {
+      "calibration_margin": 1e-08,
+      "B0": 0.0010000100000000511,
+      "storage_at_reference": 1.5983999920315752e-08,
+      "undrained_bulk": 63.18881413197277,
+      "undrained_Eprime": 1.491167993820164,
+      "measured_undrained_bulk": 63.18879930436445,
+      "undrained_bulk_relative_defect": 2.3465558773860806e-07
+    },
+    {
+      "calibration_margin": 0.009,
+      "B0": 0.009999999999999898,
+      "storage_at_reference": 0.014255999999999838,
+      "undrained_bulk": 0.6320145903479236,
+      "undrained_Eprime": 1.003098277357789,
+      "measured_undrained_bulk": 0.6320145902533334,
+      "undrained_bulk_relative_defect": 1.496646140353164e-10
+    }
+  ],
+  "evidence": "validation/evidence/reference-model/kgd-calibration.json",
+  "evidence_sha256": "879507146917265fadfea981861ce75fd30550d1b78a80c4c150494f8f0d56cb",
+  "status": "Near-zero-storage input is a parameter-family diagnostic, not an established matched elastic KGD reduction. New hydraulic runs record their actual Biot/storage/undrained calibration and remain preflights.",
+  "positive_porosity_preflight_calibration": {
+    "B0": 0.020000000000000018,
+    "storage_at_reference": 0.015680000000000013,
+    "undrained_bulk": 0.6505102040816326,
+    "undrained_Eprime": 1.0110864745011088,
+    "measured_undrained_bulk": 0.6505102040618,
+    "undrained_bulk_relative_defect": 3.048772345692896e-11,
+    "initial_porosity": 0.01
+  }
+}

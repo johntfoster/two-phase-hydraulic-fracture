@@ -1,0 +1,214 @@
+{
+  "scope": "All six finite-well trajectories pass all-saved-state volume/face/corner physical-margin checks; original scalar R400 audit independently matches; canonical manuscript rebuilt. Full goal remains incomplete.",
+  "updated_at": "2026-12-04T16:18:51.507378+00:00",
+  "admissibility_cases": [
+    {
+      "case": "finite-well-water-n8-dt0p01-mpi2-t3p2",
+      "minimum_pore_fraction": 0.19020228888397184,
+      "minimum_J": 0.9879010387637113,
+      "maximum_Brent_pore_difference": 1.1102230246251565e-15,
+      "maximum_compiled_inventory_defect": 2.498001805406602e-16
+    },
+    {
+      "case": "finite-well-gas-water-n8-dt0p01-mpi2-t3p2",
+      "minimum_pore_fraction": 0.19021173826769422,
+      "minimum_J": 0.9879125665376198,
+      "maximum_Brent_pore_difference": 9.992007221626409e-16,
+      "maximum_compiled_inventory_defect": 2.220446049250313e-16
+    },
+    {
+      "case": "finite-well-water-n16-dt0p01-mpi4-t3p2",
+      "minimum_pore_fraction": 0.19812214145751095,
+      "minimum_J": 0.995856269335692,
+      "maximum_Brent_pore_difference": 1.1102230246251565e-15,
+      "maximum_compiled_inventory_defect": 2.220446049250313e-16
+    },
+    {
+      "case": "finite-well-gas-water-n16-dt0p01-mpi4-t3p2",
+      "minimum_pore_fraction": 0.19807144558562606,
+      "minimum_J": 0.9958824093535242,
+      "maximum_Brent_pore_difference": 1.1102230246251565e-15,
+      "maximum_compiled_inventory_defect": 2.220446049250313e-16
+    },
+    {
+      "case": "finite-well-water-n32-dt0p01-mpi4-t3p2",
+      "minimum_pore_fraction": 0.19852420177935926,
+      "minimum_J": 0.9979169045485893,
+      "maximum_Brent_pore_difference": 1.1102230246251565e-15,
+      "maximum_compiled_inventory_defect": 4.440892098500626e-16
+    },
+    {
+      "case": "finite-well-gas-water-n32-dt0p01-mpi4-t3p2",
+      "minimum_pore_fraction": 0.19852167584859282,
+      "minimum_J": 0.9979312110854931,
+      "maximum_Brent_pore_difference": 1.1102230246251565e-15,
+      "maximum_compiled_inventory_defect": 3.885780586188048e-16
+    }
+  ],
+  "states_per_case": 321,
+  "samples_per_cell_per_state": 25,
+  "limitation": "Only these spatial samples are checked; no between-sample positivity certificate or mesh/time/propagation convergence claim",
+  "staging_failure": "First attempt failed in masked-array coordinate witness formatting before producing numerical evidence; source and log preserved. Ordinary coordinate arrays fixed the diagnostic.",
+  "scalar_R400_comparison": {
+    "maximum_global_mass_defect": 0.0,
+    "maximum_element_mass_rate_defect": 8.271806125530277e-25,
+    "independent_constitutive_mass_defect": 6.852157730108388e-16,
+    "maximum_numerical_pressure_work": 7.945169045245337e-19,
+    "time_integrated_numerical_pressure_work": 1.4244050148163137e-21
+  },
+  "completed_scalar_control_state": "completed_control_and_audits; both audit exits0",
+  "allocation": {
+    "status": "allocation_released_workers_resumed",
+    "resumed_exact_identities": [
+      {
+        "pid": 2395897,
+        "state": "R",
+        "birth": "42958089"
+      },
+      {
+        "pid": 2395898,
+        "state": "R",
+        "birth": "42958089"
+      },
+      {
+        "pid": 2395899,
+        "state": "R",
+        "birth": "42958089"
+      },
+      {
+        "pid": 2395900,
+        "state": "R",
+        "birth": "42958089"
+      },
+      {
+        "pid": 2360163,
+        "state": "R",
+        "birth": "42882967"
+      },
+      {
+        "pid": 2360164,
+        "state": "R",
+        "birth": "42882968"
+      }
+    ]
+  },
+  "manuscript": {
+    "proof": "provenance/revision-20261203/manuscript-build-after-wheeler-numerical-intake.json",
+    "pages": 31,
+    "rendered_EG_pages": [
+      26,
+      27
+    ]
+  },
+  "dossier": {
+    "path": "build/reference-model/wilson-landis-benchmark-comparison.pdf",
+    "sha256": "68d26827b1d3a05c7cb877036b6ef8130420518e2d33d1b11985f1fa7503ce25",
+    "pages": 43,
+    "rendered_inspection": "Cover and physical-margin page inspected; labels readable"
+  },
+  "running": {
+    "kgd_case": "kgd-printed-viscosity-R400-h0p5-storage-adaptive-restart1-t0p1",
+    "kgd_controller_pid": 3550153,
+    "kgd_last_saved_time": 0.026359375,
+    "time_refinement_case": "finite-well-gas-water-n16-dt0p005-fixedstart-mpi2-t3p2",
+    "time_study_controller_pid": 3561896,
+    "time_refinement_last_saved_time": 0.115
+  },
+  "processes": [
+    {
+      "pid": 3550153,
+      "state": "S",
+      "birth": "45755051",
+      "command": "/usr/bin/python3 validation/reference_model/wilson_landis/restart_interrupted_kgd.py "
+    },
+    {
+      "pid": 3561896,
+      "state": "S",
+      "birth": "45774533",
+      "command": "/usr/bin/python3 .agent-runtime/finite-well-time-study-cohort/run_finite_well_time_study.py "
+    },
+    {
+      "pid": 3561956,
+      "state": "S",
+      "birth": "45774577",
+      "command": "/usr/bin/python3 .agent-runtime/finite-well-time-study-cohort/run_finite_well_fixed_start.py --gas 0.1 --name finite-well-gas-water-n16-dt0p005-fixedstart-mpi2-t3p2 --cells 16 --dt .005 --source-start-time .01 --ranks 2 "
+    },
+    {
+      "pid": 3443277,
+      "state": "R",
+      "birth": "45562837",
+      "command": "python3 .agent-runtime/finite-well-cohort/validation/reference_model/verify_finite_well_transport.py finite-well-gas-water-n32-dt0p01-mpi4-t3p2 --evidence-name finite-well-gas-water-n32-dt0p01-mpi4-t3p2-mass "
+    },
+    {
+      "pid": 2771886,
+      "state": "S",
+      "birth": "44030373",
+      "command": "python3 .agent-runtime/run-finite-well-n32-study.py --gas 0.1 "
+    },
+    {
+      "pid": 2972454,
+      "state": "S",
+      "birth": "44539555",
+      "command": "python3 .agent-runtime/run-figure5-integration-study.py --name figure5-a5-h0p2-lobatto9-through-peak --order FIFTEENTH --end 1 --parent figure5-a5-h0p2-lobatto9-prefix-t0p25 --capacity 15 "
+    },
+    {
+      "pid": 3110899,
+      "state": "S",
+      "birth": "44929760",
+      "command": "python3 .agent-runtime/run-figure5-a10-integration-study.py --name figure5-a10-h0p2-lobatto7-stable-storage-through-peak --order ELEVENTH --end 1 --capacity 15 "
+    },
+    {
+      "pid": 2395897,
+      "state": "R",
+      "birth": "42958089",
+      "command": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/toughness-workspace-cohort/moose_app/four_phase_fracture-opt --n-threads=1 -i .agent-runtime/reference-model/wilson-landis/kgd-printed-viscosity-corner-R400-x120-h0p5-mpi4-basic-t0p01.i Outputs/file_base=build/reference-model/wilson-landis/kgd-printed-viscosity-corner-R400-x120-h0p5-mpi4-basic-t0p01 "
+    },
+    {
+      "pid": 2395898,
+      "state": "R",
+      "birth": "42958089",
+      "command": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/toughness-workspace-cohort/moose_app/four_phase_fracture-opt --n-threads=1 -i .agent-runtime/reference-model/wilson-landis/kgd-printed-viscosity-corner-R400-x120-h0p5-mpi4-basic-t0p01.i Outputs/file_base=build/reference-model/wilson-landis/kgd-printed-viscosity-corner-R400-x120-h0p5-mpi4-basic-t0p01 "
+    },
+    {
+      "pid": 2395899,
+      "state": "R",
+      "birth": "42958089",
+      "command": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/toughness-workspace-cohort/moose_app/four_phase_fracture-opt --n-threads=1 -i .agent-runtime/reference-model/wilson-landis/kgd-printed-viscosity-corner-R400-x120-h0p5-mpi4-basic-t0p01.i Outputs/file_base=build/reference-model/wilson-landis/kgd-printed-viscosity-corner-R400-x120-h0p5-mpi4-basic-t0p01 "
+    },
+    {
+      "pid": 2395900,
+      "state": "R",
+      "birth": "42958089",
+      "command": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/toughness-workspace-cohort/moose_app/four_phase_fracture-opt --n-threads=1 -i .agent-runtime/reference-model/wilson-landis/kgd-printed-viscosity-corner-R400-x120-h0p5-mpi4-basic-t0p01.i Outputs/file_base=build/reference-model/wilson-landis/kgd-printed-viscosity-corner-R400-x120-h0p5-mpi4-basic-t0p01 "
+    },
+    {
+      "pid": 2360163,
+      "state": "R",
+      "birth": "42882967",
+      "command": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/toughness-workspace-cohort/moose_app/four_phase_fracture-opt --n-threads=1 -i .agent-runtime/reference-model/wilson-landis/kgd-printed-toughness-corner-R40-h0p5-mpi2-workspace400-t0p1.i Outputs/file_base=build/reference-model/wilson-landis/kgd-printed-toughness-corner-R40-h0p5-mpi2-workspace400-t0p1 "
+    },
+    {
+      "pid": 2360164,
+      "state": "R",
+      "birth": "42882968",
+      "command": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/toughness-workspace-cohort/moose_app/four_phase_fracture-opt --n-threads=1 -i .agent-runtime/reference-model/wilson-landis/kgd-printed-toughness-corner-R40-h0p5-mpi2-workspace400-t0p1.i Outputs/file_base=build/reference-model/wilson-landis/kgd-printed-toughness-corner-R40-h0p5-mpi2-workspace400-t0p1 "
+    }
+  ],
+  "source_sha256": {
+    "validation/evidence/reference-model/finite-well-six-cases-all-state-admissibility.json": "e7061a7678d44cfe06bfebb9350bbe2e3a956f23ab1d48fd98b44b691e2ec3b3",
+    "validation/evidence/reference-model/finite-well-six-case-admissibility.json": "da2b24db48880b772bd4f2fe8662df27e862245930908b33531eb9500c21899a",
+    "validation/evidence/reference-model/current-benchmark-comparison-bundle.json": "aae069a53168edac7c2ba1c7e0f6248f6832884bbbdeaf925e2c393ec79d005e",
+    "provenance/revision-20261203/manuscript-build-after-wheeler-numerical-intake.json": "0109f0db2f538717c70056b10e94800d5189ef4d2bc8e93b3897864f3dc32d96",
+    "validation/evidence/reference-model/kgd-printed-viscosity-R400-h0p5-stable-storage-control-t0p01-mass-power.json": "7f4c2d71e100b53345a6e88028cfd086eb9f92e4cd5cd071646e2b5115909dd8",
+    "validation/evidence/reference-model/kgd-printed-viscosity-R400-h0p5-stable-storage-control-t0p01-admissibility-all-states.json": "aaa29b57da315712fae775a3876bc3ab92565716ed19c551889e944f90775f58",
+    ".agent-runtime/prioritized-storage-kgd-state.json": "e3ec521322dbd72592a52519b10508da16af95cc42606c7974f8187aed88558d",
+    ".agent-runtime/kgd-printed-viscosity-R400-h0p5-stable-storage-control-t0p01-state.json": "857f7a80529e6957c50b0858edcd174133130fc8d94b78ef1bf014c5c4c6e0c8",
+    "validation/reference_model/diagnose_finite_well_admissibility.py": "bfe11e0d510dbeba2ebd98b2c1105640e9687a215dfe1a1ac63da91026440065",
+    "validation/reference_model/plot_finite_well_admissibility.py": "cb2300cb9ac1e79b659f40f01654d6c1f6d4b1d0f377f548a70916d305f9d111",
+    ".agent-runtime/finite-well-six-case-admissibility-inspection.png": "bb578a5cf1acd86d4d381b1eb31720e5e47061b9136eb412349d3d907a50ac00",
+    ".agent-runtime/admissibility-cover-43-inspection.png": "fc9ac043aa5365424fb6520813500cfa372c582ce04154edb6392577f593265e",
+    ".agent-runtime/finite-well-six-cases-all-state-admissibility.log": "cc6db5c6de5159adddba269084c9c34da88ca40022929cbbc97cfdcafb5fa7bc",
+    ".agent-runtime/finite-well-six-cases-all-state-admissibility-r2.log": "92cd9b05b7150c16d2ce45595f64d5e4c1ada6c369720ed60ed43ab30f4adf20",
+    ".archive/20261203-previous-work/finite-well-admissibility-driver-versions/diagnose_finite_well_admissibility-19a1005dcfe4ddf3.py": "19a1005dcfe4ddf3c6d3d4a0163b4c36c59a17449204fdc2767dbbbe20e04d79"
+  }
+}

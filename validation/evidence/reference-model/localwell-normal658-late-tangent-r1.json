@@ -1,0 +1,210 @@
+{
+  "scope": "Observed MPI execution and exact-input replay of a completed MOOSE case.\n\nRank processes, loaded application libraries, inputs and outputs are recorded.\nA successful replay is an execution control, not propagation convergence.\n",
+  "parameters": {
+    "name": "localwell-normal658-late-tangent-r1",
+    "cells": 48,
+    "gas": 0.0,
+    "capillary_curvature": 0.0,
+    "dt": 0.05,
+    "end": 1.0,
+    "rate": 0.01,
+    "water_bulk": 2200.0,
+    "gas_viscosity": 1.8e-11,
+    "water_viscosity": 1e-09,
+    "well_half_width": 0.125,
+    "source_start_time": 0.05,
+    "mesh_file": "build/reference-model/localwell-n48-water-t1-normal8-16-plan-r2/target8.msh",
+    "preparation_initial_guess": "localwell-normal-level106-preparation-r1-prepare",
+    "prepare_only": true,
+    "quadrature_order": "SEVENTH",
+    "prepared_from": null,
+    "app": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/moose_app/four_phase_fracture-opt",
+    "material_interface": "one_solid_s_g_w",
+    "material": {
+      "G": 1.0,
+      "K": 2.5,
+      "K_s": 30000.0,
+      "reference_solid_fraction": 0.8,
+      "reference_density": [
+        2.6,
+        0.0012,
+        1.0
+      ],
+      "toughness": 0.01,
+      "length": 0.1,
+      "degradation_shape": 1.01,
+      "gas_viscosity": 1.8e-11,
+      "water_viscosity": 1e-09,
+      "permeability": 1.0000000000000002e-12,
+      "gas_bulk": 0.1,
+      "water_bulk": 2200.0,
+      "damage_viscosity": 1e-06,
+      "capillary_offset": 0.0,
+      "capillary_curvature": 0.0,
+      "beta_s": 3.3333333333333335e-05
+    },
+    "matched": false,
+    "freeze": false,
+    "condense_solid_velocity": true,
+    "point_trace": "arithmetic",
+    "gas_source_fraction": 0.0,
+    "viscosity_units": "nondimensional_from_explicit_physical_Pa_s",
+    "preparation": "same_finite_material_uniform_pressure_and_saturation_equilibrium_before_fluid_inventory",
+    "reference_mesh_kind": "file_QUAD9",
+    "reference_mesh_sha256": "eb1fa703378b8892115ee075a58534b0728e1d0338b53ad984fdf6cfedadfe9f",
+    "reference_mesh_runtime_path": ".agent-runtime/reference-meshes/eb1fa703378b8892115ee075a58534b0728e1d0338b53ad984fdf6cfedadfe9f.msh",
+    "bulk_subdomain": "domain",
+    "preparation_initial_guess_receipt_sha256": "d351dfda81b68350ff634ac6226793a25087bcd4531b10725df49d2a0fd90adf",
+    "preparation_initial_guess_exodus_sha256": "5ac71f84f5777d82945f962442f2675e56fde6e04942caebdecdbc44b5f32f57",
+    "initial_guess_is_not_a_loading_history": true,
+    "stage": "mechanical_preparation_diagnostic",
+    "gas_bulk": 0.1,
+    "capillary_offset": 0.0,
+    "damage_viscosity": 1e-06,
+    "physical_case_manifest": "validation/evidence/reference-model/localwell-normal658-late-tangent-r1-input.json",
+    "physical_case_manifest_sha256": "63cd31f015e06e47aa884899cfdf982a963f453e39132964ec4358ee090984c8",
+    "unit_scales_SI": {
+      "length": 0.001,
+      "pressure": 1000000.0,
+      "time": 1.0,
+      "density": 1000.0
+    },
+    "automatic_scaling": true,
+    "mpi_entrypoint_source": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/probe_localwell_static_late_tangent.py",
+    "mpi_entrypoint_sha256": "d63a7b2370790b80e85626f16fd5a7cd74e7a19a7cad4f4cce1a2b1183e8d0c6",
+    "grain_compliance_choice": "physical",
+    "beta_s": 3.3333333333333335e-05,
+    "beta_s_units": "inverse nondimensional pressure",
+    "physical_beta_s_per_Pa": 3.3333333333333335e-11,
+    "compliance_adapter_source": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/prepared_compliant_fracture.py",
+    "compliance_adapter_sha256": "5c549bb4860ca0ccd8bfebbe0680010ef8154be8a5802b0e3285d7bf448e2155",
+    "compliance_equations": [
+      "eq:ct-damaged-grain-compliance",
+      "eq:ct-mineral-pressure-residual"
+    ],
+    "pressure_solver_diagnostics": "VI Newton; direct LU/MUMPS; PETSc line-search monitor; per-step nonlinear/linear iterations",
+    "new_item9_opening_resolution_verified": false,
+    "original_mpi_entrypoint_source": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/prepared_physical_fracture_mpi.py",
+    "grain_compliance_manifest": ".agent-runtime/reference-model/localwell-normal-level658-preparation-r1/grain-compliance-manifest.json",
+    "grain_compliance_manifest_sha256": "d42b58c7a68c1fff3c0a2ea6007f296065ba06ab70e92583fb3aa0f371fd9154",
+    "pressure_jump_evaluation": "P0 enrichment; active linear capillary pressure included for gas",
+    "pressure_jump_equation": "eq:active-eg-phase-flux",
+    "pressure_jump_adapter_source": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/prepared_enrichment_jump_fracture.py",
+    "pressure_jump_adapter_sha256": "9fffd5c7ad439380e2285fb8ec91395d416584c4a2e79a6346f814ba24e62b3c",
+    "previous_bound_mpi_entrypoint_source": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/prepared_compliant_fracture.py",
+    "native_checkpoint_output": false,
+    "checkpoint_entrypoint_source": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/prepared_checkpointed_compliant_fracture.py",
+    "checkpoint_entrypoint_sha256": "bf942f6a69288f1bac555de0cb63bcbdb9784e2ba24c3e398497488980516afa",
+    "preceding_checkpoint_mpi_entrypoint_source": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/prepared_enrichment_jump_fracture.py",
+    "scalar_constraints_declared_last": true,
+    "native_restart_variable_order_changed": false,
+    "physical_equations_changed": false,
+    "preceding_scalar_order_entrypoint": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/prepared_checkpointed_compliant_fracture.py",
+    "scalar_order_scope": "Declare scalar constraints after all spatial variables before autoscaling.\n\nThe pinned SystemBase scaling interface consumes spatial fields followed by\nscalars. Preserve each variable definition and every physical equation, but\nmake declaration order agree with that interface. Use fresh initial systems;\ndo not reorder degrees of freedom inside an existing native restart.\n",
+    "intrinsic_pressure_work_evaluation": "reference pressure gradient, interior pressure jump, exterior pressure work",
+    "intrinsic_pressure_work_equations": [
+      "eq:ct-tractions",
+      "eq:ct-flow-reference-weak",
+      "eq:active-velocity-pressure-face"
+    ],
+    "pressure_work_derivation": "references/notes/intrinsic-pressure-work-by-parts.md",
+    "pressure_work_derivation_sha256": "946fd94631b42cf7dfd126bd58134e7e0c865a5d1660ed141ad54bd76a8472f1",
+    "pressure_work_scope": "closed square; intrinsic velocities and intrinsic Newtonian shear",
+    "finite_quadrature_pressure_evaluation_changed": false,
+    "previous_pressure_work_entrypoint": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/prepared_scalar_last_compliant_fracture.py",
+    "pressure_work_production_adopted": false,
+    "preparation_unused_fraction_gradients_disabled": true,
+    "preparation_physical_equations_changed": false,
+    "preparation_gradient_consumer_guard_active": true,
+    "preceding_preparation_mpi_entrypoint_source": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/prepared_intrinsic_pressure_gradient.py",
+    "opening_refinement_preflight": "validation/evidence/reference-model/localwell-normal-level658-preparation-input-r1-input-only.json",
+    "opening_refinement_plan": "validation/evidence/reference-model/localwell-normal-preparation-hierarchy-r1.json",
+    "normal_preparation_level": 658,
+    "intermediate_level_is_not_resolution_evidence": true,
+    "opening_refinement_driver_source": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/prepare_localwell_opening_refinement_r2.py",
+    "opening_refinement_driver_sha256": "2110d214b0d13a2ad467d2665abcb25854095fb577975cf29df8bcdd8734016a",
+    "mpi_ranks": 4,
+    "diagnostic_only": true,
+    "numerical_equations_changed": false,
+    "source_case": "localwell-normal-level658-preparation-r1-prepare",
+    "physical_equilibrium_qualified": false,
+    "wall_seconds": 1800,
+    "address_space_GiB_per_process": 8
+  },
+  "exit_code": 1,
+  "history": [
+    {
+      "time": "0",
+      "energy": "0.015827737715628",
+      "linear_iterations": "0",
+      "nonlinear_iterations": "0"
+    }
+  ],
+  "input_sha256": "6b11d25bd26fad988249e2db939dc1ce162d92b66878125cd64cb784bc045645",
+  "library_sha256": "cb6505b0ff7d14ca2996518c4870e46be9d4275824941f7e224341fa62e19844",
+  "library_unchanged": true,
+  "observed_rank_processes": {
+    "4154794": {
+      "birth_ticks": 33476631,
+      "rank": 0,
+      "libraries": {
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "cb6505b0ff7d14ca2996518c4870e46be9d4275824941f7e224341fa62e19844"
+      }
+    },
+    "4154795": {
+      "birth_ticks": 33476631,
+      "rank": 1,
+      "libraries": {
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "cb6505b0ff7d14ca2996518c4870e46be9d4275824941f7e224341fa62e19844"
+      }
+    },
+    "4154796": {
+      "birth_ticks": 33476631,
+      "rank": 2,
+      "libraries": {
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "cb6505b0ff7d14ca2996518c4870e46be9d4275824941f7e224341fa62e19844"
+      }
+    },
+    "4154801": {
+      "birth_ticks": 33476632,
+      "rank": 3,
+      "libraries": {
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "cb6505b0ff7d14ca2996518c4870e46be9d4275824941f7e224341fa62e19844"
+      }
+    }
+  },
+  "all_ranks_library_verified": true,
+  "command": [
+    "/usr/bin/timeout",
+    "--signal=TERM",
+    "--kill-after=10s",
+    "1800",
+    "/home/jfoster/miniconda3/envs/moose/bin/mpiexec",
+    "--bind-to",
+    "none",
+    "-n",
+    "4",
+    "/home/jfoster/miniconda3/envs/moose/bin/python3",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/exec_with_rank_log.py",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/reference-model/localwell-normal658-late-tangent-r1/rank-logs",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/moose_app/four_phase_fracture-opt",
+    "--n-threads=1",
+    "-i",
+    ".agent-runtime/reference-model/localwell-normal658-late-tangent-r1/probe.i",
+    "Outputs/file_base=build/reference-model/localwell-normal658-late-tangent-r1"
+  ],
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/mpi_case_runner.py": "19fb17064d7a7439c5c1cec4bcd59c17c4d58b99b39d60573f80da21ad286d49",
+    ".agent-runtime/reference-model/localwell-normal658-late-tangent-r1/probe.i": "6b11d25bd26fad988249e2db939dc1ce162d92b66878125cd64cb784bc045645",
+    ".agent-runtime/reference-model/localwell-normal658-late-tangent-r1/localwell-normal658-late-tangent-r1.log": "00d0aa22073093b893260605ef7627e1ee7d186755ea3c9d8148c2d885f924a0",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/moose_app/four_phase_fracture-opt": "7ac436fb61aabde7950da0afb253c1204dbb400ac2e36f334ba610dfeaabf373",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "cb6505b0ff7d14ca2996518c4870e46be9d4275824941f7e224341fa62e19844",
+    "build/reference-model/localwell-normal658-late-tangent-r1.e": "e025bfb826b1cc2c1178d338f3ef83d52687415168d11fb1ab0b84c0f434b4ce",
+    "build/reference-model/localwell-normal658-late-tangent-r1.csv": "a4aaecfd21afbd95b625feea1c7132ee3d2aa92f79d2a0193d95c696c4730553",
+    ".agent-runtime/reference-meshes/eb1fa703378b8892115ee075a58534b0728e1d0338b53ad984fdf6cfedadfe9f.msh": "eb1fa703378b8892115ee075a58534b0728e1d0338b53ad984fdf6cfedadfe9f",
+    "validation/evidence/reference-model/localwell-normal658-late-tangent-r1-input.json": "ae9943e958d1714658f9329af1f2007267044c99ab113f5edae0fb2305b71cd2",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/probe_localwell_static_late_tangent.py": "18ab50419aed00825a13ca5917d37d0fb475419b6532125da214c4e5fa661966",
+    "validation/evidence/reference-model/localwell-normal-level106-preparation-r1-prepare.json": "d351dfda81b68350ff634ac6226793a25087bcd4531b10725df49d2a0fd90adf",
+    "build/reference-model/localwell-normal-level106-preparation-r1-prepare.e": "5ac71f84f5777d82945f962442f2675e56fde6e04942caebdecdbc44b5f32f57"
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "scope": "Closed curved-boundary gas/water transport with parent centered EG/EV.\n\nBoth phases are fixed present. Solids are fixed absent and deformation is\nprescribed as identity. Finite fluid bulk moduli are the default; a separate\nincompressible uniform-saturation limit permits a pure-water comparison.\n",
+  "parameters": {
+    "name": "circular-gas-water-compressible-n2-r1",
+    "cells": 2,
+    "dt": 0.01,
+    "end": 0.03,
+    "amplitude": 0.02,
+    "incompressible": false,
+    "jacobian": false,
+    "ranks": 1,
+    "app": ".agent-runtime/normal-flow-boundary-cohort-r3/moose_app/four_phase_fracture-opt"
+  },
+  "exit_code": 0,
+  "command": [
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/normal-flow-boundary-cohort-r3/moose_app/four_phase_fracture-opt",
+    "--n-threads=1",
+    "-i",
+    ".agent-runtime/reference-model/wilson-landis/circular-gas-water-compressible-n2-r1/flow.i",
+    "Outputs/file_base=build/reference-model/wilson-landis/circular-gas-water-compressible-n2-r1"
+  ],
+  "library_sha256": "5e2fe9ea7ebc9858879ed12768aded234d875c0ce87a55c40e793284580bdd64",
+  "observed_processes": {
+    "360489": {
+      "birth": "47276124",
+      "libraries": {
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/normal-flow-boundary-cohort-r3/moose_app/lib/libfour_phase_fracture-opt.so.0": "5e2fe9ea7ebc9858879ed12768aded234d875c0ce87a55c40e793284580bdd64"
+      }
+    }
+  },
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/circular_two_fluid.py": "34db2b24eb9999c2d4faa55b6de4d1fe96e6c6b97b0145a6cddfb48ce4b017cf",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/circular_mesh.py": "b93ee25666c89977c9bf878dc921084b26c6c168be343f2b7f016c90ccda209f",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/input_file.py": "2a981b5a4d908f2407aaad0d946c6f1636154b8b693c18c7703875d210575fd9",
+    ".agent-runtime/reference-model/wilson-landis/circular-gas-water-compressible-n2-r1/disk.msh": "f8d17fdd76693c0af2692941be53813c7805ec2abcbe7de177289b73989b41c4",
+    ".agent-runtime/reference-model/wilson-landis/circular-gas-water-compressible-n2-r1/flow.i": "47aad086c580200f92ef78fa3e0f7041226cc86acebc66e1692bc10675df7c2e",
+    ".agent-runtime/reference-model/wilson-landis/circular-gas-water-compressible-n2-r1/flow.log": "6c7c6903acee6b9b7ac4a0e4472aa70686c31c3a69190045862dbbd53051d12e",
+    "build/reference-model/wilson-landis/circular-gas-water-compressible-n2-r1.e": "52dce0641472d31ded60060f2dce18ddc2e0de99f0b9b52799797222c251eaca",
+    "build/reference-model/wilson-landis/circular-gas-water-compressible-n2-r1.csv": "1accaabcf1c9724aadfbf20cf2704e693844bb8aba4107abec1aa88bcb60e017"
+  }
+}

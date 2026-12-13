@@ -1,0 +1,418 @@
+{
+  "scope": "Verified batched full two-fluid audit and six-run three-mesh comparison; source-grounded Wheeler numerical candidates; full objective remains incomplete",
+  "updated_at": "2026-12-04T16:04:36.962769+00:00",
+  "regression": {
+    "independent_Brent_states": 360,
+    "full_scalar_ledger_regressions": 5,
+    "maximum_constituent_absolute_difference": 4.996003610813204e-16,
+    "maximum_saved_ledger_difference": 8.881784197001252e-16
+  },
+  "n32_gas_water_full_audit": {
+    "case": "finite-well-gas-water-n32-dt0p01-mpi4-t3p2",
+    "source_integral": 1.0000000000000004,
+    "nonzero_source_cells": 64,
+    "parameters": {
+      "cells": 32,
+      "gas": 0.1,
+      "matched": false,
+      "dt": 0.01,
+      "end": 3.2,
+      "rate": 0.01,
+      "freeze": false,
+      "water_bulk": 10.0,
+      "gas_source_fraction": 0.1,
+      "capillary_curvature": 0.0,
+      "limited_newton": false,
+      "well_half_width": 0.75,
+      "condense_solid_velocity": true,
+      "name": "finite-well-gas-water-n32-dt0p01-mpi4-t3p2",
+      "app": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/finite-well-cohort/moose_app/four_phase_fracture-opt",
+      "checkpoint": true,
+      "mpi_ranks": 4
+    },
+    "steps": 320,
+    "final_time": 3.1999999999999758,
+    "execution_exit_code": 0,
+    "raw_saturation_bounds": [
+      0.09562669580508272,
+      0.1006295446915921
+    ],
+    "global_phase_mass_defects": {
+      "g": 6.005799156605374e-13,
+      "w": 3.7006427653155094e-13
+    },
+    "maximum_element_phase_mass_rate_defects": {
+      "g": 5.352093768175812e-12,
+      "w": 1.1198939453913845e-11
+    },
+    "independent_constitutive_mass_defect": 3.885780586188048e-16,
+    "maximum_numerical_pressure_work": 1.5389880794259503e-07,
+    "time_integrated_numerical_pressure_work": 2.659064127854218e-07,
+    "library_sha256": "6a230aaef6c774f084b74d08ed82241a8f04bb19b92055122f51b065a08c2b87",
+    "input_sha256": "823efc826a9dbffa6f4c448bca2b778273ccef27e5d0e160a675487d1827e2e6",
+    "execution_receipt_sha256": "03d91344a90ee830b4a47f981b93cb19d8cfba20f210d6af6b0a5eee88375413",
+    "exodus_sha256": "ebbd4c6fca49f976a9490c77f1c9b5390e2a506c188abc09a2ea9a15aac1461b"
+  },
+  "adjacent_mesh_changes": {
+    "water": [
+      {
+        "coarse_cells": 8,
+        "fine_cells": 16,
+        "metrics": {
+          "inlet_water_pressure": {
+            "coarse_final": 0.02495426863914276,
+            "fine_final": 0.030849902074416152,
+            "final_relative_change": 0.23625751251333482,
+            "maximum_history_change_over_coarse_peak": 0.23625751251333488
+          },
+          "mean_water_pressure": {
+            "coarse_final": 0.004682222339793949,
+            "fine_final": 0.004828675723964354,
+            "final_relative_change": 0.031278605231047196,
+            "maximum_history_change_over_coarse_peak": 0.0312786052310472
+          },
+          "normal_displacement_probe": {
+            "coarse_final": 0.008099463697141547,
+            "fine_final": 0.007823503506159315,
+            "final_relative_change": -0.03407141525674395,
+            "maximum_history_change_over_coarse_peak": 0.03407141525674394
+          },
+          "maximum_damage_growth": {
+            "coarse_final": 0.00432082687754997,
+            "fine_final": 0.055275697057458384,
+            "final_relative_change": 11.792851605478175,
+            "maximum_history_change_over_coarse_peak": 11.792851605478175
+          },
+          "actual_injected_volume": {
+            "coarse_final": 0.03185983306326517,
+            "fine_final": 0.031849673519282605,
+            "final_relative_change": -0.0003188825240354465,
+            "maximum_history_change_over_coarse_peak": 0.00031888252403547966
+          }
+        }
+      },
+      {
+        "coarse_cells": 16,
+        "fine_cells": 32,
+        "metrics": {
+          "inlet_water_pressure": {
+            "coarse_final": 0.030849902074416152,
+            "fine_final": 0.03155855964524726,
+            "final_relative_change": 0.02297114490417762,
+            "maximum_history_change_over_coarse_peak": 0.027596915235487556
+          },
+          "mean_water_pressure": {
+            "coarse_final": 0.004828675723964354,
+            "fine_final": 0.0048414908435043084,
+            "final_relative_change": 0.0026539615150287243,
+            "maximum_history_change_over_coarse_peak": 0.0035271234564508043
+          },
+          "normal_displacement_probe": {
+            "coarse_final": 0.007823503506159315,
+            "fine_final": 0.007901832874230876,
+            "final_relative_change": 0.010012057642703631,
+            "maximum_history_change_over_coarse_peak": 0.01001205764270367
+          },
+          "maximum_damage_growth": {
+            "coarse_final": 0.055275697057458384,
+            "fine_final": 0.05979019722247003,
+            "final_relative_change": 0.08167242396452967,
+            "maximum_history_change_over_coarse_peak": 0.12942887011395826
+          },
+          "actual_injected_volume": {
+            "coarse_final": 0.031849673519282605,
+            "fine_final": 0.03184784445892277,
+            "final_relative_change": -5.7427915508445615e-05,
+            "maximum_history_change_over_coarse_peak": 5.742791550844712e-05
+          }
+        }
+      }
+    ],
+    "gas-water": [
+      {
+        "coarse_cells": 8,
+        "fine_cells": 16,
+        "metrics": {
+          "inlet_water_pressure": {
+            "coarse_final": 0.02415862671697817,
+            "fine_final": 0.029876996291196327,
+            "final_relative_change": 0.236700936738238,
+            "maximum_history_change_over_coarse_peak": 0.23670093673823803
+          },
+          "mean_water_pressure": {
+            "coarse_final": 0.004176796838755855,
+            "fine_final": 0.004309694312391484,
+            "final_relative_change": 0.03181803634845126,
+            "maximum_history_change_over_coarse_peak": 0.03181803634845117
+          },
+          "normal_displacement_probe": {
+            "coarse_final": 0.008002404647267295,
+            "fine_final": 0.00768706172709879,
+            "final_relative_change": -0.03940602032367724,
+            "maximum_history_change_over_coarse_peak": 0.03940602032367727
+          },
+          "maximum_damage_growth": {
+            "coarse_final": 0.004322711750916409,
+            "fine_final": 0.051573677069151724,
+            "final_relative_change": 10.930861931337008,
+            "maximum_history_change_over_coarse_peak": 10.93086193133701
+          },
+          "actual_injected_volume": {
+            "coarse_final": 0.03182676742053106,
+            "fine_final": 0.031808751029205856,
+            "final_relative_change": -0.00056607669535369,
+            "maximum_history_change_over_coarse_peak": 0.0005660766953536694
+          }
+        }
+      },
+      {
+        "coarse_cells": 16,
+        "fine_cells": 32,
+        "metrics": {
+          "inlet_water_pressure": {
+            "coarse_final": 0.029876996291196327,
+            "fine_final": 0.0305999272994553,
+            "final_relative_change": 0.02419691060014606,
+            "maximum_history_change_over_coarse_peak": 0.0282190054472358
+          },
+          "mean_water_pressure": {
+            "coarse_final": 0.004309694312391484,
+            "fine_final": 0.004322196537184476,
+            "final_relative_change": 0.00290095396256862,
+            "maximum_history_change_over_coarse_peak": 0.003659425796682259
+          },
+          "normal_displacement_probe": {
+            "coarse_final": 0.00768706172709879,
+            "fine_final": 0.007758977679682754,
+            "final_relative_change": 0.009355454026138688,
+            "maximum_history_change_over_coarse_peak": 0.009355454026138769
+          },
+          "maximum_damage_growth": {
+            "coarse_final": 0.051573677069151724,
+            "fine_final": 0.05707278345964106,
+            "final_relative_change": 0.10662622296866586,
+            "maximum_history_change_over_coarse_peak": 0.14390689665632456
+          },
+          "actual_injected_volume": {
+            "coarse_final": 0.031808751029205856,
+            "fine_final": 0.03180541535684885,
+            "final_relative_change": -0.00010486649896879197,
+            "maximum_history_change_over_coarse_peak": 0.00010486649896881628
+          }
+        }
+      }
+    ]
+  },
+  "gas_effects_by_mesh": [
+    {
+      "cells": 8,
+      "final_changes": {
+        "inlet_water_pressure": {
+          "water": 0.02495426863914276,
+          "gas_water": 0.02415862671697817,
+          "relative_change_percent": -3.1884000836496673
+        },
+        "mean_water_pressure": {
+          "water": 0.004682222339793949,
+          "gas_water": 0.004176796838755855,
+          "relative_change_percent": -10.794564297865794
+        },
+        "normal_displacement_probe": {
+          "water": 0.008099463697141547,
+          "gas_water": 0.008002404647267295,
+          "relative_change_percent": -1.1983392173052887
+        },
+        "maximum_damage_growth": {
+          "water": 0.00432082687754997,
+          "gas_water": 0.004322711750916409,
+          "relative_change_percent": 0.04362297819040517
+        },
+        "actual_injected_volume": {
+          "water": 0.03185983306326517,
+          "gas_water": 0.03182676742053106,
+          "relative_change_percent": -0.10378473317310677
+        }
+      }
+    },
+    {
+      "cells": 16,
+      "final_changes": {
+        "inlet_water_pressure": {
+          "water": 0.030849902074416152,
+          "gas_water": 0.029876996291196327,
+          "relative_change_percent": -3.153675434278469
+        },
+        "mean_water_pressure": {
+          "water": 0.004828675723964354,
+          "gas_water": 0.004309694312391484,
+          "relative_change_percent": -10.747903591810982
+        },
+        "normal_displacement_probe": {
+          "water": 0.007823503506159315,
+          "gas_water": 0.00768706172709879,
+          "relative_change_percent": -1.7439984394856611
+        },
+        "maximum_damage_growth": {
+          "water": 0.055275697057458384,
+          "gas_water": 0.051573677069151724,
+          "relative_change_percent": -6.697373683878571
+        },
+        "actual_injected_volume": {
+          "water": 0.031849673519282605,
+          "gas_water": 0.031808751029205856,
+          "relative_change_percent": -0.12848637224482928
+        }
+      }
+    },
+    {
+      "cells": 32,
+      "final_changes": {
+        "inlet_water_pressure": {
+          "water": 0.03155855964524726,
+          "gas_water": 0.0305999272994553,
+          "relative_change_percent": -3.037630223204213
+        },
+        "mean_water_pressure": {
+          "water": 0.0048414908435043084,
+          "gas_water": 0.004322196537184476,
+          "relative_change_percent": -10.725917348714088
+        },
+        "normal_displacement_probe": {
+          "water": 0.007901832874230876,
+          "gas_water": 0.007758977679682754,
+          "relative_change_percent": -1.8078741580829338
+        },
+        "maximum_damage_growth": {
+          "water": 0.05979019722247003,
+          "gas_water": 0.05707278345964106,
+          "relative_change_percent": -4.544915201931676
+        },
+        "actual_injected_volume": {
+          "water": 0.03184784445892277,
+          "gas_water": 0.03180541535684885,
+          "relative_change_percent": -0.13322440747486342
+        }
+      }
+    }
+  ],
+  "original_scalar_n32_audit": "Still live PID3443277, preserved with canonical output names; separate batched audit passed",
+  "checkpoint_correction": "The n16 gas-water run and full audit already existed and pass; previous checkpoint assertion that n16 was absent was incorrect. Input SHA, loader gates and completed full audit have now been verified.",
+  "wheeler_steering": {
+    "status": "Incorporated as numerical-only source study; no change to active constitutive law, flow closures or running libraries",
+    "already_active": "Parent centered EG with entropy viscosity; method family supported by Lee-Wheeler2018",
+    "candidates": [
+      "Flow/mechanics block preconditioning or converged splitting using active finite material tangents",
+      "Crack/front adaptive refinement with conservative transfer and damage/entropy history verification"
+    ],
+    "notes": "references/notes/wheeler-numerical-methods.md",
+    "access_limit": "2018 two-phase fracture article metadata only; detailed algorithms inspected in accessible2016 report instead"
+  },
+  "dossier": {
+    "path": "build/reference-model/wilson-landis-benchmark-comparison.pdf",
+    "sha256": "b8bef6fc8fa55d13bfe32e3d294e9473ce53e35ea36ffb555d244dba7dc3fbcb",
+    "pages": 42,
+    "rendered_inspection": "Cover and six-panel water/gas three-mesh page inspected; labels readable"
+  },
+  "kgd_continuation_last_saved_time": 0.022359375,
+  "processes": [
+    {
+      "pid": 3409795,
+      "state": "S",
+      "birth": "45489199",
+      "command": "python3 validation/reference_model/wilson_landis/run_adaptive_kgd_continuation.py "
+    },
+    {
+      "pid": 3443277,
+      "state": "R",
+      "birth": "45562837",
+      "command": "python3 .agent-runtime/finite-well-cohort/validation/reference_model/verify_finite_well_transport.py finite-well-gas-water-n32-dt0p01-mpi4-t3p2 --evidence-name finite-well-gas-water-n32-dt0p01-mpi4-t3p2-mass "
+    },
+    {
+      "pid": 2771886,
+      "state": "S",
+      "birth": "44030373",
+      "command": "python3 .agent-runtime/run-finite-well-n32-study.py --gas 0.1 "
+    },
+    {
+      "pid": 3100067,
+      "state": "S",
+      "birth": "44896100",
+      "command": "python3 .agent-runtime/prioritize-storage-kgd.py "
+    },
+    {
+      "pid": 3100099,
+      "state": "S",
+      "birth": "44896109",
+      "command": "python3 validation/reference_model/wilson_landis/run_storage_kgd_control.py "
+    },
+    {
+      "pid": 3405554,
+      "state": "R",
+      "birth": "45479611",
+      "command": "python3 .agent-runtime/stable-storage-cohort/validation/reference_model/wilson_landis/verify_kgd_transport.py kgd-printed-viscosity-R400-h0p5-stable-storage-control-t0p01 --power --evidence-name kgd-printed-viscosity-R400-h0p5-stable-storage-control-t0p01-mass-power "
+    },
+    {
+      "pid": 2395897,
+      "state": "T",
+      "birth": "42958089",
+      "command": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/toughness-workspace-cohort/moose_app/four_phase_fracture-opt --n-threads=1 -i .agent-runtime/reference-model/wilson-landis/kgd-printed-viscosity-corner-R400-x120-h0p5-mpi4-basic-t0p01.i Outputs/file_base=build/reference-model/wilson-landis/kgd-printed-viscosity-corner-R400-x120-h0p5-mpi4-basic-t0p01 "
+    },
+    {
+      "pid": 2395898,
+      "state": "T",
+      "birth": "42958089",
+      "command": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/toughness-workspace-cohort/moose_app/four_phase_fracture-opt --n-threads=1 -i .agent-runtime/reference-model/wilson-landis/kgd-printed-viscosity-corner-R400-x120-h0p5-mpi4-basic-t0p01.i Outputs/file_base=build/reference-model/wilson-landis/kgd-printed-viscosity-corner-R400-x120-h0p5-mpi4-basic-t0p01 "
+    },
+    {
+      "pid": 2395899,
+      "state": "T",
+      "birth": "42958089",
+      "command": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/toughness-workspace-cohort/moose_app/four_phase_fracture-opt --n-threads=1 -i .agent-runtime/reference-model/wilson-landis/kgd-printed-viscosity-corner-R400-x120-h0p5-mpi4-basic-t0p01.i Outputs/file_base=build/reference-model/wilson-landis/kgd-printed-viscosity-corner-R400-x120-h0p5-mpi4-basic-t0p01 "
+    },
+    {
+      "pid": 2395900,
+      "state": "T",
+      "birth": "42958089",
+      "command": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/toughness-workspace-cohort/moose_app/four_phase_fracture-opt --n-threads=1 -i .agent-runtime/reference-model/wilson-landis/kgd-printed-viscosity-corner-R400-x120-h0p5-mpi4-basic-t0p01.i Outputs/file_base=build/reference-model/wilson-landis/kgd-printed-viscosity-corner-R400-x120-h0p5-mpi4-basic-t0p01 "
+    },
+    {
+      "pid": 2360163,
+      "state": "T",
+      "birth": "42882967",
+      "command": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/toughness-workspace-cohort/moose_app/four_phase_fracture-opt --n-threads=1 -i .agent-runtime/reference-model/wilson-landis/kgd-printed-toughness-corner-R40-h0p5-mpi2-workspace400-t0p1.i Outputs/file_base=build/reference-model/wilson-landis/kgd-printed-toughness-corner-R40-h0p5-mpi2-workspace400-t0p1 "
+    },
+    {
+      "pid": 2360164,
+      "state": "T",
+      "birth": "42882968",
+      "command": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/toughness-workspace-cohort/moose_app/four_phase_fracture-opt --n-threads=1 -i .agent-runtime/reference-model/wilson-landis/kgd-printed-toughness-corner-R40-h0p5-mpi2-workspace400-t0p1.i Outputs/file_base=build/reference-model/wilson-landis/kgd-printed-toughness-corner-R40-h0p5-mpi2-workspace400-t0p1 "
+    },
+    {
+      "pid": 2972454,
+      "state": "S",
+      "birth": "44539555",
+      "command": "python3 .agent-runtime/run-figure5-integration-study.py --name figure5-a5-h0p2-lobatto9-through-peak --order FIFTEENTH --end 1 --parent figure5-a5-h0p2-lobatto9-prefix-t0p25 --capacity 15 "
+    },
+    {
+      "pid": 3110899,
+      "state": "S",
+      "birth": "44929760",
+      "command": "python3 .agent-runtime/run-figure5-a10-integration-study.py --name figure5-a10-h0p2-lobatto7-stable-storage-through-peak --order ELEVENTH --end 1 --capacity 15 "
+    }
+  ],
+  "source_sha256": {
+    "validation/evidence/reference-model/batched-finite-well-auditor-regression-r1.json": "9162c5ccb24290cced7cb0714c334f0e54d7df072087983a1894da63c301a5db",
+    "validation/evidence/reference-model/finite-well-gas-water-n32-dt0p01-mpi4-t3p2-batched-mass.json": "2fd7bff7acf2455563ada0bcbc0b68a62c0abe10d3a16e44035f9561f0dde6f2",
+    "validation/evidence/reference-model/finite-well-water-gas-three-mesh-comparison.json": "1992e991ffe4deab3e05feead8cafcc7863910d7d0d22d80983a97663bbf6307",
+    "validation/evidence/reference-model/current-benchmark-comparison-bundle.json": "5f676c9867bb1da786362ee2211ebe9086a6cd861c57e37b58a4540b2a88fc1f",
+    "provenance/revision-20261203/wheeler-numerical-source-intake.json": "3016013840ec1be1bd3af024e40bff4276df68bea262043ec4759296b24d58d0",
+    "references/notes/wheeler-numerical-methods.md": "17267cabd44f09140a394c18ace213d4d868d30de4d32435e1eb6fc1c8dc3f98",
+    "references/notes/finite-well-refinement.md": "f9ebb65e21f6d3cfd44391c130dd99f4d9ef97a1c827fbbab29ccb87dd328c29",
+    ".agent-runtime/finite-well-water-gas-three-mesh-inspection.png": "740cfb50805b26413dbe89f02f8e7dd5b51f04ae395c3abb45236afee15f87e7",
+    ".agent-runtime/gas-three-mesh-cover-inspection.png": "c695c2ced8fe2c74ca7a688e85ff8a7c5ebb93d74681ac067437c1c6e2274b71",
+    "validation/reference_model/verify_batched_finite_well_auditor.py": "881e3250fef027b9657980674223030e7aca680f6a084386fd04f556195d3e4f",
+    "validation/reference_model/verify_finite_well_transport_batched.py": "01bf1443be849495ded86006508f7eb9a06054737fea0b3d311bf5ec37a1f6e8",
+    "validation/reference_model/compare_gas_three_meshes.py": "357fbd66a0a126c06cf1ba1933b9a58c4810c64b8d0b8c74c7de079fa68bb459",
+    ".agent-runtime/finite-well-gas-water-n32-batched-audit-timing.json": "8310020ddb85ef222186afc370a5a32d626c7fa47a14afdf0e0bdef1d7bdad34"
+  }
+}

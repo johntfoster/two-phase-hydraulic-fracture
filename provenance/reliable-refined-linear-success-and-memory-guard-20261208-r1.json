@@ -1,0 +1,108 @@
+{
+  "created_utc": "2026-12-08T14:09:49.563152+00:00",
+  "scope": "First refined loaded correction passes; second nonlinear assembly exceeds unchanged memory cap. Failed execution retained, no loaded acceptance. Same-library small native controls separately passed.",
+  "first_actual_refined_linear_gate_passed": true,
+  "first_operator_shape": [
+    668119,
+    668119
+  ],
+  "original_nonzeros": 78687187,
+  "compact_nonzeros": 44621691,
+  "certificates": [
+    {
+      "iteration": 0,
+      "norm": 7.034357560452723e-05,
+      "rounding_error_bound": 3.1307774298397484e-14,
+      "upper_bound": 7.0343575635835e-05,
+      "rhs_norm": 7.034357560452695e-05,
+      "gate": 7.034357560452694e-16
+    },
+    {
+      "iteration": 1,
+      "norm": 1.5510279623621619e-18,
+      "rounding_error_bound": 6.903158847915779e-28,
+      "upper_bound": 1.5510279630524778e-18,
+      "rhs_norm": 7.034357560452695e-05,
+      "gate": 7.034357560452694e-16
+    }
+  ],
+  "nonlinear_residual_before": 7.034358e-05,
+  "nonlinear_residual_after_first_update": 2.61324e-06,
+  "observed_rank_processes": {
+    "3126892": {
+      "birth_ticks": 18974638,
+      "rank": 0,
+      "libraries": {
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/exact-zero-lu-cohort-r4/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "d51cd9e46a6a9eec39424e41b1a7e7f7e29036ff0d6ed6c7d5463bb1561fce08"
+      }
+    },
+    "3126893": {
+      "birth_ticks": 18974638,
+      "rank": 1,
+      "libraries": {
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/exact-zero-lu-cohort-r4/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "d51cd9e46a6a9eec39424e41b1a7e7f7e29036ff0d6ed6c7d5463bb1561fce08"
+      }
+    },
+    "3126894": {
+      "birth_ticks": 18974638,
+      "rank": 2,
+      "libraries": {
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/exact-zero-lu-cohort-r4/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "d51cd9e46a6a9eec39424e41b1a7e7f7e29036ff0d6ed6c7d5463bb1561fce08"
+      }
+    },
+    "3126895": {
+      "birth_ticks": 18974638,
+      "rank": 3,
+      "libraries": {
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/exact-zero-lu-cohort-r4/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "d51cd9e46a6a9eec39424e41b1a7e7f7e29036ff0d6ed6c7d5463bb1561fce08"
+      }
+    }
+  },
+  "all_ranks_library_verified": true,
+  "maximum_observed_aggregate_RSS_bytes": 17279168512,
+  "aggregate_RSS_ceiling_bytes": 17179869184,
+  "guard_reason": "Aggregate RSS, not the recorded global RAM or disk floor.",
+  "last_accepted_time_nd": 0.05,
+  "loaded_state_accepted": false,
+  "refined_mass_work_or_opening_verified": false,
+  "physical_opening_range_verified": null,
+  "R4_native_overlap_controls": [
+    {
+      "case": "reliable-lu-water-n8-native-overlap-r1",
+      "source": "reliable-exact-zero-lu-water-n8-mpi4-r1",
+      "initial_and_loaded_overlap_passed": true,
+      "maximum_field_difference": 1.0743703134649181e-16,
+      "all_original_active_physics_passed": true
+    },
+    {
+      "case": "reliable-lu-capillary-n8-native-overlap-r1",
+      "source": "reliable-exact-zero-lu-capillary-n8-mpi4-r1",
+      "initial_and_loaded_overlap_passed": true,
+      "maximum_field_difference": 3.696813634292834e-14,
+      "all_original_active_physics_passed": true
+    }
+  ],
+  "R5_build_only": "Release inner LU/compact copy after each certified correction; lazily recreate before repeated apply. All six controls and measured refined memory still required.",
+  "memory_or_tolerance_gate_increased": false,
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/checkpoint-refined-memory-failure-r2.py": "62471c346ca19dc548f4929cfe1eb4cc7c40d02ec7c32c34466db764002f702f",
+    "validation/evidence/reference-model/reliable-lu-physical-water-target8-four-step-r1.json": "3355cf1297164e02a2e22edb504b6568d26bc29d5e2bc6299b90af5ab4cca7d5",
+    "validation/evidence/reference-model/reliable-lu-physical-water-target8-four-step-r1-resource-control.json": "7d14d2ac1e4da34ef9551596e9515a29c70e04da451c8b6cbe477be7bdde51e9",
+    "validation/evidence/reference-model/reliable-lu-physical-water-target8-four-step-r1-queue-execution-r1.json": "2ae351918ce8e52cbafeb843a8d67ab52109cbbe58c4c539f4f187b51ccfb377",
+    "validation/evidence/reference-model/reliable-lu-native-overlap-qualification-r1.json": "0aac570daed85ec348c79328eaeff3dc76b19750d06494a4011651564c6f3fa9",
+    "moose_app/src/userobjects/ReliableExactZeroLURegistration.C": "2317e9a6f60937e9310b87bfc5dd5b149df52980aba227f59cc3a81e153fd91b",
+    "moose_app/src/userobjects/ReleasedReliableLURegistration.C": "198f82e0c9dd698624101dcc59e42275d1972a2f2e223b69a99ac0c3287a8c0f",
+    "moose_app/include/userobjects/ReleasedReliableLURegistration.h": "1f98c5ab3ba974e5225673af870a5e47dd0f9fd56b9e1b7575433867a5e30541",
+    "validation/released_reliable_lu_traceability.yml": "a3f3904b4610275da7947a964f711f3edd6e62b54961720ef7a19c5541527f79",
+    ".agent-runtime/reference-model/reliable-lu-physical-water-target8-four-step-r1/reliable-lu-physical-water-target8-four-step-r1.log": "56bd2f7cfeb77bc673cc7529274598537390a14b61ac49ed307b7aa0f53d1334",
+    "validation/evidence/reference-model/reliable-lu-water-n8-native-overlap-r1-transfer-r1.json": "ba2f6da44681696f9b3fd99e0bfdf722418040dd39fb5c4ebfc6cf7a3d673ab7",
+    "validation/evidence/reference-model/reliable-lu-water-n8-native-overlap-r1-true-linear-r1.json": "86fe9c19e365b4c174b12b01fd8e8498d0f5ff21c6fc32a6757d08ff2b8ae70e",
+    "validation/evidence/reference-model/reliable-lu-water-n8-native-overlap-r1-audits-r1-execution.json": "29e108bd74e5a6bdce8919eb226832ac0d3ee961003b7a70dd24a6a782f37f11",
+    "validation/evidence/reference-model/reliable-lu-capillary-n8-native-overlap-r1-transfer-r1.json": "b9b0c086f55031ea27842a774484012e52537d5ec2977048ac0b5f7cf670a4cc",
+    "validation/evidence/reference-model/reliable-lu-capillary-n8-native-overlap-r1-true-linear-r1.json": "ba0091bec0ea8832f1506e2a4112bc1d1a067d354a4c4c3c3b4a2b85c56a23a3",
+    "validation/evidence/reference-model/reliable-lu-capillary-n8-native-overlap-r1-audits-r1-execution.json": "5216371d31bd5d45b1c3c175b191444183785f3542b8aeb6a1fdb07fd0a33976",
+    "validation/evidence/reference-model/reliable-lu-physical-water-target16-four-step-r1-queue-execution-r1.json": "2639b32d783dfcaa5895321a880dc7f8b610a04453ef77908ad56831c7709105",
+    "validation/evidence/reference-model/reliable-lu-target8-target16-current-section-comparison-r1-execution.json": "cb97257add410b1b5c4c0a84b10924b45d0a0049dd8c54bb33dbcf8334f4dd08",
+    "validation/evidence/reference-model/reliable-lu-target8-target16-current-section-SI-report-r1-execution.json": "2bd0324b973f9486b7b1764884ea1cebb4f7f2795ab692837303d1641af9ea03"
+  }
+}

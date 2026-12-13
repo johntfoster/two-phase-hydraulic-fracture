@@ -1,0 +1,165 @@
+{
+  "scope": "Observed MPI execution and exact-input replay of a completed MOOSE case.\n\nRank processes, loaded application libraries, inputs and outputs are recorded.\nA successful replay is an execution control, not propagation convergence.\n",
+  "parameters": {
+    "name": "zero-exterior-B-scalar-pressure-controls-r1-new-scalar",
+    "half_length": 5.0,
+    "radius": 30.0,
+    "modes": 4,
+    "scale": 0.01,
+    "porosity": 0.001,
+    "biot": 0.01,
+    "ranks": 1,
+    "app": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/circular-scalar-pressure-cohort-r1/moose_app/four_phase_fracture-opt",
+    "stage": "intact_boundary_scalar_pressure_control",
+    "material_interface": "one_solid_s_g_w",
+    "beta_s": 0.0,
+    "grain_compliance_choice": "explicit_zero",
+    "G": 0.375,
+    "K": 0.625,
+    "K_s": 0.6313131313131313,
+    "reference_solid_fraction": 0.999,
+    "Gc": 9.375000000000001e-11,
+    "ell_s": 2.0,
+    "opening_scale": 0.01,
+    "exterior_G": 0.375,
+    "exterior_K": 0.625,
+    "exterior_pressure_perturbation": 0.0,
+    "remote_total_stress": 0.0,
+    "exterior_faces": 26,
+    "initial_half_length": 5.0,
+    "quadrature_order": "FIFTH",
+    "quadrature_type": "GAUSS",
+    "reference_coefficients": {
+      "G": 0.375,
+      "K": 0.625,
+      "B": 0.009999999999999908,
+      "fluid_fraction": 0.0010000000000000009,
+      "solid_fractions": [
+        0.999,
+        0.0
+      ],
+      "intrinsic_G": [
+        0.37537537537537535,
+        0.0
+      ],
+      "intrinsic_K_dr": [
+        0.6256256256256256,
+        0.0
+      ],
+      "intrinsic_B": [
+        0.009009009009008917,
+        0.0
+      ],
+      "calibration_solid_fractions": [
+        0.999,
+        0.0
+      ],
+      "normalization": "G/K input per calibration reference mixture volume; phase intrinsic tangents G/phi_s0 and K/phi_s0; actual phase-volume weights."
+    },
+    "reference_mesh_runtime_path": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/reference-model/circular-scalar-pressure-compiled-controls-r2-new-scalar/disk.msh",
+    "physical_case_manifest": ".agent-runtime/reference-model/zero-exterior-B-scalar-pressure-controls-r1-new-scalar/zero-exterior-B-manifest.json",
+    "checkpoint_manifest": ".agent-runtime/reference-model/current-circular-mechanical-preparation-a5-h0p5-R30-r1/checkpoint-manifest.json",
+    "mpi_entrypoint_source": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/verify_zero_biot_circular_scalar_control.py",
+    "mpi_ranks": 1,
+    "pressure": 8e-08,
+    "boundary_control": "new-scalar",
+    "fixed_damage": 0.0,
+    "exterior_B": 0.0,
+    "interior_material_unchanged": true,
+    "template_spacing": 0.5
+  },
+  "exit_code": 0,
+  "history": [
+    {
+      "time": "0",
+      "current_volume": "0",
+      "energy": "0",
+      "modal_0": "0",
+      "modal_1": "0",
+      "modal_2": "0",
+      "modal_3": "0",
+      "modal_4": "0",
+      "modal_5": "0",
+      "modal_6": "0",
+      "modal_7": "0",
+      "modal_8": "0",
+      "opening_probe": "0",
+      "stored_energy": "0",
+      "tip_displacement": "0",
+      "tip_phase": "0",
+      "amplitudes_0": "0",
+      "amplitudes_1": "0",
+      "amplitudes_2": "0",
+      "amplitudes_3": "0",
+      "amplitudes_4": "0",
+      "amplitudes_5": "0",
+      "amplitudes_6": "0",
+      "amplitudes_7": "0",
+      "amplitudes_8": "0",
+      "external_p": "0"
+    },
+    {
+      "time": "1",
+      "current_volume": "704.32792975983",
+      "energy": "3.2263879919428e-14",
+      "modal_0": "1.061610445164e-08",
+      "modal_1": "1.8009658922714e-10",
+      "modal_2": "-8.7112623625584e-11",
+      "modal_3": "-1.0752169835686e-10",
+      "modal_4": "3.7272317053047e-11",
+      "modal_5": "-5.0693373882827e-11",
+      "modal_6": "-3.5429459429427e-11",
+      "modal_7": "4.4152090504418e-10",
+      "modal_8": "-1.1928330112802e-11",
+      "opening_probe": "6.9839863131381e-10",
+      "stored_energy": "3.2263879919428e-14",
+      "tip_displacement": "0",
+      "tip_phase": "0",
+      "amplitudes_0": "1.061610445164e-08",
+      "amplitudes_1": "1.8009658922714e-10",
+      "amplitudes_2": "-8.7112623625584e-11",
+      "amplitudes_3": "-1.0752169835686e-10",
+      "amplitudes_4": "3.7272317053047e-11",
+      "amplitudes_5": "-5.0693373882827e-11",
+      "amplitudes_6": "-3.5429459429427e-11",
+      "amplitudes_7": "4.4152090504418e-10",
+      "amplitudes_8": "-1.1928330112802e-11",
+      "external_p": "8e-08"
+    }
+  ],
+  "input_sha256": "825da61cacd94e97fad10d77c490348db51c0b5dd7cfb80cc45e02cf39283bc0",
+  "library_sha256": "58f91d5f540f23e6540ad0b38a9b467e033ed16420980c3d173f0334389765a7",
+  "library_unchanged": true,
+  "observed_rank_processes": {
+    "131171": {
+      "birth_ticks": 9480892,
+      "rank": 0,
+      "libraries": {
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/circular-scalar-pressure-cohort-r1/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "58f91d5f540f23e6540ad0b38a9b467e033ed16420980c3d173f0334389765a7"
+      }
+    }
+  },
+  "all_ranks_library_verified": true,
+  "command": [
+    "mpiexec",
+    "-n",
+    "1",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/circular-scalar-pressure-cohort-r1/moose_app/four_phase_fracture-opt",
+    "--n-threads=1",
+    "-i",
+    ".agent-runtime/reference-model/zero-exterior-B-scalar-pressure-controls-r1-new-scalar/solid.i",
+    "Outputs/file_base=build/reference-model/wilson-landis/zero-exterior-B-scalar-pressure-controls-r1-new-scalar"
+  ],
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/mpi_case_runner.py": "19fb17064d7a7439c5c1cec4bcd59c17c4d58b99b39d60573f80da21ad286d49",
+    ".agent-runtime/reference-model/zero-exterior-B-scalar-pressure-controls-r1-new-scalar/solid.i": "825da61cacd94e97fad10d77c490348db51c0b5dd7cfb80cc45e02cf39283bc0",
+    ".agent-runtime/reference-model/zero-exterior-B-scalar-pressure-controls-r1-new-scalar/zero-exterior-B-scalar-pressure-controls-r1-new-scalar.log": "4a649a9703a3bafe0dd796dc52857f8780e395f6cf40d23dd51a6e8776d81256",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/circular-scalar-pressure-cohort-r1/moose_app/four_phase_fracture-opt": "32861ffe8ba850e15ca05b91062883c0b428e8e186674b00c65d9188456614ad",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/circular-scalar-pressure-cohort-r1/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "58f91d5f540f23e6540ad0b38a9b467e033ed16420980c3d173f0334389765a7",
+    "build/reference-model/wilson-landis/zero-exterior-B-scalar-pressure-controls-r1-new-scalar.e": "283176add5e0c6a5e720617bad79bf6137069ce80f3d3123cd26fc0ca4b18e58",
+    "build/reference-model/wilson-landis/zero-exterior-B-scalar-pressure-controls-r1-new-scalar.csv": "5d8eb4574295f1f20dfdba5599fb7e44d201d611a4f00f1340467fe79af5a3e2",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/reference-model/circular-scalar-pressure-compiled-controls-r2-new-scalar/disk.msh": "5c66cb4cbeaad004ad4e72fc80fb3f8ba1f8db8b1ef9fc7a27eec162643c4467",
+    ".agent-runtime/reference-model/zero-exterior-B-scalar-pressure-controls-r1-new-scalar/zero-exterior-B-manifest.json": "f8ece874c9770cf4039bdc39d5fed7d514bb6df60118dc053b343d011671b9fc",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/verify_zero_biot_circular_scalar_control.py": "c515436601de27523d8fb19e0a0a6b166901e990b11d6e604546e1adebff78ec"
+  }
+}

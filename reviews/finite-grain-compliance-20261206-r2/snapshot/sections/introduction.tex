@@ -1,0 +1,51 @@
+\section{Introduction}
+
+Gas and water can move at different velocities through a porous solid and
+through the fractures that form within it. Their pressure difference depends
+on saturation, while deformation changes the volume available to each fluid.
+Fracture adds a further coupling: the solid loses stiffness and the fluid
+resistance changes as an opening develops. A finite-deformation formulation
+must account for these changes while conserving each phase mass and retaining
+the work associated with capillary pressure.
+
+We develop a formulation with one compressible solid constituent $s$, gas
+$g$ and water $w$. The solid carries the deformation and one internal crack
+phase field, which is zero in intact material and one in fully broken
+material. The two pore fluids have separate masses and velocities. Their
+volume fractions, intrinsic densities and pressures are evaluated in the
+deformed configuration. Crack energy is weighted by the volume occupied by
+the solid, and its spatial gradient changes with deformation. Differentiating
+the same stored energy therefore gives both a contribution to intrinsic
+solid pressure and a contribution to mixture stress.
+
+Finite-deformation pressure coupling requires the distinction between a
+response at fixed intrinsic solid density and a response at fixed pore
+pressure~\cite{foster2025,fosterBiotCoupling}. We retain the reference
+logarithmic energy for distension and mineral compression and extend its
+pressure coupling with damage. The intact solid retains the finite reference
+law. Fully damaged grains can retain the mineral pressure compliance.
+When that compliance is set to zero, the damaged constitutive equations
+in the stated small-opening limit
+recover the single-fluid formulation of Wilson and
+Landis~\cite{wilson2016hydraulic}. The fracture description follows the
+variational stored-energy approach~\cite{bourdin2008} and the finite-deformation
+treatment of internal-variable power~\cite{borden2016}.
+
+The numerical formulation uses enriched Galerkin pressure and saturation,
+entropy-viscosity stabilization and quadratic displacement. A common phase
+mass flux and separate gas and water balances connect matrix flow to flow
+through the damaged region. The active viscous closure uses intrinsic fluid
+velocity and retains the phase-volume weights required by its rate potential.
+Single-fluid hydraulic-fracture comparisons also require matching the
+hydraulic regularization and boundary data of the reference problem.
+
+Sections~\ref{sec:ct-setting} and \ref{sec:ct-energy} define the kinematics,
+conservative phase balances and stored energy. Section~\ref{sec:ct-variation}
+derives pressure equilibrium, momentum balance and irreversible crack
+evolution. Section~\ref{sec:ct-mineral-coupling} develops the finite pressure
+coupling and its small-opening limit. Section~\ref{sec:ct-crack-flow} describes
+the flow closure and its weak work. The verification sequence in
+Section~\ref{sec:verification} proceeds from constitutive and matrix-flow
+checks to single-fluid fracture profiles and gas--water calculations.
+The appendices provide the variation, thermodynamic identities, reference
+weak forms and supporting reductions.

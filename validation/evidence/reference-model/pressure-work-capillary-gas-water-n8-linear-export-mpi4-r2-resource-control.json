@@ -1,0 +1,69 @@
+{
+  "scope": "Explicit nonzero-capillary gas-water closed-box verification on24x24 cells with physical viscosities, finite mineral compliance and permeability1e-18m2. Pressure4 and paired entropy4. No propagation or opening-resolution acceptance.",
+  "command": [
+    ".agent/shared/skills/setup-moose-conda/scripts/moose_conda_env.sh",
+    "run",
+    "--",
+    "python3",
+    "validation/reference_model/replay_intrinsic_linear_export_r2.py",
+    "pressure-work-capillary-gas-water-n8-superlu-dist-mpi4-r1",
+    "--name",
+    "pressure-work-capillary-gas-water-n8-linear-export-mpi4-r2",
+    "--ranks",
+    "4"
+  ],
+  "process_address_space_limit_bytes": 4294967296,
+  "factor_backend": "SuperLU_DIST",
+  "global_memory_floor_bytes": 6442450944,
+  "global_disk_floor_bytes": 2147483648,
+  "worker_placements": [
+    {
+      "pid": 2590297,
+      "birth_ticks": 18062174,
+      "rank": 0,
+      "cpu": 4,
+      "limits": "Limit                     Soft Limit           Hard Limit           Units     \nMax cpu time              unlimited            unlimited            seconds   \nMax file size             unlimited            unlimited            bytes     \nMax data size             unlimited            unlimited            bytes     \nMax stack size            8388608              unlimited            bytes     \nMax core file size        0                    unlimited            bytes     \nMax resident set          unlimited            unlimited            bytes     \nMax processes             254756               254756               processes \nMax open files            1048576              1048576              files     \nMax locked memory         8414863360           8414863360           bytes     \nMax address space         4294967296           4294967296           bytes     \nMax file locks            unlimited            unlimited            locks     \nMax pending signals       254756               254756               signals   \nMax msgqueue size         819200               819200               bytes     \nMax nice priority         0                    0                    \nMax realtime priority     0                    0                    \nMax realtime timeout      unlimited            unlimited            us        \n"
+    },
+    {
+      "pid": 2590298,
+      "birth_ticks": 18062174,
+      "rank": 1,
+      "cpu": 9,
+      "limits": "Limit                     Soft Limit           Hard Limit           Units     \nMax cpu time              unlimited            unlimited            seconds   \nMax file size             unlimited            unlimited            bytes     \nMax data size             unlimited            unlimited            bytes     \nMax stack size            8388608              unlimited            bytes     \nMax core file size        0                    unlimited            bytes     \nMax resident set          unlimited            unlimited            bytes     \nMax processes             254756               254756               processes \nMax open files            1048576              1048576              files     \nMax locked memory         8414863360           8414863360           bytes     \nMax address space         4294967296           4294967296           bytes     \nMax file locks            unlimited            unlimited            locks     \nMax pending signals       254756               254756               signals   \nMax msgqueue size         819200               819200               bytes     \nMax nice priority         0                    0                    \nMax realtime priority     0                    0                    \nMax realtime timeout      unlimited            unlimited            us        \n"
+    },
+    {
+      "pid": 2590300,
+      "birth_ticks": 18062174,
+      "rank": 2,
+      "cpu": 14,
+      "limits": "Limit                     Soft Limit           Hard Limit           Units     \nMax cpu time              unlimited            unlimited            seconds   \nMax file size             unlimited            unlimited            bytes     \nMax data size             unlimited            unlimited            bytes     \nMax stack size            8388608              unlimited            bytes     \nMax core file size        0                    unlimited            bytes     \nMax resident set          unlimited            unlimited            bytes     \nMax processes             254756               254756               processes \nMax open files            1048576              1048576              files     \nMax locked memory         8414863360           8414863360           bytes     \nMax address space         4294967296           4294967296           bytes     \nMax file locks            unlimited            unlimited            locks     \nMax pending signals       254756               254756               signals   \nMax msgqueue size         819200               819200               bytes     \nMax nice priority         0                    0                    \nMax realtime priority     0                    0                    \nMax realtime timeout      unlimited            unlimited            us        \n"
+    },
+    {
+      "pid": 2590303,
+      "birth_ticks": 18062174,
+      "rank": 3,
+      "cpu": 15,
+      "limits": "Limit                     Soft Limit           Hard Limit           Units     \nMax cpu time              unlimited            unlimited            seconds   \nMax file size             unlimited            unlimited            bytes     \nMax data size             unlimited            unlimited            bytes     \nMax stack size            8388608              unlimited            bytes     \nMax core file size        0                    unlimited            bytes     \nMax resident set          unlimited            unlimited            bytes     \nMax processes             254756               254756               processes \nMax open files            1048576              1048576              files     \nMax locked memory         8414863360           8414863360           bytes     \nMax address space         4294967296           4294967296           bytes     \nMax file locks            unlimited            unlimited            locks     \nMax pending signals       254756               254756               signals   \nMax msgqueue size         819200               819200               bytes     \nMax nice priority         0                    0                    \nMax realtime priority     0                    0                    \nMax realtime timeout      unlimited            unlimited            us        \n"
+    }
+  ],
+  "started_unix": 1796728321.1548166,
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/run-pressure-work-capillary-gas-water-n8-linear-export-mpi4-r2.py": "e6d69faa54551e59726bea7572d3418bc08afe634515fc01e3c540ac8195d40b",
+    "validation/reference_model/replay_intrinsic_linear_export_r2.py": "efd2b495a5395408e9082e207c2373f1dac3589721f5e8428cd3560a498f7e4e"
+  },
+  "child": {
+    "pid": 2589049,
+    "birth_ticks": 18060585
+  },
+  "observed_unix": 1796728356.2927864,
+  "MemAvailable_bytes": 34481451008,
+  "disk_available_bytes": 4004294656,
+  "owned_mpi": {
+    "pid": 2590285,
+    "birth_ticks": 18062169
+  },
+  "stage": "diagnostic_terminal",
+  "wrapper_exit_code": 0,
+  "finished_unix": 1796728357.2949622,
+  "loaded_flow_accepted": false
+}

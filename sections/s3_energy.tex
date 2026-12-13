@@ -1,0 +1,306 @@
+\section{Stored energy}
+\label{sec:energy}
+
+All reversible forces in the model follow from one stored energy. Per unit
+reference volume of the skeleton, we write it as the sum of a solid energy,
+the compression energies of the two fluids and a capillary energy:
+\begin{equation}
+ \mathcal U=\int_{\mathcal B_0}
+ \Big[W(\mathbf F,\bar J,\alpha,\nabla_{\mathbf X}\alpha)
+      +\sum_fJ\rho_f\psi_f(\bar\rho_f)
+      +J\phi\gamma(S_g,\alpha)\Big]dV .
+ \label{eq:stored-energy}
+\end{equation}
+The solid energy $W$ includes the crack energy. The fluid energies
+$\psi_f$ are per unit fluid mass, and $\phi\gamma$ is the interfacial energy
+per unit current mixture volume. This section specifies each contribution.
+The central construction is the solid energy in
+Section~\ref{sec:damage-energy}, which adds damage to a finite-deformation
+pressure-coupling law without altering its intact response.
+
+\subsection{Pore fluids and capillary energy}
+\label{sec:fluid-energy}
+
+Each fluid is barotropic, with intrinsic pressure
+$\bar p_f=\bar\rho_f^2\,d\psi_f/d\bar\rho_f$. For the calculations in this
+paper we use the energy
+\begin{equation}
+ \psi_f=\frac{K_f}{\bar\rho_{f0}}
+ \left[\ln\frac{\bar\rho_f}{\bar\rho_{f0}}
+       +\frac{\bar\rho_{f0}}{\bar\rho_f}-1\right],\qquad
+ \bar\rho_f=\bar\rho_{f0}\left(1+\frac{\bar p_f}{K_f}\right),
+ \label{eq:fluid-eos}
+\end{equation}
+which gives a density linear in pressure with reference density
+$\bar\rho_{f0}$ and bulk modulus $K_f$ at the reference state. In terms of
+the absolute pressure $P_f=\bar p_f+K_f$ it reads
+$\bar\rho_f/\bar\rho_{f0}=P_f/K_f$, and $\psi_f$ is, up to a constant,
+$(K_f/\bar\rho_{f0})\ln\bar\rho_f$. This is the isothermal ideal gas,
+$P_f=\bar\rho_f\mathcal R T/M_f$, with $\mathcal R T/M_f=K_f/\bar\rho_{f0}$:
+for the gas, $K_f$ is the absolute pressure of the reference state and
+$\bar p_f$ the pressure measured from it. For water the same law is used as
+a linear compressibility, and the incompressible limit is $K_f\to\infty$ at
+bounded pressure.
+
+The interfacial energy $\phi\gamma(S_g,\alpha)$ depends on the two fluid
+volume fractions only through the porosity and saturation. At fixed damage
+it is therefore homogeneous of degree one in $(\phi_g,\phi_w)$: doubling both
+fluid volumes doubles the energy. Its partial derivatives
+$\gamma_f=\partial(\phi\gamma)/\partial\phi_f$ are
+\begin{equation}
+ \gamma_g=\gamma+S_w\gamma',\qquad
+ \gamma_w=\gamma-S_g\gamma',\qquad
+ \sum_f\phi_f\gamma_f=\phi\gamma,
+ \label{eq:capillary-derivatives}
+\end{equation}
+where $\gamma'=\partial\gamma/\partial S_g$. The last identity is Euler's
+theorem for the homogeneous energy. Section~\ref{sec:governing} shows that
+the difference $\gamma_g-\gamma_w=\gamma'$ is the capillary pressure.
+
+\paragraph{Capillarity in the crack.}
+Capillary pressure is set by the size of the openings that hold the
+fluid--fluid interfaces. In the matrix these are pore throats. In an open
+crack they are the aperture, which is orders of magnitude wider, so the
+interfacial energy per unit pore volume of a crack is much smaller than that
+of the rock around it. We therefore let the interfacial energy depend on
+damage, interpolating between a matrix energy $\gamma_R$ and a crack energy
+$\gamma_F$:
+\begin{equation}
+ \gamma(S_g,\alpha)=\big[1-m(\alpha)\big]\gamma_R(S_g)
+                   +m(\alpha)\,\gamma_F(S_g),
+ \label{eq:crack-capillary}
+\end{equation}
+where $m(\alpha)=\alpha^2(3-2\alpha)$ is the coupling function of
+Eq.~\eqref{eq:degradation-functions} below. Three properties fix this
+choice. First, $\gamma$ is stored energy, so it should change with damage in
+the same way as the other stored properties of the pore space; $m$ is the
+function that moves the storage and pressure coupling of the solid from those
+of intact rock to those of an open crack. Second, the two weights sum to one,
+so a fully broken region holds exactly the crack energy and intact rock the
+matrix energy. The flow weights of Section~\ref{sec:governing} do not have
+this property: they describe dissipation, and at $\alpha=1/2$ they sum to
+about $0.25$, which would leave a zone of spuriously weak capillarity between
+matrix and crack. Third, $m'(0)=m'(1)=0$. Because $\gamma$ depends on damage,
+it contributes $J\phi\,\partial\gamma/\partial\alpha$ to the crack driving
+force (Section~\ref{sec:crack-evolution}). A linear interpolation would give
+this term a nonzero value in intact rock, and since $\gamma_F<\gamma_R$, the
+release of interfacial energy would drive damage wherever two fluids are
+present, without a threshold. With $m$ the term vanishes in intact and fully
+broken material and acts only inside the damage band.
+
+The calculations use quadratic energies, $\gamma_R=c_RS_g^2/2$ and
+$\gamma_F=c_FS_g^2/2$, so that
+\begin{equation}
+ \gamma=\tfrac12c(\alpha)S_g^2,\qquad
+ c(\alpha)=c_R+m(\alpha)\,(c_F-c_R),
+ \label{eq:crack-capillary-quadratic}
+\end{equation}
+and the capillary pressure is $c(\alpha)S_g$. Lee and co-workers model
+two-phase flow in phase-field fractures with a single-phase reservoir and
+switch to a crack capillary pressure with an indicator function of the phase
+field~\cite{leeMikelicWheelerWick2018TwoPhase,leeWheeler2021Natural}. Their
+crack curve~\cite{babchin2014capillary},
+$p_c=k_{\rm res}^{-1/2}+k_{\rm inj}^{-1/2}(1-s)$ with the slit relative
+permeabilities of Eq.~\eqref{eq:slit-relperm} at equal viscosities, falls from
+about $9$ at $s=0.01$ to $2.4$ near $s=0.4$ and rises to $82$ at $s=0.99$.
+As the derivative of an interfacial energy, a curve that is not monotone
+makes $\gamma$ nonconvex and the saturation equation backward-parabolic
+over part of the range. We therefore keep a convex crack energy.
+
+\subsection{The intact solid: finite-deformation pressure coupling}
+\label{sec:intact-energy}
+
+We begin from the finite-deformation poroelastic law of
+Foster~\cite{fosterBiotCoupling}, derived from first principles
+in~\cite{foster2025}. Its state variables are the deformation gradient and
+the intrinsic mineral volume ratio $\bar J$. With drained shear and bulk
+moduli $G$ and $K$, both per unit reference mixture volume, and mineral bulk
+modulus $K_s$, the intact energy per unit reference volume is
+\begin{equation}
+ W_s(\mathbf F,\bar J)
+ =\frac G2\left[J^{-2/3}\operatorname{tr}(\mathbf F\mathbf F^T)-3\right]
+ +\frac{K}{2\left(1-K/(\phi_{s0}K_s)\right)}
+        \left[\ln(J/\bar J)\right]^2
+ +\frac{\phi_{s0}K_s}{2}(\ln\bar J)^2 .
+ \label{eq:intact-energy}
+\end{equation}
+The first term is the isochoric shear energy. The second penalizes
+distension, $\ln a=\ln(J/\bar J)$, and the third compresses the mineral.
+Admissible moduli satisfy $G>0$ and $0<K<\phi_{s0}K_s$.
+
+At a prescribed pore pressure $p$, the mineral volume adjusts until the
+energy plus the pressure work on the grains is stationary,
+$\partial W_s/\partial\bar J=-\phi_{s0}p$. This mineral equation is
+\begin{equation}
+ K_s\ln\bar J+\left(1-\frac{K}{\phi_{s0}K_s}\right)p\bar J
+ -\frac K{\phi_{s0}}\ln J=0 .
+ \label{eq:intact-mineral}
+\end{equation}
+Following~\cite{fosterBiotCoupling}, write $\bar J(\mathbf F,p)$ for its
+root and define the pressure-transformed energies
+\begin{equation}
+ W''(\mathbf F,p)=W_s\big(\mathbf F,\bar J(\mathbf F,p)\big),\qquad
+ W'(\mathbf F,p)=W''(\mathbf F,p)+\phi_{s0}p\bar J(\mathbf F,p).
+ \label{eq:pressure-transform}
+\end{equation}
+The mixture potential $W'-Jp$ gives the total first Piola stress by
+differentiation with respect to $\mathbf F$, and its negative pressure
+derivative is the pore volume $J-\phi_{s0}\bar J$ of
+Eq.~\eqref{eq:pore-volume}. The reversible Biot coefficient follows from
+implicit differentiation of Eq.~\eqref{eq:intact-mineral}:
+\begin{equation}
+ B=1-\phi_{s0}\left.\frac{\partial\bar J}{\partial J}\right|_p
+ =1-\frac{K\bar J}
+ {J\left[K_s+\left(1-\dfrac K{\phi_{s0}K_s}\right)p\bar J\right]},
+ \qquad B_0=1-\frac K{K_s}.
+ \label{eq:intact-biot}
+\end{equation}
+The coefficient depends on deformation and pressure, and it reduces to the
+classical value $B_0$ at the undeformed, unpressurized state. At zero
+pressure the mineral relaxes completely and the drained energy is
+\begin{equation}
+ W''(\mathbf F,0)
+ =\frac G2\left[J^{-2/3}\operatorname{tr}(\mathbf F\mathbf F^T)-3\right]
+ +\frac K2(\ln J)^2 .
+ \label{eq:drained-energy}
+\end{equation}
+These are the properties that the damaged energy must preserve in intact
+material.
+
+\subsection{Damage extension}
+\label{sec:damage-energy}
+\label{sec:solid-energy}
+
+Fracture should degrade the stiffness of the skeleton in tension while
+leaving its resistance to compression intact. It should also change how
+pore pressure couples to deformation: in a fully broken region the solid no
+longer carries a drained load, so the pore pressure acts on the full
+mixture volume and the Biot coefficient tends to one. Wilson and
+Landis~\cite{wilson2016hydraulic} built these effects into a small-strain
+poro-enthalpy. We construct a finite-deformation energy that satisfies four
+requirements:
+\begin{enumerate}
+ \item it equals the intact energy~\eqref{eq:intact-energy} for every
+       admissible $\mathbf F$ and $\bar J$ when $\alpha=0$;
+ \item damage degrades only the tensile part of the drained energy;
+ \item to leading order in small deformation, the damaged Biot coefficient
+       and storage coefficient are those of Wilson and Landis; and
+ \item the fully broken mineral may retain a finite intrinsic compliance.
+\end{enumerate}
+The last requirement distinguishes a physical rock, whose grains remain
+compressible after the skeleton breaks, from the Wilson--Landis model, whose
+fully damaged material has incompressible grains.
+
+\paragraph{Tensile and compressive drained energy.}
+We partition the drained energy~\eqref{eq:drained-energy} according to the
+tensile and compressive content of the logarithmic strain
+$\mathbf E_{\ln}=\tfrac12\ln(\mathbf F^T\mathbf F)$. With the usual signed
+spectral energies
+\begin{equation}
+ \Omega^\pm(\mathbf A)
+ =\frac{K-2G/3}{2}\langle\operatorname{tr}\mathbf A\rangle_\pm^2
+ +G\,\mathbf A_\pm:\mathbf A_\pm,
+ \label{eq:spectral-energy}
+\end{equation}
+where $\mathbf A_\pm$ retains the positive or negative eigenvalues of the
+symmetric tensor $\mathbf A$ and $\langle\cdot\rangle_\pm$ are the positive
+and negative parts of a scalar, we define
+\begin{equation}
+ W''_\pm(\mathbf F)
+ =W''(\mathbf F,0)\,
+ \frac{\Omega^\pm(\mathbf E_{\ln})}
+ {\Omega^+(\mathbf E_{\ln})+\Omega^-(\mathbf E_{\ln})} .
+ \label{eq:finite-split}
+\end{equation}
+Both parts are zero at a rigid rotation, by continuity. For $K\geq2G/3$ each
+part is nonnegative, their sum is exactly the drained energy, and a state
+whose principal logarithmic strains are all compressive has $W''_+=0$.
+Under $\mathbf F=\mathbf I+\eta\nabla\widehat{\mathbf u}$, each part
+divided by $\eta^2$ tends to $\Omega^\pm(\operatorname{sym}\nabla
+\widehat{\mathbf u})$, the spectral split used by Wilson and Landis. The
+small-strain split does not determine a unique finite-strain continuation;
+Eq.~\eqref{eq:finite-split} is a constitutive choice that preserves the
+finite drained energy exactly.
+
+\paragraph{Degradation and coupling functions.}
+Two functions of damage interpolate between intact and broken behavior.
+The stiffness degradation $g(\alpha)$ multiplies the tensile drained energy,
+and the coupling function $m(\alpha)$ transfers pressure coupling from the
+skeleton to the mixture:
+\begin{equation}
+ g(\alpha)=\omega\left[1-
+ \exp\left((1-\alpha)^2\ln\frac{\omega-1}{\omega}\right)\right],
+ \qquad
+ m(\alpha)=\alpha^2(3-2\alpha).
+ \label{eq:degradation-functions}
+\end{equation}
+Here $\omega>1$ is a shape parameter. Both functions are those of Wilson
+and Landis~\cite{wilson2016hydraulic}, written in terms of damage rather than
+their integrity variable $1-\alpha$. The degradation satisfies $g(0)=1$ and
+$g(1)=0$, and the coupling function satisfies $m(0)=0$ and $m(1)=1$ with
+zero slope at both ends.
+
+\paragraph{Storage and grain compliance.}
+Let $\beta_s\geq0$ be the intrinsic pressure compliance of the fully broken
+mineral at its reference volume. Physically, $\beta_s=1/K_s$: breaking the
+skeleton does not change the compressibility of the grains. The
+Wilson--Landis model corresponds to $\beta_s=0$. The storage coefficient
+interpolates between the intact value and the broken grain compliance,
+\begin{equation}
+ C(\alpha)=\frac{\phi_{s0}-K/K_s}{K_s}\left[1-m(\alpha)\right]
+          +\phi_{s0}\beta_s\,m(\alpha).
+ \label{eq:storage-coefficient}
+\end{equation}
+The factor $\phi_{s0}$ converts intrinsic grain compliance into storage per
+unit reference mixture volume. Both terms are nonnegative, and $C>0$
+everywhere except at $\alpha=1$ when $\beta_s=0$.
+
+\paragraph{Crack energy.}
+The crack energy is stored in the solid. We measure it per unit current
+solid volume,
+\begin{equation}
+ h_s=G_{cs}\left(\frac{\alpha^2}{4\ell_0}
+                +\ell_0|\nabla_{\mathbf x}\alpha|^2\right),
+ \label{eq:crack-density}
+\end{equation}
+with intrinsic fracture energy $G_{cs}$ and regularization length $\ell_0$.
+The density has the form used by Wilson and
+Landis~\cite{wilson2016hydraulic}, which is the standard quadratic
+regularization of Bourdin, Francfort and Marigo~\cite{bourdin2008} with
+length $2\ell_0$. Per unit reference volume, the crack energy is
+$J\phi_sh_s=\phi_{s0}\bar Jh_s$. Two consequences follow. In the
+undeformed state the effective fracture energy of the mixture is
+$G_c=\phi_{s0}G_{cs}$, because only the solid ligament breaks. In addition,
+the crack energy depends on the mineral volume, so it acts on the grains like
+an intrinsic pressure (Eq.~\eqref{eq:mineral-equation} below).
+
+\paragraph{Damaged solid energy.}
+Combining these ingredients, the solid energy per unit reference volume is
+\begin{equation}
+\begin{split}
+ W(\mathbf F,\bar J,\alpha,\nabla_{\mathbf X}\alpha)
+ ={}&g(\alpha)W''_+(\mathbf F)+W''_-(\mathbf F)
+ +\phi_{s0}\bar J\,h_s\big(\alpha,\mathbf F^{-T}\nabla_{\mathbf X}\alpha\big)\\
+ &+\frac{1}{2C(\alpha)}
+ \left[\frac K{K_s}\big(1-m(\alpha)\big)\ln J
+       -\phi_{s0}\ln\bar J\right]^2 .
+\end{split}
+ \label{eq:solid-energy}
+\end{equation}
+No elastic modulus is added to those of the intact law. The first line holds
+the drained elasticity and the crack energy. The second line controls the
+mineral volume: it relates the compression of the grains to the bulk
+deformation through a coupling factor $(K/K_s)(1-m)$ that vanishes in a
+broken region and through a storage coefficient $C(\alpha)$.
+
+The energy satisfies the first requirement exactly. With $\alpha=0$,
+$g=1$, $m=0$ and $h_s=0$, the first line is the drained
+energy~\eqref{eq:drained-energy}. Expanding the square and collecting the
+coefficients of $(\ln J)^2$, $\ln J\ln\bar J$ and $(\ln\bar J)^2$ recovers
+Eq.~\eqref{eq:intact-energy} identically. Thus the intact finite mineral law
+and finite Biot coefficient~\eqref{eq:intact-biot} are unchanged. The second
+requirement holds by construction. Section~\ref{sec:wl-limit} establishes the
+third, and Section~\ref{sec:governing} examines the fully broken limit that
+addresses the fourth. The energy is frame indifferent because it depends on
+$\mathbf F$ only through $\mathbf F^T\mathbf F$, $J$ and the spatial crack
+gradient magnitude $|\mathbf F^{-T}\nabla_{\mathbf X}\alpha|$.

@@ -1,0 +1,51 @@
+{
+  "stage": "stopped_for_inspection",
+  "passed": false,
+  "stages": [
+    {
+      "label": "KGD-loaded-propagation-direct-advance-r1",
+      "exit_code": 0,
+      "receipt": "validation/evidence/reference-model/KGD-loaded-propagation-direct-advance-r1.json"
+    },
+    {
+      "label": "KGD-loaded-propagation-direct-advance-r1-loaded-transfer-r1",
+      "exit_code": 0,
+      "receipt": "validation/evidence/reference-model/KGD-loaded-propagation-direct-advance-r1-loaded-transfer-r1.json"
+    },
+    {
+      "label": "KGD-loaded-propagation-direct-advance-r1-audits",
+      "exit_code": 0,
+      "receipt": "validation/evidence/reference-model/KGD-loaded-propagation-direct-advance-r1-constraint-audits-r3-execution.json"
+    },
+    {
+      "label": "KGD-loaded-propagation-split-advance-r1",
+      "exit_code": 1,
+      "receipt": "validation/evidence/reference-model/KGD-loaded-propagation-split-advance-r1.json"
+    }
+  ],
+  "started_unix": 1796795603.2704859,
+  "full_KGD_agreement_verified": false,
+  "production_promoted": false,
+  "actual_initialization": "Validated same-mesh Exodus solution-field transfer, not native recovery",
+  "mass_audit_initialization_label_disposition": "The arithmetic receipt infers native_restart from restart_from; this control uses the separately verified SolutionIC transfer.",
+  "performance_speedup_verified": false,
+  "observed_unix": 1796808278.5128608,
+  "verified_live_serial_owner": {
+    "pid": 3404819,
+    "birth_ticks": 23167792,
+    "script": ".agent-runtime/queue-KGD-onset-next-time-pair-serial-r1.py",
+    "script_sha256": "11dc81571a8c038192609a26189ddfb6deae44717c0da2e2bcb4091d441d6997"
+  },
+  "released_serial_core_receipt": "validation/evidence/reference-model/KGD-onset-next-time-pair-serial-r1-execution.json",
+  "error": "AssertionError()",
+  "traceback": "Traceback (most recent call last):\n  File \"/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/queue-KGD-loaded-propagation-split-r1.py\", line 71, in <module>\n    run(case,command,E/(case+'.json'))\n    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/queue-KGD-loaded-propagation-split-r1.py\", line 39, in run\n    assert code==0\n           ^^^^^^^\nAssertionError\n",
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/queue-KGD-loaded-propagation-split-r1.py": "5d2ba9aeb6a7118282b3d7506110d4ebec9728d2143b3e6a287437e2e83cfde5",
+    "validation/evidence/reference-model/KGD-loaded-propagation-transfer-qualification-r1.json": "39ce2e3dc8e6515a3b69de7d1bb84c472d3e146f533f5706ad49765ae90a17d8",
+    ".agent-runtime/reference-model/wilson-landis/KGD-loaded-propagation-split-source-r2/advance-input.json": "5b77dcc10f2bb74c38dbe96550546f376c151e39bd8f9a1488752b52969c9f05",
+    "validation/evidence/reference-model/KGD-loaded-propagation-direct-advance-r1.json": "89a94a91dc48acddedf9f76b8f2ed569f8f06b2301ba9d1a7a101c1a62f339f6",
+    "validation/evidence/reference-model/KGD-loaded-propagation-direct-advance-r1-loaded-transfer-r1.json": "61216281ec65d1c76060da65f53b35812fd37565cf2580f47f05b9713bafd451",
+    "validation/evidence/reference-model/KGD-loaded-propagation-direct-advance-r1-constraint-audits-r3-execution.json": "0f3efab190a1dc2f0a33ea0c1d851817a02ae05b3a1e62d24cc029a9d77b95a1",
+    "validation/evidence/reference-model/KGD-loaded-propagation-split-advance-r1.json": "5bec159d43a02963ff5762af06c76bc46baf135ad99eef6fcc1e6d18e0f07e5d"
+  }
+}

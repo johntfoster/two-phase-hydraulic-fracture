@@ -1,0 +1,31 @@
+We extend the phase-field model of hydraulic fracture of Wilson and Landis
+to finite deformation and to two compressible pore fluids, gas and water.
+The model combines a multiphase mixture theory, in which each fluid has its
+own velocity, pressure and volume fraction, with a finite-deformation
+pressure coupling in which the intrinsic density of the solid is determined
+by pressure equilibrium, so that the Biot coefficient follows from the
+stored energy rather than being specified. The Wilson--Landis phase field
+degrades the elastic energy and moves the Biot coefficient and storage
+toward those of an open crack. A single stored energy gives the stress, the
+fluid contents, the intrinsic solid pressure and the crack driving force,
+and it reduces to the Wilson--Landis poro-enthalpy when strains and
+pressures are small. In the crack, the viscous rate potential is written in
+terms of each fluid's own velocity and weighted by its volume fraction, so
+each fluid obeys a cubic law weighted by its fraction and an absent fluid
+does not flow; two fluids sharing a slit obey the relative permeabilities of
+layered Poiseuille flow. The interfacial energy is interpolated between the
+matrix and the crack by the same function of the phase field that moves the
+Biot coefficient, so capillary pressure is lower in the crack than in the
+matrix, the crack driving force gains a capillary term, and the total stress
+is unchanged. When the crack is narrower than an element, the regularized
+flow overestimates the conductance by orders of magnitude; an apparent
+viscosity weighted by the total fluid fraction removes this error for one
+and two fluids. The equations are solved in MOOSE with enriched Galerkin
+pressure and saturation, which conserve each phase mass element by element.
+Verification covers the reduction to the small-strain theory, two-phase
+flow in intact rock, flow through prescribed openings, capillary equilibrium
+across a crack, consolidation and
+the plane-strain KGD solutions in the toughness- and viscosity-dominated
+regimes. We then inject water into rock that holds gas, and gas into rock
+that holds water, and follow the pressure, crack growth and saturation in
+the crack and the surrounding matrix.

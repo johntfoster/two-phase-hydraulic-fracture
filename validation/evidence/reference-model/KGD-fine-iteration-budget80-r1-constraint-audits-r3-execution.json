@@ -1,0 +1,57 @@
+{
+  "scope": "Run the KGD physical suite with discrete damage-cone work accounted for.\n\nPreserve original short-run work results, including failures when nodes first\nreach full damage. Damage, domain and storage checks are unchanged. The mass checker uses\nsymbolic continuous-pressure trace cancellation, matching the actual DG input.\nThe work check adds the independently reconstructed endpoint constraint term\nat the original 2e-6 relative tolerance. This is an explicit audit extension;\nit does not label the original six-check suite as passed.\n",
+  "case": "KGD-fine-iteration-budget80-r1",
+  "passed": true,
+  "stages": [
+    {
+      "label": "common-damage",
+      "exit_code": 0,
+      "receipt": "validation/evidence/reference-model/KGD-fine-iteration-budget80-r1-original-audits-r2-common-damage.json"
+    },
+    {
+      "label": "damage-history",
+      "exit_code": 0,
+      "receipt": "validation/evidence/reference-model/KGD-fine-iteration-budget80-r1-original-audits-r2-damage-history.json"
+    },
+    {
+      "label": "mass",
+      "exit_code": 0,
+      "receipt": "validation/evidence/reference-model/KGD-fine-iteration-budget80-r1-stable-enrichment-mass-r1.json"
+    },
+    {
+      "label": "admissibility",
+      "exit_code": 0,
+      "receipt": "validation/evidence/reference-model/KGD-fine-iteration-budget80-r1-original-audits-r2-admissibility.json"
+    },
+    {
+      "label": "work",
+      "exit_code": 0,
+      "receipt": "validation/evidence/reference-model/KGD-fine-iteration-budget80-r1-stable-enrichment-constraint-work-r1.json"
+    },
+    {
+      "label": "matrix-storage",
+      "exit_code": 0,
+      "receipt": "validation/evidence/reference-model/KGD-fine-iteration-budget80-r1-original-audits-r2-matrix-storage.json"
+    }
+  ],
+  "original_physical_gates_unchanged": false,
+  "physical_tolerances_unchanged": true,
+  "damage_constraint_work_accounted": true,
+  "continuous_pressure_cancelled_symbolically_on_facets": true,
+  "original_short_run_work": "validation/evidence/reference-model/KGD-fine-iteration-budget80-r1-stable-enrichment-work-r1.json",
+  "original_short_run_work_passed": true,
+  "full_KGD_agreement_verified": false,
+  "bindings": {
+    "validation/evidence/reference-model/KGD-enrichment-cancellation-controls-r1.json": "0ad78bf6c1f4bd6fc5793c7e2c17074ce6aeb9ee5a316bad3f95ca49064e6d43",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/audit_kgd_stable_enrichment_mass.py": "f437e15e30bf516f8651497d54a454cc0aa935fc01482e5b6d8e73002b79efcb",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/audit_kgd_with_constraint_work_r3.py": "ed03b3c6b73b926c8500e37647de67191766851efafd42e7a01d77b2713c0432",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/verify_kgd_constraint_work_r2.py": "88fb2cfad147abcf3302093f34eb82598c1fdb9ad7119bff7b7aca135c6c6a76",
+    "validation/evidence/reference-model/KGD-fine-iteration-budget80-r1-stable-enrichment-work-r1.json": "2fff13b513568ded630a6f4e20d19d23704232d8c316ef681409653de0ed98bf",
+    "validation/evidence/reference-model/KGD-fine-iteration-budget80-r1-original-audits-r2-common-damage.json": "d6b97aa6f122342298e81d35a6f0ceb9045d915e4d9afc5e2a75ce662f561a09",
+    "validation/evidence/reference-model/KGD-fine-iteration-budget80-r1-original-audits-r2-damage-history.json": "e404fea8beed0521dd3652be774847c57559bd889695db7f6988a847ea384f05",
+    "validation/evidence/reference-model/KGD-fine-iteration-budget80-r1-stable-enrichment-mass-r1.json": "cac62a6bf13574e2a97bf26e962b8ffd43f37d1972633ee66fcf1f51cd5ec643",
+    "validation/evidence/reference-model/KGD-fine-iteration-budget80-r1-original-audits-r2-admissibility.json": "ed2f917561d3d94a597e5a15200cda1800b3bb6d6704f0283529b11cae2ca423",
+    "validation/evidence/reference-model/KGD-fine-iteration-budget80-r1-stable-enrichment-constraint-work-r1.json": "8dcf7fccab7215d49db95eee574920cde30d3dff7e9e25f46d1cd3c63c6752c0",
+    "validation/evidence/reference-model/KGD-fine-iteration-budget80-r1-original-audits-r2-matrix-storage.json": "5e2726ef8f10ab4487717e8ee1040c13959cb464401d1e1fa7d70d97061d6d5e"
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "scope": "Small physical-compliance capillary gas-water solver qualification, not refined flow or propagation.",
+  "passed": true,
+  "library_sha256": "6163b11dd70814a69d2da37efe6e5456a51b6d0fbd1b778d15df848e58493da6",
+  "beta_s_dimensionless": 0.04,
+  "beta_s_physical_Pa_inverse": 3.3333333333333335e-11,
+  "K_s_physical_Pa": 30000000000.0,
+  "mu_water_Pa_s": 0.001,
+  "mu_gas_Pa_s": 1.8e-05,
+  "capillary_curvature_Pa": 100000.0,
+  "gas_fraction_initial": 0.25,
+  "original_nonlinear_tolerances_and_damage_bounds": true,
+  "explicit_true_linear_convergence": true,
+  "ksp_rtol": 1e-11,
+  "ksp_atol": 1e-16,
+  "krylov_restart": 10,
+  "rebuilt_direct_maximum_field_difference": 2.5574531421502502e-14,
+  "MPI2_direct_maximum_field_difference": 3.0558021391069445e-14,
+  "serial_MPI2_maximum_field_difference": 7.047140648808181e-14,
+  "MPI2_linear_iterations": [
+    881,
+    91,
+    6,
+    1,
+    1
+  ],
+  "serial_linear_iterations": [
+    629,
+    65,
+    6,
+    1,
+    1
+  ],
+  "MPI2_Newton_iterations": 5,
+  "direct_Newton_and_linear_iterations": [
+    6,
+    6
+  ],
+  "maximum_true_residual_over_gate_MPI2": 0.47927440041999997,
+  "maximum_true_residual_over_gate_serial": 0.7756963134531001,
+  "maximum_element_phase_mass_rate_defects": {
+    "g": 4.765885780903532e-19,
+    "w": 2.1415097127562507e-16
+  },
+  "global_phase_mass_defects": {
+    "g": 4.336808689942018e-19,
+    "w": 6.110563444128303e-16
+  },
+  "minimum_sampled_pore_fraction": 0.19999921378711927,
+  "maximum_relative_mechanical_work_defect": 1.6973440160800997e-13,
+  "maximum_relative_chemical_mass_defect": 7.721501338338811e-12,
+  "refined_memory_feasibility_verified": false,
+  "propagation_verified": false,
+  "item9_complete": false,
+  "item10_complete": false,
+  "terminal_combined_pending_flag": "Inherited receipt flag covers the still-outstanding refined gates; terminal stage and passed flag establish the small capillary scope.",
+  "bindings": {
+    "validation/evidence/reference-model/vi-true-gas-water-small-controls-r4-execution.json": "307ab22aed916ae91a79070734e61f792195e1d426e53981b72971caf5aa8a35",
+    "validation/evidence/reference-model/vi-true-gas-water-small-controls-r3-rebuilt-field-control.json": "9a88dc82ba4fe3972ddc2afa0e7854df48fb8f8badc355dd92d4a24686005a37",
+    "validation/evidence/reference-model/vi-true-rebuild-gas-water-n24-direct-r1.json": "722b100e2ab710b7108974970a34b2ec21f23f5cfe07cb9b0d53da9a923b48ff",
+    "validation/evidence/reference-model/vi-true-gas-water-n24-mpi2-r2.json": "05132ced3fd1487cc7e07ba2eb74cbbe88f235bf02e5fb6d716c9a1256194f44",
+    "validation/evidence/reference-model/vi-true-gas-water-small-controls-r4-MPI2-fields.json": "80412a28709826b8570a9ef76b10ceab61ad6c619cd5b9091b22c1733e97a541",
+    "validation/evidence/reference-model/vi-true-gas-water-small-controls-r4-MPI2-true-residuals.json": "5195ebbf1c171affb5cb25fb53fac8d4cb630847f1ec9f2c5005467727e2dcec",
+    "validation/evidence/reference-model/vi-true-gas-water-small-controls-r4-MPI2-transfer.json": "3ad9d862bfc06f240677ac8a180f8a15680854ff1f38966b4e0843ba5e6315f4",
+    "validation/evidence/reference-model/vi-true-gas-water-small-controls-r4-MPI2-domain.json": "7f722954057e9a378d75372de1e98c0118b09fea98599864908aa2cb6f6491a5",
+    "validation/evidence/reference-model/vi-true-gas-water-small-controls-r4-MPI2-mass.json": "dedd4f0db9471b084fdada4d2050ae65a87ab4167f3dbb3085ee5c5081c3f349",
+    "validation/evidence/reference-model/vi-true-gas-water-small-controls-r4-MPI2-mechanical.json": "df25fb94d6ac65d8f3fa921a667dcd0556a0a3f488581897d8334ead09513bb4",
+    "validation/evidence/reference-model/vi-true-gas-water-small-controls-r4-MPI2-essential-work.json": "4d91bdf08567fa6360fba03769622957aac39b400d8248fa6a7a759b78b39ba6",
+    "validation/evidence/reference-model/vi-true-gas-water-small-controls-r4-MPI2-fluid-work.json": "284ef1ed30cbeda90a08bb7b2aa2f670bcde516d3a3a7533641265f68c28e42a",
+    "validation/evidence/reference-model/vi-true-gas-water-n24-mpi1-r2.json": "bead96b86f1d23013500c161984de05d9686af3cddd874f58dfbc991b1175ed7",
+    "validation/evidence/reference-model/vi-true-gas-water-small-controls-r4-MPI1-fields.json": "bbeddc3d7fc5c5a6b9ef55b9d1b74ed7ff3575948df959d6ed225557122b0df8",
+    "validation/evidence/reference-model/vi-true-gas-water-small-controls-r4-MPI1-true-residuals.json": "21790de867a055d2ed4432d62f56863a1f69e70b18764918ebb482b3217c4965",
+    "moose_app/EQUATION_MAP.md": "2c39006cd532145502e18060427727de4429ffba6e34c01ba1d27e39880e3350",
+    "validation/theory_traceability.yml": "29eed985b9c4c970d2fdce4d0de09dbdf96fb3b3510c3a049d9a008d98c8d899",
+    "validation/verification-matrix.md": "d9803070aacffcf0fea3e298685f175741e68c1ee0d763f5cfe1bc1f4a865a4a",
+    "agent_workflows/vi-reduced-field-split.md": "cff51a3e77707f7d66f49b31cca0e8a2dddad78f51b9d16dddff145c9d3c244f",
+    ".archive/20261207-pre-capillary-vi-split-checkpoint/manifest.json": "f6214cea188981d0d3e3bff99cd85f5321be026e040259eaee4795575c9e6bfa",
+    ".agent-runtime/vi-field-split-cohort-r3/source-manifest-r1.json": "cb6e023764a5f50d7122123b77ef77d86634c1d6a1be3c3595d081454f8f9e2d",
+    "validation/reference_model/prepared_two_fluid_gauged_vi_schur_fracture.py": "188c2f0da913e0c786038aa872fc270995e10cb5535df650f59e92774983d041",
+    "validation/reference_model/replay_compliant_solver_input.py": "e93ef16b1a8434bccb6e577e746998ef9b15e4a92f55c887775547564f0e7815"
+  }
+}

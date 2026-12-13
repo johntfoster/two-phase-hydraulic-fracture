@@ -1,0 +1,22 @@
+{
+  "stage": "stopped_for_inspection",
+  "passed": false,
+  "started_unix": 1796758821.8991272,
+  "stages": [
+    {
+      "label": "full_forward",
+      "exit_code": 0,
+      "receipt": "validation/evidence/reference-model/KGD-startup-qualified-constant-full-toughness-r1.json"
+    }
+  ],
+  "prefix_case": "KGD-startup-fixed-dt1e-2-one-step-r1",
+  "full_case": "KGD-startup-qualified-constant-full-toughness-r1",
+  "full_KGD_agreement_verified": false,
+  "observed_unix": 1796760699.799703,
+  "source_temporal_comparison": "validation/evidence/reference-model/KGD-startup-time-ladder-comparison-r1.json",
+  "source_temporal_comparison_sha256": "91823f3632cf3e20527665c0a9a94d4d8c940bfc88ad46898c62a51d7537683a",
+  "startup_qualified_comparison_step": 0.01,
+  "propagation_time_accuracy_verified": false,
+  "error": "AssertionError()",
+  "traceback": "Traceback (most recent call last):\n  File \"/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/queue-KGD-startup-qualified-constant-forward-r1.py\", line 29, in <module>\n    run('full_forward',cmd,E/(full+'.json'))\n  File \"/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/queue-KGD-startup-qualified-constant-forward-r1.py\", line 13, in run\n    if 'exit_code' in r:assert r['exit_code']==0 and r['all_ranks_library_verified'] and r['library_unchanged']\nAssertionError\n"
+}

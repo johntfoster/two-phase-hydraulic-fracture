@@ -1,0 +1,525 @@
+{
+  "scope": "Check the sealed intact response along two admissible benchmark data paths.\n\nThe previous sqrt(eta) porosity / eta storage path has a valid bounded-pressure\npotential limit, but its B0^2/Sp remains nonzero. A path with B0 proportional\nto porosity also removes the undrained stiffness correction. Both use the same\nfinite mineral equation and share the qualified eta=0.01 calibration.\n",
+  "passed": true,
+  "checks": {
+    "previous_path_nonzero_undrained_correction_detected": true,
+    "revised_path_undrained_correction_vanishes": true,
+    "finite_stress_matches_linear_undrained_limit": true,
+    "revised_normalized_sealed_pressure_bounded": true,
+    "previous_normalized_sealed_pressure_unbounded": true,
+    "positive_pore_fractions": true
+  },
+  "precision_decimal_digits": 70,
+  "equations": {
+    "intact_storage": "Sp=(B0-varphi0)/Ks",
+    "linear_undrained_bulk": "Ku=K+B0^2/Sp",
+    "revised_path": "varphi0=c_phi sqrt(eta); B0=(B0_base/varphi0_base) varphi0; Ks=K/(1-B0); Sp=(B0-varphi0)/Ks",
+    "sealed_mineral_volume": "barJ=(J-varphi0)/phi_s0",
+    "sealed_pressure": "p=[(K/Ks)logJ-phi_s0 log(barJ)]/(Sp barJ)",
+    "mean_stress": "[K logJ+(K/Ks)p barJ]/J-p"
+  },
+  "base_calibration": {
+    "eta": 0.01,
+    "reference_porosity": 0.0010000000000000009,
+    "intact_B": 0.0010062500000000399,
+    "K_s": 0.6256295397243476,
+    "storage": 9.989937500062162e-06
+  },
+  "B_to_porosity_ratio": 1.006250000000039,
+  "previous_path_limiting_undrained_bulk": 0.7251007263552729,
+  "revised_limiting_undrained_bulk": 0.625,
+  "undrained_correction_orders": {
+    "bounded_pressure_potential": [
+      0.0036979628396018563,
+      0.001171617067914968,
+      0.00037072112489876897,
+      0.00011725468598504181,
+      3.7081426117832906e-05,
+      1.1726400458613672e-05
+    ],
+    "vanishing_undrained_correction": [
+      0.5002990125247728,
+      0.500094513234224,
+      0.5000298834288508,
+      0.5000094495420276,
+      0.5000029881647762,
+      0.5000009449363928
+    ]
+  },
+  "records": [
+    {
+      "path": "bounded_pressure_potential",
+      "eta": 0.01,
+      "reference_porosity": 0.0010000000000000009,
+      "intact_B": 0.0010062500000000397,
+      "K_s": 0.6256295397243476,
+      "storage": 9.989937500062162e-06,
+      "undrained_correction": 0.10135589561934491,
+      "responses": [
+        {
+          "log_volume_strain": -0.0003,
+          "pressure": 0.03023149342697961,
+          "pressure_over_eta": 3.0231493426979608,
+          "mean_Cauchy_stress": -0.0002179857694510753,
+          "measured_mean_stress_tangent": 0.7266192315035843,
+          "linear_undrained_bulk": 0.7263558956193449,
+          "minimum_pore_fraction": 0.0010003000450045012,
+          "mineral_residual": 0.0,
+          "fluid_volume_constraint_defect": 2.9890815709408484e-72
+        },
+        {
+          "log_volume_strain": 0.0003,
+          "pressure": -0.030204326449549825,
+          "pressure_over_eta": -3.0204326449549823,
+          "mean_Cauchy_stress": 0.00021782780204432223,
+          "measured_mean_stress_tangent": 0.7260926734810741,
+          "linear_undrained_bulk": 0.7263558956193449,
+          "minimum_pore_fraction": 0.0009997000449955013,
+          "mineral_residual": 0.0,
+          "fluid_volume_constraint_defect": 6.066597507885864e-72
+        }
+      ]
+    },
+    {
+      "path": "bounded_pressure_potential",
+      "eta": 0.001,
+      "reference_porosity": 0.0003162277660168382,
+      "intact_B": 0.0003168523350067349,
+      "K_s": 0.6251980954763935,
+      "storage": 9.989937500062162e-07,
+      "undrained_correction": 0.10049652682871686,
+      "responses": [
+        {
+          "log_volume_strain": -3e-05,
+          "pressure": 0.00951557270997692,
+          "pressure_over_eta": 9.515572709976919,
+          "mean_Cauchy_stress": -2.1765684214466852e-05,
+          "measured_mean_stress_tangent": 0.725522807148895,
+          "linear_undrained_bulk": 0.7254965268287169,
+          "minimum_pore_fraction": 0.0003162372529921226,
+          "mineral_residual": 0.0,
+          "fluid_volume_constraint_defect": 1.4459018841681323e-72
+        },
+        {
+          "log_volume_strain": 3e-05,
+          "pressure": -0.009514716638921646,
+          "pressure_over_eta": -9.514716638921644,
+          "mean_Cauchy_stress": 2.1764107429289907e-05,
+          "measured_mean_stress_tangent": 0.725470247642997,
+          "linear_undrained_bulk": 0.7254965268287169,
+          "minimum_pore_fraction": 0.0003162182793261588,
+          "mineral_residual": 0.0,
+          "fluid_volume_constraint_defect": 1.4459018841681323e-72
+        }
+      ]
+    },
+    {
+      "path": "bounded_pressure_potential",
+      "eta": 0.0001,
+      "reference_porosity": 0.00010000000000000009,
+      "intact_B": 0.00010006244335761041,
+      "K_s": 0.6250625452855326,
+      "storage": 9.989937500062163e-08,
+      "undrained_correction": 0.10022577789533407,
+      "responses": [
+        {
+          "log_volume_strain": -3e-06,
+          "pressure": 0.0030049104989012683,
+          "pressure_over_eta": 30.049104989012683,
+          "mean_Cauchy_stress": -2.17568521307388e-06,
+          "measured_mean_stress_tangent": 0.72522840435796,
+          "linear_undrained_bulk": 0.725225777895334,
+          "minimum_pore_fraction": 0.00010000030000045009,
+          "mineral_residual": 0.0,
+          "fluid_volume_constraint_defect": 3.9209587027097594e-72
+        },
+        {
+          "log_volume_strain": 3e-06,
+          "pressure": -0.003004883457749911,
+          "pressure_over_eta": -30.048834577499115,
+          "mean_Cauchy_stress": 2.17566945433213e-06,
+          "measured_mean_stress_tangent": 0.7252231514440433,
+          "linear_undrained_bulk": 0.725225777895334,
+          "minimum_pore_fraction": 9.999970000045009e-05,
+          "mineral_residual": 0.0,
+          "fluid_volume_constraint_defect": 5.134720376116953e-72
+        }
+      ]
+    },
+    {
+      "path": "bounded_pressure_potential",
+      "eta": 1e-05,
+      "reference_porosity": 3.162277660168382e-05,
+      "intact_B": 3.162902051011007e-05,
+      "K_s": 0.6250197687630854,
+      "storage": 9.989937500062163e-09,
+      "undrained_correction": 0.10014025997887759,
+      "responses": [
+        {
+          "log_volume_strain": -3e-07,
+          "pressure": 0.0009498268054977109,
+          "pressure_over_eta": 94.98268054977109,
+          "mean_Cauchy_stress": -2.175421567729974e-07,
+          "measured_mean_stress_tangent": 0.7251405225766581,
+          "linear_undrained_bulk": 0.7251402599788775,
+          "minimum_pore_fraction": 3.162278608851822e-05,
+          "mineral_residual": 0.0,
+          "fluid_volume_constraint_defect": 1.442585595442976e-73
+        },
+        {
+          "log_volume_strain": 3e-07,
+          "pressure": -0.0009498259506831908,
+          "pressure_over_eta": -94.98259506831907,
+          "mean_Cauchy_stress": 2.1754199921436313e-07,
+          "measured_mean_stress_tangent": 0.7251399973812104,
+          "linear_undrained_bulk": 0.7251402599788775,
+          "minimum_pore_fraction": 3.162276711485226e-05,
+          "mineral_residual": 0.0,
+          "fluid_volume_constraint_defect": 1.442585595442976e-73
+        }
+      ]
+    },
+    {
+      "path": "bounded_pressure_potential",
+      "eta": 1e-06,
+      "reference_porosity": 1.000000000000001e-05,
+      "intact_B": 1.0000624377337926e-05,
+      "K_s": 0.6250062504527443,
+      "storage": 9.989937500062163e-10,
+      "undrained_correction": 0.10011322687052171,
+      "responses": [
+        {
+          "log_volume_strain": -3e-08,
+          "pressure": 0.0003003209427676281,
+          "pressure_over_eta": 300.3209427676281,
+          "mean_Cauchy_stress": -2.1753397593863343e-08,
+          "measured_mean_stress_tangent": 0.7251132531287781,
+          "linear_undrained_bulk": 0.7251132268705217,
+          "minimum_pore_fraction": 1.0000000300000012e-05,
+          "mineral_residual": 0.0,
+          "fluid_volume_constraint_defect": 1.2976361424142709e-72
+        },
+        {
+          "log_volume_strain": 3e-08,
+          "pressure": -0.0003003209157390367,
+          "pressure_over_eta": -300.3209157390367,
+          "mean_Cauchy_stress": 2.1753396018367996e-08,
+          "measured_mean_stress_tangent": 0.7251132006122665,
+          "linear_undrained_bulk": 0.7251132268705217,
+          "minimum_pore_fraction": 9.999999700000013e-06,
+          "mineral_residual": 0.0,
+          "fluid_volume_constraint_defect": 1.2976361424142709e-72
+        }
+      ]
+    },
+    {
+      "path": "bounded_pressure_potential",
+      "eta": 1e-07,
+      "reference_porosity": 3.162277660168382e-06,
+      "intact_B": 3.1623400974752057e-06,
+      "K_s": 0.6250019764688112,
+      "storage": 9.989937500062162e-11,
+      "undrained_correction": 0.10010467925387186,
+      "responses": [
+        {
+          "log_volume_strain": -3e-09,
+          "pressure": 9.496576264924609e-05,
+          "pressure_over_eta": 949.657626492461,
+          "mean_Cauchy_stress": -2.1753140456389484e-09,
+          "measured_mean_stress_tangent": 0.7251046818796495,
+          "linear_undrained_bulk": 0.7251046792538719,
+          "minimum_pore_fraction": 3.162277669655215e-06,
+          "mineral_residual": 0.0,
+          "fluid_volume_constraint_defect": 2.7022571408890517e-72
+        },
+        {
+          "log_volume_strain": 3e-09,
+          "pressure": -9.496576179455716e-05,
+          "pressure_over_eta": -949.6576179455716,
+          "mean_Cauchy_stress": 2.1753140298842828e-09,
+          "measured_mean_stress_tangent": 0.7251046766280942,
+          "linear_undrained_bulk": 0.7251046792538719,
+          "minimum_pore_fraction": 3.162277650681549e-06,
+          "mineral_residual": 0.0,
+          "fluid_volume_constraint_defect": 6.353421937937661e-72
+        }
+      ]
+    },
+    {
+      "path": "bounded_pressure_potential",
+      "eta": 1e-08,
+      "reference_porosity": 1.0000000000000008e-06,
+      "intact_B": 1.0000062437171822e-06,
+      "K_s": 0.6250006250045274,
+      "storage": 9.989937500062162e-12,
+      "undrained_correction": 0.10010197636042525,
+      "responses": [
+        {
+          "log_volume_strain": -3e-10,
+          "pressure": 3.0030405420283017e-05,
+          "pressure_over_eta": 3003.040542028302,
+          "mean_Cauchy_stress": -2.1753059298690045e-10,
+          "measured_mean_stress_tangent": 0.7251019766230015,
+          "linear_undrained_bulk": 0.7251019763604253,
+          "minimum_pore_fraction": 1.0000000003000008e-06,
+          "mineral_residual": 0.0,
+          "fluid_volume_constraint_defect": 2.5869470183414307e-72
+        },
+        {
+          "log_volume_strain": 3e-10,
+          "pressure": -3.0030405393255683e-05,
+          "pressure_over_eta": -3003.0405393255683,
+          "mean_Cauchy_stress": 2.175305928293547e-10,
+          "measured_mean_stress_tangent": 0.725101976097849,
+          "linear_undrained_bulk": 0.7251019763604253,
+          "minimum_pore_fraction": 9.999999997000008e-07,
+          "mineral_residual": 0.0,
+          "fluid_volume_constraint_defect": 2.5869470183414307e-72
+        }
+      ]
+    },
+    {
+      "path": "vanishing_undrained_correction",
+      "eta": 0.01,
+      "reference_porosity": 0.0010000000000000009,
+      "intact_B": 0.0010062500000000397,
+      "K_s": 0.6256295397243476,
+      "storage": 9.989937500062162e-06,
+      "undrained_correction": 0.10135589561934491,
+      "responses": [
+        {
+          "log_volume_strain": -0.0003,
+          "pressure": 0.03023149342697961,
+          "pressure_over_eta": 3.0231493426979608,
+          "mean_Cauchy_stress": -0.0002179857694510753,
+          "measured_mean_stress_tangent": 0.7266192315035843,
+          "linear_undrained_bulk": 0.7263558956193449,
+          "minimum_pore_fraction": 0.0010003000450045012,
+          "mineral_residual": 0.0,
+          "fluid_volume_constraint_defect": 2.9890815709408484e-72
+        },
+        {
+          "log_volume_strain": 0.0003,
+          "pressure": -0.030204326449549825,
+          "pressure_over_eta": -3.0204326449549823,
+          "mean_Cauchy_stress": 0.00021782780204432223,
+          "measured_mean_stress_tangent": 0.7260926734810741,
+          "linear_undrained_bulk": 0.7263558956193449,
+          "minimum_pore_fraction": 0.0009997000449955013,
+          "mineral_residual": 0.0,
+          "fluid_volume_constraint_defect": 6.066597507885864e-72
+        }
+      ]
+    },
+    {
+      "path": "vanishing_undrained_correction",
+      "eta": 0.001,
+      "reference_porosity": 0.0003162277660168382,
+      "intact_B": 0.00031820418955445573,
+      "K_s": 0.6251989409223064,
+      "storage": 3.1612714101880506e-06,
+      "undrained_correction": 0.0320294884911463,
+      "responses": [
+        {
+          "log_volume_strain": -3e-05,
+          "pressure": 0.0030198465363442564,
+          "pressure_over_eta": 3.0198465363442564,
+          "mean_Cauchy_stress": -1.971151897726665e-05,
+          "measured_mean_stress_tangent": 0.6570506325755551,
+          "linear_undrained_bulk": 0.6570294884911463,
+          "minimum_pore_fraction": 0.0003162372529921226,
+          "mineral_residual": 0.0,
+          "fluid_volume_constraint_defect": 1.4459018841681323e-72
+        },
+        {
+          "log_volume_strain": 3e-05,
+          "pressure": -0.0030195752392519113,
+          "pressure_over_eta": -3.0195752392519113,
+          "mean_Cauchy_stress": 1.9710250354522628e-05,
+          "measured_mean_stress_tangent": 0.6570083451507542,
+          "linear_undrained_bulk": 0.6570294884911463,
+          "minimum_pore_fraction": 0.0003162182793261588,
+          "mineral_residual": 0.0,
+          "fluid_volume_constraint_defect": 1.4459018841681323e-72
+        }
+      ]
+    },
+    {
+      "path": "vanishing_undrained_correction",
+      "eta": 0.0001,
+      "reference_porosity": 0.00010000000000000009,
+      "intact_B": 0.00010062500000000398,
+      "K_s": 0.625062896954006,
+      "storage": 9.99899375006222e-07,
+      "undrained_correction": 0.010126409594903282,
+      "responses": [
+        {
+          "log_volume_strain": -3e-06,
+          "pressure": 0.000301906735127091,
+          "pressure_over_eta": 3.01906735127091,
+          "mean_Cauchy_stress": -1.905385080802702e-06,
+          "measured_mean_stress_tangent": 0.6351283602675674,
+          "linear_undrained_bulk": 0.6351264095949033,
+          "minimum_pore_fraction": 0.00010000030000045009,
+          "mineral_residual": 0.0,
+          "fluid_volume_constraint_defect": 3.9209587027097594e-72
+        },
+        {
+          "log_volume_strain": 3e-06,
+          "pressure": -0.00030190402333306457,
+          "pressure_over_eta": -3.019040233330646,
+          "mean_Cauchy_stress": 1.9053733767853139e-06,
+          "measured_mean_stress_tangent": 0.6351244589284379,
+          "linear_undrained_bulk": 0.6351264095949033,
+          "minimum_pore_fraction": 9.999970000045009e-05,
+          "mineral_residual": 0.0,
+          "fluid_volume_constraint_defect": 5.134720376116953e-72
+        }
+      ]
+    },
+    {
+      "path": "vanishing_undrained_correction",
+      "eta": 1e-05,
+      "reference_porosity": 3.162277660168382e-05,
+      "intact_B": 3.1820418955445575e-05,
+      "K_s": 0.6250198883947042,
+      "storage": 3.162177035188056e-07,
+      "undrained_correction": 0.0032020315473572586,
+      "responses": [
+        {
+          "log_volume_strain": -3e-07,
+          "pressure": 3.018847416639081e-05,
+          "pressure_over_eta": 3.0188474166390806,
+          "mean_Cauchy_stress": -1.8846066643200164e-07,
+          "measured_mean_stress_tangent": 0.6282022214400055,
+          "linear_undrained_bulk": 0.6282020315473572,
+          "minimum_pore_fraction": 3.162278608851822e-05,
+          "mineral_residual": 0.0,
+          "fluid_volume_constraint_defect": 1.442585595442976e-73
+        },
+        {
+          "log_volume_strain": 3e-07,
+          "pressure": -3.0188447052170622e-05,
+          "pressure_over_eta": -3.018844705217062,
+          "mean_Cauchy_stress": 1.8846055249643013e-07,
+          "measured_mean_stress_tangent": 0.6282018416547671,
+          "linear_undrained_bulk": 0.6282020315473572,
+          "minimum_pore_fraction": 3.162276711485226e-05,
+          "mineral_residual": 0.0,
+          "fluid_volume_constraint_defect": 1.442585595442976e-73
+        }
+      ]
+    },
+    {
+      "path": "vanishing_undrained_correction",
+      "eta": 1e-06,
+      "reference_porosity": 1.000000000000001e-05,
+      "intact_B": 1.0062500000000397e-05,
+      "K_s": 0.6250062891257844,
+      "storage": 9.999899375062225e-08,
+      "undrained_correction": 0.0010125492512706204,
+      "responses": [
+        {
+          "log_volume_strain": -3e-08,
+          "pressure": 3.0187805120240962e-06,
+          "pressure_over_eta": 3.018780512024096,
+          "mean_Cauchy_stress": -1.8780377042307887e-08,
+          "measured_mean_stress_tangent": 0.6260125680769295,
+          "linear_undrained_bulk": 0.6260125492512706,
+          "minimum_pore_fraction": 1.0000000300000012e-05,
+          "mineral_residual": 0.0,
+          "fluid_volume_constraint_defect": 1.2976361424142709e-72
+        },
+        {
+          "log_volume_strain": 3e-08,
+          "pressure": -3.0187802408936563e-06,
+          "pressure_over_eta": -3.0187802408936566,
+          "mean_Cauchy_stress": 1.878037591276837e-08,
+          "measured_mean_stress_tangent": 0.6260125304256122,
+          "linear_undrained_bulk": 0.6260125492512706,
+          "minimum_pore_fraction": 9.999999700000013e-06,
+          "mineral_residual": 0.0,
+          "fluid_volume_constraint_defect": 1.2976361424142709e-72
+        }
+      ]
+    },
+    {
+      "path": "vanishing_undrained_correction",
+      "eta": 1e-07,
+      "reference_porosity": 3.162277660168382e-06,
+      "intact_B": 3.1820418955445573e-06,
+      "K_s": 0.6250019887825131,
+      "storage": 3.162267597688057e-08,
+      "undrained_correction": 0.00032019398460786505,
+      "responses": [
+        {
+          "log_volume_strain": -3e-09,
+          "pressure": 3.018759619357209e-07,
+          "pressure_over_eta": 3.0187596193572093,
+          "mean_Cauchy_stress": -1.8759605875860013e-09,
+          "measured_mean_stress_tangent": 0.6253201958620004,
+          "linear_undrained_bulk": 0.6253201939846079,
+          "minimum_pore_fraction": 3.162277669655215e-06,
+          "mineral_residual": 0.0,
+          "fluid_volume_constraint_defect": 2.7022571408890517e-72
+        },
+        {
+          "log_volume_strain": 3e-09,
+          "pressure": -3.0187595922445373e-07,
+          "pressure_over_eta": -3.018759592244537,
+          "mean_Cauchy_stress": 1.875960576321646e-09,
+          "measured_mean_stress_tangent": 0.6253201921072153,
+          "linear_undrained_bulk": 0.6253201939846079,
+          "minimum_pore_fraction": 3.162277650681549e-06,
+          "mineral_residual": 0.0,
+          "fluid_volume_constraint_defect": 6.353421937937661e-72
+        }
+      ]
+    },
+    {
+      "path": "vanishing_undrained_correction",
+      "eta": 1e-08,
+      "reference_porosity": 1.0000000000000008e-06,
+      "intact_B": 1.0062500000000397e-06,
+      "K_s": 0.6250006289068828,
+      "storage": 9.999989937562226e-09,
+      "undrained_correction": 0.00010125400813622363,
+      "responses": [
+        {
+          "log_volume_strain": -3e-10,
+          "pressure": 3.0187530389572066e-08,
+          "pressure_over_eta": 3.0187530389572066,
+          "mean_Cauchy_stress": -1.8753037625871357e-10,
+          "measured_mean_stress_tangent": 0.6251012541957118,
+          "linear_undrained_bulk": 0.6251012540081362,
+          "minimum_pore_fraction": 1.0000000003000008e-06,
+          "mineral_residual": 0.0,
+          "fluid_volume_constraint_defect": 2.5869470183414307e-72
+        },
+        {
+          "log_volume_strain": 3e-10,
+          "pressure": -3.0187530362459514e-08,
+          "pressure_over_eta": -3.0187530362459514,
+          "mean_Cauchy_stress": 1.8753037614616817e-10,
+          "measured_mean_stress_tangent": 0.6251012538205606,
+          "linear_undrained_bulk": 0.6251012540081362,
+          "minimum_pore_fraction": 9.999999997000008e-07,
+          "mineral_residual": 0.0,
+          "fluid_volume_constraint_defect": 2.5869470183414307e-72
+        }
+      ]
+    }
+  ],
+  "existing_bounded_pressure_potential_evidence_invalidated": false,
+  "existing_main_KGD_calibration_changed": false,
+  "constitutive_model_changed": false,
+  "compiled_path_and_coupled_convergence_verified": false,
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/check_joint_undrained_limit.py": "bda6a83f93bf0830847ef216c66294f6e42aac0d84183eb037f27895381cec6d",
+    "validation/evidence/reference-model/KGD-preserved-porosity-pressure-rows-short-r1.json": "c379b8b887918623437957f5e7b87465fa9f804f72a36a4791ad3a43b309b018",
+    "sections/coupled_theory.tex": "6b459e30d0aa23b8761c6bdf97599e170c4b103664e93089385843b5397ae785",
+    "sections/wl_hydraulic_scaling.tex": "3be185d8116ed983fefa0c88f7e6345dd7377a2516fe33cb7ca3e512adf9c9c1",
+    "agent_workflows/joint-impermeable-benchmark-limit.md": "4e354de907d9172b56740dd3c97e7e1f871a2c74126c1cbbf5c755f3a2f913a2",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/damaged-grain-compliance-cohort-r1/moose_app/src/materials/ADReferenceDamageEnergy.C": "a9f56d4e952264398c3ee19aac789422b365a72501b899a9cbbef323c0c9a581"
+  }
+}

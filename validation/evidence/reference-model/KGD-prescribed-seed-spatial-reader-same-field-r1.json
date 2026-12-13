@@ -1,0 +1,241 @@
+{
+  "scope": "Compare audited KGD meshes at explicitly matched saved physical times.\n\nKeep different adaptive histories intact. Select actual saved states without\ninterpolation, compare independently prepared initial fields separately, and\nintegrate total EG pressure and Q2 fields on the common core partition.\nThis diagnostic does not establish temporal or whole-domain mesh convergence.\n",
+  "diagnostic_completed": true,
+  "same_field_control": true,
+  "coarse_case": "KGD-constraint-profile-range-mpi4-t0p15002-r1",
+  "fine_case": "KGD-constraint-profile-range-mpi4-t0p15002-r1",
+  "matched_physical_parameters": [
+    "regime",
+    "G",
+    "K",
+    "K_s",
+    "Gc",
+    "ell_s",
+    "reference_solid_fraction",
+    "water_bulk",
+    "beta_s",
+    "viscosity",
+    "permeability",
+    "Q_full_per_unit_height",
+    "opening_scale",
+    "darcy_exponent",
+    "cutoff_stretch",
+    "Eprime",
+    "nu",
+    "ell0",
+    "time_scale",
+    "radius",
+    "modes",
+    "exterior_G",
+    "exterior_K",
+    "initial_half_length",
+    "nl_abs_tol",
+    "nl_rel_tol",
+    "residual_row_scaling",
+    "pressure_row_scaling_factor",
+    "apparent_viscosity_geometry",
+    "flow_specialization",
+    "core_half_width",
+    "core_height"
+  ],
+  "spacings": [
+    0.5,
+    0.5
+  ],
+  "integration_domain": {
+    "reference_x": [
+      0,
+      120.0
+    ],
+    "reference_y": [
+      0,
+      4.0
+    ],
+    "area": 480.0
+  },
+  "integration": "Three-point tensor Gaussian quadrature on every cell of the union of actual core edge grids; edge coordinates rounded to12decimal places",
+  "independently_prepared_initial_states": false,
+  "compared_equation_sections": [
+    "Kernels",
+    "DGKernels",
+    "ScalarKernels",
+    "BCs",
+    "Bounds",
+    "Materials",
+    "Variables"
+  ],
+  "prescribed_seed_bound_equivalence": {
+    "explicit_prescribed_seed_lower_bound": [
+      false,
+      false
+    ],
+    "only_normalization": "Exact ConstantBounds lower d=1 on prescribed starter; original old-value lower and unit upper retained",
+    "exact_seed_and_all_physical_audits_required": true
+  },
+  "saved_states_selected_without_interpolation": true,
+  "initial_state_included_separately": true,
+  "matching_stage_kind": "physical time; not equal crack length",
+  "temporal_accuracy_verified": false,
+  "solution_transferred_between_meshes": false,
+  "records": [
+    {
+      "requested_normalized_time": 0.0,
+      "indices": [
+        0,
+        0
+      ],
+      "actual_normalized_times": [
+        0.0,
+        0.0
+      ],
+      "absolute_time_difference": 0.0,
+      "normalized_time_matching_tolerance": 1e-12,
+      "metrics": {
+        "displacement": {
+          "absolute_reference_core_L2_difference": 0.0,
+          "fine_reference_core_L2_norm": 9.57899819451529e-10,
+          "relative_L2_difference": 0.0,
+          "maximum_sampled_absolute_difference": 0.0
+        },
+        "displacement_increment": {
+          "absolute_reference_core_L2_difference": 0.0,
+          "fine_reference_core_L2_norm": 0.0,
+          "relative_L2_difference": null,
+          "maximum_sampled_absolute_difference": 0.0
+        },
+        "pressure": {
+          "absolute_reference_core_L2_difference": 0.0,
+          "fine_reference_core_L2_norm": 0.0,
+          "relative_L2_difference": null,
+          "maximum_sampled_absolute_difference": 0.0
+        },
+        "relative_volume_flux": {
+          "absolute_reference_core_L2_difference": 0.0,
+          "fine_reference_core_L2_norm": 0.0,
+          "relative_L2_difference": null,
+          "maximum_sampled_absolute_difference": 0.0
+        },
+        "damage": {
+          "absolute_reference_core_L2_difference": 0.0,
+          "fine_reference_core_L2_norm": 2.246573599265119,
+          "relative_L2_difference": 0.0,
+          "maximum_sampled_absolute_difference": 0.0
+        }
+      }
+    },
+    {
+      "requested_normalized_time": 0.05002,
+      "indices": [
+        11,
+        11
+      ],
+      "actual_normalized_times": [
+        0.05002,
+        0.05002
+      ],
+      "absolute_time_difference": 0.0,
+      "normalized_time_matching_tolerance": 1e-12,
+      "metrics": {
+        "displacement": {
+          "absolute_reference_core_L2_difference": 0.0,
+          "fine_reference_core_L2_norm": 9.862890284534663e-05,
+          "relative_L2_difference": 0.0,
+          "maximum_sampled_absolute_difference": 0.0
+        },
+        "displacement_increment": {
+          "absolute_reference_core_L2_difference": 0.0,
+          "fine_reference_core_L2_norm": 9.862800254487179e-05,
+          "relative_L2_difference": 0.0,
+          "maximum_sampled_absolute_difference": 0.0
+        },
+        "pressure": {
+          "absolute_reference_core_L2_difference": 0.0,
+          "fine_reference_core_L2_norm": 5.738274778583133e-05,
+          "relative_L2_difference": 0.0,
+          "maximum_sampled_absolute_difference": 0.0
+        },
+        "relative_volume_flux": {
+          "absolute_reference_core_L2_difference": 0.0,
+          "fine_reference_core_L2_norm": 5.1543305855336936e-09,
+          "relative_L2_difference": 0.0,
+          "maximum_sampled_absolute_difference": 0.0
+        },
+        "damage": {
+          "absolute_reference_core_L2_difference": 0.0,
+          "fine_reference_core_L2_norm": 2.763269053416692,
+          "relative_L2_difference": 0.0,
+          "maximum_sampled_absolute_difference": 0.0
+        }
+      }
+    },
+    {
+      "requested_normalized_time": 0.15002,
+      "indices": [
+        16,
+        16
+      ],
+      "actual_normalized_times": [
+        0.15002,
+        0.15002
+      ],
+      "absolute_time_difference": 0.0,
+      "normalized_time_matching_tolerance": 1e-12,
+      "metrics": {
+        "displacement": {
+          "absolute_reference_core_L2_difference": 0.0,
+          "fine_reference_core_L2_norm": 0.00021789759682124088,
+          "relative_L2_difference": 0.0,
+          "maximum_sampled_absolute_difference": 0.0
+        },
+        "displacement_increment": {
+          "absolute_reference_core_L2_difference": 0.0,
+          "fine_reference_core_L2_norm": 0.0002178968075721087,
+          "relative_L2_difference": 0.0,
+          "maximum_sampled_absolute_difference": 0.0
+        },
+        "pressure": {
+          "absolute_reference_core_L2_difference": 0.0,
+          "fine_reference_core_L2_norm": 3.952579850538346e-05,
+          "relative_L2_difference": 0.0,
+          "maximum_sampled_absolute_difference": 0.0
+        },
+        "relative_volume_flux": {
+          "absolute_reference_core_L2_difference": 0.0,
+          "fine_reference_core_L2_norm": 7.508824692794765e-09,
+          "relative_L2_difference": 0.0,
+          "maximum_sampled_absolute_difference": 0.0
+        },
+        "damage": {
+          "absolute_reference_core_L2_difference": 0.0,
+          "fine_reference_core_L2_norm": 4.0421993094894235,
+          "relative_L2_difference": 0.0,
+          "maximum_sampled_absolute_difference": 0.0
+        }
+      }
+    }
+  ],
+  "whole_domain_spatial_convergence_verified": false,
+  "full_KGD_agreement_verified": false,
+  "physical_opening_resolution_verified": false,
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/compare_kgd_spatial_stages_r2.py": "faafbdceccec24b4f28452578aaac8fb21de747051e0754c1e0ee08279b8f133",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/common_core_quadrature.py": "24ba339e4dd26546de5feb7897648227ee22ddc4ce58d4df43b736fdf8de5748",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/rectangular_core_lookup.py": "73afa79a68e4753c1ac3704dd57df696ee717b8457ab66bb760f9d7e45fe656c",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/circular_kgd_fields.py": "119d62f335eec0be4f7ab3dd709559cb5eb7ee26a0bdd961b80c51c824cad520",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/compare_joint_startup_scales.py": "0acf5866817061d553b07de663337fa4733fb140a0e8f2f8afb6ba98fd9e33c2",
+    "validation/evidence/reference-model/KGD-constraint-profile-range-mpi4-t0p15002-r1-original-audits-r2-common-damage.json": "3940b3c98c1167e880c6a5ca798b9bd99f59999aee83ee732b72ad6793954c13",
+    "validation/evidence/reference-model/KGD-constraint-profile-range-mpi4-t0p15002-r1-original-audits-r2-damage-history.json": "48eb9eb8d1d71dd82b1b9b38cafaf15257eef0e11e62f8adad3b9a323b7c13e5",
+    "validation/evidence/reference-model/KGD-constraint-profile-range-mpi4-t0p15002-r1-original-audits-r2-mass.json": "ad7b4019312cb61ea6b6bd35781068df650b9aec07732847550bf779c70d707e",
+    "validation/evidence/reference-model/KGD-constraint-profile-range-mpi4-t0p15002-r1-original-audits-r2-admissibility.json": "d9622261877a117223542543b23246a6141cd7d9fa85ad582cc925fee28a90ff",
+    "validation/evidence/reference-model/KGD-constraint-profile-range-mpi4-t0p15002-r1-constraint-work-history-r1.json": "4b01f5551295cbf6952467e7c6094af3c1545f410d10e4e5a22f0a62c241e586",
+    "validation/evidence/reference-model/KGD-constraint-profile-range-mpi4-t0p15002-r1-original-audits-r2-matrix-storage.json": "8511de3814a96d5a7a85e16c515eba67a4694a1b8c838f78a1a1c38f58aafe24",
+    "validation/evidence/reference-model/KGD-constraint-profile-range-mpi4-t0p15002-r1-constraint-audits-r1-execution.json": "12d5ae15759dd38b4117b4203ed9c212535a4990db7eb99577a39ec02ff3277a",
+    "validation/evidence/reference-model/KGD-constraint-profile-range-mpi4-t0p15002-r1.json": "ec5032e55ab0b2aebfd2189ab68b07676c3d98f0c7677802061c58baa4e1d8c8",
+    "build/reference-model/wilson-landis/KGD-constraint-profile-range-mpi4-t0p15002-r1.e": "97b838c9b8a1220fb4e86d1b0e510f793296e5ca57947621b8db2719b85a5613",
+    "validation/evidence/reference-model/KGD-coarse-growth-retained-initial-transfer-r1.json": "fd51ecfde30c6385d653c530c0e3f215ec409b4a3246ae9b7abe84b0370b14aa",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/kgd_prescribed_seed_equivalence.py": "328e5e9cd92b6b5f1af20635e840828c030aadff8915caee39c1b96600745bc7",
+    ".agent-runtime/reference-model/wilson-landis/KGD-constraint-profile-range-mpi4-t0p15002-r1/flow.i": "7bc0ecac9c2b3405b9c543b84d9299997fb847be48641347a25f39e388ea0c50",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/kgd_saved_stage_selection.py": "ceb8401ccac97fa335b5d3bd75a3589e2796f5160f6f038d872cf859b6af29d0",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/transverse_mesh.py": "d440872463d02f556df91c0045d0a16d53552f768c5dbd7f19a0a9271114bc85"
+  }
+}

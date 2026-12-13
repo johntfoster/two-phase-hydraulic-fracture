@@ -1,0 +1,708 @@
+{
+  "created_at": "2026-12-04T18:08:01.886319+00:00",
+  "previous_goal_turn_classification": "progress: active-damage equivalent-solid reduction verified",
+  "current_goal_turn_classification": "progress",
+  "scope": "MOOSE managed active-property evaluation skips only unused drained elasticity; full stateful initialization, equations, model parameters, requested values and derivatives preserved. No existing live study relinked. Targeted verification, not final source-figure acceptance.",
+  "library_sha256": "e1f8610c7c62ba565a6dcfdc9d613d666e52389e140c59ea8917c980d3d15fda",
+  "frozen_cohort": ".agent-runtime/active-property-cohort",
+  "cohort_files": 86,
+  "material_cases": 15,
+  "volume_jacobian_max": 6.35585e-08,
+  "coupled_box_jacobian_max": 5.76121e-08,
+  "history_control": [
+    {
+      "case": "old",
+      "stored_energy_changes": [
+        0.0,
+        0.0
+      ],
+      "maximum_stored_energy_change": 0.0,
+      "energy_rates": [
+        0.0
+      ],
+      "library_sha256": "9e02c91a7ef6b58d54ad990141b363f37bd6f8049a18937ad7f1ce1b39a4e8a1",
+      "maximum_energy_rate": 0.0
+    },
+    {
+      "case": "prototype",
+      "stored_energy_changes": [
+        0.01660397918655,
+        0.0
+      ],
+      "maximum_stored_energy_change": 0.01660397918655,
+      "energy_rates": [
+        0.0
+      ],
+      "library_sha256": "55acf28306ed19d7c72805761e2bb1ed8d791b8afa6abe2265f5924f8345cc45",
+      "maximum_energy_rate": 0.0
+    },
+    {
+      "case": "new",
+      "stored_energy_changes": [
+        0.0,
+        0.0
+      ],
+      "maximum_stored_energy_change": 0.0,
+      "energy_rates": [
+        0.0
+      ],
+      "library_sha256": "e1f8610c7c62ba565a6dcfdc9d613d666e52389e140c59ea8917c980d3d15fda",
+      "maximum_energy_rate": 0.0
+    }
+  ],
+  "prescribed_consumer_comparisons": [
+    {
+      "consumer": "none",
+      "maximum_field_difference": 0.0,
+      "maximum_global_difference": 0.0,
+      "new_over_old_child_cpu": 1.0020442849809446,
+      "new_over_old_wall": 1.1936541844113344
+    },
+    {
+      "consumer": "energy",
+      "maximum_field_difference": 0.0,
+      "maximum_global_difference": 0.0,
+      "new_over_old_child_cpu": 0.8910478257356257,
+      "new_over_old_wall": 1.0753991731157289
+    },
+    {
+      "consumer": "damage",
+      "maximum_field_difference": 0.0,
+      "maximum_global_difference": 0.0,
+      "new_over_old_child_cpu": 0.9433583904022629,
+      "new_over_old_wall": 0.927164634042272
+    },
+    {
+      "consumer": "component",
+      "maximum_field_difference": 0.0,
+      "maximum_global_difference": 0.0,
+      "new_over_old_child_cpu": 0.9835336494723086,
+      "new_over_old_wall": 0.9135444789879605
+    },
+    {
+      "consumer": "tensor",
+      "maximum_field_difference": 0.0,
+      "maximum_global_difference": 0.0,
+      "new_over_old_child_cpu": 0.9612893756233016,
+      "new_over_old_wall": 0.9354835397013161
+    },
+    {
+      "consumer": "full_flow",
+      "maximum_field_difference": 0.0,
+      "maximum_global_difference": 0.0,
+      "new_over_old_child_cpu": 0.9399901984996286,
+      "new_over_old_wall": 0.9729602708692613
+    }
+  ],
+  "growing_gas_water_maximum_saved_field_difference": 0.0,
+  "core16": {
+    "cells": 16,
+    "steps": 82,
+    "saturation_bounds": [
+      0.02919172587951159,
+      0.9101933721276148
+    ],
+    "saturation_L1_at_half_time": 0.053763617732385034,
+    "cell_average_saturation_error_at_half_time": 0.05100886492277333,
+    "pressure_max_error_at_half_time": 0.022086791271305584,
+    "breakthrough": 0.699331655621164,
+    "breakthrough_error": 0.019976419784392685,
+    "phase_mass_defects": {
+      "gas": {
+        "global": 1.7763568394002505e-15,
+        "elemental_rate": 2.743263949334107e-12
+      },
+      "water": {
+        "global": 2.0816681711721685e-15,
+        "elemental_rate": 4.0886599661504874e-12
+      }
+    },
+    "coefficient_reconstruction_errors": {
+      "prepared_viscosity": 1.7197834620366518e-15,
+      "complete_entropy_residual": 1.2434497875801753e-13,
+      "linear_cap": 2.220446049250313e-16,
+      "transport_speed": 1.7763568394002505e-15
+    },
+    "input_sha256": "1f8ea2f04270ab448d408baadf46755d366734af2a666832066231865d4ef370"
+  },
+  "performance_scope": "One old/new oblique prescribed-channel pair on a loaded host; no general speedup claim",
+  "performance_new_over_old_child_cpu": 0.9399901984996286,
+  "performance_new_over_old_wall": 0.9729602708692613,
+  "external_framework_libraries_unchanged": {
+    ".agent-runtime/moose/framework/libmoose-opt.so.0": "021cd9c02b78c489bd2611bad14e52dad09bbd034c458fd6be73d8f89500f11a",
+    ".agent-runtime/moose/modules/module_loader/lib/libmodule_loader_with-opt.so.0": "610ae4835d653b4e44cda761cd98b53952bdbdb8098cc69c0d96b0251b19d77d"
+  },
+  "original_scalar_gas_n32_completed": {
+    "scope": "Original full320-step scalar audit completed independently and agrees with batched audit; no spatial/time convergence or propagation claim",
+    "case": "finite-well-gas-water-n32-dt0p01-mpi4-t3p2",
+    "differences": {
+      "independent_constitutive_mass_defect": 6.38378239159465e-16,
+      "maximum_numerical_pressure_work": 8.205631676526035e-22,
+      "time_integrated_numerical_pressure_work": 1.5881867761018131e-22,
+      "global_phase_mass_defects": {
+        "g": 0.0,
+        "w": 0.0
+      },
+      "maximum_element_phase_mass_rate_defects": {
+        "g": 0.0,
+        "w": 0.0
+      }
+    },
+    "original_handles_absent": {
+      "3443277": true,
+      "2771886": true,
+      "2141831": true
+    },
+    "historical_schema_limitation": "Original scalar receipt binds driver, input and library, but has no execution-receipt or Exodus hash field. This comparison binds both receipts and the unchanged batched-bound current fields; it does not rewrite the original receipt or invent historical metadata.",
+    "bindings": {
+      "validation/evidence/reference-model/finite-well-gas-water-n32-dt0p01-mpi4-t3p2-mass.json": "bca9ddeb7a0ee88806a9d4716ff370777fab054739cde5abab78fefde9eb8f34",
+      "validation/evidence/reference-model/finite-well-gas-water-n32-dt0p01-mpi4-t3p2-batched-mass.json": "2fd7bff7acf2455563ada0bcbc0b68a62c0abe10d3a16e44035f9561f0dde6f2",
+      "validation/evidence/reference-model/finite-well-gas-water-n32-dt0p01-mpi4-t3p2.json": "03d91344a90ee830b4a47f981b93cb19d8cfba20f210d6af6b0a5eee88375413",
+      "build/reference-model/finite-well-gas-water-n32-dt0p01-mpi4-t3p2.e": "ebbd4c6fca49f976a9490c77f1c9b5390e2a506c188abc09a2ea9a15aac1461b",
+      ".agent-runtime/finite-well-cohort/validation/reference_model/verify_finite_well_transport.py": "c3328f60ce04411822b0e705a40a956aed52c45194f84cb2c8247ffdcfe61ed2"
+    }
+  },
+  "bindings": {
+    "validation/evidence/reference-model/active-property-material-suite-r2.json": "015b4d5c19622b245aaa7f5c06b4d122375eb490c9ef68e36940f115d95597ef",
+    "validation/evidence/reference-model/active-property-volume-jacobian-r2.json": "6c10a7df7b365bdd44ee9bdb745c623eff3723cdd5981e6bc8059f78f16816b2",
+    "validation/evidence/reference-model/active-property-r2-closed-box-eg-condensed.json": "1087b00bba1c280bb2c7c0dc9e999c84a69da01e416285fd5e1415a627d2ebdf",
+    "validation/evidence/reference-model/active-property-stateful-energy-history-r6.json": "4f5b5049153b2eb821250908e1345c89dfcecfb3f9dfc9e87e9a76693e951319",
+    "validation/evidence/reference-model/active-property-flow-comparison-r4.json": "d6679cd2881ba8df8657298d6f0f39d9aa8bad5497d3cc39a92fd3200db3a3cb",
+    "validation/evidence/reference-model/active-property-core-flood-eg-ev-r3.json": "6cf194fcf91b6230ae11534f066636c7745523dbebacfd53d9907f6bff1e34c1",
+    "validation/evidence/reference-model/active-property-transient-gas-water-comparison-r1.json": "80f5dded461928d5baae31fed45d35a045af77928160635f2c37254bd3036a0c",
+    "validation/evidence/reference-model/finite-well-gas-n32-original-scalar-batch-agreement.json": "bc99257992212d156f8006d1b3691b290bcb777f942de1ead7e91f532dc900ba",
+    ".agent-runtime/active-property-cohort/manifest.json": "e39cf8d15ae3225bca8e50f18fc02d18af3d49a06aa0a47ab4ce0f831ba81b7f",
+    "moose_app/src/materials/ADReferenceDamageEnergy.C": "939fbcbce71905182408ced6831d6ed4e9b001fc4ef518b023550c7cb64f981f",
+    "moose_app/EQUATION_MAP.md": "550c2bda3f768484ccb1e6a5615589711e318130062890028016f5000b2dc3ad",
+    "validation/theory_traceability.yml": "4675c6fabaa9280b8eda85d4a25d9ffa13a7a728804e32e5dedb19c40c1f8f49",
+    "moose_app/README.md": "e81c7e6a502d297447d40c5894a2e5199c9c1e768f55e51270efeef3dee6587c",
+    "references/notes/material-active-properties.md": "971b970b48d68b18a9f84006d0e337828a4f961276893bf7d13b64365e7f0eaa",
+    "validation/verification-matrix.md": "e8850052eca3e29a1fb49577c4bf9ac7efaafe756fc10262526c1439e4fd8fcb",
+    ".agent-runtime/active-property-app-build-r2.log": "d296be88c308b7501fd073b6b3bf1fa1775cea3283654cca7bea3db268dce1e9",
+    ".agent-runtime/active-property-verification-r2-stage0.log": "2c476fe0484d919621a09bce7be971465a6d31ea4ccaa402062ccc66d18d48b7",
+    ".agent-runtime/active-property-verification-r2-stage1.log": "129f49ac13ffa873c5d5aab65b67b78fc4956f09d447a0b2c663a39b7e871375",
+    ".agent-runtime/active-property-verification-r2-stage2.log": "9914f5bc4db5c6f811c7f7c30e623e6638e532a5f0c2ebbc2415e7b894c0441b",
+    ".agent-runtime/active-property-verification-r6-stage0.log": "9b97d752baa9fff22ae2d4275a0fb42101607b54a796f11e48a346e32eca26b5",
+    ".agent-runtime/active-property-verification-r8-stage0.log": "f2a6241fce4446d6c0fdbe6624b7e3e8168c91550bcd86eebaaa33a7ee9070c8",
+    ".agent-runtime/active-property-verification-r8-stage1.log": "96e2d86b529bb5f3a3c048b91de0eaae458b1514cb3aeef4fc6bf77835e5d3da",
+    ".agent-runtime/active-property-transient-verification-r1.log": "1b5a466806c95e085a33cf6d9653dd8bd1580ccf2e4945d2b31459ad6ea937b3",
+    ".agent-runtime/verify-active-property-volume-jacobian-r2.py": "286d6119143fe5d98e2ceca63de278c92c3705605b6be670fbf4737c5a3c2503",
+    ".agent-runtime/verify-active-property-closed-box-r2.py": "d460210741f5ad0c0b5525f3e0013f674d8ea38f85702ba6ff6be4bd3dd524c1",
+    ".agent-runtime/verify-active-property-core-flood-r3.py": "1842337e82fce10eefd008db037fdd9fc5bfbc83144707b06a13bf09484afb1c",
+    "validation/reference_model/verify_active_property_elasticity.py": "045a43b2d3bc6fa86159e7c8d6682fabbb38f4105897746ab1a4199eba14f75a",
+    "validation/reference_model/verify_material_active_history.py": "98f36f591724ce7ad1bf7da5d4f84eea1cd8f19752481cb6c47f0f24a791aac1",
+    "validation/reference_model/verify_active_property_transient.py": "9d4e2d11821c4641c54afecee374649d78ef0c7c7daea0a81bd4110afc65e020"
+  },
+  "actual_application_workers": [
+    {
+      "pid": 3407413,
+      "state": "R",
+      "birth": "45482444",
+      "command": [
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/spectral-zero-branch-cohort/moose_app/four_phase_fracture-opt",
+        "--n-threads=1",
+        "-i",
+        ".agent-runtime/reference-model/wilson-landis/merger-printed-spectralfix-h2-Eprime-mpi4-t0p85.i",
+        "Outputs/file_base=build/reference-model/wilson-landis/merger-printed-spectralfix-h2-Eprime-mpi4-t0p85",
+        ""
+      ],
+      "actual_library_mappings": {
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/spectral-zero-branch-cohort/moose_app/lib/libfour_phase_fracture-opt.so.0": "e53b194274873fb2dda23ca6107c881bcc08aff45e9f7d692a3835a438aebc2f"
+      }
+    },
+    {
+      "pid": 3407414,
+      "state": "R",
+      "birth": "45482444",
+      "command": [
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/spectral-zero-branch-cohort/moose_app/four_phase_fracture-opt",
+        "--n-threads=1",
+        "-i",
+        ".agent-runtime/reference-model/wilson-landis/merger-printed-spectralfix-h2-Eprime-mpi4-t0p85.i",
+        "Outputs/file_base=build/reference-model/wilson-landis/merger-printed-spectralfix-h2-Eprime-mpi4-t0p85",
+        ""
+      ],
+      "actual_library_mappings": {
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/spectral-zero-branch-cohort/moose_app/lib/libfour_phase_fracture-opt.so.0": "e53b194274873fb2dda23ca6107c881bcc08aff45e9f7d692a3835a438aebc2f"
+      }
+    },
+    {
+      "pid": 3407415,
+      "state": "R",
+      "birth": "45482444",
+      "command": [
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/spectral-zero-branch-cohort/moose_app/four_phase_fracture-opt",
+        "--n-threads=1",
+        "-i",
+        ".agent-runtime/reference-model/wilson-landis/merger-printed-spectralfix-h2-Eprime-mpi4-t0p85.i",
+        "Outputs/file_base=build/reference-model/wilson-landis/merger-printed-spectralfix-h2-Eprime-mpi4-t0p85",
+        ""
+      ],
+      "actual_library_mappings": {
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/spectral-zero-branch-cohort/moose_app/lib/libfour_phase_fracture-opt.so.0": "e53b194274873fb2dda23ca6107c881bcc08aff45e9f7d692a3835a438aebc2f"
+      }
+    },
+    {
+      "pid": 3407416,
+      "state": "R",
+      "birth": "45482444",
+      "command": [
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/spectral-zero-branch-cohort/moose_app/four_phase_fracture-opt",
+        "--n-threads=1",
+        "-i",
+        ".agent-runtime/reference-model/wilson-landis/merger-printed-spectralfix-h2-Eprime-mpi4-t0p85.i",
+        "Outputs/file_base=build/reference-model/wilson-landis/merger-printed-spectralfix-h2-Eprime-mpi4-t0p85",
+        ""
+      ],
+      "actual_library_mappings": {
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/spectral-zero-branch-cohort/moose_app/lib/libfour_phase_fracture-opt.so.0": "e53b194274873fb2dda23ca6107c881bcc08aff45e9f7d692a3835a438aebc2f"
+      }
+    },
+    {
+      "pid": 3540820,
+      "state": "R",
+      "birth": "45743207",
+      "command": [
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/source-time-refinement-cohort/moose_app/four_phase_fracture-opt",
+        "--n-threads=1",
+        "-i",
+        ".agent-runtime/reference-model/wilson-landis/figure5-a5-h0p2-lobatto9-through-peak.i",
+        "Outputs/file_base=build/reference-model/wilson-landis/figure5-a5-h0p2-lobatto9-through-peak",
+        ""
+      ],
+      "actual_library_mappings": {
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/source-time-refinement-cohort/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "90a317baa42ca5fdc0df6a7d7136aace28b5f68e6b7042c01c0c452e114e4bbe"
+      }
+    },
+    {
+      "pid": 3542261,
+      "state": "R",
+      "birth": "45744084",
+      "command": [
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/positive-figure5-cohort/moose_app/four_phase_fracture-opt",
+        "--n-threads=1",
+        "-i",
+        ".agent-runtime/reference-model/wilson-landis/figure5-a10-h0p2-lobatto7-stable-storage-through-peak.i",
+        "Outputs/file_base=build/reference-model/wilson-landis/figure5-a10-h0p2-lobatto7-stable-storage-through-peak",
+        ""
+      ],
+      "actual_library_mappings": {
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/positive-figure5-cohort/moose_app/lib/libfour_phase_fracture-opt.so.0": "b385311a0e65a10232fee91d103e045fcf9009256fd953be882966d9dd10f221"
+      }
+    },
+    {
+      "pid": 3553153,
+      "state": "R",
+      "birth": "45761028",
+      "command": [
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/stable-storage-cohort/moose_app/four_phase_fracture-opt",
+        "--n-threads=1",
+        "-i",
+        ".agent-runtime/reference-model/wilson-landis/kgd-printed-viscosity-R400-h0p5-storage-adaptive-restart1-t0p1.i",
+        "Outputs/file_base=build/reference-model/wilson-landis/kgd-printed-viscosity-R400-h0p5-storage-adaptive-restart1-t0p1",
+        ""
+      ],
+      "actual_library_mappings": {
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/stable-storage-cohort/moose_app/lib/libfour_phase_fracture-opt.so.0": "b385311a0e65a10232fee91d103e045fcf9009256fd953be882966d9dd10f221"
+      }
+    },
+    {
+      "pid": 3553154,
+      "state": "R",
+      "birth": "45761028",
+      "command": [
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/stable-storage-cohort/moose_app/four_phase_fracture-opt",
+        "--n-threads=1",
+        "-i",
+        ".agent-runtime/reference-model/wilson-landis/kgd-printed-viscosity-R400-h0p5-storage-adaptive-restart1-t0p1.i",
+        "Outputs/file_base=build/reference-model/wilson-landis/kgd-printed-viscosity-R400-h0p5-storage-adaptive-restart1-t0p1",
+        ""
+      ],
+      "actual_library_mappings": {
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/stable-storage-cohort/moose_app/lib/libfour_phase_fracture-opt.so.0": "b385311a0e65a10232fee91d103e045fcf9009256fd953be882966d9dd10f221"
+      }
+    },
+    {
+      "pid": 3553155,
+      "state": "R",
+      "birth": "45761028",
+      "command": [
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/stable-storage-cohort/moose_app/four_phase_fracture-opt",
+        "--n-threads=1",
+        "-i",
+        ".agent-runtime/reference-model/wilson-landis/kgd-printed-viscosity-R400-h0p5-storage-adaptive-restart1-t0p1.i",
+        "Outputs/file_base=build/reference-model/wilson-landis/kgd-printed-viscosity-R400-h0p5-storage-adaptive-restart1-t0p1",
+        ""
+      ],
+      "actual_library_mappings": {
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/stable-storage-cohort/moose_app/lib/libfour_phase_fracture-opt.so.0": "b385311a0e65a10232fee91d103e045fcf9009256fd953be882966d9dd10f221"
+      }
+    },
+    {
+      "pid": 3553156,
+      "state": "R",
+      "birth": "45761028",
+      "command": [
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/stable-storage-cohort/moose_app/four_phase_fracture-opt",
+        "--n-threads=1",
+        "-i",
+        ".agent-runtime/reference-model/wilson-landis/kgd-printed-viscosity-R400-h0p5-storage-adaptive-restart1-t0p1.i",
+        "Outputs/file_base=build/reference-model/wilson-landis/kgd-printed-viscosity-R400-h0p5-storage-adaptive-restart1-t0p1",
+        ""
+      ],
+      "actual_library_mappings": {
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/stable-storage-cohort/moose_app/lib/libfour_phase_fracture-opt.so.0": "b385311a0e65a10232fee91d103e045fcf9009256fd953be882966d9dd10f221"
+      }
+    },
+    {
+      "pid": 3563240,
+      "state": "R",
+      "birth": "45776088",
+      "command": [
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/finite-well-cohort/moose_app/four_phase_fracture-opt",
+        "--n-threads=1",
+        "-i",
+        ".agent-runtime/reference-model/finite-well-gas-water-n16-dt0p005-fixedstart-mpi2-t3p2.i",
+        "Outputs/file_base=build/reference-model/finite-well-gas-water-n16-dt0p005-fixedstart-mpi2-t3p2",
+        ""
+      ],
+      "actual_library_mappings": {
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/finite-well-cohort/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "6a230aaef6c774f084b74d08ed82241a8f04bb19b92055122f51b065a08c2b87"
+      }
+    },
+    {
+      "pid": 3563241,
+      "state": "R",
+      "birth": "45776088",
+      "command": [
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/finite-well-cohort/moose_app/four_phase_fracture-opt",
+        "--n-threads=1",
+        "-i",
+        ".agent-runtime/reference-model/finite-well-gas-water-n16-dt0p005-fixedstart-mpi2-t3p2.i",
+        "Outputs/file_base=build/reference-model/finite-well-gas-water-n16-dt0p005-fixedstart-mpi2-t3p2",
+        ""
+      ],
+      "actual_library_mappings": {
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/finite-well-cohort/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "6a230aaef6c774f084b74d08ed82241a8f04bb19b92055122f51b065a08c2b87"
+      }
+    },
+    {
+      "pid": 4000960,
+      "state": "R",
+      "birth": "46348089",
+      "command": [
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/wide-storage-cohort/moose_app/four_phase_fracture-opt",
+        "--n-threads=1",
+        "-i",
+        ".agent-runtime/reference-model/wilson-landis/merger-printed-storagewide-h1-Eprime-mpi2-t0p1.i",
+        "Outputs/file_base=build/reference-model/wilson-landis/merger-printed-storagewide-h1-Eprime-mpi2-t0p1",
+        ""
+      ],
+      "actual_library_mappings": {
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/wide-storage-cohort/moose_app/lib/libfour_phase_fracture-opt.so.0": "df539b2694599d2e9e86768cb66706a312788ba6d34ac079d92846e50b3034fa"
+      }
+    },
+    {
+      "pid": 4000961,
+      "state": "R",
+      "birth": "46348090",
+      "command": [
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/wide-storage-cohort/moose_app/four_phase_fracture-opt",
+        "--n-threads=1",
+        "-i",
+        ".agent-runtime/reference-model/wilson-landis/merger-printed-storagewide-h1-Eprime-mpi2-t0p1.i",
+        "Outputs/file_base=build/reference-model/wilson-landis/merger-printed-storagewide-h1-Eprime-mpi2-t0p1",
+        ""
+      ],
+      "actual_library_mappings": {
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/wide-storage-cohort/moose_app/lib/libfour_phase_fracture-opt.so.0": "df539b2694599d2e9e86768cb66706a312788ba6d34ac079d92846e50b3034fa"
+      }
+    },
+    {
+      "pid": 4119123,
+      "state": "R",
+      "birth": "46476526",
+      "command": [
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/wide-storage-cohort/moose_app/four_phase_fracture-opt",
+        "--n-threads=1",
+        "-i",
+        ".agent-runtime/reference-model/wilson-landis/orientation/orientation-fullrange-v1-k12-p1q1.i",
+        "Outputs/file_base=build/reference-model/wilson-landis/orientation/orientation-fullrange-v1-k12-p1q1",
+        ""
+      ],
+      "actual_library_mappings": {
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/wide-storage-cohort/moose_app/lib/libfour_phase_fracture-opt.so.0": "df539b2694599d2e9e86768cb66706a312788ba6d34ac079d92846e50b3034fa"
+      }
+    }
+  ],
+  "controller_states": {
+    "orientation-fullrange-v1-study-state.json": {
+      "state": {
+        "status": "running_flow",
+        "pid": 3793637,
+        "completed": [
+          "orientation-fullrange-v1-k00-p1q0",
+          "orientation-fullrange-v1-k00-p2q1",
+          "orientation-fullrange-v1-k00-p1q1",
+          "orientation-fullrange-v1-k01-p1q0",
+          "orientation-fullrange-v1-k01-p2q1",
+          "orientation-fullrange-v1-k01-p1q1",
+          "orientation-fullrange-v1-k02-p1q0",
+          "orientation-fullrange-v1-k02-p2q1",
+          "orientation-fullrange-v1-k02-p1q1",
+          "orientation-fullrange-v1-k03-p1q0",
+          "orientation-fullrange-v1-k03-p2q1",
+          "orientation-fullrange-v1-k03-p1q1",
+          "orientation-fullrange-v1-k04-p1q0",
+          "orientation-fullrange-v1-k04-p2q1",
+          "orientation-fullrange-v1-k04-p1q1",
+          "orientation-fullrange-v1-k05-p1q0",
+          "orientation-fullrange-v1-k05-p2q1",
+          "orientation-fullrange-v1-k05-p1q1",
+          "orientation-fullrange-v1-k06-p1q0",
+          "orientation-fullrange-v1-k06-p2q1",
+          "orientation-fullrange-v1-k06-p1q1",
+          "orientation-fullrange-v1-k07-p1q0",
+          "orientation-fullrange-v1-k07-p2q1",
+          "orientation-fullrange-v1-k07-p1q1",
+          "orientation-fullrange-v1-k08-p1q0",
+          "orientation-fullrange-v1-k08-p2q1",
+          "orientation-fullrange-v1-k08-p1q1",
+          "orientation-fullrange-v1-k09-p1q0",
+          "orientation-fullrange-v1-k09-p2q1",
+          "orientation-fullrange-v1-k09-p1q1",
+          "orientation-fullrange-v1-k10-p1q0",
+          "orientation-fullrange-v1-k10-p2q1",
+          "orientation-fullrange-v1-k10-p1q1",
+          "orientation-fullrange-v1-k11-p1q0",
+          "orientation-fullrange-v1-k11-p2q1",
+          "orientation-fullrange-v1-k11-p1q1",
+          "orientation-fullrange-v1-k12-p1q0",
+          "orientation-fullrange-v1-k12-p2q1"
+        ],
+        "plan_sha256": "623de52b28e3efbce16d220038ac36682890424c3612f4541c5598a50d636325",
+        "updated_at": "2026-12-04T18:07:00.352797+00:00",
+        "case": "orientation-fullrange-v1-k12-p1q1",
+        "child_pid": 4118199,
+        "command": [
+          ".agent/shared/skills/setup-moose-conda/scripts/moose_conda_env.sh",
+          "run",
+          "--",
+          "python3",
+          ".agent-runtime/orientation-fullrange-cohort-v1/validation/reference_model/wilson_landis/orientation.py",
+          "--name",
+          "orientation-fullrange-v1-k12-p1q1",
+          "--p",
+          "1",
+          "--q",
+          "1",
+          "--opening",
+          "0.08192",
+          "--spacing",
+          ".25",
+          "--half-width",
+          "4",
+          "--repeat",
+          "68",
+          "--printed-trace",
+          "--app",
+          "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/wide-storage-cohort/moose_app/four_phase_fracture-opt"
+        ],
+        "log": ".agent-runtime/orientation-fullrange-v1-k12-p1q1-flow.log"
+      },
+      "birth": "46047599",
+      "actual_process_state": "S"
+    },
+    "merger-h1-storagewide-study-state.json": {
+      "state": {
+        "status": "running_simulation",
+        "pid": 3620439,
+        "controller_sha256": "88bc877c48ae3af9674e35dbdfc37c4a38bf86f79a8f0fa8c1ed7853e7731edb",
+        "updated_at": "2026-12-04T17:45:36.915981+00:00",
+        "completed": [
+          "merger-printed-storagewide-h1-Eprime-mpi2-preflight",
+          "merger-printed-storagewide-h1-sigma0-mpi2-preflight"
+        ],
+        "case": "merger-printed-storagewide-h1-Eprime-mpi2-t0p1",
+        "child_pid": 3998295,
+        "command": [
+          "python3",
+          ".agent-runtime/wide-storage-cohort/validation/reference_model/wilson_landis/merger.py",
+          "--name",
+          "merger-printed-storagewide-h1-Eprime-mpi2-t0p1",
+          "--spacing",
+          "1",
+          "--dt",
+          ".005",
+          "--end",
+          ".1",
+          "--compressibility-unit",
+          "Eprime",
+          "--ranks",
+          "2",
+          "--printed-trace",
+          "--nl-rel-tol",
+          "1e-10",
+          "--nl-abs-tol",
+          "1e-12",
+          "--app",
+          "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/wide-storage-cohort/moose_app/four_phase_fracture-opt",
+          "--restart-from",
+          "merger-printed-storagewide-h1-Eprime-mpi2-preflight"
+        ],
+        "log": ".agent-runtime/merger-printed-storagewide-h1-Eprime-mpi2-t0p1-simulation-h1-queue.log"
+      },
+      "birth": "45848506",
+      "actual_process_state": "S"
+    },
+    "kgd-printed-viscosity-R40-h0p2-L7-recovered-fields-storagewide-t0p001-state.json": {
+      "state": {
+        "status": "verified_wait_for_four_workers",
+        "pid": 3833540,
+        "case": "kgd-printed-viscosity-R40-h0p2-L7-recovered-fields-storagewide-t0p001",
+        "updated_at": "2026-12-04T18:08:03.018239+00:00",
+        "staging_sha256": "b6456cc81b48a1acf42567b776316ee228275d9d64d172f8e08dba1636a0e50d",
+        "actual_app_workers": [
+          {
+            "pid": 3407413,
+            "state": "R",
+            "birth": "45482444"
+          },
+          {
+            "pid": 3407414,
+            "state": "R",
+            "birth": "45482444"
+          },
+          {
+            "pid": 3407415,
+            "state": "R",
+            "birth": "45482444"
+          },
+          {
+            "pid": 3407416,
+            "state": "R",
+            "birth": "45482444"
+          },
+          {
+            "pid": 3540820,
+            "state": "R",
+            "birth": "45743207"
+          },
+          {
+            "pid": 3542261,
+            "state": "R",
+            "birth": "45744084"
+          },
+          {
+            "pid": 3553153,
+            "state": "R",
+            "birth": "45761028"
+          },
+          {
+            "pid": 3553154,
+            "state": "R",
+            "birth": "45761028"
+          },
+          {
+            "pid": 3553155,
+            "state": "R",
+            "birth": "45761028"
+          },
+          {
+            "pid": 3553156,
+            "state": "R",
+            "birth": "45761028"
+          },
+          {
+            "pid": 3563240,
+            "state": "R",
+            "birth": "45776088"
+          },
+          {
+            "pid": 3563241,
+            "state": "R",
+            "birth": "45776088"
+          },
+          {
+            "pid": 4000960,
+            "state": "R",
+            "birth": "46348089"
+          },
+          {
+            "pid": 4000961,
+            "state": "R",
+            "birth": "46348090"
+          },
+          {
+            "pid": 4119123,
+            "state": "R",
+            "birth": "46476526"
+          }
+        ],
+        "required_workers": 4,
+        "reserved_orientation_worker": 1
+      },
+      "birth": "46121727",
+      "actual_process_state": "S"
+    },
+    "finite-well-time-study-state.json": {
+      "state": {
+        "status": "running_simulation",
+        "pid": 3561896,
+        "completed": [],
+        "updated_at": "2026-12-04T16:10:21.222652+00:00",
+        "case": "finite-well-gas-water-n16-dt0p005-fixedstart-mpi2-t3p2",
+        "child_pid": 3561956,
+        "command": [
+          "/usr/bin/python3",
+          ".agent-runtime/finite-well-time-study-cohort/run_finite_well_fixed_start.py",
+          "--gas",
+          "0.1",
+          "--name",
+          "finite-well-gas-water-n16-dt0p005-fixedstart-mpi2-t3p2",
+          "--cells",
+          "16",
+          "--dt",
+          ".005",
+          "--source-start-time",
+          ".01",
+          "--ranks",
+          "2"
+        ],
+        "log": ".agent-runtime/finite-well-gas-water-n16-dt0p005-fixedstart-mpi2-t3p2-simulation.log"
+      },
+      "birth": "45774533",
+      "actual_process_state": "S"
+    }
+  },
+  "latest_saved_states": {
+    "kgd-printed-viscosity-R400-h0p5-storage-adaptive-restart1-t0p1": {
+      "path": "build/reference-model/wilson-landis/kgd-printed-viscosity-R400-h0p5-storage-adaptive-restart1-t0p1.csv",
+      "states": 29,
+      "last_time": 0.078359375
+    },
+    "finite-well-gas-water-n16-dt0p005-fixedstart-mpi2-t3p2": {
+      "path": "build/reference-model/finite-well-gas-water-n16-dt0p005-fixedstart-mpi2-t3p2.csv",
+      "states": 309,
+      "last_time": 1.54
+    },
+    "merger-printed-storagewide-h1-sigma0-mpi2-preflight": {
+      "path": "build/reference-model/wilson-landis/merger-printed-storagewide-h1-sigma0-mpi2-preflight.csv",
+      "states": 11,
+      "last_time": 0.01
+    },
+    "figure5-a5-h0p2-lobatto9-through-peak": {
+      "path": "build/reference-model/wilson-landis/figure5-a5-h0p2-lobatto9-through-peak.csv",
+      "states": 49,
+      "last_time": 0.55
+    },
+    "figure5-a10-h0p2-lobatto7-stable-storage-through-peak": {
+      "path": "build/reference-model/wilson-landis/figure5-a10-h0p2-lobatto7-stable-storage-through-peak.csv",
+      "states": 38,
+      "last_time": 0.23125
+    }
+  },
+  "prototype_and_failed_harness_archive": ".archive/20261203-previous-work/material-active-property-optimization/",
+  "dossier_unchanged_pages": 45,
+  "remaining": "Full source ranges, geometry/material/boundary matching and convergence; time-converged gas effects; final scientific/editorial acceptance remain open"
+}

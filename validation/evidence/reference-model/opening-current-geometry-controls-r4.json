@@ -1,0 +1,1063 @@
+{
+  "scope": "Verify objective side traces and actual current-cell opening measurements.\n\nAnalytic geometry controls only: no propagation, fluid closure or resolution\nrange is certified by this receipt. GOAL item 9 remains outstanding.\n",
+  "passed": true,
+  "records": [
+    {
+      "case": "side_traces",
+      "passed": true,
+      "records": [
+        {
+          "angle": 0.0,
+          "exact_opening": 0.0,
+          "maximum_trace_error": 2.886579864025407e-15,
+          "side_selection_spread": 3.552713678800501e-15,
+          "raw_separated_point_difference": -0.10000000000000009
+        },
+        {
+          "angle": 0.0,
+          "exact_opening": 0.13,
+          "maximum_trace_error": 6.328271240363392e-15,
+          "side_selection_spread": 9.103828801926284e-15,
+          "raw_separated_point_difference": 0.029999999999999805
+        },
+        {
+          "angle": 0.0,
+          "exact_opening": -0.04,
+          "maximum_trace_error": 3.2959746043559335e-15,
+          "side_selection_spread": 4.6629367034256575e-15,
+          "raw_separated_point_difference": -0.14000000000000012
+        },
+        {
+          "angle": 0.71,
+          "exact_opening": 0.0,
+          "maximum_trace_error": 3.178571335040379e-15,
+          "side_selection_spread": 3.683741824473933e-15,
+          "raw_separated_point_difference": 0.1416381240094918
+        },
+        {
+          "angle": 0.71,
+          "exact_opening": 0.13,
+          "maximum_trace_error": 7.66053886991358e-15,
+          "side_selection_spread": 1.0630385460785874e-14,
+          "raw_separated_point_difference": 0.27163812400949183
+        },
+        {
+          "angle": 0.71,
+          "exact_opening": -0.04,
+          "maximum_trace_error": 5.336009412104659e-15,
+          "side_selection_spread": 6.765421556309548e-15,
+          "raw_separated_point_difference": 0.10163812400949213
+        },
+        {
+          "angle": 1.8,
+          "exact_opening": 0.0,
+          "maximum_trace_error": 4.526548246527596e-15,
+          "side_selection_spread": 8.588272614228125e-15,
+          "raw_separated_point_difference": 1.1272020946930872
+        },
+        {
+          "angle": 1.8,
+          "exact_opening": 0.13,
+          "maximum_trace_error": 3.3861802251067274e-15,
+          "side_selection_spread": 5.218048215738236e-15,
+          "raw_separated_point_difference": 1.257202094693087
+        },
+        {
+          "angle": 1.8,
+          "exact_opening": -0.04,
+          "maximum_trace_error": 2.546574062733953e-15,
+          "side_selection_spread": 2.6367796834847468e-15,
+          "raw_separated_point_difference": 1.0872020946930872
+        }
+      ],
+      "fit_variants": 81,
+      "missing_sides_rejected": true
+    },
+    {
+      "case": "affine_and_rotation",
+      "passed": true,
+      "exact_chord": 1.9416487838947598,
+      "maximum_rigid_rotation_error": 2.220446049250313e-16
+    },
+    {
+      "case": "curved_edge",
+      "passed": true,
+      "exact_chord": 2.28413,
+      "current_Q2_chord": 2.28413,
+      "maximum_error": 0.0,
+      "corner_only_chord": 2.0,
+      "corner_only_error": 0.2841300000000002
+    },
+    {
+      "case": "interior_bubble",
+      "passed": true,
+      "exact_reference_point": [
+        0.31,
+        -0.000779890044455423
+      ],
+      "recovered_reference_point": [
+        0.31,
+        -0.0007798900444551618
+      ],
+      "straight_reference_inverse_error": 0.18077989004445516,
+      "boundary_chord": [
+        [
+          -1.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "case": "current_refinement",
+      "passed": true,
+      "records": [
+        {
+          "target": 8,
+          "opening": 0.2,
+          "opening_interval": [
+            -0.1,
+            0.1
+          ],
+          "chords": [
+            {
+              "cell": 12,
+              "full_interval": [
+                -0.09999999999999998,
+                -0.07500000000000001
+              ],
+              "full_chord": 0.024999999999999967,
+              "opening_overlap": 0.024999999999999967,
+              "clipped_interval": [
+                -0.09999999999999998,
+                -0.07500000000000001
+              ]
+            },
+            {
+              "cell": 13,
+              "full_interval": [
+                -0.07500000000000001,
+                -0.04999999999999999
+              ],
+              "full_chord": 0.025000000000000022,
+              "opening_overlap": 0.025000000000000022,
+              "clipped_interval": [
+                -0.07500000000000001,
+                -0.04999999999999999
+              ]
+            },
+            {
+              "cell": 14,
+              "full_interval": [
+                -0.04999999999999999,
+                -0.025000000000000022
+              ],
+              "full_chord": 0.024999999999999967,
+              "opening_overlap": 0.024999999999999967,
+              "clipped_interval": [
+                -0.04999999999999999,
+                -0.025000000000000022
+              ]
+            },
+            {
+              "cell": 15,
+              "full_interval": [
+                -0.025000000000000022,
+                0.0
+              ],
+              "full_chord": 0.025000000000000022,
+              "opening_overlap": 0.025000000000000022,
+              "clipped_interval": [
+                -0.025000000000000022,
+                0.0
+              ]
+            },
+            {
+              "cell": 16,
+              "full_interval": [
+                0.0,
+                0.025000000000000022
+              ],
+              "full_chord": 0.025000000000000022,
+              "opening_overlap": 0.025000000000000022,
+              "clipped_interval": [
+                0.0,
+                0.025000000000000022
+              ]
+            },
+            {
+              "cell": 17,
+              "full_interval": [
+                0.025000000000000022,
+                0.04999999999999999
+              ],
+              "full_chord": 0.024999999999999967,
+              "opening_overlap": 0.024999999999999967,
+              "clipped_interval": [
+                0.025000000000000022,
+                0.04999999999999999
+              ]
+            },
+            {
+              "cell": 18,
+              "full_interval": [
+                0.04999999999999999,
+                0.07500000000000001
+              ],
+              "full_chord": 0.025000000000000022,
+              "opening_overlap": 0.025000000000000022,
+              "clipped_interval": [
+                0.04999999999999999,
+                0.07500000000000001
+              ]
+            },
+            {
+              "cell": 19,
+              "full_interval": [
+                0.07500000000000001,
+                0.09999999999999998
+              ],
+              "full_chord": 0.024999999999999967,
+              "opening_overlap": 0.024999999999999967,
+              "clipped_interval": [
+                0.07500000000000001,
+                0.09999999999999998
+              ]
+            }
+          ],
+          "intersecting_cells": 8,
+          "current_spacing_minimum": 0.024999999999999967,
+          "current_spacing_median": 0.024999999999999994,
+          "current_spacing_maximum": 0.025000000000000022,
+          "effective_current_elements": 7.999999999999994
+        },
+        {
+          "target": 16,
+          "opening": 0.2,
+          "opening_interval": [
+            -0.1,
+            0.1
+          ],
+          "chords": [
+            {
+              "cell": 24,
+              "full_interval": [
+                -0.09999999999999998,
+                -0.08750000000000002
+              ],
+              "full_chord": 0.012499999999999956,
+              "opening_overlap": 0.012499999999999956,
+              "clipped_interval": [
+                -0.09999999999999998,
+                -0.08750000000000002
+              ]
+            },
+            {
+              "cell": 25,
+              "full_interval": [
+                -0.08750000000000002,
+                -0.07500000000000001
+              ],
+              "full_chord": 0.012500000000000011,
+              "opening_overlap": 0.012500000000000011,
+              "clipped_interval": [
+                -0.08750000000000002,
+                -0.07500000000000001
+              ]
+            },
+            {
+              "cell": 26,
+              "full_interval": [
+                -0.07500000000000001,
+                -0.0625
+              ],
+              "full_chord": 0.012500000000000011,
+              "opening_overlap": 0.012500000000000011,
+              "clipped_interval": [
+                -0.07500000000000001,
+                -0.0625
+              ]
+            },
+            {
+              "cell": 27,
+              "full_interval": [
+                -0.0625,
+                -0.04999999999999999
+              ],
+              "full_chord": 0.012500000000000011,
+              "opening_overlap": 0.012500000000000011,
+              "clipped_interval": [
+                -0.0625,
+                -0.04999999999999999
+              ]
+            },
+            {
+              "cell": 28,
+              "full_interval": [
+                -0.04999999999999999,
+                -0.03749999999999998
+              ],
+              "full_chord": 0.012500000000000011,
+              "opening_overlap": 0.012500000000000011,
+              "clipped_interval": [
+                -0.04999999999999999,
+                -0.03749999999999998
+              ]
+            },
+            {
+              "cell": 29,
+              "full_interval": [
+                -0.03749999999999998,
+                -0.025000000000000022
+              ],
+              "full_chord": 0.012499999999999956,
+              "opening_overlap": 0.012499999999999956,
+              "clipped_interval": [
+                -0.03749999999999998,
+                -0.025000000000000022
+              ]
+            },
+            {
+              "cell": 30,
+              "full_interval": [
+                -0.025000000000000022,
+                -0.012500000000000011
+              ],
+              "full_chord": 0.012500000000000011,
+              "opening_overlap": 0.012500000000000011,
+              "clipped_interval": [
+                -0.025000000000000022,
+                -0.012500000000000011
+              ]
+            },
+            {
+              "cell": 31,
+              "full_interval": [
+                -0.012500000000000011,
+                0.0
+              ],
+              "full_chord": 0.012500000000000011,
+              "opening_overlap": 0.012500000000000011,
+              "clipped_interval": [
+                -0.012500000000000011,
+                0.0
+              ]
+            },
+            {
+              "cell": 32,
+              "full_interval": [
+                0.0,
+                0.012500000000000011
+              ],
+              "full_chord": 0.012500000000000011,
+              "opening_overlap": 0.012500000000000011,
+              "clipped_interval": [
+                0.0,
+                0.012500000000000011
+              ]
+            },
+            {
+              "cell": 33,
+              "full_interval": [
+                0.012500000000000011,
+                0.025000000000000022
+              ],
+              "full_chord": 0.012500000000000011,
+              "opening_overlap": 0.012500000000000011,
+              "clipped_interval": [
+                0.012500000000000011,
+                0.025000000000000022
+              ]
+            },
+            {
+              "cell": 34,
+              "full_interval": [
+                0.025000000000000022,
+                0.03749999999999998
+              ],
+              "full_chord": 0.012499999999999956,
+              "opening_overlap": 0.012499999999999956,
+              "clipped_interval": [
+                0.025000000000000022,
+                0.03749999999999998
+              ]
+            },
+            {
+              "cell": 35,
+              "full_interval": [
+                0.03749999999999998,
+                0.04999999999999999
+              ],
+              "full_chord": 0.012500000000000011,
+              "opening_overlap": 0.012500000000000011,
+              "clipped_interval": [
+                0.03749999999999998,
+                0.04999999999999999
+              ]
+            },
+            {
+              "cell": 36,
+              "full_interval": [
+                0.04999999999999999,
+                0.0625
+              ],
+              "full_chord": 0.012500000000000011,
+              "opening_overlap": 0.012500000000000011,
+              "clipped_interval": [
+                0.04999999999999999,
+                0.0625
+              ]
+            },
+            {
+              "cell": 37,
+              "full_interval": [
+                0.0625,
+                0.07500000000000001
+              ],
+              "full_chord": 0.012500000000000011,
+              "opening_overlap": 0.012500000000000011,
+              "clipped_interval": [
+                0.0625,
+                0.07500000000000001
+              ]
+            },
+            {
+              "cell": 38,
+              "full_interval": [
+                0.07500000000000001,
+                0.08750000000000002
+              ],
+              "full_chord": 0.012500000000000011,
+              "opening_overlap": 0.012500000000000011,
+              "clipped_interval": [
+                0.07500000000000001,
+                0.08750000000000002
+              ]
+            },
+            {
+              "cell": 39,
+              "full_interval": [
+                0.08750000000000002,
+                0.09999999999999998
+              ],
+              "full_chord": 0.012499999999999956,
+              "opening_overlap": 0.012499999999999956,
+              "clipped_interval": [
+                0.08750000000000002,
+                0.09999999999999998
+              ]
+            }
+          ],
+          "intersecting_cells": 16,
+          "current_spacing_minimum": 0.012499999999999956,
+          "current_spacing_median": 0.012500000000000011,
+          "current_spacing_maximum": 0.012500000000000011,
+          "effective_current_elements": 15.999999999999988
+        },
+        {
+          "target": 32,
+          "opening": 0.2,
+          "opening_interval": [
+            -0.1,
+            0.1
+          ],
+          "chords": [
+            {
+              "cell": 48,
+              "full_interval": [
+                -0.09999999999999998,
+                -0.09375
+              ],
+              "full_chord": 0.006249999999999978,
+              "opening_overlap": 0.006249999999999978,
+              "clipped_interval": [
+                -0.09999999999999998,
+                -0.09375
+              ]
+            },
+            {
+              "cell": 49,
+              "full_interval": [
+                -0.09375,
+                -0.08750000000000002
+              ],
+              "full_chord": 0.006249999999999978,
+              "opening_overlap": 0.006249999999999978,
+              "clipped_interval": [
+                -0.09375,
+                -0.08750000000000002
+              ]
+            },
+            {
+              "cell": 50,
+              "full_interval": [
+                -0.08750000000000002,
+                -0.08124999999999999
+              ],
+              "full_chord": 0.006250000000000033,
+              "opening_overlap": 0.006250000000000033,
+              "clipped_interval": [
+                -0.08750000000000002,
+                -0.08124999999999999
+              ]
+            },
+            {
+              "cell": 51,
+              "full_interval": [
+                -0.08124999999999999,
+                -0.07500000000000001
+              ],
+              "full_chord": 0.006249999999999978,
+              "opening_overlap": 0.006249999999999978,
+              "clipped_interval": [
+                -0.08124999999999999,
+                -0.07500000000000001
+              ]
+            },
+            {
+              "cell": 52,
+              "full_interval": [
+                -0.07500000000000001,
+                -0.06874999999999998
+              ],
+              "full_chord": 0.006250000000000033,
+              "opening_overlap": 0.006250000000000033,
+              "clipped_interval": [
+                -0.07500000000000001,
+                -0.06874999999999998
+              ]
+            },
+            {
+              "cell": 53,
+              "full_interval": [
+                -0.06874999999999998,
+                -0.0625
+              ],
+              "full_chord": 0.006249999999999978,
+              "opening_overlap": 0.006249999999999978,
+              "clipped_interval": [
+                -0.06874999999999998,
+                -0.0625
+              ]
+            },
+            {
+              "cell": 54,
+              "full_interval": [
+                -0.0625,
+                -0.05625000000000002
+              ],
+              "full_chord": 0.006249999999999978,
+              "opening_overlap": 0.006249999999999978,
+              "clipped_interval": [
+                -0.0625,
+                -0.05625000000000002
+              ]
+            },
+            {
+              "cell": 55,
+              "full_interval": [
+                -0.05625000000000002,
+                -0.04999999999999999
+              ],
+              "full_chord": 0.006250000000000033,
+              "opening_overlap": 0.006250000000000033,
+              "clipped_interval": [
+                -0.05625000000000002,
+                -0.04999999999999999
+              ]
+            },
+            {
+              "cell": 56,
+              "full_interval": [
+                -0.04999999999999999,
+                -0.04375000000000001
+              ],
+              "full_chord": 0.006249999999999978,
+              "opening_overlap": 0.006249999999999978,
+              "clipped_interval": [
+                -0.04999999999999999,
+                -0.04375000000000001
+              ]
+            },
+            {
+              "cell": 57,
+              "full_interval": [
+                -0.04375000000000001,
+                -0.03749999999999998
+              ],
+              "full_chord": 0.006250000000000033,
+              "opening_overlap": 0.006250000000000033,
+              "clipped_interval": [
+                -0.04375000000000001,
+                -0.03749999999999998
+              ]
+            },
+            {
+              "cell": 58,
+              "full_interval": [
+                -0.03749999999999998,
+                -0.03125
+              ],
+              "full_chord": 0.006249999999999978,
+              "opening_overlap": 0.006249999999999978,
+              "clipped_interval": [
+                -0.03749999999999998,
+                -0.03125
+              ]
+            },
+            {
+              "cell": 59,
+              "full_interval": [
+                -0.03125,
+                -0.025000000000000022
+              ],
+              "full_chord": 0.006249999999999978,
+              "opening_overlap": 0.006249999999999978,
+              "clipped_interval": [
+                -0.03125,
+                -0.025000000000000022
+              ]
+            },
+            {
+              "cell": 60,
+              "full_interval": [
+                -0.025000000000000022,
+                -0.01874999999999999
+              ],
+              "full_chord": 0.006250000000000033,
+              "opening_overlap": 0.006250000000000033,
+              "clipped_interval": [
+                -0.025000000000000022,
+                -0.01874999999999999
+              ]
+            },
+            {
+              "cell": 61,
+              "full_interval": [
+                -0.01874999999999999,
+                -0.012500000000000011
+              ],
+              "full_chord": 0.006249999999999978,
+              "opening_overlap": 0.006249999999999978,
+              "clipped_interval": [
+                -0.01874999999999999,
+                -0.012500000000000011
+              ]
+            },
+            {
+              "cell": 62,
+              "full_interval": [
+                -0.012500000000000011,
+                -0.006249999999999978
+              ],
+              "full_chord": 0.006250000000000033,
+              "opening_overlap": 0.006250000000000033,
+              "clipped_interval": [
+                -0.012500000000000011,
+                -0.006249999999999978
+              ]
+            },
+            {
+              "cell": 63,
+              "full_interval": [
+                -0.006249999999999978,
+                0.0
+              ],
+              "full_chord": 0.006249999999999978,
+              "opening_overlap": 0.006249999999999978,
+              "clipped_interval": [
+                -0.006249999999999978,
+                0.0
+              ]
+            },
+            {
+              "cell": 64,
+              "full_interval": [
+                0.0,
+                0.006249999999999978
+              ],
+              "full_chord": 0.006249999999999978,
+              "opening_overlap": 0.006249999999999978,
+              "clipped_interval": [
+                0.0,
+                0.006249999999999978
+              ]
+            },
+            {
+              "cell": 65,
+              "full_interval": [
+                0.006249999999999978,
+                0.012500000000000011
+              ],
+              "full_chord": 0.006250000000000033,
+              "opening_overlap": 0.006250000000000033,
+              "clipped_interval": [
+                0.006249999999999978,
+                0.012500000000000011
+              ]
+            },
+            {
+              "cell": 66,
+              "full_interval": [
+                0.012500000000000011,
+                0.01874999999999999
+              ],
+              "full_chord": 0.006249999999999978,
+              "opening_overlap": 0.006249999999999978,
+              "clipped_interval": [
+                0.012500000000000011,
+                0.01874999999999999
+              ]
+            },
+            {
+              "cell": 67,
+              "full_interval": [
+                0.01874999999999999,
+                0.025000000000000022
+              ],
+              "full_chord": 0.006250000000000033,
+              "opening_overlap": 0.006250000000000033,
+              "clipped_interval": [
+                0.01874999999999999,
+                0.025000000000000022
+              ]
+            },
+            {
+              "cell": 68,
+              "full_interval": [
+                0.025000000000000022,
+                0.03125
+              ],
+              "full_chord": 0.006249999999999978,
+              "opening_overlap": 0.006249999999999978,
+              "clipped_interval": [
+                0.025000000000000022,
+                0.03125
+              ]
+            },
+            {
+              "cell": 69,
+              "full_interval": [
+                0.03125,
+                0.03749999999999998
+              ],
+              "full_chord": 0.006249999999999978,
+              "opening_overlap": 0.006249999999999978,
+              "clipped_interval": [
+                0.03125,
+                0.03749999999999998
+              ]
+            },
+            {
+              "cell": 70,
+              "full_interval": [
+                0.03749999999999998,
+                0.04375000000000001
+              ],
+              "full_chord": 0.006250000000000033,
+              "opening_overlap": 0.006250000000000033,
+              "clipped_interval": [
+                0.03749999999999998,
+                0.04375000000000001
+              ]
+            },
+            {
+              "cell": 71,
+              "full_interval": [
+                0.04375000000000001,
+                0.04999999999999999
+              ],
+              "full_chord": 0.006249999999999978,
+              "opening_overlap": 0.006249999999999978,
+              "clipped_interval": [
+                0.04375000000000001,
+                0.04999999999999999
+              ]
+            },
+            {
+              "cell": 72,
+              "full_interval": [
+                0.04999999999999999,
+                0.05625000000000002
+              ],
+              "full_chord": 0.006250000000000033,
+              "opening_overlap": 0.006250000000000033,
+              "clipped_interval": [
+                0.04999999999999999,
+                0.05625000000000002
+              ]
+            },
+            {
+              "cell": 73,
+              "full_interval": [
+                0.05625000000000002,
+                0.0625
+              ],
+              "full_chord": 0.006249999999999978,
+              "opening_overlap": 0.006249999999999978,
+              "clipped_interval": [
+                0.05625000000000002,
+                0.0625
+              ]
+            },
+            {
+              "cell": 74,
+              "full_interval": [
+                0.0625,
+                0.06874999999999998
+              ],
+              "full_chord": 0.006249999999999978,
+              "opening_overlap": 0.006249999999999978,
+              "clipped_interval": [
+                0.0625,
+                0.06874999999999998
+              ]
+            },
+            {
+              "cell": 75,
+              "full_interval": [
+                0.06874999999999998,
+                0.07500000000000001
+              ],
+              "full_chord": 0.006250000000000033,
+              "opening_overlap": 0.006250000000000033,
+              "clipped_interval": [
+                0.06874999999999998,
+                0.07500000000000001
+              ]
+            },
+            {
+              "cell": 76,
+              "full_interval": [
+                0.07500000000000001,
+                0.08124999999999999
+              ],
+              "full_chord": 0.006249999999999978,
+              "opening_overlap": 0.006249999999999978,
+              "clipped_interval": [
+                0.07500000000000001,
+                0.08124999999999999
+              ]
+            },
+            {
+              "cell": 77,
+              "full_interval": [
+                0.08124999999999999,
+                0.08750000000000002
+              ],
+              "full_chord": 0.006250000000000033,
+              "opening_overlap": 0.006250000000000033,
+              "clipped_interval": [
+                0.08124999999999999,
+                0.08750000000000002
+              ]
+            },
+            {
+              "cell": 78,
+              "full_interval": [
+                0.08750000000000002,
+                0.09375
+              ],
+              "full_chord": 0.006249999999999978,
+              "opening_overlap": 0.006249999999999978,
+              "clipped_interval": [
+                0.08750000000000002,
+                0.09375
+              ]
+            },
+            {
+              "cell": 79,
+              "full_interval": [
+                0.09375,
+                0.09999999999999998
+              ],
+              "full_chord": 0.006249999999999978,
+              "opening_overlap": 0.006249999999999978,
+              "clipped_interval": [
+                0.09375,
+                0.09999999999999998
+              ]
+            }
+          ],
+          "intersecting_cells": 32,
+          "current_spacing_minimum": 0.006249999999999978,
+          "current_spacing_median": 0.006249999999999978,
+          "current_spacing_maximum": 0.006250000000000033,
+          "effective_current_elements": 31.999999999999833
+        }
+      ]
+    },
+    {
+      "case": "localized_reference_refinement",
+      "passed": true,
+      "records": [
+        {
+          "reference_spacing": 0.025,
+          "nominal_reference_elements_across_opening": 8,
+          "opening": 0.2,
+          "opening_interval": [
+            -0.1,
+            0.1
+          ],
+          "chords": [
+            {
+              "cell": 7,
+              "full_interval": [
+                -0.12499999999999997,
+                0.0
+              ],
+              "full_chord": 0.12499999999999997,
+              "opening_overlap": 0.1,
+              "clipped_interval": [
+                -0.1,
+                0.0
+              ]
+            },
+            {
+              "cell": 8,
+              "full_interval": [
+                0.0,
+                0.12499999999999997
+              ],
+              "full_chord": 0.12499999999999997,
+              "opening_overlap": 0.1,
+              "clipped_interval": [
+                0.0,
+                0.1
+              ]
+            }
+          ],
+          "intersecting_cells": 2,
+          "current_spacing_minimum": 0.12499999999999997,
+          "current_spacing_median": 0.12499999999999997,
+          "current_spacing_maximum": 0.12499999999999997,
+          "effective_current_elements": 1.6000000000000005
+        },
+        {
+          "reference_spacing": 0.0125,
+          "nominal_reference_elements_across_opening": 16,
+          "opening": 0.2,
+          "opening_interval": [
+            -0.1,
+            0.1
+          ],
+          "chords": [
+            {
+              "cell": 15,
+              "full_interval": [
+                -0.11250000000000002,
+                0.0
+              ],
+              "full_chord": 0.11250000000000002,
+              "opening_overlap": 0.1,
+              "clipped_interval": [
+                -0.1,
+                0.0
+              ]
+            },
+            {
+              "cell": 16,
+              "full_interval": [
+                0.0,
+                0.11250000000000002
+              ],
+              "full_chord": 0.11250000000000002,
+              "opening_overlap": 0.1,
+              "clipped_interval": [
+                0.0,
+                0.1
+              ]
+            }
+          ],
+          "intersecting_cells": 2,
+          "current_spacing_minimum": 0.11250000000000002,
+          "current_spacing_median": 0.11250000000000002,
+          "current_spacing_maximum": 0.11250000000000002,
+          "effective_current_elements": 1.7777777777777777
+        },
+        {
+          "reference_spacing": 0.00625,
+          "nominal_reference_elements_across_opening": 32,
+          "opening": 0.2,
+          "opening_interval": [
+            -0.1,
+            0.1
+          ],
+          "chords": [
+            {
+              "cell": 31,
+              "full_interval": [
+                -0.10625000000000001,
+                0.0
+              ],
+              "full_chord": 0.10625000000000001,
+              "opening_overlap": 0.1,
+              "clipped_interval": [
+                -0.1,
+                0.0
+              ]
+            },
+            {
+              "cell": 32,
+              "full_interval": [
+                0.0,
+                0.10625000000000001
+              ],
+              "full_chord": 0.10625000000000001,
+              "opening_overlap": 0.1,
+              "clipped_interval": [
+                0.0,
+                0.1
+              ]
+            }
+          ],
+          "intersecting_cells": 2,
+          "current_spacing_minimum": 0.10625000000000001,
+          "current_spacing_median": 0.10625000000000001,
+          "current_spacing_maximum": 0.10625000000000001,
+          "effective_current_elements": 1.8823529411764706
+        }
+      ],
+      "reference_refinement_rejected_as_current_resolution": true
+    },
+    {
+      "case": "rejections",
+      "passed": true,
+      "rejected": [
+        {
+          "case": "inverted_cell",
+          "reason": "Nonpositive sampled current-map Jacobian."
+        },
+        {
+          "case": "coincident_edge",
+          "reason": "Section coincides with a current cell edge."
+        },
+        {
+          "case": "missing_coverage",
+          "reason": "Current section has a coverage gap or overlapping cells."
+        },
+        {
+          "case": "overlap",
+          "reason": "Current section has a coverage gap or overlapping cells."
+        },
+        {
+          "case": "negative_opening",
+          "reason": "Opening interval is closed, negative or reversed."
+        },
+        {
+          "case": "gap_inside_tiny_opening",
+          "reason": "Current section has a coverage gap or overlapping cells."
+        }
+      ]
+    }
+  ],
+  "opening_resolution_item9": "outstanding",
+  "verified_propagating_opening_range": null,
+  "near_tip_resolution_limit": null,
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/verify_opening_geometry.py": "52a76e493db725ca6038c4a1f8c11e93abc8abbb2dd52f2f6e80d6ded39970ff",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/opening_geometry.py": "4ad0d1f531b734f1603145da014ba225d06ad646b5a25e8ffdb515f8a06e70b7",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/circular_mesh.py": "b93ee25666c89977c9bf878dc921084b26c6c168be343f2b7f016c90ccda209f",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/OPENING_RESOLUTION.md": "209e278d330cc86c271e5bc7e1a488e13604e16451d0f32e4fb86f01742b1e8b",
+    "GOAL.md": "ec8d16cbeb707c561b68e3f82613aea946efb8383b9c743be7c9b4edeeab37dc"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "timestamp": "2026-12-04T23:35:49.234257+00:00",
+  "affected_case": "circular-prepared-pressure-a5-h0p2-R30-m8-t1p1-r1",
+  "affected_audit": "circular-prepared-pressure-a5-h0p2-R30-m8-t1p1-phase-r1",
+  "qualification": "Diagnostic only, regardless of numerical verdict. Source changed as worker was starting; exact executed producer version is ambiguous.",
+  "physical_MOOSE_model_and_trajectory_affected": false,
+  "other_audits_affected": false,
+  "old_source_archive": ".archive/20261203-previous-work/loaded-phase-before-fixed-history-KKT-6dc7c556ef7d194a.py",
+  "old_source_sha256": "6dc7c556ef7d194a2783309cb54d4076001cdd75a4fb9b6959c9897f6aa0bc0c",
+  "corrected_source_cohort": ".agent-runtime/circular-phase-KKT-cohort-r2",
+  "clean_phase_rerun_required": true,
+  "observed_queue_phase_state": {
+    "status": "running",
+    "pid": 800430,
+    "birth": "48439385",
+    "command": [
+      "/usr/bin/python3",
+      "validation/reference_model/wilson_landis/verify_loaded_prepared_crack_phase.py",
+      "circular-prepared-pressure-a5-h0p2-R30-m8-t1p1-r1",
+      "--name",
+      "circular-prepared-pressure-a5-h0p2-R30-m8-t1p1-phase-r1"
+    ],
+    "receipt": "validation/evidence/reference-model/circular-prepared-pressure-a5-h0p2-R30-m8-t1p1-phase-r1.json"
+  },
+  "regression_evidence": "validation/evidence/reference-model/loaded-phase-fixed-history-KKT-r1.json"
+}

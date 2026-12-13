@@ -1,0 +1,77 @@
+{
+  "created_at": "2026-12-04T13:04:43.466210+00:00",
+  "scope": "Diagnostic-only direction export, independent matrix check, exact four-rank field replay and branch/row trend measurements; physical implementation unchanged",
+  "source_sha256": {
+    "provenance/revision-20261203/jacobian-direction-export-known.json": "9e3d4aef9967955ce67afdea0b28c034fa73bffce5ec62d97dc6a78c3ddd6ff4",
+    "provenance/revision-20261203/jacobian-action-known-solution-rows-directionexport.json": "1c605ea37c98aea34940a4c5455eb49659e7bf401d21968151ae49d56fea0521",
+    "provenance/revision-20261203/jacobian-direction-export-source-preservation.json": "77d7454425e0efd8b80fa4c8612998e72daf9c121e43e3f2021f0bc870eeb384",
+    "validation/evidence/reference-model/kgd-lobatto7-jacobian-direction-branches.json": "53173ee05cd319f55f82d6ef6bc33afb556914df418e91255699d3c60d68ddbb",
+    "validation/evidence/reference-model/kgd-loaded-strain-branch-analysis.json": "e13c769e607a018830ae245a07619c6112492ceedc0007430859b126fea506b7",
+    "validation/evidence/reference-model/kgd-loaded-branch-row-diagnostic-summary.json": "ab0d2dba25e76455d003171605949e0c075569128e54f1af09391f8b5498823e",
+    ".agent-runtime/prioritized-direction-branches-state.json": "d3ff35dca86777c8a3b7d56ccfad0fa6cdcbf2430ec420b9841d57c7b90e2b60",
+    ".agent-runtime/prioritize-direction-branches.py": "96d59f68d5ea0c53be460543ac9f33c60f25a5fcc66284152ebbccded9b69614",
+    ".agent-runtime/run-loaded-jacobian-direction-branches.py": "aebe138eaf3fe58374e592b2be66259ad097b0536db3aa9a804f12f2ad0fb3e5",
+    ".agent-runtime/jacobian-direction-export-build.log": "85abb13f0860ed3edbfdc6108046b5f977f30459d9c34425757988836c48f4c1"
+  },
+  "library_sha256": "ac04299a0263f58db00b516fd724dad99c25c42808a6ab3204cf709052c370c7",
+  "mechanical_pressure_trends": [
+    {
+      "column": "ux",
+      "mechanical_error_reduction_1em9_to_1em11": 58.20310101546444,
+      "pressure_error_growth_1em9_to_1em11": 53.5424581977655
+    },
+    {
+      "column": "uy",
+      "mechanical_error_reduction_1em9_to_1em11": 201.38434000898155,
+      "pressure_error_growth_1em9_to_1em11": 75.53894448203353
+    }
+  ],
+  "observed_resumed_workers": [
+    {
+      "pid": 2395897,
+      "start_time": "42958089",
+      "state": "R"
+    },
+    {
+      "pid": 2395898,
+      "start_time": "42958089",
+      "state": "R"
+    },
+    {
+      "pid": 2395899,
+      "start_time": "42958089",
+      "state": "R"
+    },
+    {
+      "pid": 2395900,
+      "start_time": "42958089",
+      "state": "R"
+    },
+    {
+      "pid": 2773545,
+      "start_time": "44032364",
+      "state": "R"
+    },
+    {
+      "pid": 2773547,
+      "start_time": "44032364",
+      "state": "R"
+    },
+    {
+      "pid": 2773548,
+      "start_time": "44032364",
+      "state": "R"
+    },
+    {
+      "pid": 2773549,
+      "start_time": "44032364",
+      "state": "R"
+    }
+  ],
+  "limitations": [
+    "Branch crossings do not alone prove the source of a global difference",
+    "Floating-point signs of near-zero principal strains are uncertain",
+    "No full sharp-state tangent or nonlinear propagation convergence established",
+    "Full source geometry/mesh and all-figure comparisons remain incomplete"
+  ]
+}

@@ -1,0 +1,79 @@
+\section{Verification}
+\label{sec:verification}
+
+Verification addresses the finite solid law, capillary pressure coupling,
+separate fluid masses and the flow closure. The single-solid checks in
+Appendix~\ref{sec:ct-native-wl-evidence} establish intact reference-model
+correspondence and the constitutive small-opening limit. Numerical recovery
+of a hydraulic-fracture solution also requires matching its flow law,
+initial data, boundary work, regularization and spatial resolution.
+
+The implementation uses continuous quadratic displacement and enriched
+Galerkin pressure and saturation. Each enriched field comprises a continuous
+linear part and one constant correction on each element. Separate gas and
+water balances use a common conservative facet flux. Backward Euler storage
+uses successive reconstructed phase masses, including deformation, damage,
+pressure and saturation dependence. Entropy viscosity is prepared from an
+accepted state and held fixed during the next nonlinear solve.
+
+\input{sections/two_phase_grain_compliance_checks}
+
+\subsection{Matrix and fixed-opening flow}
+
+The matrix-flow sequence starts with a rigid gas--water Buckley--Leverett
+core flood at zero capillary pressure. An independent entropy solution
+provides the saturation profile and breakthrough time. Cell and global
+phase-mass ledgers test conservation, while spatial and temporal refinement
+measure profile accuracy. Capillary tests add the pressure difference and
+its storage and work contributions before the skeleton is allowed to move.
+
+\input{sections/two_phase_core_flood_checks}
+
+Fixed openings isolate the hydraulic closure from fracture growth. The
+checks include the phase-fraction sweep, both pure-fluid Poiseuille limits,
+variable-fraction weak work and oblique openings. Gas and water retain
+separate masses. Moving-solid tests must include the reconstructed intrinsic
+velocity gradients and the pressure and viscous contributions to aggregate
+work. Numerical pressure-penalty and entropy-diffusion work must be accounted
+for separately from physical dissipation.
+
+\input{sections/two_phase_capillary_closure_checks}
+
+\input{sections/two_phase_deforming_mesh_checks}
+
+Flow through a propagating opening requires a separate resolution study with
+the physical phase viscosities. At matched growth stages and distances behind
+the tip, we measure opening from the normal difference of two solid-side
+displacement traces and measure actual deformed element spacings. Approximately
+eight elements across that opening are compared with finer transverse
+resolution. Damage-band width and the localization of opening and velocity
+gradients are recorded separately. Transverse phase-velocity profiles,
+integrated phase fluxes and, where applicable, slit conductance delimit the
+verified opening range and unresolved near-tip region. The sequence starts
+with one fluid and then includes capillary gas--water flow. This study remains
+outstanding; matched Wilson--Landis benchmarks retain the published
+apparent-viscosity correction.
+
+\input{sections/two_phase_small_opening_checks}
+
+\input{sections/two_phase_hydraulic_limit_checks}
+
+\subsection{Hydraulic propagation and two-fluid fracture}
+
+The single-fluid hydraulic benchmarks follow Wilson and
+Landis~\cite{wilson2016hydraulic}. The comparison program includes all their
+figures, with particular emphasis on KGD opening profiles, fracture lengths
+and inlet pressure versus injected volume. The finite solid is retained as
+its pressure and fracture energy approach the stated small-opening ordering.
+A matched benchmark flow specialization must be distinguished from the
+active intrinsic Newtonian closure. Boundary conditions, initial crack
+preparation, hydraulic aperture regularization and pressure/injection
+normalizations accompany each comparison.
+
+A converged equilibrium, a verified phase-mass ledger and resolved work are
+prerequisites for interpreting a propagation curve. A nonlinear iteration
+limit or minimum-load-step failure does not define the critical pressure.
+Complete KGD propagation and the full published-figure comparisons remain
+unfinished. Gas--water fracture calculations follow the single-fluid
+verification and must resolve capillary pressure, separate fluid inventories
+and their influence on the opening and flow profiles.

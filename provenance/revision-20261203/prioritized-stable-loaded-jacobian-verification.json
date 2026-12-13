@@ -1,0 +1,59 @@
+{
+  "created_at": "2026-12-04T12:55:19.431176+00:00",
+  "scope": "Completed sharp-state diagnostic and verified reversible CPU allocation; no changed physical equations or simulation restarts",
+  "source_sha256": {
+    "validation/evidence/reference-model/kgd-loaded-jacobian-row-analysis-stable.json": "3945d58bcba2dd98844329a2a47b27173101d5761f057b3ce6c467b9b2d5b846",
+    "validation/evidence/reference-model/kgd-lobatto7-jacobian-stable-spectral-row-blocks.json": "b81481e2b0bf2b7b632fb6b7f9b6a0e795b511b6387170b3c453ab53915f683d",
+    ".agent-runtime/prioritized-loaded-tangent-state.json": "afa9ded45127b6616c2cb7cdd68a5f88f16facf26ecb2e364ded7ae5e05a3067",
+    ".agent-runtime/prioritize-loaded-tangent.py": "f518234ff3c9300e46d1dd5e016f7361b9b504dd537fe3d681dbfd94969b6389",
+    ".agent-runtime/run-loaded-jacobian-stable-spectral-priority.py": "ef8afeea6d48ac3adb8bf7b4ce2119c1edd796e92c72923bf4de419b51ddbe3e",
+    "provenance/revision-20261203/merger-h1-staging.json": "834331700b2bdf980e0e4924b79de12a0e11c2e661a36cea80883b8ec0909a2d",
+    ".agent-runtime/continue-merger-h1.py": "15b0af80821b71670c7a2c175bbe7be1d49b74cf11e54499a337c9a6b6c4489d"
+  },
+  "observed_resumed_worker_identities": [
+    {
+      "pid": 2395897,
+      "start_time": "42958089",
+      "current_state": "R"
+    },
+    {
+      "pid": 2395898,
+      "start_time": "42958089",
+      "current_state": "R"
+    },
+    {
+      "pid": 2395899,
+      "start_time": "42958089",
+      "current_state": "R"
+    },
+    {
+      "pid": 2395900,
+      "start_time": "42958089",
+      "current_state": "R"
+    },
+    {
+      "pid": 2773545,
+      "start_time": "44032364",
+      "current_state": "R"
+    },
+    {
+      "pid": 2773547,
+      "start_time": "44032364",
+      "current_state": "R"
+    },
+    {
+      "pid": 2773548,
+      "start_time": "44032364",
+      "current_state": "R"
+    },
+    {
+      "pid": 2773549,
+      "start_time": "44032364",
+      "current_state": "R"
+    }
+  ],
+  "maximum_directional_relative_error_change": 4.2084485717261075e-13,
+  "maximum_relative_action_norm_change": 4.566798324987712e-14,
+  "maximum_new_relative_difference": 8.068387423869051e-05,
+  "limitation": "The two real local numerical fixes do not explain the sharp-state directional differences. Sign-branch effects, full tangent accuracy and nonlinear propagation convergence remain unresolved."
+}

@@ -1,0 +1,35 @@
+{
+  "created_at": "2026-12-04T13:40:31.131587+00:00",
+  "scope": "Replacement arithmetic for the same full backward-Euler phase masses; scalar/general material histories, all-variable derivatives, coupled phase ledgers and parent EG/EV core-flood regression",
+  "library_sha256": "b385311a0e65a10232fee91d103e045fcf9009256fd953be882966d9dd10f221",
+  "source_sha256": {
+    "validation/evidence/reference-model/storage-small-increment-stable.json": "3c7ff0fe9f8d8304b801ccfbd9c20286ae47a95e3ad0547125fa3a141ab8487f",
+    "validation/evidence/reference-model/stable-storage-material.json": "15db27bdc46f81866bbf59f8ea9f217824f7de985551c035411a84758afbeee8",
+    "validation/evidence/reference-model/stable-storage-general-history.json": "419f363711a90ee15cbaa2fff119c78ecdfe2957b33a0c6031931b1bb463c349",
+    "validation/evidence/reference-model/stable-storage-eg-jacobian.json": "1c06b79c788388a60785593ec46c6a5a3239052c413707ab4bf96f9487833e1c",
+    "validation/evidence/reference-model/stable-storage-printed-eg-jacobian.json": "b88135d035e52cd727f835eb8fbcd3652b657e1cae0c921c9e028e9d6ea2bbe0",
+    "validation/evidence/reference-model/stable-storage-damage-jacobian.json": "627283a1606ffc1db21943b398f8134651d2dd68b51522f203f3c8889426d27f",
+    "validation/evidence/reference-model/stable-storage-fracture-mass.json": "2a86d1a72c5d9a59fe0a0afd9c3b4fa13930086743d00cda390d5cac03d118f6",
+    "validation/evidence/reference-model/stable-storage-core-flood-eg-ev.json": "398797a1b69bd2c61ed7c3f6e0531b3b9d98941a79f02283a0be7574fbd37ab2",
+    ".agent-runtime/stable-storage-cohort/manifest.json": "88ac59b0033deb889781379e7c499281a889a2baee763c5b69a305095c062ac5",
+    "moose_app/src/materials/ADReferenceDamageEnergy.C": "cbfc042d49b74c8b714ab8ed154ad01c0b29addb277d075882dd19f057001471",
+    "moose_app/include/materials/ADReferenceDamageEnergy.h": "59500e62ef5dedd24a776f616449155e6521c309a2389bcd70effec1c283c071",
+    "references/notes/storage-increment-precision.md": "437ee9d9fe9b8dc8971f79ce3d6a00efff3f177c211e0b8b3060a60810c72641",
+    "validation/reference_model/verify_weighted_fracture_transport.py": "cd9e2a25818690825a516e8610c7c818621f2ee6c731f3f94e66fbfe7751939e",
+    ".agent-runtime/stable-storage-increment-build.log": "d296be88c308b7501fd073b6b3bf1fa1775cea3283654cca7bea3db268dce1e9",
+    ".agent-runtime/stable-storage-core-flood.py": "39ed2a90c619baa83cc8bb7864b2bded1083f19d8c8fffe2bdec15e62306611f",
+    ".archive/20261203-previous-work/storage-increment-original/manifest.json": "db9b506f874e3cc29398167e343c5ec307faaba4e7148bc7671796ed604db703",
+    ".archive/20261203-previous-work/transport-auditor-source-versions/stable-storage-case-label-correction.json": "06553675a5803051505afcb9241770c47e4b68bc2007566eedbab08c4dc554fa"
+  },
+  "changed_physical_source_files": [
+    "moose_app/include/materials/ADReferenceDamageEnergy.h",
+    "moose_app/src/materials/ADReferenceDamageEnergy.C"
+  ],
+  "auditor_condensed_default_metrics_preserved": true,
+  "limits": [
+    "No coupled KGD improvement or full Wilson-Landis reproduction established",
+    "Old-format native material checkpoints require fresh initialization or verified primary-field transfer",
+    "Tiny-increment high-precision cases are affine scalar strain reductions; general 3D history checks cover ordinary increments",
+    "Final scientific snapshot and reviewer/editorial gates remain incomplete"
+  ]
+}

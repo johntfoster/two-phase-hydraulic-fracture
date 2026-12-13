@@ -1,0 +1,24 @@
+scope: Phase profiles on measured current-normal sections
+reconstruction: validation/reference_model/deformed_normal_flow.py
+entrypoint: validation/reference_model/measure_deformed_normal_flow.py
+new_MOOSE_objects: none
+new_physical_equations: none
+controlling_equations:
+  - eq:ct-flow-relative-gradient
+  - eq:ct-flow-viscous-dissipation
+  - eq:ct-flow-plate-limit
+preserved: finite-compliance phase fractions, intrinsic velocity fields, solid velocity, separate phase flux vectors, intrinsic densities, full three-dimensional deviatoric heating
+projected_derivatives:
+  intrinsic: t dot grad_x(v_f) n
+  relative: t dot (grad_x(v_f)-grad_x(v_s)) n
+  pressure: grad_x(pbar_f) dot t
+capillary_gas_gradient: grad_x(pbar_w) + c grad_x(S_g), within each EG cell
+facet_pressure_work: unchanged in the solved residual; profile gradients are cellwise quantities
+quadrature: original current-section orders8 and16, with trace jumps retained
+window_profiles: retained when current geometry exists even if the preferred opening fit is absent
+physical_aperture_from_window: false
+verification: deformed-normal-flow-controls-r1, twenty-four rotated states plus eight exact horizontal reductions
+verified_quantities: separate phase intrinsic and relative normal derivatives, capillary pressure gradients, covariant phase flux and solid velocity, invariant phase fractions/densities/heating
+actual_water_fields: pressure-work-stiff-water-low-permeability-n24-state13p5ms-deformed-normal-flow-r1
+slit_conductance_verified: false
+propagating_opening_resolution_verified: false

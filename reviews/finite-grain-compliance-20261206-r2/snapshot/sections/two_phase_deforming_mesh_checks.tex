@@ -1,0 +1,200 @@
+\subsubsection{Balance checks on a graded deforming mesh}
+\label{sec:verification-graded-deforming-mesh}
+
+A sealed single-water calculation tests the coupled equations on elements
+refined normal to a prepared crack. All data in this check are nondimensional.
+The reference domain is $[0,6]^2$, with $G=0.3$, $K=0.6$, $K_s=3$,
+$\phi_{s0}=0.8$, $G_{cs}=0.0025$ and $\ell_s=0.5$.
+The intrinsic reference densities are one, the water bulk modulus is ten,
+the water viscosity is $0.2$ and the matrix permeability is $10^{-5}$.
+The damage rate coefficient is $10^{-3}$. Displacement and fluid velocity
+vanish on the outer boundary. Damage is fixed at one on the seed
+$2\leq X_1\leq4$, $X_2=3$. We first equilibrate displacement and damage
+at zero pressure using the finite material, then initialize the fluid mass
+on that equilibrium. The mesh has eight elements along $X_1$ and 736
+quadratic quadrilaterals in total. Its central strip $|X_2-3|\leq0.75$
+has reference normal spacing $0.75/32$; the outer spacing grows by a factor
+of 1.25, capped at 0.75.
+
+Six backward-Euler steps of size $0.01$ include an initial source-free step,
+which preserves pressure, damage, displacement and fluid velocity exactly.
+Subsequent steps inject water at total reference mass rate $0.1$ through a
+compact source centered at $(3,3)$ with half-width $0.75$. Its density is
+proportional to the product of two squared parabolas and has unit reference
+integral. The final injected water mass is $0.005$.
+Table~\ref{tab:graded-deforming-ledgers} reports independent reconstructed
+mass and work discrepancies over all saved steps. The chemical-potential
+mass test includes the continuous EG test and its cell correction. The
+stored-energy accounting retains the backward-Euler chain remainder,
+chemical-potential projection, centered facet, pressure-penalty and source
+projection terms. Its balance therefore supplies an accounting check;
+energy stability requires a separate argument. The smallest sampled pore
+fraction over all saved volume, facet and corner points is $0.19808$.
+
+\begin{table}[tbp]
+\centering
+\caption{Independent balance checks for the six-step graded-mesh water
+calculation. Mass rates and energies use the stated nondimensional units.
+The relative mechanical and chemical-mass residual gates are $2\times10^{-6}$.}
+\label{tab:graded-deforming-ledgers}
+\begin{tabular}{lc}
+\toprule
+Quantity & Maximum discrepancy\\
+\midrule
+Element water mass rate & $8.70\times10^{-14}$\\
+Global water mass & $1.34\times10^{-15}$\\
+Relative aggregate mechanical weak work & $2.65\times10^{-10}$\\
+Relative chemical-potential mass test & $6.17\times10^{-13}$\\
+Reconstructed and compiled mean stored energy & $7.59\times10^{-19}$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The same material and source on a uniform $16\times16$ mesh also pass a
+200-step history to time $2$. Across all 201 saved states, the smallest
+sampled pore fraction is $0.18674$. The maximum element water mass-rate
+defect is $1.05\times10^{-10}$, the relative aggregate mechanical-work
+defect is $5.63\times10^{-8}$ and the relative chemical-potential mass-test
+residual is $6.82\times10^{-9}$. The reference tip at $\alpha=0.5$ advances
+only $0.02280$ on each side, compared with the reference element spacing
+$0.375$. This subelement shift does not establish spatially verified
+propagation. The final opening candidate at $X_1=3.5$ is $0.08787$ and spans
+only $0.217$ effective current elements. The longer balance history therefore
+also leaves the aperture-resolution gate open.
+
+Section measurements distinguish balance accuracy from aperture resolution.
+At reference station $X_1=3.5$ and time $0.06$, the displacement-patch fit
+gives an opening candidate of $0.01274$, whereas the width between the two
+$\alpha=0.5$ crossings is $0.59072$. The candidate spans only $0.450$
+effective current elements, measured using the actual deformed element
+chords. The fitted sides remain unaccepted as physical crack walls.
+This section intersects the source support and has moving solid, so a
+fully developed stationary-slit comparison does not apply. These results
+verify the short coupled balance checks and establish the need for further
+opening resolution; they do not establish a physical-viscosity aperture
+range or a propagating-crack limit.
+
+
+\subsubsection{Checks with physical material units}
+\label{sec:verification-physical-data-checks}
+
+Table~\ref{tab:physical-data-checks} specifies a second set of prescribed
+material data for the physical-viscosity calculations. These values define
+an illustrative test case rather than a calibrated porous material.
+We use length, pressure, time and density scales
+$L_\star=10^{-3}\,\mathrm{m}$, $P_\star=1.2\times10^9\,\mathrm{Pa}$,
+$T_\star=10^{-2}\,\mathrm{s}$ and
+$\rho_\star=10^3\,\mathrm{kg\,m^{-3}}$.
+In particular, the nondimensional dynamic viscosity, isotropic permeability
+and fracture energy are
+\begin{equation}
+ \widehat\mu_f^{\rm visc}=\frac{\mu_f^{\rm visc}}{P_\star T_\star},\qquad
+ \widehat\kappa_f=\frac{\kappa_f}{L_\star^2},\qquad
+ \widehat G_{cs}=\frac{G_{cs}}{P_\star L_\star}.
+ \label{eq:verification-physical-unit-scales}
+\end{equation}
+Thus the water viscosity is $8.3333\times10^{-11}$ in the nondimensional
+calculation. The small numerical value follows from the stated units;
+it contains no aperture or stretch multiplier. A two-dimensional reference
+mass source per unit thickness has scale
+$\rho_\star L_\star^2/T_\star=0.1\,\mathrm{kg\,m^{-1}\,s^{-1}}$.
+
+\begin{table}[tbp]
+\centering
+\caption{Prescribed physical data for the unit and water preflight checks.
+Gas properties enter the material checks; the coupled preflight contains
+water only. Both fluids use the EOS in Eq.~\eqref{eq:ct-fluid-eos}.}
+\label{tab:physical-data-checks}
+\begin{tabular}{ll}
+\toprule
+Property & Value\\
+\midrule
+$G$, $K$, $K_s$ & $1.2$, $3$, $30\,\mathrm{GPa}$\\
+$\phi_{s0}$ & $0.8$\\
+$\bar\rho_{s0}$, $\bar\rho_{g0}$, $\bar\rho_{w0}$
+ & $2600$, $1.2$, $1000\,\mathrm{kg\,m^{-3}}$\\
+$\grainmod{g}$, $\grainmod{w}$ & $10^5\,\mathrm{Pa}$, $2.2\,\mathrm{GPa}$\\
+$\mu_g^{\rm visc}$, $\mu_w^{\rm visc}$
+ & $1.8\times10^{-5}$, $10^{-3}\,\mathrm{Pa\,s}$\\
+$\kappa_g$, $\kappa_w$ & $10^{-14}\,\mathrm{m^2}$\\
+$G_{cs}$, $\ell_s$ & $10\,\mathrm{J\,m^{-2}}$, $10^{-4}\,\mathrm{m}$\\
+$\eta_\alpha$ & $1\,\mathrm{Pa\,s}$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Evaluating the scalar constitutive reference in SI and nondimensional units
+preserves the mineral volume, phase fractions, phase masses and their
+increments, energy, phase fluxes and viscous heating. The checks include
+18 combinations with $\mathbf F=\operatorname{diag}(1.005,0.998,1)$,
+$\alpha\in\{0,0.45,1\}$, $S\in\{0,0.25,1\}$ and water pressure
+zero or $0.2\,\mathrm{MPa}$. These unit checks use
+$\gamma(S)=10^3+10^4S^2$ in pascals and include nonuniform local gradients.
+Six pairs of compiled
+material evaluations at intact, partially damaged and fully damaged states,
+with uniform damage, water pressure $0.2\,\mathrm{MPa}$ and saturation
+zero or $0.25$, agree within
+$3.87\times10^{-12}$ in the relative covariance comparison. Analytically
+zero phase-fraction gradients are checked with a separate absolute scaled
+tolerance of $5\times10^{-14}$.
+
+The coupled water preflight uses the same sealed $6\,\mathrm{mm}$ square and finite
+source support as the preceding balance checks, with an $8\times8$ mesh
+and zero capillary energy.
+Two steps of size $0.01$ comprise one source-free step and one injection
+step at nondimensional reference mass rate $10^{-4}$. The source-free
+step preserves all fields exactly after mechanical preparation. Tightening
+the flow solve alone reduces the injection weak-work discrepancy but leaves
+a small preparation transient. With both preparation and flow converged,
+the maximum relative aggregate weak-work discrepancy is
+$2.90\times10^{-8}$, the element water mass-rate discrepancy is
+$1.26\times10^{-13}$ and the relative chemical-potential mass-test residual
+is $1.16\times10^{-10}$. These discrepancies use the stated nondimensional
+units and the same $2\times10^{-6}$ relative work gates as the preceding
+checks.
+
+This coarse mesh supplies no accepted physical aperture. Intact-side
+patches are sought at reference normal distances between $3\ell_s$ and
+$5.5\ell_s$, with damage thresholds and polynomial fits varied independently.
+At $X_1=3.5$, the widths between the two damage-contour crossings are
+$1.35$, $0.75$ and $0.15\,\mathrm{mm}$ for $\alpha=0.1$, $0.5$ and $0.9$.
+These diffuse widths remain distinct from aperture. The seed-connected
+centerline tips at $\alpha=0.25$, $0.5$ and $0.75$ have zero reference advance.
+The preflight therefore establishes balance and unit consistency, while
+physical-viscosity propagation, current opening resolution and the
+near-tip flow limit remain unverified.
+
+A graded $11520$-element calculation uses the same physical data, with
+the source-support edges aligned to element faces. Two steps of
+$0.5\,\mathrm{ms}$ include one source-free step and one injection step
+at reference mass rate $10^{-3}\,\mathrm{kg\,m^{-1}\,s^{-1}}$.
+The independent element water mass-rate discrepancy is
+$1.62\times10^{-14}$ in nondimensional units, and all saved volume,
+facet and corner samples satisfy the pore, deformation and saturation
+constraints. The relative homogeneous-test mechanical-work residual is
+$6.31\times10^{-12}$; the relative chemical-potential mass-test residual
+is $1.88\times10^{-13}$. The mechanical test removes the nodal extension
+of the stored exterior solid velocity and accounts explicitly for its
+mixture and relative-phase work. The sum of absolute removed-work terms
+is at most $1.03\times10^{-23}$ of the work scale. Intrinsic phase
+velocities are exactly zero on the exterior boundary.
+
+At five current distances between $0.25\ell_s$ and $5\ell_s$ behind the
+seed-connected $0.5$ damage contour, the primary fitted opening candidates
+range from $16.3$ to $73.2\,\mathrm{nm}$. Their physical sides remain
+unaccepted. The measured deformed normal element spacings are
+$1.56$--$1.60\,\mathrm{\mu m}$, giving only $0.0104$--$0.0459$
+effective elements across those candidates. Within the
+$1.1\,\mathrm{mm}$ sampling window, the $5$--$95\%$ spans of the positive
+along-crack volume flux and shear heating are respectively
+$823$--$904\,\mathrm{\mu m}$ and $10.8$--$13.0\,\mathrm{\mu m}$.
+These localization spans and the damage-contour width are measured
+separately from the fitted displacement opening. The contour motion is
+smaller than one local along-crack element. The calculation verifies the
+discrete balances at physical viscosity; resolved propagation and slit
+conductance at an independently identified opening require further
+loading and refinement.
+
+\input{sections/two_phase_diffuse_strip_checks}
+
+\input{sections/two_phase_pressure_quadrature_checks}

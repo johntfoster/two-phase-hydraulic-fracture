@@ -1,0 +1,197 @@
+\section{First law and isothermal Coleman--Noll restrictions}
+\label{sec:ct-thermodynamics}
+
+The local power balance must account for the transport of both phase energy
+and capillary energy through a volume that follows the skeleton. We first
+collect the reversible coefficients and then combine the free-energy and
+kinetic-energy rates.
+
+For any phase-specific scalar $\Upsilon_\xi$, the parent transport identity is
+\begin{equation}
+ \begin{split}
+ &\sder{(\rho_\xi\Upsilon_\xi)}
+  +\rho_\xi\Upsilon_\xi\nabla_{\mathbf x}\cdot\mathbf v_{\mathcal S}
+  +\nabla_{\mathbf x}\cdot
+     [\rho_\xi\Upsilon_\xi(\mathbf v_\xi-\mathbf v_{\mathcal S})]\\
+ &\hspace{3em}=\rho_\xi\pder\xi{\Upsilon_\xi}
+                  +\Upsilon_\xi\dot c_\xi.
+ \end{split}
+ \label{eq:ct-conservative-rate}
+\end{equation}
+This identity keeps the transport relative to the skeleton explicit.
+Because the phase field follows the solids, we write
+$\dot\alpha=D_{\mathcal S}\alpha/Dt$. The spatial phase-field gradient obeys
+\begin{equation}
+ \sder{(\nabla_{\mathbf x}\alpha)}
+ =\nabla_{\mathbf x}\left(\sder \alpha\right)
+  -(\nabla_{\mathbf x}\mathbf v_{\mathcal S})^T\nabla_{\mathbf x}\alpha.
+ \label{eq:ct-gradient-rate}
+\end{equation}
+
+The last term is the change in the crack gradient caused by deformation. Its
+contraction with the microstress gives the second term in
+\eqref{eq:ct-stress-microstress}. Before imposing fraction equilibrium,
+differentiating the stored energy gives
+\begin{equation}
+ \begin{split}
+ &\sum_\xi\left(\rho_\xi\pder\xi{\psi_\xi}+\psi_\xi\dot c_\xi\right)
+ +\sder{(\phi\gamma)}+\phi\gamma\nabla_{\mathbf x}\cdot\mathbf v_{\mathcal S}\\
+ ={}&\sum_s\boldsymbol\sigma_s':\nabla_{\mathbf x}\mathbf v_{\mathcal S}
+ +\sum_s\frac{\phi_s\bar p_s}{\bar\rho_s}\sder{\bar\rho_s}
+ +\sum_f\frac{\phi_f\bar p_f}{\bar\rho_f}\pder f{\bar\rho_f}\\
+ &+Y\dot \alpha+\boldsymbol\xi_\alpha\cdot\nabla_{\mathbf x}\dot \alpha
+ +\sum_\xi\psi_\xi\dot c_\xi
+ +\sum_f\gamma_f\sder{\phi_f}
+ +\phi\gamma\nabla_{\mathbf x}\cdot\mathbf v_{\mathcal S}.
+ \end{split}
+ \label{eq:ct-raw-rate}
+\end{equation}
+We use the parent's caloric energies
+$e_\xi=\psi_\xi+\theta\mathfrak s_\xi$ and
+$u_\gamma=\gamma+\theta\mathfrak s_\gamma$.
+Isothermal conditions do not make the entropy zero. A smooth thermal extension
+of each specific energy supplies the parent's entropy
+$\mathfrak s_\xi=-\partial\psi_\xi/\partial\theta$ and a positive heat
+capacity. The fracture and capillary parameters do not depend on temperature in
+this example. The entropy inequality at uniform temperature is
+\begin{equation}
+ \begin{split}
+ &\sum_\xi\left(\rho_\xi\pder\xi{\mathfrak s_\xi}
+                        +\mathfrak s_\xi\dot c_\xi\right)
+ +\sder{(\phi\mathfrak s_\gamma)}
+ +\phi\mathfrak s_\gamma\nabla_{\mathbf x}\cdot\mathbf v_{\mathcal S}\\
+ &\qquad+\sum_\xi\nabla_{\mathbf x}\cdot(\mathbf q_\xi/\theta)
+          -\sum_\xi\rho_\xi r_\xi/\theta\geq0.
+ \end{split}
+ \label{eq:ct-entropy}
+\end{equation}
+Here $\mathbf q_\xi$ and $\rho_\xi r_\xi$ are the parent's heat flux and
+external heat supply. A compatible thermal first law, written for the
+whole mixture, is
+\begin{equation}
+ \begin{split}
+ &\sum_\xi\left(\rho_\xi\pder\xi{e_\xi}+e_\xi\dot c_\xi\right)
+ +\sder{(\phi u_\gamma)}+\phi u_\gamma\nabla_{\mathbf x}\cdot\mathbf v_{\mathcal S}\\
+ ={}&\sum_s\boldsymbol\sigma_s':\nabla_{\mathbf x}\mathbf v_{\mathcal S}
+ +\sum_\xi\frac{\pi_\xi}{\bar\rho_\xi}\pder\xi{\bar\rho_\xi}
+ +\sum_\xi\left(\frac{\pi_\xi}{\phi_\xi}+\lambda\right)\sder{\phi_\xi}\\
+ &+a_\alpha\dot \alpha+\boldsymbol\xi_\alpha^{\rm a}\cdot\nabla_{\mathbf x}\dot \alpha
+ -\sum_\xi L_\xi\dot c_\xi+\sum_\xi\rho_\xi e_\xi^{\rm int}
+ +\phi\gamma\nabla_{\mathbf x}\cdot\mathbf v_{\mathcal S}
+ -\sum_\xi\nabla_{\mathbf x}\cdot\mathbf q_\xi+\sum_\xi\rho_\xi r_\xi.
+ \end{split}
+ \label{eq:ct-thermal-first-law}
+\end{equation}
+The actual phase-field power coefficients obey
+$a_\alpha-\nabla_{\mathbf x}\cdot\boldsymbol\xi_\alpha^{\rm a}=b_\alpha$.
+In this balance the mechanical stresses are constitutive coefficients until we
+impose \eqref{eq:ct-stress-microstress}. The parent's interaction condition is
+$\sum_\xi\rho_\xi e_\xi^{\rm int}=-\sum_\xi\mathbf b_\xi\cdot\mathbf v_\xi$:
+ordinary transfers sum to zero, while drag converts mechanical energy into heat.
+
+Equation~\eqref{eq:ct-thermal-first-law} contains two corrections to the printed
+parent accounting. First, the interfacial storage and entropy use conservative
+rates over the volume that follows the skeleton, together with the reversible
+power $\phi\gamma\nabla_{\mathbf x}\cdot\mathbf v_{\mathcal S}$.
+Second, the work of changing a fluid's intrinsic density follows that fluid,
+whereas the work of changing the fractions follows the skeleton. Substituting
+$D_{\mathcal S}\bar\rho_f/Dt$ for $D_f\bar\rho_f/Dt$ would omit
+$\sum_f\phi_f\bar p_f(\mathbf v_f-\mathbf v_{\mathcal S})\cdot
+\nabla_{\mathbf x}\log\bar\rho_f$. No additional empirical force is introduced.
+
+Subtracting the free-energy rate from the first law gives the isothermal
+Coleman--Noll inequality, in which each coefficient multiplies a rate:
+\begin{equation}
+ \begin{split}
+ 0\leq{}&\left[\sum_s\boldsymbol\sigma_s'
+       -\sum_s\rho_s\frac{\partial\psi_s^{\rm pf}}{\partial\mathbf F}\mathbf F^T
+       +\nabla_{\mathbf x}\alpha\otimes\boldsymbol\xi_\alpha\right]
+                         :\nabla_{\mathbf x}\mathbf v_{\mathcal S}\\
+ &+\sum_\xi\left(\frac{\pi_\xi}{\bar\rho_\xi}
+             -\sum_\zeta\rho_\zeta\frac{\partial\psi_\zeta}
+                                              {\partial\bar\rho_\xi}\right)
+                    \pder\xi{\bar\rho_\xi}\\
+ &+\sum_\xi\left(\frac{\pi_\xi}{\phi_\xi}+\lambda
+             -\sum_\zeta\rho_\zeta\frac{\partial\psi_\zeta}{\partial\phi_\xi}
+             -\gamma_\xi\right)\sder{\phi_\xi}\\
+ &+(\boldsymbol\xi_\alpha^{\rm a}-\boldsymbol\xi_\alpha)\cdot\nabla_{\mathbf x}\dot \alpha
+ +(a_\alpha-Y)\dot \alpha-\sum_\xi(\psi_\xi+L_\xi)\dot c_\xi
+                 +\sum_\xi\rho_\xi e_\xi^{\rm int}.
+ \end{split}
+ \label{eq:ct-coleman-noll}
+\end{equation}
+The right-hand side is temperature times the entropy production. For the
+inequality to hold for arbitrary rates, the coefficients of the independent
+reversible rates must vanish. This recovers the primitive restrictions, the
+effective stress, and $\boldsymbol\xi_\alpha^{\rm a}=\boldsymbol\xi_\alpha$.
+The fraction rates sum to zero, so they determine only a common multiplier.
+The independent true-deformation and scalar-distension coefficients agree by
+\eqref{eq:ct-scalar-compatibility}. The phase-field power has
+$a_\alpha-Y=R_\alpha$.
+Thermal-gradient, electrical, plastic, and within-phase diffusion powers vanish
+under the stated specialization.
+
+Using the mass balances and fraction equilibrium gives the equivalent
+free-energy identity
+\begin{equation}
+ \begin{split}
+ &\sum_\xi\left(\rho_\xi\pder\xi{\psi_\xi}+\psi_\xi\dot c_\xi\right)
+       +\sder{(\phi\gamma)}+\phi\gamma\nabla_{\mathbf x}\cdot\mathbf v_{\mathcal S}\\
+ ={}&\left[\sum_s\boldsymbol\sigma_s'-(1-\phi)\bar p_E\mathbf I
+                      +\phi\gamma\mathbf I\right]
+                         :\nabla_{\mathbf x}\mathbf v_{\mathcal S}
+       -\sum_f\phi_f\bar p_f\nabla_{\mathbf x}\cdot\mathbf v_f\\
+ &-\sum_f\bar p_f(\mathbf v_f-\mathbf v_{\mathcal S})\cdot\nabla_{\mathbf x}\phi_f
+       +\sum_\xi\hat\mu_\xi\dot c_\xi
+       +Y\dot \alpha+\boldsymbol\xi_\alpha\cdot\nabla_{\mathbf x}\dot \alpha.
+ \end{split}
+ \label{eq:ct-free-rate}
+\end{equation}
+Independently, multiplying the momentum equations by the phase velocities
+gives the kinetic-energy identity
+\begin{equation}
+ \begin{split}
+ &\sum_\xi\left[\rho_\xi\pder\xi{\left(\tfrac12|\mathbf v_\xi|^2\right)}
+                       +\tfrac12|\mathbf v_\xi|^2\dot c_\xi\right]\\
+ ={}&\nabla_{\mathbf x}\cdot\left\{
+    \left[\sum_s\boldsymbol\sigma_s'-(1-\phi)\bar p_E\mathbf I
+                +\phi\gamma\mathbf I\right]^T\mathbf v_{\mathcal S}
+                     -\sum_f\phi_f\bar p_f\mathbf v_f\right\}\\
+ &-\left[\sum_s\boldsymbol\sigma_s'-(1-\phi)\bar p_E\mathbf I
+                     +\phi\gamma\mathbf I\right]
+                                  :\nabla_{\mathbf x}\mathbf v_{\mathcal S}
+       +\sum_f\phi_f\bar p_f\nabla_{\mathbf x}\cdot\mathbf v_f\\
+ &+\sum_f\bar p_f(\mathbf v_f-\mathbf v_{\mathcal S})\cdot\nabla_{\mathbf x}\phi_f
+       +\sum_\xi\mathbf b_\xi\cdot\mathbf v_\xi
+       +\sum_\xi\rho_\xi\mathbf g\cdot\mathbf v_\xi\\
+ &+\sum_\xi\dot c_\xi\left(\mathbf v_\xi\cdot\nabla_{\mathbf x}\tau
+                                      -\tfrac12|\mathbf v_\xi|^2\right).
+ \end{split}
+ \label{eq:ct-kinetic-rate}
+\end{equation}
+Since $\sum_\xi\dot c_\xi=0$, the last line equals
+$\sum_\xi\dot c_\xi(D_\xi\tau/Dt-|\mathbf v_\xi|^2/2)$.
+Its factor $1/2$ follows from conservative mass transport.
+Adding the free-energy and kinetic-energy identities and using the damage
+balance gives
+\begin{equation}
+ \begin{split}
+ &\sum_\xi\left[\rho_\xi\pder\xi{\left(\psi_\xi+\tfrac12|\mathbf v_\xi|^2\right)}
+       +\left(\psi_\xi+\tfrac12|\mathbf v_\xi|^2\right)\dot c_\xi\right]
+       +\sder{(\phi\gamma)}+\phi\gamma\nabla_{\mathbf x}\cdot\mathbf v_{\mathcal S}\\
+ ={}&\nabla_{\mathbf x}\cdot\left\{
+  \left[\sum_s\boldsymbol\sigma_s'-(1-\phi)\bar p_E\mathbf I
+                    +\phi\gamma\mathbf I\right]^T\mathbf v_{\mathcal S}
+      -\sum_f\phi_f\bar p_f\mathbf v_f+\boldsymbol\xi_\alpha\dot \alpha\right\}\\
+ &+\sum_\xi\rho_\xi\mathbf g\cdot\mathbf v_\xi+b_\alpha\dot \alpha
+       +\sum_\xi\mathbf b_\xi\cdot\mathbf v_\xi
+       +\sum_\xi\dot c_\xi(\psi_\xi+L_\xi)-R_\alpha\dot \alpha.
+ \end{split}
+ \label{eq:ct-total-energy}
+\end{equation}
+Adding the kinetic energy to the thermal first law instead gives the balance
+of internal plus kinetic energy. It contains the heat flux
+$-\sum_\xi\mathbf q_\xi$ and the heat supply $\sum_\xi\rho_\xi r_\xi$, and it
+omits the dissipative terms in the last line. An isothermal bath removes the
+generated heat as needed. A closed material boundary does not imply thermal
+insulation.

@@ -1,0 +1,256 @@
+{
+  "scope": "Check a loaded fracture restart on one previously solved interval.\n\nDecode the starting checkpoint without advancing, then restart the same\ninterval with an explicit endpoint and inactive prepared-state ICs. Preserve\nraw output and construct a separately identified full history for the six\nindependent physical audits. This executable alone does not qualify them.\n",
+  "passed": false,
+  "runs": [
+    {
+      "label": "zero",
+      "command": [
+        "/home/jfoster/miniconda3/envs/moose/bin/mpiexec",
+        "--bind-to",
+        "none",
+        "-n",
+        "2",
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/moose_app/four_phase_fracture-opt",
+        "--n-threads=1",
+        "-i",
+        ".agent-runtime/reference-model/wilson-landis/KGD-matched-history-fracture-restart-overlap-r3/flow.i",
+        "Problem/restart_file_base=/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.archive/KGD-matched-history-fracture-restart-overlap-r3-native-source/0013",
+        "Outputs/file_base=build/reference-model/wilson-landis/KGD-matched-history-fracture-restart-overlap-r3-zero",
+        "Executioner/num_steps=0"
+      ],
+      "exit_code": 0,
+      "resource_guard": null,
+      "all_ranks_library_verified": true,
+      "observed_rank_processes": {
+        "2951653": {
+          "rank": 0,
+          "birth_ticks": 39262751,
+          "libraries": {
+            "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "cb6505b0ff7d14ca2996518c4870e46be9d4275824941f7e224341fa62e19844"
+          }
+        },
+        "2951654": {
+          "rank": 1,
+          "birth_ticks": 39262751,
+          "libraries": {
+            "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "cb6505b0ff7d14ca2996518c4870e46be9d4275824941f7e224341fa62e19844"
+          }
+        }
+      },
+      "elapsed_seconds": 40.49940538406372
+    },
+    {
+      "label": "raw",
+      "command": [
+        "/home/jfoster/miniconda3/envs/moose/bin/mpiexec",
+        "--bind-to",
+        "none",
+        "-n",
+        "2",
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/moose_app/four_phase_fracture-opt",
+        "--n-threads=1",
+        "-i",
+        ".agent-runtime/reference-model/wilson-landis/KGD-matched-history-fracture-restart-overlap-r3/flow.i",
+        "Problem/restart_file_base=/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.archive/KGD-matched-history-fracture-restart-overlap-r3-native-source/0013",
+        "Outputs/file_base=build/reference-model/wilson-landis/KGD-matched-history-fracture-restart-overlap-r3-raw"
+      ],
+      "exit_code": 0,
+      "resource_guard": null,
+      "all_ranks_library_verified": true,
+      "observed_rank_processes": {
+        "2952460": {
+          "rank": 0,
+          "birth_ticks": 39266805,
+          "libraries": {
+            "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "cb6505b0ff7d14ca2996518c4870e46be9d4275824941f7e224341fa62e19844"
+          }
+        },
+        "2952461": {
+          "rank": 1,
+          "birth_ticks": 39266805,
+          "libraries": {
+            "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "cb6505b0ff7d14ca2996518c4870e46be9d4275824941f7e224341fa62e19844"
+          }
+        }
+      },
+      "elapsed_seconds": 1704.3700680732727
+    }
+  ],
+  "original_source_unchanged": false,
+  "physical_audits_still_required": true,
+  "fracture_restart_qualified": false,
+  "full_KGD_validation": false,
+  "zero_advance_comparison": {
+    "solution_field_differences": {
+      "nodal/bounds_dummy": 0.0,
+      "nodal/d": 0.0,
+      "nodal/pw": 0.0,
+      "nodal/qx": 0.0,
+      "nodal/qy": 0.0,
+      "nodal/ux": 0.0,
+      "nodal/uy": 0.0,
+      "cell/cell_h@eb1": 0.0,
+      "cell/pressure_cell@eb1": 0.0,
+      "cell/water_mass_cell@eb1": 0.0,
+      "cell/normal_reaction_w@eb2": 0.0,
+      "scalar/pressure_gauge": 0.0,
+      "scalar/amplitudes_0": 0.0,
+      "scalar/amplitudes_1": 0.0,
+      "scalar/amplitudes_2": 0.0,
+      "scalar/amplitudes_3": 0.0,
+      "scalar/amplitudes_4": 0.0,
+      "scalar/amplitudes_5": 0.0,
+      "scalar/amplitudes_6": 0.0,
+      "scalar/amplitudes_7": 0.0,
+      "scalar/amplitudes_8": 0.0
+    },
+    "initial_solution_field_differences": {
+      "nodal/bounds_dummy": 0.0,
+      "nodal/d": 0.0,
+      "nodal/pw": 0.0,
+      "nodal/qx": 0.0,
+      "nodal/qy": 0.0,
+      "nodal/ux": 0.0,
+      "nodal/uy": 0.0,
+      "cell/cell_h@eb1": 0.0,
+      "cell/pressure_cell@eb1": 0.0,
+      "cell/water_mass_cell@eb1": 0.0,
+      "cell/normal_reaction_w@eb2": 0.0,
+      "scalar/pressure_gauge": 0.0,
+      "scalar/amplitudes_0": 0.0,
+      "scalar/amplitudes_1": 0.0,
+      "scalar/amplitudes_2": 0.0,
+      "scalar/amplitudes_3": 0.0,
+      "scalar/amplitudes_4": 0.0,
+      "scalar/amplitudes_5": 0.0,
+      "scalar/amplitudes_6": 0.0,
+      "scalar/amplitudes_7": 0.0,
+      "scalar/amplitudes_8": 0.0
+    },
+    "postprocessor_differences": {
+      "integral_pressure_cell": 0.0,
+      "modal_0": 0.0,
+      "modal_1": 0.0,
+      "modal_2": 0.0,
+      "modal_3": 0.0,
+      "modal_4": 0.0,
+      "modal_5": 0.0,
+      "modal_6": 0.0,
+      "modal_7": 0.0,
+      "modal_8": 0.0,
+      "pressure_continuous": 0.0,
+      "pressure_enrichment": 0.0,
+      "tip_damage": 0.0,
+      "upper_displacement_probe": 0.0,
+      "water_mass": 0.0
+    }
+  },
+  "overlap_comparison": {
+    "solution_field_differences": {
+      "nodal/bounds_dummy": 0.0,
+      "nodal/d": 7.771561172376096e-16,
+      "nodal/pw": 8.470329472543003e-21,
+      "nodal/qx": 2.338491704066e-17,
+      "nodal/qy": 9.071530261257802e-18,
+      "nodal/ux": 4.9763185651190145e-21,
+      "nodal/uy": 2.371692252312041e-20,
+      "cell/cell_h@eb1": 0.0,
+      "cell/pressure_cell@eb1": 3.447767526369741e-21,
+      "cell/water_mass_cell@eb1": 8.456776945386935e-18,
+      "cell/normal_reaction_w@eb2": 4.009076103381729e-21,
+      "scalar/pressure_gauge": 3.6960061077785807e-28,
+      "scalar/amplitudes_0": 3.1763735522036263e-22,
+      "scalar/amplitudes_1": 5.293955920339377e-22,
+      "scalar/amplitudes_2": 4.235164736271502e-22,
+      "scalar/amplitudes_3": 3.4307315905636823e-22,
+      "scalar/amplitudes_4": 1.488666608654027e-22,
+      "scalar/amplitudes_5": 1.425303281262758e-22,
+      "scalar/amplitudes_6": 1.1109463757177643e-22,
+      "scalar/amplitudes_7": 1.4272005864031231e-22,
+      "scalar/amplitudes_8": 1.7772599481232266e-22
+    },
+    "initial_solution_field_differences": {
+      "nodal/bounds_dummy": 0.0,
+      "nodal/d": 0.0,
+      "nodal/pw": 0.0,
+      "nodal/qx": 0.0,
+      "nodal/qy": 0.0,
+      "nodal/ux": 0.0,
+      "nodal/uy": 0.0,
+      "cell/cell_h@eb1": 0.0,
+      "cell/pressure_cell@eb1": 0.0,
+      "cell/water_mass_cell@eb1": 0.0,
+      "cell/normal_reaction_w@eb2": 0.0,
+      "scalar/pressure_gauge": 0.0,
+      "scalar/amplitudes_0": 0.0,
+      "scalar/amplitudes_1": 0.0,
+      "scalar/amplitudes_2": 0.0,
+      "scalar/amplitudes_3": 0.0,
+      "scalar/amplitudes_4": 0.0,
+      "scalar/amplitudes_5": 0.0,
+      "scalar/amplitudes_6": 0.0,
+      "scalar/amplitudes_7": 0.0,
+      "scalar/amplitudes_8": 0.0
+    },
+    "postprocessor_differences": {
+      "integral_pressure_cell": 0.0,
+      "modal_0": 3.1763735522036263e-22,
+      "modal_1": 5.293955920339377e-22,
+      "modal_2": 4.235164736271502e-22,
+      "modal_3": 3.4307315905636823e-22,
+      "modal_4": 1.488666608654027e-22,
+      "modal_5": 1.425303281262758e-22,
+      "modal_6": 1.1109463757177643e-22,
+      "modal_7": 1.4272005864031231e-22,
+      "modal_8": 1.7772599481232266e-22,
+      "pressure_continuous": 1.6940658945086007e-21,
+      "pressure_enrichment": 2.7548900180943022e-22,
+      "tip_damage": 0.0,
+      "upper_displacement_probe": 1.3552527156068805e-20,
+      "water_mass": 0.0
+    }
+  },
+  "error": "AssertionError(\"\\nArrays are not equal\\ninfo_records\\n(shapes (2267, 81), (2207, 81) mismatch)\\n ACTUAL: MaskedArray([[b'#', b'#', b'#', ..., masked, masked, masked],\\n             [b'#', b' ', b'C', ..., masked, masked, masked],\\n             [b'#', b'#', b'#', ..., masked, masked, masked],...\\n DESIRED: MaskedArray([[b'#', b'#', b'#', ..., masked, masked, masked],\\n             [b'#', b' ', b'C', ..., masked, masked, masked],\\n             [b'#', b'#', b'#', ..., masked, masked, masked],...\")",
+  "traceback": "Traceback (most recent call last):\n  File \"/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/run_kgd_sequence_restart_overlap_r3.py\", line 247, in main\n    np.testing.assert_array_equal(variable[:], raw[key][:], err_msg=key)\n    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/jfoster/miniconda3/envs/moose/lib/python3.14/site-packages/numpy/testing/_private/utils.py\", line 1121, in assert_array_equal\n    assert_array_compare(operator.__eq__, actual, desired, err_msg=err_msg,\n    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                         verbose=verbose, header='Arrays are not equal',\n                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                         strict=strict)\n                         ^^^^^^^^^^^^^^\n  File \"/home/jfoster/miniconda3/envs/moose/lib/python3.14/site-packages/numpy/testing/_private/utils.py\", line 842, in assert_array_compare\n    raise AssertionError(msg)\nAssertionError: \nArrays are not equal\ninfo_records\n(shapes (2267, 81), (2207, 81) mismatch)\n ACTUAL: MaskedArray([[b'#', b'#', b'#', ..., masked, masked, masked],\n             [b'#', b' ', b'C', ..., masked, masked, masked],\n             [b'#', b'#', b'#', ..., masked, masked, masked],...\n DESIRED: MaskedArray([[b'#', b'#', b'#', ..., masked, masked, masked],\n             [b'#', b' ', b'C', ..., masked, masked, masked],\n             [b'#', b'#', b'#', ..., masked, masked, masked],...\n",
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/run_kgd_sequence_restart_overlap_r3.py": "b6f3a5ed1f18855a01f5a03181f5f0cceeb963d429d23e48e80f76d986ba1eb7",
+    "validation/evidence/reference-model/KGD-matched-history-fracture-restart-overlap-r3-plan.json": "c527cbadabf0fb9e790d6462663004377f11397a605f7f1a4d1119c9e0a70022",
+    "validation/evidence/reference-model/KGD-coarse-fine-history-through0p09002-r2.json": "78e2b6c781870f2c97e3c1c22d1e276bba2b8567daf4d408d781b2fee441b50e",
+    "validation/evidence/reference-model/KGD-coarse-fine-history-through0p09002-r2-constraint-audits-r3-execution.json": "9e8ddccc3f9b5e15245c9c6879deadb11a846bac4149907c1b6be6653ee87ff4",
+    "validation/evidence/reference-model/KGD-coarse-fine-history-through0p09002-r2-original-audits-r2-common-damage.json": "ba5b3226947ce30ba86d3a49182bad42ca7180db3fe63b0babd3774a5b90ab80",
+    "validation/evidence/reference-model/KGD-coarse-fine-history-through0p09002-r2-original-audits-r2-damage-history.json": "239636491527f3cbe2b6359f91a77c08eb56841896ee719c6f1b744cc120fcd4",
+    "validation/evidence/reference-model/KGD-coarse-fine-history-through0p09002-r2-stable-enrichment-mass-r1.json": "54a200274e393eb4a59b2c787968587bf109b86ba642f10cc5ec8e1815193bb9",
+    "validation/evidence/reference-model/KGD-coarse-fine-history-through0p09002-r2-original-audits-r2-admissibility.json": "e7bf7a9959c375552200e0ab146b60896b2359b05a3da88616516c044f7c780a",
+    "validation/evidence/reference-model/KGD-coarse-fine-history-through0p09002-r2-stable-enrichment-constraint-work-r1.json": "422d8dc5deefec949b130524a4d4462bf8f94a1c50ff34066947b5e97a3eb58e",
+    "validation/evidence/reference-model/KGD-coarse-fine-history-through0p09002-r2-original-audits-r2-matrix-storage.json": "e8a6a84d2ae10b6b1e587b88d70c45f6b0b065b82ea7dd9cc671814b056b93fe",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/moose_app/four_phase_fracture-opt": "7ac436fb61aabde7950da0afb253c1204dbb400ac2e36f334ba610dfeaabf373",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/moose_app/lib/libfour_phase_fracture-opt.so.0": "cb6505b0ff7d14ca2996518c4870e46be9d4275824941f7e224341fa62e19844",
+    "build/reference-model/wilson-landis/KGD-coarse-fine-history-through0p09002-r2.e": "b5b5c360c9c4ad6adfc8c506a39351277ff6673d5c7cd3f515d378a155882113",
+    ".archive/KGD-matched-history-fracture-restart-overlap-r3-native-source/0013-restart-1.rd/data": "eb99c4b28b667768576d653cc1d6860a5cd83c9893a0e53c233eb4c184f8b6e7",
+    ".archive/KGD-matched-history-fracture-restart-overlap-r3-native-source/0013-restart-1.rd/header": "477eefee406f53bec3b7b8fe9fc3e8510ad63599ca4a38ee2547aa481ab6b51b",
+    ".archive/KGD-matched-history-fracture-restart-overlap-r3-native-source/0013-restart-0.rd/data": "35ec8f3876e15a20df0c0708bbb98c8fea1723910e1946f8fa99b757f9adfe96",
+    ".archive/KGD-matched-history-fracture-restart-overlap-r3-native-source/0013-restart-0.rd/header": "d4a620d06015fca5e6a704dbe1087d58108253c682151a503df8a5a74ca25a65",
+    ".archive/KGD-matched-history-fracture-restart-overlap-r3-native-source/0013-mesh.cpa.gz/1/split-1-0.gz": "63765dc438145d5de17bde086886cbadb61f9857f0e9ff3d460da6e87c6ed144",
+    ".archive/KGD-matched-history-fracture-restart-overlap-r3-native-source/0013-mesh.cpa.gz/1/header.gz": "2af46d1e78dc69163785c104be5661a20456ec91eb59f15fbe9fb73254d81c0b",
+    ".archive/KGD-matched-history-fracture-restart-overlap-r3-native-source/0013-mesh.cpa.gz/meta_data_mesh.rd/data": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    ".archive/KGD-matched-history-fracture-restart-overlap-r3-native-source/0013-mesh.cpa.gz/meta_data_mesh.rd/header": "70e855853010fe14d9c70093dcebe8d3a822efa3818ec930873f36ca16db23c1",
+    ".agent-runtime/reference-model/wilson-landis/KGD-coarse-fine-history-through0p09002-r2/flow.i": "17538eadf298d5c2a2671fbff1c6b64897b1d0e52f7f378444b2e9614d81a007",
+    ".agent-runtime/reference-model/wilson-landis/KGD-matched-history-fracture-restart-overlap-r3/flow.i": "90d387fc7036476211e720abbb4af6aa3ac0f1c1eb4a9d86a1b82e1654b2fd62",
+    ".agent-runtime/reference-model/wilson-landis/KGD-matched-history-fracture-restart-overlap-r3/zero.log": "9a297ca704fc9be789805e3dfedeb5cc1fa5c5e192bdc2837ac4d964ce92679a",
+    ".agent-runtime/reference-model/wilson-landis/KGD-matched-history-fracture-restart-overlap-r3/zero-handle.json": "deabc309b5563dfdb49b6fcb984eb0280c8d27f90028a21f63d39da76f661bed",
+    "build/reference-model/wilson-landis/KGD-matched-history-fracture-restart-overlap-r3-zero.e": "fe624fe2b07138955e4cd2bd19843533f821b2504af43d0c7b8eb89d9c839b25",
+    "build/reference-model/wilson-landis/KGD-matched-history-fracture-restart-overlap-r3-zero.csv": "27dfd5085d2b6db62503d93077058fc7e4a20f9432c930787d770e1e2aa86d23",
+    ".agent-runtime/reference-model/wilson-landis/KGD-matched-history-fracture-restart-overlap-r3/raw.log": "6687edfb882b7d482f05d979f43aa4b0b10b74475f9a332e14ec241be0a2b54b",
+    ".agent-runtime/reference-model/wilson-landis/KGD-matched-history-fracture-restart-overlap-r3/raw-handle.json": "cd38caac2e368beab7d63686474db7025dddcef2ee41ad1820b0b4f71af8df29",
+    "build/reference-model/wilson-landis/KGD-matched-history-fracture-restart-overlap-r3-raw.e": "5e65ca2e2738474e84b429327d09876905ef76bf9ae680e0909df69108cde7ac",
+    "build/reference-model/wilson-landis/KGD-matched-history-fracture-restart-overlap-r3-raw.csv": "e5c6dc785688b2c29251348f80db06d033a9773a3006de148038a4813214dc8c",
+    "build/reference-model/wilson-landis/KGD-matched-history-fracture-restart-overlap-r3-raw_cp/0001-restart-0.rd/data": "f62a75460d633525cc7905d3ad0e7fdbe77d5bd424171ce767b0940a35a2a3b5",
+    "build/reference-model/wilson-landis/KGD-matched-history-fracture-restart-overlap-r3-raw_cp/0001-restart-0.rd/header": "2f5b86962db4189d0d3afbc45ff192d8a241ccf77efff9ff4e570a0c4c7b08a1",
+    "build/reference-model/wilson-landis/KGD-matched-history-fracture-restart-overlap-r3-raw_cp/0001-restart-1.rd/data": "2276ef2f900ce136e56669fe5143ebce9f20a0cb679a2ae2336f9d91f5ed97e5",
+    "build/reference-model/wilson-landis/KGD-matched-history-fracture-restart-overlap-r3-raw_cp/0001-restart-1.rd/header": "de87839f9892e1c0e72a294d5dc87aae43fa6463af8cb9a159d403a27383a91c",
+    "build/reference-model/wilson-landis/KGD-matched-history-fracture-restart-overlap-r3-raw_cp/0001-mesh.cpa.gz/1/split-1-0.gz": "cd664f7395ae3b84beb7bd48a81ae3c9c7bcdfbe324c55638c5e6b2c961f4be8",
+    "build/reference-model/wilson-landis/KGD-matched-history-fracture-restart-overlap-r3-raw_cp/0001-mesh.cpa.gz/1/header.gz": "2af46d1e78dc69163785c104be5661a20456ec91eb59f15fbe9fb73254d81c0b",
+    "build/reference-model/wilson-landis/KGD-matched-history-fracture-restart-overlap-r3-raw_cp/0001-mesh.cpa.gz/meta_data_mesh.rd/data": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "build/reference-model/wilson-landis/KGD-matched-history-fracture-restart-overlap-r3-raw_cp/0001-mesh.cpa.gz/meta_data_mesh.rd/header": "70e855853010fe14d9c70093dcebe8d3a822efa3818ec930873f36ca16db23c1"
+  }
+}

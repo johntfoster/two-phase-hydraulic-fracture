@@ -1,0 +1,175 @@
+{
+  "audit_coordination_revision": 2,
+  "case": "physical-stiff-water-low-permeability-n24-component-gauge-t1p05-r1",
+  "started_unix": 1796690794.0226564,
+  "stage": "complete_diagnostic_native_continuation_gates_passed",
+  "stages": [
+    {
+      "label": "fields",
+      "command": [
+        "/home/jfoster/miniconda3/envs/moose/bin/python3",
+        "validation/reference_model/verify_native_initial_fields.py",
+        "physical-stiff-water-low-permeability-n24-component-gauge-r1",
+        "physical-stiff-water-low-permeability-n24-component-gauge-t1p05-r1",
+        "--name",
+        "physical-stiff-water-low-permeability-n24-component-gauge-t1p05-r1-fields-r1"
+      ],
+      "exit_code": 0,
+      "receipt": "validation/evidence/reference-model/physical-stiff-water-low-permeability-n24-component-gauge-t1p05-r1-fields-r1.json"
+    },
+    {
+      "label": "domain",
+      "command": [
+        "/home/jfoster/miniconda3/envs/moose/bin/python3",
+        "validation/reference_model/audit_qualified_compliant_domain.py",
+        "physical-stiff-water-low-permeability-n24-component-gauge-t1p05-r1",
+        "--name",
+        "physical-stiff-water-low-permeability-n24-component-gauge-t1p05-r1-domain-r1"
+      ],
+      "exit_code": 0,
+      "receipt": "validation/evidence/reference-model/physical-stiff-water-low-permeability-n24-component-gauge-t1p05-r1-domain-r1.json"
+    },
+    {
+      "label": "mass",
+      "command": [
+        "/home/jfoster/miniconda3/envs/moose/bin/python3",
+        "validation/reference_model/audit_batched_compliant_mass_r2.py",
+        "physical-stiff-water-low-permeability-n24-component-gauge-t1p05-r1",
+        "--name",
+        "physical-stiff-water-low-permeability-n24-component-gauge-t1p05-r1-mass-r1"
+      ],
+      "exit_code": 0,
+      "receipt": "validation/evidence/reference-model/physical-stiff-water-low-permeability-n24-component-gauge-t1p05-r1-mass-r1.json"
+    },
+    {
+      "label": "mechanical",
+      "command": [
+        "/home/jfoster/miniconda3/envs/moose/bin/python3",
+        "validation/reference_model/audit_scalar_root_batched_mechanical.py",
+        "physical-stiff-water-low-permeability-n24-component-gauge-t1p05-r1",
+        "--name",
+        "physical-stiff-water-low-permeability-n24-component-gauge-t1p05-r1-mechanical-r1"
+      ],
+      "exit_code": 0,
+      "receipt": "validation/evidence/reference-model/physical-stiff-water-low-permeability-n24-component-gauge-t1p05-r1-mechanical-r1.json"
+    },
+    {
+      "label": "damage-ledger",
+      "command": [
+        "/home/jfoster/miniconda3/envs/moose/bin/python3",
+        "validation/reference_model/measure_damage_bound_work_r2.py",
+        "physical-stiff-water-low-permeability-n24-component-gauge-t1p05-r1",
+        "--mechanical",
+        "physical-stiff-water-low-permeability-n24-component-gauge-t1p05-r1-mechanical-r1",
+        "--states",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12",
+        "13",
+        "14",
+        "15",
+        "16",
+        "17",
+        "18",
+        "19",
+        "--name",
+        "physical-stiff-water-low-permeability-n24-component-gauge-t1p05-r1-damage-ledger-r1"
+      ],
+      "exit_code": 0,
+      "receipt": "validation/evidence/reference-model/physical-stiff-water-low-permeability-n24-component-gauge-t1p05-r1-damage-ledger-r1.json"
+    },
+    {
+      "label": "constrained-work",
+      "command": [
+        "/home/jfoster/miniconda3/envs/moose/bin/python3",
+        "validation/reference_model/audit_constrained_mechanical_work.py",
+        "physical-stiff-water-low-permeability-n24-component-gauge-t1p05-r1",
+        "--raw-mechanical",
+        "physical-stiff-water-low-permeability-n24-component-gauge-t1p05-r1-mechanical-r1",
+        "--nodal-ledger",
+        "physical-stiff-water-low-permeability-n24-component-gauge-t1p05-r1-damage-ledger-r1",
+        "--domain-gate",
+        "physical-stiff-water-low-permeability-n24-component-gauge-t1p05-r1-domain-r1",
+        "--name",
+        "physical-stiff-water-low-permeability-n24-component-gauge-t1p05-r1-constrained-work-r1"
+      ],
+      "exit_code": 0,
+      "receipt": "validation/evidence/reference-model/physical-stiff-water-low-permeability-n24-component-gauge-t1p05-r1-constrained-work-r1.json"
+    },
+    {
+      "label": "fluid-work",
+      "command": [
+        "/home/jfoster/miniconda3/envs/moose/bin/python3",
+        "validation/reference_model/audit_cached_scalar_root_fluid_work.py",
+        "physical-stiff-water-low-permeability-n24-component-gauge-t1p05-r1",
+        "--mechanical",
+        "physical-stiff-water-low-permeability-n24-component-gauge-t1p05-r1-constrained-work-r1",
+        "--name",
+        "physical-stiff-water-low-permeability-n24-component-gauge-t1p05-r1-fluid-work-r1"
+      ],
+      "exit_code": 0,
+      "receipt": "validation/evidence/reference-model/physical-stiff-water-low-permeability-n24-component-gauge-t1p05-r1-fluid-work-r1.json"
+    },
+    {
+      "label": "fluid-constraint-work",
+      "command": [
+        "/home/jfoster/miniconda3/envs/moose/bin/python3",
+        "validation/reference_model/audit_fluid_damage_constraint_work.py",
+        "physical-stiff-water-low-permeability-n24-component-gauge-t1p05-r1",
+        "--fluid",
+        "physical-stiff-water-low-permeability-n24-component-gauge-t1p05-r1-fluid-work-r1",
+        "--mechanical",
+        "physical-stiff-water-low-permeability-n24-component-gauge-t1p05-r1-constrained-work-r1",
+        "--name",
+        "physical-stiff-water-low-permeability-n24-component-gauge-t1p05-r1-fluid-constraint-work-r1"
+      ],
+      "exit_code": 0,
+      "receipt": "validation/evidence/reference-model/physical-stiff-water-low-permeability-n24-component-gauge-t1p05-r1-fluid-constraint-work-r1.json"
+    }
+  ],
+  "verified_live_source_handles": [
+    {
+      "pid": 3532179,
+      "birth_ticks": 14219139,
+      "started_unix": 1796689906.7002008,
+      "script": ".agent-runtime/run-stiff-water-component-gauge-t1p05-r1.py",
+      "script_sha256": "0baba42914127b846295c157120d42a0b78b177148ceb380a4360e27bdcb07ab"
+    },
+    {
+      "pid": 3537787,
+      "birth_ticks": 14222866,
+      "rank": 0,
+      "cpu": 6,
+      "limits": "Limit                     Soft Limit           Hard Limit           Units     \nMax cpu time              unlimited            unlimited            seconds   \nMax file size             unlimited            unlimited            bytes     \nMax data size             unlimited            unlimited            bytes     \nMax stack size            8388608              unlimited            bytes     \nMax core file size        0                    unlimited            bytes     \nMax resident set          unlimited            unlimited            bytes     \nMax processes             254756               254756               processes \nMax open files            1048576              1048576              files     \nMax locked memory         8414863360           8414863360           bytes     \nMax address space         12884901888          12884901888          bytes     \nMax file locks            unlimited            unlimited            locks     \nMax pending signals       254756               254756               signals   \nMax msgqueue size         819200               819200               bytes     \nMax nice priority         0                    0                    \nMax realtime priority     0                    0                    \nMax realtime timeout      unlimited            unlimited            us        \n"
+    },
+    {
+      "pid": 3537791,
+      "birth_ticks": 14222867,
+      "rank": 1,
+      "cpu": 14,
+      "limits": "Limit                     Soft Limit           Hard Limit           Units     \nMax cpu time              unlimited            unlimited            seconds   \nMax file size             unlimited            unlimited            bytes     \nMax data size             unlimited            unlimited            bytes     \nMax stack size            8388608              unlimited            bytes     \nMax core file size        0                    unlimited            bytes     \nMax resident set          unlimited            unlimited            bytes     \nMax processes             254756               254756               processes \nMax open files            1048576              1048576              files     \nMax locked memory         8414863360           8414863360           bytes     \nMax address space         12884901888          12884901888          bytes     \nMax file locks            unlimited            unlimited            locks     \nMax pending signals       254756               254756               signals   \nMax msgqueue size         819200               819200               bytes     \nMax nice priority         0                    0                    \nMax realtime priority     0                    0                    \nMax realtime timeout      unlimited            unlimited            us        \n"
+    },
+    {
+      "pid": 3532211,
+      "birth_ticks": 14219151
+    },
+    {
+      "pid": 3537776,
+      "birth_ticks": 14222859
+    }
+  ],
+  "source_receipt_present_but_incomplete": false,
+  "observed_unix": 1796692440.0146956,
+  "passed": true,
+  "propagation_verified": false,
+  "physical_opening_resolution_verified": false
+}

@@ -1,0 +1,183 @@
+{
+  "scope": "Fresh two-phase EG/EV Buckley--Leverett flood on the current finite material.\n\nUse explicit physical beta_s and direct P0 pressure jumps. At fixed intact\ndamage this is the same analytic reduction. Reuse the independent entropy,\ncoefficient and phase-ledger audits without changing their gates.\n",
+  "passed": true,
+  "explicit_beta_s": 1e-14,
+  "K_s": 100000000000000.0,
+  "fixed_damage": 0,
+  "pressure_jump": "direct shared P0 enrichment; zero capillary pressure",
+  "reference_breakthrough": 0.7193080754055566,
+  "records": [
+    {
+      "cells": 16,
+      "steps": 82,
+      "saturation_bounds": [
+        0.02919172587951155,
+        0.900222472079705
+      ],
+      "saturation_L1_at_half_time": 0.06681582394466468,
+      "cell_average_saturation_error_at_half_time": 0.06442886273569962,
+      "pressure_max_error_at_half_time": 0.038918802549843146,
+      "breakthrough": 0.6906776370823287,
+      "breakthrough_error": 0.02863043832322798,
+      "phase_mass_defects": {
+        "gas": {
+          "global": 1.4838130724115217e-13,
+          "elemental_rate": 7.171437055308871e-12
+        },
+        "water": {
+          "global": 2.404743071338089e-13,
+          "elemental_rate": 1.0890628676651914e-11
+        }
+      },
+      "coefficient_reconstruction_errors": {
+        "gas": {
+          "prepared_viscosity": 4.938911472585896e-16,
+          "complete_entropy_residual": 1.0830225605218402e-13,
+          "linear_cap": 1.6653345369377348e-16,
+          "transport_speed": 1.3322676295501878e-15
+        },
+        "water": {
+          "prepared_viscosity": 2.3510621187138558e-15,
+          "complete_entropy_residual": 3.979039320256561e-13,
+          "linear_cap": 1.6653345369377348e-16,
+          "transport_speed": 1.3322676295501878e-15
+        },
+        "shared_maximum": 3.469446951953614e-18
+      },
+      "input_sha256": "8ab396d5a74047933cae7e8cd22cbce36e625b843dfbad0f8538fc3d414f14d6",
+      "exit_code": 0,
+      "observed_process": {
+        "pid": 2598967,
+        "birth_ticks": 13405933,
+        "libraries": {
+          "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "408407bfbc8c7418a47549e6bae7287f000c549ab13a405c85c10a8e5adccb16"
+        }
+      },
+      "bindings": {
+        ".agent-runtime/reference-model/two-phase-EV-core-flood-r1/two-phase-EV-core-flood-r1-16.i": "8ab396d5a74047933cae7e8cd22cbce36e625b843dfbad0f8538fc3d414f14d6",
+        ".agent-runtime/reference-model/two-phase-EV-core-flood-r1/two-phase-EV-core-flood-r1-16.log": "08d51f54e0e4e2102737601df3f3a6037ea04194c04e2662ef4feb4723d22f3c",
+        "build/reference-model/two-phase-EV-core-flood-r1-16.e": "9ccfd09d274e554ee24e8347c2c243cc71e9e7c62539e884606d80bb641c55d9",
+        "build/reference-model/two-phase-EV-core-flood-r1-16.csv": "300d18516ca4b39ac29eadfe054a94b2d37c9f1691f364ecce599d4838950812",
+        ".agent-runtime/reference-model/two-phase-EV-core-flood-r1/two-phase-EV-core-flood-r1-16-execution.json": "8d45184f0d798b7b75189f43112c3837639a72f9752d0a8e3f9f005ef60619b6"
+      }
+    },
+    {
+      "cells": 32,
+      "steps": 162,
+      "saturation_bounds": [
+        0.029191725879511618,
+        0.9002824366568186
+      ],
+      "saturation_L1_at_half_time": 0.03770270422693799,
+      "cell_average_saturation_error_at_half_time": 0.03596553201841965,
+      "pressure_max_error_at_half_time": 0.02169010851872566,
+      "breakthrough": 0.7013268160573092,
+      "breakthrough_error": 0.017981259348247458,
+      "phase_mass_defects": {
+        "gas": {
+          "global": 7.424616477180734e-14,
+          "elemental_rate": 8.072528756564168e-12
+        },
+        "water": {
+          "global": 1.199873533863638e-13,
+          "elemental_rate": 1.2090023426836183e-11
+        }
+      },
+      "coefficient_reconstruction_errors": {
+        "gas": {
+          "prepared_viscosity": 2.4741030517813796e-16,
+          "complete_entropy_residual": 1.7819079545233762e-13,
+          "linear_cap": 1.1102230246251565e-16,
+          "transport_speed": 1.7763568394002505e-15
+        },
+        "water": {
+          "prepared_viscosity": 1.5571165050951376e-15,
+          "complete_entropy_residual": 6.852296507986466e-13,
+          "linear_cap": 8.326672684688674e-17,
+          "transport_speed": 1.3322676295501878e-15
+        },
+        "shared_maximum": 6.938893903907228e-18
+      },
+      "input_sha256": "ce8c3d21ad0d04ffb21aef33bdff62269b751c87a4a667a4561d87260474f497",
+      "exit_code": 0,
+      "observed_process": {
+        "pid": 2598973,
+        "birth_ticks": 13405935,
+        "libraries": {
+          "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "408407bfbc8c7418a47549e6bae7287f000c549ab13a405c85c10a8e5adccb16"
+        }
+      },
+      "bindings": {
+        ".agent-runtime/reference-model/two-phase-EV-core-flood-r1/two-phase-EV-core-flood-r1-32.i": "ce8c3d21ad0d04ffb21aef33bdff62269b751c87a4a667a4561d87260474f497",
+        ".agent-runtime/reference-model/two-phase-EV-core-flood-r1/two-phase-EV-core-flood-r1-32.log": "15f22934ad12c84ca8ba5cda051e5aa500cddd610fdece5d5b2639faf505da99",
+        "build/reference-model/two-phase-EV-core-flood-r1-32.e": "f30a3d71f006880590e9780c0087e79ef90fb36138486836216bf63ff374f2f5",
+        "build/reference-model/two-phase-EV-core-flood-r1-32.csv": "af4c73bd7d23ed0e1e67a14fe04154e2c0e6ed5fac3c5e7fc57c29f0fe5ce611",
+        ".agent-runtime/reference-model/two-phase-EV-core-flood-r1/two-phase-EV-core-flood-r1-32-execution.json": "fdcc15c5ef85ebee218fad67d978c97b0378eb32a17f34e456e71698a2286984"
+      }
+    },
+    {
+      "cells": 64,
+      "steps": 322,
+      "saturation_bounds": [
+        0.029191725879511604,
+        0.9002824366569557
+      ],
+      "saturation_L1_at_half_time": 0.021037413515708203,
+      "cell_average_saturation_error_at_half_time": 0.019652665673208475,
+      "pressure_max_error_at_half_time": 0.012056099473844784,
+      "breakthrough": 0.7085107783506193,
+      "breakthrough_error": 0.010797297054937371,
+      "phase_mass_defects": {
+        "gas": {
+          "global": 2.8449465006019636e-14,
+          "elemental_rate": 8.425399267153466e-12
+        },
+        "water": {
+          "global": 1.5515366769136563e-14,
+          "elemental_rate": 1.135828930909355e-11
+        }
+      },
+      "coefficient_reconstruction_errors": {
+        "gas": {
+          "prepared_viscosity": 1.3270634591222574e-16,
+          "complete_entropy_residual": 5.471179065352771e-13,
+          "linear_cap": 4.163336342344337e-17,
+          "transport_speed": 1.3322676295501878e-15
+        },
+        "water": {
+          "prepared_viscosity": 1.2156735726948637e-15,
+          "complete_entropy_residual": 8.663946635592712e-13,
+          "linear_cap": 4.163336342344337e-17,
+          "transport_speed": 1.3322676295501878e-15
+        },
+        "shared_maximum": 6.938893903907228e-18
+      },
+      "input_sha256": "b9f28455f5d039fdba7ee535d77a1c64198020a8459a40658bb9359332d34c7d",
+      "exit_code": 0,
+      "observed_process": {
+        "pid": 2606344,
+        "birth_ticks": 13410319,
+        "libraries": {
+          "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "408407bfbc8c7418a47549e6bae7287f000c549ab13a405c85c10a8e5adccb16"
+        }
+      },
+      "bindings": {
+        ".agent-runtime/reference-model/two-phase-EV-core-flood-r1/two-phase-EV-core-flood-r1-64.i": "b9f28455f5d039fdba7ee535d77a1c64198020a8459a40658bb9359332d34c7d",
+        ".agent-runtime/reference-model/two-phase-EV-core-flood-r1/two-phase-EV-core-flood-r1-64.log": "c88f49692bfcfdeaabed7c92fc51913243c115e8cbdf681cdd1b63e3e029c506",
+        "build/reference-model/two-phase-EV-core-flood-r1-64.e": "f7553d3f9b5f107554096c3c4de91611b6b62e37692af7c3a892ac3dac643350",
+        "build/reference-model/two-phase-EV-core-flood-r1-64.csv": "8d057ae6f15e529050472ce5db979f095ab92819769a4f77f991699138419403",
+        ".agent-runtime/reference-model/two-phase-EV-core-flood-r1/two-phase-EV-core-flood-r1-64-execution.json": "638633a898df644d8639b26d0128d31f16a9c82e58f9f05da8d52888b10903d3"
+      }
+    }
+  ],
+  "library_sha256": "408407bfbc8c7418a47549e6bae7287f000c549ab13a405c85c10a8e5adccb16",
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/verify_explicit_grain_core_flood.py": "67e6ee716a8a6afaf767d314d0982e73ebfa096658d80c0783f2029281120ab1",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/verify_core_flood.py": "01f7cc0407c7acd63b351ada1e574ed7999453767ef42256a25c64c6ca3cc2c7",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/core_flood.py": "76e37ec0ecfc84fcd2fd9ae63e505e8aa3d4c80d968d203a09adea24cb7e0a03",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/buckley_leverett.py": "571cffc4895ea86b7fc4714529677a7b8399a3d00e864bd1d5e4e7d4a74545c9",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/phase_entropy.py": "270363c12aea38373e39039192bf59ffd85ff635038ac7387d2b3bb33e95f678",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/moose_app/four_phase_fracture-opt": "7ac436fb61aabde7950da0afb253c1204dbb400ac2e36f334ba610dfeaabf373",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "408407bfbc8c7418a47549e6bae7287f000c549ab13a405c85c10a8e5adccb16"
+  }
+}

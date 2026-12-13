@@ -1,0 +1,69 @@
+{
+  "scope": "MOOSE input checking only; no nonlinear solve or timestep convergence.",
+  "passed": true,
+  "records": [
+    {
+      "factor": 1,
+      "command": [
+        ".agent/shared/skills/setup-moose-conda/scripts/moose_conda_env.sh",
+        "run",
+        "--",
+        "mpiexec",
+        "-n",
+        "2",
+        ".agent-runtime/vi-field-split-cohort-r3/moose_app/four_phase_fracture-opt",
+        "--n-threads=1",
+        "--check-input",
+        "-i",
+        ".agent-runtime/reference-model/physical-water-scalar-last-native-time-grid-controls-r1/factor1.i"
+      ],
+      "exit_code": 0,
+      "log": ".agent-runtime/detached-launches/physical-water-scalar-last-native-time-grid-input-check-r1-factor1.log"
+    },
+    {
+      "factor": 2,
+      "command": [
+        ".agent/shared/skills/setup-moose-conda/scripts/moose_conda_env.sh",
+        "run",
+        "--",
+        "mpiexec",
+        "-n",
+        "2",
+        ".agent-runtime/vi-field-split-cohort-r3/moose_app/four_phase_fracture-opt",
+        "--n-threads=1",
+        "--check-input",
+        "-i",
+        ".agent-runtime/reference-model/physical-water-scalar-last-native-time-grid-controls-r1/factor2.i"
+      ],
+      "exit_code": 0,
+      "log": ".agent-runtime/detached-launches/physical-water-scalar-last-native-time-grid-input-check-r1-factor2.log"
+    },
+    {
+      "factor": 4,
+      "command": [
+        ".agent/shared/skills/setup-moose-conda/scripts/moose_conda_env.sh",
+        "run",
+        "--",
+        "mpiexec",
+        "-n",
+        "2",
+        ".agent-runtime/vi-field-split-cohort-r3/moose_app/four_phase_fracture-opt",
+        "--n-threads=1",
+        "--check-input",
+        "-i",
+        ".agent-runtime/reference-model/physical-water-scalar-last-native-time-grid-controls-r1/factor4.i"
+      ],
+      "exit_code": 0,
+      "log": ".agent-runtime/detached-launches/physical-water-scalar-last-native-time-grid-input-check-r1-factor4.log"
+    }
+  ],
+  "checked_unix": 1796675050.8687663,
+  "nonlinear_solve_executed": false,
+  "time_convergence_verified": false,
+  "bindings": {
+    "validation/evidence/reference-model/physical-water-scalar-last-native-time-grid-controls-r1.json": "5520457593c9709999abe94b41816433b2047e7a1d1b614fe6f4b8fe434bcd80",
+    ".agent-runtime/detached-launches/physical-water-scalar-last-native-time-grid-input-check-r1-factor1.log": "f42dc9f1cfe1eeef3deff4f5b7f55ccd95f56727ba0ea531ef81f647d1552fdf",
+    ".agent-runtime/detached-launches/physical-water-scalar-last-native-time-grid-input-check-r1-factor2.log": "18ba24a2a4c4ca66c0b3805b9d780c2b97069b425e0444979c84fe8b802e843b",
+    ".agent-runtime/detached-launches/physical-water-scalar-last-native-time-grid-input-check-r1-factor4.log": "50b0e6e2dd7197d2f5ffa2d266be64d6119a83b04c32347b61eef880279a5ac6"
+  }
+}

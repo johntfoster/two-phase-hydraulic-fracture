@@ -1,0 +1,51 @@
+{
+  "scope": "Persistent measured current opening and explicit-compliance phase-profile analysis; physical side and conductance acceptance remain separate.",
+  "case": "physical-grain-gas-water-source-aligned-n96-two-step-r1",
+  "state": -1,
+  "stages": [
+    {
+      "stage": 0,
+      "exit_code": 0,
+      "command": [
+        "/home/jfoster/miniconda3/envs/moose/bin/python",
+        "validation/reference_model/measure_intrinsic_opening.py",
+        "physical-grain-gas-water-source-aligned-n96-two-step-r1",
+        "--name",
+        "physical-grain-gas-water-n96-matched1ms-profiles-r1-opening",
+        "--state",
+        "-1",
+        "--stations",
+        "3.5",
+        "3.875",
+        "--straight-horizontal-symmetry"
+      ],
+      "pid": 3965522,
+      "birth_ticks": 58317801,
+      "log": ".agent-runtime/detached-launches/physical-grain-gas-water-n96-matched1ms-profiles-r1-stage0.log"
+    },
+    {
+      "stage": 1,
+      "exit_code": 0,
+      "command": [
+        "/home/jfoster/miniconda3/envs/moose/bin/python",
+        "validation/reference_model/measure_compliant_flow_profiles.py",
+        "physical-grain-gas-water-source-aligned-n96-two-step-r1",
+        "--opening",
+        "physical-grain-gas-water-n96-matched1ms-profiles-r1-opening",
+        "--name",
+        "physical-grain-gas-water-n96-matched1ms-profiles-r1-flow-profiles"
+      ],
+      "pid": 3966883,
+      "birth_ticks": 58324601,
+      "log": ".agent-runtime/detached-launches/physical-grain-gas-water-n96-matched1ms-profiles-r1-stage1.log"
+    }
+  ],
+  "exodus_unchanged": true,
+  "completed_unix": 1796526176.0995002,
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/run-compliant-opening-profiles.py": "2f17d51e299564a800d8fde4ec63dc010d813ae9fdea12239119908eea071af0",
+    "build/reference-model/physical-grain-gas-water-source-aligned-n96-two-step-r1.e": "9b5e3b680e59f320700e330ff6feb3610d244976dd9b4546e13ee5d34ee7d06b",
+    ".agent-runtime/detached-launches/physical-grain-gas-water-n96-matched1ms-profiles-r1-stage0.log": "b78d908b67be89669f156582600163204ab94bde872d04f07d4de1a35c1f745a",
+    ".agent-runtime/detached-launches/physical-grain-gas-water-n96-matched1ms-profiles-r1-stage1.log": "cad870902fc7089406bd607277d048e343bde7e26d5261d1a7c1865d324137b4"
+  }
+}

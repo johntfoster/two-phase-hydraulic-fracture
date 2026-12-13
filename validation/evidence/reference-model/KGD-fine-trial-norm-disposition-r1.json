@@ -1,0 +1,50 @@
+{
+  "scope": "Measured fine KGD trial norms within one actual backtracking iteration",
+  "passed": true,
+  "case": "KGD-fine-predictor-hash-reuse-long-r1",
+  "accepted_monitor_iteration": 25,
+  "preceding_reported_reduced_residual": 1.306709e-06,
+  "trial_inactive_set_norms": [
+    2.53062654437412e-05,
+    2.0399316425697084e-06,
+    1.2936370934948377e-06
+  ],
+  "trial_norm_ratios_to_preceding_reported_residual": [
+    19.366412448174156,
+    1.5611215982821796,
+    0.9899963140185288
+  ],
+  "accepted_step_length": 0.010000000000000002,
+  "accepted_norm_matches_reported_monitor": true,
+  "all_trial_norm_calls_returned_success": true,
+  "all_trial_norms_finite": true,
+  "trial_call_context": "SNESLineSearchApply_BT",
+  "individual_trial_step_lengths_directly_measured": false,
+  "accepted_step_length_directly_measured": true,
+  "interpretation": "The two larger trial residuals increase before backtracking accepts a one-percent step. This is a difficulty taking nonlinear steps at residuals near1e-6, before reaching the1e-12 stopping threshold.",
+  "not_proven": [
+    "The root cause of the poor larger-step directions",
+    "Active-set classification as the cause",
+    "A missing tangent as the cause",
+    "A failure of this bounded increment",
+    "A split-method speedup",
+    "Mesh convergence"
+  ],
+  "new_MOOSE_solve": false,
+  "physical_or_solver_settings_changed": false,
+  "debugger_detached_and_same_rank_remains_live": true,
+  "debugger_timing_perturbation_present": true,
+  "next_action": "Preserve the current bounded attempt. After its terminal outcome and any accepted-state audits, use this trace to discriminate active-set/direction behavior before another solver trial; do not loosen the final residual threshold merely to remove this earlier backtracking.",
+  "numerical_source_urls": [
+    "https://raw.githubusercontent.com/petsc/petsc/v3.24.4/src/snes/linesearch/impls/bt/linesearchbt.c",
+    "https://raw.githubusercontent.com/petsc/petsc/v3.24.4/src/snes/impls/vi/vi.c"
+  ],
+  "observed_unix": 1796925961.446219,
+  "bindings": {
+    "validation/evidence/reference-model/KGD-fine-live-trial-norms-r1.json": "3afad944bd88be693d9ca659f56a81b7e6fdfe12f5c89d929fd5996be81595f6",
+    ".archive/KGD-fine-trial-norm-observation-20261210-r1/KGD-fine-predictor-hash-reuse-long-r1.log": "deb2027fae07f4e8c3e2ec7435795694c03c599f59b8058bc78a875957902f15",
+    ".agent-runtime/reference-model/wilson-landis/KGD-fine-live-trial-norms-r1/numerical-source-intake.json": "c2f475c020dd84f7ff5b9b3de6fa448983e83423cfa1ad0132c972873dd31273",
+    ".agent-runtime/reference-model/wilson-landis/KGD-fine-live-trial-norms-r1/petsc-linesearchbt-v3.24.4.c": "2cc3525b09f9746e0dbb5c5fc3c08ab79708d94bd2df50f37cdf63ffa6be05d9",
+    ".agent-runtime/reference-model/wilson-landis/KGD-fine-live-trial-norms-r1/petsc-vi-v3.24.4.c": "acb2f4d9509dbb330f3539e5fa52d6716894939758e7efe9f10c7eb93b8b805d"
+  }
+}

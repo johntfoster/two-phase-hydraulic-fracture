@@ -1,0 +1,44 @@
+{
+  "scope": "Matched fine predictor increment with hash-table Jacobian assembly",
+  "source": "KGD-fine-iteration80-accepted-through0p10002-r1",
+  "source_suite": "validation/evidence/reference-model/KGD-fine-iteration80-accepted-through0p10002-r1-constraint-audits-r3-execution.json",
+  "native_readback": "validation/evidence/reference-model/KGD-fine-predictor-native-readback-r1.json",
+  "projected_state": "validation/evidence/reference-model/KGD-fine-projected-predictor-state-r2.json",
+  "syntax_log": ".agent-runtime/detached-launches/KGD-fine-predictor-one-step-r1-syntax.log",
+  "prepared_deck": ".agent-runtime/reference-model/wilson-landis/KGD-fine-predictor-one-step-r1-input-r1/flow.i",
+  "normalized_increment": 0.005,
+  "target_normalized_time": 0.10502,
+  "wall_limit_seconds": 1800,
+  "cpus": [
+    10,
+    11
+  ],
+  "stop_on_first_nonlinear_failure": true,
+  "automatic_retry": false,
+  "all_six_physical_gates_required": true,
+  "accepted_fields_clipped": false,
+  "raw_extrapolated_damage_maximum": 1.0920708278831568,
+  "raw_prediction_domain_passed": false,
+  "bounded_Newton_initial_guess_only": true,
+  "projected_independent_damage_dofs": 4,
+  "production_equivalence_or_mesh_convergence_claimed": false,
+  "bindings": {
+    ".agent-runtime/queue-KGD-fine-predictor-hash-one-step-r1.py": "185c59e3bdb873f04320e96eb520828706174d1a22cccf99c26c6459798de0b0",
+    "validation/reference_model/wilson_landis/continue_kgd_predictor_hash_control_r1.py": "698aaf49ca3240c662500297cca29defc88ff319dde1bba029e18cca1acfa8f3",
+    "validation/evidence/reference-model/KGD-fine-predictor-one-step-r2-plan.json": "41f4291a055d9b1fc63f4ff59f93a4d7372b100f97c42b2973a9a18f3e87a6dc",
+    "validation/evidence/reference-model/KGD-fine-predictor-live-stack-r1.json": "5c2018e66a89b3c679cf5f61fbf0c2321a7d95d3a9f25fa824e1a0a77c17a40a",
+    ".agent-runtime/moose/framework/src/problems/FEProblemBase.C": "76adb87f800462cfcdd73bb87fbb2491aaaa50aeb4ee0d1ca77f3b116150cd69",
+    ".agent-runtime/moose/framework/src/base/Assembly.C": "8c40229a084a3f548afc2b99fcc9ac03b407beeb942e91cb5d37af63ab5d2ba2"
+  },
+  "prior_owner_stopped_before_MPI_launch": "validation/evidence/reference-model/KGD-fine-predictor-one-step-r1-owner-execution.json",
+  "recovery": "Use immutable source recover checkpoint for a zero-advance closed history; no physical increment has been attempted or repeated",
+  "only_additional_input_change": "Problem/use_hash_table_matrix_assembly=true",
+  "competing_hypotheses": [
+    "Sparse matrix insertion cost dominates fine Jacobian assembly",
+    "Material/Jacobian computation dominates despite sampled insertion stacks"
+  ],
+  "decision": "Compare first Jacobian assembly time and completed increment, then run all six physical audits and actual native readback; no production promotion from timing alone",
+  "baseline_case": "KGD-fine-predictor-one-step-r2",
+  "hardware_shared": true,
+  "baseline_stack_evidence": "validation/evidence/reference-model/KGD-fine-predictor-live-stack-r1.json"
+}

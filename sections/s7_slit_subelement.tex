@@ -1,0 +1,106 @@
+The second test places the opening inside one element, as in the
+hydraulic limit. A strip of reference width $200\ell_0$ contains a single
+fully damaged element of width $h$ across which the prescribed normal
+displacement increases by $w$; outside it the damage decays as
+$\exp[-{\rm dist}/(2\ell_0)]$. The solid has $\phi_{s0}=0.999$, so the
+broken material keeps a porosity of about $10^{-3}$ even where the crack has
+not opened. A unit mean pressure gradient drives one fluid along the strip,
+with matrix permeability $10^{-14}$ and $\lambda_c=1.0001$. We compare the
+integrated relative volume flow $Q$ with the slit value
+$Q_{\rm slit}=w^3/12$ for $h/\ell_0=0.5$, $0.25$ and $0.125$ and
+$10^{-3}\leq w\leq10$.
+
+Figure~\ref{fig:slit-subelement}(a) shows the uncorrected closure. For all
+three element sizes the error collapses onto one function of $w/h$ and
+exceeds a factor of $5\times10^5$ at $w/h=2\times10^{-3}$: the damaged element
+conducts like a channel of width $h$. The ratio approaches one only when
+the opening is several elements wide. With the apparent
+viscosity~\eqref{eq:apparent-viscosity}, Fig.~\ref{fig:slit-subelement}(b),
+the flow matches the slit law to within $3\times10^{-4}$ for all
+$w\geq0.01$ and to within $1.2\%$ at $w=3\times10^{-3}$. At $w=10^{-3}$ it
+exceeds the slit value by 25--31\%: there the opening carries less flow than
+the pore space of the partly damaged neighboring elements, whose drag
+weight $(1-\alpha)^8$ is small and which the slit law does not count. The correction
+therefore restores the slit conductance from openings about one
+hundredth of an element wide to openings many elements wide, without
+changing the resolved limit.
+
+In this test the opening is spread uniformly across the element. In a
+propagating crack it is not. In the viscosity-dominated KGD calculation of
+Section~\ref{sec:benchmarks}, the crack plane lies on an element edge, and
+the quadratic displacement places 81\% of each crack element's opening in
+the half of the element next to that plane. A third strip reproduces this:
+the opening $w$ is split between two elements of width $h$ on either side
+of the crack plane, with either a linear or that quadratic displacement
+inside each, and the stretch is the element value $1+w/(2h)$, with $\lambda_c=1.00002$ as in the KGD calculation. Matrix
+permeability is $10^{-20}$, so only the opening conducts. With pointwise
+fractions in the shear closure, the linear profile reproduces the slit
+flow to within $0.8\%$ for $w\geq3\times10^{-4}$, but the quadratic one
+conducts $1.4$ to $9.9$ times the slit value, and the excess changes with
+$w$. This error is not small in practice. A mass balance along the KGD
+crack, comparing the flux implied by the opening rate with
+$w^3|\partial_xp|/(12\mu)$, showed the computed crack carrying $1.6$
+times the cubic-law flux, and the strip with $h=0.5$ and $w=3\times10^{-4}$
+reproduces the same factor. With the element-mean fractions of
+Section~\ref{sec:wl-limit}, the linear and quadratic profiles give the same
+flow to all printed digits, in both the relative-flux and the
+fluid-velocity forms of the closure: within $0.8\%$ of the slit value for
+$w\geq3\times10^{-4}$ and within $17\%$ at $w=10^{-4}$, where
+$\lambda-1=10^{-4}$ approaches $\lambda_c-1$.
+
+The same strip filled with a uniform gas--water mixture, $S_g=0.3$, checks
+that the correction distributes the slit conductance between the phases.
+Both fluids are driven by the same gradient, and each phase flow is
+compared with $S_fw^3/12$. The uncorrected errors are identical to the
+single-fluid ones. With the correction, the water and gas flows agree with
+their slit values to within $4\times10^{-4}$ and $6\times10^{-4}$ for
+$w\geq0.01$; at $w=10^{-3}$ the differences grow to 30--37\% and
+50--59\%, again because the damaged pore space beside the opening carries
+a flow comparable with that of the opening itself. Weighting the apparent viscosity by
+the total fluid fraction, rather than by each phase fraction, is what makes
+the two phase flows add up to the single-fluid slit flow.
+
+\paragraph{Layered two-phase slit flow.}
+With the layered multiplier~\eqref{eq:slit-multiplier}, the same strip tests
+the crack relative permeabilities~\eqref{eq:slit-relperm} against the
+two-layer Poiseuille solution, for $S_g=0.1,0.3,0.5,0.7,0.9$, element width
+$h=0.25$ and $w=0.01$ to $10$. For equal viscosities this solution is the
+pair of slit relative permeabilities of Lee and
+co-workers~\cite{leeMikelicWheelerWick2018TwoPhase,leeWheeler2021Natural}. The
+computed water and gas flows agree with it to within $5\times10^{-4}$
+wherever the phase permeability exceeds $0.1$ and $w\geq0.1$, and to within
+$10^{-2}$ for the water at $S_g=0.9$, where $k_w=0.0145$
+(Fig.~\ref{fig:slit-layers}a). For $\mu_g/\mu_w=0.02$ the gas core is held
+back by the water layers; the computed flows again follow the two-layer
+solution, to within $5\times10^{-3}$ for $S_g\geq0.3$ and within 2.4--3.6\%
+at $S_g=0.1$, where $k_g=0.004$ (Fig.~\ref{fig:slit-layers}b). The residual
+differences are those introduced by the floor $\epsilon_k$ in
+Eq.~\eqref{eq:slit-multiplier}, which changes the flow by
+$\epsilon_k/k_f-\epsilon_k/S_f$: $0.024$ for the gas at $S_g=0.1$ and
+$0.006$ for the water at $S_g=0.9$. The errors are unchanged from
+$w=0.1$ to $w=10$, that is, from openings inside one element to openings
+forty elements wide; at $w=0.01$ the sub-element correction adds at most
+$4\times10^{-3}$, so the layered multiplier and the apparent viscosity
+combine without interference.
+
+\begin{figure}[htbp]
+ \centering
+ \includegraphics[width=\textwidth]{build/application/slit-layers.pdf}
+ \caption{Crack relative permeabilities from layered slit flow. Curves are
+ the two-layer Poiseuille solution~\eqref{eq:slit-relperm} with water on
+ the walls; markers are the computed phase flows at $w=1$, normalized by
+ $w^3/(12\mu_f)$. (a) Equal viscosities, the slit relative permeabilities
+ of Lee and co-workers; (b) $\mu_g/\mu_w=0.02$. Dotted lines are the
+ fraction-weighted law $k_f=S_f$.}
+ \label{fig:slit-layers}
+\end{figure}
+
+\begin{figure}[htbp]
+ \centering
+ \includegraphics[width=\textwidth]{build/application/slit-aperture-check.pdf}
+ \caption{Flow through an opening inside one element, normalized by the
+ slit value $w^3/12$. (a) The intrinsic closure without correction; (b)
+ with the apparent viscosity~\eqref{eq:apparent-viscosity}. Colors
+ distinguish the element width.}
+ \label{fig:slit-subelement}
+\end{figure}

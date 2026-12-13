@@ -1,0 +1,52 @@
+{
+  "scope": "Build and diagnose a separate energy-globalized numerical initializer; no physical model or production solver change.",
+  "created_unix": 1796984209.0571253,
+  "base_app": ".agent-runtime/maintained-pressure-work-source-r1/moose_app",
+  "base_library_sha256": "7b03500cb7c2d47735d00dfd4fcc9cdd071a0df74a9da42f5d70879f56bc67af",
+  "target_app": ".agent-runtime/static-energy-merit-source-r3/moose_app",
+  "PETSc_version": "3.24.4",
+  "uniform_reference_merit_and_gradient_scale_required": true,
+  "automatic_row_scaling": false,
+  "projected_trial_energy_work_required": true,
+  "competing_hypotheses": [
+    "Energy-controlled steps avoid the stationary roots that violate the proximal energy criterion.",
+    "Merit/gradient inconsistency, bound handling or a noncontracting physical branch can still prevent convergence; independent controls must expose these failures."
+  ],
+  "controls_before_fine": [
+    "compiled directional derivative of the merit against the existing uniformly scaled residual",
+    "invariant3552-element equilibrium, including original force/damage/domain gates",
+    "nontrivial12384-element numerical preparation and restored original static qualification"
+  ],
+  "resource_budget": {
+    "build_cpus": [
+      4
+    ],
+    "build_jobs": 1,
+    "build_wall_seconds": 1800,
+    "coarse_case_wall_seconds": 300,
+    "no_new_fine_trial": true
+  },
+  "production_workers_unchanged": true,
+  "physical_opening_gate9_qualified": false,
+  "bindings": {
+    "sections/constituent_extension.tex": "7c5bab53deb8be13b40ea6fe8cfd35c7c28775e2ab412075efcb8fe2fca4c31e",
+    "sections/reference_equations.tex": "8a3f3fc69b268aaaea9bfc6a5acb76652019c2cde7d3cd6fdefe75a60105adca",
+    "agent_workflows/physical-static-proximal-initializer.md": "f0b97c701f9b8ce7c7d10d53d69eb40cccd6afec1d3bc30ee00a995159cd523a",
+    "validation/evidence/reference-model/moving-water-proximal-fine-failure-disposition-r1.json": "bf205edcf6609009c4199a1940005ebf5f654302e303ccf3f0e4397a8899650c",
+    ".agent-runtime/maintained-pressure-work-source-r1/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "7b03500cb7c2d47735d00dfd4fcc9cdd071a0df74a9da42f5d70879f56bc67af",
+    "moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "cb6505b0ff7d14ca2996518c4870e46be9d4275824941f7e224341fa62e19844",
+    ".agent-runtime/damaged-grain-compliance-cohort-r1/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "f79f04a964e664433c6c673316f7dcf7b783399ac11807743939f6bba34284a5",
+    "validation/prototypes/static_energy_merit_r2/TRACEABILITY.md": "800bfc3ab4b8060b21f4d0e59336269d2de3f08657985f2ac49f8a87c8b68943",
+    "validation/prototypes/static_energy_merit_r2/src/ADStaticInitializationMerit.C": "1291eee87db14e521e278bfd178c32685411325e49c1c545a378bb3154f3692a",
+    "validation/evidence/reference-model/static-energy-merit-source-r1-build-r1.json": "e0c78fb76d87797ba6aeff39055034d44668c22bc4c3790fdabc0e9d5af6fcdc",
+    "validation/evidence/reference-model/static-energy-merit-invariant-r1.json": "3dff035962bad8e62bf5d9189eaaef162212cf97ab60c391cb8795984d0b635d",
+    "validation/evidence/reference-model/static-energy-merit-prototype-r1-plan.json": "ffe5da230e88a60d251b7acde29dda04b0feed4f7525ee53ce2de0311f814d33",
+    "validation/prototypes/static_energy_merit_r3/TRACEABILITY.md": "9389d84aab74fee9ac783bac160cda1e2092b48bb884a413b20e30b31215483a",
+    "validation/prototypes/static_energy_merit_r3/src/StaticEnergyLineSearch.C": "5ffe6f04d1c20909e26d2b852295e80a50e67461a9b264eb0365462a646b9f26",
+    "validation/evidence/reference-model/static-energy-merit-invariant-r2.json": "2f9a52e7df7a3e36736abfd3f0d8f36cc15302f789a667c0aaceb9454eb6ca9c",
+    "validation/evidence/reference-model/static-energy-merit-source-r2-build-r1.json": "a7780ed83f6a603b32aa7a9a6b424513eccc7d2f17a010d477aca2b248d51f4a",
+    "validation/evidence/reference-model/static-energy-merit-prototype-r2-plan.json": "cb42bc006d1d065930ba74f6994afc652307d6726477ebfb0904384115b49a9c"
+  },
+  "revision_reason": "Use the actual VI projection callback instead of an accessor restricted to explicitly set bound vectors. The original callback-supplied bounds are retained.",
+  "previous_initial_control_failed": true
+}

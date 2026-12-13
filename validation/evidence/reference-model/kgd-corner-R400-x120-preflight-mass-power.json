@@ -1,0 +1,99 @@
+{
+  "scope": "Independent finite constitutive mass and complete centered physical/pressure-penalty EG water cell ledger; no propagation agreement claim",
+  "case": "kgd-viscosity-corner-R400-x120-h0p5-mpi4-preflight",
+  "execution_exit_code": 0,
+  "accepted_steps": 8,
+  "final_time": 0.001,
+  "requested_end_time": 0.001,
+  "independent_constitutive_mass_defect": 1.061650767297806e-15,
+  "maximum_global_mass_defect": 8.712959282015931e-13,
+  "maximum_element_mass_rate_defect": 2.2603913477388e-09,
+  "maximum_numerical_pressure_work": 3.296456185996334e-05,
+  "time_integrated_numerical_pressure_work": 2.3421195064712653e-08,
+  "execution_receipt_sha256": "33f9f65a3289e62a7a915a43289ec4da991591240ee1a404a4d1a7122ca78e77",
+  "exodus_sha256": "af27a0c2f96de751db491affd5a704c5a801a9c25508a54e9abf696d46641d14",
+  "source_rate_basis": "reference_mass",
+  "fluid_bulk": 0.0,
+  "supplied_reference_mass": 0.00025,
+  "numerical_flux_work_definition": "Sum of pressure-penalty flux times the chemical-potential jump; incompressible limit is penalty times squared pressure jump",
+  "power_diagnostic": {
+    "scope": "Legacy shear heating and drag, actual finite stored energy and numerical mass-flux work; source energy uses mass rate times fluid chemical potential; the discrete energy defect is measured, not asserted zero",
+    "injected_pressure_work": 6.581088692275672e-07,
+    "injected_chemical_work": 6.581088692275672e-07,
+    "chemical_potential_definition": "K_w log(1+p_w/K_w), with reference density one; incompressible limit p_w",
+    "physical_dissipation": 2.5361299881216836e-07,
+    "numerical_pressure_work": 2.3421195064712653e-08,
+    "stored_energy_increment": 3.3361806891063535e-07,
+    "integrated_energy_balance_defect": 4.7456606440050933e-08,
+    "numerical_work_fraction_of_injected_work": 0.03558863306644458,
+    "maximum_instantaneous_energy_balance_defect": 8.602659966536902e-05,
+    "history": [
+      {
+        "time": 0.000125,
+        "pressure_power": 0.000194622555926382,
+        "source_chemical_power": 0.000194622555926382,
+        "physical_dissipation": 9.342347364682242e-06,
+        "numerical_pressure_work": 1.3186313485368637e-05,
+        "energy_balance_defect": 8.602659966536902e-05
+      },
+      {
+        "time": 0.00025,
+        "pressure_power": 0.000365028227487324,
+        "source_chemical_power": 0.000365028227487324,
+        "physical_dissipation": 3.5566116860866156e-05,
+        "numerical_pressure_work": 2.5590206972066697e-05,
+        "energy_balance_defect": 7.326334208665887e-05
+      },
+      {
+        "time": 0.000375,
+        "pressure_power": 0.0005176753427591798,
+        "source_chemical_power": 0.0005176753427591798,
+        "physical_dissipation": 7.977249726209989e-05,
+        "numerical_pressure_work": 3.136773828775294e-05,
+        "energy_balance_defect": 6.326984206823981e-05
+      },
+      {
+        "time": 0.0005,
+        "pressure_power": 0.0006531549862403214,
+        "source_chemical_power": 0.0006531549862403214,
+        "physical_dissipation": 0.00014610899605198624,
+        "numerical_pressure_work": 3.296456185996334e-05,
+        "energy_balance_defect": 5.2872719488310596e-05
+      },
+      {
+        "time": 0.000625,
+        "pressure_power": 0.0007687612646820018,
+        "source_chemical_power": 0.0007687612646820018,
+        "physical_dissipation": 0.00023913688541869196,
+        "numerical_pressure_work": 3.0138291412061872e-05,
+        "energy_balance_defect": 4.178042355265773e-05
+      },
+      {
+        "time": 0.00075,
+        "pressure_power": 0.000861917065019797,
+        "source_chemical_power": 0.000861917065019797,
+        "physical_dissipation": 0.00036063127344448075,
+        "numerical_pressure_work": 2.4636333319507418e-05,
+        "energy_balance_defect": 3.029596089687873e-05
+      },
+      {
+        "time": 0.000875,
+        "pressure_power": 0.0009303876090499257,
+        "source_chemical_power": 0.0009303876090499257,
+        "physical_dissipation": 0.0005044334273895925,
+        "numerical_pressure_work": 1.805068166021865e-05,
+        "energy_balance_defect": 1.9930795900439556e-05
+      },
+      {
+        "time": 0.001,
+        "pressure_power": 0.0009733239026556066,
+        "source_chemical_power": 0.0009733239026556066,
+        "physical_dissipation": 0.000653912446704947,
+        "numerical_pressure_work": 1.1435433520761657e-05,
+        "energy_balance_defect": 1.2213167861853174e-05
+      }
+    ]
+  },
+  "driver_sha256": "890945c9d8b3584adffc8009e53c36ecd6de3e20058f892abc0995622ab4fdef",
+  "driver_unchanged_during_audit": true
+}

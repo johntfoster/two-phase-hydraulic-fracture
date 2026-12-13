@@ -1,0 +1,194 @@
+{
+  "scope": "Test extension of a saved MOOSE time sequence on du/dt=1.\n\nThis infrastructure control has an exact solution. It does not verify any\nfracture equation, constitutive law, physical ledger or spatial resolution.\nPreserve both the ineffective recovery and the candidate restart outputs.\n",
+  "passed": true,
+  "runs": [
+    {
+      "label": "direct",
+      "command": [
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/moose_app/four_phase_fracture-opt",
+        "--n-threads=1",
+        "-i",
+        ".agent-runtime/reference-model/wilson-landis/KGD-extended-time-sequence-restart-r1/direct.i",
+        "Outputs/file_base=.agent-runtime/reference-model/wilson-landis/KGD-extended-time-sequence-restart-r1/direct"
+      ],
+      "exit_code": 0,
+      "seconds": 1.540325403213501,
+      "times": [
+        0.0,
+        0.1,
+        0.2,
+        0.3,
+        0.4
+      ],
+      "values": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.1,
+          0.1
+        ],
+        [
+          0.2,
+          0.2
+        ],
+        [
+          0.3,
+          0.30000000000000004
+        ],
+        [
+          0.4,
+          0.40000000000000013
+        ]
+      ]
+    },
+    {
+      "label": "first",
+      "command": [
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/moose_app/four_phase_fracture-opt",
+        "--n-threads=1",
+        "-i",
+        ".agent-runtime/reference-model/wilson-landis/KGD-extended-time-sequence-restart-r1/first.i",
+        "Outputs/file_base=.agent-runtime/reference-model/wilson-landis/KGD-extended-time-sequence-restart-r1/first"
+      ],
+      "exit_code": 0,
+      "seconds": 1.5750250816345215,
+      "times": [
+        0.0,
+        0.1,
+        0.2
+      ],
+      "values": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.1,
+          0.1
+        ],
+        [
+          0.2,
+          0.2
+        ]
+      ]
+    },
+    {
+      "label": "recover_extended",
+      "command": [
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/moose_app/four_phase_fracture-opt",
+        "--n-threads=1",
+        "-i",
+        ".agent-runtime/reference-model/wilson-landis/KGD-extended-time-sequence-restart-r1/recover_extended.i",
+        "Outputs/file_base=.agent-runtime/reference-model/wilson-landis/KGD-extended-time-sequence-restart-r1/recover_extended",
+        "--recover",
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/reference-model/wilson-landis/KGD-extended-time-sequence-restart-r1/first_cp/0002"
+      ],
+      "exit_code": 0,
+      "seconds": 1.467193365097046,
+      "times": [
+        0.0,
+        0.1,
+        0.2
+      ],
+      "values": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.1,
+          0.1
+        ],
+        [
+          0.2,
+          0.2
+        ]
+      ]
+    },
+    {
+      "label": "restart_extended",
+      "command": [
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/moose_app/four_phase_fracture-opt",
+        "--n-threads=1",
+        "-i",
+        ".agent-runtime/reference-model/wilson-landis/KGD-extended-time-sequence-restart-r1/restart_extended.i",
+        "Outputs/file_base=.agent-runtime/reference-model/wilson-landis/KGD-extended-time-sequence-restart-r1/restart_extended",
+        "Problem/restart_file_base=/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/reference-model/wilson-landis/KGD-extended-time-sequence-restart-r1/first_cp/0002"
+      ],
+      "exit_code": 0,
+      "seconds": 1.5821821689605713,
+      "times": [
+        0.2,
+        0.3,
+        0.4
+      ],
+      "values": [
+        [
+          0.2,
+          0.2
+        ],
+        [
+          0.3,
+          0.30000000000000004
+        ],
+        [
+          0.4,
+          0.40000000000000013
+        ]
+      ]
+    }
+  ],
+  "application_executed": true,
+  "fracture_validation": false,
+  "full_history_restart_verified": false,
+  "recovery_ignored_extension_demonstrated": true,
+  "candidate_restart_times": [
+    0.2,
+    0.3,
+    0.4
+  ],
+  "candidate_restart_values": [
+    [
+      0.2,
+      0.2
+    ],
+    [
+      0.3,
+      0.30000000000000004
+    ],
+    [
+      0.4,
+      0.40000000000000013
+    ]
+  ],
+  "restart_extension_analytic_solution_verified": true,
+  "restart_starts_at_saved_endpoint": true,
+  "physical_fracture_overlap_still_required": true,
+  "library_sha256": "cb6505b0ff7d14ca2996518c4870e46be9d4275824941f7e224341fa62e19844",
+  "library_unchanged": true,
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/verify_extended_time_sequence_restart_r1.py": "051697fa232b6dc6004ccc0505f20addd948dd5352fba60720c7fffe02373ea4",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/moose_app/four_phase_fracture-opt": "7ac436fb61aabde7950da0afb253c1204dbb400ac2e36f334ba610dfeaabf373",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/moose_app/lib/libfour_phase_fracture-opt.so.0": "cb6505b0ff7d14ca2996518c4870e46be9d4275824941f7e224341fa62e19844",
+    ".agent-runtime/reference-model/wilson-landis/KGD-extended-time-sequence-restart-r1/direct.i": "9c62d2b1f1727e3f3e011e25c5220e8c9431c19f4348c73a1cebad42188e405d",
+    ".agent-runtime/reference-model/wilson-landis/KGD-extended-time-sequence-restart-r1/direct.log": "f8b34a1e4e75ccfcaf3209228a002d083dec5be5c22abaacfb8f7be629abe61e",
+    ".agent-runtime/reference-model/wilson-landis/KGD-extended-time-sequence-restart-r1/direct.e": "1b8f7012a8ad99f4a159b6f0b84d645ecb0f54a5ca92cf5e559ba39826b6388c",
+    ".agent-runtime/reference-model/wilson-landis/KGD-extended-time-sequence-restart-r1/first.i": "2a8da6a5b198cfa9dfe054891728892d03d7c1525436b65517f74ec8361f6018",
+    ".agent-runtime/reference-model/wilson-landis/KGD-extended-time-sequence-restart-r1/first.log": "af801c08983124d61e46ec94e32fad46013edfd7fc60bdee73758dd70af87c60",
+    ".agent-runtime/reference-model/wilson-landis/KGD-extended-time-sequence-restart-r1/first.e": "7933e00b635461c0f7c6f5f62e779e358336b838de6255eb79b7650b7286939a",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/reference-model/wilson-landis/KGD-extended-time-sequence-restart-r1/first_cp/0002-restart-0.rd/data": "f5547fc41ae58f30a89332dc6f66dbc56078f04a619a4a48465ad80206ed65bc",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/reference-model/wilson-landis/KGD-extended-time-sequence-restart-r1/first_cp/0002-restart-0.rd/header": "e7921f050cbd93bfad7adb24cc756803cfdef9f10ad6774c7abbbe1b8039514e",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/reference-model/wilson-landis/KGD-extended-time-sequence-restart-r1/first_cp/0002-mesh.cpa.gz/1/split-1-0.gz": "66f69a700311b276bdfabd8ee5eeb42653d81b03b82326354e002446490fd109",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/reference-model/wilson-landis/KGD-extended-time-sequence-restart-r1/first_cp/0002-mesh.cpa.gz/1/header.gz": "e2f28bad7de10bed004aad97285fa018051570db414fa95ba31f569f0ea4701c",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/reference-model/wilson-landis/KGD-extended-time-sequence-restart-r1/first_cp/0002-mesh.cpa.gz/meta_data_mesh.rd/data": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/reference-model/wilson-landis/KGD-extended-time-sequence-restart-r1/first_cp/0002-mesh.cpa.gz/meta_data_mesh.rd/header": "c163a910625e340d8ef23bacac17fe23a6f11c7967e7367f7b1377576475114e",
+    ".agent-runtime/reference-model/wilson-landis/KGD-extended-time-sequence-restart-r1/recover_extended.i": "9c62d2b1f1727e3f3e011e25c5220e8c9431c19f4348c73a1cebad42188e405d",
+    ".agent-runtime/reference-model/wilson-landis/KGD-extended-time-sequence-restart-r1/recover_extended.log": "5ca0995036e3f8556cc88a163ac4691d1ca0a8c609f7bc1a95d45d845ba4a69c",
+    ".agent-runtime/reference-model/wilson-landis/KGD-extended-time-sequence-restart-r1/recover_extended.e": "7933e00b635461c0f7c6f5f62e779e358336b838de6255eb79b7650b7286939a",
+    ".agent-runtime/reference-model/wilson-landis/KGD-extended-time-sequence-restart-r1/restart_extended.i": "2cee37156444f10f1fe1eb94b9e67d16f9e85ea9d8662181f7fcac6b93e67bee",
+    ".agent-runtime/reference-model/wilson-landis/KGD-extended-time-sequence-restart-r1/restart_extended.log": "793913580b7ad5a1d33277fcbe3a5e8843e4d538d23dec6a12d5730493143c2a",
+    ".agent-runtime/reference-model/wilson-landis/KGD-extended-time-sequence-restart-r1/restart_extended.e": "a6dc77adcc99caaca0e9cd7d4109cc336e7f608762eca0afd687a7556472fc1c"
+  }
+}

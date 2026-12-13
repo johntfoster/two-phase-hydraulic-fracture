@@ -1,0 +1,52 @@
+{
+  "scope": "Check the bound-projected Newton initial guess without changing accepted fields.\n\nThe proposed Newton initial guess extrapolates every solution variable using\nits preceding accepted increment. Check damage bounds and material domains at\nvolume quadrature, face quadrature and corners. This is sampled admissibility,\nnot an accepted solution or a convergence result. The diagnostic projects only\nthe Newton initial guess onto the damage bounds; accepted fields stay unchanged.\n",
+  "passed": true,
+  "source_case": "KGD-fine-iteration80-accepted-through0p10002-r1",
+  "source_time": 100019.99999999999,
+  "proposed_dt": 5000.0,
+  "predictor_scale": 1.0,
+  "projected_damage_minimum": 1.4691136133144916e-08,
+  "projected_damage_maximum": 1.0,
+  "minimum_projected_damage_increment": 0.0,
+  "sampled_extrema": {
+    "minima": {
+      "J": 0.999956219255791,
+      "pore_fraction": 0.0009563203143148015,
+      "mineral_volume": 0.999998642702824,
+      "d": 2.938225834348858e-08
+    },
+    "maxima": {
+      "J": 1.0003776671063096,
+      "pore_fraction": 0.0013771470031859428,
+      "mineral_volume": 1.0000025243445971,
+      "d": 1.0
+    }
+  },
+  "reference_sample_locations": 25,
+  "bulk_cells": 26880,
+  "accepted_fields_changed": false,
+  "accepted_solution_clipping_used": false,
+  "bounded_initial_guess_only": true,
+  "raw_predictor_range": [
+    1.4691136133144916e-08,
+    1.0920708278831568
+  ],
+  "raw_predictor_admissible": false,
+  "projected_independent_damage_dofs": 4,
+  "framework_projection_control": "validation/evidence/reference-model/KGD-predictor-bound-projection-r1.json",
+  "newton_convergence_verified": false,
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/check_kgd_projected_predictor_state_r2.py": "cda745744a71298b9f20f41b13d4774c594d19644af30b81c9a7d09e12804001",
+    "validation/evidence/reference-model/KGD-fine-iteration80-accepted-through0p10002-r1.json": "ca9b814e723cf4bb7ce6096bd6a3faef2ff3c45eb31e2cb73d6f4163cd0aa578",
+    "build/reference-model/wilson-landis/KGD-fine-iteration80-accepted-through0p10002-r1.e": "da29da4f1484e877b7bab4e8cb729897433525237158616fbf8a0f9ede7241cd",
+    "validation/evidence/reference-model/KGD-fine-iteration80-accepted-through0p10002-r1-constraint-audits-r3-execution.json": "8e1e5755d7b2b3f1d73d48a8b9a35558697ec052535e6ca705bbd69126772416",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/circular_kgd_fields.py": "119d62f335eec0be4f7ab3dd709559cb5eb7ee26a0bdd961b80c51c824cad520",
+    "validation/evidence/reference-model/KGD-fine-iteration80-accepted-through0p10002-r1-original-audits-r2-common-damage.json": "db34807505611f495d67b1d19558b75ea9f37b0327a893c3b63e054ec64639e7",
+    "validation/evidence/reference-model/KGD-fine-iteration80-accepted-through0p10002-r1-original-audits-r2-damage-history.json": "c68b1abfb2c80a2fecd08ed831ed3a4630f27a5e4ed532ec65565377aa8320ec",
+    "validation/evidence/reference-model/KGD-fine-iteration80-accepted-through0p10002-r1-stable-enrichment-mass-r1.json": "65ea1d8134a33ddd508115afd18db3cec302efc8e80f4db7b37b3a23a1412c5c",
+    "validation/evidence/reference-model/KGD-fine-iteration80-accepted-through0p10002-r1-original-audits-r2-admissibility.json": "6f989a05159862152160ccae34bd4536ad9cfe1d24ee2696530968f2d3f7b93b",
+    "validation/evidence/reference-model/KGD-fine-iteration80-accepted-through0p10002-r1-stable-enrichment-constraint-work-r1.json": "8f23af78575956cbac37197e5cad76086c059f7872566d715a2baa7862b8df46",
+    "validation/evidence/reference-model/KGD-fine-iteration80-accepted-through0p10002-r1-original-audits-r2-matrix-storage.json": "c5a79314d9fb4f9e3b907f84b3bdf1fc996671e9c14afbf4a7d7fc2fa5ab855e",
+    "validation/evidence/reference-model/KGD-predictor-bound-projection-r1.json": "24d5ce1ecdfd50c120bd4852f0fe1afbad8c47512bf470fcb5e0972ea0137d1d"
+  }
+}

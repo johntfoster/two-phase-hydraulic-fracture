@@ -1,0 +1,128 @@
+\subsection{Hydraulic scaling for the single-fluid comparison}
+\label{sec:wl-hydraulic-scaling}
+
+The constitutive limit in Eq.~\eqref{eq:ct-native-wl-scaling} must be
+accompanied by a consistent hydraulic limit. We consider one incompressible
+fluid, quasistatic motion and rate-independent damage. The solid retains
+the finite energy in Eq.~\eqref{eq:ct-constituent-energy}. In this subsection,
+$p=\bar p_w$ and $Q$ is the full-crack water volume rate per unit
+out-of-plane length. Constant intrinsic density converts $Q$ into the
+point mass source. Hatted fields describe the comparison history.
+
+Keeping the physical dynamic viscosity $\mu^{\rm visc}$ fixed, set
+\begin{equation}
+ t=\eta^{-3}\widehat t,\qquad
+ \Delta t=\eta^{-3}\Delta\widehat t,\qquad
+ \mathbf u_\eta=\eta\widehat{\mathbf u},\qquad
+ \mathbf q_\eta=\eta^4\widehat{\mathbf q}.
+ \label{eq:wl-hydraulic-time-fields}
+\end{equation}
+The skeleton velocity consequently scales as
+$\mathbf v_{s,\eta}=\eta^4\partial_{\widehat t}\widehat{\mathbf u}$.
+Use the pressure and fracture-energy scaling already prescribed by
+Eq.~\eqref{eq:ct-native-wl-scaling}, together with
+\begin{equation}
+ Q_\eta=\eta^4\widehat Q,\qquad
+ \kappa_\eta=\eta^3\widehat\kappa,\qquad
+ G_{c,\eta}=\eta^2\widehat G_c,\qquad
+ \mu_\eta^{\rm visc}=\mu^{\rm visc}.
+ \label{eq:wl-hydraulic-data}
+\end{equation}
+Here $G_c=\phi_{s0}G_{cs}$; $G$, $K$, $K_s$, $\phi_{s0}$, the length
+scale and the damage weight functions remain fixed. The chosen constant
+linear exterior tangent also remains fixed, with zero remote loading.
+This construction concerns the named relative-flux-gradient comparison,
+including its printed trace option and published apparent viscosity.
+
+Let $s_\eta$ denote its selected element stretch estimate and write
+$\delta_\eta$ for the cutoff stretch minus one. The corner estimate in
+Eq.~\eqref{eq:legacy-corner-aperture} has the expansion
+\begin{equation}
+ s_\eta=1+\eta c+O(\eta^2),\qquad
+ \delta_\eta=\eta\widehat\delta,\qquad \widehat\delta>0.
+ \label{eq:wl-hydraulic-stretch}
+\end{equation}
+The coefficient $c$ belongs to the element estimate, not an independently
+measured physical aperture. Define
+\begin{equation}
+ \mathcal C(c,\delta)=
+ \begin{cases}
+  1/\delta,&c\leq0,\\
+  4\delta/(c^2+4\delta^2),&0<c<2\delta,\\
+  1/c,&c\geq2\delta.
+ \end{cases}
+ \label{eq:wl-hydraulic-cutoff-function}
+\end{equation}
+Writing the cube root of the published smooth viscosity multiplier as
+$\mathcal V(s,\delta)$, Appendix C of \cite{wilson2016hydraulic} gives the
+exact identity for a linear stretch path
+\begin{equation}
+ \eta\mathcal V(1+\eta c,\eta\widehat\delta)
+ =\eta+\mathcal C(c,\widehat\delta).
+ \label{eq:wl-hydraulic-viscosity-identity}
+\end{equation}
+Thus the actual element path satisfies
+\begin{equation}
+ \eta^3\mu_{{\rm app},\eta}^{\rm visc}
+ \longrightarrow\mu^{\rm visc}\mathcal C(c,\widehat\delta)^3.
+ \label{eq:wl-hydraulic-viscosity-limit}
+\end{equation}
+Both the cutoff and its smooth transition must be scaled. The correction
+remains in every finite-$\eta$ comparison; replacing it by its limit would
+introduce a different numerical flow operator.
+
+The leading incremental fluid volume in
+Eq.~\eqref{eq:ct-native-wl-limit-storage} is of order $\eta$.
+Equation~\eqref{eq:wl-hydraulic-time-fields} therefore gives
+\begin{equation}
+ \partial_t(J\phi_w)=O(\eta^4),\qquad
+ \operatorname{Div}(J\mathbf F^{-1}\mathbf q_\eta)=O(\eta^4).
+ \label{eq:wl-hydraulic-mass-order}
+\end{equation}
+The Darcy and apparent-viscous forces are both of order $\eta$, as is the
+pressure gradient. In particular,
+\begin{equation}
+ \frac{g_D\mu^{\rm visc}}{\kappa_\eta}\mathbf q_\eta=O(\eta),\qquad
+ \mu_{{\rm app},\eta}^{\rm visc}
+ \left(\nabla_{\mathbf x}\mathbf q_\eta+
+       \phi_w\nabla_{\mathbf x}\mathbf v_{s,\eta}\right)=O(\eta).
+ \label{eq:wl-hydraulic-force-order}
+\end{equation}
+This statement assumes a smooth admissible family with positive reference
+porosity held fixed while $\eta$ tends to zero. It does not establish the
+additional zero-porosity or impermeable-solid specialization of a published
+benchmark. Holding $\kappa$ fixed while slowing the injection by $\eta^4$
+would instead remove the Darcy force from this leading balance.
+
+The elastic and fracture energies are of order $\eta^2$, while injection
+power, physical dissipation and numerical pressure-penalty work are of
+order $\eta^5$. The legacy pressure mobility is of order $\eta^3$, so its
+penalty flux has the same $\eta^4$ order as the physical mass flux.
+The circular modal displacement has order $\eta$; its traction power and
+the reference normal-flux constraint retain these same orders.
+For residual comparisons, free displacement, fluid-momentum and modal rows
+are divided by $\eta$, damage rows by $\eta^2$, and phase-mass and normal-flux
+constraint rows by $\eta^4$. The algebraic pressure-decomposition constraint
+is divided by $\eta$. These positive row factors preserve the discrete roots;
+they keep stopping tolerances meaningful as the physical source becomes small.
+
+With $K_{Ic}=\sqrt{E'G_c}$ and $E'=E/(1-\nu^2)$, the source toughness group
+is unchanged:
+\begin{equation}
+ \frac{4K_{Ic,\eta}}{\left(3\pi^2(E')^3Q_\eta\mu^{\rm visc}\right)^{1/4}}
+ =\frac{4\widehat K_{Ic}}{\left(3\pi^2(E')^3\widehat Q\mu^{\rm visc}\right)^{1/4}}.
+ \label{eq:wl-hydraulic-toughness-invariant}
+\end{equation}
+Injected volume scales as $V_\eta=\eta\widehat V$.
+Compare histories at matched $\widehat t=\eta^3t$ and $V_\eta/\eta$;
+compare $\mathbf u_\eta/\eta$, $p_\eta/\eta$, $\mathbf q_\eta/\eta^4$
+and the unscaled damage field. A stationary pure-fluid slit provides a
+separate dimensional check: its cubic conductance gives $Q_\eta\sim\eta^4$
+when the opening and pressure gradient both scale as $\eta$.
+
+These orders define a verification family, not a proof that a propagating
+discrete solution converges or that it reproduces a published figure.
+Finite-$\eta$ flow coefficients, equilibrium initialization and boundary
+approximations must still be verified. The active intrinsic Newtonian closure
+has no apparent-viscosity multiplier. Its physical-viscosity opening-resolution
+study remains a separate condition and is not established by this comparison.

@@ -1,0 +1,57 @@
+{
+  "scope": "Qualify centered affine scaling against independent high-precision inverses.\n\nInclude the saved thin-cell failure, manufactured curved cells, invalid maps,\nand unchanged low-aspect chord controls. No physical opening is accepted.\n",
+  "passed": true,
+  "records": [
+    {
+      "name": "saved-thin-cell",
+      "reference_inverse_error": 1.3599961001115046e-17,
+      "normalized_reference_solution": [
+        -0.9998217093105636,
+        2.7884690879339845e-05
+      ]
+    },
+    {
+      "name": "curved-aspect-1.0",
+      "reference_inverse_error": 1.936228954946273e-13,
+      "normalized_reference_solution": [
+        0.13000000000004852,
+        0.2100000000001933
+      ]
+    },
+    {
+      "name": "curved-aspect-1000.0",
+      "reference_inverse_error": 1.936228954946273e-13,
+      "normalized_reference_solution": [
+        0.13000000000005035,
+        0.20999999999997634
+      ]
+    },
+    {
+      "name": "curved-aspect-100000.0",
+      "reference_inverse_error": 1.9365065107024293e-13,
+      "normalized_reference_solution": [
+        0.12999999999989753,
+        0.21000000001816782
+      ]
+    },
+    {
+      "name": "curved-aspect-10000000.0",
+      "reference_inverse_error": 1.936228954946273e-13,
+      "normalized_reference_solution": [
+        0.1300000000080096,
+        0.20999999905244768
+      ]
+    }
+  ],
+  "original_failure_reproduced": true,
+  "low_aspect_chord_ledgers_identical": true,
+  "invalid_center_maps_rejected": 2,
+  "global_injectivity_certificate": false,
+  "physical_opening_resolution_verified": false,
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/verify_conditioned_opening_geometry.py": "babab7662fe7ca1e429093657c821199e4435cb47aee1840ce873ac26056fcab",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/conditioned_opening_geometry.py": "db6d7fafda42f9c7474dd1d450e7a9d24d9142f8345eac81787f458c4a415619",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/opening_geometry.py": "4ad0d1f531b734f1603145da014ba225d06ad646b5a25e8ffdb515f8a06e70b7",
+    "validation/evidence/reference-model/physical-water-loaded-normal8-16-plan-r1-failure.json": "3ee439f01730cb6112fb45143a840f150986104c07a9fca419855ba5fb0cb8d3"
+  }
+}

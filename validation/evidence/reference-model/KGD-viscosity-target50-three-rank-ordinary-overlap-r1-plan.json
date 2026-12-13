@@ -1,0 +1,38 @@
+{
+  "scope": "Ordinary canonical solve of an independently audited viscosity interval after three-rank field conversion",
+  "case": "KGD-viscosity-target50-three-rank-ordinary-overlap-r1",
+  "source_case": "KGD-viscosity-target50-saved-state-n3-r3",
+  "source_qualification": "validation/evidence/reference-model/KGD-viscosity-target50-three-rank-conversion-r3-owner-execution.json",
+  "reference_case": "KGD-viscosity-target50-accepted-prefix-r1",
+  "initial_reference_index": 126,
+  "target_reference_index": 128,
+  "mpi_ranks": 3,
+  "cpus": [
+    10,
+    11,
+    4
+  ],
+  "wall_seconds": 3600,
+  "absolute_field_gate": 5e-11,
+  "target_library_sha256": "cb6505b0ff7d14ca2996518c4870e46be9d4275824941f7e224341fa62e19844",
+  "shared_hardware_threads_with_matched_coarse": true,
+  "isolated_speedup_comparison": false,
+  "original_serial_producer_unchanged": true,
+  "saved_target_predictor_removed": true,
+  "ordinary_predictor_scale": 0,
+  "mandatory_gates": [
+    "new-deck native zero decode exact",
+    "one actual ordinary step to reference state128",
+    "two inherited states exact",
+    "5e-11 all-field overlap",
+    "six unchanged physical checks",
+    "fresh endpoint native decode"
+  ],
+  "bindings": {
+    "validation/reference_model/wilson_landis/kgd_converted_ordinary_overlap_r1.py": "b6134f08c7578aca2d256c842e80a630372b975d66eff35a2c20207ea8ac35ca",
+    "validation/evidence/reference-model/KGD-viscosity-target50-three-rank-conversion-r3-owner-execution.json": "a08549f1cc7972bc73c34b4c90581ebe5a7da499249328899780d53e50fde44d",
+    "validation/evidence/reference-model/KGD-viscosity-target50-saved-state-n3-r3-constraint-audits-r3-execution.json": "fa55c932696481ce827071a81bde9b592f280033206ab613d74d1c8e4f29f43b",
+    "validation/evidence/reference-model/KGD-viscosity-target50-saved-state-n3-r3-canonical-native-readback-r1.json": "0f396bb22e4e9943e9afcdd7ca3fa414be540ea09bb4dddcc28a71ec3a2a3867",
+    "validation/evidence/reference-model/KGD-viscosity-target50-accepted-prefix-r1.json": "7dc4bb21578bd708c7f480c57af4b2bdcbb8d45e7c18de250b6e1011f24ab5be"
+  }
+}

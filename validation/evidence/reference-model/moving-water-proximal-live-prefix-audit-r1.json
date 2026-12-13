@@ -1,0 +1,131 @@
+{
+  "scope": "Audit accepted numerical initialization fields from a live-source snapshot.\n\nA converged saved step may be inspected independently of the later source\nexit. This checks only the frozen numerical prefix, not the original full\nrequest or a physical equilibrium. No new application is run.\n",
+  "passed": false,
+  "case": "moving-water-normal8-proximal-tau1em3-r1",
+  "accepted_numerical_prefix_only": true,
+  "accepted_numerical_steps": 1,
+  "original_requested_numerical_steps": 5,
+  "source_exit_status_at_capture": null,
+  "initial_source_field_differences": {
+    "ux": 3.7296554733501353e-16,
+    "uy": 1.6245685352522798e-15,
+    "d": 3.275157922644212e-14
+  },
+  "steps": [
+    {
+      "numerical_step": 0,
+      "numerical_time": 0.0,
+      "independent_state": {
+        "free_displacement_residual_divided_by_G": 8.58698583159484e-13,
+        "damage_KKT_divided_by_reference_effective_Gc": 0.005900995672698181,
+        "original_damage_KKT_divided_by_reference_effective_Gc": 0.005900995672698181,
+        "proximal_penalty": 0.0,
+        "energy": 0.015728084076808965,
+        "omission_controls": {
+          "without_gradient": 0.014506188630319473,
+          "without_local": 0.014506176845727744
+        },
+        "damage_bounds_passed": true,
+        "fixed_seed_error": 0.0,
+        "maximum_pin_displacement_error": 0.0,
+        "sampled_domain": {
+          "volume": {
+            "minimum_J": 0.9952299632634807,
+            "minimum_reference_pore_volume": 0.1952304081694325,
+            "passed": true
+          },
+          "facet": {
+            "minimum_J": 0.9449679869026482,
+            "minimum_reference_pore_volume": 0.14496970654489183,
+            "passed": true
+          },
+          "corner": {
+            "minimum_J": 0.9448991071040533,
+            "minimum_reference_pore_volume": 0.14490082696566908,
+            "passed": true
+          }
+        },
+        "force_gate": 1e-10,
+        "damage_KKT_gate": 0.0001,
+        "force_gate_passed": true,
+        "damage_KKT_gate_passed": false
+      },
+      "compiled_energy": 0.015728084076809,
+      "relative_energy_error": 2.220446049250313e-15,
+      "gates": {
+        "energy_reader": true,
+        "bounds": true,
+        "seed": true,
+        "rigid_pins": true,
+        "domain": true
+      },
+      "passed": true
+    },
+    {
+      "numerical_step": 1,
+      "numerical_time": 0.001,
+      "independent_state": {
+        "free_displacement_residual_divided_by_G": 1.6675040254848783e-13,
+        "damage_KKT_divided_by_reference_effective_Gc": 1.5707388113195538e-12,
+        "original_damage_KKT_divided_by_reference_effective_Gc": 0.005323749565426968,
+        "proximal_penalty": 8.74218672386824e-06,
+        "energy": 0.015723578298423156,
+        "omission_controls": {
+          "without_gradient": 0.014506188633470866,
+          "without_local": 0.014506102123832399
+        },
+        "damage_bounds_passed": true,
+        "fixed_seed_error": 0.0,
+        "maximum_pin_displacement_error": 0.0,
+        "sampled_domain": {
+          "volume": {
+            "minimum_J": 0.9950414644098109,
+            "minimum_reference_pore_volume": 0.19504292605886275,
+            "passed": true
+          },
+          "facet": {
+            "minimum_J": 0.9404440594650826,
+            "minimum_reference_pore_volume": 0.14044572153071266,
+            "passed": true
+          },
+          "corner": {
+            "minimum_J": 0.940384930650753,
+            "minimum_reference_pore_volume": 0.1403865929597521,
+            "passed": true
+          }
+        },
+        "force_gate": 1e-10,
+        "damage_KKT_gate": 0.0001,
+        "force_gate_passed": true,
+        "damage_KKT_gate_passed": true
+      },
+      "compiled_energy": 0.015723578298423,
+      "relative_energy_error": 9.992007221626409e-15,
+      "gates": {
+        "energy_reader": true,
+        "bounds": true,
+        "seed": true,
+        "rigid_pins": true,
+        "domain": true,
+        "force": true,
+        "proximal_damage": true,
+        "energy_descent": false
+      },
+      "passed": false
+    }
+  ],
+  "physical_initialization_qualified": false,
+  "physical_opening_gate9_qualified": false,
+  "physical_time_advanced": false,
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/audit_static_proximal_snapshot_r1.py": "aa27c61978ad3522bdf399eb92373e987a03c7784b1a342ffaf27c14e8885394",
+    "validation/evidence/reference-model/moving-water-proximal-live-prefix-snapshot-r1.json": "aabd37c6d494a42541ba73fd0e2d3fda68a38ab9568ebc0324467369978d64e4",
+    ".archive/moving-water-proximal-live-prefix-20261211-r1/validation/evidence/reference-model/moving-water-normal8-proximal-tau1em3-r1-input-r1.json": "a4672ef1562e48af24338bb8c6e8a89e65042c37228428eb536eff8c2ad984d7",
+    ".archive/moving-water-proximal-live-prefix-20261211-r1/build/reference-model/moving-water-normal8-proximal-tau1em3-r1.e": "dca7f7a1e1703016d929819bec6da6ec3f64729d38489d33a75f9682b8017494",
+    "validation/evidence/reference-model/moving-water-normal8-second-sweep-mechanics-r1.json": "ffc478a431668e80ac14817c5273b4136f26dd0cd557d39ca26ed2971803e5a2",
+    "build/reference-model/moving-water-normal8-second-sweep-mechanics-r1.e": "72107c076526833c0679cd91bfff35f2fa31d93df78e5af74e6aed80b54bd9f9",
+    "validation/reference_model/audit_static_proximal_initializer_r1.py": "82cf9077109051bf8ac0d9b280e4bc91ec895afa5fb42c487a53b943f5abed2b",
+    "validation/reference_model/damaged_grain_field_reference.py": "aa25527946fc578eea6ad57527803521a32dfd19c3229f3e9dc69aebd104e95f",
+    "validation/reference_model/verify_traction_free_preparation_equilibrium_r2.py": "187f581fe08ce0485f2db2993ddefa899cd12d586b5e565cb36075c8e5df7b30"
+  }
+}

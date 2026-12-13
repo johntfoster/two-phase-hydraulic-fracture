@@ -1,0 +1,153 @@
+"""Figures and summary numbers for the gas--water fracture calculations.
+
+Reads build/application/<case>.e and .csv written by gas_water_fracture.py.
+Observables at every saved state:
+  injected volume  V = (reference volume rate) * (t - t_on),
+  inlet pressure   p_w at the source centre, (3,3) in mesh coordinates,
+  crack half-length l = largest |x-3| on y = 3 with d >= 1/2,
+  centre opening   2 u_y(3, 3 + 0.4),
+  phase masses     total mass of each phase (postprocessors mass_g, mass_w),
+and maps of damage and cell gas saturation (continuous + EG cell value) at
+the last saved state.
+"""
+import argparse
+import json
+from pathlib import Path
+
+import numpy as np
+from netCDF4 import Dataset, chartostring
+import matplotlib
+matplotlib.use('Agg')
+import matplotlib.pyplot as plt
+from matplotlib.collections import PolyCollection
+
+ROOT = Path(__file__).resolve().parents[2]
+
+
+def load(case):
+    base = ROOT / 'build/application' / case
+    with Dataset(str(base) + '.e') as f:
+        X = np.asarray(f['coordx'][:]); Y = np.asarray(f['coordy'][:])
+        nn = list(chartostring(f['name_nod_var'][:])); en = list(chartostring(f['name_elem_var'][:]))
+        nod = {n: np.asarray(f[f'vals_nod_var{nn.index(n) + 1}'][:]) for n in ('d', 'pw', 'sg', 'ux', 'uy')}
+        el = {n: np.asarray(f[f'vals_elem_var{en.index(n) + 1}eb1'][:]) for n in ('saturation_cell', 'pressure_cell')}
+        conn = np.asarray(f['connect1'][:], dtype=int) - 1
+        t = np.asarray(f['time_whole'][:])
+    csv = np.genfromtxt(str(base) + '.csv', delimiter=',', names=True)
+    params = json.loads((ROOT / '.agent-runtime/application' / case / 'parameters.json').read_text())
+    return dict(X=X, Y=Y, nod=nod, el=el, conn=conn, t=t, csv=csv, params=params)
+
+
+def source_integral(r):
+    """Integral of the unit source bump with the 3x3 Gauss rule used by the solver (FIFTH on QUAD9)."""
+    rad = r['params']['source_radius']; ry = r['params'].get('source_ry') or rad
+    c = 225 / (256 * rad * ry)
+    g, wt = np.polynomial.legendre.leggauss(3)
+    total = 0.
+    for e in r['conn'][:, :4]:
+        x0, x1 = r['X'][e].min(), r['X'][e].max(); y0, y1 = r['Y'][e].min(), r['Y'][e].max()
+        if x1 < 3 - rad or x0 > 3 + rad or y1 < 3 - ry or y0 > 3 + ry:
+            continue
+        xq = (x0 + x1) / 2 + (x1 - x0) / 2 * g; yq = (y0 + y1) / 2 + (y1 - y0) / 2 * g
+        bx = np.where(abs(xq - 3) < rad, (1 - ((xq - 3) / rad) ** 2) ** 2, 0.)
+        by = np.where(abs(yq - 3) < ry, (1 - ((yq - 3) / ry) ** 2) ** 2, 0.)
+        total += c * (wt * bx).sum() * (wt * by).sum() * (x1 - x0) * (y1 - y0) / 4
+    return total
+
+
+def observables(r):
+    X, Y, nod = r['X'], r['Y'], r['nod']
+    axis = np.where(abs(Y - 3) < 1e-9)[0]; axis = axis[np.argsort(X[axis])]
+    right = axis[X[axis] >= 3]
+    src = int(np.argmin((X - 3) ** 2 + (Y - 3) ** 2))
+    probe_up = int(np.argmin((X - 3) ** 2 + (Y - 3.4) ** 2)); probe_dn = int(np.argmin((X - 3) ** 2 + (Y - 2.6) ** 2))
+    p = r['params']; ton = p['dt_prepare']
+    rho = p['rho_g'] if p['gas_fraction'] == 1 else p['rho_w']
+    out = dict(t=r['t'], V=np.maximum(r['t'] - ton, 0) * p['rate'] / rho, p=[], l=[], w=[])
+    for k in range(len(r['t'])):
+        out['p'].append(nod['pw'][k, src])
+        d = nod['d'][k, right]; x = X[right] - 3
+        above = np.where(d >= .5)[0]
+        if len(above) == 0:
+            out['l'].append(0.)
+        else:
+            i = above[-1]
+            out['l'].append(x[i] + ((d[i] - .5) / (d[i] - d[i + 1]) * (x[i + 1] - x[i]) if i + 1 < len(x) else 0.))
+        out['w'].append(nod['uy'][k, probe_up] - nod['uy'][k, probe_dn])
+    return {k: np.asarray(v) for k, v in out.items()}
+
+
+def cell_map(ax, r, k, field, **kw):
+    X, Y, conn = r['X'], r['Y'], r['conn']
+    corners = conn[:, :4]
+    verts = np.stack([X[corners] - 3, Y[corners] - 3], axis=-1)
+    if field == 'sg':
+        vals = r['nod']['sg'][k, corners].mean(axis=1) + r['el']['saturation_cell'][k]
+    elif field == 'pw':
+        vals = r['nod']['pw'][k, corners].mean(axis=1) + r['el']['pressure_cell'][k]
+    else:
+        vals = r['nod'][field][k, conn].mean(axis=1)
+    pc = PolyCollection(verts, array=vals, edgecolors='face', linewidths=.1, **kw)
+    ax.add_collection(pc); ax.set_xlim(-3.5, 3.5); ax.set_ylim(-1.2, 1.2); ax.set_aspect('equal')
+    return pc
+
+
+def main():
+    a = argparse.ArgumentParser()
+    a.add_argument('--cases', nargs='+', default=['GW-water-sg0p6-r8', 'GW-water-sg0p3-r8', 'GW-gas-sg0p1-r8'])
+    a.add_argument('--labels', nargs='+', default=[r'water into $S_{g0}=0.6$', r'water into $S_{g0}=0.3$',
+                                                     r'gas into $S_{g0}=0.1$'])
+    a.add_argument('--out', default='build/application/gas-water-fracture')
+    args = a.parse_args()
+    runs = {c: load(c) for c in args.cases}
+    obs = {c: observables(r) for c, r in runs.items()}
+    summary = {}
+    fig, ax = plt.subplots(1, 4, figsize=(13, 3.2), layout='constrained')
+    for (c, o), lab in zip(obs.items(), args.labels):
+        csv = runs[c]['csv']
+        ax[0].plot(o['V'], o['p'], label=lab)
+        ax[1].plot(o['V'], o['l'], label=lab)
+        ax[2].plot(o['V'], o['w'], label=lab)
+        p = runs[c]['params']
+        S = source_integral(runs[c])
+        injected_w = S * np.maximum(csv['time'] - p['dt_prepare'], 0) * p['rate'] * (1 - p['gas_fraction'])
+        injected_g = S * np.maximum(csv['time'] - p['dt_prepare'], 0) * p['rate'] * p['gas_fraction']
+        dw = csv['mass_w'] - csv['mass_w'][0] - injected_w
+        dg = csv['mass_g'] - csv['mass_g'][0] - injected_g
+        ax[3].semilogy(csv['time'], abs(dw) + 1e-18, '-', color=ax[0].lines[-1].get_color())
+        ax[3].semilogy(csv['time'], abs(dg) + 1e-18, ':', color=ax[0].lines[-1].get_color())
+        i_init = int(np.argmax(o['l'] > o['l'][0] + .1)) if (o['l'] > o['l'][0] + .1).any() else None
+        summary[c] = dict(label=lab, source_quadrature=S, t_end=float(o['t'][-1]), V_end=float(o['V'][-1]), p_peak=float(o['p'].max()),
+                          V_at_peak=float(o['V'][np.argmax(o['p'])]), l_end=float(o['l'][-1]), w_end=float(o['w'][-1]),
+                          V_initiation=float(o['V'][i_init]) if i_init else None,
+                          max_mass_defect_w=float(abs(dw).max()), max_mass_defect_g=float(abs(dg).max()),
+                          injected_mass=float((injected_w + injected_g)[-1]),
+                          states=int(len(o['t'])))
+    ax[0].set(xlabel='injected volume', ylabel=r'inlet water pressure $\bar p_w$', title='(a) pressure')
+    ax[1].set(xlabel='injected volume', ylabel=r'crack half-length', title=r'(b) length, $\alpha=1/2$')
+    ax[2].set(xlabel='injected volume', ylabel='opening at centre', title='(c) opening')
+    ax[3].set(xlabel='time', ylabel='|mass change - injected|', title='(d) phase mass balance')
+    ax[3].plot([], [], 'k-', label='water'); ax[3].plot([], [], 'k:', label='gas'); ax[3].legend(fontsize=7)
+    ax[0].legend(fontsize=7)
+    for x in ax: x.grid(alpha=.3)
+    out = ROOT / args.out
+    fig.savefig(str(out) + '-history.pdf'); fig.savefig(str(out) + '-history.png', dpi=130); plt.close(fig)
+
+    pmax = max(float(r['nod']['pw'][-1].max()) for r in runs.values())
+    fig, ax = plt.subplots(len(runs), 3, figsize=(12, 1.9 * len(runs) + .5), layout='constrained', squeeze=False)
+    for i, ((c, r), lab) in enumerate(zip(runs.items(), args.labels)):
+        k = len(r['t']) - 1
+        m0 = cell_map(ax[i, 0], r, k, 'd', cmap='Greys', clim=(0, 1))
+        m1 = cell_map(ax[i, 1], r, k, 'sg', cmap='viridis', clim=(0, 1))
+        m2 = cell_map(ax[i, 2], r, k, 'pw', cmap='magma', clim=(0, pmax))
+        ax[i, 0].set_ylabel(lab + f'\n$t={r["t"][k]:.2f}$', fontsize=8)
+    ax[0, 0].set_title(r'damage $\alpha$'); ax[0, 1].set_title(r'gas saturation $S_g$'); ax[0, 2].set_title(r'water pressure $\bar p_w$')
+    for j, m in enumerate((m0, m1, m2)):
+        fig.colorbar(m, ax=ax[:, j], shrink=.6, location='bottom')
+    fig.savefig(str(out) + '-maps.pdf'); fig.savefig(str(out) + '-maps.png', dpi=130); plt.close(fig)
+    Path(str(out) + '.json').write_text(json.dumps(summary, indent=1))
+    print(json.dumps(summary, indent=1))
+
+
+if __name__ == '__main__':
+    main()

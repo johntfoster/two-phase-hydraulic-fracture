@@ -1,0 +1,47 @@
+{
+  "scope": "Spatial damage diagnostic across an accepted pressure-drop event; not a completed merger or identification of the source event mechanism",
+  "case": "merger-printed-spectralfix-h2-sigma0-mpi4-t0p85",
+  "event_rule": "First accepted step with pressure fall >1% of preceding pressure; extend to end of consecutive falling steps",
+  "before": {
+    "frame": 38,
+    "volume": 0.27265625,
+    "pressure_over_sigma0": 0.25740295448623124
+  },
+  "after": {
+    "frame": 41,
+    "volume": 0.27484375,
+    "pressure_over_sigma0": 0.24086718509750807
+  },
+  "relative_pressure_drop": -0.06424079094868229,
+  "maximum_vertex_damage_change": 0.2765722912892794,
+  "maximum_change_position": [
+    12.071428571428571,
+    0.0
+  ],
+  "minimum_vertex_damage_change": 0.0,
+  "reference_integral_damage_change": 1.4675709445446796,
+  "reference_integral_damage_squared_change": 1.1298813363480065,
+  "damage_change_nearer_injected_seed": 1.4663297157520445,
+  "damage_change_nearer_natural_seed": 0.0012412287926351153,
+  "mask_definition": "Reference-cell centroid distance to the two prescribed initial seed rectangles; not a moving crack or phase-volume partition",
+  "connection_damage": [
+    0.001428295323784,
+    0.0015156737236719
+  ],
+  "first_digitized_source_pressure_maximum": {
+    "volume": 0.11,
+    "pressure_over_sigma0": 0.3005806486698498
+  },
+  "pressure_turning_point_relative_volume_difference": 1.4786931818181817,
+  "pressure_turning_point_relative_pressure_difference": -0.14364761795109382,
+  "event_correspondence_to_source": "unproved; turning-point differences are descriptive only",
+  "artifact": "build/reference-model/wilson-landis/figure-08-pressure-drop-damage-labeled.pdf",
+  "artifact_sha256": "88f1e3203a7e3feb7d351ae3b4cea44a2479b0f245d9a4ff14f8006c286d6f8e",
+  "source_sha256": {
+    "validation/evidence/reference-model/merger-printed-spectralfix-h2-sigma0-failed-prefix-comparison.json": "0cd4e16b83740b6abf3dfac6d205bd824a81434c9b9ac16a308a6ef12ef2d157",
+    "validation/evidence/reference-model/merger-printed-spectralfix-h2-sigma0-mpi4-t0p85.json": "a86920ac51f462831f4954c1e73dbe46079c2586d8b7b9d6295609ad02515648",
+    "build/reference-model/wilson-landis/merger-printed-spectralfix-h2-sigma0-mpi4-t0p85.e": "5d2ae412f089f0378b8d7f211edd79788f5fb62bf8d6161e0fb90b7d6eb217d4",
+    "references/data/wilson-landis-published-curves/fig9-merger.csv": "4e4b386b3668fc398e366c6c324e87d1a162f9e8975230911fc80d505eb31218",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/diagnose_merger_pressure_drop.py": "2117016d73720a72d5bd63e12c042b8539dfd9e4c7680caa6e463ac624f6a5a7"
+  }
+}

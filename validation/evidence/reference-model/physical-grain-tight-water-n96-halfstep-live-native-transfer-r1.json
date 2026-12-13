@@ -1,0 +1,74 @@
+{
+  "scope": "Check native initial fields for an explicitly documented half-step restart.\n\nThe unchanged 5e-11 field gate compares every nodal and elemental field.\nAccept a timestep change only when a bound input/time-control receipt proves\nan explicit reset to half the successful source timestep. This verifies\ninitial transfer, not subsequent temporal accuracy, mass or work.\n",
+  "source": "physical-grain-tight-water-n96-two-step-r1",
+  "case": "physical-grain-tight-water-n96-halfstep-workspace-r1",
+  "initial_snapshot": "build/reference-model/physical-grain-tight-water-n96-halfstep-live-native-transfer-r1-initial.npz",
+  "capture_source_path": "build/reference-model/physical-grain-tight-water-n96-halfstep-workspace-r1.e",
+  "source_final_time": 0.1,
+  "native_initial_time": 0.1,
+  "stable_double_capture": true,
+  "source_dt": 0.05,
+  "reset_dt": 0.025,
+  "timestep_accuracy_verified": false,
+  "errors": {
+    "vals_nod_var1": 0.0,
+    "vals_nod_var2": 0.0,
+    "vals_nod_var3": 0.0,
+    "vals_nod_var4": 0.0,
+    "vals_nod_var5": 0.0,
+    "vals_nod_var6": 0.0,
+    "vals_nod_var7": 0.0,
+    "vals_nod_var8": 0.0,
+    "vals_elem_var1eb1": 0.0,
+    "vals_elem_var2eb1": 0.0,
+    "vals_elem_var3eb1": 0.0
+  },
+  "maximum_absolute_field_difference": 0.0,
+  "absolute_gate": 5e-11,
+  "passed": true,
+  "observed_rank_processes": [
+    {
+      "pid": 2679587,
+      "rank": 0,
+      "birth_ticks": 6637188,
+      "libraries": {
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/damaged-grain-compliance-cohort-r1/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "f79f04a964e664433c6c673316f7dcf7b783399ac11807743939f6bba34284a5"
+      }
+    },
+    {
+      "pid": 2679588,
+      "rank": 1,
+      "birth_ticks": 6637188,
+      "libraries": {
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/damaged-grain-compliance-cohort-r1/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "f79f04a964e664433c6c673316f7dcf7b783399ac11807743939f6bba34284a5"
+      }
+    },
+    {
+      "pid": 2679589,
+      "rank": 2,
+      "birth_ticks": 6637188,
+      "libraries": {
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/damaged-grain-compliance-cohort-r1/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "f79f04a964e664433c6c673316f7dcf7b783399ac11807743939f6bba34284a5"
+      }
+    },
+    {
+      "pid": 2679590,
+      "rank": 3,
+      "birth_ticks": 6637188,
+      "libraries": {
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/damaged-grain-compliance-cohort-r1/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "f79f04a964e664433c6c673316f7dcf7b783399ac11807743939f6bba34284a5"
+      }
+    }
+  ],
+  "material_history_or_subsequent_balances_verified": false,
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/verify_halfstep_live_native_fields.py": "2518ebb1618fb67e5bc9518475b35f6b308ecd723a88df4fd6285c218859bccf",
+    "validation/evidence/reference-model/physical-grain-tight-water-n96-halfstep-workspace-r1-input-and-time-control-r1.json": "9fb9ae7811130f4eea2840bd6844297bdc169aca0aa7f79098ce5945c7378299",
+    "validation/evidence/reference-model/physical-grain-tight-water-n96-two-step-r1.json": "029f51f0198bc46c8ed8449ab7983b0c71db95505a36915f4fc58b14ac090c7c",
+    "build/reference-model/physical-grain-tight-water-n96-two-step-r1.e": "a10ccd140f98878bae0a9d1ba8efe1f396e7b21ec52a9a422ffc747875a04e58",
+    ".agent-runtime/reference-model/physical-grain-tight-water-n96-halfstep-workspace-r1/input-control.json": "6182bceb90635e1956e6665d63b507b42ffa9d4c04de6cdf9a4309b8added4ff",
+    ".agent-runtime/reference-model/physical-grain-tight-water-n96-halfstep-workspace-r1/flow.i": "af67a245409f50d384e3ad69ffa2a8d5646659fd09322ede074e60dc752c5968",
+    ".agent-runtime/reference-model/physical-grain-tight-water-n96-halfstep-workspace-r1/physical-grain-tight-water-n96-halfstep-workspace-r1-handle.json": "79b041be9a705b4441a66a0682f2e31960f883b4a306374e136e82e4432a2b24",
+    "build/reference-model/physical-grain-tight-water-n96-halfstep-live-native-transfer-r1-initial.npz": "c432eb71247cd8c35e973b2bbdda81d62382e2ba779039a587bec51873d2df52"
+  }
+}

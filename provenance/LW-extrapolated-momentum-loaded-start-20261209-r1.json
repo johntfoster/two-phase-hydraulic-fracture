@@ -1,0 +1,72 @@
+{
+  "recorded_utc": "2026-12-10T05:43:42.319045+00:00",
+  "scope": "Qualify two loaded readbacks and start one bounded finite-model fixed-stress/extrapolated-momentum comparison.",
+  "readbacks_passed": true,
+  "source_damage_and_phase_fields_preserved": true,
+  "current_damage_alias_stress_squared_difference": 0.0,
+  "maximum_predictor_transfer_error": 1.6514567491299204e-15,
+  "predictor_limited_nodes": 1,
+  "qualification_owner": {
+    "pid": 4105042,
+    "birth_ticks": 33343140,
+    "script": ".agent-runtime/queue-KGD-LW-extrapolated-momentum-qualification-r1.py",
+    "script_sha256": "b488b51990cdeb5ecb2068a44f6accd72b7bbd6e99bf720531fc620f43e13dda",
+    "command": [
+      "/home/jfoster/miniconda3/envs/moose/bin/python3",
+      ".agent-runtime/queue-KGD-LW-extrapolated-momentum-qualification-r1.py"
+    ],
+    "started_unix": 1796881146.7097774
+  },
+  "candidate_owner": {
+    "pid": 4107069,
+    "birth_ticks": 33353856,
+    "command": [
+      "/home/jfoster/miniconda3/envs/moose/bin/python3",
+      ".agent-runtime/queue-KGD-LW-extrapolated-momentum-advance-r1.py"
+    ]
+  },
+  "actual_worker_observation": {
+    "owner_verified_live": true,
+    "stage": "loaded_candidate",
+    "actual_workers": [
+      {
+        "pid": 4107165,
+        "birth_ticks": 33354016,
+        "state": "R",
+        "cpu_seconds": 37.07,
+        "affinity": [
+          15
+        ],
+        "libraries": {
+          "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/lee-wheeler-extrapolated-momentum-cohort-r1/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "3f2bd82f28fb80ad7bffd87bcdf13647d3c573166299f23e24da778146ca6f93"
+        },
+        "case": "KGD-LW-extrapolated-momentum-advance-r1"
+      }
+    ],
+    "readbacks_qualified": true,
+    "error": null
+  },
+  "candidate_application_wall_seconds": 3600,
+  "loaded_candidate_started": true,
+  "loaded_candidate_qualified": false,
+  "original_coupled_root_qualified": false,
+  "production_adoption": false,
+  "physical_opening_resolution_verified": false,
+  "canonical_manuscript_changed": false,
+  "bindings": {
+    "validation/evidence/reference-model/KGD-LW-extrapolated-momentum-readbacks-r1.json": "1df626475991a314e24e93acf0314697a7b423e8dade930ec2c444aa25d133fc",
+    "validation/evidence/reference-model/KGD-LW-extrapolated-momentum-qualification-r1-plan.json": "9ffb39c7935324f9b8033eaae088726e2b72cda8f29826e30a2f9180c5c586ed",
+    ".agent-runtime/queue-KGD-LW-extrapolated-momentum-qualification-r1.py": "b488b51990cdeb5ecb2068a44f6accd72b7bbd6e99bf720531fc620f43e13dda",
+    ".agent-runtime/queue-KGD-LW-extrapolated-momentum-advance-r1.py": "5238371e476582eaf4dc58b05ad1d50ddc8842e5bf6ee5a12f65abab425c14a6",
+    ".agent-runtime/lee-wheeler-extrapolated-momentum-cohort-r1/source-manifest.json": "f3adc8ed0bf7b03755941d64ea1d498699f31e309eaee731c8a25143028584fd",
+    ".agent-runtime/lee-wheeler-extrapolated-momentum-cohort-r1/build-execution-r1.json": "7fffb7630eb26a8e98504253d18af8b53202ee207e221ef822c2ee1e92e8e6e1",
+    "validation/evidence/reference-model/KGD-LW-extrapolated-momentum-advance-r1-input.json": "ecef015c4918e7d4ce7e118813e43d18dcc915bbce36cbeb1002a60159637b34",
+    "validation/evidence/reference-model/KGD-LW-extrapolated-momentum-advance-r1-syntax-r1.json": "f5f4a8799690883fff3bde66fb074b87f95535148ce969260fc7bf7b341d3e8c",
+    "validation/lee_wheeler_extrapolated_momentum_traceability.yml": "6c54a5da8181e0bf53039cea5244d9510cabdb4259b2acb93bc27e11aa67a76e",
+    ".archive/LW-extrapolated-momentum-loaded-start-20261209-r1/qualification-owner-start-state.json": "6a2528d10ba8f5e4b61bb118850a4a0de3be6221944fb1182c6a39b134dae2ea",
+    ".archive/LW-extrapolated-momentum-loaded-start-20261209-r1/verification-matrix-predecessor.md": "cfeccb7c865d83ac749e01db22e4946792ba95f828d9b1fdfa0124d08aef4eb1",
+    ".archive/LW-extrapolated-momentum-loaded-start-20261209-r1/verification-matrix-current.md": "c65254f74b439fae41664fc9b01e24b64871648d33b1afade2f99339be4d1818",
+    ".archive/LW-extrapolated-momentum-loaded-start-20261209-r1/owner-ack-predecessor.md": "c8b2079a08be6f0a4b1a992f0ec4fa6bdc5cfb1dd4ffd3b5e5b0a6bed30d7b13",
+    ".archive/LW-extrapolated-momentum-loaded-start-20261209-r1/owner-ack-current.md": "8c170330d5393fcbdd30968b753b2f0d280a73c9f08d2b73d39d0e0d0b24cbb3"
+  }
+}

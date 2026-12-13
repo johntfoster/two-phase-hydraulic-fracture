@@ -1,0 +1,45 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,bm,mathrsfs,graphicx,booktabs,longtable,array}
+\usepackage{fontspec,microtype}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\input{defs}
+\title{Phase-field fracture in four-phase compressible reacting porous media}
+\author{John T. Foster}
+\date{\today}
+\begin{document}
+\maketitle
+\begin{abstract}
+When a reaction consumes one mineral and forms another, it changes both
+the volume of the solid and the material through which a crack grows.
+We develop a finite-deformation theory for two compressible reacting
+solids and two compressible pore fluids. The solids move together and share
+one crack phase field, but each has its own degradation function and fracture
+toughness, and its current phase volume weights its share of the crack energy.
+Hamilton--d'Alembert stationarity and the isothermal entropy inequality
+give pressure equilibrium among the phases, momentum balance, the work of
+conversion, and the microforce balance, which is the force balance for the
+crack field. A dissipative phase-field law makes crack growth irreversible. The
+crack energy adds to the intrinsic pressure of each solid, and the spatial
+gradient of the phase field adds to the stress.
+A logarithmic energy for distension and mineral compression recovers the
+nonlinear Biot tangent in the intact solid--water limit. A damage-dependent extension preserves that
+intact finite response and recovers the Wilson--Landis constitutive equations
+in a stated small-opening limit. A rate potential uses
+the loss of solid shear stiffness to connect drag against the matrix with
+viscous flow in the crack. The derivation assumes a closed material boundary,
+which sets the scope of the balance and power identities. Constitutive checks test the reference-model reduction. The multiphase
+implementation and spatial comparisons require verification with this energy.
+\end{abstract}
+\input{sections/introduction}
+\input{sections/coupled_theory}
+\input{sections/crack_flow}
+\input{sections/verification}
+\input{sections/discussion}
+\appendix
+\input{sections/variational_details}
+\input{sections/thermodynamic_details}
+\input{sections/reference_equations}
+\bibliographystyle{plain}
+\bibliography{all}
+\end{document}

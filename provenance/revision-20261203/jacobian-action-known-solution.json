@@ -1,0 +1,86 @@
+{
+  "scope": "Directional Jacobian diagnostic independently checked using the exact square Q1 consistent mass matrix for log(1+p); not a physical phase mass solve",
+  "passed": true,
+  "cases": [
+    {
+      "case": "moderate",
+      "initial_pressure": 0.25,
+      "independent_action_norm": 0.2737290956644406,
+      "rows": [
+        {
+          "variable": "p",
+          "step": 0.0001,
+          "action_norm": 0.2737290956644407,
+          "fd_norm": 0.2737290959870698,
+          "error_norm": 3.2895682044981375e-10,
+          "relative_error": 1.2017605203835389e-09
+        },
+        {
+          "variable": "p",
+          "step": 1e-05,
+          "action_norm": 0.2737290956644407,
+          "fd_norm": 0.2737290956683561,
+          "error_norm": 3.953483844172861e-12,
+          "relative_error": 1.4443053028675336e-11
+        },
+        {
+          "variable": "p",
+          "step": 1e-06,
+          "action_norm": 0.2737290956644407,
+          "fd_norm": 0.2737290956600956,
+          "error_norm": 2.0674588729827116e-11,
+          "relative_error": 7.552937943860999e-11
+        }
+      ],
+      "expected_diagnostic_exit_code": 1,
+      "mapped_libraries": {
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "989eeca1ae56cd56f874567f4f94d42034257d5af5feae3cca441d987f665f17"
+      },
+      "input_sha256": "504ed26451622151baf6967536bd1f9728b981559e2df7aed97553d3f86455cd",
+      "log_sha256": "61eaf32c79127136a775c07883adac8132b56ceb6bb2a9b3d0e5a98c261b7416"
+    },
+    {
+      "case": "large",
+      "initial_pressure": 9.0,
+      "independent_action_norm": 0.034216136958055074,
+      "rows": [
+        {
+          "variable": "p",
+          "step": 0.0001,
+          "action_norm": 0.03421613695805509,
+          "fd_norm": 0.0342161369588821,
+          "error_norm": 8.675755673279363e-13,
+          "relative_error": 2.535574277106386e-11
+        },
+        {
+          "variable": "p",
+          "step": 1e-05,
+          "action_norm": 0.03421613695805509,
+          "fd_norm": 0.034216136963389265,
+          "error_norm": 6.346218623854323e-12,
+          "relative_error": 1.8547443364614867e-10
+        },
+        {
+          "variable": "p",
+          "step": 1e-06,
+          "action_norm": 0.03421613695805509,
+          "fd_norm": 0.03421613697343332,
+          "error_norm": 6.197894373017027e-11,
+          "relative_error": 1.8113951264033424e-09
+        }
+      ],
+      "expected_diagnostic_exit_code": 1,
+      "mapped_libraries": {
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "989eeca1ae56cd56f874567f4f94d42034257d5af5feae3cca441d987f665f17"
+      },
+      "input_sha256": "bc2f0d7847d9d99368804b2429bb5058dc6cffdd3415e3b36033f9df49439c78",
+      "log_sha256": "3a9ffe87749238ed566cd8b44fc176273c6586495092f047b5c62b8b5bd726e6"
+    }
+  ],
+  "library_sha256": "989eeca1ae56cd56f874567f4f94d42034257d5af5feae3cca441d987f665f17",
+  "source_sha256": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/verify_jacobian_action_probe.py": "bb3af430de01eaf29a1340c5c93148a7c516eac7278a8d834e713505464aa1ee",
+    "moose_app/src/problems/FractureJacobianProbeProblem.C": "01dc3dc4d265cdac5cb4d6507e942cf60ed5f88bf96d0564a047fb8fb688a2e1",
+    "moose_app/include/problems/FractureJacobianProbeProblem.h": "d5497c6914234b0c327a3e4c1d1a71eb57aa037b828b34378d126ae7b5220d4b"
+  }
+}

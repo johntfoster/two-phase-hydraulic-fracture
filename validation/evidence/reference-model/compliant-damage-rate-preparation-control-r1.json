@@ -1,0 +1,50 @@
+{
+  "scope": "Independent nodal damage balance for the physical one-solid flow cases.\n\nTrace ct-damage, active-constituent-damage-force and ct-irreversibility.\nUse explicit beta_s, actual Q2 maps, CG/P0 capillary pressure, and the current-J\nbackward-Euler viscous term. This check does not replace a failed field replay\nor certify coupled mass/work, propagation or opening resolution.\n",
+  "case": "physical-grain-water-source-aligned-n96-r1-prepare",
+  "passed": true,
+  "beta_s": 0.04,
+  "time": 1.0,
+  "old_time": null,
+  "actual_damage_rate_coefficient": 0.0,
+  "damage_KKT_divided_by_reference_effective_Gc": 2.3052816432429143e-13,
+  "diagnostic_maximum_lumped_force_ratio": 2.3606084026802423e-10,
+  "diagnostic_worst_node": 23865,
+  "diagnostic_worst_reference_coordinate": [
+    2.0,
+    3.003125
+  ],
+  "maximum_damage_bound_violation": 0.0,
+  "minimum_damage_increment": 0.0,
+  "fixed_seed_error": 0.0,
+  "viscous_damage_heating": 0.0,
+  "nodal_viscous_damage_power": 0.0,
+  "relative_rate_work_identity_defect": 0.0,
+  "omission_controls": {
+    "without_gradient": 0.003327189500626402,
+    "without_local": 0.0033271895006284345,
+    "without_rate": 2.3052816432429143e-13
+  },
+  "gates": {
+    "damage_KKT": 0.0001,
+    "damage_bounds": 7.105427357601002e-15,
+    "relative_rate_work_identity": 1e-11
+  },
+  "field_repeatability_or_full_coupled_accuracy_established": false,
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/verify_compliant_loaded_damage.py": "a41a7d6517afeb9a24d54a3a7291a5874409b9038799e144775c3b09100427fa",
+    "validation/evidence/reference-model/physical-grain-water-source-aligned-n96-r1-prepare.json": "ee8191ff46ebcda1d46a59ad2c0716f7e7a7f2bc447ca93afb8f8eb6044a98ff",
+    "build/reference-model/physical-grain-water-source-aligned-n96-r1-prepare.e": "60223d2676c6dac77e806152d0990fe796ec02d45a377d5a1dfc6301f9ecfcd4",
+    ".agent-runtime/reference-model/physical-grain-water-source-aligned-n96-r1/prepare.i": "749eae21d4c7926b33ceeefdd4c5ee44d39cddd9ba09d6d7aa2ce582b376045c",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/damaged_grain_field_reference.py": "aa25527946fc578eea6ad57527803521a32dfd19c3229f3e9dc69aebd104e95f",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/model.py": "800a8ab8b723017ef1f7bc79df5a0ec383c7756217aa466d593c714122ff2bc5",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/circular_kgd_fields.py": "119d62f335eec0be4f7ab3dd709559cb5eb7ee26a0bdd961b80c51c824cad520",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/pressure_potential_direction.py": "11e719fbb6a1a5b3d0ee83713572d4ccc026ec8cfac6770d7008ffd6327e355f",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/batched_pressure_potential.py": "2baa47fcebd1e163fb37d81a18c929f89560c941bcdca8813921f5b8729d6cde"
+  },
+  "analytic_rate_control": {
+    "passed": true,
+    "maximum_analytic_Q1_mass_error": 2.7755575615628914e-17,
+    "omitted_current_J_error": 0.001733333333333309,
+    "absolute_gate": 1e-13
+  }
+}

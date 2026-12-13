@@ -1,0 +1,46 @@
+{
+  "passed": true,
+  "scope": "Check preparation transfer and source-free stationarity before fluid injection.",
+  "case": "physical-grain-water-n96-mpi1-output-checkpoint-r1",
+  "prepared_from": "physical-grain-water-source-aligned-n96-r1-prepare",
+  "source_free_first_step": 0.05,
+  "source_free_last_step": 0.05,
+  "source_free_states_checked": 2,
+  "exact_seed_required": true,
+  "maximum_fixed_seed_damage_error": 0.0,
+  "exact_seed_passed": true,
+  "exact_boundary_required": true,
+  "initial_and_first_step_boundary_displacement_maximum": 0.0,
+  "exact_boundary_passed": true,
+  "errors": {
+    "initial_ux": 9.300421760852218e-19,
+    "source_free_ux": 0.0,
+    "initial_uy": 2.6248070791075223e-17,
+    "source_free_uy": 0.0,
+    "initial_d": 1.887379141862766e-14,
+    "source_free_d": 0.0,
+    "source_free_pressure": 0.0,
+    "source_free_saturation": 0.0,
+    "source_free_fluid_velocity": 0.0
+  },
+  "gates": {
+    "initial_ux": 1e-10,
+    "source_free_ux": 1e-10,
+    "initial_uy": 1e-10,
+    "source_free_uy": 1e-10,
+    "initial_d": 1e-10,
+    "source_free_d": 1e-10,
+    "source_free_pressure": 1e-09,
+    "source_free_saturation": 1e-09,
+    "source_free_fluid_velocity": 1e-10
+  },
+  "raw_non_DOF_damage_output_is_not_the_test": true,
+  "physical_opening_or_propagation_agreement_established": false,
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/verify_prepared_intrinsic_transfer.py": "d127f1edfedc8113d1b8d2d6bb34408767cbb681408643ee5ef290439c296064",
+    "validation/evidence/reference-model/physical-grain-water-n96-mpi1-output-checkpoint-r1.json": "fd31096471f4e72dc926fe8c2bd68ab25e5d66ac0cfebd6f4abcfdb6bf99fcf5",
+    "validation/evidence/reference-model/physical-grain-water-source-aligned-n96-r1-prepare.json": "ee8191ff46ebcda1d46a59ad2c0716f7e7a7f2bc447ca93afb8f8eb6044a98ff",
+    "build/reference-model/physical-grain-water-n96-mpi1-output-checkpoint-r1.e": "9c88fed5f5b43316249e34d267a98733e83e1f3162d8b959399191e8b9543c21",
+    "build/reference-model/physical-grain-water-source-aligned-n96-r1-prepare.e": "60223d2676c6dac77e806152d0990fe796ec02d45a377d5a1dfc6301f9ecfcd4"
+  }
+}

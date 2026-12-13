@@ -1,0 +1,70 @@
+{
+  "passed": true,
+  "scope": "Compare physical fields at matched saved times under equivalent EG gauges.\n\nAn immutable accepted-history snapshot can be the reference. Each history\nmust pass its own domain, phase mass, nodal and full work gates. Comparison\ndoes not qualify a snapshot for restart or declare its parent solve complete.\n",
+  "reference": "physical-stiff-water-low-permeability-n24-mpi2-r1",
+  "case": "physical-stiff-water-low-permeability-n24-component-gauge-r1",
+  "reference_is_accepted_history_snapshot": false,
+  "matched_times": [
+    0.0,
+    0.05,
+    0.1
+  ],
+  "current_time_indices": [
+    0,
+    1,
+    2
+  ],
+  "maximum_physical_field_difference": 1.8704926930263044e-15,
+  "absolute_field_gate": 5e-11,
+  "errors": {
+    "bounds_dummy": 0.0,
+    "d": 6.938893903907228e-18,
+    "sg": 0.0,
+    "ux": 1.6561611701189707e-18,
+    "uy": 1.6557376536453436e-18,
+    "vwx": 1.1953667764831588e-16,
+    "vwy": 1.1952990138473785e-16,
+    "water_fraction_cell": 2.7755575615628914e-17,
+    "water_mass_cell": 5.551115123125783e-17,
+    "CG_shift_spatial_variation": 5.273627129605274e-16,
+    "opposite_P0_shift_defect": 1.5636228206314384e-16,
+    "reconstructed_pressure": 3.7100043089738355e-16,
+    "reconstructed_pressure_gradient": 1.8704926930263044e-15,
+    "global_tip_damage": 0.0,
+    "global_opening_lip": 0.0,
+    "global_pressure_gauge": 1.5248304387885363e-19,
+    "global_mass_w": 0.0,
+    "global_pressure": 1.0842021724855044e-19,
+    "global_energy": 0.0,
+    "global_gas_fraction": 0.0
+  },
+  "CG_pressure_shifts": [
+    0.0,
+    0.0,
+    -3.178914432813255e-05
+  ],
+  "both_histories_passed_independent_mass_and_work": true,
+  "snapshot_restart_qualified": false,
+  "physical_opening_resolution_verified": false,
+  "bindings": {
+    "validation/evidence/reference-model/physical-stiff-water-low-permeability-n24-mpi2-r1.json": "29dc9e706ded1e0237b954d736242ea454e3e9897874f0133e482848e9ded68f",
+    "validation/evidence/reference-model/physical-stiff-water-low-permeability-n24-mpi2-r1-domain-r1.json": "f8bcb362521ba54ca4535c229aa4091b2de6a13279cf2057e6bbbe305ea9cab1",
+    "validation/evidence/reference-model/physical-stiff-water-low-permeability-n24-mpi2-r1-mass-r1.json": "de2aabbf0eba2729d13eafa1b1f658901dfa58b98834a9033b393761884ca8ad",
+    "validation/evidence/reference-model/physical-stiff-water-low-permeability-n24-mpi2-r1-damage-ledger-r1.json": "66333e91cd972b30e3de46d72bbf61cd8c9d1d8358e35aa4413f47ed6adf1316",
+    "validation/evidence/reference-model/physical-stiff-water-low-permeability-n24-mpi2-r1-constrained-work-r1.json": "2098140613c863b8d481eddd2a8d29ca8ac508f2d1e4a091ef0934fb00b616ef",
+    "validation/evidence/reference-model/physical-stiff-water-low-permeability-n24-mpi2-r1-fluid-work-r1.json": "ead6e9a3e4882998722893da8e010a15ba5f4e444a5ddd37ccfff14bf173e780",
+    "validation/evidence/reference-model/physical-stiff-water-low-permeability-n24-mpi2-r1-fluid-constraint-work-r1.json": "7965d9ce8bc5d5f5052c4148b1f21a0e68e117bdd7f32c067c33d7e72873b583",
+    "validation/evidence/reference-model/physical-stiff-water-low-permeability-n24-component-gauge-r1.json": "b4d36871ad3c34bc5d7d298097667f592f1e7d2b01b563abef47781c22830d4f",
+    "validation/evidence/reference-model/physical-stiff-water-low-permeability-n24-component-gauge-r1-domain-r1.json": "a998269bee729909dac62e012231b1b2822b862530bcc0c042f4447817a9d149",
+    "validation/evidence/reference-model/physical-stiff-water-low-permeability-n24-component-gauge-r1-mass-r1.json": "0a2268c02be239e9f37923853cb6d00d56d08d538ef8b34ea1db3523843c9b1d",
+    "validation/evidence/reference-model/physical-stiff-water-low-permeability-n24-component-gauge-r1-damage-ledger-r1.json": "9339f2176d899a616f93a5c6a13cd2471586d1f8c4131ea412f03584c4f48cf6",
+    "validation/evidence/reference-model/physical-stiff-water-low-permeability-n24-component-gauge-r1-constrained-work-r1.json": "c3d95b690ac094011d821bbe86810724a1a6fe43c56cd5831fe2ceb2ba25eefc",
+    "validation/evidence/reference-model/physical-stiff-water-low-permeability-n24-component-gauge-r1-fluid-work-r1.json": "defed56c6186d1ee4502b540c2c8087c6a9a071011f4c80a99d0a3f9de3e3a21",
+    "validation/evidence/reference-model/physical-stiff-water-low-permeability-n24-component-gauge-r1-fluid-constraint-work-r1.json": "59e34879ebc92f2721c5e42e68fe1c1168bef16b175469c378a18277279c23c0",
+    "build/reference-model/physical-stiff-water-low-permeability-n24-mpi2-r1.e": "1670006e07877b9ea7455a10b3d2a6537da474b02300e2c283d9ba143468c44e",
+    "build/reference-model/physical-stiff-water-low-permeability-n24-component-gauge-r1.e": "98ef9617a37eb030aea97642bee170d4dcabc9ec394cd0dd10c31e3883376732",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/compare_qualified_pressure_gauge_histories.py": "fc12f1e5a7efeb7aa4c014ab27912e9d22214144ce845ebea45ca70b07044765",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/transverse_mesh.py": "d440872463d02f556df91c0045d0a16d53552f768c5dbd7f19a0a9271114bc85",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/accepted_history_snapshot.py": "812d1806f4f4a8ca84eb1ecc9c74e075752caeb181d70d63ecd74db75aca7044"
+  }
+}

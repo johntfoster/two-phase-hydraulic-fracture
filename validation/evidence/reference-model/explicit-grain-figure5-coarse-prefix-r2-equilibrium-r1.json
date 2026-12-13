@@ -1,0 +1,39 @@
+{
+  "scope": "Independent weak mechanics and damage inequality for the clamped fixture.\n\nUse the actual reference QUAD9 map, recorded quadrature and previous accepted\ndamage. The initial saved guess is the lower bound, not an equilibrium claim.\nNo fluid mass or propagation acceptance follows from this mechanical audit.\n",
+  "case": "explicit-grain-figure5-coarse-prefix-r2",
+  "passed": true,
+  "records": [
+    {
+      "time": 0.00625,
+      "passed": true,
+      "normalized_mechanical_max": 2.669749749281117e-12,
+      "damage_KKT_divided_by_Gc": 1.0781351473510164e-15,
+      "inactive_damage_l2": 1.948395909608782e-25,
+      "bound_violation": 0.0,
+      "fixed_seed_error": 0.0,
+      "essential_displacement_error": 0.0,
+      "opening_constraint_error": 0.0,
+      "uniform_pressure_error": 0.0
+    }
+  ],
+  "all_noninitial_saved_states_audited": true,
+  "initial_state_used_as_lower_bound_only": true,
+  "gates": {
+    "normalized_mechanical_max": 1e-10,
+    "damage_KKT_divided_by_Gc": 0.0001,
+    "inactive_damage_l2": 1e-12,
+    "maximum_bound_violation": 7.105427357601002e-15
+  },
+  "full_source_figure_or_propagation_verified": false,
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/audit_explicit_pressurized_equilibrium.py": "997af81f9497f8c4d933342f5dcd4f3580bc7566013f9d0b6d77c3ad5b64237f",
+    "validation/evidence/reference-model/explicit-grain-figure5-coarse-prefix-r2.json": "3ebd81553f3b8a894a9179ef0b7fe4c63b69e8838dff937458c4c7c18cd74e4c",
+    "build/reference-model/wilson-landis/explicit-grain-figure5-coarse-prefix-r2.e": "e01175297ffef77d3e5556a6ca7fe19649e90a604d21e338bbc2a85e4b572265",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/damaged_grain_field_reference.py": "aa25527946fc578eea6ad57527803521a32dfd19c3229f3e9dc69aebd104e95f",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/model.py": "800a8ab8b723017ef1f7bc79df5a0ec383c7756217aa466d593c714122ff2bc5",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/integration_rule.py": "4b9ea4e1782762858c0b516ff9ad84d96c143a73c25077e7f613f7fd3062a57b",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/circular_kgd_fields.py": "119d62f335eec0be4f7ab3dd709559cb5eb7ee26a0bdd961b80c51c824cad520",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/pressure_potential_direction.py": "11e719fbb6a1a5b3d0ee83713572d4ccc026ec8cfac6770d7008ffd6327e355f",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/batched_pressure_potential.py": "2baa47fcebd1e163fb37d81a18c929f89560c941bcdca8813921f5b8729d6cde"
+  }
+}

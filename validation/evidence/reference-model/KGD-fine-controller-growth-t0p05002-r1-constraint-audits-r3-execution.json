@@ -1,0 +1,57 @@
+{
+  "scope": "Run the KGD physical suite with discrete damage-cone work accounted for.\n\nPreserve original short-run work results, including failures when nodes first\nreach full damage. Damage, domain and storage checks are unchanged. The mass checker uses\nsymbolic continuous-pressure trace cancellation, matching the actual DG input.\nThe work check adds the independently reconstructed endpoint constraint term\nat the original 2e-6 relative tolerance. This is an explicit audit extension;\nit does not label the original six-check suite as passed.\n",
+  "case": "KGD-fine-controller-growth-t0p05002-r1",
+  "passed": true,
+  "stages": [
+    {
+      "label": "common-damage",
+      "exit_code": 0,
+      "receipt": "validation/evidence/reference-model/KGD-fine-controller-growth-t0p05002-r1-original-audits-r2-common-damage.json"
+    },
+    {
+      "label": "damage-history",
+      "exit_code": 0,
+      "receipt": "validation/evidence/reference-model/KGD-fine-controller-growth-t0p05002-r1-original-audits-r2-damage-history.json"
+    },
+    {
+      "label": "mass",
+      "exit_code": 0,
+      "receipt": "validation/evidence/reference-model/KGD-fine-controller-growth-t0p05002-r1-stable-enrichment-mass-r1.json"
+    },
+    {
+      "label": "admissibility",
+      "exit_code": 0,
+      "receipt": "validation/evidence/reference-model/KGD-fine-controller-growth-t0p05002-r1-original-audits-r2-admissibility.json"
+    },
+    {
+      "label": "work",
+      "exit_code": 0,
+      "receipt": "validation/evidence/reference-model/KGD-fine-controller-growth-t0p05002-r1-stable-enrichment-constraint-work-r1.json"
+    },
+    {
+      "label": "matrix-storage",
+      "exit_code": 0,
+      "receipt": "validation/evidence/reference-model/KGD-fine-controller-growth-t0p05002-r1-original-audits-r2-matrix-storage.json"
+    }
+  ],
+  "original_physical_gates_unchanged": false,
+  "physical_tolerances_unchanged": true,
+  "damage_constraint_work_accounted": true,
+  "continuous_pressure_cancelled_symbolically_on_facets": true,
+  "original_short_run_work": "validation/evidence/reference-model/KGD-fine-controller-growth-t0p05002-r1-stable-enrichment-work-r1.json",
+  "original_short_run_work_passed": true,
+  "full_KGD_agreement_verified": false,
+  "bindings": {
+    "validation/evidence/reference-model/KGD-enrichment-cancellation-controls-r1.json": "0ad78bf6c1f4bd6fc5793c7e2c17074ce6aeb9ee5a316bad3f95ca49064e6d43",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/audit_kgd_stable_enrichment_mass.py": "f437e15e30bf516f8651497d54a454cc0aa935fc01482e5b6d8e73002b79efcb",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/audit_kgd_with_constraint_work_r3.py": "ed03b3c6b73b926c8500e37647de67191766851efafd42e7a01d77b2713c0432",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/verify_kgd_constraint_work_r2.py": "88fb2cfad147abcf3302093f34eb82598c1fdb9ad7119bff7b7aca135c6c6a76",
+    "validation/evidence/reference-model/KGD-fine-controller-growth-t0p05002-r1-stable-enrichment-work-r1.json": "743e6a4a70340592a8a4ae5864edc05d947c0372af35acc272beb9a6c8dbfc47",
+    "validation/evidence/reference-model/KGD-fine-controller-growth-t0p05002-r1-original-audits-r2-common-damage.json": "c436a1ffcb1498b17ca2c94bad76816f6d1a0c9c4b4b69a1c3677c08be25716d",
+    "validation/evidence/reference-model/KGD-fine-controller-growth-t0p05002-r1-original-audits-r2-damage-history.json": "87de1b0e12d2329c3c681fdd9d1d5e02b197f89d0cf456e295914a3b4fd53c45",
+    "validation/evidence/reference-model/KGD-fine-controller-growth-t0p05002-r1-stable-enrichment-mass-r1.json": "faa741ca64aebca37482bdc16f5aecdbeaeb6d44c6410a9d25fdf9f8c757983e",
+    "validation/evidence/reference-model/KGD-fine-controller-growth-t0p05002-r1-original-audits-r2-admissibility.json": "a00e858677a82fc499afa4dac46ec230da2568bfe94c38dca8c20180541ea436",
+    "validation/evidence/reference-model/KGD-fine-controller-growth-t0p05002-r1-stable-enrichment-constraint-work-r1.json": "a5b90f83483075fedc0346bc9f53b83b16b621fbc25de9db2513916d0903ec0c",
+    "validation/evidence/reference-model/KGD-fine-controller-growth-t0p05002-r1-original-audits-r2-matrix-storage.json": "97c42fa1b43539682a43d75841a2a756d4af37d57fa5d31c98d686a7648b20ef"
+  }
+}

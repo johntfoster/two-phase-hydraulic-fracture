@@ -1,0 +1,143 @@
+{
+  "passed": true,
+  "scope": "Consolidate audited closed-core refinements and plot labeled reference comparisons.",
+  "records": [
+    {
+      "case": "physical-grain-capillary-redistribution-n16-r1",
+      "cells": 16,
+      "dt": 0.0125,
+      "steps": 16,
+      "errors": {
+        "saturation_L1": 0.0004555062753052709,
+        "mean_free_pressure_L2": 5.081604285468378e-05,
+        "g_physical_flux_L2": 0.0001611226268251812,
+        "w_physical_flux_L2": 0.0001611226268251783
+      },
+      "phase_mass_defects": {
+        "gas": {
+          "global_mass": 2.7755575615628914e-17,
+          "elemental_rate": 3.694961003830599e-15,
+          "constitutive_cell_to_global": 1.3877787807814457e-16,
+          "boundary_physical_flux": 0.0
+        },
+        "water": {
+          "global_mass": 2.7755575615628914e-17,
+          "elemental_rate": 4.119968255444917e-16,
+          "constitutive_cell_to_global": 1.3877787807814457e-16,
+          "boundary_physical_flux": 0.0
+        }
+      },
+      "relative_energy_work_defect": 1.5507607708263656e-11,
+      "relative_stored_energy_error": 7.919324893790309e-15,
+      "entropy_residual_reconstruction_error": 5.015085569048949e-15,
+      "pore_fraction_bounds": [
+        0.2500000000000002,
+        0.2500000000000002
+      ],
+      "raw_saturation_bounds": [
+        0.4,
+        0.6
+      ],
+      "maximum_entropy_viscosity": 0.0
+    },
+    {
+      "case": "physical-grain-capillary-redistribution-n32-r1",
+      "cells": 32,
+      "dt": 0.00625,
+      "steps": 32,
+      "errors": {
+        "saturation_L1": 0.00025488767224505446,
+        "mean_free_pressure_L2": 2.833512780194074e-05,
+        "g_physical_flux_L2": 8.918067050583816e-05,
+        "w_physical_flux_L2": 8.918067050584262e-05
+      },
+      "phase_mass_defects": {
+        "gas": {
+          "global_mass": 5.551115123125783e-17,
+          "elemental_rate": 7.216422555009205e-15,
+          "constitutive_cell_to_global": 1.6653345369377348e-16,
+          "boundary_physical_flux": 0.0
+        },
+        "water": {
+          "global_mass": 2.7755575615628914e-17,
+          "elemental_rate": 4.614364446098307e-16,
+          "constitutive_cell_to_global": 1.3877787807814457e-16,
+          "boundary_physical_flux": 0.0
+        }
+      },
+      "relative_energy_work_defect": 4.7267199194654734e-11,
+      "relative_stored_energy_error": 8.362891469977945e-15,
+      "entropy_residual_reconstruction_error": 1.6877992059516345e-14,
+      "pore_fraction_bounds": [
+        0.2500000000000002,
+        0.2500000000000002
+      ],
+      "raw_saturation_bounds": [
+        0.4,
+        0.6
+      ],
+      "maximum_entropy_viscosity": 0.0
+    },
+    {
+      "case": "physical-grain-capillary-redistribution-n64-r1",
+      "cells": 64,
+      "dt": 0.003125,
+      "steps": 64,
+      "errors": {
+        "saturation_L1": 0.00013413828906550288,
+        "mean_free_pressure_L2": 1.4901853444746489e-05,
+        "g_physical_flux_L2": 4.6834735921424615e-05,
+        "w_physical_flux_L2": 4.6834735921433546e-05
+      },
+      "phase_mass_defects": {
+        "gas": {
+          "global_mass": 5.551115123125783e-17,
+          "elemental_rate": 1.564747680385392e-14,
+          "constitutive_cell_to_global": 1.6653345369377348e-16,
+          "boundary_physical_flux": 0.0
+        },
+        "water": {
+          "global_mass": 8.326672684688674e-17,
+          "elemental_rate": 8.46761896711179e-16,
+          "constitutive_cell_to_global": 1.6653345369377348e-16,
+          "boundary_physical_flux": 0.0
+        }
+      },
+      "relative_energy_work_defect": 9.721590887861056e-11,
+      "relative_stored_energy_error": 8.091241656109515e-15,
+      "entropy_residual_reconstruction_error": 4.085403890186079e-14,
+      "pore_fraction_bounds": [
+        0.2500000000000002,
+        0.2500000000000002
+      ],
+      "raw_saturation_bounds": [
+        0.4,
+        0.6
+      ],
+      "maximum_entropy_viscosity": 0.0
+    }
+  ],
+  "library_sha256": "f79f04a964e664433c6c673316f7dcf7b783399ac11807743939f6bba34284a5",
+  "joint_mesh_time_convergence_verified": true,
+  "spatial_order_isolated": false,
+  "constant_mobility_capillary_matrix_only": true,
+  "compressible_capillary_or_fracture_verified": false,
+  "artifacts": {
+    "build/reference-model/physical-grain-capillary-matrix-refinement-r3.pdf": "2e56db97eb80a9e46c1c6d5bc3a190cc672d40066ae1128d381ae53c05c120d5",
+    "build/reference-model/physical-grain-capillary-matrix-refinement-r3.png": "6356cbe3c77953d16004bb8fbce2cb3d7ebc068c89677fbf9d88d6cec36b64a1"
+  },
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/plot_capillary_matrix_redistribution_r3.py": "e20059aa42f23197bec1868f453b1d4037f2ccc98a635d3668a4f0051a1ff593",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/verify_core_flood.py": "c97508a8518a7a3c6a5a0728931fb5ece70e3f0e01e297c165e714b6e79ec1ab",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/capillary_matrix_redistribution.py": "74ce2b8cf3d1735eaa48c0db2c39668e6871913eb4e08299833ab633a1a29adb",
+    "validation/evidence/reference-model/physical-grain-capillary-redistribution-n16-r1.json": "fa27f1a1a242f9bc678d12dd0c2da8515824a90bb731711f5f8f84029b1cfe5b",
+    "validation/evidence/reference-model/physical-grain-capillary-redistribution-n16-audit-r2.json": "a2e83df0fbfac92db514ce5336168e5f9e933f4152c5c6fe0d625ce9fa6b9f03",
+    "validation/evidence/reference-model/physical-grain-capillary-redistribution-n16-material-r1.json": "90fa3750d0ca69d4f02be9680b23fbc5cdc7856e300bcef492c815b167c4fa7e",
+    "validation/evidence/reference-model/physical-grain-capillary-redistribution-n32-r1.json": "08472c0ef9f1696dc6947eb01e5435b9d81d5962fc9c0dccc4984ffc3dd98524",
+    "validation/evidence/reference-model/physical-grain-capillary-redistribution-n32-audit-r2.json": "085b2531325e12388d01fd66d3c4640b8bb0f5bed999b5056ab1b596cdc63288",
+    "validation/evidence/reference-model/physical-grain-capillary-redistribution-n32-material-r1.json": "e79a6c6d19572150168e912b87b578bcfa4b7a999d5a201e1c9a019ecc7f5078",
+    "validation/evidence/reference-model/physical-grain-capillary-redistribution-n64-r1.json": "5ae2131877a3d34120ccbbaee08b06c541af6b1ceffc0d18c38186420de63314",
+    "validation/evidence/reference-model/physical-grain-capillary-redistribution-n64-audit-r2.json": "7517838b3f149906dbf7957f689a869b698ade4320defe44a45479e6fedbbc5a",
+    "validation/evidence/reference-model/physical-grain-capillary-redistribution-n64-material-r1.json": "87b1dda6f21ad7c2958e323bfabd56dc7fecc954a3ed6839117fcf511f990129"
+  }
+}

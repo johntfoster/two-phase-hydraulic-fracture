@@ -1,0 +1,68 @@
+{
+  "scope": "Compare all saved physical fields in same-material checkpoint controls.\n\nSolver iteration counters are reported separately. The unchanged absolute\nfield gate is the prior native-restart gate. Equivalence of fields does not\nreplace independent mass/work ledgers or establish propagating resolution.\n",
+  "passed": true,
+  "reference": "vi-true-rebuild-water-n24-direct-r1",
+  "case": "vi-true-water-n24-mpi2-r1",
+  "times": [
+    0.0,
+    0.05,
+    0.1
+  ],
+  "maximum_absolute_field_difference": 1.144223604754302e-14,
+  "field_errors": {
+    "vals_nod_var1": 0.0,
+    "vals_nod_var2": 6.938893903907228e-18,
+    "vals_nod_var3": 1.0842021724855044e-18,
+    "vals_nod_var4": 0.0,
+    "vals_nod_var5": 4.0927573220143725e-19,
+    "vals_nod_var6": 1.8550021544869177e-19,
+    "vals_nod_var7": 1.144223604754302e-14,
+    "vals_nod_var8": 7.035180731859862e-15,
+    "vals_elem_var1eb1": 1.5126817297879728e-19,
+    "vals_elem_var2eb1": 2.7755575615628914e-17,
+    "vals_elem_var3eb1": 2.7755575615628914e-17,
+    "global_energy": 0.0,
+    "global_gas_fraction": 0.0,
+    "global_integral_pressure_cell": 1.1813173123022926e-23,
+    "global_mass_w": 0.0,
+    "global_opening_lip": 1.1434944787933055e-19,
+    "global_pressure": 1.3552527156068805e-20,
+    "global_tip_damage": 0.0,
+    "global_pressure_gauge": 4.349423358868759e-20
+  },
+  "absolute_gate": 5e-11,
+  "solver_counters": {
+    "linear_iterations": {
+      "reference": [
+        0.0,
+        0.0,
+        4.0
+      ],
+      "current": [
+        0.0,
+        0.0,
+        178.0
+      ]
+    },
+    "nonlinear_iterations": {
+      "reference": [
+        0.0,
+        0.0,
+        4.0
+      ],
+      "current": [
+        0.0,
+        0.0,
+        5.0
+      ]
+    }
+  },
+  "full_mass_work_and_opening_gates_established": false,
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/compare_compliant_checkpoint_fields.py": "32787da5ad15fb8050f224fa3ad1dbc0d33ac828710ca7e1f07d8b1690c166c2",
+    "validation/evidence/reference-model/vi-true-rebuild-water-n24-direct-r1.json": "95ff64421cc154e84f9844391db69fadd8c787061b6b3994a0cb430f9dcbb93b",
+    "validation/evidence/reference-model/vi-true-water-n24-mpi2-r1.json": "cf47f3bf98a6613b2818b7e1017c5ecd7dc1aab4c7ac48e8681fa81714637eb7",
+    "build/reference-model/vi-true-rebuild-water-n24-direct-r1.e": "60f72dbdbea9503546b736eaa5d4f93b97825745deb33a1f14907e403a2d1a65",
+    "build/reference-model/vi-true-water-n24-mpi2-r1.e": "82afce304a0b7add5128bbcb72b7493db144d90f9b61ff3deaaf254ddf851cbc"
+  }
+}

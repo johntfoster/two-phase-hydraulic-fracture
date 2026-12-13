@@ -1,0 +1,80 @@
+{
+  "scope": "Check mechanics Jacobian actions after the original loaded flow solve.\n\nUse an isolated, analytically checked instrumentation app with every\noriginal physical source byte identical. Terminate after the first mechanics\nJacobian's directional reports; accept no physical advance.\n",
+  "case": "KGD-loaded-split-tangent-r1",
+  "diagnostic_completed": true,
+  "original_physical_rows_unchanged": true,
+  "only_instrumentation_problem_type_changed": true,
+  "source_library_sha256": "bd6fa1ecec72a368395786b06fc2a861a6737653d2de71892490dfa489e078ba",
+  "command": [
+    "/home/jfoster/miniconda3/envs/moose/bin/mpiexec",
+    "--bind-to",
+    "none",
+    "-n",
+    "1",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/split-postflow-tangent-cohort-r1/moose_app/four_phase_fracture-opt",
+    "--n-threads=1",
+    "-i",
+    ".agent-runtime/reference-model/wilson-landis/KGD-loaded-split-tangent-r1/flow.i",
+    "Outputs/file_base=build/reference-model/wilson-landis/KGD-loaded-split-tangent-r1",
+    "-mechanics_snes_linesearch_monitor",
+    "-mechanics_snes_linesearch_monitor_solution_update",
+    "ascii:/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/reference-model/wilson-landis/KGD-loaded-split-tangent-r1/mechanics-line-search-vectors.txt",
+    "-mechanics_snes_monitor_solution",
+    "ascii:/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/reference-model/wilson-landis/KGD-loaded-split-tangent-r1/mechanics-iterates.txt",
+    "-flow_snes_monitor_solution",
+    "ascii:/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/reference-model/wilson-landis/KGD-loaded-split-tangent-r1/flow-iterates.txt",
+    "-mechanics_snes_view",
+    "ascii:/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/reference-model/wilson-landis/KGD-loaded-split-tangent-r1/mechanics-snes.txt",
+    "-mechanics_snes_converged_reason",
+    "-mechanics_snes_view_pre",
+    "ascii:/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/reference-model/wilson-landis/KGD-loaded-split-tangent-r1/mechanics-snes-before.txt"
+  ],
+  "exit_code": 1,
+  "observed_rank_processes": {
+    "432636": {
+      "cpu": 8,
+      "libraries": {
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/split-postflow-tangent-cohort-r1/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "77ed85d291028b0c2ab9ab94dab0ef07f1a9e258d8523f00eb3c3fb64d0d94e8"
+      },
+      "birth_ticks": 27704557
+    }
+  },
+  "library_verified": true,
+  "library_sha256": "77ed85d291028b0c2ab9ab94dab0ef07f1a9e258d8523f00eb3c3fb64d0d94e8",
+  "library_unchanged": true,
+  "elapsed_seconds": 522.7671570777893,
+  "resource_guard": null,
+  "shared_hardware_timing": true,
+  "performance_speedup_verified": false,
+  "monitors": [
+    ".agent-runtime/reference-model/wilson-landis/KGD-loaded-split-tangent-r1/direction.report.0.txt",
+    ".agent-runtime/reference-model/wilson-landis/KGD-loaded-split-tangent-r1/flow-iterates.txt",
+    ".agent-runtime/reference-model/wilson-landis/KGD-loaded-split-tangent-r1/mechanics-iterates.txt",
+    ".agent-runtime/reference-model/wilson-landis/KGD-loaded-split-tangent-r1/mechanics-line-search-vectors.txt",
+    ".agent-runtime/reference-model/wilson-landis/KGD-loaded-split-tangent-r1/mechanics-snes-before.txt"
+  ],
+  "successful_physical_advance_verified": false,
+  "full_KGD_agreement_verified": false,
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/probe_loaded_split_tangent.py": "def51bc6cfbf602c4e0b437ea5e25505fcb78ddcd1b33bbbb522a1d5490af1f9",
+    ".agent-runtime/split-postflow-tangent-cohort-r1/build-qualification-r1.json": "fb99b7fe7557c6be8c1530c41f2e1768761eae769024acd3b71f00427e170d82",
+    "validation/evidence/reference-model/KGD-loaded-propagation-split-advance-r1.json": "5bec159d43a02963ff5762af06c76bc46baf135ad99eef6fcc1e6d18e0f07e5d",
+    ".agent-runtime/reference-model/wilson-landis/KGD-loaded-propagation-split-advance-r1/flow.i": "444ff19438199b713b533d9230d74e86632bab5a649216662fd9c4d70a0b3e79",
+    ".agent-runtime/reference-model/wilson-landis/KGD-loaded-split-tangent-r1/flow.i": "405f578defb4aff65c4eff455341caff66aac8bc5ce8f9fb580ece9be21a2c6f",
+    ".agent-runtime/reference-model/wilson-landis/KGD-loaded-split-tangent-r1/input-control.json": "938cd2ed06e80c08bf0c64a60233485aca820935a57781d4037c77ae8c7dc431",
+    ".agent-runtime/reference-model/wilson-landis/KGD-loaded-split-tangent-r1/KGD-loaded-split-tangent-r1.log": "8836a9ea5a38c29126bb085403c7a2bbcc183d29009de77a74f3e62a754d1895",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/split-postflow-tangent-cohort-r1/moose_app/four_phase_fracture-opt": "624533393a6e3df54a931a54f1a3b7f6954832574a16e51811b0e3ad618fce44",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/split-postflow-tangent-cohort-r1/moose_app/lib/libfour_phase_fracture-opt.so.0": "77ed85d291028b0c2ab9ab94dab0ef07f1a9e258d8523f00eb3c3fb64d0d94e8",
+    ".agent-runtime/reference-model/wilson-landis/KGD-loaded-split-tangent-r1/direction.report.0.txt": "99b9b81d342115226eddf7f7fd41504cf11b8ae1fae8a740dc77e3f1f67380c9",
+    ".agent-runtime/reference-model/wilson-landis/KGD-loaded-split-tangent-r1/flow-iterates.txt": "f580f41bc7dc7eccd070042c7c1db9c4bcbd0c4cc338084772dfbe1a9afe4e65",
+    ".agent-runtime/reference-model/wilson-landis/KGD-loaded-split-tangent-r1/mechanics-iterates.txt": "ddb5c2ecfe822b1fecb7103b053968172469fd69096a0c47c202085807ac0aed",
+    ".agent-runtime/reference-model/wilson-landis/KGD-loaded-split-tangent-r1/mechanics-line-search-vectors.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    ".agent-runtime/reference-model/wilson-landis/KGD-loaded-split-tangent-r1/mechanics-snes-before.txt": "b35398554266219641acfb5e620828386436d99fc4fd409d2d691e8ace6b9d5a",
+    ".agent-runtime/reference-model/wilson-landis/KGD-loaded-split-tangent-r1/direction.d.0.csv": "d5aa71ff378a9e48110deaf6433be89c24f9e555d97932197915e028568bb84f",
+    ".agent-runtime/reference-model/wilson-landis/KGD-loaded-split-tangent-r1/direction.uy.0.csv": "e78ae78defb970632782ff22c003a8b25ca3e5b876958d488105bbda3fe18238",
+    ".agent-runtime/reference-model/wilson-landis/KGD-loaded-split-tangent-r1/direction.amplitudes.0.csv": "6bb0181b4310efa373fe386084f24efd5101ecd844d77f73a7ca55f83b4446ca",
+    ".agent-runtime/reference-model/wilson-landis/KGD-loaded-split-tangent-r1/direction.ux.0.csv": "20d9fe976c3cc78801e3719e51a94e7cf8e53b8e53f51bf611d54151c9997114",
+    "build/reference-model/wilson-landis/KGD-loaded-split-tangent-r1.e": "82811b8e59f4913f1348bec3669ec4f453594ea32cbc6b18cb099b22b8b85ae8",
+    "build/reference-model/wilson-landis/KGD-loaded-split-tangent-r1.csv": "ffff5f4bdd1de3cfeb8d660a8dc9c4f9e9fdbb68f42a9fd7ef76d1f2bc32ad39"
+  }
+}

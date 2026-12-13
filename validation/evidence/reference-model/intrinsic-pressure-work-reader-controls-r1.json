@@ -1,0 +1,191 @@
+{
+  "passed": true,
+  "scope": "Check the new pressure-work reader against analytic old-form weak work.\n\nFully damaged zero-compliance grains give a constant pore volume on an affine\nfinite map. Known fraction derivatives provide an independent original-form\nvolume and fraction-face integral. Exterior tests are nonzero. Pure fluids,\ncapillary two-fluid fields and a superposed rotation are included.\n",
+  "records": [
+    {
+      "case": "water",
+      "gauss_points_per_direction": 3,
+      "per_phase": {
+        "w": {
+          "volume": 0.003392537764350452,
+          "pressure_jump_face": 0.0033153716012084616,
+          "exterior": -0.03534340785498488
+        }
+      },
+      "old_form_expected_per_phase": {
+        "w": -0.028635498489425953
+      },
+      "maximum_absolute_work_error": 1.3877787807814457e-17,
+      "superposed_rotation_error": 8.673617379884035e-19
+    },
+    {
+      "case": "water",
+      "gauss_points_per_direction": 5,
+      "per_phase": {
+        "w": {
+          "volume": 0.0033925377643504507,
+          "pressure_jump_face": 0.00331537160120846,
+          "exterior": -0.03534340785498487
+        }
+      },
+      "old_form_expected_per_phase": {
+        "w": -0.028635498489425953
+      },
+      "maximum_absolute_work_error": 3.469446951953614e-18,
+      "superposed_rotation_error": 1.3877787807814457e-17
+    },
+    {
+      "case": "water",
+      "gauss_points_per_direction": 9,
+      "per_phase": {
+        "w": {
+          "volume": 0.0033925377643504503,
+          "pressure_jump_face": 0.0033153716012084607,
+          "exterior": -0.03534340785498488
+        }
+      },
+      "old_form_expected_per_phase": {
+        "w": -0.028635498489425953
+      },
+      "maximum_absolute_work_error": 1.734723475976807e-17,
+      "superposed_rotation_error": 1.3877787807814457e-17
+    },
+    {
+      "case": "gas",
+      "gauss_points_per_direction": 3,
+      "per_phase": {
+        "g": {
+          "volume": 0.0022811003021148027,
+          "pressure_jump_face": 0.0023142996978851972,
+          "exterior": -0.0208343093655589
+        }
+      },
+      "old_form_expected_per_phase": {
+        "g": -0.0162389093655589
+      },
+      "maximum_absolute_work_error": 3.469446951953614e-18,
+      "superposed_rotation_error": 6.938893903907228e-18
+    },
+    {
+      "case": "gas",
+      "gauss_points_per_direction": 5,
+      "per_phase": {
+        "g": {
+          "volume": 0.002281100302114802,
+          "pressure_jump_face": 0.002314299697885197,
+          "exterior": -0.02083430936555889
+        }
+      },
+      "old_form_expected_per_phase": {
+        "g": -0.0162389093655589
+      },
+      "maximum_absolute_work_error": 6.938893903907228e-18,
+      "superposed_rotation_error": 1.0408340855860843e-17
+    },
+    {
+      "case": "gas",
+      "gauss_points_per_direction": 9,
+      "per_phase": {
+        "g": {
+          "volume": 0.0022811003021148014,
+          "pressure_jump_face": 0.002314299697885197,
+          "exterior": -0.020834309365558898
+        }
+      },
+      "old_form_expected_per_phase": {
+        "g": -0.0162389093655589
+      },
+      "maximum_absolute_work_error": 0.0,
+      "superposed_rotation_error": 3.469446951953614e-18
+    },
+    {
+      "case": "two-fluid",
+      "gauss_points_per_direction": 3,
+      "per_phase": {
+        "g": {
+          "volume": 0.0007264516567975827,
+          "pressure_jump_face": 0.0005516020712990939,
+          "exterior": -0.004854948667069482
+        },
+        "w": {
+          "volume": 0.0024920282175226573,
+          "pressure_jump_face": 0.0024373413897280983,
+          "exterior": -0.025362400241691833
+        }
+      },
+      "old_form_expected_per_phase": {
+        "g": -0.0035768949389728064,
+        "w": -0.020433030634441074
+      },
+      "maximum_absolute_work_error": 3.469446951953614e-18,
+      "superposed_rotation_error": 6.938893903907228e-18
+    },
+    {
+      "case": "two-fluid",
+      "gauss_points_per_direction": 5,
+      "per_phase": {
+        "g": {
+          "volume": 0.0007264516567975823,
+          "pressure_jump_face": 0.0005516020712990939,
+          "exterior": -0.004854948667069481
+        },
+        "w": {
+          "volume": 0.0024920282175226573,
+          "pressure_jump_face": 0.002437341389728097,
+          "exterior": -0.025362400241691826
+        }
+      },
+      "old_form_expected_per_phase": {
+        "g": -0.0035768949389728064,
+        "w": -0.020433030634441074
+      },
+      "maximum_absolute_work_error": 1.734723475976807e-18,
+      "superposed_rotation_error": 1.3010426069826053e-18
+    },
+    {
+      "case": "two-fluid",
+      "gauss_points_per_direction": 9,
+      "per_phase": {
+        "g": {
+          "volume": 0.0007264516567975825,
+          "pressure_jump_face": 0.0005516020712990939,
+          "exterior": -0.004854948667069481
+        },
+        "w": {
+          "volume": 0.0024920282175226564,
+          "pressure_jump_face": 0.0024373413897280974,
+          "exterior": -0.025362400241691833
+        }
+      },
+      "old_form_expected_per_phase": {
+        "g": -0.0035768949389728064,
+        "w": -0.020433030634441074
+      },
+      "maximum_absolute_work_error": 6.938893903907228e-18,
+      "superposed_rotation_error": 8.673617379884035e-19
+    }
+  ],
+  "omission_controls": [
+    {
+      "omitted": "pressure_jump_face",
+      "work_defect": 0.002988943461027191,
+      "rejected": true
+    },
+    {
+      "omitted": "exterior",
+      "work_defect": 0.030217348908761307,
+      "rejected": true
+    }
+  ],
+  "absolute_work_gate": 2e-13,
+  "compiled_residual_pairing_verified": false,
+  "coupled_mass_or_work_verified": false,
+  "physical_opening_range_verified": false,
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/verify_intrinsic_pressure_work_reader.py": "8fe66add47cc216dad625c1db5136e44cd60d9a1753b380a5f756302954bf6d7",
+    "validation/reference_model/intrinsic_pressure_work.py": "d98beac9754dc97eddcc7a52c83e53ad9d88099911db569b2fdb67044c424d20",
+    "validation/reference_model/model.py": "800a8ab8b723017ef1f7bc79df5a0ec383c7756217aa466d593c714122ff2bc5",
+    "validation/reference_model/transverse_mesh.py": "d440872463d02f556df91c0045d0a16d53552f768c5dbd7f19a0a9271114bc85",
+    "validation/reference_model/batched_bracketed_compliant_reference.py": "9a2d40051016e9ead0cfdb743ec245e5b107dcb04ce16efec39d8c4d18f45eb9"
+  }
+}

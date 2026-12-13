@@ -1,0 +1,40 @@
+{
+  "scope": "Independent nodal damage inequality for rate-free circular benchmark states.\n\nAssemble the reference weak damage derivative of the explicit-compliance\npressure potential. Retain the previous accepted nodal damage as lower bound.\nReport the common inactive-set norm independently of the nonlinear algorithm.\nSaved-state selection preserves the recorded execution status. A deliberately\nstopped history can supply its last accepted state only with its actual stop\nrecord. This damage-only check does not replace mass, mechanics or fluid work.\n",
+  "case": "KGD-startup-fixed-dt5e-3-two-step-r1",
+  "old_case": "KGD-startup-fixed-dt5e-3-two-step-r1",
+  "old_state": -2,
+  "passed": true,
+  "time": 10019.999999999998,
+  "old_time": 5019.999999999999,
+  "execution_exit_code": 0,
+  "accepted_saved_prefix_only": false,
+  "damage_KKT_divided_by_Gc": 7.062044862328656e-10,
+  "common_scaled_inactive_damage_l2": 1.612426708728859e-14,
+  "common_bound_classification_tolerance": 1e-08,
+  "damage_row_scaling": 106666.66666666667,
+  "maximum_bound_violation": 0.0,
+  "fixed_seed_error": 0.0,
+  "omission_controls": {
+    "without_gradient": 0.07726057295165,
+    "without_local": 0.0772605729516943
+  },
+  "gates": {
+    "damage_KKT_divided_by_Gc": 0.0001,
+    "common_scaled_inactive_damage_l2": 1e-12,
+    "maximum_bound_violation": 7.105427357601002e-15
+  },
+  "full_coupled_acceptance_established": false,
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/verify_saved_damage_kkt.py": "714c4e1f2e7e3a40b3c3d2cec4ddc95f4289e3d82178909c84d933f8fa6b1a35",
+    "validation/evidence/reference-model/KGD-startup-fixed-dt5e-3-two-step-r1.json": "6e2760a17359270582adfda0ca7aa8dcf266439050a42dffc3ffb3c4b3340e61",
+    "build/reference-model/wilson-landis/KGD-startup-fixed-dt5e-3-two-step-r1.e": "3d2ec9d4ce6499119a1532b1845dcbe0c7cbcf6423b2818cf31590d7593bd441",
+    ".agent-runtime/reference-model/wilson-landis/KGD-startup-fixed-dt5e-3-two-step-r1/flow.i": "c8c5f6bdbb02e39189152a4db6f61f65d85a5c1793fc1884ce447e02d9a580c6",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/damaged_grain_field_reference.py": "aa25527946fc578eea6ad57527803521a32dfd19c3229f3e9dc69aebd104e95f",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/model.py": "800a8ab8b723017ef1f7bc79df5a0ec383c7756217aa466d593c714122ff2bc5",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/circular_kgd_fields.py": "119d62f335eec0be4f7ab3dd709559cb5eb7ee26a0bdd961b80c51c824cad520",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/pressure_potential_direction.py": "11e719fbb6a1a5b3d0ee83713572d4ccc026ec8cfac6770d7008ffd6327e355f",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/batched_pressure_potential.py": "2baa47fcebd1e163fb37d81a18c929f89560c941bcdca8813921f5b8729d6cde",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/verify_saved_damage_kkt_blockwise.py": "77fe3d39bf7486bdbe34beabaaee3b7a67e8031b4066e7112f7bb707c0875c30"
+  },
+  "reader_scope": "Block-aware saved-state reader for the independent common damage audit.\n\nOnly bulk pressure enrichment enters the damage potential. Other Exodus\nvariables may exist solely on the boundary multiplier block and have no eb1\narray. Preserve the core's equations, state selection and acceptance gates.\n"
+}

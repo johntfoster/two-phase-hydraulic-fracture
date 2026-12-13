@@ -1,0 +1,69 @@
+{
+  "stage": "stopped_for_inspection",
+  "passed": false,
+  "stages": [
+    {
+      "label": "three_rank_invariant_input",
+      "exit_code": 0
+    },
+    {
+      "label": "three_rank_invariant_solve",
+      "exit_code": 0
+    },
+    {
+      "label": "three_rank_invariant_audit",
+      "exit_code": 0
+    },
+    {
+      "label": "three_rank_compiled_merit",
+      "exit_code": 0
+    },
+    {
+      "label": "fine_numerical_input",
+      "exit_code": 0
+    },
+    {
+      "label": "fine_numerical_steps",
+      "exit_code": 1
+    }
+  ],
+  "started_unix": 1796989286.3184538,
+  "fine_attempt_started": true,
+  "physical_initialization_qualified": false,
+  "physical_opening_gate9_qualified": false,
+  "dependency_owner_verified_live": false,
+  "observed_unix": 1797001302.6729388,
+  "coarse_original_static_controls_passed": true,
+  "temporal_owner_verified_live": false,
+  "temporal_terminal_receipt_passed": false,
+  "available_memory_before_new_MPI_bytes": 50053550080,
+  "three_rank_invariant_passed": true,
+  "error": "AssertionError(('fine_numerical_steps', 1))",
+  "traceback": "Traceback (most recent call last):\n  File \"/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/queue-moving-water-normal8-energy-globalized-r1.py\", line 55, in <module>\n    execute('fine_numerical_steps',command+['--execute'],E/(case+'.json'))\n    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/queue-moving-water-normal8-energy-globalized-r1.py\", line 23, in execute\n    state.pop('active_child');state['stages'].append(dict(label=label,exit_code=code));paths.append(log);save();assert code==0,(label,code)\n                                                                                                                       ^^^^^^^\nAssertionError: ('fine_numerical_steps', 1)\n",
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/queue-moving-water-normal8-energy-globalized-r1.py": "ce7cc2a07389cec7ebf515ed31c1f962bfee522c4cf1de8f10470b21321a0f08",
+    "validation/evidence/reference-model/moving-water-normal8-energy-globalized-r1-plan.json": "559bdd2b7228b1660729275ca551b3aa1d9138afa65f882b3440b4069d7e5701",
+    "validation/evidence/reference-model/static-energy-merit-controls-r3-scaled-r1-owner-execution.json": "6847eeea349828fde2f6f8ef611f67ff5baca4ae244e0148419ce778b78cf748",
+    "validation/evidence/reference-model/static-energy-merit-scaled-invariant-r1-independent-audit-r1.json": "61e10f2844604bb1783720be97edf6a4ee4beafe9674f99fea2dec5f82c0b40f",
+    "validation/evidence/reference-model/static-energy-merit-scaled-invariant-r1-compiled-merit-r1.json": "77e8f02a85d6b9df664eaeffc352fb2c5870bec275ad15dc48e5431128d583ce",
+    "validation/evidence/reference-model/static-energy-merit-scaled-parallel-invariant-r1-independent-audit-r1.json": "85005ca995d4662d57e2e0fbcaa19d21e439cc50cdb81a029527fb303fee8060",
+    "validation/evidence/reference-model/static-energy-merit-scaled-parallel-invariant-r1-compiled-merit-r1.json": "a2d917ccf00462725271aff9d4e5f362f0f29d8e2f3b495329fc2ad29ef7bcaf",
+    "validation/evidence/reference-model/static-merit-zero-rate-damage-derivative-r2.json": "cabb8a632cc0e924e77dd71651fdb6500ae35a9e52e04e4322d233cd0d6f0c37",
+    "validation/evidence/reference-model/static-merit-held-history-r1.json": "e8b35403c2e08a1bee7109feb18fee79f6e7a3d0072afd2945e1a2202e37f87f",
+    "validation/evidence/reference-model/static-energy-merit-scaled-coarse-r1-independent-audit-r1.json": "694ca7bf4aae2e6191bfea062d3173e347795af3ecd83eac8bf16dd60891187f",
+    "validation/evidence/reference-model/static-energy-merit-scaled-coarse-r1-compiled-merit-r1.json": "c70016aa82ae014297db4aeec4840bb5ed31fede0b3626368f86c9b57940be50",
+    "validation/evidence/reference-model/KGD-coarse-temporal-recovered-r1-owner-execution.json": "26cf980e83b4515d55a5040a50363e740af219c0b8bd95d63c4d387bea838612",
+    ".agent-runtime/detached-launches/moving-water-normal8-energy-globalized-r1-three_rank_invariant_input.log": "d3981588a65165a001b0834297d6675b2d48bf19d2a60f88955c4872359bd265",
+    "validation/evidence/reference-model/static-energy-merit-scaled-mpi3-invariant-r1-input-r1.json": "6d55f76ee7c49dfee1ff5ca6444db587195fb590ace71efd82769469f6576412",
+    ".agent-runtime/detached-launches/moving-water-normal8-energy-globalized-r1-three_rank_invariant_solve.log": "38e63ba19179f5501014371eb5afc7060539bc0fe2cc4091575d52387cd878d5",
+    "validation/evidence/reference-model/static-energy-merit-scaled-mpi3-invariant-r1.json": "80747940daa4f37cb4036455c709a322ddd12f5dc0626e3a9abfaae910defe06",
+    ".agent-runtime/detached-launches/moving-water-normal8-energy-globalized-r1-three_rank_invariant_audit.log": "b8d3a984ed55005f6475a3a73ea133d35d2324395a8977fcecbdd80d2b9798fe",
+    "validation/evidence/reference-model/static-energy-merit-scaled-mpi3-invariant-r1-independent-audit-r1.json": "5f45db3d6202b3a43ff615a15f22b6e7bb4a9d2b119e3dee2e6d865e472e250d",
+    ".agent-runtime/detached-launches/moving-water-normal8-energy-globalized-r1-three_rank_compiled_merit.log": "7056393a47fab4fcc676c9699facc285e7f489beeed7df82e794d0eab375e4e7",
+    "validation/evidence/reference-model/static-energy-merit-scaled-mpi3-invariant-r1-compiled-merit-r1.json": "3ac0d06335de6891a4d07a6c1afb11526abc3b97890ea894ebe5b6db7537bfb2",
+    ".agent-runtime/detached-launches/moving-water-normal8-energy-globalized-r1-fine_numerical_input.log": "d6b1f013d820b44e302ca711dcd3ae17f4b00502277ac3e4f81d57ff4f6ffdd8",
+    "validation/evidence/reference-model/moving-water-normal8-energy-globalized-r1-input-r1.json": "584c780a05dfafeedbeb607bfe496069764fcf23db59c3bad21645b9df56770c",
+    ".agent-runtime/detached-launches/moving-water-normal8-energy-globalized-r1-fine_numerical_steps.log": "e33c0511503e75bbbf4496ec28bbb54c07aaa670ab03525085823f8b4f872d3d",
+    ".agent-runtime/detached-launches/moving-water-normal8-energy-globalized-r1-state.json": "ed1af8660dc0ee440ea6b11224de4554dded75ccbabc06eea195a8f08f4ff53b"
+  }
+}

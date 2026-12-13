@@ -1,0 +1,34 @@
+{
+  "scope": "Preserve the failed true-linear gate despite correct physical fields/ledgers; add explicit recomputed residual convergence as a separate numerical object with unchanged tolerances.",
+  "first_failed_solve": {
+    "iterations": 2,
+    "initial_true_residual": 9.284263341058e-05,
+    "final_true_residual": 2.53208299541e-15,
+    "applicable_gate": 9.284263341058e-16,
+    "true_residual_over_gate": 2.727284763899699,
+    "final_recursive_residual": 1.133440490419e-20,
+    "reported_reason": "Linear solve converged due to CONVERGED_ATOL iterations 2",
+    "passed": false
+  },
+  "maximum_field_difference": 2.324139120991614e-16,
+  "actual_operator_mass_domain_and_work_passed": true,
+  "experimental_r1_solver_accepted": false,
+  "experimental_r1_fields_and_library_preserved": true,
+  "new_callback_algorithm": "Same KSPBuildResidual/default convergence method already used by the qualified VI solver; reset work vectors for the current RHS dimension.",
+  "relative_gate": 1e-11,
+  "absolute_gate": 1e-16,
+  "new_r2_build_and_small_controls_pending": true,
+  "physical_opening_range_verified": null,
+  "observed_unix": 1796733173.3668785,
+  "bindings": {
+    "validation/evidence/reference-model/exact-zero-lu-water-n8-serial-r1-true-linear-r1.json": "37b7e3af158f7cadb67d90e04c97dd1079b44a2fcf99f8571216059765162a7a",
+    "validation/evidence/reference-model/exact-zero-lu-water-n8-serial-r1-fields-r1.json": "d119af581baa70032620965fd357ffc658d8c83543ae0b6b4228cb1a56528aaf",
+    "validation/evidence/reference-model/exact-zero-lu-water-n8-serial-r1-audits-r1-execution.json": "fa9a2d9469a7b32e8bd49ef30462f3cf4375008adb108a8d3f47b452617697b3",
+    "validation/evidence/reference-model/exact-zero-lu-small-qualification-r1.json": "e31528ab5d06675a1d5f95452ae3ad86083eeae6e64cd2687f8885325710eafb",
+    "validation/true_residual_ksp_traceability.yml": "df5586b439b0d06ff105e1fe4e7365bce99d15484de5e327cbf61079a48ccb79",
+    "moose_app/include/userobjects/TrueResidualKSPConvergence.h": "343bcce8abbabfebab42225afbbfe3929f28ab13208c8145e70b4d77674f99e0",
+    "moose_app/src/userobjects/TrueResidualKSPConvergence.C": "899f4d67467a3ceaf8eb9f0a1f9ce68f752cb36b1e009d6d5516f2415c1b7de3",
+    ".agent-runtime/build-exact-zero-lu-cohort-r2.py": "975a0462488ee2988b79754198ca5262870d5bcf9ba0fbbb6765991c3884eac1",
+    ".agent-runtime/detached-launches/exact-zero-lu-small-qualification-r2-launch.json": "547cebd899715c7d052d8c1d404d658c61cc44b364e699e718f22717f41291cd"
+  }
+}

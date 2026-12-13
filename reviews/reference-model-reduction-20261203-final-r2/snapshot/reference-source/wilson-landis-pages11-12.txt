@@ -1,0 +1,162 @@
+274                                                  Z.A. Wilson, C.M. Landis / J. Mech. Phys. Solids 96 (2016) 264–290
+
+
+    Here an additive decomposition of the elastic strain-energy Ω el = Ω+ + Ω− has been employed so degradation is driven
+by the presence of tensile deformations. The material constants α , N , and Gc are a coupling coefficient commonly referred to
+as the Biot coefficient, the Biot tangent modulus, and Griffith's critical energy release rate, respectively, and ϕ0 is the intrinsic
+porosity. Note that we invoke the compatibility relations described in (Coussy, 1994, pp. 79) to relate the Biot coefficient, the
+intrinsic porosity ϕ0 , and Biot's tangent modulus such that,
+
+         1
+           =
+             ( α − ϕ0 )( 1 − α ) ,
+         N           K                                                                                                         (2.53)
+
+where K is the bulk modulus of the aggregate.
+   The last term in (2.52) is ubiquitous to the second order theory for phase-field fracture theories as originally proposed by
+Francfort and Marigo (1998) in their pioneering work on the variational approach to fracture, where ℓ0 is a nonlinear process
+zone length scale. The degradation function gd (μ) is left in general terms for the sake of simplicity. In practice, the “bell-
+curve” formulation employed by Wilson et al. (2013) will be used,
+
+                    ⎡     ⎛ a − 1 ⎞μ ⎤
+                                    2
+
+         gd (μ) = a ⎢ 1 − ⎜       ⎟ ⎥
+                    ⎢⎣    ⎝ a ⎠ ⎥⎦
+                                                                                                                               (2.54)
+
+with a > 1. The above function necessarily satisfies the properties required for degrading energy in the solid as described by
+Miehe et al. (2010), namely,
+
+         gd (0) = 0,           gd (1) = 1,   gd′ (0) = 0.                                                                      (2.55)
+
+    The parameter a is typically chosen to be close to 1, in which case (2.54) has several advantages when compared to the
+more conventional gd (μ) = μ2. Most notably, from a simple analysis of uniaxial, homogenous behavior, the stress and phase-
+field μ in the solid approach zero more quickly for large values of strain that exceed the critical value for the onset of
+degradation. This property is particularly useful for materials with very low permeabilities, which, typically, are the ma-
+terials that are candidates for hydraulic fracture treatments. Similar treatments of the degradation of the strain energy are
+discussed in Miehe et al., 2015. For more details of the advantages of (2.54) the reader is directed to the aforementioned
+work by Wilson et al. (2013).
+    Finally,     the     form      of     the      function      gm (μ)    in     (2.52)     is    chosen       such     that
+gm (0) = 1, g′m (0) = 0 , gm (1) = 0 , g′m (1) = 0 and 0 ≤ gm (μ) ≤ 1 in order to cause the porosity to approach unity
+within open cracks, as will be discussed in more detail shortly.
+    A simple function that satisfies these requirements is,
+
+                  ⎧       1       ;   μ<0
+                  ⎪
+         gm (μ) ≡ ⎨ 1 − 3μ2 + 2μ3 ; 0 ≤ μ ≤ 1,
+                  ⎪               ;
+                  ⎩       0           μ>1                                                                                      (2.56)
+
+and will be adopted in this work.
+   For additional clarity, the constitutive relations of (2.51) can be written explicitly using the poro-enthalpy potential
+(2.52), β = 0, and ηI = 0 as,
+
+                                        +       −
+          ( 1 − ϕ) P sJi = gd (μ) ∂∂ΩF + ∂∂ΩF + ⎡⎣ ϕ − α − gm (μ) ( 1 − α ) ⎤⎦ JF −Ji1p
+                                        iJ      iJ
+                                                                               p
+         ϕJ = ϕ0 + ⎡⎣ α + gm (μ) ( 1 − α ) ⎤⎦ ( J − 1) + ⎡⎣ 1 − gm (μ) ⎤⎦
+                                                                               N
+                                     G                    ⎡                        1 2⎤
+         π˜ = − gd′ (μ) Ω + (FiJ ) + c ( 1 − μ) + gm′ (μ) ⎢ ( 1 − α )( J − 1) p −   p ⎥
+                                    2ℓ0                   ⎣                       2N ⎦
+         ξ˜I = 2Gc ℓ0 μ, I .                                                                                                   (2.57)
+
+      Using (2.28) the total aggregate stress is,
+
+                        ∂Ω +   ∂Ω− ⎡
+         PJi = gd (μ)        +      − ⎣ α + gm (μ) ( 1 − α ) ⎤⎦ JF −Ji 1p + ϕτ˜Ji.
+                        ∂FiJ   ∂FiJ                                                                                            (2.58)
+
+  Additionally, the spectral decomposition of the stored strain energy for an isotopic solid as described in the work of
+Miehe et al. (2010) is adopted. The strain energy takes the form,
+                                                 Z.A. Wilson, C.M. Landis / J. Mech. Phys. Solids 96 (2016) 264–290              275
+
+
+                   λs
+       Ω + (εIJ ) =   εKK 2 + μ s ( ε1 2 + ε2 2 + ε3 2 )
+                   2
+                      λs
+       Ω− (εIJ ) = −     −εKK 2 − μ s ( −ε1 2 + −ε2 2 + −ε3 2 )
+                      2
+             1
+       εIJ = ( FkI FkJ − δIJ )
+             2                                                                                                                 (2.59)
+
+where λ s and μs are the Lamé material constants, εIJ is the Green-Lagrangian finite strain measure, and ε(1,2,3) are the principal
+strains. If we neglect the (typically small) effects of fluid shear stress and adopt the assumptions of infinitesimal de-
+formations such that (J − 1) ≈ εKK and products of displacement gradients are neglected, the theory recovers linear por-
+oelasticity when the phase-field parameter μ = 1 (and gm (μ = 1) = 0) (Coussy, 1994; Detournay and Cheng, 1993).
+    On the contrary, if μ = 0 then gm (μ = 0) = 1 and there are two important features of the model to note. First, in the
+presence of an opening strain state, the aggregate stress is PJi = − JF −Ji1p which corresponds to a Cauchy stress of σji = − pδ ij .
+Second, the porosity ϕ satisfies ϕJ = ϕ0 + (J − 1), which implies that ϕ = ϕ0 in the absence of deformation, and ϕ → 1 for
+large opening deformations as J → ∞. Finally, the rationale for the constraints on the derivative of gm (μ) at the endpoints can
+be understood by considering the micro-force balance in the absence of phase-field gradients and micro-body forces, i.e.
+when π̃ = 0. For such homogeneous cases if g′m (μ) ≠ 0 at μ = 0 and μ = 1 then the third term in (2.57c) can drive the phase-
+field parameter outside of the range of 0 ≤ μ ≤ 1.
+
+2.7. The fluid momentum equation and free energy
+
+    Generally, as a result of small crack openings, hydraulic fractures are characterized by low Reynolds number flows. In this
+section the fluid momentum Eq. (2.16) is reduced under the assumptions of isothermal, creeping Newtonian flow. The goal is
+to simultaneously describe the Darcy-type flow regimes that occur in fully intact regions of the porous aggregate while also
+properly representing the laminar flow that is present in crack interiors. To this end, the following constitutive relationships
+are proposed,
+                         ⎡                                                              ⎤
+                                           1
+                                                           (               1
+                                                                                     )
+       τij = gS (μ) ν f ⎢⎣ wi, j + wj, i − 3 wk, k δij + ϕ vi, j + vj, i − 3 vk, k δij ⎥⎦
+
+           sf                                        νf
+       f˜i          (       )
+                = p ϕJF −Ji 1 − ϕ, J τ˜Ji − gD (μ) ϕJ wi.
+                             ,J                      κ                                                                         (2.60)
+
+Here ν fis the fluid viscosity, κ is the isotropic intrinsic permeability for the aggregate, and gS (μ) and gD (μ) are indicator
+functions of the phase-field for the Stokes and Darcy flow regimes. The indicator functions are chosen such that,
+
+       gS (μ) → 1 and gD (μ) → 0 as μ → 0
+       gS (μ) → 0 and gD (μ) → 1 as μ → 1.                                                                                     (2.61)
+
+   The specific forms chosen are,
+                                2
+       gS (μ) = ( 1 − μ)
+       gD (μ) = μn ,                                                                                                           (2.62)
+
+where the Stokes function has been chosen based on its simplicity and ease of implementation and the Darcy function is
+chosen such that the impermeability (which is typically quite high) is degraded more rapidly in the presence of cracks. The
+choices made for the indicator functions in (2.62) will be shown to reproduce the desired behaviors for the numerical
+experiments conducted, which will be described in the following sections. In Section 4.4 n = 4, 6, 8 will be compared. We
+note that alternative choices for the indicator functions that comply with (2.61) can be made. However, an exhaustive study
+of the effects of the form of these functions is beyond the scope of this work. Applying (2.60) and (2.62) within (2.16) and
+neglecting inertial terms based upon the assumption of low Reynolds number creeping flows, the fluid momentum equation
+becomes,
+      ⎡
+                                                                          ) ) JF ⎤⎦⎥ − JF p − Jg (μ) νκ w = 0.
+                                                                                                          f
+                 f
+                        (         1
+                                                   (          1
+      ⎣⎢ gS (μ) ν wi, j + wj, i − 3 wk, k + ϕ vi, j + vj, i − 3 vk, k
+                                                                                −1
+                                                                                Kj
+                                                                                     ,K
+                                                                                            −1
+                                                                                            Ki , K   D        i
+                                                                                                                               (2.63)
+
+   Eq. (2.63) is analogous to Brinkman's equation (Brinkman, 1949) where the material coefficients depend directly on the
+phase-field parameter μ . When μ = 1 Darcy flow laws are recovered, and when μ = 0 the equations for Stokes flow are
+recovered.
+   Additionally, we allow for a compressible fluid and use a linearized relationship between fluid pressure and fluid density
+to approximate small changes in the fluid density. To this end the following free-energy density for the fluid is proposed,
+
+                  1 ⎛⎜ ρ0            ⎞
+                         f
+       ψf =        f ⎜   f
+                           + ln ρ f ⎟⎟.
+                                    ( )
+                  c ⎝ρ               ⎠                                                                                         (2.64)
+

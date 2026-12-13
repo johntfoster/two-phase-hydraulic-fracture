@@ -1,0 +1,687 @@
+\section{Reference energy derivatives and weak equations}
+\label{sec:ct-weak}
+
+For discretization, we write the balances on the skeleton reference region.
+We first express the free energy in independent reference variables so that its
+derivatives can be used directly in the residuals. Applying the mass
+constraints to $U$ gives
+\begin{equation}
+ U=\int_{\mathcal B_0}J\left(\sum_\xi\rho_\xi\psi_\xi+\phi\gamma\right)dV,
+ \qquad \bar\rho_\xi=\frac{J\rho_\xi}{J\phi_\xi},\qquad
+ \nabla_{\mathbf x}\alpha=\mathbf F^{-T}\mathbf q_\alpha.
+ \label{eq:ct-reduced-energy}
+\end{equation}
+Its independent arguments are $\mathbf F$, the three reference masses
+$\{J\rho_\xi\}$, the three fractions $\{\phi_\xi\}$, $\alpha$, and $\mathbf q_\alpha$.
+In the displayed density ratio, $J\rho_\xi$ is an independent mass while
+$J=\det\mathbf F$. These coordinates differ from those of the unconstrained
+action that determines $\pi_\xi$. Applying the constraints consistently gives
+\begin{equation}
+ \begin{aligned}
+ \frac{\partial[\refenergy]}{\partial\phi_s}&=-J\bar p_s,
+ &\frac{\partial[\refenergy]}{\partial\phi_f}&=J(-\bar p_f+\gamma_f),\\
+ \frac{\partial[\refenergy]}{\partial(J\rho_\xi)}&=\hat\mu_\xi,
+ &\frac{\partial[\refenergy]}{\partial \alpha}&=JY,\\
+ \frac{\partial[\refenergy]}{\partial\mathbf q_\alpha}&=\boldsymbol\Xi_\alpha.
+ \end{aligned}
+ \label{eq:ct-reduced-scalar-derivatives}
+ \end{equation}
+ \begin{equation}
+ \begin{split}
+ \frac{\partial[\refenergy]}{\partial\mathbf F}
+ =J\left[\boldsymbol\sigma_s'
+   -\left(\phi_s\bar p_s+\sum_f\phi_f\bar p_f-\phi\gamma\right)\mathbf I
+       \right]\mathbf F^{-T}.
+ \end{split}
+ \label{eq:ct-reduced-derivatives}
+\end{equation}
+All other independent arguments are held fixed in each derivative. The
+solid mass is then restricted to $J\rho_s=\rho_{s0}$.
+At fraction equilibrium the last expression is
+$J(\boldsymbol\sigma_s'-\bar p_E\mathbf I)\mathbf F^{-T}$.
+No additional fraction chain is needed, because its contribution is
+$-J\bar p_E\sum_\xi d\phi_\xi=0$. The pressure sum must not be replaced by
+$\bar p_E$ before fraction equilibrium is imposed. These derivatives also
+supply the mixed entries of the Jacobian.
+
+The dynamic reference fields are $\mathbf x_s$, the velocities
+$\mathbf v_s,\mathbf v_g,\mathbf v_w$, and the two fluid masses.
+The solid reference mass is fixed. Fluid pressures, intrinsic densities and
+fractions follow from the mineral equation, fluid EOS and capillary
+equilibrium; $\bar p_w,S_g$ may serve as the fluid primary variables.
+The crack field $\alpha$ supplies the remaining evolution equation.
+The reference kinematics are
+\begin{equation}
+ \partial_t\mathbf x_s=\mathbf v_s,\qquad
+ \mathbf a_s=\partial_t\mathbf v_s,\qquad
+ \mathbf a_f=\partial_t\mathbf v_f+
+   (\nabla_{\mathbf X}\mathbf v_f)\mathbf F^{-1}
+       (\mathbf v_f-\mathbf v_s).
+ \label{eq:ct-reference-acceleration}
+\end{equation}
+Here and below, reference time derivatives hold $\mathbf X$ fixed.
+Together with the balances and constitutive restrictions, these are the strong
+reference equations. The initial data must satisfy the algebraic constraints.
+
+For arbitrary scalar tests $z_f$, the weak fluid mass balances are
+\begin{equation}
+ 0=\int_{\mathcal B_0}z_f\partial_t(J\rho_f)dV
+ -\int_{\mathcal B_0}\nabla_{\mathbf X}z_f\cdot\mathbf W_f\,dV
+ +\int_{\partial\mathcal B_0}z_f\mathbf W_f\cdot\mathbf N\,dA.
+ \label{eq:ct-mass-weak}
+\end{equation}
+The boundary flux vanishes for a closed region; injection and reservoir
+boundaries prescribe their separate phase fluxes.
+The fraction
+and volume residuals are
+\begin{equation}
+ \begin{split}
+ 0&=\int_{\mathcal B_0}\delta\phi_\xi
+   \left(\frac{\partial[\refenergy]}{\partial\phi_\xi}+J\bar p_E\right)dV,\\
+ 0&=\int_{\mathcal B_0}\delta\lambda\,J
+                       \left(\sum_\xi\phi_\xi-1\right)dV.
+ \end{split}
+ \label{eq:ct-fraction-weak}
+\end{equation}
+With vector tests $\delta\mathbf x_s$ and $\delta\mathbf x_f$, and the
+solid partial stress $\mathbf T_s$ from
+Eq.~\eqref{eq:ct-reversible-solid-stress}, the drag-only momentum residuals are
+\begin{equation}
+ \begin{split}
+ 0={}&\int_{\mathcal B_0}\delta\mathbf x_s\cdot J
+       [\rho_s(\mathbf a_s-\mathbf g)-\mathbf b_s]dV\\
+ &+\int_{\mathcal B_0}J\mathbf T_s\mathbf F^{-T}
+                    :\nabla_{\mathbf X}\delta\mathbf x_s\,dV\\
+ &-\int_{\mathcal B_0}\delta\mathbf x_s\cdot J\mathbf F^{-T}
+       [\bar p_E\nabla_{\mathbf X}(1-\phi)-\nabla_{\mathbf X}(\phi\gamma)]dV
+ -\int_{\partial\mathcal B}\delta\mathbf x_s\cdot\mathbf t_s\,da,\\[2pt]
+ 0={}&\int_{\mathcal B_0}\delta\mathbf x_f\cdot J
+       [\rho_f(\mathbf a_f-\mathbf g)-\mathbf b_f]dV\\
+ &-\int_{\mathcal B_0}J\phi_f\bar p_f\mathbf F^{-T}
+                         :\nabla_{\mathbf X}\delta\mathbf x_f\,dV\\
+ &-\int_{\mathcal B_0}\delta\mathbf x_f\cdot
+                   J\bar p_f\mathbf F^{-T}\nabla_{\mathbf X}\phi_f\,dV
+ -\int_{\partial\mathcal B}\delta\mathbf x_f\cdot\mathbf t_f\,da.
+ \end{split}
+ \label{eq:ct-momentum-weak}
+\end{equation}
+Equation~\eqref{eq:ct-flow-reference-weak} adds the intrinsic viscous stress
+and its boundary traction when shear is active.
+Boundary work is written on the current surface to keep the parent's traction
+notation, and Nanson's formula gives the identical reference integral.
+Independent relative normal test components vanish on the closed boundary. Their
+common normal component carries the aggregate traction, and fluid pressure
+tractions vanish on relative tangential tests. This avoids imposing
+incompatible independent normal traction and impermeability data.
+
+The weak residuals for damage and kinematics are
+\begin{align}
+ 0={}&\int_{\mathcal B_0}
+  [J(Y+R_\alpha-b_\alpha)\delta \alpha+\boldsymbol\Xi_\alpha\cdot\nabla_{\mathbf X}\delta \alpha]dV
+            -\int_{\partial\mathcal B_0}t_{\alpha0}\delta \alpha\,dA,
+ \label{eq:ct-damage-weak}\\
+ 0={}&\int_{\mathcal B_0}\delta\mathbf x_s\cdot
+                (\partial_t\mathbf x_s-\mathbf v_s)dV.
+ \label{eq:ct-kinematic-weak}
+\end{align}
+The damage equation uses the normal-cone inclusion or an equivalent
+variational inequality. Its divergence term contains gradients of the phase
+fractions and of the deformation metric, so it is generally not a Laplacian
+with a constant coefficient.
+
+\subsection{Published Wilson--Landis reference equations}
+\label{sec:ct-wilson-landis-specialization}
+
+The following equations identify the published comparison target
+\cite{wilson2016hydraulic}. They are not a second active solid law.
+The implemented energy is Eq.~\eqref{eq:ct-constituent-energy}; its
+single-solid reduction is derived in Section~\ref{sec:ct-native-wl-limit}.
+
+For this comparison only, write the paper's damage variable as $d=1-\mu$.
+Let $\boldsymbol E=(\boldsymbol F^T\boldsymbol F-\boldsymbol I)/2$.
+The tensors $\boldsymbol E_+$ and $\boldsymbol E_-$ retain its positive and
+negative eigenvalues, respectively. In the paper's notation,
+\begin{align}
+ \Omega^\pm &=
+ \frac{\lambda^s}{2}\langle\operatorname{tr}\boldsymbol E\rangle_\pm^2
+ +\mu^s\boldsymbol E_\pm:\boldsymbol E_\pm,
+ \label{eq:ct-wl-spectral}\\
+ g_d(1-d)&=a\left[1-
+ \exp\left((1-d)^2\log\frac{a-1}{a}\right)\right],\qquad a>1,
+ \label{eq:ct-wl-degradation}\\
+ g_m(1-d)&=d^2(3-2d),\qquad
+ \frac1N=\frac{(\alpha-\varphi_0)(1-\alpha)}K,\qquad
+ \lambda^s=K-\frac{2\mu^s}{3}.
+ \label{eq:ct-wl-coupling}
+\end{align}
+The brackets denote signed positive and negative parts. Here $K$ is drained
+bulk modulus, $\mu^s$ is shear modulus, $\varphi_0$ is initial porosity,
+$\alpha$ is the paper's Biot coefficient, and $N$ is its Biot modulus.
+The paper's $\alpha$ is distinct from the manuscript's damage variable.
+
+The poro-enthalpy per reference mixture volume is
+\begin{align}
+ H={}&g_d(1-d)\Omega^++\Omega^-
+ -[\alpha+(1-\alpha)g_m(1-d)](J-1)p\notag\\
+ &-\frac{1-g_m(1-d)}{2N}p^2-\varphi_0p
+ +G_c\left(\frac{d^2}{4\ell_0}
+                     +\ell_0|\nabla_{\mathbf X}d|^2\right).
+ \label{eq:ct-wl-enthalpy}
+\end{align}
+This is Wilson--Landis Eq.~(2.52)~\cite{wilson2016hydraulic},
+with $G_c$ the reference fracture energy
+and $\ell_0$ its regularization length.
+The stress, reference fluid volume, damage force, and microstress follow
+from this same potential,
+\begin{equation}
+ \boldsymbol P=\frac{\partial H}{\partial\boldsymbol F},\qquad
+ J\varphi=-\frac{\partial H}{\partial p},\qquad
+ Y_0=\frac{\partial H}{\partial d},\qquad
+ \boldsymbol\Xi=\frac{\partial H}{\partial\nabla_{\mathbf X}d}.
+ \label{eq:ct-wl-derivatives}
+\end{equation}
+Fluid shear is assembled separately in aggregate momentum. Replacing
+$\boldsymbol E$ by $\boldsymbol\varepsilon=\operatorname{sym}\nabla\boldsymbol u$
+and $J-1$ by $\operatorname{tr}\boldsymbol\varepsilon$ gives the small-strain
+constitutive equations. Backward Euler storage uses successive accepted
+values of $J\varphi$. A flow comparison also requires the paper's shear
+closure, Darcy weights, apparent viscosity, boundary data and initial state.
+
+\subsection{Constituent reduction and verification evidence}
+\label{sec:ct-native-wl-evidence}
+
+The finite-deformation construction in
+Section~\ref{sec:ct-native-wl-limit} supplies the constituent-level
+reduction. Its independent arguments are deformation, intrinsic solid
+density, damage and reference damage gradient. Intrinsic pressure
+equilibrium is solved before taking the limit.
+The verification retains the spatial-gradient metric and the current
+solid-volume factor in the fracture energy throughout the finite calculation.
+
+Write $\widehat{\boldsymbol\varepsilon}_\pm$ for the spectral positive
+and negative parts of $\widehat{\boldsymbol\varepsilon}$.
+Differentiating Eq.~\eqref{eq:ct-native-wl-limit-energy} gives the limiting
+reversible stress and incremental fluid content,
+\begin{align}
+ \widehat{\boldsymbol\sigma}
+ ={}&g_d(1-d)
+ \left[\lambda^s\langle\operatorname{tr}\widehat{\boldsymbol\varepsilon}\rangle_+
+                   \mathbf I+2\mu^s\widehat{\boldsymbol\varepsilon}_+\right]
+ \notag\\
+ &+\lambda^s\langle\operatorname{tr}\widehat{\boldsymbol\varepsilon}\rangle_-
+                   \mathbf I+2\mu^s\widehat{\boldsymbol\varepsilon}_-
+ -[B_0+(1-B_0)g_m(1-d)]\widehat p\,\mathbf I,
+ \label{eq:ct-native-wl-limit-stress}\\
+ \lim_{\eta\to0}\frac{J\phi_w-\varphi_0}{\eta}
+ ={}&[B_0+(1-B_0)g_m(1-d)]
+                   \operatorname{tr}\widehat{\boldsymbol\varepsilon}
+       +\frac{1-g_m(1-d)}N\widehat p .
+ \label{eq:ct-native-wl-limit-storage}
+\end{align}
+With $\widehat G_c=\phi_{s0}\widehat G_{cs}$, the damage and gradient
+coefficients are
+\begin{align}
+ \widehat Y_0={}&
+ \frac{d\,g_d(1-d)}{dd}\Omega^+
+ -(1-B_0)\frac{d\,g_m(1-d)}{dd}
+     \widehat p\,\operatorname{tr}\widehat{\boldsymbol\varepsilon}
+ \notag\\
+ &+\frac1{2N}\frac{d\,g_m(1-d)}{dd}\widehat p^2
+ +\frac{\widehat G_c}{2\ell_0}d,\qquad
+ \widehat{\boldsymbol\Xi}=2\widehat G_c\ell_0\mathbf q_\alpha .
+ \label{eq:ct-native-wl-limit-damage}
+\end{align}
+The derivative notation in Eq.~\eqref{eq:ct-native-wl-limit-damage}
+means differentiation with respect to damage $d$, including the
+argument $1-d$. The reference damage residual is
+$\widehat Y_0-\operatorname{Div}\widehat{\boldsymbol\Xi}$, supplemented
+by the selected irreversibility law. These expressions recover
+Wilson--Landis Eqs.~(2.57)--(2.59) after converting
+$\mu=1-d$ and $B_0=\alpha_{\rm WL}$.
+For constant water intrinsic density, the leading fluid mass equation
+is the time derivative of
+Eq.~\eqref{eq:ct-native-wl-limit-storage} plus the divergence of
+the leading relative volume flux.
+
+Two reproducible calculations check the revised reference-model extension.
+The script \path{proof.py} in
+\path{validation/reference_model/reduction/}
+checks the exact intact energy and mineral law, the intact finite Biot
+coefficient, the damaged coupling and storage tangents, the leading pressure
+potential, and the partition properties of the finite elastic split.
+All ten symbolic differences are identically zero.
+The independent numerical script \path{check.py} in the same directory
+solves the logarithmic intrinsic-pressure equation by a bracketed root method.
+Centered differences of its relaxed pressure potential give stress, damage
+force and microstress. Their scaled values are compared with
+Eqs.~\eqref{eq:ct-native-wl-limit-stress}--\eqref{eq:ct-native-wl-limit-damage}.
+
+The parameters are $K=8$, $G=3$, $K_s=8/(1-0.7)$,
+$\phi_{s0}=0.8$, $\bar\rho_{s0}=2$, $\widehat G_{cs}=0.04$,
+$\ell_0=0.3$, and degradation parameter $a=1.01$.
+The damage values are $0.2$ and $0.65$, and
+$\nabla_{\mathbf X}d=(0.1,-0.07,0.02)$.
+The test states are
+\begin{equation}
+\begin{gathered}
+ \nabla\widehat{\mathbf u}
+ =\operatorname{diag}(0.8,0.4,0.2),\quad
+ -\operatorname{diag}(0.8,0.4,0.2),\\
+ \begin{pmatrix}0.8&0.2&0\\0.2&-0.5&0.1\\0&0.1&0.3\end{pmatrix},
+ \quad
+ \begin{pmatrix}0&-0.6&0\\0.6&0&0\\0&0&0\end{pmatrix},
+ \qquad \widehat p=0.3 .
+\end{gathered}
+\label{eq:ct-native-wl-check-states}
+\end{equation}
+The last matrix tests the zero linearized strain of an infinitesimal rotation.
+An independent finite rotation tests frame indifference of the uneliminated
+energy. Finite intact states test agreement with the reference energy,
+and a finite compression test checks that the drained compressive energy
+is independent of damage.
+
+\begin{table}[htbp]
+\centering
+\caption{Maximum absolute differences from the Wilson--Landis limiting
+coefficients for the revised reference-model extension over the eight state
+combinations in Eq.~\eqref{eq:ct-native-wl-check-states}.
+Energy, damage force and microstress are divided by $\eta^2$; stress and
+incremental fluid content are divided by $\eta$.}
+\label{tab:ct-native-wl-evidence}
+\begin{tabular}{lrrr}
+\toprule
+Quantity & $\eta=10^{-2}$ & $\eta=10^{-3}$ & $\eta=10^{-4}$\\
+\midrule
+Energy & $5.165\,10^{-2}$ & $5.193\,10^{-3}$ & $5.196\,10^{-4}$\\
+Stress & $1.465\,10^{-1}$ & $1.452\,10^{-2}$ & $1.451\,10^{-3}$\\
+Fluid content & $5.896\,10^{-3}$ & $5.892\,10^{-4}$ & $5.891\,10^{-5}$\\
+Damage force & $9.685\,10^{-2}$ & $9.740\,10^{-3}$ & $9.746\,10^{-4}$\\
+Microstress & $2.816\,10^{-5}$ & $2.789\,10^{-6}$ & $2.790\,10^{-7}$\\
+\bottomrule
+\end{tabular}
+\end{table}
+The approximately tenfold decrease establishes first-order convergence
+of the scaled constitutive coefficients. The maximum intact finite-energy
+defect is $1.39\times10^{-15}$, the compressive split defect is
+$2.22\times10^{-16}$, the finite-rotation energy defect is
+$7.63\times10^{-17}$, and the numerical scalar-distension identity defect
+is $8.10\times10^{-12}$.
+The fresh numerical and symbolic records are
+\path{build/reference-model/reduction/evidence.json}
+and \path{symbolic.json} in that directory. The earlier
+\path{finite-constituent-reduction/} records concern the earlier
+constitutive extension and are preserved separately.
+These tests verify the reversible constituent reduction. A spatial
+propagation calculation with this revised energy and the choice of flow
+law remain separate verification conditions.
+
+\subsection{Pressure work with enriched fractions and continuous fluid velocity}
+\label{sec:active-pressure-faces}
+
+For the active intrinsic Newtonian closure we use continuous quadratic
+intrinsic fluid velocity. The enriched saturation and deformation gradient
+can make the reconstructed fluid fraction discontinuous between elements.
+The relative flux is then formed as $\phi_f(\mathbf v_f-\mathbf v_s)$
+for mass transport; imposing a continuous relative flux does not by itself
+provide a continuous intrinsic velocity when the fraction jumps.
+The volume pressure terms in the fluid-velocity weak form are
+\begin{equation}
+ -\sum_K\int_K J\bar p_f
+       \left(\phi_f\nabla_{\mathbf x}\cdot\delta\mathbf v_f
+            +\nabla_{\mathbf x}\phi_f\cdot\delta\mathbf v_f\right)dV.
+ \label{eq:active-velocity-pressure-volume}
+\end{equation}
+The reversible fraction-gradient term is retained here. Let
+$\mathcal E_h^{\rm int}$ be the interior reference faces, let superscripts
+$-$ and $+$ identify their two sides, and take $\mathbf N^-$ from the minus
+side toward the plus side. Write $\{a\}=(a^-+a^+)/2$ and
+$\lbrack\!\lbrack a\rbrack\!\rbrack=a^+-a^-$. The associated pressure correction is
+\begin{equation}
+ -\sum_{e\in\mathcal E_h^{\rm int}}\int_e
+       \{\bar p_f\}\lbrack\!\lbrack\phi_f\rbrack\!\rbrack\,
+       \delta\mathbf v_f\cdot\{J\mathbf F^{-T}\}\mathbf N^-\,dA.
+ \label{eq:active-velocity-pressure-face}
+\end{equation}
+For a conforming displacement, the cofactor normal has a common trace.
+Adding this term to the element volume terms gives the central discrete
+pressure gradient, weighted by the average fraction, together with the
+external pressure traction. In particular, constant pressure produces no
+interior force across a fraction jump. With continuous fluid velocity,
+viscous work uses its ordinary weak gradient and the discontinuous fraction
+as a coefficient; no unrepresented velocity jump is introduced.
+The relative-flux version remains applicable to smooth positive fractions
+and to the Darcy reduction with zero shear weight. The matched
+Wilson--Landis flow uses its own relative-flux-gradient potential and a
+continuous relative flux. These choices specify approximation spaces and
+flow closures; they do not introduce another solid constitutive law.
+
+\subsection{Elimination of the quasistatic skeleton velocity}
+\label{sec:active-condensed-skeleton}
+
+With backward Euler and the same continuous quadratic space for displacement
+and skeleton velocity, the kinematic row can be eliminated exactly. For
+consistent essential data, its mass matrix gives
+\begin{equation}
+ \mathbf v_s^{n}
+       =\frac{\mathbf u^{n}-\mathbf u^{n-1}}{\Delta t},\qquad
+ \nabla_{\mathbf X}\mathbf v_s^{n}
+       =\frac{\nabla_{\mathbf X}\mathbf u^{n}
+                    -\nabla_{\mathbf X}\mathbf u^{n-1}}{\Delta t}.
+ \label{eq:active-condensed-skeleton-velocity}
+\end{equation}
+Substitution in the phase flow operators and placement of aggregate
+quasistatic momentum on the displacement row remove the independent
+skeleton-velocity unknowns. The deformation, phase storage, pressure work and
+constitutive law are unchanged. This elimination is used only for
+quasistatic momentum; an inertial calculation must retain its acceleration
+and consistent initial velocity data.
+
+\input{sections/eg_discretization}
+
+\input{sections/wl_hydraulic_scaling}
+
+\subsection{Circular exterior work for hydraulic benchmarks}
+\label{sec:active-circular-exterior}
+
+A circular mechanical boundary can represent the intact material surrounding
+the finite-element region in a plane-strain crack calculation.
+Wilson--Landis use an exterior boundary map for their pressurized-crack
+and hydraulic benchmarks~\cite{wilson2016hydraulic}.
+Here we derive a circular map for a linearized intact exterior enclosing
+the entire crack. The finite-deformation constituent law remains active
+throughout the interior. The homogeneous exterior calculation assumes small strain,
+zero pressure perturbation and zero remote load; prescribed uniform exterior
+data are included below. Its constant shear and
+bulk moduli are denoted by $G_{\mathrm e}$ and $K_{\mathrm e}$; in the
+drained single-solid specialization these are the reference properties
+$G$ and $K$. Selecting the exterior state is part of the benchmark boundary
+data. A zero normal fluid flux at the computational boundary does not,
+by itself, determine the mechanical tangent of the surrounding material.
+
+Let $R$ be the reference circle radius and $\theta\in[0,\pi/2]$ the polar
+angle in a quarter-symmetric calculation. Write $\mathbf e_r$ and
+$\mathbf e_\theta$ for its radial and tangential unit vectors. Define
+\begin{equation}
+ \lambda_{\mathrm e}=K_{\mathrm e}-\frac23G_{\mathrm e},\qquad
+ \kappa_{\mathrm e}=\frac{\lambda_{\mathrm e}+3G_{\mathrm e}}
+                            {\lambda_{\mathrm e}+G_{\mathrm e}}.
+ \label{eq:active-exterior-moduli}
+\end{equation}
+For each even integer $n\ge2$, radial powers $r^{1-n}$ and $r^{-1-n}$
+give the two decaying solutions of the exterior Navier equations with
+radial angular factor $\cos(n\theta)$ and tangential factor
+$\sin(n\theta)$. Eliminating their coefficients at $r=R$ gives a restoring
+matrix $\mathbf D_n$ whose entries are
+\begin{align}
+ D_{n,11}=D_{n,22}
+   & =\frac{G_{\mathrm e}}R
+       \left(n+1+\frac{n-1}{\kappa_{\mathrm e}}\right),
+ \label{eq:active-exterior-diagonal}\\
+ D_{n,12}=D_{n,21}
+   & =\frac{G_{\mathrm e}}R
+       \left(n+1-\frac{n-1}{\kappa_{\mathrm e}}\right).
+ \label{eq:active-exterior-coupling}
+\end{align}
+Its eigenvalues are $2G_{\mathrm e}(n+1)/R$ and
+$2G_{\mathrm e}(n-1)/(\kappa_{\mathrm e}R)$, both positive for
+$G_{\mathrm e},K_{\mathrm e}>0$. The axisymmetric radial mode has
+$D_0=2G_{\mathrm e}/R$ and exterior displacement proportional to $1/r$.
+Quarter symmetry removes rigid translations and rotation.
+
+Retain $m$ nonzero even modes. Let $\mathbf H(\theta)$ have columns
+$\mathbf e_r$ and, for $n=2,4,\ldots,2m$, the pair
+$\mathbf e_r\cos(n\theta)$ and $\mathbf e_\theta\sin(n\theta)$.
+The modal amplitude vector $\mathbf c$ has $1+2m$ displacement components.
+The block diagonal matrix $\mathbf D$ contains $D_0$ and the matrices
+$\mathbf D_n$. Its modal norm matrix $\mathbf L$ is diagonal with
+\begin{equation}
+ L_0=\frac{\pi R}{2},\qquad L_{n,r}=L_{n,\theta}=\frac{\pi R}{4}.
+ \label{eq:active-exterior-modal-norm}
+\end{equation}
+For the interior displacement trace $\mathbf u_h(\theta)$ define
+\begin{equation}
+ \mathbf b(\mathbf u_h)
+   =\int_0^{\pi/2}\mathbf H(\theta)^T\mathbf u_h(\theta)R\,d\theta.
+ \label{eq:active-exterior-moments}
+\end{equation}
+The conservative mixed boundary functional is
+\begin{equation}
+ \mathscr E_\Gamma(\mathbf u_h,\mathbf c)
+ =\mathbf c^T\mathbf D\mathbf b(\mathbf u_h)
+       -\frac12\mathbf c^T\mathbf L\mathbf D\mathbf c.
+ \label{eq:active-exterior-functional}
+\end{equation}
+Stationarity in the amplitudes and variation in the displacement give
+\begin{align}
+ \mathbf R_c&=\mathbf D[\mathbf b(\mathbf u_h)-\mathbf L\mathbf c]=0,
+ \label{eq:active-exterior-modal-row}\\
+ \delta_u\mathscr E_\Gamma
+   &=\int_0^{\pi/2}\delta\mathbf u_h\cdot
+                      \mathbf H\mathbf D\mathbf c\,R\,d\theta.
+ \label{eq:active-exterior-field-row}
+\end{align}
+Thus $\mathbf c=\mathbf L^{-1}\mathbf b$ and elimination gives the
+positive exterior energy
+\begin{equation}
+ E_\Gamma(\mathbf u_h)
+ =\frac12\mathbf b^T\mathbf D\mathbf L^{-1}\mathbf b.
+ \label{eq:active-exterior-energy}
+\end{equation}
+The traction exerted by the exterior on the interior is
+$-\mathbf H\mathbf D\mathbf c$. Its work is accounted for by the change
+in $E_\Gamma$ when the combined interior--exterior energy is considered.
+Both off-diagonal displacement--amplitude Jacobian blocks follow from
+Eq.~\eqref{eq:active-exterior-functional} and must be retained.
+
+The quadratic boundary curve $\Gamma_h$ approximates the reference circle.
+Its trace is pulled back by polar angle. For position relative to the circle
+center, radius $r$, and outward reference normal $\mathbf N_h$, the measure is
+\begin{equation}
+ R\,d\theta=\frac Rr(\mathbf e_r\cdot\mathbf N_h)\,dA_h.
+ \label{eq:active-exterior-circle-measure}
+\end{equation}
+The boundary must be star-shaped about that center and span the complete
+quarter circle. This fixed reference projection introduces no displacement
+dependence into the geometric weight. Only retained modes receive exterior
+stiffness, so convergence in mode count, circular geometry and boundary
+radius must precede a hydraulic-figure comparison.
+
+\paragraph{Uniform exterior pressure and remote stress.}
+An intact exterior subject to a spatially uniform equivalent pressure
+$\bar p_{E\infty}(t)$ and prescribed diagonal total stress
+$\boldsymbol\Sigma_\infty(t)$ has an affine particular displacement.
+Here stress is linearized nominal stress, and the diagonal restriction
+preserves quarter symmetry. Let $B_{\mathrm e}$ be the intact pressure
+coefficient of the selected exterior reference state, obtained from
+Eq.~\eqref{eq:ct-biot-pressure-tangent}. Its single-solid value is $B_0$ in
+Eq.~\eqref{eq:ct-biot-source-limit}. We use the parent's phase stress
+aggregation and aggregate Biot coefficient~\cite{parent2026}:
+\begin{equation}
+ \boldsymbol\sigma''=\phi_s\bar{\boldsymbol\sigma}_s'',\qquad
+ B=1-\phi_s(1-\bar B_s).
+ \label{eq:active-exterior-parent-aggregation}
+\end{equation}
+Here bars denote intrinsic phase quantities and $\phi_s$ is the phase volume
+per mixture volume. The single solid retains its phase-volume weight.
+
+At the selected intact, stress-free reference state
+$\mathbf F=\mathbf I$, $\alpha=0$ and $\bar p_E=0$, let
+$\bar G_s$ and $\bar K_s^{\rm dr}$ be the shear and drained bulk tangents
+of $\bar{\boldsymbol\sigma}_s''$ per intrinsic phase volume.
+At the fixed-mass reference state $\phi_s=\phi_{s0}$, and the exterior
+coefficients are
+\begin{equation}
+ G_{\mathrm e}=\phi_{s0}\bar G_s,\qquad
+ K_{\mathrm e}=\phi_{s0}\bar K_s^{\rm dr},\qquad
+ B_{\mathrm e}=1-\phi_{s0}(1-\bar B_{s0}).
+ \label{eq:active-exterior-reference-coefficients}
+\end{equation}
+The reference-model $G$ and $K$ in
+Eq.~\eqref{eq:ct-constituent-energy} are per calibration reference mixture
+volume. Their conversion to the intrinsic phase tangents is
+\begin{equation}
+ \bar G_s=\frac G{\phi_{s0}},\qquad
+ \bar K_s^{\rm dr}=\frac K{\phi_{s0}},\qquad
+ 1-\bar B_{s0}=\frac K{\phi_{s0}K_s} .
+ \label{eq:active-exterior-intrinsic-normalization}
+\end{equation}
+These relations preserve the reference-model normalization. The fractions in the parent's aggregation are physical
+weights; the calibration normalization explains their cancellation when
+coefficients are expressed in reference-mixture units. For prestressed exterior states, use the actual fraction and intrinsic
+phase tangents.
+The prescribed-pressure exterior tangent is drained. A locally sealed
+exterior with unknown pressure requires a different state selection.
+
+The particular strain satisfies
+$2G_{\mathrm e}\boldsymbol\varepsilon_\infty+
+\lambda_{\mathrm e}\operatorname{tr}(\boldsymbol\varepsilon_\infty)\mathbf I
+-B_{\mathrm e}\bar p_{E\infty}\mathbf I=\boldsymbol\Sigma_\infty$
+in its in-plane components, with $\varepsilon_{\infty,33}=0$. Define its
+in-plane mean and difference by
+\begin{equation}
+ e_m=\frac{\Sigma_{\infty,11}+\Sigma_{\infty,22}
+                    +2B_{\mathrm e}\bar p_{E\infty}}
+                   {4(\lambda_{\mathrm e}+G_{\mathrm e})},\qquad
+ e_d=\frac{\Sigma_{\infty,11}-\Sigma_{\infty,22}}{4G_{\mathrm e}} .
+ \label{eq:active-exterior-particular-strain}
+\end{equation}
+With reference position measured from the circle center, the particular
+displacement is
+\begin{equation}
+ \mathbf u_\infty(\mathbf X,t)
+  =(e_m+e_d)X_1\mathbf e_1+(e_m-e_d)X_2\mathbf e_2 .
+ \label{eq:active-exterior-particular-displacement}
+\end{equation}
+Subtracting this field leaves the homogeneous decaying Navier problem.
+Thus the modal amplitudes now represent the displacement relative to
+$\mathbf u_\infty$. In particular, zero remote total stress at nonzero
+pressure produces a uniform expansion; it does not prescribe zero
+far-field strain.
+
+On the approximating curve let $w_\Gamma$ be the geometric weight in
+Eq.~\eqref{eq:active-exterior-circle-measure}, and define the relative moment
+\begin{equation}
+ \mathbf b_h(\mathbf u_h-\mathbf u_\infty)
+  =\int_{\Gamma_h}\mathbf H^T
+           (\mathbf u_h-\mathbf u_\infty)w_\Gamma\,dA_h .
+ \label{eq:active-exterior-loaded-moment}
+\end{equation}
+Evaluating the affine field at the actual reference quadrature point
+preserves its isoparametric trace. The prescribed total traction uses the
+actual reference normal $\mathbf N_h$. The loaded boundary potential is
+\begin{equation}
+ \mathscr E_{\Gamma,h}
+  =\mathbf c^T\mathbf D\mathbf b_h(\mathbf u_h-\mathbf u_\infty)
+   -\frac12\mathbf c^T\mathbf L\mathbf D\mathbf c
+   -\int_{\Gamma_h}\mathbf u_h\cdot
+                 \boldsymbol\Sigma_\infty\mathbf N_h\,dA_h .
+ \label{eq:active-exterior-loaded-functional}
+\end{equation}
+Its modal row and nominal field-row coefficient are
+\begin{align}
+ \mathbf R_c
+  &=\mathbf D\left[\mathbf b_h(\mathbf u_h-\mathbf u_\infty)
+                         -\mathbf L\mathbf c\right]=0,
+ \label{eq:active-exterior-loaded-modal-row}\\
+ \mathbf r_{\Gamma,h}
+  &=w_\Gamma\mathbf H\mathbf D\mathbf c
+                        -\boldsymbol\Sigma_\infty\mathbf N_h,\qquad
+ \delta_u\mathscr E_{\Gamma,h}
+   =\int_{\Gamma_h}\delta\mathbf u_h\cdot\mathbf r_{\Gamma,h}\,dA_h .
+ \label{eq:active-exterior-loaded-field-row}
+\end{align}
+The displacement--amplitude Jacobian blocks are the homogeneous blocks:
+the added data are prescribed functions of time. Uniform pressure and total
+stress therefore alter the loading, not the interior constitutive law or
+the phase-mass rows.
+
+The positive perturbation energy after modal stationarity is
+$E_{\Gamma,\mathrm{pert}}=\mathbf c^T\mathbf L\mathbf D\mathbf c/2$.
+For time-dependent prescribed data the field work satisfies
+\begin{equation}
+ \int_{\Gamma_h}\dot{\mathbf u}_h\cdot\mathbf r_{\Gamma,h}\,dA_h
+ =\dot E_{\Gamma,\mathrm{pert}}
+   +\mathbf c^T\mathbf D\mathbf b_h(\dot{\mathbf u}_\infty)
+   -\int_{\Gamma_h}\dot{\mathbf u}_h\cdot
+                      \boldsymbol\Sigma_\infty\mathbf N_h\,dA_h .
+ \label{eq:active-exterior-loaded-power}
+\end{equation}
+The last two terms account for the prescribed exterior loading and must be
+retained in a transient work check. They are distinct from viscous heating.
+The uniform-pressure specialization is relevant to the loading in
+Wilson--Landis Figure~5~\cite{wilson2016hydraulic}; the exterior pressure,
+remote stress and material data still require explicit selection in a
+comparison. Spatially varying exterior pressure and coupled exterior
+fluid transport are outside this affine lift.
+
+
+\subsection{Impermeable material boundaries with free tangential flow}
+\label{sec:active-normal-flow-boundary}
+An impermeable material boundary constrains each fluid's relative normal
+flow while allowing tangential motion. For outward reference normal
+$\mathbf N$, define its pulled-back volume flux and current area vector by
+\begin{equation}
+ \mathbf W_f=JF^{-1}\mathbf q_f,\qquad
+ \mathbf a=JF^{-T}\mathbf N,\qquad
+ \mathbf q_f=\phi_f(\mathbf v_f-\mathbf v_S).
+ \label{eq:active-normal-flow-pullback}
+\end{equation}
+Here $f\in\{g,w\}$ denotes a present mobile phase. Introduce a scalar
+normal-reaction multiplier $\lambda_{f0}$, constant on each boundary face
+$e$. At fixed constitutive state, the boundary rows in relative-volume-flux
+variables are
+\begin{equation}
+ R_{q_f}^{\Gamma}(\delta\mathbf q_f)
+ =\sum_{e\subset\Gamma_0}\int_e
+       (\bar p_f+\lambda_{f0})\mathbf a\cdot\delta\mathbf q_f\,dA,
+ \label{eq:active-normal-flow-field-row}
+\end{equation}
+\begin{equation}
+ R_{\lambda_f}^{\Gamma}(\delta\lambda_{f0})
+ =\sum_{e\subset\Gamma_0}\int_e
+       \delta\lambda_{f0}\mathbf W_f\cdot\mathbf N\,dA=0.
+ \label{eq:active-normal-flow-constraint-row}
+\end{equation}
+For intrinsic fluid velocity variables, replace
+$\delta\mathbf q_f$ by $\phi_f\delta\mathbf v_f$ in
+Eq.~\eqref{eq:active-normal-flow-field-row}. The state variation remains
+in the Newton derivatives of $J$, $F^{-1}$, $\phi_f$, pressure and
+$\mathbf W_f$. The multiplier equation enforces zero mean normal volume
+flux on each face; pointwise normal flux requires a convergence check.
+Separate multipliers enforce the gas and water constraints.
+
+The pressure lift $\bar p_f\mathbf a$ supplies the pressure work associated
+with zero numerical exterior mass flux. The integration identity is
+\begin{equation}
+ -\int_{\Omega_0}\bar p_f\operatorname{Div}\mathbf W_f\,dV
+ =\int_{\Omega_0}\operatorname{Grad}\bar p_f\cdot\mathbf W_f\,dV
+       -\int_{\Gamma_0}\bar p_f\mathbf W_f\cdot\mathbf N\,dA.
+ \label{eq:active-normal-flow-pressure-work}
+\end{equation}
+It applies cellwise when the pressure has an enrichment jump. Interior
+centered mass fluxes and their paired pressure terms retain the existing
+EG cancellation. On the exterior boundary, testing
+Eq.~\eqref{eq:active-normal-flow-field-row} with $\mathbf q_f$ cancels
+the last term of Eq.~\eqref{eq:active-normal-flow-pressure-work}.
+Testing Eq.~\eqref{eq:active-normal-flow-constraint-row} with
+$\lambda_{f0}$ gives
+\begin{equation}
+ \sum_{e\subset\Gamma_0}\int_e
+       \lambda_{f0}\mathbf W_f\cdot\mathbf N\,dA=0.
+ \label{eq:active-normal-flow-reaction-work}
+\end{equation}
+Thus the pressure trace need not belong to the constant multiplier space.
+The multiplier represents the remaining normal viscous reaction, with
+natural tangential traction. The opposite fluid and skeleton reactions
+cancel in the aggregate momentum balance. This constraint adds no physical
+drag, storage or heating.
+
+The numerical exterior phase-mass flux is set to zero in both the continuous
+and cell-constant EG rows. No exterior reservoir mass operator is applied
+there. Boundary multiplier elements occupy lower-dimensional blocks of the
+same mesh; volume variables, material integration and phase ledgers remain
+restricted to the bulk. Before adopting this boundary in fracture runs,
+verify finite-deformation pullback, tangential flow, separate phase and cell
+masses, pressure and reaction work, the assembled Jacobian and serial/MPI
+agreement. Boundary algebra alone does not establish stability of the full
+coupled discretization.

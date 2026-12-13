@@ -1,0 +1,30 @@
+{
+  "passed": true,
+  "scope": "Native MOOSE input initialization only; monitored larger-first-increment input remains unsolved.",
+  "application_solve_executed": false,
+  "exit_code": 0,
+  "command": [
+    ".agent/shared/skills/setup-moose-conda/scripts/moose_conda_env.sh",
+    "run",
+    "--",
+    "taskset",
+    "-c",
+    "5",
+    "/home/jfoster/miniconda3/envs/moose/bin/mpiexec",
+    "--bind-to",
+    "none",
+    "-n",
+    "1",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/damaged-grain-compliance-cohort-r1/moose_app/four_phase_fracture-opt",
+    "--check-input",
+    "-i",
+    ".agent-runtime/reference-model/wilson-landis/KGD-h0p2-monitored-large-start-r1/flow.i"
+  ],
+  "library_sha256": "f79f04a964e664433c6c673316f7dcf7b783399ac11807743939f6bba34284a5",
+  "bindings": {
+    "validation/evidence/reference-model/KGD-h0p2-monitored-large-start-r1-input.json": "49bfc31b360bbf8255ef431d1752ab86897de7d0de4c50d2bf1e06db8e25b78d",
+    ".agent-runtime/KGD-h0p2-monitored-large-start-r1-syntax-r1.log": "b47971071a73053004454fe65222825094946a8bbc5af98381b4c4800a9a3e48",
+    ".agent-runtime/reference-model/wilson-landis/KGD-h0p2-monitored-large-start-r1/flow.i": "60c9fb846d39b948b96bde9776d6324f475c576592b69e7ce55bc82e3d23ed71",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/damaged-grain-compliance-cohort-r1/moose_app/lib/libfour_phase_fracture-opt.so.0": "f79f04a964e664433c6c673316f7dcf7b783399ac11807743939f6bba34284a5"
+  }
+}

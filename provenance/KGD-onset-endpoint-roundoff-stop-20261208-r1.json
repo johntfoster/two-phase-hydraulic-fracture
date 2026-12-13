@@ -1,0 +1,80 @@
+{
+  "case": "KGD-onset-window-dt0p02-r1",
+  "reason": "Meaningful target accepted; endpoint roundoff launched extra dt7.27596e-12. Intentional retirement preserves accepted history; not a successful original execution or physical audit.",
+  "accepted_times": [
+    0.0,
+    10.0,
+    20.0,
+    10019.999999999998,
+    30019.999999999993,
+    50019.999999999985
+  ],
+  "handle": {
+    "pid": 2007216,
+    "birth_ticks": 21299840,
+    "command": [
+      "/home/jfoster/miniconda3/envs/moose/bin/mpiexec",
+      "--bind-to",
+      "none",
+      "-n",
+      "1",
+      "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/damaged-grain-compliance-cohort-r1/moose_app/four_phase_fracture-opt",
+      "--n-threads=1",
+      "-i",
+      ".agent-runtime/reference-model/wilson-landis/KGD-onset-window-dt0p02-r1/flow.i",
+      "--recover",
+      "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.archive/KGD-onset-window-dt0p02-r1-native-source/0003",
+      "Outputs/file_base=build/reference-model/wilson-landis/KGD-onset-window-dt0p02-r1"
+    ]
+  },
+  "files": [
+    {
+      "copy": ".archive/KGD-onset-endpoint-roundoff-stop-20261208-r2/KGD-onset-window-dt0p02-r1.e",
+      "sha256": "755c7f55dacc5584df1a0de5df7ffb3d5bcc99177113c4aa9b4b4d873a8afdee"
+    },
+    {
+      "copy": ".archive/KGD-onset-endpoint-roundoff-stop-20261208-r2/KGD-onset-window-dt0p02-r1.csv",
+      "sha256": "7ba24f221d87ba4dceb45e8e37051b25a16c0d09f927147cbf712c9b2ed00218"
+    },
+    {
+      "copy": ".archive/KGD-onset-endpoint-roundoff-stop-20261208-r2/flow.i",
+      "sha256": "2c54f4420c32a75ac5d5ad26b7c9f35873e8eb9a9f6096c1b069951ea45eaf45"
+    },
+    {
+      "copy": ".archive/KGD-onset-endpoint-roundoff-stop-20261208-r2/handle.json",
+      "sha256": "1fd090ca3ccbe40361e8f3219dc0b35dc515e51f0e0c7808eee87c227d324b7d"
+    },
+    {
+      "copy": ".archive/KGD-onset-endpoint-roundoff-stop-20261208-r2/KGD-onset-window-dt0p02-r1.log",
+      "sha256": "128e5b0f1050b7e83d7a260b6b71f37a7168bc10538022e6294c0867ddd4832d"
+    },
+    {
+      "copy": ".archive/KGD-onset-endpoint-roundoff-stop-20261208-r2/0005-mesh.cpa.gz/1/header.gz",
+      "sha256": "2af46d1e78dc69163785c104be5661a20456ec91eb59f15fbe9fb73254d81c0b"
+    },
+    {
+      "copy": ".archive/KGD-onset-endpoint-roundoff-stop-20261208-r2/0005-mesh.cpa.gz/1/split-1-0.gz",
+      "sha256": "88d4069b4095789555f982f4e724e995b9262c20d72780062cf32dd3aa26801f"
+    },
+    {
+      "copy": ".archive/KGD-onset-endpoint-roundoff-stop-20261208-r2/0005-mesh.cpa.gz/meta_data_mesh.rd/data",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "copy": ".archive/KGD-onset-endpoint-roundoff-stop-20261208-r2/0005-mesh.cpa.gz/meta_data_mesh.rd/header",
+      "sha256": "c163a910625e340d8ef23bacac17fe23a6f11c7967e7367f7b1377576475114e"
+    },
+    {
+      "copy": ".archive/KGD-onset-endpoint-roundoff-stop-20261208-r2/0005-restart-0.rd/data",
+      "sha256": "6a376e23b6c48331904d79ae34c61e095190a7854961f35c9955c9eb80177b15"
+    },
+    {
+      "copy": ".archive/KGD-onset-endpoint-roundoff-stop-20261208-r2/0005-restart-0.rd/header",
+      "sha256": "8973b2e594978f6e09fcd27e097544f04dbc3378941a09baa2a497a688996340"
+    }
+  ],
+  "signal": "SIGTERM to verified owned MPI launcher",
+  "created_unix": 1796765732.5894864,
+  "physical_audits_passed": false,
+  "partial_archive_r1_retained": true
+}

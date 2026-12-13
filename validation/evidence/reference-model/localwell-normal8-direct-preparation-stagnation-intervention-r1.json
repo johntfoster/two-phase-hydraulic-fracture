@@ -1,0 +1,80 @@
+{
+  "scope": "Stop an inefficient zero-load mesh-initialization attempt after observed stagnation; no general convergence-failure claim.",
+  "owner": {
+    "pid": 3845764,
+    "birth_ticks": 32902872,
+    "script": ".agent-runtime/queue-localwell-normal8-preparation-r1.py",
+    "script_sha256": "a38390408d6f83e436e8c69f09092b5eb7c8a37dc2a9bfda6c6ab4a59dd1c9c3",
+    "command": [
+      "/home/jfoster/miniconda3/envs/moose/bin/python3",
+      "-u",
+      ".agent-runtime/queue-localwell-normal8-preparation-r1.py"
+    ],
+    "started_unix": 1796876744.0310717
+  },
+  "owned_mpi": {
+    "pid": 3846355,
+    "birth_ticks": 32903538,
+    "command": [
+      "mpiexec",
+      "-n",
+      "4",
+      "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/intrinsic-pressure-gradient-cohort-r1/moose_app/four_phase_fracture-opt",
+      "--n-threads=1",
+      "-i",
+      ".agent-runtime/reference-model/localwell-normal8-preparation-r1/prepare.i",
+      "Outputs/file_base=build/reference-model/localwell-normal8-preparation-r1-prepare"
+    ]
+  },
+  "observed_unix": 1796878033.1266596,
+  "nonlinear_residuals": [
+    [
+      0,
+      6.335552e-05
+    ],
+    [
+      1,
+      6.335396e-05
+    ],
+    [
+      2,
+      6.335242e-05
+    ],
+    [
+      3,
+      6.334791e-05
+    ],
+    [
+      4,
+      6.334636e-05
+    ],
+    [
+      5,
+      6.334025e-05
+    ],
+    [
+      6,
+      6.333669e-05
+    ],
+    [
+      7,
+      6.333592e-05
+    ]
+  ],
+  "accepted_step_lengths": [
+    2.4553105321091946e-05,
+    2.44140625e-05,
+    7.991923629403934e-05,
+    2.44140625e-05,
+    9.765625e-05,
+    5.613756218480957e-05,
+    1.220703125e-05
+  ],
+  "fractional_residual_reduction": 0.00030936530865822455,
+  "observed_owner_wall_seconds": 1288.786190032959,
+  "reason": "Six tiny accepted updates and less than0.1% residual reduction; use nested mesh continuation to the same final grid.",
+  "physical_loading_interrupted": false,
+  "KGD_processes_interrupted": false,
+  "convergence_failure_proven": false,
+  "signal": "SIGTERM"
+}

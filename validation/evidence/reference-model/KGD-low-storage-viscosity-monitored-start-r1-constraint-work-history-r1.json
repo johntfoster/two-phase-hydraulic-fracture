@@ -1,0 +1,43 @@
+{
+  "scope": "Audit discrete damage-constraint work in a completed KGD history.\n\nEquation trace: ct-irreversibility. For unscaled damage derivative r_i,\nr_i + lambda_i^+ - lambda_i^- = 0. The endpoint cone work in a finite\nbackward-Euler advance is D_c = -sum_active r_i (d_i-d_i_old)/dt.\nIt vanishes for continuous admissible evolution, but can be positive when\nan endpoint first reaches the upper bound. Reconstruct it from the damage\nderivative, independently of the measured aggregate work discrepancy.\nRetain the original weak-work tolerance, all signed material BE remainders,\nand every failed short-run work record.\n",
+  "case": "KGD-low-storage-viscosity-monitored-start-r1",
+  "passed": true,
+  "relative_work_gate": 2e-06,
+  "all_noninitial_saved_states_audited": true,
+  "original_short_run_work_gate_passed": true,
+  "original_records_unchanged": true,
+  "boundary_work_and_flux_gates_passed": true,
+  "records": [
+    {
+      "time": 10019.999999999998,
+      "comparison_time": 0.01002,
+      "original_short_run_gate_passed": true,
+      "original_relative_weak_work_defect": 1.6011970383303092e-12,
+      "discrete_constraint_work": -9.479735222252625e-32,
+      "constraint_accounted_absolute_work_defect": 9.108913224762257e-26,
+      "constraint_accounted_relative_work_defect": 1.6011987047134861e-12,
+      "wrong_constraint_sign_relative_defect": 1.6011953719471323e-12,
+      "passed": true,
+      "upper_active_vertices": 0,
+      "upper_test_power": 0.0,
+      "lower_test_power": 9.479735222252625e-32,
+      "inactive_test_power": -2.6555703025893154e-28,
+      "nodal_test_power": -2.6546223290670794e-28,
+      "direct_test_power": -2.6626520741537964e-28
+    }
+  ],
+  "total_rows": 1,
+  "full_KGD_agreement_verified": false,
+  "physical_opening_resolution_verified": false,
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/verify_kgd_constraint_work.py": "64cc39ff97ab38f2339b64b85989c585afc7063de987c20f9b53e38df73c0dcd",
+    "validation/evidence/reference-model/KGD-low-storage-viscosity-monitored-start-r1-original-audits-r2-work.json": "a8d45fa9048c4a577d6b5b568cece9c72464715ba1ad604d4b45a5596b9fd3e2",
+    "validation/evidence/reference-model/KGD-low-storage-viscosity-monitored-start-r1-original-audits-r2-damage-history.json": "a8f4ead43f734bc5019de03fa9c3c923613b210f666ed234e69cbcd0570cc016",
+    "validation/evidence/reference-model/KGD-low-storage-viscosity-monitored-start-r1.json": "87eb19227484699865478bb77f1eb095a17adb2e9ae9e71e325cd592109a5ad8",
+    "build/reference-model/wilson-landis/KGD-low-storage-viscosity-monitored-start-r1.e": "b78cab982604eea9f8280068999c8fd563fb430746dd97efbaa3d1faf33d385b",
+    ".agent-runtime/reference-model/wilson-landis/KGD-low-storage-viscosity-monitored-start-r1/flow.i": "bc8be6c74c8f75108d89bd6eb6cfe3a50cd9b6d6ac3c8e8490e5e9313e4e8a1d",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/pressure_potential_direction.py": "11e719fbb6a1a5b3d0ee83713572d4ccc026ec8cfac6770d7008ffd6327e355f",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/circular_kgd_fields.py": "119d62f335eec0be4f7ab3dd709559cb5eb7ee26a0bdd961b80c51c824cad520",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/batched_pressure_potential.py": "2baa47fcebd1e163fb37d81a18c929f89560c941bcdca8813921f5b8729d6cde"
+  }
+}

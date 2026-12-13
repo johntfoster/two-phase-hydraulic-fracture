@@ -1,0 +1,28 @@
+{
+  "scope": "Six independent prescribed-geometry Taylor\u2013Hood references and their comparison to mass/work-audited production EG; all active application pressure/saturation spaces remain EG",
+  "updated_at": "2026-12-04T06:36:23.622371+00:00",
+  "evidence": {
+    "path": "validation/evidence/reference-model/figure-11-discretization-reference-labeled.json",
+    "sha256": "c4bfe7b1ce91e9682941440428154511fe460023416e72ace3b32cbab9b9ff33"
+  },
+  "reference_driver": {
+    "path": "validation/reference_model/wilson_landis/orientation_taylor_hood_reference.py",
+    "sha256": "e10f7f8d72383aef408636de8b31ccbbe00b8a7558ae1679ac96e21d08039b1d"
+  },
+  "comparison_driver": {
+    "path": "validation/reference_model/wilson_landis/compare_orientation_discretization.py",
+    "sha256": "d1a3c6153daca21b60990ad238e96f7c83d5b3022b52c0fcadf63d317e4101c6"
+  },
+  "maximum_relative_flow_difference": 0.004070590145536013,
+  "maximum_relative_power_defect": 3.225730480619363e-07,
+  "maximum_Q1_continuity_residual": 9.504639256137358e-15,
+  "bundle": {
+    "path": "validation/evidence/reference-model/current-benchmark-comparison-bundle.json",
+    "sha256": "4ab8b1e437285a736f9bed3749a16a747f5157c32b239e7b98f3c45c5816855b"
+  },
+  "limitations": [
+    "Pressure space and reservoir mass enforcement change together in the reference",
+    "Prescribed geometry and source mesh/boundary differences remain unresolved",
+    "No full aperture sweep or final scientific acceptance"
+  ]
+}

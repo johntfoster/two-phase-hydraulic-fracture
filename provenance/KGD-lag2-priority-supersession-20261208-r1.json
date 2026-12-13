@@ -1,0 +1,42 @@
+{
+  "scope": "Deliberately retire the incremental Jacobian-lag trial to prioritize the user-requested Lee-Wheeler flow/mechanics split. No accepted propagation or solver-failure claim.",
+  "recorded_unix": 1796756565.6021032,
+  "case": "KGD-startup-fixed-dt1e-3-lag2-one-step-r1",
+  "owned_mpi": {
+    "pid": 1324579,
+    "birth_ticks": 20796454,
+    "command": [
+      "/home/jfoster/miniconda3/envs/moose/bin/mpiexec",
+      "--bind-to",
+      "none",
+      "-n",
+      "1",
+      "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/damaged-grain-compliance-cohort-r1/moose_app/four_phase_fracture-opt",
+      "--n-threads=1",
+      "-i",
+      ".agent-runtime/reference-model/wilson-landis/KGD-startup-fixed-dt1e-3-lag2-one-step-r1/flow.i",
+      "--recover",
+      "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.archive/KGD-startup-fixed-dt1e-3-lag2-one-step-r1-native-source/0002",
+      "Outputs/file_base=build/reference-model/wilson-landis/KGD-startup-fixed-dt1e-3-lag2-one-step-r1"
+    ]
+  },
+  "worker_pid": 1324594,
+  "worker_birth_ticks": 20796458,
+  "signal": "SIGTERM",
+  "original_records_preserved": true,
+  "native_source_readback_verified": true,
+  "new_priority": "Finite-deformation flow versus coupled displacement/damage iteration",
+  "bindings": {
+    ".archive/KGD-startup-fixed-dt1e-3-lag2-one-step-r1-native-source/0002-mesh.cpa.gz/1/header.gz": "2af46d1e78dc69163785c104be5661a20456ec91eb59f15fbe9fb73254d81c0b",
+    ".archive/KGD-startup-fixed-dt1e-3-lag2-one-step-r1-native-source/0002-mesh.cpa.gz/1/split-1-0.gz": "9259904a7182108cb194c5943dc109d75faf7e0983bbee8dc825cec408722c7a",
+    ".archive/KGD-startup-fixed-dt1e-3-lag2-one-step-r1-native-source/0002-mesh.cpa.gz/meta_data_mesh.rd/data": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    ".archive/KGD-startup-fixed-dt1e-3-lag2-one-step-r1-native-source/0002-mesh.cpa.gz/meta_data_mesh.rd/header": "c163a910625e340d8ef23bacac17fe23a6f11c7967e7367f7b1377576475114e",
+    ".archive/KGD-startup-fixed-dt1e-3-lag2-one-step-r1-native-source/0002-restart-0.rd/data": "59c0c26b37fa43bff14045ea3a51acef1a492d5d0a82814da9aed2e511a04aec",
+    ".archive/KGD-startup-fixed-dt1e-3-lag2-one-step-r1-native-source/0002-restart-0.rd/header": "d0ff59c5d1a8ded5b058325e28fb152b02ac8f598433fb1fc4c23112dd825da6",
+    ".archive/KGD-lag2-priority-supersession-20261208-r1/flow.i": "90c66791caa770023ca1d10e0e7dda7af42fe1e18e20d0c4b1452a0e76e9ebc5",
+    ".archive/KGD-lag2-priority-supersession-20261208-r1/input-control.json": "8856afaea5a577c01ae6337a555be4e8a6641d62b69fa99eaf17cd2fb18659ef",
+    ".archive/KGD-lag2-priority-supersession-20261208-r1/handle.json": "59307437bbff722bbf36515907f8190eb65048c0bd2af7d7ba13be5ccbe0ce83",
+    ".archive/KGD-lag2-priority-supersession-20261208-r1/KGD-startup-fixed-dt1e-3-lag2-one-step-r1.e": "832d643a4538b4c14ec854bec066a474a410108fdb126571edb6305f2d903e80",
+    ".archive/KGD-lag2-priority-supersession-20261208-r1/KGD-startup-fixed-dt1e-3-lag2-one-step-r1.csv": "60b1a6846fc2c9269fa1e2bea2db83ea54c4dcddeda7804a95e82656da50ced1"
+  }
+}

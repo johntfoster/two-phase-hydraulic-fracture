@@ -1,0 +1,98 @@
+{
+  "scope": "Observed MPI execution and exact-input replay of a completed MOOSE case.\n\nRank processes, loaded application libraries, inputs and outputs are recorded.\nA successful replay is an execution control, not propagation convergence.\n",
+  "parameters": {
+    "app": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/solid-following-fluid-boundary-cohort-r1/moose_app/four_phase_fracture-opt",
+    "stage": "discrete moving-solid boundary control",
+    "mpi_entrypoint_source": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/verify_solid_following_fluid_boundary.py",
+    "mpi_ranks": 1
+  },
+  "exit_code": 0,
+  "history": [
+    {
+      "time": "0",
+      "ux_error": "0",
+      "uy_error": "0",
+      "vwx_error": "0.066833125519211",
+      "vwy_error": "0.064092381242495"
+    },
+    {
+      "time": "0.05",
+      "ux_error": "1.1860332653362e-18",
+      "uy_error": "9.8015951098193e-19",
+      "vwx_error": "2.1476921994371e-17",
+      "vwy_error": "2.3452651615502e-17"
+    },
+    {
+      "time": "0.1",
+      "ux_error": "1.3266170407999e-18",
+      "uy_error": "1.5327727657065e-18",
+      "vwx_error": "1.2823655680623e-17",
+      "vwy_error": "1.2715463329228e-17"
+    },
+    {
+      "time": "0.15",
+      "ux_error": "1.5431641646438e-18",
+      "uy_error": "1.6030701240933e-18",
+      "vwx_error": "5.4201048755724e-17",
+      "vwy_error": "4.4016016802338e-17"
+    },
+    {
+      "time": "0.2",
+      "ux_error": "2.6836623221797e-18",
+      "uy_error": "2.6830336105483e-18",
+      "vwx_error": "7.8965039170146e-17",
+      "vwy_error": "5.714681956107e-17"
+    },
+    {
+      "time": "0.25",
+      "ux_error": "3.5440414359761e-18",
+      "uy_error": "3.5904797673203e-18",
+      "vwx_error": "1.2768765794869e-16",
+      "vwy_error": "6.1445511300309e-17"
+    },
+    {
+      "time": "0.3",
+      "ux_error": "3.0864223701886e-18",
+      "uy_error": "4.1198978063584e-18",
+      "vwx_error": "9.2298924265272e-17",
+      "vwy_error": "9.3729584184362e-17"
+    }
+  ],
+  "input_sha256": "d6aa04a0957e6948a9769af8aebb9bba8f6642d37058ddc87ad564e12ad692c3",
+  "library_sha256": "69d1c7fffe336a6ecc2ad586427a25acd06f4d66d9467c7e2adbe04844fc9235",
+  "library_unchanged": true,
+  "observed_rank_processes": {
+    "319896": {
+      "birth_ticks": 34424191,
+      "rank": 0,
+      "libraries": {
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/solid-following-fluid-boundary-cohort-r1/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "69d1c7fffe336a6ecc2ad586427a25acd06f4d66d9467c7e2adbe04844fc9235"
+      }
+    }
+  },
+  "all_ranks_library_verified": true,
+  "command": [
+    "/usr/bin/timeout",
+    "60",
+    "/home/jfoster/miniconda3/envs/moose/bin/mpiexec",
+    "--bind-to",
+    "none",
+    "-n",
+    "1",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/solid-following-fluid-boundary-cohort-r1/moose_app/four_phase_fracture-opt",
+    "--n-threads=1",
+    "-i",
+    ".agent-runtime/reference-model/solid-following-fluid-boundary-serial-r1-linear-dt0p05/control.i",
+    "Outputs/file_base=.agent-runtime/reference-model/solid-following-fluid-boundary-serial-r1-linear-dt0p05/result"
+  ],
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/mpi_case_runner.py": "19fb17064d7a7439c5c1cec4bcd59c17c4d58b99b39d60573f80da21ad286d49",
+    ".agent-runtime/reference-model/solid-following-fluid-boundary-serial-r1-linear-dt0p05/control.i": "d6aa04a0957e6948a9769af8aebb9bba8f6642d37058ddc87ad564e12ad692c3",
+    ".agent-runtime/reference-model/solid-following-fluid-boundary-serial-r1-linear-dt0p05/solid-following-fluid-boundary-serial-r1-linear-dt0p05.log": "a46b7a030e7cb6df472d39baf4ceb45b989f61a09b51fc77242a7234f5a067b5",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/solid-following-fluid-boundary-cohort-r1/moose_app/four_phase_fracture-opt": "1ec744c52c808160b032db8b6babaf6f56f9746d07731c779e18f3de71675c90",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/solid-following-fluid-boundary-cohort-r1/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "69d1c7fffe336a6ecc2ad586427a25acd06f4d66d9467c7e2adbe04844fc9235",
+    ".agent-runtime/reference-model/solid-following-fluid-boundary-serial-r1-linear-dt0p05/result.e": "b5f99651ee133a0296912bf42334627e41f168069436888e9a3e4a8046d6d8f2",
+    ".agent-runtime/reference-model/solid-following-fluid-boundary-serial-r1-linear-dt0p05/result.csv": "be0cf4d9b2a34da935e278e3f9cbba1b3e9f042a104467226383da170969e320",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/verify_solid_following_fluid_boundary.py": "9652f0b19477669937df575631ba615c54dccf5dc7b9fd22de869323da847365"
+  }
+}

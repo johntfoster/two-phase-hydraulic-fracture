@@ -1,0 +1,87 @@
+{
+  "stage": "stopped_for_inspection",
+  "passed": false,
+  "stages": [
+    {
+      "label": "preparation",
+      "command": [
+        "/home/jfoster/miniconda3/envs/moose/bin/python3",
+        "validation/reference_model/prepare_localwell_opening_refinement.py",
+        "--target",
+        "8",
+        "--name",
+        "localwell-normal8-preparation-r1",
+        "--preflight",
+        "localwell-normal8-preparation-input-r1-input-only"
+      ],
+      "exit_code": 1,
+      "receipt": "validation/evidence/reference-model/localwell-normal8-preparation-r1-prepare.json",
+      "elapsed_seconds": 1289.7994327545166
+    }
+  ],
+  "started_unix": 1796876744.340471,
+  "resource_limits": {
+    "wall_seconds": 14400,
+    "per_process_address_space_GiB": 8,
+    "aggregate_RSS_GiB": 16,
+    "available_memory_reserve_GiB": 12,
+    "free_disk_reserve_GiB": 8,
+    "MUMPS_factor_cap_MB_per_rank": 2048
+  },
+  "worker_placements": [
+    {
+      "pid": 3846363,
+      "birth_ticks": 32903543,
+      "rank": 0,
+      "affinity": [
+        8
+      ],
+      "libraries": {
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/intrinsic-pressure-gradient-cohort-r1/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "47a1935953292f7330f20eb6d1237ceb8739600a6343a0f740ff537a8b158e24"
+      }
+    },
+    {
+      "pid": 3846364,
+      "birth_ticks": 32903543,
+      "rank": 1,
+      "affinity": [
+        9
+      ],
+      "libraries": {
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/intrinsic-pressure-gradient-cohort-r1/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "47a1935953292f7330f20eb6d1237ceb8739600a6343a0f740ff537a8b158e24"
+      }
+    },
+    {
+      "pid": 3846365,
+      "birth_ticks": 32903543,
+      "rank": 2,
+      "affinity": [
+        10
+      ],
+      "libraries": {
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/intrinsic-pressure-gradient-cohort-r1/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "47a1935953292f7330f20eb6d1237ceb8739600a6343a0f740ff537a8b158e24"
+      }
+    },
+    {
+      "pid": 3846366,
+      "birth_ticks": 32903543,
+      "rank": 3,
+      "affinity": [
+        11
+      ],
+      "libraries": {
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/intrinsic-pressure-gradient-cohort-r1/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "47a1935953292f7330f20eb6d1237ceb8739600a6343a0f740ff537a8b158e24"
+      }
+    }
+  ],
+  "observed_unix": 1796878034.1443813,
+  "aggregate_RSS_bytes": 161234944,
+  "MemAvailable_bytes": 36523266048,
+  "error": "AssertionError()",
+  "traceback": "Traceback (most recent call last):\n  File \"/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/queue-localwell-normal8-preparation-r1.py\", line 41, in <module>\n    r=execute('preparation',command,E/(case+'.json'),application=True);assert r['all_ranks_library_verified'] and r['library_sha256']==digest and r['library_unchanged']\n  File \"/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/queue-localwell-normal8-preparation-r1.py\", line 37, in execute\n    code=child.returncode;s.pop('active_child');s['stages'].append(dict(label=label,command=command,exit_code=code,receipt=str(receipt),elapsed_seconds=time.time()-start));save();assert code==0 and guard is None\n                                                                                                                                                                                          ^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n",
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/queue-localwell-normal8-preparation-r1.py": "a38390408d6f83e436e8c69f09092b5eb7c8a37dc2a9bfda6c6ab4a59dd1c9c3",
+    "validation/evidence/reference-model/localwell-normal8-preparation-input-qualification-r1.json": "c8ca222be5dd3342cf8c849776054f4c44b964fe5da4401eda66b3d47047ae05",
+    "validation/evidence/reference-model/localwell-normal8-preparation-r1-prepare.json": "60a7119bd570a938e67536fc00ef19bc5ac01a5c7456fb60d57c476efaac6b0b"
+  }
+}

@@ -1,0 +1,1905 @@
+{
+  "scope": "Compare qualified matched histories on the B0/porosity-constant material path.\n\nCompare every state of the shorter history with the matching saved prefix\nof the longer history; use no interpolation or future states. Keep the\nreference mesh and normalized comparison times matched. This path removes the\nsealed stiffness correction as porosity vanishes. Two solved scales provide\nfield differences, not a convergence rate or full propagating KGD agreement.\n",
+  "report_completed": true,
+  "coarse_case": "KGD-constraint-profile-range-mpi4-t0p51002-r2",
+  "fine_case": "KGD-eta0p005-matched-schedule-to0p51002-r1",
+  "eta_coarse": 0.01,
+  "eta_fine": 0.005,
+  "same_case_reader_control": false,
+  "invariant_checks": {
+    "porosity_coefficient": {
+      "coarse": 0.010000000000000009,
+      "fine": 0.010000000000000358,
+      "relative_difference": 3.486794186713379e-14
+    },
+    "B_to_porosity": {
+      "coarse": 1.0062499999999854,
+      "fine": 1.0062499999999548,
+      "relative_difference": 3.045183153257616e-14
+    },
+    "storage_coefficient": {
+      "coarse": 0.009999999999976686,
+      "fine": 0.009999999999927775,
+      "relative_difference": 4.891052840528011e-12
+    },
+    "fracture_coefficient": {
+      "coarse": 9.374999999999999e-07,
+      "fine": 9.374999999999999e-07,
+      "relative_difference": 0.0
+    },
+    "injection_coefficient": {
+      "coarse": 1.0,
+      "fine": 1.0,
+      "relative_difference": 0.0
+    },
+    "permeability_coefficient": {
+      "coarse": 1e-12,
+      "fine": 1e-12,
+      "relative_difference": 0.0
+    },
+    "cutoff_coefficient": {
+      "coarse": 0.001999999999990898,
+      "fine": 0.0020000000000131024,
+      "relative_difference": 1.1102230246302091e-11
+    },
+    "time_coefficient": {
+      "coarse": 1.0,
+      "fine": 1.0,
+      "relative_difference": 0.0
+    }
+  },
+  "parameter_path": "B0/porosity fixed; storage follows the reference law",
+  "identical_mesh_and_matched_saved_times": true,
+  "identical_input_sections": [
+    "Kernels",
+    "DGKernels",
+    "ScalarKernels",
+    "BCs",
+    "Bounds"
+  ],
+  "records": [
+    {
+      "saved_state": 0,
+      "comparison_time": 0.0,
+      "metrics": {
+        "displacement_increment": {
+          "absolute_reference_volume_L2_difference": 0.0,
+          "fine_reference_volume_L2_norm": 0.0,
+          "relative_L2_difference": null,
+          "maximum_absolute_difference": 0.0
+        },
+        "relative_volume_flux": {
+          "absolute_reference_volume_L2_difference": 0.0,
+          "fine_reference_volume_L2_norm": 0.0,
+          "relative_L2_difference": null,
+          "maximum_absolute_difference": 0.0
+        },
+        "EG_pressure": {
+          "absolute_reference_volume_L2_difference": 0.0,
+          "fine_reference_volume_L2_norm": 0.0,
+          "relative_L2_difference": null,
+          "maximum_absolute_difference": 0.0
+        },
+        "damage": {
+          "absolute_reference_volume_L2_difference": 5.008501517947658e-09,
+          "fine_reference_volume_L2_norm": 2.2661682510649594,
+          "relative_L2_difference": 2.2101190040033307e-09,
+          "maximum_absolute_difference": 2.9564146891526984e-09
+        },
+        "damage_increment": {
+          "absolute_reference_volume_L2_difference": 0.0,
+          "fine_reference_volume_L2_norm": 0.0,
+          "relative_L2_difference": null,
+          "maximum_absolute_difference": 0.0
+        },
+        "fluid_volume_increment": {
+          "absolute_reference_volume_L2_difference": 0.0,
+          "fine_reference_volume_L2_norm": 0.0,
+          "relative_L2_difference": null,
+          "maximum_absolute_difference": 0.0
+        }
+      }
+    },
+    {
+      "saved_state": 1,
+      "comparison_time": 1e-05,
+      "metrics": {
+        "displacement_increment": {
+          "absolute_reference_volume_L2_difference": 1.9596747148999682e-07,
+          "fine_reference_volume_L2_norm": 5.1094748271533e-06,
+          "relative_L2_difference": 0.03835374047613782,
+          "maximum_absolute_difference": 1.2183657235276105e-08
+        },
+        "relative_volume_flux": {
+          "absolute_reference_volume_L2_difference": 0.0009968858966623287,
+          "fine_reference_volume_L2_norm": 0.42114746502748734,
+          "relative_L2_difference": 0.0023670708705257532,
+          "maximum_absolute_difference": 0.00046684299032503235
+        },
+        "EG_pressure": {
+          "absolute_reference_volume_L2_difference": 1.3663415468618608e-07,
+          "fine_reference_volume_L2_norm": 1.4027391726700343e-05,
+          "relative_L2_difference": 0.00974052463553226,
+          "maximum_absolute_difference": 1.041063594495771e-09
+        },
+        "damage": {
+          "absolute_reference_volume_L2_difference": 7.293834584510813e-09,
+          "fine_reference_volume_L2_norm": 2.2661682851371796,
+          "relative_L2_difference": 3.2185758808593026e-09,
+          "maximum_absolute_difference": 3.839953604234925e-09
+        },
+        "damage_increment": {
+          "absolute_reference_volume_L2_difference": 7.766632462621918e-09,
+          "fine_reference_volume_L2_norm": 5.8872699104908816e-08,
+          "relative_L2_difference": 0.13192247987105343,
+          "maximum_absolute_difference": 3.719163794243939e-09
+        },
+        "fluid_volume_increment": {
+          "absolute_reference_volume_L2_difference": 1.4804943706603692e-08,
+          "fine_reference_volume_L2_norm": 1.8773240270329242e-06,
+          "relative_L2_difference": 0.007886195187094382,
+          "maximum_absolute_difference": 7.087539141735835e-08
+        }
+      }
+    },
+    {
+      "saved_state": 2,
+      "comparison_time": 2e-05,
+      "metrics": {
+        "displacement_increment": {
+          "absolute_reference_volume_L2_difference": 3.9975674688223694e-07,
+          "fine_reference_volume_L2_norm": 1.022004675928215e-05,
+          "relative_L2_difference": 0.03911496261200234,
+          "maximum_absolute_difference": 5.288946677021773e-09
+        },
+        "relative_volume_flux": {
+          "absolute_reference_volume_L2_difference": 0.0010676696068040996,
+          "fine_reference_volume_L2_norm": 0.42124970878423723,
+          "relative_L2_difference": 0.0025345290086620726,
+          "maximum_absolute_difference": 0.0003559266923061008
+        },
+        "EG_pressure": {
+          "absolute_reference_volume_L2_difference": 1.8050932089577727e-07,
+          "fine_reference_volume_L2_norm": 2.8294803858957826e-05,
+          "relative_L2_difference": 0.006379592585110993,
+          "maximum_absolute_difference": 1.355176103114116e-09
+        },
+        "damage": {
+          "absolute_reference_volume_L2_difference": 2.502258384166354e-08,
+          "fine_reference_volume_L2_norm": 2.266168386859597,
+          "relative_L2_difference": 1.1041802536279861e-08,
+          "maximum_absolute_difference": 1.6529167368162234e-08
+        },
+        "damage_increment": {
+          "absolute_reference_volume_L2_difference": 2.516198893702328e-08,
+          "fine_reference_volume_L2_norm": 1.6360910148381698e-07,
+          "relative_L2_difference": 0.15379333245413684,
+          "maximum_absolute_difference": 1.6480453834955e-08
+        },
+        "fluid_volume_increment": {
+          "absolute_reference_volume_L2_difference": 1.0381176590050629e-08,
+          "fine_reference_volume_L2_norm": 3.7530847613292665e-06,
+          "relative_L2_difference": 0.002766038405797642,
+          "maximum_absolute_difference": 2.5311228888649437e-08
+        }
+      }
+    },
+    {
+      "saved_state": 3,
+      "comparison_time": 0.01002,
+      "metrics": {
+        "displacement_increment": {
+          "absolute_reference_volume_L2_difference": 0.00019437562177447863,
+          "fine_reference_volume_L2_norm": 0.005093971377514252,
+          "relative_L2_difference": 0.038157972899590525,
+          "maximum_absolute_difference": 1.9813985095884734e-06
+        },
+        "relative_volume_flux": {
+          "absolute_reference_volume_L2_difference": 0.0010310764555068986,
+          "fine_reference_volume_L2_norm": 0.4174731138693255,
+          "relative_L2_difference": 0.0024698032549938984,
+          "maximum_absolute_difference": 0.0003508564771611336
+        },
+        "EG_pressure": {
+          "absolute_reference_volume_L2_difference": 3.129166826715363e-05,
+          "fine_reference_volume_L2_norm": 0.013545938867501462,
+          "relative_L2_difference": 0.002310040564425296,
+          "maximum_absolute_difference": 2.2076458062263138e-07
+        },
+        "damage": {
+          "absolute_reference_volume_L2_difference": 0.00019860493300716443,
+          "fine_reference_volume_L2_norm": 2.3031106861117836,
+          "relative_L2_difference": 8.623334267206164e-05,
+          "maximum_absolute_difference": 8.804277519458559e-05
+        },
+        "damage_increment": {
+          "absolute_reference_volume_L2_difference": 0.00019860470447926056,
+          "fine_reference_volume_L2_norm": 0.04159996039782593,
+          "relative_L2_difference": 0.004774156094861088,
+          "maximum_absolute_difference": 8.80426753956387e-05
+        },
+        "fluid_volume_increment": {
+          "absolute_reference_volume_L2_difference": 4.940243323735293e-06,
+          "fine_reference_volume_L2_norm": 0.0018808204266641737,
+          "relative_L2_difference": 0.0026266427425489613,
+          "maximum_absolute_difference": 5.964328509360352e-06
+        }
+      }
+    },
+    {
+      "saved_state": 4,
+      "comparison_time": 0.015019999999999999,
+      "metrics": {
+        "displacement_increment": {
+          "absolute_reference_volume_L2_difference": 0.00027554118022307976,
+          "fine_reference_volume_L2_norm": 0.007595032145055987,
+          "relative_L2_difference": 0.03627913285428874,
+          "maximum_absolute_difference": 2.808508312258034e-06
+        },
+        "relative_volume_flux": {
+          "absolute_reference_volume_L2_difference": 0.0008675504274559237,
+          "fine_reference_volume_L2_norm": 0.414485400149478,
+          "relative_L2_difference": 0.002093078374155168,
+          "maximum_absolute_difference": 0.0003539037552244828
+        },
+        "EG_pressure": {
+          "absolute_reference_volume_L2_difference": 3.744517879757746e-05,
+          "fine_reference_volume_L2_norm": 0.019170302677350648,
+          "relative_L2_difference": 0.0019532909536070205,
+          "maximum_absolute_difference": 2.6414858552006393e-07
+        },
+        "damage": {
+          "absolute_reference_volume_L2_difference": 0.00036752041864918035,
+          "fine_reference_volume_L2_norm": 2.3433559336997805,
+          "relative_L2_difference": 0.00015683508141630238,
+          "maximum_absolute_difference": 0.0001534414887308655
+        },
+        "damage_increment": {
+          "absolute_reference_volume_L2_difference": 0.00036752019473142297,
+          "fine_reference_volume_L2_norm": 0.08722500602421047,
+          "relative_L2_difference": 0.004213472850083986,
+          "maximum_absolute_difference": 0.0001534413889319186
+        },
+        "fluid_volume_increment": {
+          "absolute_reference_volume_L2_difference": 6.996307014040592e-06,
+          "fine_reference_volume_L2_norm": 0.0028208783610422145,
+          "relative_L2_difference": 0.0024801874163250712,
+          "maximum_absolute_difference": 8.479562671253812e-06
+        }
+      }
+    },
+    {
+      "saved_state": 5,
+      "comparison_time": 0.02002,
+      "metrics": {
+        "displacement_increment": {
+          "absolute_reference_volume_L2_difference": 0.00034421169400278284,
+          "fine_reference_volume_L2_norm": 0.010062542581220331,
+          "relative_L2_difference": 0.03420722856320462,
+          "maximum_absolute_difference": 3.508094610556151e-06
+        },
+        "relative_volume_flux": {
+          "absolute_reference_volume_L2_difference": 0.0007347200790893144,
+          "fine_reference_volume_L2_norm": 0.41340147518324327,
+          "relative_L2_difference": 0.001777255581305423,
+          "maximum_absolute_difference": 0.000435080281273148
+        },
+        "EG_pressure": {
+          "absolute_reference_volume_L2_difference": 3.899978092630684e-05,
+          "fine_reference_volume_L2_norm": 0.02391180758624394,
+          "relative_L2_difference": 0.0016309842234069648,
+          "maximum_absolute_difference": 2.7510211306406413e-07
+        },
+        "damage": {
+          "absolute_reference_volume_L2_difference": 0.0005286926355777924,
+          "fine_reference_volume_L2_norm": 2.391617448266612,
+          "relative_L2_difference": 0.000221060703483735,
+          "maximum_absolute_difference": 0.0002207142039756249
+        },
+        "damage_increment": {
+          "absolute_reference_volume_L2_difference": 0.0005286924207739146,
+          "fine_reference_volume_L2_norm": 0.14277052799238843,
+          "relative_L2_difference": 0.003703092145194707,
+          "maximum_absolute_difference": 0.00022071414224766883
+        },
+        "fluid_volume_increment": {
+          "absolute_reference_volume_L2_difference": 8.704123474520867e-06,
+          "fine_reference_volume_L2_norm": 0.003760152519780607,
+          "relative_L2_difference": 0.0023148325576508063,
+          "maximum_absolute_difference": 1.0533966398468264e-05
+        }
+      }
+    },
+    {
+      "saved_state": 6,
+      "comparison_time": 0.02502,
+      "metrics": {
+        "displacement_increment": {
+          "absolute_reference_volume_L2_difference": 0.0004022123284502994,
+          "fine_reference_volume_L2_norm": 0.012498031507599743,
+          "relative_L2_difference": 0.03218205428636694,
+          "maximum_absolute_difference": 4.098789668280515e-06
+        },
+        "relative_volume_flux": {
+          "absolute_reference_volume_L2_difference": 0.0006197039403313283,
+          "fine_reference_volume_L2_norm": 0.41538694730830467,
+          "relative_L2_difference": 0.0014918714811502668,
+          "maximum_absolute_difference": 0.00047122806271882034
+        },
+        "EG_pressure": {
+          "absolute_reference_volume_L2_difference": 3.8280081971702334e-05,
+          "fine_reference_volume_L2_norm": 0.027907338246933734,
+          "relative_L2_difference": 0.0013716851687175249,
+          "maximum_absolute_difference": 2.700179165987559e-07
+        },
+        "damage": {
+          "absolute_reference_volume_L2_difference": 0.0006860806764224251,
+          "fine_reference_volume_L2_norm": 2.444168466882575,
+          "relative_L2_difference": 0.00028070105875209554,
+          "maximum_absolute_difference": 0.0003281275110245119
+        },
+        "damage_increment": {
+          "absolute_reference_volume_L2_difference": 0.0006860804771712002,
+          "fine_reference_volume_L2_norm": 0.20510995933442308,
+          "relative_L2_difference": 0.003344939852738087,
+          "maximum_absolute_difference": 0.0003281274492965558
+        },
+        "fluid_volume_increment": {
+          "absolute_reference_volume_L2_difference": 1.0071343602519847e-05,
+          "fine_reference_volume_L2_norm": 0.0046940710663862205,
+          "relative_L2_difference": 0.002145545617031609,
+          "maximum_absolute_difference": 1.2083941992429561e-05
+        }
+      }
+    },
+    {
+      "saved_state": 7,
+      "comparison_time": 0.03002,
+      "metrics": {
+        "displacement_increment": {
+          "absolute_reference_volume_L2_difference": 0.00045152161015519045,
+          "fine_reference_volume_L2_norm": 0.014901734359697837,
+          "relative_L2_difference": 0.030299936856769065,
+          "maximum_absolute_difference": 4.600771035341512e-06
+        },
+        "relative_volume_flux": {
+          "absolute_reference_volume_L2_difference": 0.0005347684334439049,
+          "fine_reference_volume_L2_norm": 0.4210927417254194,
+          "relative_L2_difference": 0.001269954051577098,
+          "maximum_absolute_difference": 0.0004611717162398554
+        },
+        "EG_pressure": {
+          "absolute_reference_volume_L2_difference": 3.613025542593209e-05,
+          "fine_reference_volume_L2_norm": 0.031297868289969076,
+          "relative_L2_difference": 0.001154399880886194,
+          "maximum_absolute_difference": 2.5484952022826663e-07
+        },
+        "damage": {
+          "absolute_reference_volume_L2_difference": 0.0008708870715336274,
+          "fine_reference_volume_L2_norm": 2.4995456858663156,
+          "relative_L2_difference": 0.00034841814512855655,
+          "maximum_absolute_difference": 0.00046983342339412815
+        },
+        "damage_increment": {
+          "absolute_reference_volume_L2_difference": 0.0008708868930172174,
+          "fine_reference_volume_L2_norm": 0.2740770305625291,
+          "relative_L2_difference": 0.003177526008763911,
+          "maximum_absolute_difference": 0.00046983336166617207
+        },
+        "fluid_volume_increment": {
+          "absolute_reference_volume_L2_difference": 1.1095569555013558e-05,
+          "fine_reference_volume_L2_norm": 0.005615257791853311,
+          "relative_L2_difference": 0.0019759679726745858,
+          "maximum_absolute_difference": 1.3079849560610271e-05
+        }
+      }
+    },
+    {
+      "saved_state": 8,
+      "comparison_time": 0.035019999999999996,
+      "metrics": {
+        "displacement_increment": {
+          "absolute_reference_volume_L2_difference": 0.0004929361891031453,
+          "fine_reference_volume_L2_norm": 0.017268312668979737,
+          "relative_L2_difference": 0.028545706726091462,
+          "maximum_absolute_difference": 5.022083537158963e-06
+        },
+        "relative_volume_flux": {
+          "absolute_reference_volume_L2_difference": 0.00048336351801249244,
+          "fine_reference_volume_L2_norm": 0.4311194515161698,
+          "relative_L2_difference": 0.0011211823458964554,
+          "maximum_absolute_difference": 0.0004297073867780554
+        },
+        "EG_pressure": {
+          "absolute_reference_volume_L2_difference": 3.186604849969036e-05,
+          "fine_reference_volume_L2_norm": 0.0341341196980333,
+          "relative_L2_difference": 0.0009335541323928262,
+          "maximum_absolute_difference": 2.2477032908996188e-07
+        },
+        "damage": {
+          "absolute_reference_volume_L2_difference": 0.0011219375161111078,
+          "fine_reference_volume_L2_norm": 2.5582104134640775,
+          "relative_L2_difference": 0.0004385634231673266,
+          "maximum_absolute_difference": 0.0006675884414308886
+        },
+        "damage_increment": {
+          "absolute_reference_volume_L2_difference": 0.0011219373617240326,
+          "fine_reference_volume_L2_norm": 0.3522457502710218,
+          "relative_L2_difference": 0.0031850983606212468,
+          "maximum_absolute_difference": 0.0006675883797029325
+        },
+        "fluid_volume_increment": {
+          "absolute_reference_volume_L2_difference": 1.1739832003157063e-05,
+          "fine_reference_volume_L2_norm": 0.006512799958147781,
+          "relative_L2_difference": 0.0018025783194016345,
+          "maximum_absolute_difference": 1.3412802845377391e-05
+        }
+      }
+    },
+    {
+      "saved_state": 9,
+      "comparison_time": 0.04002,
+      "metrics": {
+        "displacement_increment": {
+          "absolute_reference_volume_L2_difference": 0.0005253502402871201,
+          "fine_reference_volume_L2_norm": 0.019583394681707857,
+          "relative_L2_difference": 0.02682631121037615,
+          "maximum_absolute_difference": 5.351422054868422e-06
+        },
+        "relative_volume_flux": {
+          "absolute_reference_volume_L2_difference": 0.00048593214844512637,
+          "fine_reference_volume_L2_norm": 0.4465270005189148,
+          "relative_L2_difference": 0.0010882480743167116,
+          "maximum_absolute_difference": 0.00044570125707182884
+        },
+        "EG_pressure": {
+          "absolute_reference_volume_L2_difference": 2.3428653207915455e-05,
+          "fine_reference_volume_L2_norm": 0.036327111806471704,
+          "relative_L2_difference": 0.0006449357530190886,
+          "maximum_absolute_difference": 1.6525930498118317e-07
+        },
+        "damage": {
+          "absolute_reference_volume_L2_difference": 0.001487009853819728,
+          "fine_reference_volume_L2_norm": 2.622456032491897,
+          "relative_L2_difference": 0.0005670294698541616,
+          "maximum_absolute_difference": 0.0009637201828448516
+        },
+        "damage_increment": {
+          "absolute_reference_volume_L2_difference": 0.0014870097240132745,
+          "fine_reference_volume_L2_norm": 0.44501403396569866,
+          "relative_L2_difference": 0.003341489504863328,
+          "maximum_absolute_difference": 0.0009637201211168955
+        },
+        "fluid_volume_increment": {
+          "absolute_reference_volume_L2_difference": 1.1938051710973226e-05,
+          "fine_reference_volume_L2_norm": 0.007370597869907378,
+          "relative_L2_difference": 0.0016196856648106953,
+          "maximum_absolute_difference": 1.2787452597409201e-05
+        }
+      }
+    },
+    {
+      "saved_state": 10,
+      "comparison_time": 0.04502,
+      "metrics": {
+        "displacement_increment": {
+          "absolute_reference_volume_L2_difference": 0.0005446807747439272,
+          "fine_reference_volume_L2_norm": 0.02181555544333634,
+          "relative_L2_difference": 0.024967540989670394,
+          "maximum_absolute_difference": 5.547139501267152e-06
+        },
+        "relative_volume_flux": {
+          "absolute_reference_volume_L2_difference": 0.0007458899451834038,
+          "fine_reference_volume_L2_norm": 0.4706722727622083,
+          "relative_L2_difference": 0.0015847331324746214,
+          "maximum_absolute_difference": 0.0005612524830546223
+        },
+        "EG_pressure": {
+          "absolute_reference_volume_L2_difference": 6.067046715077316e-06,
+          "fine_reference_volume_L2_norm": 0.03756196497576015,
+          "relative_L2_difference": 0.00016152101518098323,
+          "maximum_absolute_difference": 4.280799436093665e-08
+        },
+        "damage": {
+          "absolute_reference_volume_L2_difference": 0.0020590140179263913,
+          "fine_reference_volume_L2_norm": 2.696653982243198,
+          "relative_L2_difference": 0.0007635440184333961,
+          "maximum_absolute_difference": 0.001470072453794713
+        },
+        "damage_increment": {
+          "absolute_reference_volume_L2_difference": 0.0020590139136780834,
+          "fine_reference_volume_L2_norm": 0.5618021176975566,
+          "relative_L2_difference": 0.0036650162909968656,
+          "maximum_absolute_difference": 0.0014700723920667569
+        },
+        "fluid_volume_increment": {
+          "absolute_reference_volume_L2_difference": 1.1983381151910112e-05,
+          "fine_reference_volume_L2_norm": 0.008162920432521795,
+          "relative_L2_difference": 0.001468026210835924,
+          "maximum_absolute_difference": 1.4864806584772997e-05
+        }
+      }
+    },
+    {
+      "saved_state": 11,
+      "comparison_time": 0.05002,
+      "metrics": {
+        "displacement_increment": {
+          "absolute_reference_volume_L2_difference": 0.000540689889030069,
+          "fine_reference_volume_L2_norm": 0.023901152807953237,
+          "relative_L2_difference": 0.022621916749143225,
+          "maximum_absolute_difference": 6.299546646949144e-06
+        },
+        "relative_volume_flux": {
+          "absolute_reference_volume_L2_difference": 0.0013742060620924774,
+          "fine_reference_volume_L2_norm": 0.516257508422913,
+          "relative_L2_difference": 0.002661861647863418,
+          "maximum_absolute_difference": 0.0014968951220234172
+        },
+        "EG_pressure": {
+          "absolute_reference_volume_L2_difference": 2.0041692363667192e-05,
+          "fine_reference_volume_L2_norm": 0.03711856710627958,
+          "relative_L2_difference": 0.0005399371238195402,
+          "maximum_absolute_difference": 1.413518714643092e-07
+        },
+        "damage": {
+          "absolute_reference_volume_L2_difference": 0.0027237975542085567,
+          "fine_reference_volume_L2_norm": 2.7871408547598713,
+          "relative_L2_difference": 0.0009772730178156813,
+          "maximum_absolute_difference": 0.002281278562803468
+        },
+        "damage_increment": {
+          "absolute_reference_volume_L2_difference": 0.002723797476540805,
+          "fine_reference_volume_L2_norm": 0.7179670725878262,
+          "relative_L2_difference": 0.003793763781844763,
+          "maximum_absolute_difference": 0.002281278526963859
+        },
+        "fluid_volume_increment": {
+          "absolute_reference_volume_L2_difference": 1.5838973379419083e-05,
+          "fine_reference_volume_L2_norm": 0.008852472332891673,
+          "relative_L2_difference": 0.0017892146717667582,
+          "maximum_absolute_difference": 4.2315531261221014e-05
+        }
+      }
+    },
+    {
+      "saved_state": 12,
+      "comparison_time": 0.07002,
+      "metrics": {
+        "displacement_increment": {
+          "absolute_reference_volume_L2_difference": 0.0004820020204690273,
+          "fine_reference_volume_L2_norm": 0.03176921278178993,
+          "relative_L2_difference": 0.015171985021464246,
+          "maximum_absolute_difference": 4.954947516630417e-06
+        },
+        "relative_volume_flux": {
+          "absolute_reference_volume_L2_difference": 0.0004863504785981225,
+          "fine_reference_volume_L2_norm": 0.5760861881132685,
+          "relative_L2_difference": 0.0008442321455248942,
+          "maximum_absolute_difference": 0.0005587921183318051
+        },
+        "EG_pressure": {
+          "absolute_reference_volume_L2_difference": 1.2388741958907982e-05,
+          "fine_reference_volume_L2_norm": 0.03309222739632839,
+          "relative_L2_difference": 0.0003743701447029983,
+          "maximum_absolute_difference": 8.738827495305673e-08
+        },
+        "damage": {
+          "absolute_reference_volume_L2_difference": 0.00209564873059569,
+          "fine_reference_volume_L2_norm": 3.132047766704655,
+          "relative_L2_difference": 0.0006690985855559287,
+          "maximum_absolute_difference": 0.0017685889019066758
+        },
+        "damage_increment": {
+          "absolute_reference_volume_L2_difference": 0.002095648694207589,
+          "fine_reference_volume_L2_norm": 1.3294270567654536,
+          "relative_L2_difference": 0.0015763547789574717,
+          "maximum_absolute_difference": 0.0017685888899141577
+        },
+        "fluid_volume_increment": {
+          "absolute_reference_volume_L2_difference": 1.2718849728912183e-05,
+          "fine_reference_volume_L2_norm": 0.011284437189873785,
+          "relative_L2_difference": 0.0011271142295271566,
+          "maximum_absolute_difference": 3.4683837564497555e-05
+        }
+      }
+    },
+    {
+      "saved_state": 13,
+      "comparison_time": 0.09002,
+      "metrics": {
+        "displacement_increment": {
+          "absolute_reference_volume_L2_difference": 0.0004421344863923205,
+          "fine_reference_volume_L2_norm": 0.039383618929869114,
+          "relative_L2_difference": 0.011226354977170451,
+          "maximum_absolute_difference": 4.496833728099887e-06
+        },
+        "relative_volume_flux": {
+          "absolute_reference_volume_L2_difference": 0.00032021830742069403,
+          "fine_reference_volume_L2_norm": 0.6259619212007563,
+          "relative_L2_difference": 0.0005115619602010818,
+          "maximum_absolute_difference": 0.0003419281413499786
+        },
+        "EG_pressure": {
+          "absolute_reference_volume_L2_difference": 6.28850787804152e-06,
+          "fine_reference_volume_L2_norm": 0.030367403696993207,
+          "relative_L2_difference": 0.00020708085356220852,
+          "maximum_absolute_difference": 4.4363252053181016e-08
+        },
+        "damage": {
+          "absolute_reference_volume_L2_difference": 0.0015690571316035816,
+          "fine_reference_volume_L2_norm": 3.4171878920788874,
+          "relative_L2_difference": 0.00045916618610310797,
+          "maximum_absolute_difference": 0.0012816696984762066
+        },
+        "damage_increment": {
+          "absolute_reference_volume_L2_difference": 0.001569057111791815,
+          "fine_reference_volume_L2_norm": 1.8008904616092019,
+          "relative_L2_difference": 0.000871267378688746,
+          "maximum_absolute_difference": 0.0012816696934022653
+        },
+        "fluid_volume_increment": {
+          "absolute_reference_volume_L2_difference": 9.167163063827842e-06,
+          "fine_reference_volume_L2_norm": 0.013489844563846339,
+          "relative_L2_difference": 0.0006795603181667813,
+          "maximum_absolute_difference": 1.8268673597450274e-05
+        }
+      }
+    },
+    {
+      "saved_state": 14,
+      "comparison_time": 0.11001999999999999,
+      "metrics": {
+        "displacement_increment": {
+          "absolute_reference_volume_L2_difference": 0.0004137576496415609,
+          "fine_reference_volume_L2_norm": 0.046807340084962325,
+          "relative_L2_difference": 0.008839589023655881,
+          "maximum_absolute_difference": 4.205098082274529e-06
+        },
+        "relative_volume_flux": {
+          "absolute_reference_volume_L2_difference": 0.00033110750697250567,
+          "fine_reference_volume_L2_norm": 0.6701450151116582,
+          "relative_L2_difference": 0.0004940833692799121,
+          "maximum_absolute_difference": 0.0003617201848389734
+        },
+        "EG_pressure": {
+          "absolute_reference_volume_L2_difference": 6.500442095097372e-06,
+          "fine_reference_volume_L2_norm": 0.02839561511541847,
+          "relative_L2_difference": 0.00022892415144645738,
+          "maximum_absolute_difference": 4.585557902389201e-08
+        },
+        "damage": {
+          "absolute_reference_volume_L2_difference": 0.0014183615976051608,
+          "fine_reference_volume_L2_norm": 3.662248168875628,
+          "relative_L2_difference": 0.0003872925952040606,
+          "maximum_absolute_difference": 0.0011986466561924036
+        },
+        "damage_increment": {
+          "absolute_reference_volume_L2_difference": 0.0014183615876031403,
+          "fine_reference_volume_L2_norm": 2.1798799608541506,
+          "relative_L2_difference": 0.0006506604093224373,
+          "maximum_absolute_difference": 0.001198646653560398
+        },
+        "fluid_volume_increment": {
+          "absolute_reference_volume_L2_difference": 8.85495633060743e-06,
+          "fine_reference_volume_L2_norm": 0.015539450187776941,
+          "relative_L2_difference": 0.0005698371707882293,
+          "maximum_absolute_difference": 2.6795177354813375e-05
+        }
+      }
+    },
+    {
+      "saved_state": 15,
+      "comparison_time": 0.13002,
+      "metrics": {
+        "displacement_increment": {
+          "absolute_reference_volume_L2_difference": 0.00039111375436610193,
+          "fine_reference_volume_L2_norm": 0.0540570939343563,
+          "relative_L2_difference": 0.007235197564283553,
+          "maximum_absolute_difference": 3.972161866019393e-06
+        },
+        "relative_volume_flux": {
+          "absolute_reference_volume_L2_difference": 0.00027324896171398907,
+          "fine_reference_volume_L2_norm": 0.7129172359351617,
+          "relative_L2_difference": 0.00038328286642636385,
+          "maximum_absolute_difference": 0.0002915010589180922
+        },
+        "EG_pressure": {
+          "absolute_reference_volume_L2_difference": 6.044746408492118e-06,
+          "fine_reference_volume_L2_norm": 0.026824021558781438,
+          "relative_L2_difference": 0.0002253482534393966,
+          "maximum_absolute_difference": 4.264063730669639e-08
+        },
+        "damage": {
+          "absolute_reference_volume_L2_difference": 0.0012897032531220289,
+          "fine_reference_volume_L2_norm": 3.8798875872666447,
+          "relative_L2_difference": 0.00033240737627417095,
+          "maximum_absolute_difference": 0.0010576730562947834
+        },
+        "damage_increment": {
+          "absolute_reference_volume_L2_difference": 0.0012897032485880548,
+          "fine_reference_volume_L2_norm": 2.4995881788800247,
+          "relative_L2_difference": 0.0005159662937620085,
+          "maximum_absolute_difference": 0.00105767305511828
+        },
+        "fluid_volume_increment": {
+          "absolute_reference_volume_L2_difference": 7.743561198177283e-06,
+          "fine_reference_volume_L2_norm": 0.01746507385208584,
+          "relative_L2_difference": 0.0004433740884097364,
+          "maximum_absolute_difference": 1.603292090569049e-05
+        }
+      }
+    },
+    {
+      "saved_state": 16,
+      "comparison_time": 0.15002,
+      "metrics": {
+        "displacement_increment": {
+          "absolute_reference_volume_L2_difference": 0.0003729407878430202,
+          "fine_reference_volume_L2_norm": 0.06117477913009649,
+          "relative_L2_difference": 0.006096316049624158,
+          "maximum_absolute_difference": 3.7851745252662737e-06
+        },
+        "relative_volume_flux": {
+          "absolute_reference_volume_L2_difference": 0.00016111995540754473,
+          "fine_reference_volume_L2_norm": 0.7509323698288611,
+          "relative_L2_difference": 0.00021455987500480805,
+          "maximum_absolute_difference": 0.0001960699165306362
+        },
+        "EG_pressure": {
+          "absolute_reference_volume_L2_difference": 3.615849682733756e-06,
+          "fine_reference_volume_L2_norm": 0.02557782256469035,
+          "relative_L2_difference": 0.0001413665949706509,
+          "maximum_absolute_difference": 2.5510191937376872e-08
+        },
+        "damage": {
+          "absolute_reference_volume_L2_difference": 0.0009777301613146281,
+          "fine_reference_volume_L2_norm": 4.075264529244806,
+          "relative_L2_difference": 0.00023991820759076293,
+          "maximum_absolute_difference": 0.0008056717555222637
+        },
+        "damage_increment": {
+          "absolute_reference_volume_L2_difference": 0.000977730160709119,
+          "fine_reference_volume_L2_norm": 2.7750767710282607,
+          "relative_L2_difference": 0.0003523254458819302,
+          "maximum_absolute_difference": 0.0008056717548762249
+        },
+        "fluid_volume_increment": {
+          "absolute_reference_volume_L2_difference": 6.075327941129572e-06,
+          "fine_reference_volume_L2_norm": 0.01929917020683028,
+          "relative_L2_difference": 0.00031479736569085327,
+          "maximum_absolute_difference": 1.1817485875731696e-05
+        }
+      }
+    },
+    {
+      "saved_state": 17,
+      "comparison_time": 0.17002,
+      "metrics": {
+        "displacement_increment": {
+          "absolute_reference_volume_L2_difference": 0.00035799028939463784,
+          "fine_reference_volume_L2_norm": 0.06816921709241146,
+          "relative_L2_difference": 0.005251494804602781,
+          "maximum_absolute_difference": 3.630318922477051e-06
+        },
+        "relative_volume_flux": {
+          "absolute_reference_volume_L2_difference": 0.00021738803399277675,
+          "fine_reference_volume_L2_norm": 0.7882005022310444,
+          "relative_L2_difference": 0.00027580296304994487,
+          "maximum_absolute_difference": 0.00021121867703237374
+        },
+        "EG_pressure": {
+          "absolute_reference_volume_L2_difference": 3.778847544706803e-06,
+          "fine_reference_volume_L2_norm": 0.024533210511745954,
+          "relative_L2_difference": 0.00015402988299870394,
+          "maximum_absolute_difference": 2.6659071109783484e-08
+        },
+        "damage": {
+          "absolute_reference_volume_L2_difference": 0.0009255762999369789,
+          "fine_reference_volume_L2_norm": 4.254027256452852,
+          "relative_L2_difference": 0.00021757648556035698,
+          "maximum_absolute_difference": 0.0007753566220195518
+        },
+        "damage_increment": {
+          "absolute_reference_volume_L2_difference": 0.0009255763023273079,
+          "fine_reference_volume_L2_norm": 3.019079096601501,
+          "relative_L2_difference": 0.0003065757049456588,
+          "maximum_absolute_difference": 0.0007753566217135743
+        },
+        "fluid_volume_increment": {
+          "absolute_reference_volume_L2_difference": 5.971674852792732e-06,
+          "fine_reference_volume_L2_norm": 0.021052322706657894,
+          "relative_L2_difference": 0.0002836587171877316,
+          "maximum_absolute_difference": 1.3865340278240539e-05
+        }
+      }
+    },
+    {
+      "saved_state": 18,
+      "comparison_time": 0.18001999999999999,
+      "metrics": {
+        "displacement_increment": {
+          "absolute_reference_volume_L2_difference": 0.00035129916102601724,
+          "fine_reference_volume_L2_norm": 0.07162393174223476,
+          "relative_L2_difference": 0.0049047734811640525,
+          "maximum_absolute_difference": 3.5609464027348295e-06
+        },
+        "relative_volume_flux": {
+          "absolute_reference_volume_L2_difference": 0.0001817966154795164,
+          "fine_reference_volume_L2_norm": 0.8117670153491765,
+          "relative_L2_difference": 0.0002239517152607115,
+          "maximum_absolute_difference": 0.00023687389740456588
+        },
+        "EG_pressure": {
+          "absolute_reference_volume_L2_difference": 3.5911631307046394e-06,
+          "fine_reference_volume_L2_norm": 0.02406717057632869,
+          "relative_L2_difference": 0.00014921418034227648,
+          "maximum_absolute_difference": 2.5335108003318122e-08
+        },
+        "damage": {
+          "absolute_reference_volume_L2_difference": 0.0008718421398166372,
+          "fine_reference_volume_L2_norm": 4.3382806954727275,
+          "relative_L2_difference": 0.0002009648985429781,
+          "maximum_absolute_difference": 0.0007319619361094709
+        },
+        "damage_increment": {
+          "absolute_reference_volume_L2_difference": 0.0008718421437062014,
+          "fine_reference_volume_L2_norm": 3.131731221619154,
+          "relative_L2_difference": 0.00027838983680580524,
+          "maximum_absolute_difference": 0.0007319619359045237
+        },
+        "fluid_volume_increment": {
+          "absolute_reference_volume_L2_difference": 5.660596017460295e-06,
+          "fine_reference_volume_L2_norm": 0.02190224210464112,
+          "relative_L2_difference": 0.00025844824426722986,
+          "maximum_absolute_difference": 1.3274027452409888e-05
+        }
+      }
+    },
+    {
+      "saved_state": 19,
+      "comparison_time": 0.19002,
+      "metrics": {
+        "displacement_increment": {
+          "absolute_reference_volume_L2_difference": 0.0003450912446102043,
+          "fine_reference_volume_L2_norm": 0.0750531101369457,
+          "relative_L2_difference": 0.004597960617228698,
+          "maximum_absolute_difference": 3.4964965043631784e-06
+        },
+        "relative_volume_flux": {
+          "absolute_reference_volume_L2_difference": 0.00016543021332169366,
+          "fine_reference_volume_L2_norm": 0.8290273316011441,
+          "relative_L2_difference": 0.00019954735750652466,
+          "maximum_absolute_difference": 0.0002174538994378361
+        },
+        "EG_pressure": {
+          "absolute_reference_volume_L2_difference": 3.3757601498253465e-06,
+          "fine_reference_volume_L2_norm": 0.02363473864698669,
+          "relative_L2_difference": 0.00014283044125202286,
+          "maximum_absolute_difference": 2.3815798155655448e-08
+        },
+        "damage": {
+          "absolute_reference_volume_L2_difference": 0.0008157936086714186,
+          "fine_reference_volume_L2_norm": 4.419448654487762,
+          "relative_L2_difference": 0.0001845917154944237,
+          "maximum_absolute_difference": 0.0006843738255133403
+        },
+        "damage_increment": {
+          "absolute_reference_volume_L2_difference": 0.0008157936141366516,
+          "fine_reference_volume_L2_norm": 3.2389612164722124,
+          "relative_L2_difference": 0.00025186890475496077,
+          "maximum_absolute_difference": 0.0006843738253869969
+        },
+        "fluid_volume_increment": {
+          "absolute_reference_volume_L2_difference": 5.315722723578269e-06,
+          "fine_reference_volume_L2_norm": 0.022736667660895084,
+          "relative_L2_difference": 0.00023379515427939375,
+          "maximum_absolute_difference": 1.2346344541299889e-05
+        }
+      }
+    },
+    {
+      "saved_state": 20,
+      "comparison_time": 0.20002,
+      "metrics": {
+        "displacement_increment": {
+          "absolute_reference_volume_L2_difference": 0.0003393122526386216,
+          "fine_reference_volume_L2_norm": 0.07845802896431936,
+          "relative_L2_difference": 0.004324761367545084,
+          "maximum_absolute_difference": 3.436477486293918e-06
+        },
+        "relative_volume_flux": {
+          "absolute_reference_volume_L2_difference": 0.00014766019319979222,
+          "fine_reference_volume_L2_norm": 0.8459103895876967,
+          "relative_L2_difference": 0.00017455772504669547,
+          "maximum_absolute_difference": 0.00019156532900455048
+        },
+        "EG_pressure": {
+          "absolute_reference_volume_L2_difference": 3.134622003907431e-06,
+          "fine_reference_volume_L2_norm": 0.023231900243877075,
+          "relative_L2_difference": 0.00013492749069175182,
+          "maximum_absolute_difference": 2.211501782227324e-08
+        },
+        "damage": {
+          "absolute_reference_volume_L2_difference": 0.0007563147429433502,
+          "fine_reference_volume_L2_norm": 4.497796357121928,
+          "relative_L2_difference": 0.00016815228678501235,
+          "maximum_absolute_difference": 0.0006319393565344944
+        },
+        "damage_increment": {
+          "absolute_reference_volume_L2_difference": 0.0007563147501065374,
+          "fine_reference_volume_L2_norm": 3.341337218890478,
+          "relative_L2_difference": 0.0002263509189765883,
+          "maximum_absolute_difference": 0.0006319393564685472
+        },
+        "fluid_volume_increment": {
+          "absolute_reference_volume_L2_difference": 4.943222827255862e-06,
+          "fine_reference_volume_L2_norm": 0.02355669461410166,
+          "relative_L2_difference": 0.00020984365201630274,
+          "maximum_absolute_difference": 1.1328399439830073e-05
+        }
+      }
+    },
+    {
+      "saved_state": 21,
+      "comparison_time": 0.21001999999999998,
+      "metrics": {
+        "displacement_increment": {
+          "absolute_reference_volume_L2_difference": 0.00033387319262831574,
+          "fine_reference_volume_L2_norm": 0.08183912721670983,
+          "relative_L2_difference": 0.004079627972378301,
+          "maximum_absolute_difference": 3.379885224583539e-06
+        },
+        "relative_volume_flux": {
+          "absolute_reference_volume_L2_difference": 0.00012472683492825365,
+          "fine_reference_volume_L2_norm": 0.8627448098979139,
+          "relative_L2_difference": 0.00014456978876872318,
+          "maximum_absolute_difference": 0.00015859497469275508
+        },
+        "EG_pressure": {
+          "absolute_reference_volume_L2_difference": 2.826041449033408e-06,
+          "fine_reference_volume_L2_norm": 0.022853413166106954,
+          "relative_L2_difference": 0.00012365949140693807,
+          "maximum_absolute_difference": 1.9938640906077068e-08
+        },
+        "damage": {
+          "absolute_reference_volume_L2_difference": 0.0006850181988587528,
+          "fine_reference_volume_L2_norm": 4.5736377895321985,
+          "relative_L2_difference": 0.0001497753495973318,
+          "maximum_absolute_difference": 0.0005693062704996699
+        },
+        "damage_increment": {
+          "absolute_reference_volume_L2_difference": 0.0006850182079993202,
+          "fine_reference_volume_L2_norm": 3.439450695243257,
+          "relative_L2_difference": 0.00019916500298919733,
+          "maximum_absolute_difference": 0.0005693062704695828
+        },
+        "fluid_volume_increment": {
+          "absolute_reference_volume_L2_difference": 4.50516412192044e-06,
+          "fine_reference_volume_L2_norm": 0.024362702229313724,
+          "relative_L2_difference": 0.0001849205428657142,
+          "maximum_absolute_difference": 1.0119040764377174e-05
+        }
+      }
+    },
+    {
+      "saved_state": 22,
+      "comparison_time": 0.22002,
+      "metrics": {
+        "displacement_increment": {
+          "absolute_reference_volume_L2_difference": 0.0003286913421455612,
+          "fine_reference_volume_L2_norm": 0.08519615424732371,
+          "relative_L2_difference": 0.0038580537472545184,
+          "maximum_absolute_difference": 3.3259327991832046e-06
+        },
+        "relative_volume_flux": {
+          "absolute_reference_volume_L2_difference": 0.00010111766076792123,
+          "fine_reference_volume_L2_norm": 0.8798313034566378,
+          "relative_L2_difference": 0.0001149284645484369,
+          "maximum_absolute_difference": 0.00012671608279615776
+        },
+        "EG_pressure": {
+          "absolute_reference_volume_L2_difference": 2.436035859232037e-06,
+          "fine_reference_volume_L2_norm": 0.022493456213799255,
+          "relative_L2_difference": 0.00010829975776410834,
+          "maximum_absolute_difference": 1.7188059556720462e-08
+        },
+        "damage": {
+          "absolute_reference_volume_L2_difference": 0.0005967043653418574,
+          "fine_reference_volume_L2_norm": 4.647324494757793,
+          "relative_L2_difference": 0.00012839739639763548,
+          "maximum_absolute_difference": 0.0004907120919399599
+        },
+        "damage_increment": {
+          "absolute_reference_volume_L2_difference": 0.0005967043770016072,
+          "fine_reference_volume_L2_norm": 3.5339039699969326,
+          "relative_L2_difference": 0.0001688513276160487,
+          "maximum_absolute_difference": 0.0004907120919435126
+        },
+        "fluid_volume_increment": {
+          "absolute_reference_volume_L2_difference": 3.89571622820045e-06,
+          "fine_reference_volume_L2_norm": 0.02515447208888544,
+          "relative_L2_difference": 0.0001548717148360184,
+          "maximum_absolute_difference": 7.20702047147582e-06
+        }
+      }
+    },
+    {
+      "saved_state": 23,
+      "comparison_time": 0.23002,
+      "metrics": {
+        "displacement_increment": {
+          "absolute_reference_volume_L2_difference": 0.0003237084750253155,
+          "fine_reference_volume_L2_norm": 0.08852855651915495,
+          "relative_L2_difference": 0.0036565430156457438,
+          "maximum_absolute_difference": 3.2739511613704444e-06
+        },
+        "relative_volume_flux": {
+          "absolute_reference_volume_L2_difference": 9.539847675291271e-05,
+          "fine_reference_volume_L2_norm": 0.8973174324427802,
+          "relative_L2_difference": 0.0001063151938252309,
+          "maximum_absolute_difference": 0.00010319304681294383
+        },
+        "EG_pressure": {
+          "absolute_reference_volume_L2_difference": 2.1193208426975153e-06,
+          "fine_reference_volume_L2_norm": 0.022146730783979263,
+          "relative_L2_difference": 9.569452319484609e-05,
+          "maximum_absolute_difference": 1.49543795904697e-08
+        },
+        "damage": {
+          "absolute_reference_volume_L2_difference": 0.0005177870610952826,
+          "fine_reference_volume_L2_norm": 4.71920428278999,
+          "relative_L2_difference": 0.0001097191454465216,
+          "maximum_absolute_difference": 0.0004207006202485708
+        },
+        "damage_increment": {
+          "absolute_reference_volume_L2_difference": 0.0005177870754731676,
+          "fine_reference_volume_L2_norm": 3.625259102890537,
+          "relative_L2_difference": 0.0001428276050835426,
+          "maximum_absolute_difference": 0.00042070062027310673
+        },
+        "fluid_volume_increment": {
+          "absolute_reference_volume_L2_difference": 3.5048898679112324e-06,
+          "fine_reference_volume_L2_norm": 0.0259316254186531,
+          "relative_L2_difference": 0.00013515889618666556,
+          "maximum_absolute_difference": 6.0281482537388655e-06
+        }
+      }
+    },
+    {
+      "saved_state": 24,
+      "comparison_time": 0.24002,
+      "metrics": {
+        "displacement_increment": {
+          "absolute_reference_volume_L2_difference": 0.00031928882709230766,
+          "fine_reference_volume_L2_norm": 0.09184367076555042,
+          "relative_L2_difference": 0.0034764379998199015,
+          "maximum_absolute_difference": 3.2272829930124074e-06
+        },
+        "relative_volume_flux": {
+          "absolute_reference_volume_L2_difference": 0.0003748370699895341,
+          "fine_reference_volume_L2_norm": 0.9115043404598916,
+          "relative_L2_difference": 0.0004112290565730201,
+          "maximum_absolute_difference": 0.00019891343706174291
+        },
+        "EG_pressure": {
+          "absolute_reference_volume_L2_difference": 2.987783470589414e-06,
+          "fine_reference_volume_L2_norm": 0.02182662780287886,
+          "relative_L2_difference": 0.0001368870856997587,
+          "maximum_absolute_difference": 2.1078909961469786e-08
+        },
+        "damage": {
+          "absolute_reference_volume_L2_difference": 0.0006423015862950436,
+          "fine_reference_volume_L2_norm": 4.788725760314586,
+          "relative_L2_difference": 0.000134127870010424,
+          "maximum_absolute_difference": 0.000528928120012484
+        },
+        "damage_increment": {
+          "absolute_reference_volume_L2_difference": 0.0006423016009811851,
+          "fine_reference_volume_L2_norm": 3.712916533709754,
+          "relative_L2_difference": 0.00017299112305641588,
+          "maximum_absolute_difference": 0.0005289281200466789
+        },
+        "fluid_volume_increment": {
+          "absolute_reference_volume_L2_difference": 4.024900381918448e-06,
+          "fine_reference_volume_L2_norm": 0.02669950091332072,
+          "relative_L2_difference": 0.00015074815049858755,
+          "maximum_absolute_difference": 8.150487301912535e-06
+        }
+      }
+    },
+    {
+      "saved_state": 25,
+      "comparison_time": 0.25252,
+      "metrics": {
+        "displacement_increment": {
+          "absolute_reference_volume_L2_difference": 0.00031414444238139343,
+          "fine_reference_volume_L2_norm": 0.0959715617041449,
+          "relative_L2_difference": 0.0032733076007434177,
+          "maximum_absolute_difference": 3.173593910553175e-06
+        },
+        "relative_volume_flux": {
+          "absolute_reference_volume_L2_difference": 0.00013832870224241814,
+          "fine_reference_volume_L2_norm": 0.9254080624312956,
+          "relative_L2_difference": 0.0001494786006931812,
+          "maximum_absolute_difference": 7.099636583339508e-05
+        },
+        "EG_pressure": {
+          "absolute_reference_volume_L2_difference": 2.0802648593365778e-06,
+          "fine_reference_volume_L2_norm": 0.021473029787451872,
+          "relative_L2_difference": 9.687803164843629e-05,
+          "maximum_absolute_difference": 1.4678553372348552e-08
+        },
+        "damage": {
+          "absolute_reference_volume_L2_difference": 0.00045706026790920455,
+          "fine_reference_volume_L2_norm": 4.871822435363614,
+          "relative_L2_difference": 9.381710314224359e-05,
+          "maximum_absolute_difference": 0.00037297377115741437
+        },
+        "damage_increment": {
+          "absolute_reference_volume_L2_difference": 0.0004570602876115552,
+          "fine_reference_volume_L2_norm": 3.8168301742957573,
+          "relative_L2_difference": 0.00011974865706355072,
+          "maximum_absolute_difference": 0.00037297377119160924
+        },
+        "fluid_volume_increment": {
+          "absolute_reference_volume_L2_difference": 3.093181356675166e-06,
+          "fine_reference_volume_L2_norm": 0.027652216431137328,
+          "relative_L2_difference": 0.00011186016008438802,
+          "maximum_absolute_difference": 5.408526267792297e-06
+        }
+      }
+    },
+    {
+      "saved_state": 26,
+      "comparison_time": 0.26502,
+      "metrics": {
+        "displacement_increment": {
+          "absolute_reference_volume_L2_difference": 0.0003094996270350375,
+          "fine_reference_volume_L2_norm": 0.10007105263294264,
+          "relative_L2_difference": 0.0030927987554030443,
+          "maximum_absolute_difference": 3.1245352603183877e-06
+        },
+        "relative_volume_flux": {
+          "absolute_reference_volume_L2_difference": 0.0001787982079019639,
+          "fine_reference_volume_L2_norm": 0.9439133713923906,
+          "relative_L2_difference": 0.00018942226407727875,
+          "maximum_absolute_difference": 0.00011343945926664545
+        },
+        "EG_pressure": {
+          "absolute_reference_volume_L2_difference": 2.2927800259089017e-06,
+          "fine_reference_volume_L2_norm": 0.021142157111284494,
+          "relative_L2_difference": 0.00010844588912288164,
+          "maximum_absolute_difference": 1.6177153254449093e-08
+        },
+        "damage": {
+          "absolute_reference_volume_L2_difference": 0.00047305303332522835,
+          "fine_reference_volume_L2_norm": 4.952203566138104,
+          "relative_L2_difference": 9.552374554225586e-05,
+          "maximum_absolute_difference": 0.00039260727856837985
+        },
+        "damage_increment": {
+          "absolute_reference_volume_L2_difference": 0.00047305305572501344,
+          "fine_reference_volume_L2_norm": 3.916528469688539,
+          "relative_L2_difference": 0.0001207837653641856,
+          "maximum_absolute_difference": 0.00039260727859480316
+        },
+        "fluid_volume_increment": {
+          "absolute_reference_volume_L2_difference": 3.181997322014386e-06,
+          "fine_reference_volume_L2_norm": 0.02858933837407005,
+          "relative_L2_difference": 0.0001113001385474661,
+          "maximum_absolute_difference": 6.9831271360017155e-06
+        }
+      }
+    },
+    {
+      "saved_state": 27,
+      "comparison_time": 0.280645,
+      "metrics": {
+        "displacement_increment": {
+          "absolute_reference_volume_L2_difference": 0.0003036986633681083,
+          "fine_reference_volume_L2_norm": 0.10514339549560049,
+          "relative_L2_difference": 0.0028884235851106403,
+          "maximum_absolute_difference": 3.0632645153958144e-06
+        },
+        "relative_volume_flux": {
+          "absolute_reference_volume_L2_difference": 0.00014077624998788815,
+          "fine_reference_volume_L2_norm": 0.9697292258669467,
+          "relative_L2_difference": 0.0001451706788171027,
+          "maximum_absolute_difference": 0.00011321460589386323
+        },
+        "EG_pressure": {
+          "absolute_reference_volume_L2_difference": 2.346328944756203e-06,
+          "fine_reference_volume_L2_norm": 0.020731032790136338,
+          "relative_L2_difference": 0.00011317954915746251,
+          "maximum_absolute_difference": 1.6554783773562115e-08
+        },
+        "damage": {
+          "absolute_reference_volume_L2_difference": 0.0004507214858629092,
+          "fine_reference_volume_L2_norm": 5.050587773044915,
+          "relative_L2_difference": 8.924139251047541e-05,
+          "maximum_absolute_difference": 0.00038334829766917267
+        },
+        "damage_increment": {
+          "absolute_reference_volume_L2_difference": 0.0004507215127141538,
+          "fine_reference_volume_L2_norm": 4.0375374655245775,
+          "relative_L2_difference": 0.00011163277531484002,
+          "maximum_absolute_difference": 0.00038334829767805445
+        },
+        "fluid_volume_increment": {
+          "absolute_reference_volume_L2_difference": 3.1127259363624453e-06,
+          "fine_reference_volume_L2_norm": 0.029730169653932943,
+          "relative_L2_difference": 0.00010469923221412459,
+          "maximum_absolute_difference": 8.617286417398305e-06
+        }
+      }
+    },
+    {
+      "saved_state": 28,
+      "comparison_time": 0.30017625,
+      "metrics": {
+        "displacement_increment": {
+          "absolute_reference_volume_L2_difference": 0.00029730998339886543,
+          "fine_reference_volume_L2_norm": 0.11143886434372831,
+          "relative_L2_difference": 0.002667920075727134,
+          "maximum_absolute_difference": 2.9957017740402678e-06
+        },
+        "relative_volume_flux": {
+          "absolute_reference_volume_L2_difference": 8.230943317307242e-05,
+          "fine_reference_volume_L2_norm": 0.9924365816820765,
+          "relative_L2_difference": 8.293671826724335e-05,
+          "maximum_absolute_difference": 7.079982872558455e-05
+        },
+        "EG_pressure": {
+          "absolute_reference_volume_L2_difference": 2.078897133000536e-06,
+          "fine_reference_volume_L2_norm": 0.0202799944098574,
+          "relative_L2_difference": 0.0001025097488187697,
+          "maximum_absolute_difference": 1.4668548801771621e-08
+        },
+        "damage": {
+          "absolute_reference_volume_L2_difference": 0.0003662496530808159,
+          "fine_reference_volume_L2_norm": 5.167243143220252,
+          "relative_L2_difference": 7.087912121212227e-05,
+          "maximum_absolute_difference": 0.0003028268681025681
+        },
+        "damage_increment": {
+          "absolute_reference_volume_L2_difference": 0.00036624968620008696,
+          "fine_reference_volume_L2_norm": 4.1796459272064865,
+          "relative_L2_difference": 8.762696471872536e-05,
+          "maximum_absolute_difference": 0.0003028268680731472
+        },
+        "fluid_volume_increment": {
+          "absolute_reference_volume_L2_difference": 2.4964905768419036e-06,
+          "fine_reference_volume_L2_norm": 0.031136910701892808,
+          "relative_L2_difference": 8.017785067836361e-05,
+          "maximum_absolute_difference": 5.394069393390268e-06
+        }
+      }
+    },
+    {
+      "saved_state": 29,
+      "comparison_time": 0.309941875,
+      "metrics": {
+        "displacement_increment": {
+          "absolute_reference_volume_L2_difference": 0.000293764027359651,
+          "fine_reference_volume_L2_norm": 0.11454152468661007,
+          "relative_L2_difference": 0.0025646945783496466,
+          "maximum_absolute_difference": 2.9583841045353903e-06
+        },
+        "relative_volume_flux": {
+          "absolute_reference_volume_L2_difference": 9.752940171215382e-05,
+          "fine_reference_volume_L2_norm": 1.0220583708656021,
+          "relative_L2_difference": 9.542449285900782e-05,
+          "maximum_absolute_difference": 5.272290486413311e-05
+        },
+        "EG_pressure": {
+          "absolute_reference_volume_L2_difference": 1.714007272247435e-06,
+          "fine_reference_volume_L2_norm": 0.02003308356236314,
+          "relative_L2_difference": 8.555883406125261e-05,
+          "maximum_absolute_difference": 1.2095333149061884e-08
+        },
+        "damage": {
+          "absolute_reference_volume_L2_difference": 0.0002661354830998466,
+          "fine_reference_volume_L2_norm": 5.225792813398274,
+          "relative_L2_difference": 5.09272932553906e-05,
+          "maximum_absolute_difference": 0.00021064547345472917
+        },
+        "damage_increment": {
+          "absolute_reference_volume_L2_difference": 0.0002661355204552318,
+          "fine_reference_volume_L2_norm": 4.250468536845796,
+          "relative_L2_difference": 6.261321973053038e-05,
+          "maximum_absolute_difference": 0.00021064547339699757
+        },
+        "fluid_volume_increment": {
+          "absolute_reference_volume_L2_difference": 1.9785845706949246e-06,
+          "fine_reference_volume_L2_norm": 0.03181341560859984,
+          "relative_L2_difference": 6.219340277816857e-05,
+          "maximum_absolute_difference": 2.9443585223914125e-06
+        }
+      }
+    },
+    {
+      "saved_state": 30,
+      "comparison_time": 0.31002,
+      "metrics": {
+        "displacement_increment": {
+          "absolute_reference_volume_L2_difference": 0.00029376577218058697,
+          "fine_reference_volume_L2_norm": 0.11456749889889961,
+          "relative_L2_difference": 0.002564128352315881,
+          "maximum_absolute_difference": 2.9583872919104504e-06
+        },
+        "relative_volume_flux": {
+          "absolute_reference_volume_L2_difference": 0.000573844772084838,
+          "fine_reference_volume_L2_norm": 0.9430700973173521,
+          "relative_L2_difference": 0.0006084858100338365,
+          "maximum_absolute_difference": 0.0002965298809605721
+        },
+        "EG_pressure": {
+          "absolute_reference_volume_L2_difference": 1.7214923538886613e-06,
+          "fine_reference_volume_L2_norm": 0.020033054338862846,
+          "relative_L2_difference": 8.593259543798451e-05,
+          "maximum_absolute_difference": 1.21466083119969e-08
+        },
+        "damage": {
+          "absolute_reference_volume_L2_difference": 0.00026805688416263126,
+          "fine_reference_volume_L2_norm": 5.226142833748099,
+          "relative_L2_difference": 5.129153425192275e-05,
+          "maximum_absolute_difference": 0.00021249565994818642
+        },
+        "damage_increment": {
+          "absolute_reference_volume_L2_difference": 0.00026805692147465366,
+          "fine_reference_volume_L2_norm": 4.25088993618487,
+          "relative_L2_difference": 6.305901246533614e-05,
+          "maximum_absolute_difference": 0.00021249565989045482
+        },
+        "fluid_volume_increment": {
+          "absolute_reference_volume_L2_difference": 1.983522781891854e-06,
+          "fine_reference_volume_L2_norm": 0.031819610994598,
+          "relative_L2_difference": 6.233648746455748e-05,
+          "maximum_absolute_difference": 2.9785278851028694e-06
+        }
+      }
+    },
+    {
+      "saved_state": 31,
+      "comparison_time": 0.32002,
+      "metrics": {
+        "displacement_increment": {
+          "absolute_reference_volume_L2_difference": 0.00029103313838386833,
+          "fine_reference_volume_L2_norm": 0.11775751642569672,
+          "relative_L2_difference": 0.0024714612469557817,
+          "maximum_absolute_difference": 2.9289175126952108e-06
+        },
+        "relative_volume_flux": {
+          "absolute_reference_volume_L2_difference": 0.00027035647153313743,
+          "fine_reference_volume_L2_norm": 1.0204483454887305,
+          "relative_L2_difference": 0.0002649389091847209,
+          "maximum_absolute_difference": 0.00013356403132991357
+        },
+        "EG_pressure": {
+          "absolute_reference_volume_L2_difference": 2.085804427746604e-06,
+          "fine_reference_volume_L2_norm": 0.0198336479689378,
+          "relative_L2_difference": 0.00010516494146781562,
+          "maximum_absolute_difference": 1.4717046905254015e-08
+        },
+        "damage": {
+          "absolute_reference_volume_L2_difference": 0.0003331484665755255,
+          "fine_reference_volume_L2_norm": 5.282299107373076,
+          "relative_L2_difference": 6.306883798202836e-05,
+          "maximum_absolute_difference": 0.0002737236004224375
+        },
+        "damage_increment": {
+          "absolute_reference_volume_L2_difference": 0.0003331485043919601,
+          "fine_reference_volume_L2_norm": 4.318488947213326,
+          "relative_L2_difference": 7.714469307764171e-05,
+          "maximum_absolute_difference": 0.00027372360035760046
+        },
+        "fluid_volume_increment": {
+          "absolute_reference_volume_L2_difference": 2.1873173438883713e-06,
+          "fine_reference_volume_L2_norm": 0.03252287471156853,
+          "relative_L2_difference": 6.725473572944439e-05,
+          "maximum_absolute_difference": 3.9007658332048355e-06
+        }
+      }
+    },
+    {
+      "saved_state": 32,
+      "comparison_time": 0.33252000000000004,
+      "metrics": {
+        "displacement_increment": {
+          "absolute_reference_volume_L2_difference": 0.00028747816249399263,
+          "fine_reference_volume_L2_norm": 0.12171401394406096,
+          "relative_L2_difference": 0.0023619150595601576,
+          "maximum_absolute_difference": 2.891007916001713e-06
+        },
+        "relative_volume_flux": {
+          "absolute_reference_volume_L2_difference": 9.389514468709653e-05,
+          "fine_reference_volume_L2_norm": 1.04069786259077,
+          "relative_L2_difference": 9.022325120698225e-05,
+          "maximum_absolute_difference": 5.65085161347012e-05
+        },
+        "EG_pressure": {
+          "absolute_reference_volume_L2_difference": 2.025862968311805e-06,
+          "fine_reference_volume_L2_norm": 0.019580375968032027,
+          "relative_L2_difference": 0.00010346394633174244,
+          "maximum_absolute_difference": 1.4294334432508578e-08
+        },
+        "damage": {
+          "absolute_reference_volume_L2_difference": 0.0003011529997433145,
+          "fine_reference_volume_L2_norm": 5.351784558903677,
+          "relative_L2_difference": 5.627151026516774e-05,
+          "maximum_absolute_difference": 0.00024602521241878783
+        },
+        "damage_increment": {
+          "absolute_reference_volume_L2_difference": 0.0003011530399341845,
+          "fine_reference_volume_L2_norm": 4.401741786976931,
+          "relative_L2_difference": 6.841678919585449e-05,
+          "maximum_absolute_difference": 0.00024602521231831265
+        },
+        "fluid_volume_increment": {
+          "absolute_reference_volume_L2_difference": 1.9840110052848246e-06,
+          "fine_reference_volume_L2_norm": 0.03338529457298347,
+          "relative_L2_difference": 5.942769206207198e-05,
+          "maximum_absolute_difference": 3.516418291000644e-06
+        }
+      }
+    },
+    {
+      "saved_state": 33,
+      "comparison_time": 0.34502000000000005,
+      "metrics": {
+        "displacement_increment": {
+          "absolute_reference_volume_L2_difference": 0.0002841101211521577,
+          "fine_reference_volume_L2_norm": 0.12564886986175478,
+          "relative_L2_difference": 0.0022611434664295033,
+          "maximum_absolute_difference": 2.8549894118421663e-06
+        },
+        "relative_volume_flux": {
+          "absolute_reference_volume_L2_difference": 8.831641723688777e-05,
+          "fine_reference_volume_L2_norm": 1.0568016404640055,
+          "relative_L2_difference": 8.35695307949286e-05,
+          "maximum_absolute_difference": 5.708133125703618e-05
+        },
+        "EG_pressure": {
+          "absolute_reference_volume_L2_difference": 1.96013681912753e-06,
+          "fine_reference_volume_L2_norm": 0.019340045447666127,
+          "relative_L2_difference": 0.00010135120025605063,
+          "maximum_absolute_difference": 1.3830737914021169e-08
+        },
+        "damage": {
+          "absolute_reference_volume_L2_difference": 0.00026793262988101694,
+          "fine_reference_volume_L2_norm": 5.419513512582833,
+          "relative_L2_difference": 4.9438502046159775e-05,
+          "maximum_absolute_difference": 0.00021780895640943765
+        },
+        "damage_increment": {
+          "absolute_reference_volume_L2_difference": 0.00026793267137881216,
+          "fine_reference_volume_L2_norm": 4.482485042633621,
+          "relative_L2_difference": 5.9773243821331775e-05,
+          "maximum_absolute_difference": 0.0002178089562647756
+        },
+        "fluid_volume_increment": {
+          "absolute_reference_volume_L2_difference": 1.7779621071089706e-06,
+          "fine_reference_volume_L2_norm": 0.034237130699529966,
+          "relative_L2_difference": 5.193081519338243e-05,
+          "maximum_absolute_difference": 3.110228029729609e-06
+        }
+      }
+    },
+    {
+      "saved_state": 34,
+      "comparison_time": 0.36064500000000005,
+      "metrics": {
+        "displacement_increment": {
+          "absolute_reference_volume_L2_difference": 0.00028017749929023166,
+          "fine_reference_volume_L2_norm": 0.13054147587967677,
+          "relative_L2_difference": 0.0021462718833398058,
+          "maximum_absolute_difference": 2.812946804686532e-06
+        },
+        "relative_volume_flux": {
+          "absolute_reference_volume_L2_difference": 6.504088102927937e-05,
+          "fine_reference_volume_L2_norm": 1.0741218346333783,
+          "relative_L2_difference": 6.055261045082402e-05,
+          "maximum_absolute_difference": 5.678284140919754e-05
+        },
+        "EG_pressure": {
+          "absolute_reference_volume_L2_difference": 1.6978099906252167e-06,
+          "fine_reference_volume_L2_norm": 0.019060774096997374,
+          "relative_L2_difference": 8.907350677287924e-05,
+          "maximum_absolute_difference": 1.1980621226944646e-08
+        },
+        "damage": {
+          "absolute_reference_volume_L2_difference": 0.00018251126044069795,
+          "fine_reference_volume_L2_norm": 5.501534951550477,
+          "relative_L2_difference": 3.317460709565455e-05,
+          "maximum_absolute_difference": 0.00014180439926980704
+        },
+        "damage_increment": {
+          "absolute_reference_volume_L2_difference": 0.0001825113004351124,
+          "fine_reference_volume_L2_norm": 4.5797570994925945,
+          "relative_L2_difference": 3.985174245492919e-05,
+          "maximum_absolute_difference": 0.00014180439901689823
+        },
+        "fluid_volume_increment": {
+          "absolute_reference_volume_L2_difference": 1.3476622256556015e-06,
+          "fine_reference_volume_L2_norm": 0.035290428506380735,
+          "relative_L2_difference": 3.818775466021716e-05,
+          "maximum_absolute_difference": 2.0291656658883057e-06
+        }
+      }
+    },
+    {
+      "saved_state": 35,
+      "comparison_time": 0.38017625000000005,
+      "metrics": {
+        "displacement_increment": {
+          "absolute_reference_volume_L2_difference": 0.0002755865490988718,
+          "fine_reference_volume_L2_norm": 0.1366096862928513,
+          "relative_L2_difference": 0.002017328028322199,
+          "maximum_absolute_difference": 2.763325564446645e-06
+        },
+        "relative_volume_flux": {
+          "absolute_reference_volume_L2_difference": 0.00013080719913290944,
+          "fine_reference_volume_L2_norm": 1.0981275313258656,
+          "relative_L2_difference": 0.0001191184041938867,
+          "maximum_absolute_difference": 6.0098195199032034e-05
+        },
+        "EG_pressure": {
+          "absolute_reference_volume_L2_difference": 1.799586102732399e-06,
+          "fine_reference_volume_L2_norm": 0.018728800204025575,
+          "relative_L2_difference": 9.608656631115085e-05,
+          "maximum_absolute_difference": 1.2698316935417587e-08
+        },
+        "damage": {
+          "absolute_reference_volume_L2_difference": 0.00018168977256362157,
+          "fine_reference_volume_L2_norm": 5.6011762575062285,
+          "relative_L2_difference": 3.243778881625732e-05,
+          "maximum_absolute_difference": 0.00014756987694086732
+        },
+        "damage_increment": {
+          "absolute_reference_volume_L2_difference": 0.00018168980795068998,
+          "fine_reference_volume_L2_norm": 4.697220908532621,
+          "relative_L2_difference": 3.8680277442486434e-05,
+          "maximum_absolute_difference": 0.0001475698765799338
+        },
+        "fluid_volume_increment": {
+          "absolute_reference_volume_L2_difference": 1.3221736657796312e-06,
+          "fine_reference_volume_L2_norm": 0.03658234144946983,
+          "relative_L2_difference": 3.614240131692809e-05,
+          "maximum_absolute_difference": 3.378964140264432e-06
+        }
+      }
+    },
+    {
+      "saved_state": 36,
+      "comparison_time": 0.40017625000000007,
+      "metrics": {
+        "displacement_increment": {
+          "absolute_reference_volume_L2_difference": 0.00027123703369794013,
+          "fine_reference_volume_L2_norm": 0.14277719632244495,
+          "relative_L2_difference": 0.0018997223694278479,
+          "maximum_absolute_difference": 2.716274773589521e-06
+        },
+        "relative_volume_flux": {
+          "absolute_reference_volume_L2_difference": 6.900793234822473e-05,
+          "fine_reference_volume_L2_norm": 1.1209742960537532,
+          "relative_L2_difference": 6.156067323859106e-05,
+          "maximum_absolute_difference": 5.963469428005297e-05
+        },
+        "EG_pressure": {
+          "absolute_reference_volume_L2_difference": 1.646145389094246e-06,
+          "fine_reference_volume_L2_norm": 0.018416221502820875,
+          "relative_L2_difference": 8.938562065199423e-05,
+          "maximum_absolute_difference": 1.1616096057373744e-08
+        },
+        "damage": {
+          "absolute_reference_volume_L2_difference": 0.00012051006476152527,
+          "fine_reference_volume_L2_norm": 5.699298135181563,
+          "relative_L2_difference": 2.1144720262591803e-05,
+          "maximum_absolute_difference": 8.509045120430603e-05
+        },
+        "damage_increment": {
+          "absolute_reference_volume_L2_difference": 0.00012051008071702124,
+          "fine_reference_volume_L2_norm": 4.812180898234907,
+          "relative_L2_difference": 2.5042716237293567e-05,
+          "maximum_absolute_difference": 8.509045061289022e-05
+        },
+        "fluid_volume_increment": {
+          "absolute_reference_volume_L2_difference": 9.27446912619504e-07,
+          "fine_reference_volume_L2_norm": 0.03788640891343438,
+          "relative_L2_difference": 2.447967329758284e-05,
+          "maximum_absolute_difference": 1.2174027503263334e-06
+        }
+      }
+    },
+    {
+      "saved_state": 37,
+      "comparison_time": 0.42017625000000003,
+      "metrics": {
+        "displacement_increment": {
+          "absolute_reference_volume_L2_difference": 0.000267053437602304,
+          "fine_reference_volume_L2_norm": 0.1488885914348393,
+          "relative_L2_difference": 0.0017936460747509943,
+          "maximum_absolute_difference": 2.6707400151830698e-06
+        },
+        "relative_volume_flux": {
+          "absolute_reference_volume_L2_difference": 0.00010576616128578485,
+          "fine_reference_volume_L2_norm": 1.1476333173807636,
+          "relative_L2_difference": 9.216023941094208e-05,
+          "maximum_absolute_difference": 6.158893015750788e-05
+        },
+        "EG_pressure": {
+          "absolute_reference_volume_L2_difference": 1.6622014590365262e-06,
+          "fine_reference_volume_L2_norm": 0.01811271658900551,
+          "relative_L2_difference": 9.176985963803404e-05,
+          "maximum_absolute_difference": 1.1729289550201343e-08
+        },
+        "damage": {
+          "absolute_reference_volume_L2_difference": 0.00010360218409246812,
+          "fine_reference_volume_L2_norm": 5.795098117489182,
+          "relative_L2_difference": 1.7877554787175098e-05,
+          "maximum_absolute_difference": 7.024359340146447e-05
+        },
+        "damage_increment": {
+          "absolute_reference_volume_L2_difference": 0.00010360217694957228,
+          "fine_reference_volume_L2_norm": 4.923786796015672,
+          "relative_L2_difference": 2.1041158206404703e-05,
+          "maximum_absolute_difference": 7.024359257512547e-05
+        },
+        "fluid_volume_increment": {
+          "absolute_reference_volume_L2_difference": 8.198799215819872e-07,
+          "fine_reference_volume_L2_norm": 0.0391610969737521,
+          "relative_L2_difference": 2.0936081594739683e-05,
+          "maximum_absolute_difference": 1.5825288575779285e-06
+        }
+      }
+    },
+    {
+      "saved_state": 38,
+      "comparison_time": 0.44017625000000005,
+      "metrics": {
+        "displacement_increment": {
+          "absolute_reference_volume_L2_difference": 0.0002632332088406489,
+          "fine_reference_volume_L2_norm": 0.15496069520294747,
+          "relative_L2_difference": 0.0016987095243468035,
+          "maximum_absolute_difference": 2.6289829002444333e-06
+        },
+        "relative_volume_flux": {
+          "absolute_reference_volume_L2_difference": 7.731261842362681e-05,
+          "fine_reference_volume_L2_norm": 1.1682334438282433,
+          "relative_L2_difference": 6.61790833262547e-05,
+          "maximum_absolute_difference": 6.190685724849487e-05
+        },
+        "EG_pressure": {
+          "absolute_reference_volume_L2_difference": 1.5763283896915675e-06,
+          "fine_reference_volume_L2_norm": 0.017835503489877474,
+          "relative_L2_difference": 8.838149091704708e-05,
+          "maximum_absolute_difference": 1.1123582221208564e-08
+        },
+        "damage": {
+          "absolute_reference_volume_L2_difference": 7.429999226768004e-05,
+          "fine_reference_volume_L2_norm": 5.887237282833561,
+          "relative_L2_difference": 1.2620519387647143e-05,
+          "maximum_absolute_difference": 2.561649246635156e-05
+        },
+        "damage_increment": {
+          "absolute_reference_volume_L2_difference": 7.42999348859037e-05,
+          "fine_reference_volume_L2_norm": 5.030566915744754,
+          "relative_L2_difference": 1.4769694177679757e-05,
+          "maximum_absolute_difference": 2.561649113508313e-05
+        },
+        "fluid_volume_increment": {
+          "absolute_reference_volume_L2_difference": 6.528663262259411e-07,
+          "fine_reference_volume_L2_norm": 0.04042142549636901,
+          "relative_L2_difference": 1.615149189344119e-05,
+          "maximum_absolute_difference": 3.325470043541619e-07
+        }
+      }
+    },
+    {
+      "saved_state": 39,
+      "comparison_time": 0.46017625000000006,
+      "metrics": {
+        "displacement_increment": {
+          "absolute_reference_volume_L2_difference": 0.00025964420029569757,
+          "fine_reference_volume_L2_norm": 0.16098941646197643,
+          "relative_L2_difference": 0.0016128029158800144,
+          "maximum_absolute_difference": 2.5895061265000297e-06
+        },
+        "relative_volume_flux": {
+          "absolute_reference_volume_L2_difference": 9.202682454113675e-05,
+          "fine_reference_volume_L2_norm": 1.1909767485030238,
+          "relative_L2_difference": 7.727004297674842e-05,
+          "maximum_absolute_difference": 6.323944723551911e-05
+        },
+        "EG_pressure": {
+          "absolute_reference_volume_L2_difference": 1.5512258780137504e-06,
+          "fine_reference_volume_L2_norm": 0.017573233056742594,
+          "relative_L2_difference": 8.827208249073825e-05,
+          "maximum_absolute_difference": 1.0946494114714165e-08
+        },
+        "damage": {
+          "absolute_reference_volume_L2_difference": 6.992851321848481e-05,
+          "fine_reference_volume_L2_norm": 5.976824070756677,
+          "relative_L2_difference": 1.1699945052863458e-05,
+          "maximum_absolute_difference": 7.728284587948941e-06
+        },
+        "damage_increment": {
+          "absolute_reference_volume_L2_difference": 6.992842193160139e-05,
+          "fine_reference_volume_L2_norm": 5.133895026672176,
+          "relative_L2_difference": 1.3620929444077365e-05,
+          "maximum_absolute_difference": 7.728304262960561e-06
+        },
+        "fluid_volume_increment": {
+          "absolute_reference_volume_L2_difference": 6.292952299864717e-07,
+          "fine_reference_volume_L2_norm": 0.04166041823528539,
+          "relative_L2_difference": 1.5105350753619499e-05,
+          "maximum_absolute_difference": 2.072325643498376e-07
+        }
+      }
+    },
+    {
+      "saved_state": 40,
+      "comparison_time": 0.4801762500000001,
+      "metrics": {
+        "displacement_increment": {
+          "absolute_reference_volume_L2_difference": 0.00025600699355674586,
+          "fine_reference_volume_L2_norm": 0.16695617069098043,
+          "relative_L2_difference": 0.0015333784459550753,
+          "maximum_absolute_difference": 2.5495421665455915e-06
+        },
+        "relative_volume_flux": {
+          "absolute_reference_volume_L2_difference": 8.171013345929287e-05,
+          "fine_reference_volume_L2_norm": 1.2193151715285189,
+          "relative_L2_difference": 6.701313603509258e-05,
+          "maximum_absolute_difference": 6.388035481696974e-05
+        },
+        "EG_pressure": {
+          "absolute_reference_volume_L2_difference": 1.4830269163451437e-06,
+          "fine_reference_volume_L2_norm": 0.017308129692435704,
+          "relative_L2_difference": 8.568383428472237e-05,
+          "maximum_absolute_difference": 1.046551591155282e-08
+        },
+        "damage": {
+          "absolute_reference_volume_L2_difference": 8.772244502974656e-05,
+          "fine_reference_volume_L2_norm": 6.065200048177225,
+          "relative_L2_difference": 1.4463240178880794e-05,
+          "maximum_absolute_difference": 3.8820266616723664e-05
+        },
+        "damage_increment": {
+          "absolute_reference_volume_L2_difference": 8.772236412083217e-05,
+          "fine_reference_volume_L2_norm": 5.235378090097272,
+          "relative_L2_difference": 1.6755688435713782e-05,
+          "maximum_absolute_difference": 3.882026956070206e-05
+        },
+        "fluid_volume_increment": {
+          "absolute_reference_volume_L2_difference": 7.293061582160259e-07,
+          "fine_reference_volume_L2_norm": 0.04287120512299176,
+          "relative_L2_difference": 1.701156186591312e-05,
+          "maximum_absolute_difference": 7.799526207448882e-07
+        }
+      }
+    },
+    {
+      "saved_state": 41,
+      "comparison_time": 0.5001762500000001,
+      "metrics": {
+        "displacement_increment": {
+          "absolute_reference_volume_L2_difference": 0.0002531820236687936,
+          "fine_reference_volume_L2_norm": 0.17293067192670425,
+          "relative_L2_difference": 0.0014640666161067338,
+          "maximum_absolute_difference": 2.5178279625077482e-06
+        },
+        "relative_volume_flux": {
+          "absolute_reference_volume_L2_difference": 8.809387448634384e-05,
+          "fine_reference_volume_L2_norm": 1.224310858923446,
+          "relative_L2_difference": 7.195384558118356e-05,
+          "maximum_absolute_difference": 6.500991726665628e-05
+        },
+        "EG_pressure": {
+          "absolute_reference_volume_L2_difference": 1.4500936588299785e-06,
+          "fine_reference_volume_L2_norm": 0.017098439151047726,
+          "relative_L2_difference": 8.48085398918487e-05,
+          "maximum_absolute_difference": 1.0233084263432828e-08
+        },
+        "damage": {
+          "absolute_reference_volume_L2_difference": 0.00011225833645633172,
+          "fine_reference_volume_L2_norm": 6.147792825551798,
+          "relative_L2_difference": 1.82599413548481e-05,
+          "maximum_absolute_difference": 6.927312242233086e-05
+        },
+        "damage_increment": {
+          "absolute_reference_volume_L2_difference": 0.00011225828458998083,
+          "fine_reference_volume_L2_norm": 5.329826309122406,
+          "relative_L2_difference": 2.1062278220557056e-05,
+          "maximum_absolute_difference": 6.927312647386774e-05
+        },
+        "fluid_volume_increment": {
+          "absolute_reference_volume_L2_difference": 8.876161819316707e-07,
+          "fine_reference_volume_L2_norm": 0.044091964244054885,
+          "relative_L2_difference": 2.0131019271869976e-05,
+          "maximum_absolute_difference": 1.4621954377489182e-06
+        }
+      }
+    },
+    {
+      "saved_state": 42,
+      "comparison_time": 0.51002,
+      "metrics": {
+        "displacement_increment": {
+          "absolute_reference_volume_L2_difference": 0.0002515229514529046,
+          "fine_reference_volume_L2_norm": 0.1758286733240039,
+          "relative_L2_difference": 0.001430500194865356,
+          "maximum_absolute_difference": 2.4993863528726453e-06
+        },
+        "relative_volume_flux": {
+          "absolute_reference_volume_L2_difference": 0.00016177663105967734,
+          "fine_reference_volume_L2_norm": 1.2578200720629338,
+          "relative_L2_difference": 0.00012861667153581805,
+          "maximum_absolute_difference": 6.671152989190521e-05
+        },
+        "EG_pressure": {
+          "absolute_reference_volume_L2_difference": 1.5148342312267061e-06,
+          "fine_reference_volume_L2_norm": 0.016975329308633342,
+          "relative_L2_difference": 8.923739879710546e-05,
+          "maximum_absolute_difference": 1.0689756563221284e-08
+        },
+        "damage": {
+          "absolute_reference_volume_L2_difference": 0.00010075116499211346,
+          "fine_reference_volume_L2_norm": 6.18959891910273,
+          "relative_L2_difference": 1.6277494924779193e-05,
+          "maximum_absolute_difference": 5.457788791030094e-05
+        },
+        "damage_increment": {
+          "absolute_reference_volume_L2_difference": 0.00010075110884812687,
+          "fine_reference_volume_L2_norm": 5.3775022221471795,
+          "relative_L2_difference": 1.8735670332814484e-05,
+          "maximum_absolute_difference": 5.457789285534531e-05
+        },
+        "fluid_volume_increment": {
+          "absolute_reference_volume_L2_difference": 8.468827172495845e-07,
+          "fine_reference_volume_L2_norm": 0.04467097300720968,
+          "relative_L2_difference": 1.8958233059147865e-05,
+          "maximum_absolute_difference": 8.34879099350077e-07
+        }
+      }
+    }
+  ],
+  "source_history_frame_counts": [
+    43,
+    43
+  ],
+  "every_shorter_saved_state_compared": true,
+  "longer_history_future_states_used": false,
+  "states_or_fields_interpolated": false,
+  "maximum_extended_mineral_root_residual": 1.0339757656912846e-25,
+  "background_porosity_removed_by_initial_volume_subtraction": true,
+  "asymptotic_rate_established": false,
+  "propagating_KGD_agreement_verified": false,
+  "spatial_temporal_exterior_convergence_verified": false,
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/compare_porosity_path_prefix_r1.py": "4f758a01524d194d79cf49dd73f7ad238b7984f38ef8b872e8ed3e8073085357",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/circular_kgd_fields.py": "119d62f335eec0be4f7ab3dd709559cb5eb7ee26a0bdd961b80c51c824cad520",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/verify_circular_control_mass_precision.py": "ae672a926e11f5623ab0afe34abd39f97ef2535d0fa5f2a3f5342013881f4d99",
+    "validation/evidence/reference-model/KGD-constraint-profile-range-mpi4-t0p51002-r2-original-audits-r2-common-damage.json": "9c7a94267e58cc930ab0a3234e819dc03563afb2cd1cba8e76f398dd5618d5bf",
+    "validation/evidence/reference-model/KGD-constraint-profile-range-mpi4-t0p51002-r2-original-audits-r2-damage-history.json": "b3ac2ab683362131886e41e0a6fab3fe79d6dd3374a720a2ff57d3a041cc49e9",
+    "validation/evidence/reference-model/KGD-constraint-profile-range-mpi4-t0p51002-r2-stable-enrichment-mass-r1.json": "122b38d548589ad4a443ce83003462888c141e2615e03f18f3c9b0a95d408bc5",
+    "validation/evidence/reference-model/KGD-constraint-profile-range-mpi4-t0p51002-r2-original-audits-r2-admissibility.json": "1db3578371564ab31248a73c3b85df6753dd8d3d6f519230d881b787a3c903f9",
+    "validation/evidence/reference-model/KGD-constraint-profile-range-mpi4-t0p51002-r2-stable-enrichment-constraint-work-r1.json": "ae1abc101240fac42449332ea9912abfa5f299ab3e6570843a0b46ae805f18d2",
+    "validation/evidence/reference-model/KGD-constraint-profile-range-mpi4-t0p51002-r2-original-audits-r2-matrix-storage.json": "bac7a149942501b4469607151e2426274e17adb351c24ba9d0b5ce90dc63b271",
+    "validation/evidence/reference-model/KGD-constraint-profile-range-mpi4-t0p51002-r2-constraint-audits-r3-execution.json": "a5cbe4560f13aab5d3fe8cc4db495c9bdfaec4dc8297aafaccdb6dfa2ee04a79",
+    "validation/evidence/reference-model/KGD-constraint-profile-range-mpi4-t0p51002-r2.json": "2e9fb2df6ccf4a71cbde420cd37621c8804a9059d5d02c6fc67043577c981951",
+    "build/reference-model/wilson-landis/KGD-constraint-profile-range-mpi4-t0p51002-r2.e": "d2f36492f6e5ebe3a17e5babfb90e6bdb6e7cfc8da1cd7d604e1cd9f0c029646",
+    ".agent-runtime/reference-model/wilson-landis/KGD-constraint-profile-range-mpi4-t0p51002-r2/flow.i": "26c68989ba78719826a182d12a50c73d3476a89fc22bad0cd49ad814691e7353",
+    "validation/evidence/reference-model/KGD-eta0p005-matched-schedule-to0p51002-r1-original-audits-r2-common-damage.json": "df267e49bebabab9315b57f8c90c9bc65d313bec5068ba795969f18b0bebc1f7",
+    "validation/evidence/reference-model/KGD-eta0p005-matched-schedule-to0p51002-r1-original-audits-r2-damage-history.json": "45b0b0f61669aa4e1901a4fc24a94f0b4b5b148111aaffa9e62e1067b7254aae",
+    "validation/evidence/reference-model/KGD-eta0p005-matched-schedule-to0p51002-r1-stable-enrichment-mass-r1.json": "a7bdecf0f29eb96565f8ea61a9931ac08e8ced8fe122f0e0287ecd66e33fd300",
+    "validation/evidence/reference-model/KGD-eta0p005-matched-schedule-to0p51002-r1-original-audits-r2-admissibility.json": "e2cb46f47303d2ce8cf9a7a9793c89fdcd603db69d1b0b818a305664def44964",
+    "validation/evidence/reference-model/KGD-eta0p005-matched-schedule-to0p51002-r1-stable-enrichment-constraint-work-r1.json": "3298a76e05485d12cdb3f1a797a62b813ec621ae03e2a685cb3601c868581b4b",
+    "validation/evidence/reference-model/KGD-eta0p005-matched-schedule-to0p51002-r1-original-audits-r2-matrix-storage.json": "010ae32159d051e7b7964b157189700b29fa4261de466c356203dd5dd3185649",
+    "validation/evidence/reference-model/KGD-eta0p005-matched-schedule-to0p51002-r1-constraint-audits-r3-execution.json": "7994f1c46c3731c7dec94a387ef47a740b9670fa1542f0bbc8d29cf039d9f7bd",
+    "validation/evidence/reference-model/KGD-eta0p005-matched-schedule-to0p51002-r1.json": "625f5407898976fedb7d3ba788074ce2a6656e16baf670a8e221601b688b3a9c",
+    "build/reference-model/wilson-landis/KGD-eta0p005-matched-schedule-to0p51002-r1.e": "3d325145df76237670ad3a0a5b18bb5eadb8772660c6fa68215cd0391c80b8fe",
+    ".agent-runtime/reference-model/wilson-landis/KGD-eta0p005-matched-schedule-to0p51002-r1/flow.i": "6ad078bd03abb642dba656b5946330ac845ddadb32f8d589ea1ab090747a0223"
+  }
+}

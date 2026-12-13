@@ -1,0 +1,35 @@
+{
+  "scope": "One-factor temporal refinement from an identical qualified physical and damage history. Future times are prescribed experimental inputs.",
+  "source_case": "KGD-coarse-temporal-dt0p01-accepted-through0p282743-r1",
+  "source_native_readback": "KGD-coarse-temporal-dt0p01-accepted-through0p282743-r1-end-explicit-native-readback-r1",
+  "restart_control_qualification": "validation/evidence/reference-model/KGD-restart-overlap-assembled-audits-r1-owner-execution.json",
+  "prescribed_future_physical_times": [
+    292743.0834960937
+  ],
+  "matched_physical_endpoint": 292743.0834960937,
+  "comparison_physical_dt": 10000.0,
+  "mpi_ranks": 2,
+  "cpus": [
+    2,
+    3
+  ],
+  "library_sha256": "cb6505b0ff7d14ca2996518c4870e46be9d4275824941f7e224341fa62e19844",
+  "nonlinear_iteration_budget": 80,
+  "extension_wall_limit_seconds": 3600,
+  "zero_advance_wall_limit_seconds": 300,
+  "aggregate_RSS_limit_GiB": 16,
+  "minimum_available_memory_GiB": 6,
+  "first_failed_nonlinear_attempt_stops": true,
+  "extra_cutback_steps_accepted": false,
+  "physical_tolerances_changed": false,
+  "production_settings_changed": false,
+  "bindings": {
+    "validation/reference_model/wilson_landis/continue_kgd_controlled_timestep_history_r2.py": "3fa5cbc0fc07f14acb1502ef024b5f5df916e8382cba8c93edf5546da010e573",
+    "validation/evidence/reference-model/KGD-coarse-temporal-dt0p01-accepted-through0p282743-r1.json": "ba9e13cd2a498d404a221155fb1a2d896c5cfad0004908839ed055f99aa7437d",
+    "validation/evidence/reference-model/KGD-coarse-temporal-dt0p01-accepted-through0p282743-r1-constraint-audits-r3-execution.json": "1df9ca8d018eccb476a4c27e5a3fa93ab7baae893e8aec7cb3e8b9c2f1f5f3ca",
+    "validation/evidence/reference-model/KGD-coarse-temporal-dt0p01-accepted-through0p282743-r1-end-explicit-native-readback-r1.json": "42d7daae581d71b4a1f77fe75b09ba1d2ecd14a48ff55b7108d6ff9a3c42fcaa",
+    "validation/evidence/reference-model/KGD-coarse-temporal-dt0p01-to0p292743-r1-plan.json": "d052555d13fa9b02cbf9a29238d0b046502860f08eeb4e0c3177404a0422f032"
+  },
+  "resource_budget_changed_before_new_execution": true,
+  "reason": "The completed0.02 raw solve took998seconds and the two-step0.01 request capped at1200. Reuse accepted data and allow a bounded budget for the remaining prescribed steps. No physical or nonlinear tolerance changes."
+}

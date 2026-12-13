@@ -1,0 +1,32 @@
+scope: configuration_and_verification_of_existing_capillary_law
+constitutive_law_changed: false
+authority:
+  - eq:ct-energy-partition
+  - eq:ct-capillary-chain
+  - eq:ct-fraction-equilibrium
+  - eq:active-phase-reconstruction
+configuration:
+  capillary_energy_per_current_mixture_volume: porosity_times_gamma_of_saturation
+  pressure_gap: gamma_g_minus_gamma_w
+  quadratic_specialization: capillary_curvature_times_S_g
+  matrix: active
+  transition: active
+  fully_damaged_fracture: active
+  damage_multiplier_on_capillary_curvature: none
+  explicit_physical_data: validation/reference_model/cases/vi-capillary-physical-data-r1.json
+  physical_capillary_curvature_Pa: 100000
+implementation:
+  existing_material: ADReferenceDamageEnergy
+  guarded_entry: validation/reference_model/prepared_capillary_intrinsic_pressure_gradient.py
+  guarded_entry_role: reject zero curvature before physical two-fluid preparation or loading
+verification:
+  material_driver: validation/reference_model/verify_capillary_damage_regions.py
+  material_damage_values: [0, 0.5, 1]
+  material_saturations: [0.1, 0.25, 0.7]
+  coupled_regions: intact_matrix_and_damaged_band_on_one_mesh
+  coupled_nonzero_capillary_control: outstanding
+  physical_opening_resolution: outstanding
+historical_zero_curvature_controls:
+  - pressure-work-gas-water-n8-original-r1
+  - pressure-work-gas-water-n8-gradient-r1
+historical_control_scope: unequal_density_transport_and_pressure_evaluation_only

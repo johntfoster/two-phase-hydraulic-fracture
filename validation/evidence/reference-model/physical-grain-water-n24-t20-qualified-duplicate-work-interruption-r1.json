@@ -1,0 +1,38 @@
+{
+  "scope": "Stop only the redundant read-only mechanical audit after both full domain readers pass and the original work pipeline starts the identical calculation on identical saved fields. Preserve original pipeline and all source data. This is an analysis interruption, not a scientific gate failure.",
+  "classification": "redundant_analysis_interruption",
+  "interrupted_child": {
+    "pid": 947428,
+    "birth_ticks": 3079052,
+    "command": [
+      "/home/jfoster/miniconda3/envs/moose/bin/python",
+      "validation/reference_model/audit_compliant_fracture.py",
+      "physical-grain-water-n24-native-t20-r1",
+      "--mode",
+      "mechanical",
+      "--name",
+      "physical-grain-water-n24-t20-qualified-mechanical-r1"
+    ]
+  },
+  "retained_child": {
+    "pid": 937937,
+    "birth_ticks": 3060305,
+    "command": [
+      "/home/jfoster/miniconda3/envs/moose/bin/python",
+      "validation/reference_model/audit_compliant_fracture.py",
+      "physical-grain-water-n24-native-t20-r1",
+      "--mode",
+      "mechanical",
+      "--name",
+      "physical-grain-water-n24-t20-mechanical-r1"
+    ]
+  },
+  "source_field_sha256": "b190d9606514e6f5785cc2618a868e3979ee02200116bf9c2131be4da678e77d",
+  "observed_unix": 1796578640.9523494,
+  "signal_sent": "SIGTERM",
+  "scientific_gate_failed": false,
+  "bindings": {
+    "validation/evidence/reference-model/physical-grain-water-n24-t20-domain-reader-replay-r1.json": "b07388c1033d72d2ae57ec8805c2450ae6f876a9e62aad70be2d5bcc672bfc3e",
+    "validation/reference_model/audit_compliant_fracture.py": "0c8d1531abfd2fe05a43031a2e7b1a7f21872d3e2cd57f2b06bba9d4992116e1"
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "recorded_utc": "2026-12-09T17:32:25.687014+00:00",
+  "scope": "Correct the queued diagnostic CPU placement before any input preparation or physical solve.",
+  "handle": {
+    "pid": 1698691,
+    "birth_ticks": 28980000,
+    "script": ".agent-runtime/queue-KGD-fine-gradient-elision-r2.py",
+    "script_sha256": "526a621985cca8888f7b450c191d58036051b46a328fd10fe56e65070280abf1",
+    "command": [
+      "/home/jfoster/miniconda3/envs/moose/bin/python3",
+      ".agent-runtime/queue-KGD-fine-gradient-elision-r2.py"
+    ],
+    "started_unix": 1796837515.305666
+  },
+  "verified_live": true,
+  "logical_cpu": 13,
+  "shared_physical_core_cpu": 5,
+  "avoids_main_synchronized_rank_sibling": true,
+  "supersedes": "provenance/KGD-fine-gradient-elision-start-20261209-r1.json",
+  "original_waiting_owner_controlled_stop": ".agent-runtime/detached-launches/KGD-fine-gradient-elision-r1-controlled-resource-handoff.json",
+  "old_candidate_never_executed": true,
+  "candidate": "KGD-fine-gradient-elision-disabled-r2",
+  "baseline": "KGD-fine-core40-matched-step02-r2",
+  "unchanged_single_advance_3600s_experiment": true,
+  "physical_and_field_gates_unchanged": true,
+  "production_runs_unchanged": true,
+  "physical_candidate_started": false,
+  "bindings": {
+    ".agent-runtime/queue-KGD-fine-gradient-elision-r2.py": "526a621985cca8888f7b450c191d58036051b46a328fd10fe56e65070280abf1",
+    ".agent-runtime/detached-launches/KGD-fine-gradient-elision-r2-launch.json": "5809a0181b34262e6f47ae30cc948c9cbd44060d39c9db72e90383f40ea5aeb8",
+    ".agent-runtime/detached-launches/KGD-fine-gradient-elision-r1-controlled-resource-handoff.json": "1d517b257093e820c2c1b8dfa00828eaa3cad4dd44ecdc1d4d94df50f64de02d",
+    "provenance/KGD-fine-gradient-elision-start-20261209-r1.json": "f1b4dd3da0cf27f3e562d5e1da030665fdd1e21af84c27293a981c711eb588fc",
+    "validation/reference_model/wilson_landis/prepare_fine_gradient_elision_overlap.py": "6568a90b725075cfcfb2b288a6481ae9c2cc2b9cfe9e96263adf00d83ff16741",
+    "validation/reference_model/wilson_landis/run_fine_gradient_elision_overlap.py": "d00db111ddc194c67b7faf74bce2e9a670fb4a741b96f094726d7f8d25362824",
+    "validation/reference_model/wilson_landis/verify_fine_gradient_elision_overlap.py": "f23aefebfef9dee86d4b5b043401a3d3a592ecf41a8bb50183f81708c047ec45",
+    "validation/fine_gradient_elision_traceability.yml": "a1ee6420af5f33239bb713b2006f3ea3066db9b08f939c38c7336d32a5ee816b"
+  }
+}

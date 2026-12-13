@@ -1,0 +1,114 @@
+{
+  "scope": "Check a conditional Figure2 reconstruction without changing production inputs.\n\nThe closed-profile cutoff fit is frozen before either compiled solve. The\nopen profile is a holdout. The finite material and named matched flow are\nretained; only the explicit benchmark drag exponent and cutoff are selected.\n",
+  "passed": true,
+  "records": [
+    {
+      "panel": "closed",
+      "h": 0.25,
+      "opening": 0.01,
+      "scaled": true,
+      "permeability": 0.001,
+      "critical_stretch": 1.131976005728536,
+      "darcy_exponent": 2,
+      "material_interface": "one_solid_s_g_w",
+      "beta_s": 0.0,
+      "grain_compliance_choice": "explicit_zero",
+      "original_generator_sha256": "d42a543cf33bf5bed6a68b0f6754d44f3411e5348e32157594c25525696c0b3b",
+      "only_changes": "one-solid input vectors and required explicit zero compliance",
+      "used_for_identification": true,
+      "command": [
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/damaged-grain-compliance-cohort-r1/moose_app/four_phase_fracture-opt",
+        "--n-threads=1",
+        "-i",
+        ".agent-runtime/reference-model/wilson-landis/explicit-grain-WL-figure2-exponent2-conditional-r1/closed.i",
+        "Outputs/file_base=build/reference-model/wilson-landis/explicit-grain-WL-figure2-exponent2-conditional-r1/closed"
+      ],
+      "exit_code": 0,
+      "library_verified": true,
+      "observed_process": {
+        "pid": 1407107,
+        "birth_ticks": 16031580,
+        "libraries": {
+          "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/damaged-grain-compliance-cohort-r1/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "f79f04a964e664433c6c673316f7dcf7b783399ac11807743939f6bba34284a5"
+        }
+      },
+      "elapsed_seconds": 3.0580735206604004,
+      "volume_flow": 0.23020998669681,
+      "relative_integrated_flow_error": 5.329070518200751e-15,
+      "relative_maximum_profile_error": 3.1877462014232756e-14,
+      "published_peak_normalized_maximum_error": 0.04779142523965521,
+      "published_RMS_peak_normalized_error": 0.019881871298701306,
+      "points_within_digitized_half_stroke": 143,
+      "published_points": 198,
+      "independent_operator_passed": true
+    },
+    {
+      "panel": "open",
+      "h": 0.25,
+      "opening": 2.0,
+      "scaled": true,
+      "permeability": 0.001,
+      "critical_stretch": 1.131976005728536,
+      "darcy_exponent": 2,
+      "material_interface": "one_solid_s_g_w",
+      "beta_s": 0.0,
+      "grain_compliance_choice": "explicit_zero",
+      "original_generator_sha256": "d42a543cf33bf5bed6a68b0f6754d44f3411e5348e32157594c25525696c0b3b",
+      "only_changes": "one-solid input vectors and required explicit zero compliance",
+      "used_for_identification": false,
+      "command": [
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/damaged-grain-compliance-cohort-r1/moose_app/four_phase_fracture-opt",
+        "--n-threads=1",
+        "-i",
+        ".agent-runtime/reference-model/wilson-landis/explicit-grain-WL-figure2-exponent2-conditional-r1/open.i",
+        "Outputs/file_base=build/reference-model/wilson-landis/explicit-grain-WL-figure2-exponent2-conditional-r1/open"
+      ],
+      "exit_code": 0,
+      "library_verified": true,
+      "observed_process": {
+        "pid": 1407278,
+        "birth_ticks": 16031920,
+        "libraries": {
+          "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/damaged-grain-compliance-cohort-r1/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "f79f04a964e664433c6c673316f7dcf7b783399ac11807743939f6bba34284a5"
+        }
+      },
+      "elapsed_seconds": 3.081282377243042,
+      "volume_flow": 0.94338355843545,
+      "relative_integrated_flow_error": 4.440892098500626e-16,
+      "relative_maximum_profile_error": 2.0446548739630647e-13,
+      "published_peak_normalized_maximum_error": 0.09808114178893725,
+      "published_RMS_peak_normalized_error": 0.009185608473815509,
+      "points_within_digitized_half_stroke": 631,
+      "published_points": 636,
+      "independent_operator_passed": true
+    }
+  ],
+  "relative_operator_gate": 1e-08,
+  "library_sha256": "f79f04a964e664433c6c673316f7dcf7b783399ac11807743939f6bba34284a5",
+  "closed_only_fitted_cutoff": 1.131976005728536,
+  "open_profile_is_holdout": true,
+  "source_inputs_uniquely_identified": false,
+  "exact_published_figure_recovery_verified": false,
+  "physical_or_KGD_inputs_changed": false,
+  "existing_figures_changed": false,
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/reconstruct_figure2_exponent_two.py": "c98a84c624dc5dd27d08d7551575a3b7426998e5609ad1873dbdfbaa67a67fbc",
+    ".agent-runtime/research/figure2-operator-diagnostic-r1/fit-n12-r1.json": "08c0397e089dcd78a1590a579b3f74aeed48ec5fe99b134feceb670ae34358b4",
+    "validation/reference_model/wilson_landis/fixed_strip_explicit_grain.py": "310d95964022909380e878379826935198ccaf60bb2dbb2b6d5b70e04b3cb38e",
+    "validation/reference_model/wilson_landis/fixed_strip.py": "d42a543cf33bf5bed6a68b0f6754d44f3411e5348e32157594c25525696c0b3b",
+    "validation/reference_model/wilson_landis/reference_strip_drag_exponent.py": "a3d676394190d863b15fb9b87c1739d015bdb2dffe692674cf65f6da64f9d3ed",
+    "validation/reference_model/wilson_landis/identify_fixed_strip_cutoff.py": "db8ecc0579222169b427780c1c60fe0299ef646069c7568cd17627f4f6cbb562",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/damaged-grain-compliance-cohort-r1/moose_app/four_phase_fracture-opt": "57e4f75b92a5bfb03969808d73a10c0b24f043e1af08ef3246019d127d5c375a",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/damaged-grain-compliance-cohort-r1/moose_app/lib/libfour_phase_fracture-opt.so.0": "f79f04a964e664433c6c673316f7dcf7b783399ac11807743939f6bba34284a5",
+    ".agent-runtime/reference-model/wilson-landis/explicit-grain-WL-figure2-exponent2-conditional-r1/closed.i": "a9c9028389c0347d76a11aaa89f21f87d854d10c567929f727103dcb50b8b71d",
+    ".agent-runtime/reference-model/wilson-landis/explicit-grain-WL-figure2-exponent2-conditional-r1/closed.log": "9d966fe31ff7b325911365238e444efa09d1ab238f61140a8c92ddce96d410d4",
+    "build/reference-model/wilson-landis/explicit-grain-WL-figure2-exponent2-conditional-r1/closed.csv": "85d3fe7c7f2ffc08c1f2b35d0f1b2209c1db6553429d5dcaab453bd253e8d407",
+    "build/reference-model/wilson-landis/explicit-grain-WL-figure2-exponent2-conditional-r1/closed_profile_0001.csv": "2d527e66bfde454005f2547c6870775f9cca4333e48d3542acd32a67ad06c04f",
+    "references/data/wilson-landis-published-curves/fig2-closed-flux.csv": "e9c498bb7843762787864af938492656d9a01cd8f933b82bba0d99cdfc6846a9",
+    ".agent-runtime/reference-model/wilson-landis/explicit-grain-WL-figure2-exponent2-conditional-r1/open.i": "2fd8ca9d47240a8a739662d9a5243350796442df754dfe7c45b5820086a1a604",
+    ".agent-runtime/reference-model/wilson-landis/explicit-grain-WL-figure2-exponent2-conditional-r1/open.log": "70a3d2f3e05effef3506b342150f8fe42e09646fe15ae18c6645404f5e32e6d9",
+    "build/reference-model/wilson-landis/explicit-grain-WL-figure2-exponent2-conditional-r1/open.csv": "ab4d4fc76c920725773b4a5720daa41f8aeb674d711feb4afb0605ac4ac0fcab",
+    "build/reference-model/wilson-landis/explicit-grain-WL-figure2-exponent2-conditional-r1/open_profile_0001.csv": "a43a9e9791dfe2819ba6352b0669a30cded5d126319beccf39c8ec2e6bd29574",
+    "references/data/wilson-landis-published-curves/fig2-open-flux.csv": "275f883799f5c85e382b013959eeb2d1805e36fa412a787a662c310c04350cff"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "passed": true,
+  "scope": "Check preparation transfer and source-free stationarity before fluid injection.",
+  "case": "physical-water-prepared-coarse-tight-r3",
+  "prepared_from": "physical-water-prepared-coarse-tight-r3-prepare",
+  "source_free_first_step": 0.01,
+  "source_free_last_step": 0.01,
+  "source_free_states_checked": 2,
+  "exact_seed_required": true,
+  "maximum_fixed_seed_damage_error": 0.0,
+  "exact_seed_passed": true,
+  "exact_boundary_required": true,
+  "initial_and_first_step_boundary_displacement_maximum": 0.0,
+  "exact_boundary_passed": true,
+  "errors": {
+    "initial_ux": 1.3234889800848443e-22,
+    "source_free_ux": 0.0,
+    "initial_uy": 1.4576971265681704e-22,
+    "source_free_uy": 0.0,
+    "initial_d": 0.0,
+    "source_free_d": 0.0,
+    "source_free_pressure": 0.0,
+    "source_free_saturation": 0.0,
+    "source_free_fluid_velocity": 0.0
+  },
+  "gates": {
+    "initial_ux": 1e-10,
+    "source_free_ux": 1e-10,
+    "initial_uy": 1e-10,
+    "source_free_uy": 1e-10,
+    "initial_d": 1e-10,
+    "source_free_d": 1e-10,
+    "source_free_pressure": 1e-09,
+    "source_free_saturation": 1e-09,
+    "source_free_fluid_velocity": 1e-10
+  },
+  "raw_non_DOF_damage_output_is_not_the_test": true,
+  "physical_opening_or_propagation_agreement_established": false,
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/verify_prepared_intrinsic_transfer.py": "d127f1edfedc8113d1b8d2d6bb34408767cbb681408643ee5ef290439c296064",
+    "validation/evidence/reference-model/physical-water-prepared-coarse-tight-r3.json": "8a23d5050c9f0a7ccfd6ad6b8b7c23430e39dca206811060edbaea8665dccb2b",
+    "validation/evidence/reference-model/physical-water-prepared-coarse-tight-r3-prepare.json": "941cf9c345af409a93f94aa6c1640f6cadc27244a7949e7f43e1c8f04b0809e2",
+    "build/reference-model/physical-water-prepared-coarse-tight-r3.e": "08084f692e70d2b08c2f01dc5c71f26f7e722c93f838dd1af4dfd6dc9b1be9fa",
+    "build/reference-model/physical-water-prepared-coarse-tight-r3-prepare.e": "a15151f210d7e4c9b55decad72921c6c89e534dfd6ec889e70f3c285add8ddc0"
+  }
+}

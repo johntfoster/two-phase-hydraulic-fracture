@@ -1,0 +1,80 @@
+{
+  "scope": "Locate raw essential-boundary drift without changing a work-audit verdict.\n\nThis diagnostic uses the rectangular fixture's prescribed zero displacement\nand unit starter damage. It reports stored degrees of freedom, not residual\nforces or a bound on boundary work. A small increment alone is not acceptance.\n",
+  "case": "physical-water-source-aligned-graded32-nx96-two-step-mpi4-r2",
+  "records": [
+    {
+      "variable": "ux",
+      "prescribed_value": 0.0,
+      "maximum_absolute_value_error": 2.0590447546835413e-27,
+      "maximum_absolute_increment": 2.0590447546835413e-27,
+      "exactly_prescribed": false,
+      "witness": {
+        "node_id": 46268,
+        "reference_position": [
+          2.15625,
+          6.0
+        ],
+        "times": [
+          0.05,
+          0.1
+        ],
+        "values": [
+          0.0,
+          -2.0590447546835413e-27
+        ]
+      }
+    },
+    {
+      "variable": "uy",
+      "prescribed_value": 0.0,
+      "maximum_absolute_value_error": 5.708229015755729e-26,
+      "maximum_absolute_increment": 5.708229015755729e-26,
+      "exactly_prescribed": false,
+      "witness": {
+        "node_id": 15638,
+        "reference_position": [
+          0.0,
+          2.96953125
+        ],
+        "times": [
+          0.05,
+          0.1
+        ],
+        "values": [
+          0.0,
+          5.708229015755729e-26
+        ]
+      }
+    },
+    {
+      "variable": "d",
+      "prescribed_value": 1.0,
+      "maximum_absolute_value_error": 0.0,
+      "maximum_absolute_increment": 0.0,
+      "exactly_prescribed": true,
+      "witness": {
+        "node_id": 23094,
+        "reference_position": [
+          2.0,
+          3.0
+        ],
+        "times": [
+          0.0,
+          0.05
+        ],
+        "values": [
+          1.0,
+          1.0
+        ]
+      }
+    }
+  ],
+  "changes_existing_work_verdict": false,
+  "boundary_work_verified": false,
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/diagnose_essential_boundary_history.py": "c78d66952d98e8c6ce9176da559a674734268aaee14372f925f52a67a467249f",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/verify_prepared_intrinsic_transfer.py": "d127f1edfedc8113d1b8d2d6bb34408767cbb681408643ee5ef290439c296064",
+    "validation/evidence/reference-model/physical-water-source-aligned-graded32-nx96-two-step-mpi4-r2.json": "e5605e71317db6466447816600d5db74c3203ecd0b1bc0af8d118907674d9c70",
+    "build/reference-model/physical-water-source-aligned-graded32-nx96-two-step-mpi4-r2.e": "9a8aae772b8b4d27dca63cbeee40ae455a1e5877952d185b7b34ae9d402d8834"
+  }
+}

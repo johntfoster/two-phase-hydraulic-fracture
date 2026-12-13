@@ -1,0 +1,116 @@
+{
+  "scope": "Concrete h2/h1 decks for both compressibility-unit conventions, before execution; no run or convergence claim",
+  "cases": [
+    {
+      "unit": "Eprime",
+      "unchanged_parameters": [
+        "full_domain",
+        "natural_crack_center",
+        "natural_crack_half_length",
+        "initial_half_length",
+        "G",
+        "K",
+        "K_s",
+        "reference_solid_fraction",
+        "Gc",
+        "ell_s",
+        "sigma0",
+        "intact_B",
+        "darcy_exponent",
+        "viscosity",
+        "permeability",
+        "water_bulk",
+        "source_rate_basis",
+        "source_quarter_rate",
+        "printed_trace",
+        "compressibility_stress_unit",
+        "nl_rel_tol",
+        "nl_abs_tol"
+      ],
+      "h2_seed_half_width": 1.0,
+      "h1_seed_half_width": 0.5,
+      "h2_actual_x_widths": [
+        2.0,
+        2.0714285714285716,
+        2.0,
+        1.95
+      ],
+      "h1_actual_x_widths": [
+        1.0,
+        0.9833333333333333,
+        1.0,
+        0.9875
+      ],
+      "h2_actual_y_widths": [
+        1.0,
+        2.25,
+        2.0
+      ],
+      "h1_actual_y_widths": [
+        0.5,
+        0.95,
+        1.0
+      ]
+    },
+    {
+      "unit": "sigma0",
+      "unchanged_parameters": [
+        "full_domain",
+        "natural_crack_center",
+        "natural_crack_half_length",
+        "initial_half_length",
+        "G",
+        "K",
+        "K_s",
+        "reference_solid_fraction",
+        "Gc",
+        "ell_s",
+        "sigma0",
+        "intact_B",
+        "darcy_exponent",
+        "viscosity",
+        "permeability",
+        "water_bulk",
+        "source_rate_basis",
+        "source_quarter_rate",
+        "printed_trace",
+        "compressibility_stress_unit",
+        "nl_rel_tol",
+        "nl_abs_tol"
+      ],
+      "h2_seed_half_width": 1.0,
+      "h1_seed_half_width": 0.5,
+      "h2_actual_x_widths": [
+        2.0,
+        2.0714285714285716,
+        2.0,
+        1.95
+      ],
+      "h1_actual_x_widths": [
+        1.0,
+        0.9833333333333333,
+        1.0,
+        0.9875
+      ],
+      "h2_actual_y_widths": [
+        1.0,
+        2.25,
+        2.0
+      ],
+      "h1_actual_y_widths": [
+        0.5,
+        0.95,
+        1.0
+      ]
+    }
+  ],
+  "input_sha256": {
+    ".agent-runtime/merger-h1-staged-inputs/h1-Eprime.i": "c5d4dd18320e5d2ed2b3269c8af82517cca0af589bc0f8db8e3b44587a298139",
+    ".agent-runtime/merger-h1-staged-inputs/h1-sigma0.i": "5730ca411ce3a501aeed38da972b6951ed20bebf8d18cbecabd140a1a3b95c8c",
+    ".agent-runtime/merger-h1-staged-inputs/h2-Eprime.i": "cbdad76948cf70933e431498423d08897c744fe88e0d9536be891598025ea2af",
+    ".agent-runtime/merger-h1-staged-inputs/h2-sigma0.i": "ab97d4834215af5840efcea574bc809e7d5ed9ea8501a318e5d0322210103fbe"
+  },
+  "manifest_sha256": "8ef52edc672e32e6a8f266f48a0d45c1fda67c6844ca47f6c467ebb817397f4e",
+  "controller_sha256": "15b0af80821b71670c7a2c175bbe7be1d49b74cf11e54499a337c9a6b6c4489d",
+  "qualification": "Seed half-width scales with h/2 in the recipe. A pressure change is a combined mesh/seed-width sensitivity; source h.5 remains pending."
+}

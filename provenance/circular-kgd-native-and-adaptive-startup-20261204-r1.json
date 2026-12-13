@@ -1,0 +1,716 @@
+{
+  "timestamp": "2026-12-05T02:58:39.434125+00:00",
+  "status": "native_single_water_history_replay_and_short_admissibility_verified_live_startup_controls_pending",
+  "native_replay": {
+    "parent": "one-solid-circular-kgd-R30-h0p5-m4-r6",
+    "native": "one-solid-circular-kgd-native-r1",
+    "uninterrupted": "one-solid-circular-kgd-fresh-three-step-r1",
+    "maximum_all_saved_field_defect": 0.0,
+    "parent_checkpoint_unchanged": true,
+    "final_time": 3e-05,
+    "pressure_enrichment_and_normal_reaction_included": true
+  },
+  "native_phase_audit": {
+    "maximum_cell_mass_rate_defect": 7.946811749422903e-11,
+    "maximum_CG_mass_rate_defect": 5.465071650940071e-11,
+    "maximum_global_mass_defect": 4.457270327568735e-15
+  },
+  "native_endpoint_work_maximum_relative_defect": 2.1403208434990607e-12,
+  "unchanged_relative_work_gate": 2e-06,
+  "restart_guards_rejected_before_application_launch": 4,
+  "short_sampled_admissibility": {
+    "points_per_element_per_state": 25,
+    "states": 4,
+    "minimum_pore_fraction": 0.0008452170579878308,
+    "all_raw_fields_without_clipping": true,
+    "global_polynomial_positivity_certificate": false
+  },
+  "adaptive_startup": {
+    "case": "one-solid-circular-kgd-R30-h0p5-m4-adaptive-t0p01-r1",
+    "initial_dt": 1e-05,
+    "maximum_dt": 0.001,
+    "controller": "IterationAdaptiveDT",
+    "growth_factor": 1.2,
+    "optimal_iterations": 8,
+    "iteration_window": 2,
+    "cutback_factor": 0.5,
+    "loading_or_physical_parameters_changed": false,
+    "final_completion_and_audits": "pending_actual_live_state_in_checkpoint"
+  },
+  "original_large_step_case": "one-solid-circular-kgd-R30-h0p5-m4-t0p1-r2",
+  "original_live_case_restarted_or_modified": false,
+  "source_KGD_assumptions_rechecked_from_original_journal_PDF_pages": [
+    19,
+    20,
+    21,
+    22
+  ],
+  "source_notation_and_toughness_normalization_ambiguity_retained": true,
+  "source_figures_reproduced": false,
+  "physical_viscosity_opening_resolution_verified": false,
+  "opening_resolution_item9": "outstanding",
+  "gas_water_or_nonzero_entropy_viscosity_native_restart_verified": false,
+  "controlled_hydraulic_small_opening_family_and_source_limit_still_required": true,
+  "frozen_cohorts": {
+    ".agent-runtime/circular-kgd-source-cohort-r1": {
+      "files_verified": 358,
+      "manifest_sha256": "fc79f47c75fa4d351c657758f19a533c44e2680033bfdaccd2273c12d702fe53",
+      "library_sha256": "207202fcdf5585252d9ceb2256eec2545a47d1768ea69fd419ce086a98e06903"
+    },
+    ".agent-runtime/circular-adaptive-startup-cohort-r1": {
+      "files_verified": 358,
+      "manifest_sha256": "753add929f6b522dc8a44c30902cff1acd963872b5301b5f3789dc77509e2a1a",
+      "library_sha256": "207202fcdf5585252d9ceb2256eec2545a47d1768ea69fd419ce086a98e06903"
+    },
+    ".agent-runtime/circular-native-continuation-cohort-r1": {
+      "files_verified": 360,
+      "manifest_sha256": "8ad285d22c0ed0b7d463ee1204faeb2abf48b0d79c409e049b8d5cbaed233132",
+      "library_sha256": "207202fcdf5585252d9ceb2256eec2545a47d1768ea69fd419ce086a98e06903"
+    }
+  },
+  "bindings": {
+    ".archive/20261204-circular-native-and-startup-qualified/objects/d3d2db81ee1c60fae26b30854071021535484a0663cefcfa75134619dd17fa05/one-solid-circular-kgd-native-r1.json": "d3d2db81ee1c60fae26b30854071021535484a0663cefcfa75134619dd17fa05",
+    ".archive/20261204-circular-native-and-startup-qualified/objects/c7a7397fe5353d8ab89c3a2b511548a5c365e5dbd767b2532d4fdaa5035f3fba/circular_kgd.py": "c7a7397fe5353d8ab89c3a2b511548a5c365e5dbd767b2532d4fdaa5035f3fba",
+    ".archive/20261204-circular-native-and-startup-qualified/objects/030863dbc1291071a368a8c919a503e1485da49181d557475ca42979738abcc1/kgd.py": "030863dbc1291071a368a8c919a503e1485da49181d557475ca42979738abcc1",
+    ".archive/20261204-circular-native-and-startup-qualified/objects/533969016d687b60853dd6392728442f5eb85b0dc7e5f1580e115f7982f506b0/rectangular_circular_mesh.py": "533969016d687b60853dd6392728442f5eb85b0dc7e5f1580e115f7982f506b0",
+    ".archive/20261204-circular-native-and-startup-qualified/objects/5e95453690e5af94b81b78d2e95af628d867d84ba92055aabd47f36f26de6c57/flow.i": "5e95453690e5af94b81b78d2e95af628d867d84ba92055aabd47f36f26de6c57",
+    ".archive/20261204-circular-native-and-startup-qualified/objects/c8fbe5efb85f9c676dcbaa8a14a7ae2fc40d4e7ff1e8d6e882762e7ab9012273/disk.msh": "c8fbe5efb85f9c676dcbaa8a14a7ae2fc40d4e7ff1e8d6e882762e7ab9012273",
+    ".archive/20261204-circular-native-and-startup-qualified/objects/74920254a82e0498e6f34ad36a5496ee3e50a4a78ce6fbdd09a381855563d49c/one-solid-circular-kgd-native-r1.log": "74920254a82e0498e6f34ad36a5496ee3e50a4a78ce6fbdd09a381855563d49c",
+    ".archive/20261204-circular-native-and-startup-qualified/objects/7ac436fb61aabde7950da0afb253c1204dbb400ac2e36f334ba610dfeaabf373/four_phase_fracture-opt": "7ac436fb61aabde7950da0afb253c1204dbb400ac2e36f334ba610dfeaabf373",
+    ".archive/20261204-circular-native-and-startup-qualified/objects/207202fcdf5585252d9ceb2256eec2545a47d1768ea69fd419ce086a98e06903/libfour_phase_fracture-opt.so.0.0.0": "207202fcdf5585252d9ceb2256eec2545a47d1768ea69fd419ce086a98e06903",
+    ".archive/20261204-circular-native-and-startup-qualified/objects/2b2517c3a4da42aa8216184055b447392eba721c97dc65b8bfe1d77dedc6b44e/one-solid-circular-kgd-native-r1.e": "2b2517c3a4da42aa8216184055b447392eba721c97dc65b8bfe1d77dedc6b44e",
+    ".archive/20261204-circular-native-and-startup-qualified/objects/5e06b63a9e48e6ec556215d33897bf4e13ae35b97a909fc5b31f9ef244b99229/one-solid-circular-kgd-native-r1.csv": "5e06b63a9e48e6ec556215d33897bf4e13ae35b97a909fc5b31f9ef244b99229",
+    ".archive/20261204-circular-native-and-startup-qualified/objects/37c89cc283fbe20ecfe75cc88c7d35970b776d84580b05cfbe8a374144cf660d/one-solid-circular-kgd-fresh-three-step-r1.json": "37c89cc283fbe20ecfe75cc88c7d35970b776d84580b05cfbe8a374144cf660d",
+    ".archive/20261204-circular-native-and-startup-qualified/objects/e7ec61935811469b405605461bc1a6ab23420bc2672c4231d9c0e45d47f16122/flow.i": "e7ec61935811469b405605461bc1a6ab23420bc2672c4231d9c0e45d47f16122",
+    ".archive/20261204-circular-native-and-startup-qualified/objects/879255319e54c7a3a78a6a8f2bb74f5ccf3a76e8c06ce8c57f59744b6dccad1c/one-solid-circular-kgd-fresh-three-step-r1.log": "879255319e54c7a3a78a6a8f2bb74f5ccf3a76e8c06ce8c57f59744b6dccad1c",
+    ".archive/20261204-circular-native-and-startup-qualified/objects/c5ced770e8ca1f13ca1107c57fdf7af38c66dd6cf060c4780607b20037fca512/one-solid-circular-kgd-fresh-three-step-r1.e": "c5ced770e8ca1f13ca1107c57fdf7af38c66dd6cf060c4780607b20037fca512",
+    ".archive/20261204-circular-native-and-startup-qualified/objects/90e7feca6cf9e03662e65a8c6b171d3276de48c2fd515efb5a2ec333ab86d327/one-solid-circular-kgd-fresh-three-step-r1.csv": "90e7feca6cf9e03662e65a8c6b171d3276de48c2fd515efb5a2ec333ab86d327",
+    ".archive/20261204-circular-native-and-startup-qualified/objects/1edf7885de5188c9dbe77bea28396eab0b276b5d1dc2ef59d2a8afdb6dd1e8a7/one-solid-circular-kgd-native-mass-r1.json": "1edf7885de5188c9dbe77bea28396eab0b276b5d1dc2ef59d2a8afdb6dd1e8a7",
+    ".archive/20261204-circular-native-and-startup-qualified/objects/1539561ba16aae968f9a6e131f6c428a16280503fa54d8ff0564fa53aba07c74/verify_circular_kgd_mass.py": "1539561ba16aae968f9a6e131f6c428a16280503fa54d8ff0564fa53aba07c74",
+    ".archive/20261204-circular-native-and-startup-qualified/objects/8fb9f42a9f2e9be1e1a953d65358431fe63ecbbca5b88a20ec57d5867038fdcc/circular_kgd_fields.py": "8fb9f42a9f2e9be1e1a953d65358431fe63ecbbca5b88a20ec57d5867038fdcc",
+    ".archive/20261204-circular-native-and-startup-qualified/objects/2baa47fcebd1e163fb37d81a18c929f89560c941bcdca8813921f5b8729d6cde/batched_pressure_potential.py": "2baa47fcebd1e163fb37d81a18c929f89560c941bcdca8813921f5b8729d6cde",
+    ".archive/20261204-circular-native-and-startup-qualified/objects/800a8ab8b723017ef1f7bc79df5a0ec383c7756217aa466d593c714122ff2bc5/model.py": "800a8ab8b723017ef1f7bc79df5a0ec383c7756217aa466d593c714122ff2bc5",
+    ".archive/20261204-circular-native-and-startup-qualified/objects/61b9fef1f4d6acad52f8a53a98652d8e0f4589a8cfed21f23006be1441487fe1/one-solid-circular-kgd-R30-h0p5-m4-r6.e": "61b9fef1f4d6acad52f8a53a98652d8e0f4589a8cfed21f23006be1441487fe1",
+    ".archive/20261204-circular-native-and-startup-qualified/objects/fdbb23e262884caa7d8564a457b6a908845f3464ba7ccec6e2c4c1320bd611f8/one-solid-circular-kgd-fresh-three-step-mass-r1.json": "fdbb23e262884caa7d8564a457b6a908845f3464ba7ccec6e2c4c1320bd611f8",
+    ".archive/20261204-circular-native-and-startup-qualified/objects/1de22a7cd17662c27c5dd494852304f4023823630a33c7170c235020686921a5/one-solid-circular-kgd-R30-h0p5-m4-r3-prepare.e": "1de22a7cd17662c27c5dd494852304f4023823630a33c7170c235020686921a5",
+    ".archive/20261204-circular-native-and-startup-qualified/objects/2391b382f732d63c5328bc931f9055c4ea93733929ca59eeaebff2a0057b3c17/one-solid-circular-kgd-native-work-r1.json": "2391b382f732d63c5328bc931f9055c4ea93733929ca59eeaebff2a0057b3c17",
+    ".archive/20261204-circular-native-and-startup-qualified/objects/0c4742acd79b75ba51b4e2a59c2d465039a2d7aa79016a0fad9e472b5d55bc51/verify_circular_kgd_work.py": "0c4742acd79b75ba51b4e2a59c2d465039a2d7aa79016a0fad9e472b5d55bc51",
+    ".archive/20261204-circular-native-and-startup-qualified/objects/11e719fbb6a1a5b3d0ee83713572d4ccc026ec8cfac6770d7008ffd6327e355f/pressure_potential_direction.py": "11e719fbb6a1a5b3d0ee83713572d4ccc026ec8cfac6770d7008ffd6327e355f",
+    ".archive/20261204-circular-native-and-startup-qualified/objects/3f0c03d29cfe85e9e9146238b394813c3dd403d6de99b7177c1b9c969fa71706/verify_circular_exterior.py": "3f0c03d29cfe85e9e9146238b394813c3dd403d6de99b7177c1b9c969fa71706",
+    ".archive/20261204-circular-native-and-startup-qualified/objects/3fbf2bc860e4254ed90923f6920516678ecaaae3c32f7b0f8de1d6f641151ce9/one-solid-circular-kgd-fresh-three-step-work-r1.json": "3fbf2bc860e4254ed90923f6920516678ecaaae3c32f7b0f8de1d6f641151ce9",
+    ".archive/20261204-circular-native-and-startup-qualified/objects/7ee1db5b4c4bae51698c2a32a181341d3f8772f2e8084f8ef95a968c1bbd7c89/one-solid-circular-kgd-native-field-replay-r1.json": "7ee1db5b4c4bae51698c2a32a181341d3f8772f2e8084f8ef95a968c1bbd7c89",
+    ".archive/20261204-circular-native-and-startup-qualified/objects/d3ea12cea28b767adfd2176a42276b4777a4a5d31cfb72fb8dbb4d416a62b4ae/verify_circular_kgd_restart.py": "d3ea12cea28b767adfd2176a42276b4777a4a5d31cfb72fb8dbb4d416a62b4ae",
+    ".archive/20261204-circular-native-and-startup-qualified/objects/c49707f1065f4e62868fe2b7cdd8b8cf9b70daf7098807b88f604890062425b7/one-solid-circular-kgd-R30-h0p5-m4-r6.json": "c49707f1065f4e62868fe2b7cdd8b8cf9b70daf7098807b88f604890062425b7",
+    ".archive/20261204-circular-native-and-startup-qualified/objects/cbaacdb8869bb20ad876189092e198c78f639a205187951b83be28428cc5dc98/one-solid-circular-kgd-native-guards-r1.json": "cbaacdb8869bb20ad876189092e198c78f639a205187951b83be28428cc5dc98",
+    ".archive/20261204-circular-native-and-startup-qualified/objects/158aae335c3f56a5b5a964d1acfaa15e780a578f78f9c1ea44841f02ae1091a9/radius.log": "158aae335c3f56a5b5a964d1acfaa15e780a578f78f9c1ea44841f02ae1091a9",
+    ".archive/20261204-circular-native-and-startup-qualified/objects/06ef32a770dd33f785df156f571186a1ca048c649a2a0be5a8106c7942044c86/material.log": "06ef32a770dd33f785df156f571186a1ca048c649a2a0be5a8106c7942044c86",
+    ".archive/20261204-circular-native-and-startup-qualified/objects/07c11f6c55562bdd8e266d732da60f01926d91adc2504bf8d2d79c8e1876ec4a/modes.log": "07c11f6c55562bdd8e266d732da60f01926d91adc2504bf8d2d79c8e1876ec4a",
+    ".archive/20261204-circular-native-and-startup-qualified/objects/ac79e344013cb4b535b8a5261c57924e372220857b0ed5f1ec8d618c793fb4f1/controller.log": "ac79e344013cb4b535b8a5261c57924e372220857b0ed5f1ec8d618c793fb4f1",
+    ".archive/20261204-circular-native-and-startup-qualified/objects/f38bfd2ca5a8d751fdb5dec2008eca45dbdc49d0870c495ec1fb58286441371a/one-solid-circular-kgd-three-step-admissibility-r1.json": "f38bfd2ca5a8d751fdb5dec2008eca45dbdc49d0870c495ec1fb58286441371a",
+    ".archive/20261204-circular-native-and-startup-qualified/objects/05ca07faff24d330f10883978ed82269bd74700969a5b435cf1863ecf76d4623/verify_circular_kgd_admissibility.py": "05ca07faff24d330f10883978ed82269bd74700969a5b435cf1863ecf76d4623",
+    ".archive/20261204-circular-native-and-startup-qualified/objects/2af46d1e78dc69163785c104be5661a20456ec91eb59f15fbe9fb73254d81c0b/header.gz": "2af46d1e78dc69163785c104be5661a20456ec91eb59f15fbe9fb73254d81c0b",
+    ".archive/20261204-circular-native-and-startup-qualified/objects/f83c62642a4135ff8a92b72905074bb81e7e0b1cecc424377d09e9a11f546e49/split-1-0.gz": "f83c62642a4135ff8a92b72905074bb81e7e0b1cecc424377d09e9a11f546e49",
+    ".archive/20261204-circular-native-and-startup-qualified/objects/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855/data": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    ".archive/20261204-circular-native-and-startup-qualified/objects/c163a910625e340d8ef23bacac17fe23a6f11c7967e7367f7b1377576475114e/header": "c163a910625e340d8ef23bacac17fe23a6f11c7967e7367f7b1377576475114e",
+    ".archive/20261204-circular-native-and-startup-qualified/objects/dc48abb41f4b1301c01664822e803e42faca82fcd21edc2e01e1273f18e93d34/data": "dc48abb41f4b1301c01664822e803e42faca82fcd21edc2e01e1273f18e93d34",
+    ".archive/20261204-circular-native-and-startup-qualified/objects/45647b0bbe78b20781d9e49ab7874db86d43645601c3b6980847a861f80f9837/header": "45647b0bbe78b20781d9e49ab7874db86d43645601c3b6980847a861f80f9837",
+    ".archive/20261204-circular-native-and-startup-qualified/objects/ec8d16cbeb707c561b68e3f82613aea946efb8383b9c743be7c9b4edeeab37dc/GOAL.md": "ec8d16cbeb707c561b68e3f82613aea946efb8383b9c743be7c9b4edeeab37dc",
+    ".archive/20261204-circular-native-and-startup-qualified/objects/37bebe9fcc3cdc92217e2aa258e6a62653b60c3fc1b86ecc0ed28ecfc162458c/README.md": "37bebe9fcc3cdc92217e2aa258e6a62653b60c3fc1b86ecc0ed28ecfc162458c",
+    ".archive/20261204-circular-native-and-startup-qualified/objects/79a23db98249bfd48f725d41d3eb4b4fcc25b5f7565db9b0ac5330c36e1f5b4f/verification-matrix.md": "79a23db98249bfd48f725d41d3eb4b4fcc25b5f7565db9b0ac5330c36e1f5b4f",
+    ".archive/20261204-circular-native-and-startup-qualified/objects/1516e92338e372da551944e7eab171a15af1f1f2ea58f20d45af11a28337ebb0/theory_traceability.yml": "1516e92338e372da551944e7eab171a15af1f1f2ea58f20d45af11a28337ebb0",
+    ".archive/20261204-circular-native-and-startup-qualified/objects/99e724f8a738253f4f6870de44568b4881e061bbe4dbed5b3ab3396798464fdf/EQUATION_MAP.md": "99e724f8a738253f4f6870de44568b4881e061bbe4dbed5b3ab3396798464fdf",
+    ".archive/20261204-circular-native-and-startup-qualified/objects/d322d82ca8674f8f19743ae0df699abf75e54dde4efc9c979cf2008e03c3c22e/two-phase-refocus.md": "d322d82ca8674f8f19743ae0df699abf75e54dde4efc9c979cf2008e03c3c22e",
+    ".archive/20261204-circular-native-and-startup-qualified/objects/3d93dbdea4a4a4641eaeadc3fd7fe70a8729cda7150b11fe4b333b6b7540da14/prepare.i": "3d93dbdea4a4a4641eaeadc3fd7fe70a8729cda7150b11fe4b333b6b7540da14",
+    ".archive/20261204-circular-native-and-startup-qualified/objects/a9ad98ca69e72bf1f6968a4c5fb1cad91e3ede169872f19f8f3c153715a613f2/wl-kgd-source-recheck-r1.txt": "a9ad98ca69e72bf1f6968a4c5fb1cad91e3ede169872f19f8f3c153715a613f2",
+    ".archive/20261204-circular-native-and-startup-qualified/objects/c09f70bfe707a969e22cabc0fbe376154824f3523e86d92400dc50d152580d6a/wilson-landis-2016-phase-field-modeling-hydraulic-fracture-journal.pdf": "c09f70bfe707a969e22cabc0fbe376154824f3523e86d92400dc50d152580d6a",
+    ".archive/20261204-circular-native-and-startup-qualified/objects/7499689d36553091e8a43af1f107bd4bec7fbf4f25fabe514977d93b2d5675ea/wilson-landis-2016-hydraulic-fracture.md": "7499689d36553091e8a43af1f107bd4bec7fbf4f25fabe514977d93b2d5675ea",
+    ".archive/20261204-circular-native-and-startup-qualified/objects/26e2608b0540ebd13ed287074448fcb89bf748aab204f22dc8455bad4b07e4b2/wilson-landis-toughness-normalization.json": "26e2608b0540ebd13ed287074448fcb89bf748aab204f22dc8455bad4b07e4b2",
+    ".archive/20261204-circular-native-and-startup-qualified/objects/fc79f47c75fa4d351c657758f19a533c44e2680033bfdaccd2273c12d702fe53/manifest.json": "fc79f47c75fa4d351c657758f19a533c44e2680033bfdaccd2273c12d702fe53",
+    ".archive/20261204-circular-native-and-startup-qualified/objects/753add929f6b522dc8a44c30902cff1acd963872b5301b5f3789dc77509e2a1a/manifest.json": "753add929f6b522dc8a44c30902cff1acd963872b5301b5f3789dc77509e2a1a",
+    ".archive/20261204-circular-native-and-startup-qualified/objects/8ad285d22c0ed0b7d463ee1204faeb2abf48b0d79c409e049b8d5cbaed233132/manifest.json": "8ad285d22c0ed0b7d463ee1204faeb2abf48b0d79c409e049b8d5cbaed233132"
+  },
+  "resolutions": [
+    {
+      "logical": "validation/evidence/reference-model/one-solid-circular-kgd-native-r1.json",
+      "sha256": "d3d2db81ee1c60fae26b30854071021535484a0663cefcfa75134619dd17fa05",
+      "source": "validation/evidence/reference-model/one-solid-circular-kgd-native-r1.json",
+      "archived": ".archive/20261204-circular-native-and-startup-qualified/objects/d3d2db81ee1c60fae26b30854071021535484a0663cefcfa75134619dd17fa05/one-solid-circular-kgd-native-r1.json"
+    },
+    {
+      "logical": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/circular_kgd.py",
+      "sha256": "c7a7397fe5353d8ab89c3a2b511548a5c365e5dbd767b2532d4fdaa5035f3fba",
+      "source": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/circular_kgd.py",
+      "archived": ".archive/20261204-circular-native-and-startup-qualified/objects/c7a7397fe5353d8ab89c3a2b511548a5c365e5dbd767b2532d4fdaa5035f3fba/circular_kgd.py"
+    },
+    {
+      "logical": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/kgd.py",
+      "sha256": "030863dbc1291071a368a8c919a503e1485da49181d557475ca42979738abcc1",
+      "source": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/kgd.py",
+      "archived": ".archive/20261204-circular-native-and-startup-qualified/objects/030863dbc1291071a368a8c919a503e1485da49181d557475ca42979738abcc1/kgd.py"
+    },
+    {
+      "logical": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/rectangular_circular_mesh.py",
+      "sha256": "533969016d687b60853dd6392728442f5eb85b0dc7e5f1580e115f7982f506b0",
+      "source": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/rectangular_circular_mesh.py",
+      "archived": ".archive/20261204-circular-native-and-startup-qualified/objects/533969016d687b60853dd6392728442f5eb85b0dc7e5f1580e115f7982f506b0/rectangular_circular_mesh.py"
+    },
+    {
+      "logical": ".agent-runtime/reference-model/wilson-landis/one-solid-circular-kgd-native-r1/flow.i",
+      "sha256": "5e95453690e5af94b81b78d2e95af628d867d84ba92055aabd47f36f26de6c57",
+      "source": ".agent-runtime/reference-model/wilson-landis/one-solid-circular-kgd-native-r1/flow.i",
+      "archived": ".archive/20261204-circular-native-and-startup-qualified/objects/5e95453690e5af94b81b78d2e95af628d867d84ba92055aabd47f36f26de6c57/flow.i"
+    },
+    {
+      "logical": ".agent-runtime/reference-model/wilson-landis/one-solid-circular-kgd-native-r1/disk.msh",
+      "sha256": "c8fbe5efb85f9c676dcbaa8a14a7ae2fc40d4e7ff1e8d6e882762e7ab9012273",
+      "source": ".agent-runtime/reference-model/wilson-landis/one-solid-circular-kgd-native-r1/disk.msh",
+      "archived": ".archive/20261204-circular-native-and-startup-qualified/objects/c8fbe5efb85f9c676dcbaa8a14a7ae2fc40d4e7ff1e8d6e882762e7ab9012273/disk.msh"
+    },
+    {
+      "logical": ".agent-runtime/reference-model/wilson-landis/one-solid-circular-kgd-native-r1/one-solid-circular-kgd-native-r1.log",
+      "sha256": "74920254a82e0498e6f34ad36a5496ee3e50a4a78ce6fbdd09a381855563d49c",
+      "source": ".agent-runtime/reference-model/wilson-landis/one-solid-circular-kgd-native-r1/one-solid-circular-kgd-native-r1.log",
+      "archived": ".archive/20261204-circular-native-and-startup-qualified/objects/74920254a82e0498e6f34ad36a5496ee3e50a4a78ce6fbdd09a381855563d49c/one-solid-circular-kgd-native-r1.log"
+    },
+    {
+      "logical": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/one-solid-coupled-flow-cohort-r1/moose_app/four_phase_fracture-opt",
+      "sha256": "7ac436fb61aabde7950da0afb253c1204dbb400ac2e36f334ba610dfeaabf373",
+      "source": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/one-solid-coupled-flow-cohort-r1/moose_app/four_phase_fracture-opt",
+      "archived": ".archive/20261204-circular-native-and-startup-qualified/objects/7ac436fb61aabde7950da0afb253c1204dbb400ac2e36f334ba610dfeaabf373/four_phase_fracture-opt"
+    },
+    {
+      "logical": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/one-solid-coupled-flow-cohort-r1/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0",
+      "sha256": "207202fcdf5585252d9ceb2256eec2545a47d1768ea69fd419ce086a98e06903",
+      "source": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/one-solid-coupled-flow-cohort-r1/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0",
+      "archived": ".archive/20261204-circular-native-and-startup-qualified/objects/207202fcdf5585252d9ceb2256eec2545a47d1768ea69fd419ce086a98e06903/libfour_phase_fracture-opt.so.0.0.0"
+    },
+    {
+      "logical": "build/reference-model/wilson-landis/one-solid-circular-kgd-native-r1.e",
+      "sha256": "2b2517c3a4da42aa8216184055b447392eba721c97dc65b8bfe1d77dedc6b44e",
+      "source": "build/reference-model/wilson-landis/one-solid-circular-kgd-native-r1.e",
+      "archived": ".archive/20261204-circular-native-and-startup-qualified/objects/2b2517c3a4da42aa8216184055b447392eba721c97dc65b8bfe1d77dedc6b44e/one-solid-circular-kgd-native-r1.e"
+    },
+    {
+      "logical": "build/reference-model/wilson-landis/one-solid-circular-kgd-native-r1.csv",
+      "sha256": "5e06b63a9e48e6ec556215d33897bf4e13ae35b97a909fc5b31f9ef244b99229",
+      "source": "build/reference-model/wilson-landis/one-solid-circular-kgd-native-r1.csv",
+      "archived": ".archive/20261204-circular-native-and-startup-qualified/objects/5e06b63a9e48e6ec556215d33897bf4e13ae35b97a909fc5b31f9ef244b99229/one-solid-circular-kgd-native-r1.csv"
+    },
+    {
+      "logical": "validation/evidence/reference-model/one-solid-circular-kgd-fresh-three-step-r1.json",
+      "sha256": "37c89cc283fbe20ecfe75cc88c7d35970b776d84580b05cfbe8a374144cf660d",
+      "source": "validation/evidence/reference-model/one-solid-circular-kgd-fresh-three-step-r1.json",
+      "archived": ".archive/20261204-circular-native-and-startup-qualified/objects/37c89cc283fbe20ecfe75cc88c7d35970b776d84580b05cfbe8a374144cf660d/one-solid-circular-kgd-fresh-three-step-r1.json"
+    },
+    {
+      "logical": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/circular_kgd.py",
+      "sha256": "c7a7397fe5353d8ab89c3a2b511548a5c365e5dbd767b2532d4fdaa5035f3fba",
+      "source": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/circular_kgd.py",
+      "archived": ".archive/20261204-circular-native-and-startup-qualified/objects/c7a7397fe5353d8ab89c3a2b511548a5c365e5dbd767b2532d4fdaa5035f3fba/circular_kgd.py"
+    },
+    {
+      "logical": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/kgd.py",
+      "sha256": "030863dbc1291071a368a8c919a503e1485da49181d557475ca42979738abcc1",
+      "source": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/kgd.py",
+      "archived": ".archive/20261204-circular-native-and-startup-qualified/objects/030863dbc1291071a368a8c919a503e1485da49181d557475ca42979738abcc1/kgd.py"
+    },
+    {
+      "logical": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/rectangular_circular_mesh.py",
+      "sha256": "533969016d687b60853dd6392728442f5eb85b0dc7e5f1580e115f7982f506b0",
+      "source": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/rectangular_circular_mesh.py",
+      "archived": ".archive/20261204-circular-native-and-startup-qualified/objects/533969016d687b60853dd6392728442f5eb85b0dc7e5f1580e115f7982f506b0/rectangular_circular_mesh.py"
+    },
+    {
+      "logical": ".agent-runtime/reference-model/wilson-landis/one-solid-circular-kgd-fresh-three-step-r1/flow.i",
+      "sha256": "e7ec61935811469b405605461bc1a6ab23420bc2672c4231d9c0e45d47f16122",
+      "source": ".agent-runtime/reference-model/wilson-landis/one-solid-circular-kgd-fresh-three-step-r1/flow.i",
+      "archived": ".archive/20261204-circular-native-and-startup-qualified/objects/e7ec61935811469b405605461bc1a6ab23420bc2672c4231d9c0e45d47f16122/flow.i"
+    },
+    {
+      "logical": ".agent-runtime/reference-model/wilson-landis/one-solid-circular-kgd-fresh-three-step-r1/disk.msh",
+      "sha256": "c8fbe5efb85f9c676dcbaa8a14a7ae2fc40d4e7ff1e8d6e882762e7ab9012273",
+      "source": ".agent-runtime/reference-model/wilson-landis/one-solid-circular-kgd-fresh-three-step-r1/disk.msh",
+      "archived": ".archive/20261204-circular-native-and-startup-qualified/objects/c8fbe5efb85f9c676dcbaa8a14a7ae2fc40d4e7ff1e8d6e882762e7ab9012273/disk.msh"
+    },
+    {
+      "logical": ".agent-runtime/reference-model/wilson-landis/one-solid-circular-kgd-fresh-three-step-r1/one-solid-circular-kgd-fresh-three-step-r1.log",
+      "sha256": "879255319e54c7a3a78a6a8f2bb74f5ccf3a76e8c06ce8c57f59744b6dccad1c",
+      "source": ".agent-runtime/reference-model/wilson-landis/one-solid-circular-kgd-fresh-three-step-r1/one-solid-circular-kgd-fresh-three-step-r1.log",
+      "archived": ".archive/20261204-circular-native-and-startup-qualified/objects/879255319e54c7a3a78a6a8f2bb74f5ccf3a76e8c06ce8c57f59744b6dccad1c/one-solid-circular-kgd-fresh-three-step-r1.log"
+    },
+    {
+      "logical": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/one-solid-coupled-flow-cohort-r1/moose_app/four_phase_fracture-opt",
+      "sha256": "7ac436fb61aabde7950da0afb253c1204dbb400ac2e36f334ba610dfeaabf373",
+      "source": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/one-solid-coupled-flow-cohort-r1/moose_app/four_phase_fracture-opt",
+      "archived": ".archive/20261204-circular-native-and-startup-qualified/objects/7ac436fb61aabde7950da0afb253c1204dbb400ac2e36f334ba610dfeaabf373/four_phase_fracture-opt"
+    },
+    {
+      "logical": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/one-solid-coupled-flow-cohort-r1/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0",
+      "sha256": "207202fcdf5585252d9ceb2256eec2545a47d1768ea69fd419ce086a98e06903",
+      "source": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/one-solid-coupled-flow-cohort-r1/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0",
+      "archived": ".archive/20261204-circular-native-and-startup-qualified/objects/207202fcdf5585252d9ceb2256eec2545a47d1768ea69fd419ce086a98e06903/libfour_phase_fracture-opt.so.0.0.0"
+    },
+    {
+      "logical": "build/reference-model/wilson-landis/one-solid-circular-kgd-fresh-three-step-r1.e",
+      "sha256": "c5ced770e8ca1f13ca1107c57fdf7af38c66dd6cf060c4780607b20037fca512",
+      "source": "build/reference-model/wilson-landis/one-solid-circular-kgd-fresh-three-step-r1.e",
+      "archived": ".archive/20261204-circular-native-and-startup-qualified/objects/c5ced770e8ca1f13ca1107c57fdf7af38c66dd6cf060c4780607b20037fca512/one-solid-circular-kgd-fresh-three-step-r1.e"
+    },
+    {
+      "logical": "build/reference-model/wilson-landis/one-solid-circular-kgd-fresh-three-step-r1.csv",
+      "sha256": "90e7feca6cf9e03662e65a8c6b171d3276de48c2fd515efb5a2ec333ab86d327",
+      "source": "build/reference-model/wilson-landis/one-solid-circular-kgd-fresh-three-step-r1.csv",
+      "archived": ".archive/20261204-circular-native-and-startup-qualified/objects/90e7feca6cf9e03662e65a8c6b171d3276de48c2fd515efb5a2ec333ab86d327/one-solid-circular-kgd-fresh-three-step-r1.csv"
+    },
+    {
+      "logical": "validation/evidence/reference-model/one-solid-circular-kgd-native-mass-r1.json",
+      "sha256": "1edf7885de5188c9dbe77bea28396eab0b276b5d1dc2ef59d2a8afdb6dd1e8a7",
+      "source": "validation/evidence/reference-model/one-solid-circular-kgd-native-mass-r1.json",
+      "archived": ".archive/20261204-circular-native-and-startup-qualified/objects/1edf7885de5188c9dbe77bea28396eab0b276b5d1dc2ef59d2a8afdb6dd1e8a7/one-solid-circular-kgd-native-mass-r1.json"
+    },
+    {
+      "logical": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/verify_circular_kgd_mass.py",
+      "sha256": "1539561ba16aae968f9a6e131f6c428a16280503fa54d8ff0564fa53aba07c74",
+      "source": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/verify_circular_kgd_mass.py",
+      "archived": ".archive/20261204-circular-native-and-startup-qualified/objects/1539561ba16aae968f9a6e131f6c428a16280503fa54d8ff0564fa53aba07c74/verify_circular_kgd_mass.py"
+    },
+    {
+      "logical": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/circular_kgd_fields.py",
+      "sha256": "8fb9f42a9f2e9be1e1a953d65358431fe63ecbbca5b88a20ec57d5867038fdcc",
+      "source": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/circular_kgd_fields.py",
+      "archived": ".archive/20261204-circular-native-and-startup-qualified/objects/8fb9f42a9f2e9be1e1a953d65358431fe63ecbbca5b88a20ec57d5867038fdcc/circular_kgd_fields.py"
+    },
+    {
+      "logical": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/batched_pressure_potential.py",
+      "sha256": "2baa47fcebd1e163fb37d81a18c929f89560c941bcdca8813921f5b8729d6cde",
+      "source": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/batched_pressure_potential.py",
+      "archived": ".archive/20261204-circular-native-and-startup-qualified/objects/2baa47fcebd1e163fb37d81a18c929f89560c941bcdca8813921f5b8729d6cde/batched_pressure_potential.py"
+    },
+    {
+      "logical": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/model.py",
+      "sha256": "800a8ab8b723017ef1f7bc79df5a0ec383c7756217aa466d593c714122ff2bc5",
+      "source": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/model.py",
+      "archived": ".archive/20261204-circular-native-and-startup-qualified/objects/800a8ab8b723017ef1f7bc79df5a0ec383c7756217aa466d593c714122ff2bc5/model.py"
+    },
+    {
+      "logical": "validation/evidence/reference-model/one-solid-circular-kgd-native-r1.json",
+      "sha256": "d3d2db81ee1c60fae26b30854071021535484a0663cefcfa75134619dd17fa05",
+      "source": "validation/evidence/reference-model/one-solid-circular-kgd-native-r1.json",
+      "archived": ".archive/20261204-circular-native-and-startup-qualified/objects/d3d2db81ee1c60fae26b30854071021535484a0663cefcfa75134619dd17fa05/one-solid-circular-kgd-native-r1.json"
+    },
+    {
+      "logical": "build/reference-model/wilson-landis/one-solid-circular-kgd-native-r1.e",
+      "sha256": "2b2517c3a4da42aa8216184055b447392eba721c97dc65b8bfe1d77dedc6b44e",
+      "source": "build/reference-model/wilson-landis/one-solid-circular-kgd-native-r1.e",
+      "archived": ".archive/20261204-circular-native-and-startup-qualified/objects/2b2517c3a4da42aa8216184055b447392eba721c97dc65b8bfe1d77dedc6b44e/one-solid-circular-kgd-native-r1.e"
+    },
+    {
+      "logical": "build/reference-model/wilson-landis/one-solid-circular-kgd-R30-h0p5-m4-r6.e",
+      "sha256": "61b9fef1f4d6acad52f8a53a98652d8e0f4589a8cfed21f23006be1441487fe1",
+      "source": "build/reference-model/wilson-landis/one-solid-circular-kgd-R30-h0p5-m4-r6.e",
+      "archived": ".archive/20261204-circular-native-and-startup-qualified/objects/61b9fef1f4d6acad52f8a53a98652d8e0f4589a8cfed21f23006be1441487fe1/one-solid-circular-kgd-R30-h0p5-m4-r6.e"
+    },
+    {
+      "logical": "validation/evidence/reference-model/one-solid-circular-kgd-fresh-three-step-mass-r1.json",
+      "sha256": "fdbb23e262884caa7d8564a457b6a908845f3464ba7ccec6e2c4c1320bd611f8",
+      "source": "validation/evidence/reference-model/one-solid-circular-kgd-fresh-three-step-mass-r1.json",
+      "archived": ".archive/20261204-circular-native-and-startup-qualified/objects/fdbb23e262884caa7d8564a457b6a908845f3464ba7ccec6e2c4c1320bd611f8/one-solid-circular-kgd-fresh-three-step-mass-r1.json"
+    },
+    {
+      "logical": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/verify_circular_kgd_mass.py",
+      "sha256": "1539561ba16aae968f9a6e131f6c428a16280503fa54d8ff0564fa53aba07c74",
+      "source": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/verify_circular_kgd_mass.py",
+      "archived": ".archive/20261204-circular-native-and-startup-qualified/objects/1539561ba16aae968f9a6e131f6c428a16280503fa54d8ff0564fa53aba07c74/verify_circular_kgd_mass.py"
+    },
+    {
+      "logical": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/circular_kgd_fields.py",
+      "sha256": "8fb9f42a9f2e9be1e1a953d65358431fe63ecbbca5b88a20ec57d5867038fdcc",
+      "source": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/circular_kgd_fields.py",
+      "archived": ".archive/20261204-circular-native-and-startup-qualified/objects/8fb9f42a9f2e9be1e1a953d65358431fe63ecbbca5b88a20ec57d5867038fdcc/circular_kgd_fields.py"
+    },
+    {
+      "logical": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/batched_pressure_potential.py",
+      "sha256": "2baa47fcebd1e163fb37d81a18c929f89560c941bcdca8813921f5b8729d6cde",
+      "source": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/batched_pressure_potential.py",
+      "archived": ".archive/20261204-circular-native-and-startup-qualified/objects/2baa47fcebd1e163fb37d81a18c929f89560c941bcdca8813921f5b8729d6cde/batched_pressure_potential.py"
+    },
+    {
+      "logical": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/model.py",
+      "sha256": "800a8ab8b723017ef1f7bc79df5a0ec383c7756217aa466d593c714122ff2bc5",
+      "source": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/model.py",
+      "archived": ".archive/20261204-circular-native-and-startup-qualified/objects/800a8ab8b723017ef1f7bc79df5a0ec383c7756217aa466d593c714122ff2bc5/model.py"
+    },
+    {
+      "logical": "validation/evidence/reference-model/one-solid-circular-kgd-fresh-three-step-r1.json",
+      "sha256": "37c89cc283fbe20ecfe75cc88c7d35970b776d84580b05cfbe8a374144cf660d",
+      "source": "validation/evidence/reference-model/one-solid-circular-kgd-fresh-three-step-r1.json",
+      "archived": ".archive/20261204-circular-native-and-startup-qualified/objects/37c89cc283fbe20ecfe75cc88c7d35970b776d84580b05cfbe8a374144cf660d/one-solid-circular-kgd-fresh-three-step-r1.json"
+    },
+    {
+      "logical": "build/reference-model/wilson-landis/one-solid-circular-kgd-fresh-three-step-r1.e",
+      "sha256": "c5ced770e8ca1f13ca1107c57fdf7af38c66dd6cf060c4780607b20037fca512",
+      "source": "build/reference-model/wilson-landis/one-solid-circular-kgd-fresh-three-step-r1.e",
+      "archived": ".archive/20261204-circular-native-and-startup-qualified/objects/c5ced770e8ca1f13ca1107c57fdf7af38c66dd6cf060c4780607b20037fca512/one-solid-circular-kgd-fresh-three-step-r1.e"
+    },
+    {
+      "logical": "build/reference-model/wilson-landis/one-solid-circular-kgd-R30-h0p5-m4-r3-prepare.e",
+      "sha256": "1de22a7cd17662c27c5dd494852304f4023823630a33c7170c235020686921a5",
+      "source": "build/reference-model/wilson-landis/one-solid-circular-kgd-R30-h0p5-m4-r3-prepare.e",
+      "archived": ".archive/20261204-circular-native-and-startup-qualified/objects/1de22a7cd17662c27c5dd494852304f4023823630a33c7170c235020686921a5/one-solid-circular-kgd-R30-h0p5-m4-r3-prepare.e"
+    },
+    {
+      "logical": "validation/evidence/reference-model/one-solid-circular-kgd-native-work-r1.json",
+      "sha256": "2391b382f732d63c5328bc931f9055c4ea93733929ca59eeaebff2a0057b3c17",
+      "source": "validation/evidence/reference-model/one-solid-circular-kgd-native-work-r1.json",
+      "archived": ".archive/20261204-circular-native-and-startup-qualified/objects/2391b382f732d63c5328bc931f9055c4ea93733929ca59eeaebff2a0057b3c17/one-solid-circular-kgd-native-work-r1.json"
+    },
+    {
+      "logical": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/verify_circular_kgd_work.py",
+      "sha256": "0c4742acd79b75ba51b4e2a59c2d465039a2d7aa79016a0fad9e472b5d55bc51",
+      "source": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/verify_circular_kgd_work.py",
+      "archived": ".archive/20261204-circular-native-and-startup-qualified/objects/0c4742acd79b75ba51b4e2a59c2d465039a2d7aa79016a0fad9e472b5d55bc51/verify_circular_kgd_work.py"
+    },
+    {
+      "logical": "validation/evidence/reference-model/one-solid-circular-kgd-native-mass-r1.json",
+      "sha256": "1edf7885de5188c9dbe77bea28396eab0b276b5d1dc2ef59d2a8afdb6dd1e8a7",
+      "source": "validation/evidence/reference-model/one-solid-circular-kgd-native-mass-r1.json",
+      "archived": ".archive/20261204-circular-native-and-startup-qualified/objects/1edf7885de5188c9dbe77bea28396eab0b276b5d1dc2ef59d2a8afdb6dd1e8a7/one-solid-circular-kgd-native-mass-r1.json"
+    },
+    {
+      "logical": "validation/evidence/reference-model/one-solid-circular-kgd-native-r1.json",
+      "sha256": "d3d2db81ee1c60fae26b30854071021535484a0663cefcfa75134619dd17fa05",
+      "source": "validation/evidence/reference-model/one-solid-circular-kgd-native-r1.json",
+      "archived": ".archive/20261204-circular-native-and-startup-qualified/objects/d3d2db81ee1c60fae26b30854071021535484a0663cefcfa75134619dd17fa05/one-solid-circular-kgd-native-r1.json"
+    },
+    {
+      "logical": "build/reference-model/wilson-landis/one-solid-circular-kgd-native-r1.e",
+      "sha256": "2b2517c3a4da42aa8216184055b447392eba721c97dc65b8bfe1d77dedc6b44e",
+      "source": "build/reference-model/wilson-landis/one-solid-circular-kgd-native-r1.e",
+      "archived": ".archive/20261204-circular-native-and-startup-qualified/objects/2b2517c3a4da42aa8216184055b447392eba721c97dc65b8bfe1d77dedc6b44e/one-solid-circular-kgd-native-r1.e"
+    },
+    {
+      "logical": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/circular_kgd_fields.py",
+      "sha256": "8fb9f42a9f2e9be1e1a953d65358431fe63ecbbca5b88a20ec57d5867038fdcc",
+      "source": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/circular_kgd_fields.py",
+      "archived": ".archive/20261204-circular-native-and-startup-qualified/objects/8fb9f42a9f2e9be1e1a953d65358431fe63ecbbca5b88a20ec57d5867038fdcc/circular_kgd_fields.py"
+    },
+    {
+      "logical": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/pressure_potential_direction.py",
+      "sha256": "11e719fbb6a1a5b3d0ee83713572d4ccc026ec8cfac6770d7008ffd6327e355f",
+      "source": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/pressure_potential_direction.py",
+      "archived": ".archive/20261204-circular-native-and-startup-qualified/objects/11e719fbb6a1a5b3d0ee83713572d4ccc026ec8cfac6770d7008ffd6327e355f/pressure_potential_direction.py"
+    },
+    {
+      "logical": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/batched_pressure_potential.py",
+      "sha256": "2baa47fcebd1e163fb37d81a18c929f89560c941bcdca8813921f5b8729d6cde",
+      "source": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/batched_pressure_potential.py",
+      "archived": ".archive/20261204-circular-native-and-startup-qualified/objects/2baa47fcebd1e163fb37d81a18c929f89560c941bcdca8813921f5b8729d6cde/batched_pressure_potential.py"
+    },
+    {
+      "logical": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/verify_circular_exterior.py",
+      "sha256": "3f0c03d29cfe85e9e9146238b394813c3dd403d6de99b7177c1b9c969fa71706",
+      "source": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/verify_circular_exterior.py",
+      "archived": ".archive/20261204-circular-native-and-startup-qualified/objects/3f0c03d29cfe85e9e9146238b394813c3dd403d6de99b7177c1b9c969fa71706/verify_circular_exterior.py"
+    },
+    {
+      "logical": "validation/evidence/reference-model/one-solid-circular-kgd-fresh-three-step-work-r1.json",
+      "sha256": "3fbf2bc860e4254ed90923f6920516678ecaaae3c32f7b0f8de1d6f641151ce9",
+      "source": "validation/evidence/reference-model/one-solid-circular-kgd-fresh-three-step-work-r1.json",
+      "archived": ".archive/20261204-circular-native-and-startup-qualified/objects/3fbf2bc860e4254ed90923f6920516678ecaaae3c32f7b0f8de1d6f641151ce9/one-solid-circular-kgd-fresh-three-step-work-r1.json"
+    },
+    {
+      "logical": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/verify_circular_kgd_work.py",
+      "sha256": "0c4742acd79b75ba51b4e2a59c2d465039a2d7aa79016a0fad9e472b5d55bc51",
+      "source": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/verify_circular_kgd_work.py",
+      "archived": ".archive/20261204-circular-native-and-startup-qualified/objects/0c4742acd79b75ba51b4e2a59c2d465039a2d7aa79016a0fad9e472b5d55bc51/verify_circular_kgd_work.py"
+    },
+    {
+      "logical": "validation/evidence/reference-model/one-solid-circular-kgd-fresh-three-step-mass-r1.json",
+      "sha256": "fdbb23e262884caa7d8564a457b6a908845f3464ba7ccec6e2c4c1320bd611f8",
+      "source": "validation/evidence/reference-model/one-solid-circular-kgd-fresh-three-step-mass-r1.json",
+      "archived": ".archive/20261204-circular-native-and-startup-qualified/objects/fdbb23e262884caa7d8564a457b6a908845f3464ba7ccec6e2c4c1320bd611f8/one-solid-circular-kgd-fresh-three-step-mass-r1.json"
+    },
+    {
+      "logical": "validation/evidence/reference-model/one-solid-circular-kgd-fresh-three-step-r1.json",
+      "sha256": "37c89cc283fbe20ecfe75cc88c7d35970b776d84580b05cfbe8a374144cf660d",
+      "source": "validation/evidence/reference-model/one-solid-circular-kgd-fresh-three-step-r1.json",
+      "archived": ".archive/20261204-circular-native-and-startup-qualified/objects/37c89cc283fbe20ecfe75cc88c7d35970b776d84580b05cfbe8a374144cf660d/one-solid-circular-kgd-fresh-three-step-r1.json"
+    },
+    {
+      "logical": "build/reference-model/wilson-landis/one-solid-circular-kgd-fresh-three-step-r1.e",
+      "sha256": "c5ced770e8ca1f13ca1107c57fdf7af38c66dd6cf060c4780607b20037fca512",
+      "source": "build/reference-model/wilson-landis/one-solid-circular-kgd-fresh-three-step-r1.e",
+      "archived": ".archive/20261204-circular-native-and-startup-qualified/objects/c5ced770e8ca1f13ca1107c57fdf7af38c66dd6cf060c4780607b20037fca512/one-solid-circular-kgd-fresh-three-step-r1.e"
+    },
+    {
+      "logical": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/circular_kgd_fields.py",
+      "sha256": "8fb9f42a9f2e9be1e1a953d65358431fe63ecbbca5b88a20ec57d5867038fdcc",
+      "source": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/circular_kgd_fields.py",
+      "archived": ".archive/20261204-circular-native-and-startup-qualified/objects/8fb9f42a9f2e9be1e1a953d65358431fe63ecbbca5b88a20ec57d5867038fdcc/circular_kgd_fields.py"
+    },
+    {
+      "logical": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/pressure_potential_direction.py",
+      "sha256": "11e719fbb6a1a5b3d0ee83713572d4ccc026ec8cfac6770d7008ffd6327e355f",
+      "source": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/pressure_potential_direction.py",
+      "archived": ".archive/20261204-circular-native-and-startup-qualified/objects/11e719fbb6a1a5b3d0ee83713572d4ccc026ec8cfac6770d7008ffd6327e355f/pressure_potential_direction.py"
+    },
+    {
+      "logical": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/batched_pressure_potential.py",
+      "sha256": "2baa47fcebd1e163fb37d81a18c929f89560c941bcdca8813921f5b8729d6cde",
+      "source": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/batched_pressure_potential.py",
+      "archived": ".archive/20261204-circular-native-and-startup-qualified/objects/2baa47fcebd1e163fb37d81a18c929f89560c941bcdca8813921f5b8729d6cde/batched_pressure_potential.py"
+    },
+    {
+      "logical": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/verify_circular_exterior.py",
+      "sha256": "3f0c03d29cfe85e9e9146238b394813c3dd403d6de99b7177c1b9c969fa71706",
+      "source": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/verify_circular_exterior.py",
+      "archived": ".archive/20261204-circular-native-and-startup-qualified/objects/3f0c03d29cfe85e9e9146238b394813c3dd403d6de99b7177c1b9c969fa71706/verify_circular_exterior.py"
+    },
+    {
+      "logical": "validation/evidence/reference-model/one-solid-circular-kgd-native-field-replay-r1.json",
+      "sha256": "7ee1db5b4c4bae51698c2a32a181341d3f8772f2e8084f8ef95a968c1bbd7c89",
+      "source": "validation/evidence/reference-model/one-solid-circular-kgd-native-field-replay-r1.json",
+      "archived": ".archive/20261204-circular-native-and-startup-qualified/objects/7ee1db5b4c4bae51698c2a32a181341d3f8772f2e8084f8ef95a968c1bbd7c89/one-solid-circular-kgd-native-field-replay-r1.json"
+    },
+    {
+      "logical": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/verify_circular_kgd_restart.py",
+      "sha256": "d3ea12cea28b767adfd2176a42276b4777a4a5d31cfb72fb8dbb4d416a62b4ae",
+      "source": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/verify_circular_kgd_restart.py",
+      "archived": ".archive/20261204-circular-native-and-startup-qualified/objects/d3ea12cea28b767adfd2176a42276b4777a4a5d31cfb72fb8dbb4d416a62b4ae/verify_circular_kgd_restart.py"
+    },
+    {
+      "logical": "validation/evidence/reference-model/one-solid-circular-kgd-native-r1.json",
+      "sha256": "d3d2db81ee1c60fae26b30854071021535484a0663cefcfa75134619dd17fa05",
+      "source": "validation/evidence/reference-model/one-solid-circular-kgd-native-r1.json",
+      "archived": ".archive/20261204-circular-native-and-startup-qualified/objects/d3d2db81ee1c60fae26b30854071021535484a0663cefcfa75134619dd17fa05/one-solid-circular-kgd-native-r1.json"
+    },
+    {
+      "logical": "validation/evidence/reference-model/one-solid-circular-kgd-fresh-three-step-r1.json",
+      "sha256": "37c89cc283fbe20ecfe75cc88c7d35970b776d84580b05cfbe8a374144cf660d",
+      "source": "validation/evidence/reference-model/one-solid-circular-kgd-fresh-three-step-r1.json",
+      "archived": ".archive/20261204-circular-native-and-startup-qualified/objects/37c89cc283fbe20ecfe75cc88c7d35970b776d84580b05cfbe8a374144cf660d/one-solid-circular-kgd-fresh-three-step-r1.json"
+    },
+    {
+      "logical": "validation/evidence/reference-model/one-solid-circular-kgd-R30-h0p5-m4-r6.json",
+      "sha256": "c49707f1065f4e62868fe2b7cdd8b8cf9b70daf7098807b88f604890062425b7",
+      "source": "validation/evidence/reference-model/one-solid-circular-kgd-R30-h0p5-m4-r6.json",
+      "archived": ".archive/20261204-circular-native-and-startup-qualified/objects/c49707f1065f4e62868fe2b7cdd8b8cf9b70daf7098807b88f604890062425b7/one-solid-circular-kgd-R30-h0p5-m4-r6.json"
+    },
+    {
+      "logical": "build/reference-model/wilson-landis/one-solid-circular-kgd-native-r1.e",
+      "sha256": "2b2517c3a4da42aa8216184055b447392eba721c97dc65b8bfe1d77dedc6b44e",
+      "source": "build/reference-model/wilson-landis/one-solid-circular-kgd-native-r1.e",
+      "archived": ".archive/20261204-circular-native-and-startup-qualified/objects/2b2517c3a4da42aa8216184055b447392eba721c97dc65b8bfe1d77dedc6b44e/one-solid-circular-kgd-native-r1.e"
+    },
+    {
+      "logical": "build/reference-model/wilson-landis/one-solid-circular-kgd-fresh-three-step-r1.e",
+      "sha256": "c5ced770e8ca1f13ca1107c57fdf7af38c66dd6cf060c4780607b20037fca512",
+      "source": "build/reference-model/wilson-landis/one-solid-circular-kgd-fresh-three-step-r1.e",
+      "archived": ".archive/20261204-circular-native-and-startup-qualified/objects/c5ced770e8ca1f13ca1107c57fdf7af38c66dd6cf060c4780607b20037fca512/one-solid-circular-kgd-fresh-three-step-r1.e"
+    },
+    {
+      "logical": "build/reference-model/wilson-landis/one-solid-circular-kgd-R30-h0p5-m4-r6.e",
+      "sha256": "61b9fef1f4d6acad52f8a53a98652d8e0f4589a8cfed21f23006be1441487fe1",
+      "source": "build/reference-model/wilson-landis/one-solid-circular-kgd-R30-h0p5-m4-r6.e",
+      "archived": ".archive/20261204-circular-native-and-startup-qualified/objects/61b9fef1f4d6acad52f8a53a98652d8e0f4589a8cfed21f23006be1441487fe1/one-solid-circular-kgd-R30-h0p5-m4-r6.e"
+    },
+    {
+      "logical": "validation/evidence/reference-model/one-solid-circular-kgd-native-guards-r1.json",
+      "sha256": "cbaacdb8869bb20ad876189092e198c78f639a205187951b83be28428cc5dc98",
+      "source": "validation/evidence/reference-model/one-solid-circular-kgd-native-guards-r1.json",
+      "archived": ".archive/20261204-circular-native-and-startup-qualified/objects/cbaacdb8869bb20ad876189092e198c78f639a205187951b83be28428cc5dc98/one-solid-circular-kgd-native-guards-r1.json"
+    },
+    {
+      "logical": "validation/reference_model/wilson_landis/circular_kgd.py",
+      "sha256": "c7a7397fe5353d8ab89c3a2b511548a5c365e5dbd767b2532d4fdaa5035f3fba",
+      "source": "validation/reference_model/wilson_landis/circular_kgd.py",
+      "archived": ".archive/20261204-circular-native-and-startup-qualified/objects/c7a7397fe5353d8ab89c3a2b511548a5c365e5dbd767b2532d4fdaa5035f3fba/circular_kgd.py"
+    },
+    {
+      "logical": "validation/evidence/reference-model/one-solid-circular-kgd-R30-h0p5-m4-r6.json",
+      "sha256": "c49707f1065f4e62868fe2b7cdd8b8cf9b70daf7098807b88f604890062425b7",
+      "source": "validation/evidence/reference-model/one-solid-circular-kgd-R30-h0p5-m4-r6.json",
+      "archived": ".archive/20261204-circular-native-and-startup-qualified/objects/c49707f1065f4e62868fe2b7cdd8b8cf9b70daf7098807b88f604890062425b7/one-solid-circular-kgd-R30-h0p5-m4-r6.json"
+    },
+    {
+      "logical": ".agent-runtime/circular-native-guards-r1/radius.log",
+      "sha256": "158aae335c3f56a5b5a964d1acfaa15e780a578f78f9c1ea44841f02ae1091a9",
+      "source": ".agent-runtime/circular-native-guards-r1/radius.log",
+      "archived": ".archive/20261204-circular-native-and-startup-qualified/objects/158aae335c3f56a5b5a964d1acfaa15e780a578f78f9c1ea44841f02ae1091a9/radius.log"
+    },
+    {
+      "logical": ".agent-runtime/circular-native-guards-r1/material.log",
+      "sha256": "06ef32a770dd33f785df156f571186a1ca048c649a2a0be5a8106c7942044c86",
+      "source": ".agent-runtime/circular-native-guards-r1/material.log",
+      "archived": ".archive/20261204-circular-native-and-startup-qualified/objects/06ef32a770dd33f785df156f571186a1ca048c649a2a0be5a8106c7942044c86/material.log"
+    },
+    {
+      "logical": ".agent-runtime/circular-native-guards-r1/modes.log",
+      "sha256": "07c11f6c55562bdd8e266d732da60f01926d91adc2504bf8d2d79c8e1876ec4a",
+      "source": ".agent-runtime/circular-native-guards-r1/modes.log",
+      "archived": ".archive/20261204-circular-native-and-startup-qualified/objects/07c11f6c55562bdd8e266d732da60f01926d91adc2504bf8d2d79c8e1876ec4a/modes.log"
+    },
+    {
+      "logical": ".agent-runtime/circular-native-guards-r1/controller.log",
+      "sha256": "ac79e344013cb4b535b8a5261c57924e372220857b0ed5f1ec8d618c793fb4f1",
+      "source": ".agent-runtime/circular-native-guards-r1/controller.log",
+      "archived": ".archive/20261204-circular-native-and-startup-qualified/objects/ac79e344013cb4b535b8a5261c57924e372220857b0ed5f1ec8d618c793fb4f1/controller.log"
+    },
+    {
+      "logical": "validation/evidence/reference-model/one-solid-circular-kgd-three-step-admissibility-r1.json",
+      "sha256": "f38bfd2ca5a8d751fdb5dec2008eca45dbdc49d0870c495ec1fb58286441371a",
+      "source": "validation/evidence/reference-model/one-solid-circular-kgd-three-step-admissibility-r1.json",
+      "archived": ".archive/20261204-circular-native-and-startup-qualified/objects/f38bfd2ca5a8d751fdb5dec2008eca45dbdc49d0870c495ec1fb58286441371a/one-solid-circular-kgd-three-step-admissibility-r1.json"
+    },
+    {
+      "logical": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/verify_circular_kgd_admissibility.py",
+      "sha256": "05ca07faff24d330f10883978ed82269bd74700969a5b435cf1863ecf76d4623",
+      "source": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/verify_circular_kgd_admissibility.py",
+      "archived": ".archive/20261204-circular-native-and-startup-qualified/objects/05ca07faff24d330f10883978ed82269bd74700969a5b435cf1863ecf76d4623/verify_circular_kgd_admissibility.py"
+    },
+    {
+      "logical": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/circular_kgd_fields.py",
+      "sha256": "8fb9f42a9f2e9be1e1a953d65358431fe63ecbbca5b88a20ec57d5867038fdcc",
+      "source": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/circular_kgd_fields.py",
+      "archived": ".archive/20261204-circular-native-and-startup-qualified/objects/8fb9f42a9f2e9be1e1a953d65358431fe63ecbbca5b88a20ec57d5867038fdcc/circular_kgd_fields.py"
+    },
+    {
+      "logical": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/batched_pressure_potential.py",
+      "sha256": "2baa47fcebd1e163fb37d81a18c929f89560c941bcdca8813921f5b8729d6cde",
+      "source": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/batched_pressure_potential.py",
+      "archived": ".archive/20261204-circular-native-and-startup-qualified/objects/2baa47fcebd1e163fb37d81a18c929f89560c941bcdca8813921f5b8729d6cde/batched_pressure_potential.py"
+    },
+    {
+      "logical": "validation/evidence/reference-model/one-solid-circular-kgd-fresh-three-step-r1.json",
+      "sha256": "37c89cc283fbe20ecfe75cc88c7d35970b776d84580b05cfbe8a374144cf660d",
+      "source": "validation/evidence/reference-model/one-solid-circular-kgd-fresh-three-step-r1.json",
+      "archived": ".archive/20261204-circular-native-and-startup-qualified/objects/37c89cc283fbe20ecfe75cc88c7d35970b776d84580b05cfbe8a374144cf660d/one-solid-circular-kgd-fresh-three-step-r1.json"
+    },
+    {
+      "logical": "build/reference-model/wilson-landis/one-solid-circular-kgd-fresh-three-step-r1.e",
+      "sha256": "c5ced770e8ca1f13ca1107c57fdf7af38c66dd6cf060c4780607b20037fca512",
+      "source": "build/reference-model/wilson-landis/one-solid-circular-kgd-fresh-three-step-r1.e",
+      "archived": ".archive/20261204-circular-native-and-startup-qualified/objects/c5ced770e8ca1f13ca1107c57fdf7af38c66dd6cf060c4780607b20037fca512/one-solid-circular-kgd-fresh-three-step-r1.e"
+    },
+    {
+      "logical": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/build/reference-model/wilson-landis/one-solid-circular-kgd-R30-h0p5-m4-r6_cp/0002-mesh.cpa.gz/1/header.gz",
+      "sha256": "2af46d1e78dc69163785c104be5661a20456ec91eb59f15fbe9fb73254d81c0b",
+      "source": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/build/reference-model/wilson-landis/one-solid-circular-kgd-R30-h0p5-m4-r6_cp/0002-mesh.cpa.gz/1/header.gz",
+      "archived": ".archive/20261204-circular-native-and-startup-qualified/objects/2af46d1e78dc69163785c104be5661a20456ec91eb59f15fbe9fb73254d81c0b/header.gz"
+    },
+    {
+      "logical": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/build/reference-model/wilson-landis/one-solid-circular-kgd-R30-h0p5-m4-r6_cp/0002-mesh.cpa.gz/1/split-1-0.gz",
+      "sha256": "f83c62642a4135ff8a92b72905074bb81e7e0b1cecc424377d09e9a11f546e49",
+      "source": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/build/reference-model/wilson-landis/one-solid-circular-kgd-R30-h0p5-m4-r6_cp/0002-mesh.cpa.gz/1/split-1-0.gz",
+      "archived": ".archive/20261204-circular-native-and-startup-qualified/objects/f83c62642a4135ff8a92b72905074bb81e7e0b1cecc424377d09e9a11f546e49/split-1-0.gz"
+    },
+    {
+      "logical": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/build/reference-model/wilson-landis/one-solid-circular-kgd-R30-h0p5-m4-r6_cp/0002-mesh.cpa.gz/meta_data_mesh.rd/data",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/build/reference-model/wilson-landis/one-solid-circular-kgd-R30-h0p5-m4-r6_cp/0002-mesh.cpa.gz/meta_data_mesh.rd/data",
+      "archived": ".archive/20261204-circular-native-and-startup-qualified/objects/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855/data"
+    },
+    {
+      "logical": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/build/reference-model/wilson-landis/one-solid-circular-kgd-R30-h0p5-m4-r6_cp/0002-mesh.cpa.gz/meta_data_mesh.rd/header",
+      "sha256": "c163a910625e340d8ef23bacac17fe23a6f11c7967e7367f7b1377576475114e",
+      "source": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/build/reference-model/wilson-landis/one-solid-circular-kgd-R30-h0p5-m4-r6_cp/0002-mesh.cpa.gz/meta_data_mesh.rd/header",
+      "archived": ".archive/20261204-circular-native-and-startup-qualified/objects/c163a910625e340d8ef23bacac17fe23a6f11c7967e7367f7b1377576475114e/header"
+    },
+    {
+      "logical": "build/reference-model/wilson-landis/one-solid-circular-kgd-R30-h0p5-m4-r6_cp/0002-restart-0.rd/data",
+      "sha256": "dc48abb41f4b1301c01664822e803e42faca82fcd21edc2e01e1273f18e93d34",
+      "source": "build/reference-model/wilson-landis/one-solid-circular-kgd-R30-h0p5-m4-r6_cp/0002-restart-0.rd/data",
+      "archived": ".archive/20261204-circular-native-and-startup-qualified/objects/dc48abb41f4b1301c01664822e803e42faca82fcd21edc2e01e1273f18e93d34/data"
+    },
+    {
+      "logical": "build/reference-model/wilson-landis/one-solid-circular-kgd-R30-h0p5-m4-r6_cp/0002-restart-0.rd/header",
+      "sha256": "45647b0bbe78b20781d9e49ab7874db86d43645601c3b6980847a861f80f9837",
+      "source": "build/reference-model/wilson-landis/one-solid-circular-kgd-R30-h0p5-m4-r6_cp/0002-restart-0.rd/header",
+      "archived": ".archive/20261204-circular-native-and-startup-qualified/objects/45647b0bbe78b20781d9e49ab7874db86d43645601c3b6980847a861f80f9837/header"
+    },
+    {
+      "logical": "GOAL.md",
+      "sha256": "ec8d16cbeb707c561b68e3f82613aea946efb8383b9c743be7c9b4edeeab37dc",
+      "source": "GOAL.md",
+      "archived": ".archive/20261204-circular-native-and-startup-qualified/objects/ec8d16cbeb707c561b68e3f82613aea946efb8383b9c743be7c9b4edeeab37dc/GOAL.md"
+    },
+    {
+      "logical": "validation/README.md",
+      "sha256": "37bebe9fcc3cdc92217e2aa258e6a62653b60c3fc1b86ecc0ed28ecfc162458c",
+      "source": "validation/README.md",
+      "archived": ".archive/20261204-circular-native-and-startup-qualified/objects/37bebe9fcc3cdc92217e2aa258e6a62653b60c3fc1b86ecc0ed28ecfc162458c/README.md"
+    },
+    {
+      "logical": "validation/verification-matrix.md",
+      "sha256": "79a23db98249bfd48f725d41d3eb4b4fcc25b5f7565db9b0ac5330c36e1f5b4f",
+      "source": "validation/verification-matrix.md",
+      "archived": ".archive/20261204-circular-native-and-startup-qualified/objects/79a23db98249bfd48f725d41d3eb4b4fcc25b5f7565db9b0ac5330c36e1f5b4f/verification-matrix.md"
+    },
+    {
+      "logical": "validation/theory_traceability.yml",
+      "sha256": "1516e92338e372da551944e7eab171a15af1f1f2ea58f20d45af11a28337ebb0",
+      "source": "validation/theory_traceability.yml",
+      "archived": ".archive/20261204-circular-native-and-startup-qualified/objects/1516e92338e372da551944e7eab171a15af1f1f2ea58f20d45af11a28337ebb0/theory_traceability.yml"
+    },
+    {
+      "logical": "moose_app/EQUATION_MAP.md",
+      "sha256": "99e724f8a738253f4f6870de44568b4881e061bbe4dbed5b3ab3396798464fdf",
+      "source": "moose_app/EQUATION_MAP.md",
+      "archived": ".archive/20261204-circular-native-and-startup-qualified/objects/99e724f8a738253f4f6870de44568b4881e061bbe4dbed5b3ab3396798464fdf/EQUATION_MAP.md"
+    },
+    {
+      "logical": "agent_workflows/two-phase-refocus.md",
+      "sha256": "d322d82ca8674f8f19743ae0df699abf75e54dde4efc9c979cf2008e03c3c22e",
+      "source": "agent_workflows/two-phase-refocus.md",
+      "archived": ".archive/20261204-circular-native-and-startup-qualified/objects/d322d82ca8674f8f19743ae0df699abf75e54dde4efc9c979cf2008e03c3c22e/two-phase-refocus.md"
+    },
+    {
+      "logical": ".agent-runtime/circular-kgd-adaptive-default-input-regression/prepare.i",
+      "sha256": "3d93dbdea4a4a4641eaeadc3fd7fe70a8729cda7150b11fe4b333b6b7540da14",
+      "source": ".agent-runtime/circular-kgd-adaptive-default-input-regression/prepare.i",
+      "archived": ".archive/20261204-circular-native-and-startup-qualified/objects/3d93dbdea4a4a4641eaeadc3fd7fe70a8729cda7150b11fe4b333b6b7540da14/prepare.i"
+    },
+    {
+      "logical": ".agent-runtime/wl-kgd-source-recheck-r1.txt",
+      "sha256": "a9ad98ca69e72bf1f6968a4c5fb1cad91e3ede169872f19f8f3c153715a613f2",
+      "source": ".agent-runtime/wl-kgd-source-recheck-r1.txt",
+      "archived": ".archive/20261204-circular-native-and-startup-qualified/objects/a9ad98ca69e72bf1f6968a4c5fb1cad91e3ede169872f19f8f3c153715a613f2/wl-kgd-source-recheck-r1.txt"
+    },
+    {
+      "logical": "references/pdfs/wilson-landis-2016-phase-field-modeling-hydraulic-fracture-journal.pdf",
+      "sha256": "c09f70bfe707a969e22cabc0fbe376154824f3523e86d92400dc50d152580d6a",
+      "source": "references/pdfs/wilson-landis-2016-phase-field-modeling-hydraulic-fracture-journal.pdf",
+      "archived": ".archive/20261204-circular-native-and-startup-qualified/objects/c09f70bfe707a969e22cabc0fbe376154824f3523e86d92400dc50d152580d6a/wilson-landis-2016-phase-field-modeling-hydraulic-fracture-journal.pdf"
+    },
+    {
+      "logical": "references/notes/wilson-landis-2016-hydraulic-fracture.md",
+      "sha256": "7499689d36553091e8a43af1f107bd4bec7fbf4f25fabe514977d93b2d5675ea",
+      "source": "references/notes/wilson-landis-2016-hydraulic-fracture.md",
+      "archived": ".archive/20261204-circular-native-and-startup-qualified/objects/7499689d36553091e8a43af1f107bd4bec7fbf4f25fabe514977d93b2d5675ea/wilson-landis-2016-hydraulic-fracture.md"
+    },
+    {
+      "logical": "validation/evidence/reference-model/wilson-landis-toughness-normalization.json",
+      "sha256": "26e2608b0540ebd13ed287074448fcb89bf748aab204f22dc8455bad4b07e4b2",
+      "source": "validation/evidence/reference-model/wilson-landis-toughness-normalization.json",
+      "archived": ".archive/20261204-circular-native-and-startup-qualified/objects/26e2608b0540ebd13ed287074448fcb89bf748aab204f22dc8455bad4b07e4b2/wilson-landis-toughness-normalization.json"
+    },
+    {
+      "logical": ".agent-runtime/circular-kgd-source-cohort-r1/manifest.json",
+      "sha256": "fc79f47c75fa4d351c657758f19a533c44e2680033bfdaccd2273c12d702fe53",
+      "source": ".agent-runtime/circular-kgd-source-cohort-r1/manifest.json",
+      "archived": ".archive/20261204-circular-native-and-startup-qualified/objects/fc79f47c75fa4d351c657758f19a533c44e2680033bfdaccd2273c12d702fe53/manifest.json"
+    },
+    {
+      "logical": ".agent-runtime/circular-adaptive-startup-cohort-r1/manifest.json",
+      "sha256": "753add929f6b522dc8a44c30902cff1acd963872b5301b5f3789dc77509e2a1a",
+      "source": ".agent-runtime/circular-adaptive-startup-cohort-r1/manifest.json",
+      "archived": ".archive/20261204-circular-native-and-startup-qualified/objects/753add929f6b522dc8a44c30902cff1acd963872b5301b5f3789dc77509e2a1a/manifest.json"
+    },
+    {
+      "logical": ".agent-runtime/circular-native-continuation-cohort-r1/manifest.json",
+      "sha256": "8ad285d22c0ed0b7d463ee1204faeb2abf48b0d79c409e049b8d5cbaed233132",
+      "source": ".agent-runtime/circular-native-continuation-cohort-r1/manifest.json",
+      "archived": ".archive/20261204-circular-native-and-startup-qualified/objects/8ad285d22c0ed0b7d463ee1204faeb2abf48b0d79c409e049b8d5cbaed233132/manifest.json"
+    }
+  ]
+}

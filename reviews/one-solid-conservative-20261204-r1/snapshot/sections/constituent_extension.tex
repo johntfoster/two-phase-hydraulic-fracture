@@ -1,0 +1,56 @@
+\subsection{Constituent extension of the reference damage energy}
+\label{sec:active-constituent-extension}
+
+The solid uses the finite-deformation pressure-coupling damage law developed
+in Section~\ref{sec:ct-native-wl-limit}. We retain the reference notation:
+$G$ and $K$ are drained moduli per reference mixture volume, $K_s$ is the
+mineral bulk modulus, and $\phi_{s0}$ is the reference solid fraction
+\cite{fosterBiotCoupling}. The reference mass
+$\rho_{s0}=\phi_{s0}\bar\rho_{s0}$ stays fixed.
+The admissible data satisfy
+\begin{equation}
+ G>0,\qquad K\geq 2G/3,\qquad 0<K<\phi_{s0}K_s,\qquad
+ \bar J=\bar\rho_{s0}/\bar\rho_s>0.
+ \label{eq:ct-reference-material-moduli}
+\end{equation}
+The functions $W''{}^\pm(\mathbf F,0)$ are the nonnegative tensile and
+compressive parts of the intact reference drained energy, defined by
+Eqs.~\eqref{eq:ct-reference-drained-energy}--\eqref{eq:ct-reference-finite-split}
+with these material data. They sum to the exact intact reference
+energy and recover the Wilson--Landis spectral split to quadratic order.
+We take $g_m(1-\alpha)=\alpha^2(3-2\alpha)$ and the degradation
+$g_d(1-\alpha)$ of Eq.~\eqref{eq:ct-wl-degradation}. The bulk solid law is
+\begin{equation}
+\begin{split}
+ \phi_{s0}\bar\rho_{s0}\psi_s^{\rm pf}
+ ={}&g_d(1-\alpha)W''{}^++W''{}^-\\
+ &+\frac{K_s}{2(\phi_{s0}-K/K_s)[1-g_m(1-\alpha)]}
+ \left[\frac K{K_s}[1-g_m(1-\alpha)]\ln J
+       -\phi_{s0}\ln\bar J\right]^2 .
+\end{split}
+ \label{eq:ct-constituent-energy}
+\end{equation}
+Multiplication by $\rho_{s0}$ gives the bulk energy per reference mixture
+volume. The crack energy is measured per current solid volume:
+\begin{equation}
+ h_s=G_{cs}\left(\frac{\alpha^2}{2\ell_s}
+                +\frac{\ell_s}{2}|\nabla_{\mathbf x}\alpha|^2\right),
+ \qquad J\phi_s h_s=\phi_{s0}\bar J h_s.
+ \label{eq:ct-fracture-density}
+\end{equation}
+The energetic crack force and microstress are
+\begin{equation}
+ \begin{split}
+ Y&=\rho_s\frac{\partial\psi_s^{\rm pf}}{\partial\alpha}
+                   +\phi_s\frac{G_{cs}}{\ell_s}\alpha,\\
+ \boldsymbol\xi_\alpha&=\phi_sG_{cs}\ell_s
+                   \nabla_{\mathbf x}\alpha.
+ \end{split}
+ \label{eq:ct-damage-force}
+\end{equation}
+The spatial gradient of the microstress differentiates the current solid
+fraction. Its reference coefficient is $J\mathbf F^{-1}\boldsymbol\xi_\alpha$.
+The intrinsic-volume penalty is defined for $\alpha<1$; at full damage its
+pressure formulation has the constrained limit $\bar J=1$.
+No residual-stiffness modification or separate small-strain solid law is
+part of this constitutive choice.

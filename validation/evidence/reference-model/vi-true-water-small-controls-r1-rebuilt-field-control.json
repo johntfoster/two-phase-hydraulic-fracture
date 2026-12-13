@@ -1,0 +1,69 @@
+{
+  "scope": "Verify direct fields against the frozen source for an explicit solver cohort.\n\nRequire exact equality of all frozen physical sources and only the declared\npreconditioner addition. Different library hashes are recorded explicitly.\nThe same saved-field gate as the native controls remains 5e-11; solver\ncounters are reported separately. No refined-flow acceptance follows.\n",
+  "reference": "factor-storage-water-n24-in_core-r1",
+  "case": "vi-true-rebuild-water-n24-direct-r1",
+  "passed": true,
+  "physical_sources_byte_identical": true,
+  "source_library_sha256": "f79f04a964e664433c6c673316f7dcf7b783399ac11807743939f6bba34284a5",
+  "rebuilt_library_sha256": "6163b11dd70814a69d2da37efe6e5456a51b6d0fbd1b778d15df848e58493da6",
+  "maximum_absolute_field_difference": 5.511307225812172e-15,
+  "field_errors": {
+    "vals_nod_var1": 0.0,
+    "vals_nod_var2": 3.469446951953614e-18,
+    "vals_nod_var3": 5.421010862427522e-20,
+    "vals_nod_var4": 0.0,
+    "vals_nod_var5": 1.5087774372967225e-20,
+    "vals_nod_var6": 1.2705494208814505e-20,
+    "vals_nod_var7": 2.2065682614424986e-15,
+    "vals_nod_var8": 5.511307225812172e-15,
+    "vals_elem_var1eb1": 2.4385284458063256e-20,
+    "vals_elem_var2eb1": 0.0,
+    "vals_elem_var3eb1": 0.0,
+    "global_energy": 0.0,
+    "global_gas_fraction": 0.0,
+    "global_integral_pressure_cell": 2.908056841006738e-24,
+    "global_mass_w": 0.0,
+    "global_opening_lip": 8.470329472543003e-22,
+    "global_pressure": 0.0,
+    "global_tip_damage": 2.168404344971009e-19,
+    "global_pressure_gauge": 3.8520475917602884e-20
+  },
+  "solver_counters": {
+    "linear_iterations": {
+      "reference": [
+        0.0,
+        0.0,
+        4.0
+      ],
+      "current": [
+        0.0,
+        0.0,
+        4.0
+      ]
+    },
+    "nonlinear_iterations": {
+      "reference": [
+        0.0,
+        0.0,
+        4.0
+      ],
+      "current": [
+        0.0,
+        0.0,
+        4.0
+      ]
+    }
+  },
+  "absolute_gate": 5e-11,
+  "reduced_field_split_and_refined_flow_qualified": false,
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/verify_solver_cohort_rebuild_fields.py": "7431ff1352da2e848b896af569e3c479ddfcbeab01cc002f53af6355b2902bae",
+    ".agent-runtime/vi-field-split-cohort-r3/source-manifest-r1.json": "cb6e023764a5f50d7122123b77ef77d86634c1d6a1be3c3595d081454f8f9e2d",
+    "validation/evidence/reference-model/factor-storage-water-n24-in_core-r1.json": "ea6df07b7bd7e13f9857dcfff662929cc1fc002b9d917f48d7e4046113fd5866",
+    "validation/evidence/reference-model/vi-true-rebuild-water-n24-direct-r1.json": "95ff64421cc154e84f9844391db69fadd8c787061b6b3994a0cb430f9dcbb93b",
+    ".agent-runtime/reference-model/factor-storage-water-n24-in_core-r1/flow.i": "6af1cbe7a87de29ade5522c99c60a2ada55d6f04ded87f3243a57e5bd0e89e9d",
+    ".agent-runtime/reference-model/vi-true-rebuild-water-n24-direct-r1/flow.i": "c756c00893dd17c62953f91de529d02e43c400e7fd9010f974874b00f0bd068f",
+    "build/reference-model/factor-storage-water-n24-in_core-r1.e": "1ddfcb7b825340573ba4b88a311576af0fcafe78651aea76ebe7f23b156de7a8",
+    "build/reference-model/vi-true-rebuild-water-n24-direct-r1.e": "60f72dbdbea9503546b736eaa5d4f93b97825745deb33a1f14907e403a2d1a65"
+  }
+}

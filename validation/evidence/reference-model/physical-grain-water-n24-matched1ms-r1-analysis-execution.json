@@ -1,0 +1,51 @@
+{
+  "scope": "Persistent measured current opening and explicit-compliance phase-profile analysis; physical side and conductance acceptance remain separate.",
+  "case": "physical-grain-water-n24-fixed-scaling-three-step-r1",
+  "state": 2,
+  "stages": [
+    {
+      "stage": 0,
+      "exit_code": 0,
+      "command": [
+        "/home/jfoster/miniconda3/envs/moose/bin/python",
+        "validation/reference_model/measure_intrinsic_opening.py",
+        "physical-grain-water-n24-fixed-scaling-three-step-r1",
+        "--name",
+        "physical-grain-water-n24-matched1ms-r1-opening",
+        "--state",
+        "2",
+        "--stations",
+        "3.5",
+        "3.875",
+        "--straight-horizontal-symmetry"
+      ],
+      "pid": 3691423,
+      "birth_ticks": 57346388,
+      "log": ".agent-runtime/detached-launches/physical-grain-water-n24-matched1ms-r1-stage0.log"
+    },
+    {
+      "stage": 1,
+      "exit_code": 0,
+      "command": [
+        "/home/jfoster/miniconda3/envs/moose/bin/python",
+        "validation/reference_model/measure_compliant_flow_profiles.py",
+        "physical-grain-water-n24-fixed-scaling-three-step-r1",
+        "--opening",
+        "physical-grain-water-n24-matched1ms-r1-opening",
+        "--name",
+        "physical-grain-water-n24-matched1ms-r1-flow-profiles"
+      ],
+      "pid": 3692740,
+      "birth_ticks": 57349237,
+      "log": ".agent-runtime/detached-launches/physical-grain-water-n24-matched1ms-r1-stage1.log"
+    }
+  ],
+  "exodus_unchanged": true,
+  "completed_unix": 1796516370.0794086,
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/run-compliant-opening-profiles.py": "2f17d51e299564a800d8fde4ec63dc010d813ae9fdea12239119908eea071af0",
+    "build/reference-model/physical-grain-water-n24-fixed-scaling-three-step-r1.e": "422c34dd466823591f3953ada8e01b11cf5ca24e4a09ea2b2f1e0f119b669979",
+    ".agent-runtime/detached-launches/physical-grain-water-n24-matched1ms-r1-stage0.log": "d051ee78e7c68d8613f5d08c763dea586a8256a534fffd79672e0495fbd49de4",
+    ".agent-runtime/detached-launches/physical-grain-water-n24-matched1ms-r1-stage1.log": "2356ea425ea1e5c94f5bd1c373b19efb3fefdee0cae90a96183ed3916b5b983b"
+  }
+}

@@ -1,0 +1,263 @@
+{
+  "updated_at": "2026-12-04T18:57:29.949034+00:00",
+  "scope": "Traced homogeneous circular mechanical boundary and targeted serial/MPI/finite-material gates. Existing figure libraries unchanged. Completed R400 segment and46-page dossier, not final objective acceptance.",
+  "bindings": {
+    "validation/evidence/reference-model/circular-boundary-discrete-r2.json": "37a64f9dc15dfca41d4262d4c98460aecc2b9c8311ff85a12592d24f846544ea",
+    "validation/evidence/reference-model/circular-boundary-moduli-r3.json": "82adbc3d450d2bd1043378016b54601cf7d2c0c24880edb595ee2f6356bcfec5",
+    "validation/evidence/reference-model/circular-finite-solid-r1.json": "b88bb61fcf109b56c7296da4cb249d7cc69f7bdedae2bdcd2bbadb17e12b328e",
+    "validation/evidence/reference-model/circular-boundary-mpi2-r1.json": "6f12edad998783152a87b4b2f99edb8b0ed0d305216731d04eb158e3075e8ebb",
+    "validation/evidence/reference-model/figure-06-completed-domain-prefixes-labeled.json": "b898e0a6587ee8bbb0a9c3d4779c35ba73f7385e84d3bffada03367e62a4581f",
+    "validation/evidence/reference-model/current-benchmark-comparison-bundle.json": "8994401d13e2faaa2f70f03a9337a8fe3c23bfac75d2463a7f41bfd2098da0ce",
+    "validation/evidence/reference-model/kgd-printed-viscosity-R400-h0p5-storage-adaptive-restart1-t0p1.json": "718cdf20d53c0bb0bebea25268bdfcd8ef469afaef5c8d4513cd75bdc7d8ee72",
+    "validation/evidence/reference-model/kgd-printed-viscosity-R400-h0p5-storage-adaptive-restart1-t0p1-mass-power.json": "795db5d2a326a733ece2d5f7db4176d6f3a4847b7e6f9abd3a4c583d4916f764",
+    "validation/evidence/reference-model/kgd-printed-viscosity-R400-h0p5-storage-adaptive-restart1-t0p1-admissibility-all-states.json": "b131f9ab220e7f25d2accaa46f2fda37762d41e81f8b0deae163125adfd7b380",
+    "validation/evidence/reference-model/kgd-printed-viscosity-R40-h0p2-L7-recovered-fields-storagewide-t0p001-zero-step-continuity.json": "8b59efd80897e769b7f47e82c05c1af5cb18ae04d6a50c5815663be544f94b6c",
+    "sections/reference_equations.tex": "4d59050beda30d0fcbeffec2058c4ba52cdfa90f8ed1ca0f57aa3ae650797557",
+    "build/main.pdf": "b43a6e8e70e6cf3010961c78f0a7e111180ea7428626b3e2c49e36808be98a28",
+    "build/main.log": "6deb4341db65fb8ef45e1052e76e19b12af245eb45ab2d1d3837c04c75fc3ebf",
+    "build/main.aux": "4b133816ad1de1b4d2f69f53d4912629366b2978a6ea41dbf5d9d46be05e436e",
+    "moose_app/EQUATION_MAP.md": "b7b156fc2a686d87010b97748527f0dc4f072b509bd66bedcbb2c96e192f0eb8",
+    "validation/theory_traceability.yml": "4ec1bd8b5735418df50316d771820919b87f12829f6d06f21d490c1949865246",
+    "references/notes/circular-exterior-boundary.md": "4c66de6294dd224a62e8c3bb1456f3456ef3ac35867f5ca6f80baf71b6591b26",
+    "validation/reference_model/wilson_landis/CIRCULAR_BOUNDARY.md": "918180346b70e60d8cef438d53392b09cc3353eddd2bccab01a3bd1d09b517b4",
+    ".agent-runtime/circular-boundary-mpi-runner/manifest.json": "b1caaf0f6056ac857e5cd1701cf97fcdd9025fd62f02bc50fbd1e4cbe97a3ec4",
+    ".agent-runtime/circular-exterior-build-r2.log": "d24706b9fbe93a0803929843ff97dfc0cb4e34f83570d3ddcfce4d5b68fc8820",
+    "moose_app/include/userobjects/QuarterCircleExteriorData.h": "606951366c0e7bb182878b68948383e68d036bc01f07bea41f2d2f8dff7e9f11",
+    "moose_app/src/userobjects/QuarterCircleExteriorData.C": "c8b59e0613413eaa1f1753b1ef83fef635d63251f428ab4c1acaa0ed73fb2758",
+    "moose_app/include/bcs/ADQuarterCircleExterior.h": "29ec19a969d131c26845ec05e1090aef934f036bb0eade9eadb9d8b3fd982141",
+    "moose_app/src/bcs/ADQuarterCircleExterior.C": "cb3d9f6086df0b04f9d823679de9fd732edcefb9b3f8429e581813d3293b4f5c",
+    "moose_app/include/scalarkernels/ADQuarterCircleExteriorModes.h": "4e0a7e7bc18b7779ff7466c473359555e074f1c6de09e951b5e27e0c943e86a5",
+    "moose_app/src/scalarkernels/ADQuarterCircleExteriorModes.C": "6e62f99869ad2f9f7de81f282caa34d407030d519a2d091a5a262ec644644c98",
+    ".agent-runtime/circular-exterior-cohort-r1/manifest.json": "d594c02b41ce2c5ff978c11d425c264f2a884424f2d33fc3aa5b6a1cb9b394af",
+    ".agent-runtime/circular-exterior-cohort-r2/manifest.json": "eff9aa3a49a97403f6f88c7d5e8dc56576f2ab4f4e1e40ffcd9c077c4bf07a68"
+  },
+  "failed_candidate": {
+    "library_sha256": "48d263f832f66bde4812b7a5eb1403a54502acc9c06cbcaba2af5d532b877aa7",
+    "defect": "Unsigned off-diagonal sign multiplication. Radial test passed; first nonzero-mode solve failed. Never used by a figure run.",
+    "preserved_artifacts": {
+      ".agent-runtime/reference-model/wilson-landis/circular-boundary-discrete-r1/n4-m0.msh": "2ab636cfbd82067df0c5f4f7a7241786d7ca1eafe71a127e6af3aacb6a7c232c",
+      ".agent-runtime/reference-model/wilson-landis/circular-boundary-discrete-r1/n4-m2.i": "4312ae069aea231ef19972d799faa338fbe01ae374b5210359988ae9c0bdac44",
+      ".agent-runtime/reference-model/wilson-landis/circular-boundary-discrete-r1/n4-m2.msh": "2ab636cfbd82067df0c5f4f7a7241786d7ca1eafe71a127e6af3aacb6a7c232c",
+      ".agent-runtime/reference-model/wilson-landis/circular-boundary-discrete-r1/n4-m0.i": "3222d0cfdb6c90c78ad7f73aa9cce3dcda659bb860552b4946d024a6a767d6b3",
+      ".agent-runtime/reference-model/wilson-landis/circular-boundary-discrete-r1/n4-m0.log": "464c60bc292dfdf9da7aff7fd6e2ecd1280e79efcab94146cab5620171588924",
+      ".agent-runtime/reference-model/wilson-landis/circular-boundary-discrete-r1/n4-m2.log": "eed67123982516b7448e4136ef1265074577a8dc0e164b62b5c765ebe1d7c2f1",
+      ".agent-runtime/circular-boundary-discrete-r1-driver.log": "95dc63516c1fcfbe546dc3176a1908d0921f104fd35cf027bd9cf94a0edb0938"
+    }
+  },
+  "corrected_library_sha256": "cf1f1dd83c95689276e822d9e632fe0097b734d85a401d3be9583fca139225bc",
+  "actual_controller_processes": [
+    {
+      "pid": 3793637,
+      "present": false
+    },
+    {
+      "pid": 3620439,
+      "present": true,
+      "state": "S",
+      "birth": "45848506",
+      "command": "python3 validation/reference_model/wilson_landis/run_merger_h1_study.py "
+    },
+    {
+      "pid": 3833540,
+      "present": true,
+      "state": "S",
+      "birth": "46121727",
+      "command": "/usr/bin/python3 .agent-runtime/recovered-r40-runner-cohort/validation/reference_model/wilson_landis/run_staged_r40_restart.py "
+    },
+    {
+      "pid": 3550153,
+      "present": false
+    },
+    {
+      "pid": 3561896,
+      "present": true,
+      "state": "S",
+      "birth": "45774533",
+      "command": "/usr/bin/python3 .agent-runtime/finite-well-time-study-cohort/run_finite_well_time_study.py "
+    },
+    {
+      "pid": 2972454,
+      "present": true,
+      "state": "S",
+      "birth": "44539555",
+      "command": "python3 .agent-runtime/run-figure5-integration-study.py --name figure5-a5-h0p2-lobatto9-through-peak --order FIFTEENTH --end 1 --parent figure5-a5-h0p2-lobatto9-prefix-t0p25 --capacity 15 "
+    },
+    {
+      "pid": 3110899,
+      "present": true,
+      "state": "S",
+      "birth": "44929760",
+      "command": "python3 .agent-runtime/run-figure5-a10-integration-study.py --name figure5-a10-h0p2-lobatto7-stable-storage-through-peak --order ELEVENTH --end 1 --capacity 15 "
+    },
+    {
+      "pid": 2893306,
+      "present": true,
+      "state": "S",
+      "birth": "44337247",
+      "command": "python3 .agent-runtime/continue-spectral-corrected-merger.py "
+    }
+  ],
+  "study_states": {
+    "orientation-fullrange-v1-study-state": {
+      "status": "terminal_mass-work_gate_failure",
+      "pid": 3793637,
+      "completed": [
+        "orientation-fullrange-v1-k00-p1q0",
+        "orientation-fullrange-v1-k00-p2q1",
+        "orientation-fullrange-v1-k00-p1q1",
+        "orientation-fullrange-v1-k01-p1q0",
+        "orientation-fullrange-v1-k01-p2q1",
+        "orientation-fullrange-v1-k01-p1q1",
+        "orientation-fullrange-v1-k02-p1q0",
+        "orientation-fullrange-v1-k02-p2q1",
+        "orientation-fullrange-v1-k02-p1q1",
+        "orientation-fullrange-v1-k03-p1q0",
+        "orientation-fullrange-v1-k03-p2q1",
+        "orientation-fullrange-v1-k03-p1q1",
+        "orientation-fullrange-v1-k04-p1q0",
+        "orientation-fullrange-v1-k04-p2q1",
+        "orientation-fullrange-v1-k04-p1q1",
+        "orientation-fullrange-v1-k05-p1q0",
+        "orientation-fullrange-v1-k05-p2q1",
+        "orientation-fullrange-v1-k05-p1q1",
+        "orientation-fullrange-v1-k06-p1q0",
+        "orientation-fullrange-v1-k06-p2q1",
+        "orientation-fullrange-v1-k06-p1q1",
+        "orientation-fullrange-v1-k07-p1q0",
+        "orientation-fullrange-v1-k07-p2q1",
+        "orientation-fullrange-v1-k07-p1q1",
+        "orientation-fullrange-v1-k08-p1q0",
+        "orientation-fullrange-v1-k08-p2q1",
+        "orientation-fullrange-v1-k08-p1q1",
+        "orientation-fullrange-v1-k09-p1q0",
+        "orientation-fullrange-v1-k09-p2q1",
+        "orientation-fullrange-v1-k09-p1q1",
+        "orientation-fullrange-v1-k10-p1q0",
+        "orientation-fullrange-v1-k10-p2q1",
+        "orientation-fullrange-v1-k10-p1q1",
+        "orientation-fullrange-v1-k11-p1q0",
+        "orientation-fullrange-v1-k11-p2q1",
+        "orientation-fullrange-v1-k11-p1q1",
+        "orientation-fullrange-v1-k12-p1q0",
+        "orientation-fullrange-v1-k12-p2q1",
+        "orientation-fullrange-v1-k12-p1q1",
+        "orientation-fullrange-v1-k13-p1q0",
+        "orientation-fullrange-v1-k13-p2q1",
+        "orientation-fullrange-v1-k13-p1q1",
+        "orientation-fullrange-v1-k14-p1q0",
+        "orientation-fullrange-v1-k14-p2q1",
+        "orientation-fullrange-v1-k14-p1q1",
+        "orientation-fullrange-v1-k15-p1q0",
+        "orientation-fullrange-v1-k15-p2q1",
+        "orientation-fullrange-v1-k15-p1q1",
+        "orientation-fullrange-v1-k16-p1q0",
+        "orientation-fullrange-v1-k16-p2q1",
+        "orientation-fullrange-v1-k16-p1q1",
+        "orientation-fullrange-v1-k17-p1q0",
+        "orientation-fullrange-v1-k17-p2q1",
+        "orientation-fullrange-v1-k17-p1q1",
+        "orientation-fullrange-v1-k18-p1q0",
+        "orientation-fullrange-v1-k18-p2q1",
+        "orientation-fullrange-v1-k18-p1q1",
+        "orientation-fullrange-v1-k19-p1q0",
+        "orientation-fullrange-v1-k19-p2q1",
+        "orientation-fullrange-v1-k19-p1q1",
+        "orientation-fullrange-v1-k20-p1q0",
+        "orientation-fullrange-v1-k20-p2q1",
+        "orientation-fullrange-v1-k20-p1q1",
+        "orientation-fullrange-v1-k21-p1q0"
+      ],
+      "plan_sha256": "623de52b28e3efbce16d220038ac36682890424c3612f4541c5598a50d636325",
+      "updated_at": "2026-12-04T18:53:27.722489+00:00",
+      "case": "orientation-fullrange-v1-k21-p2q1",
+      "exit_code": 1,
+      "captured_mappings": 0
+    },
+    "merger-h1-storagewide-study-state": {
+      "status": "running_simulation",
+      "pid": 3620439,
+      "controller_sha256": "88bc877c48ae3af9674e35dbdfc37c4a38bf86f79a8f0fa8c1ed7853e7731edb",
+      "updated_at": "2026-12-04T18:37:49.612658+00:00",
+      "completed": [
+        "merger-printed-storagewide-h1-Eprime-mpi2-preflight",
+        "merger-printed-storagewide-h1-sigma0-mpi2-preflight",
+        "merger-printed-storagewide-h1-Eprime-mpi2-t0p1"
+      ],
+      "case": "merger-printed-storagewide-h1-sigma0-mpi2-t0p1",
+      "child_pid": 32326,
+      "command": [
+        "python3",
+        ".agent-runtime/wide-storage-cohort/validation/reference_model/wilson_landis/merger.py",
+        "--name",
+        "merger-printed-storagewide-h1-sigma0-mpi2-t0p1",
+        "--spacing",
+        "1",
+        "--dt",
+        ".005",
+        "--end",
+        ".1",
+        "--compressibility-unit",
+        "sigma0",
+        "--ranks",
+        "2",
+        "--printed-trace",
+        "--nl-rel-tol",
+        "1e-10",
+        "--nl-abs-tol",
+        "1e-12",
+        "--app",
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/wide-storage-cohort/moose_app/four_phase_fracture-opt",
+        "--restart-from",
+        "merger-printed-storagewide-h1-sigma0-mpi2-preflight"
+      ],
+      "log": ".agent-runtime/merger-printed-storagewide-h1-sigma0-mpi2-t0p1-simulation-h1-queue.log"
+    },
+    "kgd-printed-viscosity-R40-h0p2-L7-recovered-fields-storagewide-t0p001-state": {
+      "status": "running_coupled-advance",
+      "pid": 3833540,
+      "case": "kgd-printed-viscosity-R40-h0p2-L7-recovered-fields-storagewide-t0p001",
+      "updated_at": "2026-12-04T18:49:04.750854+00:00",
+      "staging_sha256": "b6456cc81b48a1acf42567b776316ee228275d9d64d172f8e08dba1636a0e50d",
+      "child_pid": 70875,
+      "command": [
+        ".agent/shared/skills/setup-moose-conda/scripts/moose_conda_env.sh",
+        "run",
+        "--",
+        "mpiexec",
+        "--bind-to",
+        "none",
+        "-n",
+        "4",
+        "env",
+        "LD_PRELOAD=/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/entropy-restart-cohort/moose_app/lib/libfour_phase_fracture-opt.so.0",
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/entropy-restart-cohort/moose_app/four_phase_fracture-opt",
+        "--n-threads=1",
+        "-i",
+        ".agent-runtime/reference-model/wilson-landis/kgd-printed-viscosity-R40-h0p2-L7-recovered-fields-storagewide-t0p001.i",
+        "Outputs/file_base=build/reference-model/wilson-landis/kgd-printed-viscosity-R40-h0p2-L7-recovered-fields-storagewide-t0p001"
+      ],
+      "log": ".agent-runtime/kgd-printed-viscosity-R40-h0p2-L7-recovered-fields-storagewide-t0p001-coupled-advance.log"
+    },
+    "circular-boundary-mpi2-r1-state": {
+      "status": "completed_mpi_boundary_gate",
+      "pid": 67229,
+      "evidence": "validation/evidence/reference-model/circular-boundary-mpi2-r1.json",
+      "evidence_sha256": "6f12edad998783152a87b4b2f99edb8b0ed0d305216731d04eb158e3075e8ebb"
+    }
+  },
+  "rendered_pages_inspected": [
+    31,
+    32
+  ],
+  "dossier_pages": 46,
+  "visual_inspections": [
+    ".agent-runtime/figure06-domain-prefix-inspection.png",
+    ".agent-runtime/circular-boundary-dossier-cover-inspection.png"
+  ],
+  "remaining": [
+    "Independent scientific review of new boundary section/objects; final whole-goal reviews remain open.",
+    "Trace and verify circular no-normal-flow constraints with centered EG phase ledgers; fixing both flux components is a distinct condition.",
+    "Complete combined interior/exterior work and modal/radius/geometry convergence before hydraulic adoption.",
+    "Complete full source ranges, all figures, transport convergence and the goal acceptance/editorial requirements."
+  ]
+}

@@ -1,0 +1,287 @@
+{
+  "updated_at": "2026-12-04T19:45:10.428889+00:00",
+  "classification": "Progress: preserved failed original/unit/decimal cases; binary full-field and hard-physics gates passed; monitored tail advances. New pressure-consistent normal-trace reference fixes the failed preliminary conditioning candidate without relaxing its threshold.",
+  "bindings": {
+    "validation/evidence/reference-model/orientation-normalization-failed-trials-r1.json": "6cc3696b23fe81801cdf6f2835ce4e17802ebcb7d4cf773f26417901903bfc3f",
+    "validation/evidence/reference-model/orientation-gradient-auditor-default-regression-r1.json": "3b0da073d5a18b65b42d4cfb185a80ea50021bab7d0390b106159bac97f34cd1",
+    "validation/evidence/reference-model/orientation-binary-homogeneity-r3.json": "04fdb5ea909f47f4d6a0ca5f443b122689559ec5d4d4e41d872e61cdbc7f1acd",
+    "validation/evidence/reference-model/orientation-binary-qualification-r4.json": "acbc74154d94f44870efb0c1300782895dc790e9d41d20b55eb71981b7a8ef78",
+    "validation/evidence/reference-model/orientation-binary-tail-v1-staging.json": "cc83e65ce9a4b939b2c9b965854af2da5e348dc0ea763577cae00e9c58bf69b3",
+    "validation/evidence/reference-model/orientation-binary-tail-v1-k21-p2q1-homogeneity.json": "1b3eb1fccd0e98ffaf02f5982b6b952ef08954184b499181da38e576d2b3c655",
+    "validation/evidence/reference-model/figure-11-fullrange-stopped-prefix64-labeled.json": "9e0e942459d02dc4025ff92cd3d6f335c54a90cdf5925c1158443088e90e27c9",
+    "validation/evidence/reference-model/current-benchmark-comparison-bundle.json": "69282504d2f5454bbca1e5b7eee1a282ecf4cb1a13da56a5c0e3a8db5a76c103",
+    "validation/evidence/reference-model/normal-trace-first-gate-failure-r1.json": "ba0359ad5247cf84c5b4d5de4f92182d03eb0c064454bd87f2bb9a24feb3250b",
+    "validation/evidence/reference-model/normal-trace-conditioning-diagnostic-r1.json": "af509d20f7c2c9b6bcb6ecd231bee7d495d8fc3ff2753f5ee85e46e1788afe78",
+    "validation/evidence/reference-model/normal-flux-pressure-lift-reference-r1.json": "c4265757d13b176975e7c8ff2889348fe1994dfe28e926a423f4b477d622c5fa",
+    "references/notes/orientation-pressure-normalization.md": "511aa37ad306de487427a94a1639627434bd070603ffe31e68d60363dc367fe6",
+    "references/notes/circular-normal-flow.md": "57f45c6eac0ff883842799f7cf71adff903f43943bd849d590a4fc0dc1450027",
+    "validation/reference_model/wilson_landis/run_orientation_normalized_tail.py": "36f0bfd31c8b20cef8d4f7bbf95b82ccd84bbad62e790a69e5604bb9f255bd5d",
+    "validation/reference_model/wilson_landis/orientation.py": "59f58d83c29fb25a6bc60dbe96bb69133858825a0e740256c2dd5108987e534b",
+    "validation/reference_model/wilson_landis/verify_orientation.py": "d83748532e9bc528cdf5d16379b03b3da774bcb1fc7d04c413b28223059a8073",
+    "validation/reference_model/wilson_landis/verify_orientation_batched.py": "11bd7e40fe55db22f734057944bc039a025ed84d9a4d65c1162177d14ab15725",
+    "validation/reference_model/wilson_landis/verify_orientation_iteration_control.py": "ecfa998d81f626a86b9e40c28494dd033de44d4e8821b685ea264df649eec78c",
+    "validation/reference_model/wilson_landis/verify_normal_flux_pressure_lift.py": "6c7e50abead81d2dc8009664f28a4fc2b67b573a5793cdd7584ee81d8d108d8b",
+    ".agent-runtime/orientation-binary-tail-v1-detached-handle.json": "e730b86582a2e0366b48e9b2f3da2a6e5817e0906995121a5e6232f8d83d2dbf",
+    ".agent-runtime/orientation-binary-tail-runner-v1/manifest.json": "c2e11e3ad597443db1bd7ea7789103586037ba2739f1dc1977c56ab7355956a8",
+    ".agent-runtime/orientation-fullrange-cohort-v1/manifest.json": "e6fed79ea8249bbfe84b2e9ad47dac38bbfba6d06623599c5b1410778a4acfbc",
+    ".agent-runtime/orientation-normalized-cohort-v1/manifest.json": "7ba195a5f901540748fc2cf321c06ab11516f169b80724b8eb0904def917c968",
+    ".agent-runtime/orientation-normalized-cohort-v2/manifest.json": "642b2439a7f1dac3e3f110d3350afdd840da63ca1792527ee1cb0dfc09660227",
+    ".agent-runtime/orientation-normalized-cohort-v3/manifest.json": "b846b815df63424a281fc1388c0a4b4921d77157af31d4fb77585b5caf5c5947"
+  },
+  "actual_processes": [
+    {
+      "pid": 3793637,
+      "present": false
+    },
+    {
+      "pid": 182273,
+      "present": true,
+      "state": "S",
+      "birth": "46971517",
+      "command": "python3 .agent-runtime/orientation-binary-tail-runner-v1/run_orientation_normalized_tail.py "
+    },
+    {
+      "pid": 3620439,
+      "present": false
+    },
+    {
+      "pid": 3833540,
+      "present": true,
+      "state": "S",
+      "birth": "46121727",
+      "command": "/usr/bin/python3 .agent-runtime/recovered-r40-runner-cohort/validation/reference_model/wilson_landis/run_staged_r40_restart.py "
+    },
+    {
+      "pid": 3561896,
+      "present": true,
+      "state": "S",
+      "birth": "45774533",
+      "command": "/usr/bin/python3 .agent-runtime/finite-well-time-study-cohort/run_finite_well_time_study.py "
+    },
+    {
+      "pid": 2972454,
+      "present": false
+    },
+    {
+      "pid": 3110899,
+      "present": true,
+      "state": "S",
+      "birth": "44929760",
+      "command": "python3 .agent-runtime/run-figure5-a10-integration-study.py --name figure5-a10-h0p2-lobatto7-stable-storage-through-peak --order ELEVENTH --end 1 --capacity 15 "
+    },
+    {
+      "pid": 2893306,
+      "present": true,
+      "state": "S",
+      "birth": "44337247",
+      "command": "python3 .agent-runtime/continue-spectral-corrected-merger.py "
+    }
+  ],
+  "study_states": {
+    "orientation-fullrange-v1-study-state": {
+      "status": "terminal_mass-work_gate_failure",
+      "pid": 3793637,
+      "completed": [
+        "orientation-fullrange-v1-k00-p1q0",
+        "orientation-fullrange-v1-k00-p2q1",
+        "orientation-fullrange-v1-k00-p1q1",
+        "orientation-fullrange-v1-k01-p1q0",
+        "orientation-fullrange-v1-k01-p2q1",
+        "orientation-fullrange-v1-k01-p1q1",
+        "orientation-fullrange-v1-k02-p1q0",
+        "orientation-fullrange-v1-k02-p2q1",
+        "orientation-fullrange-v1-k02-p1q1",
+        "orientation-fullrange-v1-k03-p1q0",
+        "orientation-fullrange-v1-k03-p2q1",
+        "orientation-fullrange-v1-k03-p1q1",
+        "orientation-fullrange-v1-k04-p1q0",
+        "orientation-fullrange-v1-k04-p2q1",
+        "orientation-fullrange-v1-k04-p1q1",
+        "orientation-fullrange-v1-k05-p1q0",
+        "orientation-fullrange-v1-k05-p2q1",
+        "orientation-fullrange-v1-k05-p1q1",
+        "orientation-fullrange-v1-k06-p1q0",
+        "orientation-fullrange-v1-k06-p2q1",
+        "orientation-fullrange-v1-k06-p1q1",
+        "orientation-fullrange-v1-k07-p1q0",
+        "orientation-fullrange-v1-k07-p2q1",
+        "orientation-fullrange-v1-k07-p1q1",
+        "orientation-fullrange-v1-k08-p1q0",
+        "orientation-fullrange-v1-k08-p2q1",
+        "orientation-fullrange-v1-k08-p1q1",
+        "orientation-fullrange-v1-k09-p1q0",
+        "orientation-fullrange-v1-k09-p2q1",
+        "orientation-fullrange-v1-k09-p1q1",
+        "orientation-fullrange-v1-k10-p1q0",
+        "orientation-fullrange-v1-k10-p2q1",
+        "orientation-fullrange-v1-k10-p1q1",
+        "orientation-fullrange-v1-k11-p1q0",
+        "orientation-fullrange-v1-k11-p2q1",
+        "orientation-fullrange-v1-k11-p1q1",
+        "orientation-fullrange-v1-k12-p1q0",
+        "orientation-fullrange-v1-k12-p2q1",
+        "orientation-fullrange-v1-k12-p1q1",
+        "orientation-fullrange-v1-k13-p1q0",
+        "orientation-fullrange-v1-k13-p2q1",
+        "orientation-fullrange-v1-k13-p1q1",
+        "orientation-fullrange-v1-k14-p1q0",
+        "orientation-fullrange-v1-k14-p2q1",
+        "orientation-fullrange-v1-k14-p1q1",
+        "orientation-fullrange-v1-k15-p1q0",
+        "orientation-fullrange-v1-k15-p2q1",
+        "orientation-fullrange-v1-k15-p1q1",
+        "orientation-fullrange-v1-k16-p1q0",
+        "orientation-fullrange-v1-k16-p2q1",
+        "orientation-fullrange-v1-k16-p1q1",
+        "orientation-fullrange-v1-k17-p1q0",
+        "orientation-fullrange-v1-k17-p2q1",
+        "orientation-fullrange-v1-k17-p1q1",
+        "orientation-fullrange-v1-k18-p1q0",
+        "orientation-fullrange-v1-k18-p2q1",
+        "orientation-fullrange-v1-k18-p1q1",
+        "orientation-fullrange-v1-k19-p1q0",
+        "orientation-fullrange-v1-k19-p2q1",
+        "orientation-fullrange-v1-k19-p1q1",
+        "orientation-fullrange-v1-k20-p1q0",
+        "orientation-fullrange-v1-k20-p2q1",
+        "orientation-fullrange-v1-k20-p1q1",
+        "orientation-fullrange-v1-k21-p1q0"
+      ],
+      "plan_sha256": "623de52b28e3efbce16d220038ac36682890424c3612f4541c5598a50d636325",
+      "updated_at": "2026-12-04T18:53:27.722489+00:00",
+      "case": "orientation-fullrange-v1-k21-p2q1",
+      "exit_code": 1,
+      "captured_mappings": 0
+    },
+    "orientation-binary-tail-v1-study-state": {
+      "status": "running_flow",
+      "pid": 182273,
+      "completed": [
+        "orientation-fullrange-v1-k21-p2q1",
+        "orientation-fullrange-v1-k21-p1q1",
+        "orientation-fullrange-v1-k22-p1q0",
+        "orientation-fullrange-v1-k22-p2q1",
+        "orientation-fullrange-v1-k22-p1q1",
+        "orientation-fullrange-v1-k23-p1q0",
+        "orientation-fullrange-v1-k23-p2q1",
+        "orientation-fullrange-v1-k23-p1q1",
+        "orientation-fullrange-v1-k24-p1q0"
+      ],
+      "plan_sha256": "cc83e65ce9a4b939b2c9b965854af2da5e348dc0ea763577cae00e9c58bf69b3",
+      "updated_at": "2026-12-04T19:43:53.567039+00:00",
+      "case": "orientation-binary-tail-v1-k24-p2q1",
+      "child_pid": 225709,
+      "command": [
+        ".agent/shared/skills/setup-moose-conda/scripts/moose_conda_env.sh",
+        "run",
+        "--",
+        "python3",
+        ".agent-runtime/orientation-normalized-cohort-v3/validation/reference_model/wilson_landis/orientation.py",
+        "--name",
+        "orientation-binary-tail-v1-k24-p2q1",
+        "--p",
+        "2",
+        "--q",
+        "1",
+        "--opening",
+        "335.54432",
+        "--spacing",
+        ".25",
+        "--half-width",
+        "4",
+        "--repeat",
+        "48",
+        "--printed-trace",
+        "--pressure-gradient",
+        "9.5367431640625e-07",
+        "--app",
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/wide-storage-cohort/moose_app/four_phase_fracture-opt"
+      ],
+      "log": ".agent-runtime/orientation-binary-tail-v1-k24-p2q1-flow.log"
+    },
+    "merger-h1-storagewide-study-state": {
+      "status": "completed_requested_stages",
+      "pid": 3620439,
+      "controller_sha256": "88bc877c48ae3af9674e35dbdfc37c4a38bf86f79a8f0fa8c1ed7853e7731edb",
+      "updated_at": "2026-12-04T19:20:15.398660+00:00",
+      "completed": [
+        "merger-printed-storagewide-h1-Eprime-mpi2-preflight",
+        "merger-printed-storagewide-h1-sigma0-mpi2-preflight",
+        "merger-printed-storagewide-h1-Eprime-mpi2-t0p1",
+        "merger-printed-storagewide-h1-sigma0-mpi2-t0p1"
+      ],
+      "failed": {},
+      "parents": {
+        "Eprime": "merger-printed-storagewide-h1-Eprime-mpi2-t0p1",
+        "sigma0": "merger-printed-storagewide-h1-sigma0-mpi2-t0p1"
+      },
+      "scope": "Fresh h1 compared with h2 prefixes; seed half-width scales with h/2, so this is a coupled mesh/seed-width control, not isolated mesh error. Source h.5 and full propagation still require verification"
+    },
+    "kgd-printed-viscosity-R40-h0p2-L7-recovered-fields-storagewide-t0p001-state": {
+      "status": "running_coupled-advance",
+      "pid": 3833540,
+      "case": "kgd-printed-viscosity-R40-h0p2-L7-recovered-fields-storagewide-t0p001",
+      "updated_at": "2026-12-04T18:49:04.750854+00:00",
+      "staging_sha256": "b6456cc81b48a1acf42567b776316ee228275d9d64d172f8e08dba1636a0e50d",
+      "child_pid": 70875,
+      "command": [
+        ".agent/shared/skills/setup-moose-conda/scripts/moose_conda_env.sh",
+        "run",
+        "--",
+        "mpiexec",
+        "--bind-to",
+        "none",
+        "-n",
+        "4",
+        "env",
+        "LD_PRELOAD=/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/entropy-restart-cohort/moose_app/lib/libfour_phase_fracture-opt.so.0",
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/entropy-restart-cohort/moose_app/four_phase_fracture-opt",
+        "--n-threads=1",
+        "-i",
+        ".agent-runtime/reference-model/wilson-landis/kgd-printed-viscosity-R40-h0p2-L7-recovered-fields-storagewide-t0p001.i",
+        "Outputs/file_base=build/reference-model/wilson-landis/kgd-printed-viscosity-R40-h0p2-L7-recovered-fields-storagewide-t0p001"
+      ],
+      "log": ".agent-runtime/kgd-printed-viscosity-R40-h0p2-L7-recovered-fields-storagewide-t0p001-coupled-advance.log"
+    }
+  },
+  "latest_saved_states": {
+    "finite-well-gas-water-n16-dt0p005-fixedstart-mpi2-t3p2": {
+      "path": "build/reference-model/finite-well-gas-water-n16-dt0p005-fixedstart-mpi2-t3p2.csv",
+      "states": 641,
+      "last_time": 3.2
+    },
+    "figure5-a5-h0p2-lobatto9-through-peak": {
+      "path": "build/reference-model/wilson-landis/figure5-a5-h0p2-lobatto9-through-peak.csv",
+      "states": 61,
+      "last_time": 0.625
+    },
+    "figure5-a10-h0p2-lobatto7-stable-storage-through-peak": {
+      "path": "build/reference-model/wilson-landis/figure5-a10-h0p2-lobatto7-stable-storage-through-peak.csv",
+      "states": 89,
+      "last_time": 0.55
+    },
+    "merger-printed-storagewide-h1-sigma0-mpi2-t0p1": {
+      "path": "build/reference-model/wilson-landis/merger-printed-storagewide-h1-sigma0-mpi2-t0p1.csv",
+      "states": 19,
+      "last_time": 0.1
+    }
+  },
+  "original_accepted_cases": 64,
+  "binary_tail_completed": 9,
+  "dossier_pages": 47,
+  "visual_inspections": [
+    ".agent-runtime/orientation-stopped-prefix64-inspection.png",
+    ".agent-runtime/orientation-binary-dossier-cover-inspection.png"
+  ],
+  "limits": [
+    "Normalized-load absolute ledgers do not certify unit-load absolute residuals. Original failed gate unchanged.",
+    "Homogeneity does not prove pressure accuracy in poorly conditioned modes or matching source geometry.",
+    "DG0 reaction/pressure-lift boundary reference is not a MOOSE object or coupled-flow/stability theorem."
+  ],
+  "next": [
+    "Finish the actual binary tail controller and build a conductance-normalized full/partial range comparison with all bindings and source geometry caveats.",
+    "Trace the pressure-lift/DG0 normal-flow formulation in the active manuscript, implement and verify phase/cell mass, work, slip, Jacobian and serial/MPI before hydraulic adoption.",
+    "Inspect newly terminal h1 merger stages, gas time-refinement and L9 peak controls from actual receipts; saved endpoints alone do not complete their gates.",
+    "Complete full Wilson-Landis ranges, gas/water convergence and the final independent/editorial acceptance requirements."
+  ]
+}

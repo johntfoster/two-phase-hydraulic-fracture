@@ -1,0 +1,90 @@
+{
+  "recorded_at": "2026-12-07T15:08:52.639607+00:00",
+  "classification": "verified_wait",
+  "processes": [
+    {
+      "pid": 505890,
+      "birth_ticks": 10544645,
+      "state": "R",
+      "CPU_ticks_before": 119554,
+      "CPU_ticks_after": 120699,
+      "CPU_ticks_gained": 1145,
+      "command": "/home/jfoster/miniconda3/envs/moose/bin/python validation/reference_model/audit_accepted_history.py physical-water-n24-growth-accepted-snapshot-r1 --mode mass --name physical-water-n24-growth-snapshot-mass-r1 --domain-gate physical-water-n24-growth-snapshot-domain-r1 "
+    },
+    {
+      "pid": 581672,
+      "birth_ticks": 10738125,
+      "state": "R",
+      "CPU_ticks_before": 26008,
+      "CPU_ticks_after": 27154,
+      "CPU_ticks_gained": 1146,
+      "command": "/home/jfoster/miniconda3/envs/moose/bin/python validation/reference_model/audit_accepted_history.py physical-water-n24-growth-accepted-snapshot-r1 --mode mechanical --name physical-water-n24-growth-snapshot-mechanical-r2 --domain-gate physical-water-n24-growth-snapshot-domain-r1 "
+    },
+    {
+      "pid": 616656,
+      "birth_ticks": 10820146,
+      "state": "R",
+      "CPU_ticks_before": 4219,
+      "CPU_ticks_after": 5363,
+      "CPU_ticks_gained": 1144,
+      "command": "/home/jfoster/miniconda3/envs/moose/bin/python validation/reference_model/measure_accepted_history_centerline.py physical-water-n24-closed-history-snapshot-control-r1 --name physical-water-n24-snapshot-centerline-reader-control-r2 --domain-gate physical-water-n24-closed-snapshot-domain-control-r1 --reference-centerline physical-grain-water-n24-t20-centerline-r1 "
+    },
+    {
+      "pid": 429871,
+      "birth_ticks": 10330586,
+      "state": "R",
+      "CPU_ticks_before": 260526,
+      "CPU_ticks_after": 262739,
+      "CPU_ticks_gained": 2213,
+      "command": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/vi-field-split-cohort-r3/moose_app/four_phase_fracture-opt --n-threads=1 -i .agent-runtime/reference-model/physical-water-normal8-fluid-workspace125-r1/flow.i Outputs/file_base=build/reference-model/physical-water-normal8-fluid-workspace125-r1 "
+    },
+    {
+      "pid": 429872,
+      "birth_ticks": 10330586,
+      "state": "R",
+      "CPU_ticks_before": 419719,
+      "CPU_ticks_after": 423774,
+      "CPU_ticks_gained": 4055,
+      "command": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/vi-field-split-cohort-r3/moose_app/four_phase_fracture-opt --n-threads=1 -i .agent-runtime/reference-model/physical-water-normal8-fluid-workspace125-r1/flow.i Outputs/file_base=build/reference-model/physical-water-normal8-fluid-workspace125-r1 "
+    },
+    {
+      "pid": 429873,
+      "birth_ticks": 10330586,
+      "state": "R",
+      "CPU_ticks_before": 310419,
+      "CPU_ticks_after": 311565,
+      "CPU_ticks_gained": 1146,
+      "command": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/vi-field-split-cohort-r3/moose_app/four_phase_fracture-opt --n-threads=1 -i .agent-runtime/reference-model/physical-water-normal8-fluid-workspace125-r1/flow.i Outputs/file_base=build/reference-model/physical-water-normal8-fluid-workspace125-r1 "
+    },
+    {
+      "pid": 429874,
+      "birth_ticks": 10330586,
+      "state": "R",
+      "CPU_ticks_before": 246758,
+      "CPU_ticks_after": 248994,
+      "CPU_ticks_gained": 2236,
+      "command": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/vi-field-split-cohort-r3/moose_app/four_phase_fracture-opt --n-threads=1 -i .agent-runtime/reference-model/physical-water-normal8-fluid-workspace125-r1/flow.i Outputs/file_base=build/reference-model/physical-water-normal8-fluid-workspace125-r1 "
+    }
+  ],
+  "stages": {
+    "physical-water-n24-growth-snapshot-centerline-pipeline-r2": {
+      "stage": "physical-water-n24-snapshot-centerline-reader-control-r2",
+      "error": null
+    },
+    "physical-water-n24-growth-snapshot-sections-pipeline-r1": {
+      "stage": "waiting_for_qualified_current_arclength_stages",
+      "error": null
+    },
+    "physical-water-n24-growth-snapshot-audit-pipeline-r2": {
+      "stage": "mechanical",
+      "error": null
+    },
+    "physical-water-n24-growth-snapshot-scalar-comparison-r1": {
+      "stage": "waiting_for_original_scalar_mass",
+      "error": null
+    }
+  },
+  "scope": "Specific current live worker identities and CPU advancement over a30-second observation; no simulation, audit or opening-resolution acceptance inferred.",
+  "item9_complete": false,
+  "item10_complete": false
+}

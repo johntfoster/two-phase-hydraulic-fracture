@@ -1,0 +1,35 @@
+{
+  "scope": "Audit independent DOFs after the strict saved-output comparison failed.\n\nPreserve the original failure. Q1 damage is represented by corner DOFs;\nExodus also reports interpolated values at the Q2 mesh's other nodes.\nNo physical or nonlinear tolerance changes in this assessment.\n",
+  "passed": true,
+  "original_strict_output_comparison_passed": false,
+  "all_independent_initial_field_DOFs_and_solution_scalars_exact": true,
+  "all_target_field_arrays_and_solution_scalars_exact": true,
+  "differing_initial_interpolated_damage_node_ids": [
+    49239,
+    49322
+  ],
+  "differing_interpolated_damage_values_are_one_ULP": true,
+  "maximum_initial_interpolated_damage_difference": 2.6469779601696886e-23,
+  "initial_to_known_target_damage_difference": 0.41033706633702727,
+  "actual_nonzero_step_replayed": true,
+  "actual_Newton_updates": 0,
+  "initial_projected_residual": 4.349927e-14,
+  "original_nonlinear_absolute_tolerance": 1e-12,
+  "saved_guess_application_witness": "Nontrivial target is exact with zero Newton updates; original old/older-vector assertions did not fail.",
+  "console_marker_not_flushed": true,
+  "physical_tolerances_changed": false,
+  "physical_replay_qualified": false,
+  "full_physical_suite_and_native_readback_required": true,
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/assess_kgd_saved_state_replay_r1.py": "5e9ba0f03550ae784444943789af08f292d33ce8e03198ee16e74ec16ecf0102",
+    "validation/evidence/reference-model/KGD-fine-saved-state-replay-n4-r3-field-comparison.json": "a774037f8506370405e7eded13311aba5c81f74bd1c7cb9fa51c5a9c963b24ce",
+    "validation/evidence/reference-model/KGD-fine-saved-state-replay-n4-r3.json": "e65e3924fa5805df13d46233a90020a64e3a638128faef494e466cf3a5c91d35",
+    "validation/evidence/reference-model/KGD-fine-saved-state-replay-n4-r3-input.json": "469bad5b691867ac1a53d1f2dee75ea13fa3da95a81a326b25bba76c3985d4ad",
+    ".agent-runtime/reference-model/wilson-landis/KGD-fine-saved-state-replay-n4-r3/flow.i": "60bd10c95a245a4a222ef6b98bc67ce93272a4f74aa4212fdee8d6774358271d",
+    "build/reference-model/wilson-landis/KGD-fine-profile-accepted-through0p212743-r1.e": "d2ecd42f2d96f363e15e5b2bacf04d97f9d4ab47e9e725c950cfc8c311921bcc",
+    "build/reference-model/wilson-landis/KGD-fine-saved-state-replay-n4-r3.e": "4f94d6fd07d1d0947aaa37f3d2d3bc897996f07deae1abf3407c0c3a8fd759b3",
+    ".agent-runtime/reference-model/wilson-landis/KGD-fine-saved-state-replay-n4-r3/KGD-fine-saved-state-replay-n4-r3.log": "0d705926d1ca27b3bd644beeb1c6d73dd984866d39222b5dbcfb748e1d6f41f8",
+    "validation/evidence/reference-model/KGD-saved-state-replay-source-r2.json": "74be4a5fee060c1626a347da67072e0560643c8c895a9922790e423cf055d4c7",
+    ".agent-runtime/moose/framework/src/actions/AddVariableAction.C": "d0a579f57825c54d2da9de3f0125404021dd7bdcf53ba4cc45b01d9ed16e18da"
+  }
+}

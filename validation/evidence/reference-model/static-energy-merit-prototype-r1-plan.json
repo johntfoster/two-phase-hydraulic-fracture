@@ -1,0 +1,41 @@
+{
+  "scope": "Build and diagnose a separate energy-globalized numerical initializer; no physical model or production solver change.",
+  "created_unix": 1796982705.023667,
+  "base_app": ".agent-runtime/maintained-pressure-work-source-r1/moose_app",
+  "base_library_sha256": "7b03500cb7c2d47735d00dfd4fcc9cdd071a0df74a9da42f5d70879f56bc67af",
+  "target_app": ".agent-runtime/static-energy-merit-source-r1/moose_app",
+  "PETSc_version": "3.24.4",
+  "uniform_reference_merit_and_gradient_scale_required": true,
+  "automatic_row_scaling": false,
+  "projected_trial_energy_work_required": true,
+  "competing_hypotheses": [
+    "Energy-controlled steps avoid the stationary roots that violate the proximal energy criterion.",
+    "Merit/gradient inconsistency, bound handling or a noncontracting physical branch can still prevent convergence; independent controls must expose these failures."
+  ],
+  "controls_before_fine": [
+    "compiled directional derivative of the merit against the existing uniformly scaled residual",
+    "invariant3552-element equilibrium, including original force/damage/domain gates",
+    "nontrivial12384-element numerical preparation and restored original static qualification"
+  ],
+  "resource_budget": {
+    "build_cpus": [
+      4
+    ],
+    "build_jobs": 1,
+    "build_wall_seconds": 1800,
+    "coarse_case_wall_seconds": 300,
+    "no_new_fine_trial": true
+  },
+  "production_workers_unchanged": true,
+  "physical_opening_gate9_qualified": false,
+  "bindings": {
+    "validation/prototypes/static_energy_merit/TRACEABILITY.md": "f9172201362f9f79bafa37be2816cb60a08b906ed645e7904865979f68dbb460",
+    "sections/constituent_extension.tex": "7c5bab53deb8be13b40ea6fe8cfd35c7c28775e2ab412075efcb8fe2fca4c31e",
+    "sections/reference_equations.tex": "8a3f3fc69b268aaaea9bfc6a5acb76652019c2cde7d3cd6fdefe75a60105adca",
+    "agent_workflows/physical-static-proximal-initializer.md": "f0b97c701f9b8ce7c7d10d53d69eb40cccd6afec1d3bc30ee00a995159cd523a",
+    "validation/evidence/reference-model/moving-water-proximal-fine-failure-disposition-r1.json": "bf205edcf6609009c4199a1940005ebf5f654302e303ccf3f0e4397a8899650c",
+    ".agent-runtime/maintained-pressure-work-source-r1/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "7b03500cb7c2d47735d00dfd4fcc9cdd071a0df74a9da42f5d70879f56bc67af",
+    "moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "cb6505b0ff7d14ca2996518c4870e46be9d4275824941f7e224341fa62e19844",
+    ".agent-runtime/damaged-grain-compliance-cohort-r1/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "f79f04a964e664433c6c673316f7dcf7b783399ac11807743939f6bba34284a5"
+  }
+}

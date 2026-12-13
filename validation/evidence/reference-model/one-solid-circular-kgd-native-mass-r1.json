@@ -1,0 +1,69 @@
+{
+  "scope": "Independent curved-mesh KGD phase storage and complete CG/P0 mass rows.\n\nAlso record physical heating and numerical pressure work for a subsequent\ncombined interior/exterior weak-work audit. Mass acceptance alone does not\nestablish that work identity, propagation or source-figure agreement.\n",
+  "passed": true,
+  "gates": {
+    "constitutive_average": true,
+    "global_mass": true,
+    "all_cell_mass_rows": true,
+    "all_continuous_mass_rows": true,
+    "prepared_fields": true,
+    "sampled_pore_admissibility": true
+  },
+  "case": "one-solid-circular-kgd-native-r1",
+  "accepted_steps": 1,
+  "final_time": 3e-05,
+  "maximum_constitutive_average_defect": 2.255140518769849e-16,
+  "maximum_global_mass_defect": 4.457270327568735e-15,
+  "maximum_cell_mass_rate_defect": 7.946811749422903e-11,
+  "maximum_continuous_mass_rate_defect": 5.465071650940071e-11,
+  "maximum_initial_field_defect": 0.0,
+  "initial_field_defects": {
+    "ux": 0.0,
+    "uy": 0.0,
+    "damage_Q1_degrees_of_freedom": 0.0,
+    "damage_all_bulk_Q2_locations_reconstructed_from_Q1": 0.0,
+    "qx": 0.0,
+    "qy": 0.0,
+    "pressure_Q1_degrees_of_freedom": 0.0,
+    "pressure_cell": 0.0
+  },
+  "initial_case": "one-solid-circular-kgd-R30-h0p5-m4-r6",
+  "initialization": "native_restart",
+  "raw_exodus_interpolated_damage_difference": 0.0,
+  "damage_comparison_scope": "Q1 degrees of freedom and their bulk interpolation; non-DOF midside output averaging on lower-dimensional boundary is recorded separately",
+  "minimum_volume_pore_fraction": 0.0009221788259942415,
+  "bulk_elements": 456,
+  "lower_boundary_elements_excluded": true,
+  "reference_area": 706.8579641779698,
+  "expected_quarter_circle_area": 706.8583470577034,
+  "source_containing_bulk_elements": 1,
+  "cell_h_reconstruction_maximum_defect": 8.881784197001252e-16,
+  "power_components": {
+    "source_power": [
+      2.2644130074725776e-05,
+      3.382705341110794e-05
+    ],
+    "physical_heating": [
+      0.0,
+      4.5363159605013994e-07
+    ],
+    "numerical_pressure_work": [
+      0.0,
+      1.923619127384882e-06
+    ],
+    "interior_energy": [
+      2.8696322251753938e-06,
+      2.8698942348967905e-06
+    ]
+  },
+  "combined_interior_exterior_weak_work_verified": false,
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/verify_circular_kgd_mass.py": "1539561ba16aae968f9a6e131f6c428a16280503fa54d8ff0564fa53aba07c74",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/circular_kgd_fields.py": "8fb9f42a9f2e9be1e1a953d65358431fe63ecbbca5b88a20ec57d5867038fdcc",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/batched_pressure_potential.py": "2baa47fcebd1e163fb37d81a18c929f89560c941bcdca8813921f5b8729d6cde",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/model.py": "800a8ab8b723017ef1f7bc79df5a0ec383c7756217aa466d593c714122ff2bc5",
+    "validation/evidence/reference-model/one-solid-circular-kgd-native-r1.json": "d3d2db81ee1c60fae26b30854071021535484a0663cefcfa75134619dd17fa05",
+    "build/reference-model/wilson-landis/one-solid-circular-kgd-native-r1.e": "2b2517c3a4da42aa8216184055b447392eba721c97dc65b8bfe1d77dedc6b44e",
+    "build/reference-model/wilson-landis/one-solid-circular-kgd-R30-h0p5-m4-r6.e": "61b9fef1f4d6acad52f8a53a98652d8e0f4589a8cfed21f23006be1441487fe1"
+  }
+}

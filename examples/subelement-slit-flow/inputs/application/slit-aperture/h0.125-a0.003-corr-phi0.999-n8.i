@@ -1,0 +1,150 @@
+[Mesh]
+  [domain]
+    type = CartesianMeshGenerator
+    dim = 1
+    dx = '91.9375 8.0 0.125 8.0 91.9375'
+    ix = '20 64 1 64 20'
+  []
+  [quadratic]
+    type = ElementOrderConversionGenerator
+    input = domain
+    conversion_type = SECOND_ORDER
+  []
+[]
+[Variables]
+  [q]
+    order = SECOND
+    initial_condition = 1e-14
+  []
+[]
+[AuxVariables]
+  [disp]
+    order = SECOND
+  []
+  [damage]
+  []
+  [pw]
+  []
+  [zero]
+  []
+  [volume_flux]
+    family = MONOMIAL
+    order = CONSTANT
+  []
+[]
+[Functions]
+  [opening]
+    type = ParsedFunction
+    expression = '0.003*min(1,max(0,(x-99.9375)/0.125))'
+  []
+  [damage]
+    type = ParsedFunction
+    expression = 'exp(-max(0,abs(x-100.0)-0.0625)/2)'
+  []
+[]
+[ICs]
+  [opening]
+    type = FunctionIC
+    variable = disp
+    function = opening
+  []
+  [damage]
+    type = FunctionIC
+    variable = damage
+    function = damage
+  []
+[]
+[Materials]
+  [active]
+    type = ADReferenceDamageEnergy
+    beta_s = 0
+    flow_drag_exponent = 8
+    displacements = disp
+    damage = damage
+    pressure_w = pw
+    G = .375
+    K = .625
+    K_s = 0.6256295397243476
+    reference_fraction = 0.999
+    reference_density = '1 1 1'
+    fluid_bulk = '0 0'
+    toughness = 0
+    length = 2
+    degradation_shape = 1.01
+  []
+  [flow]
+    type = ADFractureFluidBalance
+    phase = w
+    velocity = 'zero q'
+    solid_velocity = 'zero zero'
+    damage = damage
+    mass_property = fracture_water_reference_mass
+    fraction_property = fracture_water_fraction
+    fraction_gradient_property = fracture_water_fraction_gradient
+    pressure_property = fracture_pressure_w
+    viscosity = 1
+    permeability = 1e-14
+    include_inertia = false
+    relative_volume_flux_form = true
+    mean_pressure_gradient = '0 -1 0'
+    minimum_open_stretch = 1.0001
+    smooth_viscosity_scaling = true
+  []
+[]
+[Kernels]
+  [momentum]
+    type = ADFractureWeakBalance
+    variable = q
+    local = fracture_momentum_local_w_1
+    gradient = fracture_momentum_gradient_w_1
+  []
+[]
+[BCs]
+  [farfield]
+    type = DirichletBC
+    variable = q
+    boundary = '0 1'
+    value = 1e-14
+  []
+[]
+[AuxKernels]
+  [volume_flux]
+    type = ADMaterialRealVectorValueAux
+    variable = volume_flux
+    property = fracture_volume_gradient_w
+    factor = -1
+    component = 1
+    execute_on = 'INITIAL TIMESTEP_END'
+  []
+[]
+[Postprocessors]
+  [flow]
+    type = ElementIntegralVariablePostprocessor
+    variable = volume_flux
+  []
+[]
+[VectorPostprocessors]
+  [profile]
+    type = LineValueSampler
+    variable = 'q damage disp'
+    start_point = '96 0 0'
+    end_point = '104 0 0'
+    sort_by = x
+    num_points = 801
+    execute_on = TIMESTEP_END
+  []
+[]
+[Executioner]
+  type = Steady
+  solve_type = NEWTON
+  nl_abs_tol = 1e-10
+  nl_rel_tol = 1e-10
+  petsc_options_iname = '-ksp_type -pc_type -pc_factor_mat_solver_type'
+  petsc_options_value = 'preonly lu mumps'
+  [Quadrature]
+    order = FIFTH
+  []
+[]
+[Outputs]
+  csv = true
+[]

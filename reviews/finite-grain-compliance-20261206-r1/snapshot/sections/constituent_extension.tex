@@ -1,0 +1,69 @@
+\subsection{Constituent extension of the reference damage energy}
+\label{sec:active-constituent-extension}
+
+The solid uses the finite-deformation pressure-coupling damage law developed
+in Section~\ref{sec:ct-native-wl-limit}. We retain the reference notation:
+$G$ and $K$ are drained moduli per reference mixture volume, $K_s$ is the
+mineral bulk modulus, and $\phi_{s0}$ is the reference solid fraction
+\cite{fosterBiotCoupling}. The reference mass
+$\rho_{s0}=\phi_{s0}\bar\rho_{s0}$ stays fixed.
+The admissible data satisfy
+\begin{equation}
+ G>0,\qquad K\geq 2G/3,\qquad 0<K<\phi_{s0}K_s,\qquad
+ \bar J=\bar\rho_{s0}/\bar\rho_s>0.
+ \label{eq:ct-reference-material-moduli}
+\end{equation}
+The functions $W''{}^\pm(\mathbf F,0)$ are the nonnegative tensile and
+compressive parts of the intact reference drained energy, defined by
+Eqs.~\eqref{eq:ct-reference-drained-energy}--\eqref{eq:ct-reference-finite-split}
+with these material data. They sum to the exact intact reference
+energy and recover the Wilson--Landis spectral split to quadratic order.
+We take $g_m(1-\alpha)=\alpha^2(3-2\alpha)$ and the degradation
+$g_d(1-\alpha)$ of Eq.~\eqref{eq:ct-wl-degradation}. Let $\beta_s$ denote
+the intrinsic pressure compliance of fully damaged grains at their reference
+volume, in inverse pressure units. We take $\beta_s=1/K_s$ when fracture
+breaks the skeleton while preserving the reference mineral bulk modulus.
+The restriction $\beta_s=0$ gives the Wilson--Landis benchmark. We
+interpolate the reference pore-volume storage using the same damage function:
+\begin{equation}
+ C(\alpha)=\frac{\phi_{s0}-K/K_s}{K_s}[1-g_m(1-\alpha)]
+            +\phi_{s0}\beta_s g_m(1-\alpha).
+ \label{eq:ct-damaged-grain-compliance}
+\end{equation}
+The factor $\phi_{s0}$ converts intrinsic grain compliance to storage per
+reference mixture volume. The bulk solid law is
+\begin{equation}
+\begin{split}
+ \phi_{s0}\bar\rho_{s0}\psi_s^{\rm pf}
+ ={}&g_d(1-\alpha)W''{}^++W''{}^-\\
+ &+\frac{1}{2C(\alpha)}
+ \left[\frac K{K_s}[1-g_m(1-\alpha)]\ln J
+       -\phi_{s0}\ln\bar J\right]^2 .
+\end{split}
+ \label{eq:ct-constituent-energy}
+\end{equation}
+Multiplication by $\rho_{s0}$ gives the bulk energy per reference mixture
+volume. The crack energy is measured per current solid volume. Its intrinsic
+fracture-energy parameter $G_{cs}$ has units of energy per area, and $\ell_s$
+is the regularization length:
+\begin{equation}
+ h_s=G_{cs}\left(\frac{\alpha^2}{2\ell_s}
+                +\frac{\ell_s}{2}|\nabla_{\mathbf x}\alpha|^2\right),
+ \qquad J\phi_s h_s=\phi_{s0}\bar J h_s.
+ \label{eq:ct-fracture-density}
+\end{equation}
+The energetic crack force and microstress are
+\begin{equation}
+ \begin{split}
+ Y&=\rho_s\frac{\partial\psi_s^{\rm pf}}{\partial\alpha}
+                   +\phi_s\frac{G_{cs}}{\ell_s}\alpha,\\
+ \boldsymbol\xi_\alpha&=\phi_sG_{cs}\ell_s
+                   \nabla_{\mathbf x}\alpha.
+ \end{split}
+ \label{eq:ct-damage-force}
+\end{equation}
+The spatial gradient of the microstress differentiates the current solid
+fraction. Its reference coefficient is $J\mathbf F^{-1}\boldsymbol\xi_\alpha$.
+For $\beta_s>0$ the intrinsic-volume penalty stays finite through full
+damage. For $\beta_s=0$ its fully damaged endpoint is the constrained
+limit $\bar J=1$, derived in Section~\ref{sec:ct-native-wl-limit}.

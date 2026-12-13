@@ -1,0 +1,20 @@
+{
+  "scope": "Check nonmatching-grid integration against independent exact integrals.\n\nThe quadratic displacement is exactly represented on both grids. Distinct\nEG cell constants place unit pressure jumps at x=0.5 and x=0.4, so their\nsquared difference integrates to0.1. These prescribed fields test the\nreader and integration rule, not a coupled hydraulic calculation.\n",
+  "passed": true,
+  "prescribed_fields_only": true,
+  "area": 1.0000000000000002,
+  "maximum_Q2_error": 8.881784197001252e-16,
+  "squared_pressure_error_integral": 0.1,
+  "exact_squared_pressure_error_integral": 0.1,
+  "fine_pressure_squared_norm": 0.6000000000000002,
+  "quadratic_squared_norm": 2.305555555555556,
+  "exact_quadratic_squared_norm": 2.3055555555555554,
+  "coupled_KGD_or_spatial_convergence_verified": false,
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/verify_common_core_quadrature.py": "585b389dfd8bcc07f7f48f7d3ea06c6c8f8f22d5eb12c80ce92c8ce66ae1ef73",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/common_core_quadrature.py": "24ba339e4dd26546de5feb7897648227ee22ddc4ce58d4df43b736fdf8de5748",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/rectangular_core_lookup.py": "73afa79a68e4753c1ac3704dd57df696ee717b8457ab66bb760f9d7e45fe656c",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/circular_kgd_fields.py": "119d62f335eec0be4f7ab3dd709559cb5eb7ee26a0bdd961b80c51c824cad520",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/transverse_mesh.py": "d440872463d02f556df91c0045d0a16d53552f768c5dbd7f19a0a9271114bc85"
+  }
+}

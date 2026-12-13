@@ -1,0 +1,140 @@
+\section{Discrete phase fluxes and entropy viscosity}
+\label{app:discretization}
+
+All gradients in this appendix are reference gradients. On an interior
+reference face, $[a]=a^+-a^-$ and $\{a\}=(a^-+a^+)/2$, with $\mathbf N$
+pointing from the minus to the plus element. Let $h_{E}$ be the minimum
+edge length of element $E$ and $h_e$ the smaller adjoining value on a face.
+
+\paragraph{Phase flux and pressure penalty.}
+The shared phase mass flux is Eq.~\eqref{eq:eg-flux} with
+$\mathbf W_f=J\mathbf F^{-1}\mathbf w_f$. For the quadratic capillary
+energy~\eqref{eq:crack-capillary-quadratic} used in the calculations, the
+capillary pressure is $c(\alpha)S_g$. Writing
+$\bar p_w=p^c+p^0$ and $S_g=S^c+S^0$, where superscripts $c$ and $0$ denote
+the continuous and elementwise constant parts, the pressure jumps are
+evaluated from the enrichments,
+\begin{equation}
+ [\bar p_w]=[p^0],\qquad [\bar p_g]=[p^0]+c(\alpha)[S^0],
+ \label{eq:app-enrichment-jumps}
+\end{equation}
+which avoids subtracting a common continuous pressure. The damage is
+continuous, so $c(\alpha)$ takes the same value on both sides of a face. For the penalty
+mobility we hold the skeleton motion, porosity and damage fixed and take the
+principal part of Eq.~\eqref{eq:brinkman} for a mode with wave vector
+$\mathbf k$; divided by $\phi_f$, the intrinsic viscous operator has symbol
+$\mu_fg_S(|\mathbf k|^2\mathbf I+\mathbf k\otimes\mathbf k/3)$. Sampling the
+element scale with $\mathbf k_i=\mathbf F^{-T}\mathbf e_i/h_E$ gives
+\begin{equation}
+ \mathbf H_E=\sum_i\left(|\mathbf k_i|^2\mathbf I+
+                         \mathbf k_i\otimes\mathbf k_i/3\right),\qquad
+ \mathbf D_f=\frac{\mu_fg_D}{\kappa k_{{\rm r}f}}\mathbf I
+                 +\frac{\mu_fg_S}{\phi_f}\mathbf H_E,\qquad
+ \mathbf M_f=J\bar\rho_f\mathbf F^{-1}\mathbf D_f^{-1}\mathbf F^{-T},
+ \label{eq:app-brinkman-mobility}
+\end{equation}
+where $\kappa$ is the absolute permeability and $k_{{\rm r}f}$ the relative
+permeability. At $g_S=0$ this is the Darcy mobility. At $g_D=0$ it scales as
+$\bar\rho_f\phi_fh_E^2/\mu_f$, so the pressure-jump coefficient remains
+finite. At a pressure reservoir with prescribed pressure $p_{f,\partial}$
+the same flux is used with the jump replaced by $\bar p_f-p_{f,\partial}$.
+
+\paragraph{Paired mass rows.}
+Let $R_f(v)$ be the backward-Euler residual of fluid $f$ with the flux of
+Eq.~\eqref{eq:eg-flux}, sources and boundary fluxes. The pressure and
+saturation rows are
+\begin{equation}
+ R_p(v)=R_g(v)+R_w(v)+\mathcal D_g(S_g,v)+\mathcal D_w(S_w,v),\qquad
+ R_{S}(v)=R_g(v)+\mathcal D_g(S_g,v),
+ \label{eq:app-paired-rows}
+\end{equation}
+where $\mathcal D_f$ is the artificial diffusion of phase $f$. Its volume
+flux is $-\nu_h\nabla S_f$, and these sum to zero because $S_g+S_w=1$. Each
+enters its mass row weighted by its own density, through the symmetric
+interior-penalty form
+\begin{equation}
+ \begin{split}
+ \mathcal D_f(S_f,v)
+ ={}&\sum_E\int_E\bar\rho_f\nu_h\nabla S_f\cdot\nabla v\,dV
+  +\sum_e\int_e\{\bar\rho_f\nu_h\nabla v\}\cdot\mathbf N[S_f]\,dA\\
+  &+\sum_e\int_e\Big(\{\bar\rho_f\nu_h\nabla S_f\}\cdot\mathbf N
+   +\frac{\gamma_\nu}{h_e}\{\bar\rho_f\nu_h\}[S_f]\Big)[v]\,dA,
+ \end{split}
+ \label{eq:app-entropy-form}
+\end{equation}
+with $\gamma_p=\gamma_\nu=4$ in all calculations. With unequal densities
+the two artificial mass fluxes do not cancel in the pressure row.
+
+\paragraph{Entropy residual and viscosity.}
+For each phase and element, an affine quadrature-weighted fit
+$\mathcal P_E$ of the physical reference mass flux of the last accepted
+state gives the volume residual
+\begin{equation}
+ r_{f,E}=\delta_t(J\rho_f)+\nabla\cdot\mathcal P_E(\mathbf W_f)-s_f ,
+ \label{eq:app-volume-residual}
+\end{equation}
+where $s_f$ is the reference mass source. The face detector measures the jump
+of the physical flux and of the saturation,
+\begin{equation}
+ j_{f,E}=\max_{e\ni E,\ \mathbf X\in e}
+ \left(\frac{|[\mathbf W_f]\cdot\mathbf N|}
+ {h_e\min_\pm(J\phi\bar\rho_f)^\pm}
+ +\frac{\max_\pm|\mathbf a_f^\pm\cdot\mathbf N|}{h_e}|[S_f]|\right),
+ \label{eq:app-facet-detector}
+\end{equation}
+so that a stationary flux discontinuity is detected even when the fitted
+divergence vanishes. Here $\mathbf a_f$ is a local transport speed, obtained
+by differentiating the frozen-coefficient response
+$\mathbf q_f=-\mathbf D_f^{-1}\nabla_{\mathbf x}\bar p_f$ with respect to
+saturation at fixed pressure gradient:
+\begin{equation}
+ \mathbf a_f=\mathbf F^{-1}
+ \left[\mathbf I+\frac{\mu_fg_D}{\kappa k_{{\rm r}f}}\mathbf D_f^{-1}
+ \left(S_f\frac{\partial\ln k_{{\rm r}f}}{\partial S_f}-1\right)\right]
+ \frac{\mathbf q_f}{\phi_f}.
+ \label{eq:app-transport-speed}
+\end{equation}
+With $E(S)=-\ln[S(1-S)+\varepsilon_E]$ and $N$ the range of element-mean
+entropies (bounded below by $N_{\min}$), the residual and viscosity are
+\begin{equation}
+ R_{f,E}=|E'(S_f)|\max\left(\frac{|r_{f,E}|}{J\bar\rho_f\max(\phi,\phi_{\min})},
+ j_{f,E}\right),\qquad
+ \nu_{f,E}=\Pi_E\min\left(\lambda_{\rm L}h_{f,E}|\mathbf a_f|,
+ \lambda_{\rm E}h_{f,E}^2R_{f,E}/N\right),
+ \label{eq:app-entropy-viscosity}
+\end{equation}
+and $\nu_h|_E=\max(\nu_{g,E},\nu_{w,E})$. Here $\Pi_E$ is the element mean,
+$h_{f,E}$ the element extent along $\mathbf a_f$, and we use
+$\lambda_{\rm E}=1$, $\lambda_{\rm L}=2$, $N_{\min}=10^{-8}$,
+$\varepsilon_E=10^{-4}$ and $\phi_{\min}=10^{-3}$. Both phases share the
+entropy range because $E(1-S)=E(S)$. All ingredients use the last accepted
+state, and $\nu_h$ is frozen during the next Newton solve.
+
+\paragraph{Point sources.}
+A point injection at $\mathbf X_*$ with phase mass rate $Q_f$ is shared
+equally among the $n_*$ elements whose closures contain $\mathbf X_*$:
+$R_f^{\rm pt}(v)=-Q_f\sum_{E\ni\mathbf X_*}v|_E(\mathbf X_*)/n_*$. The
+entropy detector uses the corresponding element-mean source
+$Q_f/(n_*|E|)$.
+
+\paragraph{Element opening for the aperture correction.}
+The stretch $\lambda$ in Eq.~\eqref{eq:apparent-viscosity} is estimated
+from a bilinear map through the four corner positions of each quadratic
+element,
+\begin{equation}
+ \lambda=0.7\operatorname{avg}_EJ^{Q1}
+             +0.3\max_{a}J^{Q1}(\boldsymbol\xi_a),
+ \label{eq:app-corner-aperture}
+\end{equation}
+following Appendix~B of~\cite{wilson2016hydraulic}. For
+$\lambda-1<2(\lambda_c-1)$ the factor $[\lambda/(\lambda-1)]^3$ is replaced
+by the smooth form of their Appendix~C,
+\begin{equation}
+ \frac{(\lambda-1)^2+4\lambda_c(\lambda_c-1)}
+      {(\lambda-1)^2+4(\lambda_c-1)^2},
+ \label{eq:app-smooth-aperture}
+\end{equation}
+cubed, which equals $\lambda_c/(\lambda_c-1)$ at $\lambda=1$ and matches the
+unsmoothed factor at $\lambda-1=2(\lambda_c-1)$. The estimate enters only the
+shear viscosity and the corresponding EG mobility weight; stresses, mineral
+roots and storage use the full quadratic map.

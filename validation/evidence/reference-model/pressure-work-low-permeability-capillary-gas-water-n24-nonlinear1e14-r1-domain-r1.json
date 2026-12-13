@@ -1,0 +1,130 @@
+{
+  "case": "pressure-work-low-permeability-capillary-gas-water-n24-nonlinear1e14-r1",
+  "passed": true,
+  "history": [
+    {
+      "time": 0.0,
+      "minimum_J": 0.9999987726734058,
+      "minimum_pore_by_entity": {
+        "volume": 0.199999299708848,
+        "facet": 0.1999992419547777,
+        "corner": 0.19999921378711927
+      },
+      "minimum_density_ratio": 1.0,
+      "raw_saturation_bounds": [
+        0.24999999999999994,
+        0.25
+      ],
+      "raw_damage_bounds": [
+        0.0,
+        1.0
+      ],
+      "passed": true
+    },
+    {
+      "time": 0.05,
+      "minimum_J": 0.9999987726734058,
+      "minimum_pore_by_entity": {
+        "volume": 0.199999299708848,
+        "facet": 0.1999992419547777,
+        "corner": 0.19999921378711927
+      },
+      "minimum_density_ratio": 1.0,
+      "raw_saturation_bounds": [
+        0.24999999999999994,
+        0.25
+      ],
+      "raw_damage_bounds": [
+        0.0,
+        1.0
+      ],
+      "passed": true
+    },
+    {
+      "time": 0.1,
+      "minimum_J": 0.9999987351263594,
+      "minimum_pore_by_entity": {
+        "volume": 0.19999928487238539,
+        "facet": 0.19999922747187382,
+        "corner": 0.1999991928404996
+      },
+      "minimum_density_ratio": 0.9999999536659991,
+      "raw_saturation_bounds": [
+        0.24582555705546044,
+        0.2501698268089503
+      ],
+      "raw_damage_bounds": [
+        0.0,
+        1.0
+      ],
+      "passed": true
+    },
+    {
+      "time": 0.15000000000000002,
+      "minimum_J": 0.9999986338273289,
+      "minimum_pore_by_entity": {
+        "volume": 0.1999992699990396,
+        "facet": 0.19999921298248535,
+        "corner": 0.19999917186128136
+      },
+      "minimum_density_ratio": 0.999999907067059,
+      "raw_saturation_bounds": [
+        0.2416517798535828,
+        0.25033922075891596
+      ],
+      "raw_damage_bounds": [
+        0.0,
+        1.0
+      ],
+      "passed": true
+    },
+    {
+      "time": 0.2,
+      "minimum_J": 0.9999985251375647,
+      "minimum_pore_by_entity": {
+        "volume": 0.19999925471433067,
+        "facet": 0.19999919807487643,
+        "corner": 0.19999915043768812
+      },
+      "minimum_density_ratio": 0.9999998602039009,
+      "raw_saturation_bounds": [
+        0.2374789989635461,
+        0.25050840588669643
+      ],
+      "raw_damage_bounds": [
+        0.0,
+        1.0
+      ],
+      "passed": true
+    }
+  ],
+  "every_saved_state": true,
+  "phase_field_storage": {
+    "pw": "nodal_CG1",
+    "sg": "nodal_CG1"
+  },
+  "polynomial_positivity_certificate": false,
+  "points_per_element": 36,
+  "samples_per_entity": {
+    "volume": 46080,
+    "facet": 46080,
+    "corner": 11520
+  },
+  "scope": "Run the complete batched domain audit after source-bound qualification.\n\nThe scalar comparison covers every saved state and each entity class in five\ncompleted histories. Preserve its original physical bounds and every current\nsample. This reader does not replace mass, work or opening-resolution gates.\n",
+  "beta_s": 0.04,
+  "grain_compliance_choice": "physical",
+  "elapsed_seconds": 1.357806572021218,
+  "bound_tolerance": 7.105427357601002e-15,
+  "scalar_history_equivalence_qualified": true,
+  "qualification": "validation/evidence/reference-model/compliant-domain-batch-full-history-qualification-r1.json",
+  "original_scalar_audits_unchanged": true,
+  "opening_resolution_item9": "outstanding",
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/audit_qualified_compliant_domain.py": "80d96b5efa10c22bd05e94752ffff458b4dbc368306259e6dc0a7198b474ef61",
+    "validation/evidence/reference-model/pressure-work-low-permeability-capillary-gas-water-n24-nonlinear1e14-r1.json": "34e7625ab3df66fe64853a183af6cec309f93a2ad32bcca84d94c798dacd29e7",
+    "validation/evidence/reference-model/compliant-domain-batch-full-history-qualification-r1.json": "909ae31228badc8f29ccbffa090fca496bc51396a1e6cce0a45b18ee626e0e87",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/diagnose_compliant_admissibility_batched.py": "2702c0fe2530c976cf35cb30fdc01c36d4743261a0761a1a0dbb5fff69a26d47",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/damaged_grain_field_reference.py": "aa25527946fc578eea6ad57527803521a32dfd19c3229f3e9dc69aebd104e95f",
+    "build/reference-model/pressure-work-low-permeability-capillary-gas-water-n24-nonlinear1e14-r1.e": "e5f86a501b297e6ad64407e6cc6b762bd8adcdbe216880483167e3e99cfa9876"
+  }
+}

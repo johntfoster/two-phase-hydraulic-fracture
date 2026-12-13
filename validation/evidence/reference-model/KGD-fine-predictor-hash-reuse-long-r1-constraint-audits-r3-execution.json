@@ -1,0 +1,57 @@
+{
+  "scope": "Run the KGD physical suite with discrete damage-cone work accounted for.\n\nPreserve original short-run work results, including failures when nodes first\nreach full damage. Damage, domain and storage checks are unchanged. The mass checker uses\nsymbolic continuous-pressure trace cancellation, matching the actual DG input.\nThe work check adds the independently reconstructed endpoint constraint term\nat the original 2e-6 relative tolerance. This is an explicit audit extension;\nit does not label the original six-check suite as passed.\n",
+  "case": "KGD-fine-predictor-hash-reuse-long-r1",
+  "passed": true,
+  "stages": [
+    {
+      "label": "common-damage",
+      "exit_code": 0,
+      "receipt": "validation/evidence/reference-model/KGD-fine-predictor-hash-reuse-long-r1-original-audits-r2-common-damage.json"
+    },
+    {
+      "label": "damage-history",
+      "exit_code": 0,
+      "receipt": "validation/evidence/reference-model/KGD-fine-predictor-hash-reuse-long-r1-original-audits-r2-damage-history.json"
+    },
+    {
+      "label": "mass",
+      "exit_code": 0,
+      "receipt": "validation/evidence/reference-model/KGD-fine-predictor-hash-reuse-long-r1-stable-enrichment-mass-r1.json"
+    },
+    {
+      "label": "admissibility",
+      "exit_code": 0,
+      "receipt": "validation/evidence/reference-model/KGD-fine-predictor-hash-reuse-long-r1-original-audits-r2-admissibility.json"
+    },
+    {
+      "label": "work",
+      "exit_code": 0,
+      "receipt": "validation/evidence/reference-model/KGD-fine-predictor-hash-reuse-long-r1-stable-enrichment-constraint-work-r1.json"
+    },
+    {
+      "label": "matrix-storage",
+      "exit_code": 0,
+      "receipt": "validation/evidence/reference-model/KGD-fine-predictor-hash-reuse-long-r1-original-audits-r2-matrix-storage.json"
+    }
+  ],
+  "original_physical_gates_unchanged": false,
+  "physical_tolerances_unchanged": true,
+  "damage_constraint_work_accounted": true,
+  "continuous_pressure_cancelled_symbolically_on_facets": true,
+  "original_short_run_work": "validation/evidence/reference-model/KGD-fine-predictor-hash-reuse-long-r1-stable-enrichment-work-r1.json",
+  "original_short_run_work_passed": false,
+  "full_KGD_agreement_verified": false,
+  "bindings": {
+    "validation/evidence/reference-model/KGD-enrichment-cancellation-controls-r1.json": "0ad78bf6c1f4bd6fc5793c7e2c17074ce6aeb9ee5a316bad3f95ca49064e6d43",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/audit_kgd_stable_enrichment_mass.py": "f437e15e30bf516f8651497d54a454cc0aa935fc01482e5b6d8e73002b79efcb",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/audit_kgd_with_constraint_work_r3.py": "ed03b3c6b73b926c8500e37647de67191766851efafd42e7a01d77b2713c0432",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/verify_kgd_constraint_work_r2.py": "88fb2cfad147abcf3302093f34eb82598c1fdb9ad7119bff7b7aca135c6c6a76",
+    "validation/evidence/reference-model/KGD-fine-predictor-hash-reuse-long-r1-stable-enrichment-work-r1.json": "4767c9995f3b21a8a978491308e7780d5ef169bdf384a21e4bce233bcefcf453",
+    "validation/evidence/reference-model/KGD-fine-predictor-hash-reuse-long-r1-original-audits-r2-common-damage.json": "a2b15e6ab1bcfb894956ca3105755f7ec1edddb5f13c74a1fc4ab99134d60f2c",
+    "validation/evidence/reference-model/KGD-fine-predictor-hash-reuse-long-r1-original-audits-r2-damage-history.json": "67aa3070ede5ef90bb10ac68bb2409f662d2cdb1f74af1081f648c6bc83708e5",
+    "validation/evidence/reference-model/KGD-fine-predictor-hash-reuse-long-r1-stable-enrichment-mass-r1.json": "71fbc2e9381e263fa3fa9c39c9f47f2aa3de07c21b4629febb6309b2c2737e77",
+    "validation/evidence/reference-model/KGD-fine-predictor-hash-reuse-long-r1-original-audits-r2-admissibility.json": "26b80c891ecbdd624d065e80c55fea4f0c43d19e58e52bc4ed4735b46e705e44",
+    "validation/evidence/reference-model/KGD-fine-predictor-hash-reuse-long-r1-stable-enrichment-constraint-work-r1.json": "ad0b8c0e91ac8feb722d7bded852312de1e0b0eebf0d7b2521451726bb9beac7",
+    "validation/evidence/reference-model/KGD-fine-predictor-hash-reuse-long-r1-original-audits-r2-matrix-storage.json": "d06f757e8ee9b374132659437c02cfe66dbf60640c3d1306bca2e2f9f70d76d7"
+  }
+}

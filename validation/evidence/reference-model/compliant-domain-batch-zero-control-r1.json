@@ -1,0 +1,91 @@
+{
+  "case": "enrichment-jump-water-n24-two-step-zero-r1",
+  "passed": true,
+  "history": [
+    {
+      "time": 0.0,
+      "minimum_J": 0.9999987822612634,
+      "minimum_pore_by_entity": {
+        "volume": 0.1999992332587044,
+        "facet": 0.19999917575068316,
+        "corner": 0.1999991464351938
+      },
+      "minimum_density_ratio": 1.0,
+      "raw_saturation_bounds": [
+        0.0,
+        0.0
+      ],
+      "raw_damage_bounds": [
+        0.0,
+        1.0
+      ],
+      "passed": true
+    },
+    {
+      "time": 0.05,
+      "minimum_J": 0.9999987822612634,
+      "minimum_pore_by_entity": {
+        "volume": 0.1999992332587044,
+        "facet": 0.19999917575068316,
+        "corner": 0.1999991464351938
+      },
+      "minimum_density_ratio": 1.0,
+      "raw_saturation_bounds": [
+        0.0,
+        0.0
+      ],
+      "raw_damage_bounds": [
+        0.0,
+        1.0
+      ],
+      "passed": true
+    },
+    {
+      "time": 0.1,
+      "minimum_J": 0.999995157789513,
+      "minimum_pore_by_entity": {
+        "volume": 0.20000173391758935,
+        "facet": 0.19999997188328622,
+        "corner": 0.19999997981775886
+      },
+      "minimum_density_ratio": 1.000053101380869,
+      "raw_saturation_bounds": [
+        0.0,
+        0.0
+      ],
+      "raw_damage_bounds": [
+        0.0,
+        1.0
+      ],
+      "passed": true
+    }
+  ],
+  "every_saved_state": true,
+  "phase_field_storage": {
+    "pw": "nodal_CG1",
+    "sg": "nodal_CG1"
+  },
+  "polynomial_positivity_certificate": false,
+  "points_per_element": 36,
+  "samples_per_entity": {
+    "volume": 27648,
+    "facet": 27648,
+    "corner": 6912
+  },
+  "scope": "Batch every saved-state domain sample using the qualified mineral root.\n\nPreserve the scalar audit's quadrature, actual Q2/Q1 map, EG enrichments and\n32-epsilon bounds. Cache only reference geometry and omit unused energy.\nPositive samples remain distinct from a polynomial positivity certificate.\n",
+  "elapsed_seconds": 0.447752345000481,
+  "beta_s": 0.0,
+  "grain_compliance_choice": "zero",
+  "bound_tolerance": 7.105427357601002e-15,
+  "scalar_history_equivalence_qualified": false,
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/diagnose_compliant_admissibility_batched.py": "2702c0fe2530c976cf35cb30fdc01c36d4743261a0761a1a0dbb5fff69a26d47",
+    "validation/evidence/reference-model/enrichment-jump-water-n24-two-step-zero-r1.json": "b9283cb0546d98727b20cdae70a6a008131f99f3f0d6cb90f9b041777ec73d2c",
+    "validation/evidence/reference-model/finite-grain-compliance-field-reference-r1.json": "457c9acaa25a0a101643aa9d7b0ba248b092d1b4261945ee0cb1d6f7d73701f6",
+    "validation/evidence/reference-model/finite-grain-compliance-mass-reader-r1.json": "a46e0ec8e5197b01105298a7e48ffe3b447704b5d5e58ac19c7b87115e3f35bb",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/damaged_grain_field_reference.py": "aa25527946fc578eea6ad57527803521a32dfd19c3229f3e9dc69aebd104e95f",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/model.py": "800a8ab8b723017ef1f7bc79df5a0ec383c7756217aa466d593c714122ff2bc5",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/circular_mesh.py": "b93ee25666c89977c9bf878dc921084b26c6c168be343f2b7f016c90ccda209f",
+    "build/reference-model/enrichment-jump-water-n24-two-step-zero-r1.e": "cc1a75772c944a404d39500f9d6e00346314c6c3ca16940259e52e9725e45100"
+  }
+}

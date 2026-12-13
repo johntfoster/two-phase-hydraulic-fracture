@@ -1,0 +1,302 @@
+{
+  "scope": "Mesh/time controls for the moving finite-solid gas/water verification disk.",
+  "records": {
+    "n2": {
+      "case": "circular-moving-gas-water-n2-r1",
+      "cells": 20,
+      "core_cells": 2,
+      "dt": 0.01,
+      "reference_area": 201.01547926632972,
+      "relative_circle_area_error": -0.00023102614928827148,
+      "mean_water_pressure_change": -0.0007220560263182124,
+      "mean_gas_saturation_change": 1.6653479968598006e-05,
+      "radial_mode0": 0.000399602453329,
+      "radial_mode2": 0.00021562767454852,
+      "tangential_mode2": -0.00010379363929446,
+      "stored_energy_change_per_area": 2.218179860265053e-08,
+      "reference_heating_per_area": 1.407060552415101e-07,
+      "maximum_combined_energy_balance_defect": 8.91036986490519e-14,
+      "paired_omission_witness_reference": null
+    },
+    "n4": {
+      "case": "circular-moving-gas-water-n4-r1",
+      "cells": 80,
+      "core_cells": 4,
+      "dt": 0.01,
+      "reference_area": 201.058939387602,
+      "relative_circle_area_error": -1.4873239042700881e-05,
+      "mean_water_pressure_change": -0.0007220556994223227,
+      "mean_gas_saturation_change": 1.6653472524386093e-05,
+      "radial_mode0": 0.00039964734092695,
+      "radial_mode2": 0.00021571003247659,
+      "tangential_mode2": -0.00010403805804161,
+      "stored_energy_change_per_area": 2.218223518325136e-08,
+      "reference_heating_per_area": 1.406665988723858e-07,
+      "maximum_combined_energy_balance_defect": 5.838017887855023e-14,
+      "paired_omission_witness_reference": null
+    },
+    "n8": {
+      "case": "circular-moving-gas-water-n8-r1",
+      "cells": 320,
+      "core_cells": 8,
+      "dt": 0.01,
+      "reference_area": 201.0617411813379,
+      "relative_circle_area_error": -9.382602117469219e-07,
+      "mean_water_pressure_change": -0.0007220556837320429,
+      "mean_gas_saturation_change": 1.665347217660873e-05,
+      "radial_mode0": 0.00039965019666439,
+      "radial_mode2": 0.00021572558583345,
+      "tangential_mode2": -0.00010414476754384,
+      "stored_energy_change_per_area": 2.2182465927816424e-08,
+      "reference_heating_per_area": 1.4065538235896112e-07,
+      "maximum_combined_energy_balance_defect": 3.650021670814022e-14,
+      "paired_omission_witness_reference": "validation/evidence/reference-model/circular-moving-gas-water-n2-balance-r1-phase.json"
+    },
+    "n2-halfstep": {
+      "case": "circular-moving-gas-water-n2-halfstep-r1",
+      "cells": 20,
+      "core_cells": 2,
+      "dt": 0.005,
+      "reference_area": 201.01547926632972,
+      "relative_circle_area_error": -0.00023102614928827148,
+      "mean_water_pressure_change": -0.0007219803849257125,
+      "mean_gas_saturation_change": 1.66517353665796e-05,
+      "radial_mode0": 0.00039956055406842,
+      "radial_mode2": 0.00020584426066635,
+      "tangential_mode2": -9.7014201922376e-05,
+      "stored_energy_change_per_area": 2.214008683519774e-08,
+      "reference_heating_per_area": 1.5006977282538169e-07,
+      "maximum_combined_energy_balance_defect": 9.610205426585638e-14,
+      "paired_omission_witness_reference": null
+    },
+    "n2-quarterstep": {
+      "case": "circular-moving-gas-water-n2-quarterstep-r1",
+      "cells": 20,
+      "core_cells": 2,
+      "dt": 0.0025,
+      "reference_area": 201.01547926632972,
+      "relative_circle_area_error": -0.00023102614928827148,
+      "mean_water_pressure_change": -0.0007219768197441606,
+      "mean_gas_saturation_change": 1.6651653279464718e-05,
+      "radial_mode0": 0.00039955856071453,
+      "radial_mode2": 0.00020024112764539,
+      "tangential_mode2": -9.3122087023209e-05,
+      "stored_energy_change_per_area": 2.211952796407329e-08,
+      "reference_heating_per_area": 1.5542976361858212e-07,
+      "maximum_combined_energy_balance_defect": 1.170880883569203e-13,
+      "paired_omission_witness_reference": null
+    }
+  },
+  "mesh_trends": {
+    "mean_water_pressure_change": {
+      "values": [
+        -0.0007220560263182124,
+        -0.0007220556994223227,
+        -0.0007220556837320429
+      ],
+      "successive_differences": [
+        3.268958896976426e-10,
+        1.5690279804581042e-11
+      ],
+      "monotonic": true,
+      "three_level_difference_ratio_order": 4.380888251941511,
+      "relative_coarse_to_finest_change": -4.744592621836866e-07,
+      "relative_middle_to_finest_change": -2.173001309612815e-08
+    },
+    "radial_mode0": {
+      "values": [
+        0.000399602453329,
+        0.00039964734092695,
+        0.00039965019666439
+      ],
+      "successive_differences": [
+        4.488759795004231e-08,
+        2.8557374399788317e-09
+      ],
+      "monotonic": true,
+      "three_level_difference_ratio_order": 3.9743816486082486,
+      "relative_coarse_to_finest_change": 0.00011947708276633924,
+      "relative_middle_to_finest_change": 7.145643540014997e-06
+    },
+    "radial_mode2": {
+      "values": [
+        0.00021562767454852,
+        0.00021571003247659,
+        0.00021572558583345
+      ],
+      "successive_differences": [
+        8.235792807001247e-08,
+        1.5553356860000282e-08
+      ],
+      "monotonic": true,
+      "three_level_difference_ratio_order": 2.404681546759534,
+      "relative_coarse_to_finest_change": 0.00045407568919443597,
+      "relative_middle_to_finest_change": 7.210307597393837e-05
+    },
+    "tangential_mode2": {
+      "values": [
+        -0.00010379363929446,
+        -0.00010403805804161,
+        -0.00010414476754384
+      ],
+      "successive_differences": [
+        -2.4441874715001215e-07,
+        -1.0670950223000007e-07
+      ],
+      "monotonic": true,
+      "three_level_difference_ratio_order": 1.195666295000069,
+      "relative_coarse_to_finest_change": 0.0033829457350837274,
+      "relative_middle_to_finest_change": 0.0010256775668315687
+    },
+    "stored_energy_change_per_area": {
+      "values": [
+        2.218179860265053e-08,
+        2.218223518325136e-08,
+        2.2182465927816424e-08
+      ],
+      "successive_differences": [
+        4.3658060083144343e-13,
+        2.307445650626622e-13
+      ],
+      "monotonic": true,
+      "three_level_difference_ratio_order": 0.9199513594003145,
+      "relative_coarse_to_finest_change": 3.008435780380614e-05,
+      "relative_middle_to_finest_change": 1.0402223362814459e-05
+    },
+    "reference_heating_per_area": {
+      "values": [
+        1.407060552415101e-07,
+        1.406665988723858e-07,
+        1.4065538235896112e-07
+      ],
+      "successive_differences": [
+        -3.945636912428368e-11,
+        -1.1216513424681853e-11
+      ],
+      "monotonic": true,
+      "three_level_difference_ratio_order": 1.8146339077975024,
+      "relative_coarse_to_finest_change": -0.0003601329200935226,
+      "relative_middle_to_finest_change": -7.973828552475055e-05
+    }
+  },
+  "time_trends": {
+    "mean_water_pressure_change": {
+      "values": [
+        -0.0007220560263182124,
+        -0.0007219803849257125,
+        -0.0007219768197441606
+      ],
+      "successive_differences": [
+        7.564139249986376e-08,
+        3.5651815518886187e-09
+      ],
+      "monotonic": true,
+      "three_level_difference_ratio_order": 4.4071284715568995,
+      "relative_coarse_to_finest_change": -0.00010969588392694309,
+      "relative_middle_to_finest_change": -4.938058742766889e-06
+    },
+    "radial_mode0": {
+      "values": [
+        0.000399602453329,
+        0.00039956055406842,
+        0.00039955856071453
+      ],
+      "successive_differences": [
+        -4.1899260579949735e-08,
+        -1.993353890045353e-09
+      ],
+      "monotonic": true,
+      "three_level_difference_ratio_order": 4.393655017225294,
+      "relative_coarse_to_finest_change": -0.00010984070318972115,
+      "relative_middle_to_finest_change": -4.988865566804712e-06
+    },
+    "radial_mode2": {
+      "values": [
+        0.00021562767454852,
+        0.00020584426066635,
+        0.00020024112764539
+      ],
+      "successive_differences": [
+        -9.783413882169989e-06,
+        -5.60313302095999e-06
+      ],
+      "monotonic": true,
+      "three_level_difference_ratio_order": 0.8041042323324078,
+      "relative_coarse_to_finest_change": -0.07135701358995891,
+      "relative_middle_to_finest_change": -0.02722025381140953
+    },
+    "tangential_mode2": {
+      "values": [
+        -0.00010379363929446,
+        -9.7014201922376e-05,
+        -9.3122087023209e-05
+      ],
+      "successive_differences": [
+        6.7794373720839955e-06,
+        3.892114899167e-06
+      ],
+      "monotonic": true,
+      "three_level_difference_ratio_order": 0.8006112479916226,
+      "relative_coarse_to_finest_change": -0.1028150890920788,
+      "relative_middle_to_finest_change": -0.0401190219786707
+    },
+    "stored_energy_change_per_area": {
+      "values": [
+        2.218179860265053e-08,
+        2.214008683519774e-08,
+        2.211952796407329e-08
+      ],
+      "successive_differences": [
+        -4.171176745279086e-11,
+        -2.0558871124448967e-11
+      ],
+      "monotonic": true,
+      "three_level_difference_ratio_order": 1.0206933956732973,
+      "relative_coarse_to_finest_change": -0.0028072853645781017,
+      "relative_middle_to_finest_change": -0.0009285813229858251
+    },
+    "reference_heating_per_area": {
+      "values": [
+        1.407060552415101e-07,
+        1.5006977282538169e-07,
+        1.5542976361858212e-07
+      ],
+      "successive_differences": [
+        9.363717583871599e-09,
+        5.3599907932004365e-09
+      ],
+      "monotonic": true,
+      "three_level_difference_ratio_order": 0.8048508998535187,
+      "relative_coarse_to_finest_change": 0.1046416115624877,
+      "relative_middle_to_finest_change": 0.03571665827359664
+    }
+  },
+  "library_sha256": "5e2fe9ea7ebc9858879ed12768aded234d875c0ce87a55c40e793284580bdd64",
+  "interpretation": "Differences from the finest sampled state are not exact errors; simultaneous curved-geometry refinement is recorded.",
+  "remaining": [
+    "Radius/mode/source-loading convergence.",
+    "Damage evolution and fracture-figure adoption.",
+    "Final independent scientific acceptance."
+  ],
+  "bindings": {
+    "validation/evidence/reference-model/circular-moving-gas-water-n2-r1.json": "7422d2a94e44b519b4249fdeb7678fdcdbede5be6c622c09a09fe82170128737",
+    "validation/evidence/reference-model/circular-moving-gas-water-n2-balance-r1.json": "29c3736b199df40d53f9ca39256a79d125f7fc99aedcc8e2cbf5f25690778dfe",
+    "validation/evidence/reference-model/circular-moving-gas-water-n2-work-r3.json": "a9aaa6674c88896d44959a8e844d6449b7bb4c63d16c332d78fd9536a86b7b88",
+    "validation/evidence/reference-model/circular-moving-gas-water-n4-r1.json": "e1be6dd2ee3ec81704d785cf4a0df96a922036e17b1ddf9cbe91e76cb151c0e4",
+    "validation/evidence/reference-model/circular-moving-gas-water-n4-balance-r1.json": "958534003525b39921e99289701b4e1560aa81ed09ca6e2bf5b9e551220d4fac",
+    "validation/evidence/reference-model/circular-moving-gas-water-n4-work-r1.json": "5678538f41df7e28579d005ab21360de9d25b71456f99342fcf2bf26327cdf59",
+    "validation/evidence/reference-model/circular-moving-gas-water-n8-r1.json": "9591bf7c1c2ef33958cdf727677274763a7020147561f4941293c161b480e3a4",
+    "validation/evidence/reference-model/circular-moving-gas-water-n8-balance-paired-r2.json": "7be4014d458dc3296c537c9ae1e83081cac8b4d646f804ed02603ffceb67922f",
+    "validation/evidence/reference-model/circular-moving-gas-water-n8-work-r1.json": "73b04282a5cf9da7fd5a127d6d9cc703b4482c800203dbe51c52f5a4a061e01e",
+    "validation/evidence/reference-model/circular-moving-gas-water-n2-halfstep-r1.json": "203c90194367a8f0fdc4e1c3b125483c7c8d879beac2ff342ed7f6b9995bd3a9",
+    "validation/evidence/reference-model/circular-moving-gas-water-n2-halfstep-balance-r1.json": "61cdec0b26e450f8ad0a72b93253f27389bae5784d68d03f7ac3462e89b4f5ca",
+    "validation/evidence/reference-model/circular-moving-gas-water-n2-halfstep-work-r1.json": "c4a1cfcf4ca40030ab376f9cabe981afaf66fff1bfa08ab3ce8831c26be88ef9",
+    "validation/evidence/reference-model/circular-moving-gas-water-n2-quarterstep-r1.json": "c5a4a5b7bc4d9595b9a908808280cd60a6c74a9fb895edd1cc5f2be560035d25",
+    "validation/evidence/reference-model/circular-moving-gas-water-n2-quarterstep-balance-r1.json": "af43c27bf4c72ce8cc2c5e38c756257fdeb10b7f6d4a86c142497002b162914a",
+    "validation/evidence/reference-model/circular-moving-gas-water-n2-quarterstep-work-r1.json": "0385a2c01f6ddaf5804e1ac9251254475768b49fac19249304ee1bcf45bf4471",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/compare_circular_moving_refinements.py": "b8b8e77aee8d5f921d84cbb5b237ccfd6335ac13b924d41b60700ca20fe400ad",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/circular_mesh.py": "b93ee25666c89977c9bf878dc921084b26c6c168be343f2b7f016c90ccda209f"
+  },
+  "artifact": "build/reference-model/wilson-landis/circular-moving-mesh-time-controls-r2.pdf",
+  "artifact_sha256": "893f916140685794fd57e097b31f03e1592fc16e2363f77c1625118e2daef945"
+}

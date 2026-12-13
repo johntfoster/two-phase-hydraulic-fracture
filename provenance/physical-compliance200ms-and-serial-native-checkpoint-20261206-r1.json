@@ -1,0 +1,80 @@
+{
+  "scope": "Read-only late Jacobian log recovery; exact native transfer control; physical200ms geometry/flow diagnostics; guarded independently audited serial native-control queue. No propagating-opening or full Wilson-Landis acceptance.",
+  "observed_unix": 1796576567.5652456,
+  "classification": "progress",
+  "receipts": {
+    "physical-grain-water-n24-t20-native-initial-transfer-r1": {
+      "receipt": "validation/evidence/reference-model/physical-grain-water-n24-t20-native-initial-transfer-r1.json",
+      "sha256": "4ee6a5cec6b772743f9b02c527db5261187e7f65ed7aaad2adbf0aac3cc04098",
+      "passed": true,
+      "scope": "Compare native initial nodal and elemental fields with the source endpoint.\n\nUse the existing absolute native-transfer gate without interpolating the mesh.\nThis tests checkpoint initialization; subsequent mass and work audits are\nrequired separately. Global postprocessors and iteration counters are outside\nthis field-transfer comparison.\n"
+    },
+    "physical-grain-water-n24-t20-opening-and-flux-SI-r1": {
+      "receipt": "validation/evidence/reference-model/physical-grain-water-n24-t20-opening-and-flux-SI-r1.json",
+      "sha256": "a789e6aabaf3189e0ba2e6aa1b537e48985376d06050ab3877c948046e8a9891",
+      "passed": null,
+      "scope": "SI diagnostics of completed200ms physical-water loading: opening candidates, actual current spacing and wide/candidate fluxes remain distinct. Balance audits are separate; no propagation, physical walls, slit conductance or resolved-opening range is established."
+    },
+    "physical-grain-water-n24-t20-own-tip-profile-figure-r1": {
+      "receipt": "validation/evidence/reference-model/physical-grain-water-n24-t20-own-tip-profile-figure-r1.json",
+      "sha256": "858b1292d1cc705a3a66224addc5ae082a4fb996b3f9fb05074c9b21794aa5f9",
+      "passed": null,
+      "scope": "Physical-unit profiles and separately measured candidate-opening fluxes.\n\nExport full sampling windows and candidate intervals without accepting them\nas physical sides or a resolved slit. Preserve signed fluxes outside the\ncandidate interval and source-bound nondimensional profiles.\n"
+    },
+    "physical-grain-water-n96-mpi1-output-checkpoint-overlap-r1": {
+      "receipt": "validation/evidence/reference-model/physical-grain-water-n96-mpi1-output-checkpoint-overlap-r1.json",
+      "sha256": "e161408c5b3488d719cd237d1db1643d564795df4a057e79db5ac4155f08ed5f",
+      "passed": true,
+      "scope": "Compare all saved physical fields in same-material checkpoint controls.\n\nSolver iteration counters are reported separately. The unchanged absolute\nfield gate is the prior native-restart gate. Equivalence of fields does not\nreplace independent mass/work ledgers or establish propagating resolution.\n"
+    },
+    "physical-grain-water-n96-mpi1-output-checkpoint-transfer-r1": {
+      "receipt": "validation/evidence/reference-model/physical-grain-water-n96-mpi1-output-checkpoint-transfer-r1.json",
+      "sha256": "dcb04708f03a3ff0062ef5a4a6c140c41d2a8cabb1184ac913ebcff358abe912",
+      "passed": true,
+      "scope": "Check preparation transfer and source-free stationarity before fluid injection."
+    },
+    "physical-grain-water-n96-mpi1-output-checkpoint-mass-r1": {
+      "receipt": "validation/evidence/reference-model/physical-grain-water-n96-mpi1-output-checkpoint-mass-r1.json",
+      "sha256": "c6e743923afbeab89a64d911152c8fbdc1c88b2394320b2b8d870702b3c37490",
+      "passed": true,
+      "scope": null
+    },
+    "physical-grain-water-n96-mpi1-output-checkpoint-admissibility-r1": {
+      "receipt": "validation/evidence/reference-model/physical-grain-water-n96-mpi1-output-checkpoint-admissibility-r1.json",
+      "sha256": "9e1b8adcd5ee246d1d33d96fc0813907ec290ca58513e2c6a857329cc54a0dc2",
+      "passed": true,
+      "scope": null
+    },
+    "WL-step26-late-jacobian-action-log-recovery-r1": {
+      "receipt": "validation/evidence/reference-model/WL-step26-late-jacobian-action-log-recovery-r1.json",
+      "sha256": "3046462944c0b7fce2f184c008b3d112194e4738bcc9d0f272b261119f4a30de",
+      "passed": null,
+      "scope": "Recover numeric directional reports from an existing interleaved MPI log.\n\nThis read-only recovery does not rerun the application or infer its lost exit\nstatus or rank-monitor records. Missing row reports remain explicit. Global\ndirectional agreement does not certify individual blocks or omitted columns.\n"
+    }
+  },
+  "physical_beta_s": "1/K_s",
+  "matched_Wilson_Landis_beta_s": 0,
+  "physical_water_viscosity_Pa_s": 0.001,
+  "physical_water200ms_balance_audits_pending": true,
+  "late_probe_global_actions": 24,
+  "late_probe_recovered_rows": 237,
+  "late_probe_expected_rows": 240,
+  "late_probe_full_tangent_certified": false,
+  "serial_native_control_queued": true,
+  "serial_native_control_launched": false,
+  "profile_rendered_pages_inspected": [
+    1,
+    5
+  ],
+  "bindings": {
+    "GOAL.md": "8905923b0ea3eb5de54c2229d3d2f1c6006a1de6f57e4d68df4a5b48f74cf9ee",
+    "agent_workflows/damaged-grain-compliance.md": "11931bf4955f51c7fee02a4648564667ddd238d1dca50b467e97289176c18bac",
+    "agent_workflows/compliant-crack-comparisons.md": "6b3e9a5e9027256902ef3828bcdb642ce2dad1b00991c46de670eb8a66442012",
+    "validation/verification-matrix.md": "8400598b06a8f01f2e5bc34e3a274787ac13022a9ce6292fee4e4417500a4930",
+    "validation/reference_model/continue_audited_serial_water.py": "c166afad876d46d1d55e585fdf9895d8b7d53b26eb9a6c19249537b3f7f55b86",
+    "validation/reference_model/verify_native_initial_fields.py": "995d9f2a6d65ecf8118f102e0ba1e7929471090cbc65e3025122e75b53c0cad4",
+    "validation/reference_model/wilson_landis/recover_late_jacobian_log.py": "6ea36abd861715207fb2bfe270ccc96c300a576103249b8a29846bcd75b6f632",
+    ".agent-runtime/detached-launches/physical-grain-water-n96-serial-native-t0p15-r1-pipeline-launch.json": "6c50dbab2259781188a5a2bdd96eac9b8568967610a91aab20ae0e4a44630a66",
+    ".agent-runtime/queue-audited-serial-native-water-r1.py": "6cdc417d76d7f7f4004fe9cff54ab5642e19c391437ef13d29b06498192b2673"
+  }
+}

@@ -1,0 +1,81 @@
+\subsection{Coupled hydraulic small-opening checks}
+\label{sec:verification-hydraulic-limit}
+
+The hydraulic family in Section~\ref{sec:wl-hydraulic-scaling} retains the
+finite material while scaling injection, permeability, fracture energy and
+comparison time consistently with the published apparent viscosity.
+Six single-water calculations use
+$\eta=1,1/2,1/4,1/8,1/16,1/100$ and fixed intrinsic viscosity.
+Each starts from an independently equilibrated zero-pressure crack of
+half-length $5\ell_0$. The circular mesh has radius $30\ell_0$, four
+nonzero even exterior modes, reference spacing $\ell_0/2$ in its rectangular
+core and 456 bulk elements. The reference data are $G=0.375$, $K=0.625$,
+$K_s=K/0.99$, $\phi_{s0}=0.999$, $\ell_0=1$,
+$\sqrt{\widehat G_c/(E\ell_0)}=0.001$ and
+$\widehat\kappa=10^{-12}$. The viscosity is
+$\mu^{\rm visc}=7.7459666924\times10^{-12}$ in the fixed benchmark units,
+and $\widehat Q=1$.
+All cases take two accepted advances of
+$\Delta\widehat t=10^{-5}$. Gas is fixed absent.
+
+The independent audits reconstruct every continuous and cell-constant mass
+row, the finite stored energy and combined fluid, solid and exterior work.
+Table~\ref{tab:hydraulic-limit-ledgers} reports errors after the equation-order
+normalizations in Section~\ref{sec:wl-hydraulic-scaling}; small injection rates
+therefore do not weaken the gates. The maximum normalized continuous mass-row
+defect is $6.84\times10^{-9}$, and the maximum normalized global mass defect
+is $2.93\times10^{-13}$. Volume, face and corner reconstructions retain
+positive pore fractions in every saved state of these short calculations.
+No clipping is used.
+
+\begin{table}[tbp]
+\centering
+\caption{Coupled hydraulic startup checks at matched comparison times.
+The cell mass-rate defects are divided by $\eta^4$; the work defects use the
+physical source, dissipation and material/exterior power scales.
+The unchanged gates are $3\times10^{-8}$ and $2\times10^{-6}$, respectively.}
+\label{tab:hydraulic-limit-ledgers}
+\begin{tabular}{ccc}
+\toprule
+$\eta$ & Maximum normalized cell mass-rate defect & Maximum relative weak-work defect\\
+\midrule
+$1$ & $7.37\times10^{-11}$ & $1.55\times10^{-10}$\\
+$1/2$ & $1.45\times10^{-10}$ & $2.06\times10^{-11}$\\
+$1/4$ & $4.54\times10^{-10}$ & $6.61\times10^{-11}$\\
+$1/8$ & $9.06\times10^{-10}$ & $1.83\times10^{-10}$\\
+$1/16$ & $1.12\times10^{-9}$ & $4.23\times10^{-11}$\\
+$1/100$ & $1.44\times10^{-8}$ & $3.83\times10^{-10}$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Figure~\ref{fig:hydraulic-limit-prefix} compares adjacent finite scales.
+Pressure includes both its continuous and cell-constant parts.
+The last two halving ratios of the sampled pressure differences are 0.508
+and 0.508; those of the relative volume flux are 0.513 and 0.510.
+These observations support the expected leading-order behavior for this
+short startup history. They do not establish propagation, spatial convergence
+or a comparison at developed KGD crack lengths.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\textwidth]{build/reference-model/wilson-landis/hydraulic-small-opening-coupled-prefix-figure-r4.pdf}
+\caption{Paired differences between the $\eta$ and $\eta/2$ coupled
+calculations over the initial state and two accepted comparison advances.
+(a) Injection-induced displacement increments divided by $\eta$.
+(b) Total water pressure divided by $\eta$, including enrichment and both
+element corner traces. (c) Relative volume flux divided by $\eta^4$.
+The plotted pairs start at $\eta=1,1/2,1/4,1/8$.
+Dashed lines indicate first-order slopes, anchored at the finest plotted
+pair. All calculations retain the finite solid and the named published-flow
+correction. These are startup comparisons, not Wilson--Landis propagation figures.}
+\label{fig:hydraulic-limit-prefix}
+\end{figure}
+
+Two longer $\eta=1$ attempts on this mesh, with constant-step and gradual
+adaptive startup, terminate before their requested endpoints. Their accepted
+fields develop negative corner pore fractions even while volume-quadrature
+values remain positive; the smallest reconstructed corner value is
+$-3.30\times10^{-4}$. Those histories fail admissibility and are excluded
+from physical verification. This coarse-mesh loss of admissibility does not
+identify a physical propagation or pore-closure threshold.

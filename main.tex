@@ -4,41 +4,28 @@
 \usepackage{fontspec,microtype}
 \usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
 \input{defs}
-\title{Phase-field fracture in four-phase compressible reacting porous media}
+\title{Two-phase flow in phase-field hydraulic fractures at finite deformation}
 \author{John T. Foster}
 \date{\today}
 \begin{document}
 \maketitle
 \begin{abstract}
-When a reaction consumes one mineral and forms another, it changes both
-the volume of the solid and the material through which a crack grows.
-We develop a finite-deformation theory for two compressible reacting
-solids and two compressible pore fluids. The solids share a motion and
-one crack phase field, with separate degradation functions and fracture
-toughnesses. Their current phase volumes weight the crack energy.
-Hamilton--d'Alembert stationarity and the isothermal entropy inequality
-give pressure equilibrium, momentum, conversion work, and the microforce
-balance. A dissipative phase-field law imposes irreversibility. The crack
-energy enters the intrinsic pressures and
-contributes stress through the spatial gradient of the phase field.
-Logarithmic distension and mineral compression recover the nonlinear
-Biot tangent in the intact solid--water limit. A rate potential uses
-the loss of solid shear stiffness to connect matrix drag with viscous
-flow in the crack. The closed material boundary fixes the scope of the
-balance and power identities. Local checks verify the logarithmic
-constitutive derivatives, while one-dimensional numerical tests address
-the separable drag-only example.
+\input{sections/s0_abstract}
 \end{abstract}
-\input{sections/introduction}
-\input{sections/coupled_theory}
-\input{sections/crack_flow}
-\input{sections/verification}
-\input{sections/discussion}
+\input{sections/s1_introduction}
+\input{sections/s2_mixture}
+\input{sections/s3_energy}
+\input{sections/s4_governing}
+\input{sections/s5_wl_limit}
+\input{sections/s6_numerics}
+\input{sections/s7_verification}
+\input{sections/s8_application}
+\input{sections/s9_conclusions}
 \appendix
-\input{sections/variational_details}
-\input{sections/thermodynamic_details}
-\input{sections/reference_equations}
-\input{sections/homogeneous_benchmark}
+\input{sections/a1_variation}
+\input{sections/a2_thermo}
+\input{sections/a3_discretization}
+\input{sections/a4_exterior}
 \bibliographystyle{plain}
 \bibliography{all}
 \end{document}

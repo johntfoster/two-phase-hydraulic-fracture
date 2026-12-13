@@ -1,0 +1,70 @@
+{
+  "scope": "Capture and check native initial fields while the continued solve is live.\n\nUse the existing5e-11 absolute native-field gate. Bind an immutable snapshot\nof the initial slice rather than the growing Exodus file. Checkpoints and\nsubsequent history ledgers remain separate requirements.\n",
+  "source": "physical-grain-tight-water-n96-two-step-r1",
+  "case": "physical-grain-tight-water-n96-native-t1-r1",
+  "initial_snapshot": "build/reference-model/physical-grain-tight-water-n96-native-t1-initial-fields-r1-initial.npz",
+  "capture_source_path": "build/reference-model/physical-grain-tight-water-n96-native-t1-r1.e",
+  "source_final_time": 0.1,
+  "native_initial_time": 0.1,
+  "stable_double_capture": true,
+  "errors": {
+    "vals_nod_var1": 0.0,
+    "vals_nod_var2": 0.0,
+    "vals_nod_var3": 0.0,
+    "vals_nod_var4": 0.0,
+    "vals_nod_var5": 0.0,
+    "vals_nod_var6": 0.0,
+    "vals_nod_var7": 0.0,
+    "vals_nod_var8": 0.0,
+    "vals_elem_var1eb1": 0.0,
+    "vals_elem_var2eb1": 0.0,
+    "vals_elem_var3eb1": 0.0
+  },
+  "maximum_absolute_field_difference": 0.0,
+  "absolute_gate": 5e-11,
+  "passed": true,
+  "observed_rank_processes": [
+    {
+      "pid": 2019106,
+      "rank": 1,
+      "birth_ticks": 5291441,
+      "libraries": {
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/damaged-grain-compliance-cohort-r1/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "f79f04a964e664433c6c673316f7dcf7b783399ac11807743939f6bba34284a5"
+      }
+    },
+    {
+      "pid": 2019111,
+      "rank": 2,
+      "birth_ticks": 5291441,
+      "libraries": {
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/damaged-grain-compliance-cohort-r1/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "f79f04a964e664433c6c673316f7dcf7b783399ac11807743939f6bba34284a5"
+      }
+    },
+    {
+      "pid": 2019113,
+      "rank": 3,
+      "birth_ticks": 5291442,
+      "libraries": {
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/damaged-grain-compliance-cohort-r1/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "f79f04a964e664433c6c673316f7dcf7b783399ac11807743939f6bba34284a5"
+      }
+    },
+    {
+      "pid": 2019101,
+      "rank": 0,
+      "birth_ticks": 5291440,
+      "libraries": {
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/damaged-grain-compliance-cohort-r1/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "f79f04a964e664433c6c673316f7dcf7b783399ac11807743939f6bba34284a5"
+      }
+    }
+  ],
+  "material_history_or_subsequent_balances_verified": false,
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/verify_live_native_initial_fields.py": "917104a0899c509ac98cf2fa5d785939a92ca7afbc8d1479d67acd4eeedac456",
+    "validation/evidence/reference-model/physical-grain-tight-water-n96-two-step-r1.json": "029f51f0198bc46c8ed8449ab7983b0c71db95505a36915f4fc58b14ac090c7c",
+    "build/reference-model/physical-grain-tight-water-n96-two-step-r1.e": "a10ccd140f98878bae0a9d1ba8efe1f396e7b21ec52a9a422ffc747875a04e58",
+    ".agent-runtime/reference-model/physical-grain-tight-water-n96-native-t1-r1/input-control.json": "d6a443c20d5745afb8dd3d0d1c6f8df9e6eb4e023679ceb346dc4d220381ddc5",
+    ".agent-runtime/reference-model/physical-grain-tight-water-n96-native-t1-r1/flow.i": "c0f69868fa80d70028414dbf1d0aeccc038e63bd514e793cb55d1c3900a3a631",
+    ".agent-runtime/reference-model/physical-grain-tight-water-n96-native-t1-r1/physical-grain-tight-water-n96-native-t1-r1-handle.json": "3f5f5f2380943f454d03407132cd7b16e6296429e57171f34574f04a6d0d66f6",
+    "build/reference-model/physical-grain-tight-water-n96-native-t1-initial-fields-r1-initial.npz": "c432eb71247cd8c35e973b2bbdda81d62382e2ba779039a587bec51873d2df52"
+  }
+}

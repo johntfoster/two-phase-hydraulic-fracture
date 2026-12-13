@@ -1,0 +1,38 @@
+scope: Two-rank native recovery into the maintained application; zero new advances
+authority:
+  solid_stress: eq:active-constituent-piola
+  fluid_storage: eq:active-fluid-storage
+  mineral_compliance: eq:ct-damaged-grain-compliance
+  benchmark_flow: Named Wilson-Landis flux-gradient closure and published viscosity correction
+test:
+  object_family: Native recovery integration control; no new physical object
+  source: KGD-fine-controller-growth-t0p05002-r1
+  inherited_states: 13
+  ranks: 2
+  discretization: Original EG pressure and Q2 displacement/relative-volume flux
+  reference_configuration: Original QUAD9 mesh and both rank partitions
+  source_library: f79f04a964e664433c6c673316f7dcf7b783399ac11807743939f6bba34284a5
+  destination_library: cb6505b0ff7d14ca2996518c4870e46be9d4275824941f7e224341fa62e19844
+  source_differences:
+    - The maintained material equals the independently qualified C9 material exactly
+    - The exterior BC adds an optional scalar remote-pressure coupling absent from this input
+  variants:
+    - Original F79 application and unchanged input
+    - Maintained application and unchanged input
+    - Maintained application with only unused fraction-gradient evaluation disabled
+  ad: Original consumed AD properties retained; requested fraction-gradient consumers remain guarded
+  equations_or_tolerances_changed: false
+  approximation_added: none
+verification:
+  - Verify prior maintained material qualification and serial fine-step overlap
+  - Freeze complete mesh and two-rank restart groups with byte checks
+  - Keep the original IterationAdaptiveDT type and endpoint
+  - Observe both actual MPI rank libraries and affinities
+  - Require successful zero-step execution and all 47 inherited Exodus variables/masks exactly
+  - Preserve the source checkpoint, source application and live producers unchanged
+  - Declare a 300-second cap per control and stop on failure
+limitations:
+  - Zero-step recovery does not verify a new two-rank physical advance or speedup
+  - Future advances require their own original physical audits
+  - Intrinsic shear and any other fraction-gradient consumer retain the full calculation
+  - No production application switch is authorized by a failed or incomplete control

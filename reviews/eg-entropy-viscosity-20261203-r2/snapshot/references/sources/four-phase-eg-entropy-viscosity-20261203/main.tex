@@ -1,0 +1,1805 @@
+\documentclass[11pt]{article}
+%======================================================================
+%  An Enriched Galerkin Formulation with Entropy Stabilization for
+%  Partially Saturated Reacting Porous Media at Finite Strains
+%
+%  Direct extension of the three-phase manuscript
+%  (main_threephasepaper.tex, Foster et al.) to the four-phase
+%  trapped-gas saturation formulation, with EG spatial discretization
+%  and entropy-viscosity stabilization.  Self-contained preamble.
+%======================================================================
+\usepackage[english]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+% Set scalable math fonts before bm caches its bold font families.
+\usepackage{lmodern}
+\usepackage{bm}
+\usepackage{booktabs}
+\usepackage{mathtools}
+\usepackage{empheq}
+\usepackage[margin=1in]{geometry}
+\usepackage[affil-it]{authblk}
+\usepackage{nicefrac}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,patterns,patterns.meta,decorations.pathmorphing,decorations.pathreplacing,
+                decorations.markings,positioning,fit,backgrounds,shapes.geometric,
+                shapes.misc,through,intersections}
+\usepackage{longtable}
+\usepackage{graphicx}
+
+%----------------------------------------------------------------------
+% Figure colour scheme (colour-blind safe, legible in greyscale).
+% Blue, red and green are the F6_* colours of figs/make_paper_figs.py, so
+% the TikZ schematics and the data figures share one palette.
+%----------------------------------------------------------------------
+\definecolor{cLiq}{RGB}{ 29, 77,156}   % liquid  f
+\definecolor{cGas}{RGB}{255,187, 51}   % gas     g
+\definecolor{cRea}{RGB}{ 90, 90, 95}   % solid reactant A
+\definecolor{cPro}{RGB}{ 46,139, 61}   % solid product  B
+\definecolor{cEnr}{RGB}{192, 58, 43}   % P0 enrichment
+\definecolor{cCG} {RGB}{ 29, 77,156}   % CG continuous component
+\definecolor{cNu} {RGB}{106, 61,154}   % entropy viscosity
+\definecolor{cGrey}{RGB}{120,120,120}
+
+% All assets (figures, bibliography, appendices) live alongside this file.
+\graphicspath{{./}{figs/shared-eg/}}
+\input{tikz_figures}
+
+%----------------------------------------------------------------------
+% Macros (self-contained replacement for defs.tex, consistent with the
+% three-phase manuscript notation)
+%----------------------------------------------------------------------
+\newcommand{\mbf}[1]{\mathbf{#1}}
+\newcommand{\bs}[1]{\boldsymbol{#1}}
+\newcommand{\bbar}[1]{\bar{\mathbf{#1}}}
+\newcommand{\mc}[1]{\mathcal{#1}}
+\newcommand{\p}[2]{\frac{\partial#1}{\partial #2}}
+% EG notation
+\newcommand{\X}{\mbf{X}_s}
+\newcommand{\W}{\mbf{W}_f}
+\newcommand{\Wt}{\mbf{W}_{\!\tau}}
+\newcommand{\Mten}{\mbf{M}}
+\newcommand{\Mtau}{\mbf{M}_{\!\tau}}
+\newcommand{\Lambdatil}{\boldsymbol{\tilde\Lambda}}
+\newcommand{\nrm}{\mbf{N}_e}
+\newcommand{\jump}[1]{\llbracket #1 \rrbracket}
+\newcommand{\avg}[1]{\langle #1 \rangle}
+\newcommand{\pf}{\bar p_f}
+\newcommand{\pg}{\bar p_g}
+\newcommand{\rf}{\bar\rho_f}
+\newcommand{\rg}{\bar\rho_g}
+\newcommand{\Ls}{\mbf{L}_s}
+\newcommand{\Fs}{\mbf{F}_s}
+\newcommand{\vs}{\mbf{v}_s}
+\newcommand{\dV}{\,{\rm d}V_s}
+\newcommand{\dv}{\,{\rm d}v}
+\newcommand{\dA}{\,{\rm d}A_s}
+\newcommand{\dGam}{\,{\rm d}\Gamma}
+% double-bracket jump without stmaryrd
+\providecommand{\llbracket}{[\![}
+\providecommand{\rrbracket}{]\!]}
+
+\title{Reaction-Driven Flow in Partially Saturated Porous Media:
+A Four-Phase Finite-Strain Formulation and Its Enriched Galerkin
+Discretization}
+
+\author[1]{Syed Talha Tirmizi}
+\author[3,4]{Marc A. Hesse}
+\author[1,2,3]{John T. Foster\footnote{Electronic address: \href{mailto:john.foster@utexas.edu}{john.foster@utexas.edu}}}
+
+\affil[1]{The Hildebrand Department of Petroleum \& Geosystems Engineering, The University of Texas at Austin}
+\affil[2]{Department of Aerospace Engineering \& Engineering Mechanics, The University of Texas at Austin}
+\affil[3]{The Oden Institute for Computational Engineering \& Science, The University of Texas at Austin}
+\affil[4]{The Jackson School of Geosciences, The University of Texas at Austin}
+
+\date{\today}
+
+\begin{document}\sloppy
+\maketitle
+\begin{abstract}
+Fluid--rock reactions that consume liquid and produce a solid of larger volume
+couple pore filling, deformation and transport. We formulate a finite-strain
+mixture of two reacting solids, a mobile liquid and trapped gas. An interfacial
+free energy determines capillary pressure and the saturation weighting of the
+equivalent pore pressure. Chemical potentials are derived by differentiating
+the constrained free energy with respect to phase mass. Identifying reactant
+insertion work with its chemical potential closes the exchange-potential law
+as $D_s\tau/Dt=|\mbf v_s|^2/2$; the remaining transfer works follow from
+stationarity. The resulting dissipation contains chemical affinity times
+reaction rate together with the relative-motion work of transferred liquid.
+An enriched Galerkin discretization uses a shared liquid mass flux in both
+fluid balances, while the exchange potential evolves in a continuous space. Entropy viscosity
+regularizes transport, with raw enriched-field bounds and conservation checked
+separately. Manufactured solutions, drained and sealed reductions, a restricted
+nonreacting gravity current, a localized reacting band and a pressure-driven
+core flood examine complementary parts of the formulation. Equal-pressure
+reservoirs allow reaction-induced replenishment without an imposed pressure
+drop; internal pressure gradients remain possible even when the exchange
+potential is spatially uniform. Numerical verification is distinguished from
+physical validation and from calibration of the chemical reference energies.
+\end{abstract}
+
+%----------------------------------------------------------------------
+% Introduction (revised; the draft above is kept commented out for diffing)
+%----------------------------------------------------------------------
+\section{Introduction}
+\label{sec:intro}
+
+Fluid--rock reactions that consume water and produce a solid of larger specific volume can fracture the rock in which they take place. Serpentinization and carbonation of mantle peridotite are the best-documented examples. The solid volume added by these reactions should fill the pores and passivate the reacting surface, so that the reaction limits itself, and yet completely hydrated and carbonated peridotites are frequently observed in nature~\cite{evans2018}. Kelemen and Hirth~\cite{kelemen2012reaction} argued that the volume change of olivine hydration and carbonation during retrograde metamorphism can generate stresses large enough to crack the host rock, and Pl\"umper et al.~\cite{plumper2012interface} proposed, from the microstructure of serpentinized olivine, a self-propagating fracturing mechanism driven by stress generated at the reaction interface. Rudge et al.~\cite{rudge2010simple} treated the same feedback as a problem of chemical weathering, derived scaling laws for the speed of the weathering front, and estimated that heating, an elevated CO$_2$ partial pressure, forced fluid flow and hydrofracture could together accelerate that front a millionfold. The estimate matters because peridotite carbonation is a candidate for permanent carbon storage~\cite{matter2009permanent}. Kelemen and Matter~\cite{kelemen2008insitu} found that natural weathering of peridotite in Oman already converts roughly $10^4$ to $10^5$ tons of atmospheric CO$_2$ per year into carbonate minerals, and proposed accelerating it in situ. The engineering counterpart is the hydration of anhydrite to gypsum, whose swelling has damaged a number of tunnels in anhydritic claystones~\cite{anagnostou2015occurrence}. Serafeimidis and Anagnostou~\cite{serafeimidis2013time} showed with a closed-system model that this hydration can take decades, and that gypsum sealing the anhydrite surface slows it considerably, which is the passivation that reaction-driven cracking must overcome in peridotite.
+
+Several of these settings are not fully saturated. The natural carbonation documented by Kelemen and Matter~\cite{kelemen2008insitu} proceeds by weathering of peridotite exposed at the land surface, where the pore space is only partly filled with water. The swelling of clay--sulfate rocks around tunnels depends on the changes that tunnel construction makes to the regional groundwater flow~\cite{butscher2011}, and therefore on where and when water reaches the anhydrite. Injection of a gaseous or supercritical phase leaves a residual, largely immobile gas saturation behind the displacement front. Partial saturation changes each coupling on which the reaction-driven-cracking argument depends. The hydration rate is set by the liquid at the reacting surface, so the reaction is confined to the wetted region, and capillary suction as well as the pressure gradient draws liquid toward it. A trapped gas cannot drain; it can only be compressed, so it absorbs part of the volume change that the skeleton would otherwise carry and lowers the pressure rise per unit conversion, and with it the stress available to drive cracking. The same compressibility limits how much liquid the rock can accept. In the core-flood configuration of Section~\ref{sec:coreflood}, raising the inlet saturation from its initial value of $0.30$ to unity would require compressing the trapped gas 8000-fold, and the fixed-pore-volume compression estimate instead gives a saturation of about $0.49$ at the inlet.
+
+Evans et al.~\cite{evans2018} derived equations for reactive fluid flow in an elastically deformable porous medium, applied them to serpentinization beneath the seafloor, and included a surface-energy term that lets fluid infiltrate initially dry peridotite. Evans et al.~\cite{evans2020phasefield} extended that model with a phase-field description of brittle failure and showed that reaction-driven cracking can, under certain conditions, carry olivine to complete serpentinization. Zhang et al.~\cite{zhang2025} used a coupled hydro-chemo-mechanical model of serpentinization to show that an initial contrast in the degree of serpentinization promotes tensile failure. These models are small-deformation and fully saturated, and they hold the skeleton moduli at their initial values while reactant is converted to a product of different stiffness. The three-phase theory of Foster et al.~\cite{foster2026reacting}, the companion to this paper, removed the first and last of these restrictions. It introduced a distention decomposition of the solid deformation gradient that separates volume change which fills pore space from volume change which strains the skeleton, let the effective moduli evolve through mixture rules as conversion proceeds, and gave the relative liquid flux a thermodynamic driving force, the gradient of the exchange potential $\tau$. That theory is fully saturated. It is the point of departure here, and its mechanical energy forms are retained with the constrained stress made explicit (Section~\ref{sec:constitutive}).
+
+The mechanics of unsaturated porous media is a mature subject, but it carries no reaction. Bishop~\cite{bishop1959principle} weighted the pore-liquid and pore-gas pressures in the effective stress by a parameter $\chi$, and Houlsby~\cite{houlsby1997work} examined the work input to an unsaturated granular material to identify the stress and strain variables that are conjugate in the presence of both fluids. Borja~\cite{borja2006mechanical} derived the effective stress of saturated and unsaturated porous continua from their mechanical energy, and Nuth and Laloui~\cite{nuth2008effective} proposed a generalized effective stress for soils at different saturation states and tested it against several experimental data sets. Retention and relative-permeability closures follow Brooks and Corey~\cite{brooks1964hydraulic,corey1954interrelation} or van Genuchten~\cite{vangenuchten1980closed}. Finite element treatments of deforming porous media descend from Lewis and Schrefler~\cite{lewis1998finite}, and the coupling of flow and deformation around faults was developed by White and Borja~\cite{white2008stabilized} for fluid diffusion and by Jha and Juanes~\cite{jha2014coupled} for multiphase flow with capillary effects. In all of this work the solid is inert: nothing consumes the wetting phase, and nothing converts one solid constituent into another of different density and stiffness.
+
+Three theoretical lineages treat multiphase porous media at finite strain. The Theory of Porous Media (TPM), whose development de~Boer~\cite{deboer2000theory} traces and whose foundations Ehlers~\cite{ehlers2002foundations} sets out, describes the medium as superimposed continua of immiscible constituents carried by their volume fractions, and Ehlers et al.~\cite{ehlers2004deformation} applied it to the deformation and localization of partially saturated soil. Coussy~\cite{coussy2004poromechanics,coussy2007revisiting} works from the free energy of the skeleton and assigns the energy of the interfaces between pore fluids to a Lagrangian saturation, which isolates the conditions under which an averaged pore pressure can serve as the effective pore pressure. Borja and Alarc\'on~\cite{borja1995mathematical} formulated finite-strain elastoplastic consolidation of saturated soil with a multiplicative decomposition of the deformation gradient, and Song and Borja~\cite{song2014mathematical} carried that line to unsaturated flow at finite deformation, identifying the effective stress and a water-retention law from thermodynamics. The present work builds instead on the reacting-mixture theory of Drumheller~\cite{drumheller2000}, as the companion paper does. The choice gives three things that the problem needs. The distention variable separates pore-filling from skeleton-straining volume change. The phase-level free energies let the skeleton moduli follow the local composition. The variational structure determines the pressure and momentum couplings but still requires constitutive transfer work. A pore interfacial energy $\phi\gamma_{fg}(S_f)$ enters as one more term in that energy, and the capillary pressure and Bishop's parameter follow from it as Euler--Lagrange conditions instead of being assumed (Section~\ref{sec:pressure_identifications}).
+
+Combining the reactive and unsaturated theories changes the mathematical character of the fluid problem, and the rest of the paper follows from this. In the saturated theory a single parabolic mass balance governs the pore liquid, and a continuous discretization is adequate. A trapped gas splits that balance in two: an overall mass balance that remains parabolic and determines the liquid pressure (Section~\ref{sec:pressure_eq}), and a liquid-saturation balance whose principal part is advective and whose only diffusive regularization is the weak one supplied by the relative permeability. The chemistry sharpens the saturation balance. The hydration rate is proportional to $S_f$, so the reaction is fastest where the liquid is, and because the reaction consumes liquid it lowers $S_f$ at exactly that place. The saturation front is therefore self-sharpening. Numerical oscillations near this front can drive $S_f$ outside its admissible interval $(S_r, 1]$.\footnote{$S_r$ is the residual liquid saturation, below which the liquid is immobile and $p_c$ is unbounded.} The Brooks--Corey capillary-pressure law is defined only within this interval, and the gas density is recovered from the liquid pressure and this capillary pressure. If a Newton iterate leaves the admissible interval, these closures no longer provide a valid material state, and the nonlinear solve fails. Two separate numerical requirements follow. The flux that drives the transport must be locally conservative, since a per-element mass imbalance fed into a nearly hyperbolic field is carried toward the front instead of being damped, and the transported field must be protected against dispersive oscillation where the front is under-resolved.
+
+Local conservation is not available from a continuous Galerkin (CG) space. No member of that space is supported on a single element, so CG conserves mass only over nodal patches. Mixed and finite-volume methods are locally conservative but add flux unknowns or a saddle point to a monolithic Newton solve. Discontinuous Galerkin (DG) restores the balance exactly at the cost of multiplying every scalar unknown by the number of local basis functions~\cite{riviere2008discontinuous,arnold2002unified}. The enriched Galerkin (EG) method of Sun and Liu~\cite{sun2009locally}, given an efficient solver by Lee, Lee and Wheeler~\cite{lee2016locally}, obtains the element-local balance by adding one piecewise-constant degree of freedom per element to a continuous space. Lee and Wheeler~\cite{lee2018enriched} applied EG to two-phase flow with capillary pressure, Choo and Lee~\cite{choo2018enriched} to coupled poromechanics with local mass conservation, and Kadeethum et al.~\cite{kadeethum2021enriched} to Biot's system with permeability alteration, where it matched the DG fluxes with about half the degrees of freedom in two dimensions and a third in three. Alelg and Foster~\cite{alelg2026development} joined the two-phase and poromechanical lines, coupling EG two-phase flow to Biot poroelasticity through a Bishop-type equivalent pore pressure with $\chi = s_w$, which they adopt as a modeling choice, and updating porosity and Kozeny--Carman permeability with the volumetric strain in both staggered and monolithic fully implicit schemes. Every one of these formulations is posed at small strain, where the mesh is the reference mesh and the mobility needs no pull-back, and in every one the enriched fields have spatial operators in their own equations. Here the problem is posed at finite strain, and the exchange potential $\tau$, whose gradient carries part of the liquid flux, obeys a spatially local evolution equation and is approximated continuously (Section~\ref{sec:eg_tau}).
+
+The stabilization literature has the same gap. Streamline-upwind methods~\cite{brooks1982streamline}, flux-corrected transport~\cite{kuzmin2012flux}, and the entropy viscosity of Guermond, Pasquetti and Popov~\cite{guermond2011entropy} and its descendants~\cite{zingan2013implementation,guermond2016invariant} were developed for convection-dominated problems and conservation laws whose steep fronts are carried in from the initial or boundary data. Lee and Wheeler combined entropy viscosity with EG for miscible displacement~\cite{lee2017adaptive} and for two-phase flow~\cite{lee2018enriched}, in both cases with the transport driven by injection, and Alelg and Foster~\cite{alelg2026development} carried the same construction into coupled two-phase poromechanics. None of these problems involves a reaction. Reaction-driven flow can develop under equal-pressure reservoirs as well as under an imposed pressure drop. A transport scale based only on an imposed advective flux can then miss the internally generated motion. We therefore differentiate the complete constitutive liquid flux, pair its numerical transport in both fluid balances, and check the raw enriched fields independently.
+
+This work presents a four-phase finite-deformation formulation for a reacting porous medium holding a mobile liquid, a trapped gas, a solid reactant and a solid product, with an enriched Galerkin discretization posed in the solid reference configuration and stabilized by entropy viscosity. The trapped gas, $\mbf{v}_g = \vs$, has no relative flux and is recovered diagnostically from $(\pf, S_f)$, so the only primary unknown added to the three-phase formulation is the liquid saturation.
+We close the transfer work by identifying the reactant insertion coefficient
+with its chemical potential, derived from the constrained free energy rather
+than introduced as an undefined multiplier. This gives
+$\dot\tau=|\vs|^2/2$ and recovers the chemical affinity--rate product in
+the dissipation, with liquid relative-motion work retained. The contributions
+are:
+\begin{itemize}
+ \item A common variational derivation of capillary pressure, the equivalent
+ pore pressure and the constrained solid stress. The porosity-dependent
+ energies of both solids contribute to the pressure work once.
+ \item A chemical-potential closure for mass insertion, with an explicit
+ constrained energy derivative and Euler identity. Product and liquid
+ insertion works are recovered from the same exchange potential, rather than
+ specified independently.
+ \item A finite-strain enriched Galerkin formulation with pressure penalties
+ scaled by the pulled-back mobility and a shared liquid mass flux in the two
+ fluid balances. The exchange-potential equation remains local and carries
+ no separate mass-flux facet or spatial boundary operator.
+ \item A saturation-dependent transport speed obtained by differentiating
+ the complete constitutive flux, including the reaction source and modified
+ mobility. Paired entropy diffusion avoids creating a spurious gas flux;
+ raw-field bounds and the limitations of a gas-only residual indicator are
+ assessed independently.
+\end{itemize}
+
+Section~\ref{sec:mms} tests the coupled operators with manufactured fields
+and a common local exchange-potential source. Section~\ref{sec:reduction}
+examines drained and sealed reductions against constant-rate mass-balance
+references. Section~\ref{sec:lyle} studies a restricted, nonreacting gravity
+current with a shared conservative EG mass flux; this restricted transport
+benchmark isolates gravity and saturation without reaction or deformation. Sections~\ref{sec:phiA} and
+\ref{sec:coreflood} use the adopted closure in a localized reacting band and
+a pressure-driven core flood. Every example has its own verification scope;
+conservation, numerical accuracy and physical validation are distinct claims.
+
+\section{Phase Structure and Kinematics}
+\label{sec:phase_kinematics}
+
+The mixture consists of four constituents: a mobile liquid ($f$), trapped gas ($g$), solid reactant ($A$), and solid product ($B$). Together the two fluid phases fill the pore space, so the total porosity is
+\begin{equation}
+  \phi = \phi_f + \phi_g .
+\end{equation}
+The solids take up the remainder, $\phi_A + \phi_B = 1 - \phi$, and the four volume fractions therefore satisfy the constraint
+\begin{equation}
+  \phi_A + \phi_B + \phi_f + \phi_g = 1 .
+  \label{eq:vf_constraint}
+\end{equation}
+Liquid saturation is the fraction of pore space filled with liquid, $S_f = \phi_f / \phi$, which resolves the fluid volume fractions into
+\begin{equation}
+  \phi_f = \phi S_f .
+\end{equation}
+\begin{equation}
+\phi_g = \phi(1 - S_f) .
+\end{equation}
+We describe the pore space by the pair $(\phi, S_f)$ instead of the two fluid fractions, because every closure that distinguishes this model from a fully saturated one (capillary pressure, relative permeability, gas density and reaction rate) is a function of $S_f$.
+
+The solid displacement $\mbf{u}_s(\X,t)$ defines the deformation gradient $\Fs = \mbf{I} + \nabla_{\X}\mbf{u}_s$, where $\X$ denotes the solid reference position and $\mbf{I}$ is the identity tensor. The solid constituents share a trajectory, so $\mbf{v}_A = \mbf{v}_B = \vs$ and $\mbf{F}_A = \mbf{F}_B = \Fs$ with $J_s = \det\Fs$, while the liquid moves on its own, $\mbf{v}_f \neq \vs$. The four material trajectories are shown in Fig.~\ref{fig:phase_kinematics}. The solid deformation gradient carries the multiplicative distention decomposition of the baseline theory
+\cite{foster2026reacting},
+\begin{equation}
+  \Fs = \mbf{A}_s\bbar{F}_s ,
+  \label{eq:distention}
+\end{equation}
+
+and for incompressible mineral grains the distention coincides with the Jacobian, $\alpha_s = J_s$, hence $\bbar{F}_s = J_s^{-1/3}\Fs$ with
+$\det\bbar{F}_s \equiv 1$. 
+
+The volume fraction constraint \eqref{eq:vf_constraint} leaves the reaction two places to put the solid volume it creates: it can push the skeleton outward, or it can displace fluid from the pores. Which of the two dominates depends on how the pore fluid takes up that volume, and here the present model differs from a fully saturated one. The gas phase is taken to be trapped and convected with the skeleton,
+\begin{equation}
+\mathbf{v}_g = \mathbf{v}_s .
+\label{eq:trapped_gas}
+\end{equation}
+Trapped gas cannot drain through the Darcy flux, but it is highly compressible. In a fully saturated system \cite{foster2026reacting}, the pores hold only a nearly incompressible liquid, and the pressure response depends on the balance between solid volume growth, liquid consumption, skeleton deformation, and drainage. Product growth that exceeds the volume of liquid consumed tends to raise pore pressure, whereas liquid consumption that exceeds the solid volume growth tends to lower it. Under drained conditions, liquid can leave or enter the pores to accommodate this imbalance while maintaining full saturation. Under undrained conditions, the imbalance must instead be accommodated by skeleton deformation and the small compressibility of the liquid, so pore pressure can rise or fall rapidly. In the present model a fraction $1 - S_f$ of the pore space holds gas, which can compress as product occupies pore space or expand as liquid is consumed, buffering the pressure response.
+
+\figPhaseKinematics
+
+\subsection{Pressure Identifications and Bishop's Effective Stress}
+\label{sec:pressure_identifications}
+
+The four-phase pressures are not postulated. They follow from the extended
+Hamilton principle of Appendix~\ref{app:variational}, in which the internal
+energy carries an interfacial contribution $\phi\gamma_{fg}(S_f)$ between the
+pore liquid and the gas, and in which the multiplier $\lambda$ enforces the
+saturation constraint \eqref{eq:vf_constraint} pointwise
+\cite{coussy2004poromechanics}. Stationarity with respect to the intrinsic
+densities identifies the thermodynamic phase pressures
+$\bar p_\xi = \bar\rho_\xi^2\,\partial\psi_\xi/\partial\bar\rho_\xi$;
+stationarity with respect to the volume fractions $\phi_f$ and $\phi_g$, which remain the independent fields throughout, fixes their levels.
+
+Define the capillary pressure as the saturation derivative of the interfacial energy density,
+\begin{equation}
+  p_c \equiv -\frac{\partial \gamma_{fg}}{\partial S_f} > 0 .
+  \label{eq:pc_definition}
+\end{equation}
+Varying $\phi\gamma_{fg}(S_f)$ with $\delta\phi = \delta\phi_f + \delta\phi_g$
+and $\delta S_f = (\delta\phi_f - S_f\delta\phi)/\phi$ resolves the interfacial
+energy into two primitive potentials conjugate to the individual volume
+fractions,
+\begin{equation}
+  \gamma_f = \gamma_{fg} - (1-S_f)\,p_c ,
+  \qquad
+  \gamma_g = \gamma_{fg} + S_f\,p_c ,
+  \label{eq:primitive_potentials}
+\end{equation}
+The full derivation is given in Appendix~\ref{app:variational}, culminating in
+\eqref{eq:primitive_gamma_derivatives}. In terms of these potentials, the
+Euler--Lagrange conditions for $\phi_f$ and $\phi_g$ read
+\begin{align}
+  \pf &= -\lambda + P_\phi^\star + \gamma_f ,
+  \label{eq:pf_identification} \\
+  \pg &= -\lambda + P_\phi^\star + \gamma_g ,
+  \label{eq:pg_identification}
+\end{align}
+with $P_\phi^\star$ the porosity-conjugate pressure of the baseline theory, which
+collects the explicit porosity dependence of the solid free energies. Subtracting
+\eqref{eq:pf_identification} from \eqref{eq:pg_identification} eliminates both
+$\lambda$ and $P_\phi^\star$ and returns the capillary pressure,
+\begin{equation}
+  \pg - \pf = \gamma_g - \gamma_f = p_c .
+  \label{eq:pc_identification}
+\end{equation}
+The quantity defined in \eqref{eq:pc_definition} as the derivative of a stored
+energy is thus recovered as the difference of two independently obtained
+Euler--Lagrange pressures. Capillarity enters the momentum balance with the
+magnitude fixed by the energy in which it is stored, and no separate hypothesis is needed.
+
+Here, $\gamma_{fg}(S_f)$ is the liquid--gas interfacial energy per unit pore
+volume, so it has the units of pressure; $\phi\gamma_{fg}(S_f)$ is the corresponding
+energy per unit mixture volume. Because
+$S_f\gamma_f + (1-S_f)\gamma_g = \gamma_{fg}$, the saturation-weighted
+combination of \eqref{eq:pf_identification} and \eqref{eq:pg_identification}
+is $S_f\pf + (1-S_f)\pg = -\lambda + P_\phi^\star + \gamma_{fg}$.
+Subtracting this interfacial-energy contribution from the weighted pressure
+leaves $-\lambda + P_\phi^\star$ and defines the equivalent pore pressure
+\begin{equation}
+  \bar p_E \equiv S_f\pf + (1 - S_f)\pg - \gamma_{fg} = -\lambda + P_\phi^\star ,
+  \label{eq:equivalent_pore_pressure}
+\end{equation}
+so that $\lambda = P_\phi^\star -\bar p_E$: the multiplier enforcing
+\eqref{eq:vf_constraint} equals the negative equivalent pore pressure plus the porosity-conjugate term. When the solid free energies carry no explicit porosity dependence, $P_\phi^\star = 0$, so the equivalent pore pressure is exactly the negative of the Lagrange multiplier enforcing the volume-fraction constraint, $\bar p_E = -\lambda$.
+
+Two consequences follow, and neither requires a further hypothesis. First,
+eliminating $\pg$ from \eqref{eq:equivalent_pore_pressure} through
+\eqref{eq:pc_identification} gives
+\begin{equation}
+  \bar p_E = \pf + (1-S_f)\,p_c - \gamma_{fg} ,
+  \label{eq:bishop}
+\end{equation}
+which is Bishop's effective stress \cite{bishop1959principle} with the parameter $\chi = S_f$, the suction term $(1-S_f)p_c$ of Coussy \cite{coussy2007revisiting}, and the interfacial datum $\gamma_{fg}$ that the energetic formulation requires alongside it.
+
+\subsection{Overall Momentum Balance}
+\label{sec:momentum_balance}
+
+Summing the constituent momentum balances of Appendix~\ref{app:variational}
+eliminates the interaction forces, $\sum_\xi\mbf{b}_\xi = \mbf{0}$, and the
+inter-component contributions generated by the porosity variation cancel in the
+sum \cite{drumheller2000}. Pulled back to the solid reference configuration the
+quasi-static result mirrors the three-phase balance with the single pore pressure
+replaced by the equivalent pore pressure \eqref{eq:equivalent_pore_pressure}
+\cite{foster2026reacting},
+\begin{equation}
+  \mbf{0} = \nabla_{\X}\cdot\left(\mbf{P}_s' - \bar p_E J_s\Fs^{-T}\right)
+  + J_s\rho\mbf{g}
+  - \frac{c_f^+}{\phi_f\rf}\Fs\W ,
+  \label{eq:momentum_reference}
+\end{equation}
+where $\mbf{P}_s'$ is the full constrained effective first Piola--Kirchhoff stress,
+\begin{equation}
+ \bs\sigma'_s=\sum_{\xi=A,B}\rho_\xi
+ \left.\frac{\partial\psi_\xi}{\partial\Fs}\right|_\phi\Fs^T
+ +(1-\phi)P_\phi^\star\mbf I,\qquad
+ \mbf P'_s=J_s\bs\sigma'_s\Fs^{-T}.
+ \label{eq:constrained_stress}
+\end{equation}
+The same total stress gives the common natural traction derived in
+Appendix~\ref{app:variational}, \eqref{eq:capillary_natural_traction}, where
+the moving-domain interfacial boundary term is included once.
+The fixed-porosity derivative is only the first term in this Cauchy stress.
+The second follows from the incompressible-solid constraint; subtracting it
+again from the total stress would double count the porosity correction. Here
+$\rho = \sum_\xi \phi_\xi\bar\rho_\xi$ the mixture density, $c_f^+$ the liquid mass supply, and $\W$ the pulled-back relative liquid mass flux of
+\eqref{eq:pullback_flux}.
+
+The final term is the momentum carried by the mass exchange. In the current
+configuration the variational principle delivers it as
+$-c_f^+(\mbf{v}_f - \vs) - c_g^+(\mbf{v}_g - \vs)$, and the trapped-gas
+kinematics \eqref{eq:trapped_gas} make the second contribution vanish:
+gas convected with the skeleton transfers no relative momentum, whatever its mass
+supply. What survives is the liquid term, and multiplying by $J_s$ and using
+$\Fs\W = J_s\,\phi_f\rf\,(\mbf{v}_f - \vs)$ puts it in the form appearing in
+\eqref{eq:momentum_reference}. The trapped gas therefore contributes to the momentum balance through the
+equivalent pore pressure \eqref{eq:equivalent_pore_pressure} and the mixture
+density $\rho$. Its compressibility enters the fluid storage coefficients
+\eqref{eq:CpCs} and thereby affects the pressure and saturation that determine
+$\bar p_E$. The four-phase momentum balance is then the same size as the three-phase one, and the mechanical closures of Section~\ref{sec:constitutive} carry over unchanged.
+
+\section{Constitutive Modeling}
+\label{sec:constitutive}
+
+The mechanical energy forms of the three-phase baseline theory \cite{foster2026reacting} are retained; their constrained stress is specified in \eqref{eq:constrained_stress}. Partial saturation demands two more: a capillary relation linking the liquid and gas pressures identified in Section~\ref{sec:pressure_identifications}, and an equation of state for the trapped gas.
+
+\subsection{Inherited Mechanical Closures}
+
+The solid response is unaltered by the presence of the gas phase. The distention decomposition $\Fs = \mbf{A}_s\bbar{F}_s$, $\alpha_s = J_s$ for incompressible mineral grains, and the resulting isochoric--distention split of the phase free energies,
+\begin{equation}
+  W_\xi = W_\xi^{\mathrm{iso}}(\bbar{F}_s) + W_\xi^{\mathrm{dis}}(J_s,\phi),
+  \qquad \xi = A,B,
+  \label{eq:energy_split}
+\end{equation}
+are adopted from the baseline theory \cite{foster2026reacting,drumheller2000}, together with the Coleman--Noll effective stress $\mbf{P}_s'$, the porosity-conjugate pressure $P_\phi^\star$, and the mixture rules that let the effective shear modulus $G_{\mathrm{eff}} = \phi_A G_A + \phi_B G_B$ and the effective distention modulus $K^\star_{\mathrm{eff}}$ evolve automatically as reactant is converted to product. The derivations are given in the baseline theory \cite{foster2026reacting}; the present formulation differs only in where they are evaluated. Because the mixture now holds two pore fluids, the pressure that appears next to $\mbf{P}_s'$ in the momentum balance is the equivalent pore pressure $\bar p_E = S_f\pf + (1-S_f)\pg - \gamma_{fg}$ of Section~\ref{sec:pressure_identifications}, and not $\pf$ alone. Both $\bar p_E$ and the Bishop parameter $\chi = S_f$ \cite{bishop1959principle} were obtained from the interfacial energy $\phi\gamma_{fg}(S_f)$ as Euler--Lagrange conditions (Appendix~\ref{app:variational}) \cite{coussy2007revisiting}, so the skeleton constitutive model carries over to the unsaturated case without an additional effective-stress hypothesis.
+
+
+Here $W_\xi$ is the mechanical free energy per unit intrinsic solid volume,
+whereas $\psi_\xi$ is the specific Helmholtz free energy per unit mass:
+\begin{equation*}
+ \psi_\xi=\frac{W_\xi}{\bar\rho_\xi}+\psi_{\xi,\mathrm{ref}},
+ \qquad \xi=A,B.
+\end{equation*}
+The constants $\psi_{\xi,\mathrm{ref}}$ specify chemical reference energies.
+Thus $\rho_\xi\psi_\xi$ is energy per unit current mixture volume, and the
+solid energy per unit solid reference volume is
+\begin{equation*}
+ E_{s0}=J_s\sum_{\xi=A,B}\rho_\xi\psi_\xi
+ =\sum_{\xi=A,B}(\rho_{\xi0}+c_\xi)\psi_\xi,
+ \qquad
+ E_{s0}^{\mathrm{mech}}=J_s\sum_{\xi=A,B}\phi_\xi W_\xi.
+\end{equation*}
+Varying this reference energy at fixed phase masses, with the porosity
+constraint enforced, gives the stress in \eqref{eq:constrained_stress}.
+The same specific energies enter the current-volume free energy in
+\eqref{eq:chemical_potential_definition} and its differential in
+\eqref{eq:constrained_chemical_differential}.
+
+\subsection{Brooks--Corey Capillary Closure}
+
+The interfacial energy density fixes the \emph{existence} and thermodynamic meaning of the capillary pressure through $p_c = -\partial\gamma_{fg}/\partial S_f$; its functional form remains a material choice. We adopt the Brooks--Corey family \cite{brooks1964hydraulic}, which is standard for the granular and fractured porous media of interest \cite{lewis1998finite}. Writing the effective liquid saturation as
+\begin{equation}
+  S_e \equiv \frac{S_f - S_r}{1 - S_r - S_{nr}}, \qquad 0 < S_e \le 1,
+  \label{eq:eff_sat}
+\end{equation}
+with $S_r$ and $S_{nr}$ the residual wetting and nonwetting saturations, the capillary and relative-permeability closures are
+\begin{equation}
+  p_c(S_f) = p_d\,S_e^{-1/d}
+           = p_d\left(\frac{S_f - S_r}{1 - S_r - S_{nr}}\right)^{-1/d},
+  \qquad
+  k_{\mathrm{rel}}(S_f) = S_e^{m},
+  \label{eq:brooks_corey}
+\end{equation}
+where $p_d$ is the air-entry pressure, $d$ the pore-size distribution index, and $m$ the Corey exponent \cite{corey1954interrelation}. In the computations $S_e$ is floored at $\varepsilon \approx 10^{-2}$--$10^{-4}$.
+
+Choosing $p_c$ fixes the interfacial energy density itself, because \eqref{eq:pc_definition} is an ordinary differential equation for $\gamma_{fg}$. Integrating it from the current saturation to the fully wetted state $S_e = 1$ selects the datum $\gamma_{fg}\vert_{S_e=1} = 0$ and gives, for $d \neq 1$,
+\begin{equation}
+  \gamma_{fg}(S_f) = \int_{S_f}^{S_e=1}\! p_c\,\mathrm{d}S'
+  = p_d\,(1 - S_r - S_{nr})\,\frac{d}{d-1}\left(1 - S_e^{\,1-1/d}\right).
+  \label{eq:gamma_fg}
+\end{equation}
+Equation~\eqref{eq:gamma_fg} adds no constitutive assumption. It is the potential of the capillary curve already chosen, and it is needed to close the equivalent pore pressure \eqref{eq:equivalent_pore_pressure}, which contains $\gamma_{fg}$ explicitly. Differentiating \eqref{eq:gamma_fg} returns $-\partial\gamma_{fg}/\partial S_f = p_d S_e^{-1/d} = p_c$, so \eqref{eq:brooks_corey} and \eqref{eq:gamma_fg} are the same closure written two ways. Two properties of \eqref{eq:brooks_corey} are used repeatedly below: $p_c$ decreases monotonically, $p_c'(S_f) < 0$, and its magnitude diverges as $S_f \to S_r$. The first sets the signs in the storage matrix of Section~\ref{sec:mass_balances}. The second keeps that matrix from degenerating at the residual limit.
+
+The derivative identity and divergent residual-limit behavior above refer
+to the unfloored constitutive domain. Simply evaluating both $p_c$ and
+$\gamma_{fg}$ at a floored $S_e$ does not preserve
+$-\partial\gamma_{fg}/\partial S_f=p_c$ below that floor: the clamped
+energy becomes constant while the pressure remains nonzero. An
+energy-consistent continuation must integrate the regularized capillary
+curve, giving a linear continuation of $\gamma_{fg}$ wherever $p_c$ is
+held constant. An inactive floor leaves the preceding identities unchanged;
+an active floor requires that consistent energy extension or a separately
+qualified thermodynamic diagnostic. Numerical bound checks and a floor count
+are therefore distinct from the physical dissipation test.
+
+\subsection{Trapped-Gas Closure and Diagnostic Recovery}
+
+The gas is modeled as an ideal, isothermal, chemically inert phase occluded within the pore space,
+\begin{equation}
+  \rg = \frac{M_g}{RT}\,\pg ,
+  \label{eq:gas_eos}
+\end{equation}
+with $M_g$ the molar mass, $R$ the universal gas constant, and $T$ the fixed temperature. The trapped limit means the gas is convected by the skeleton and neither drains nor participates in the reaction, so its relative flux and mass supply both vanish,
+\begin{equation}
+  \mbf{w}_g \equiv \phi_g\rg\,(\mbf{v}_g - \vs) = \mbf{0}, \qquad
+  \mbf{W}_g = J_s\Fs^{-1}\mbf{w}_g = \mbf{0}, \qquad c_g^+ = 0 .
+  \label{eq:trapped_limit}
+\end{equation}
+
+This simplification makes the four-phase extension tractable. Conditions
+\eqref{eq:trapped_limit} remove relative gas flux and reaction supply, but not
+gas storage. The gas mass balance is implied by the difference of the solved
+total-fluid and liquid mass balances when their liquid fluxes and sources match.
+The equation of state and capillary relation alone do not conserve gas mass.
+Subject to that balance, the gas state is recovered from liquid pressure and saturation,
+\begin{align}
+  \pg    &= \pf + p_c(S_f), \label{eq:pg_diag}\\
+  \rg    &= \frac{M_g}{RT}\big[\pf + p_c(S_f)\big], \label{eq:rhog_diag}\\
+  \phi_g &= \phi\,(1 - S_f), \label{eq:phig_diag}
+\end{align}
+and no separate gas mass balance is solved. The gas still acts mechanically. Through \eqref{eq:pg_diag} it enters the equivalent pore pressure $\bar p_E$ and hence the momentum balance, and through \eqref{eq:rhog_diag} its compressibility contributes to storage in the pressure equation derived below. The pore-fluid subsystem therefore has two primary unknowns, liquid pressure $\pf$ and liquid saturation $S_f$, with the trapped-gas state recovered algebraically from them.
+
+\section{Relative Flux and Reaction Kinetics}
+\label{sec:relative_flux}
+
+\subsection{Generalized Darcy Flux Under Partial Saturation}
+
+We hold the phase interaction law fixed as pure drag:
+\begin{equation}
+ \mbf b_f=-\phi_f^2\mu_f^{\mathrm{vis}}\mbf k^{-1}(\mbf v_f-\vs).
+ \label{eq:fixed_pure_drag}
+\end{equation}
+Here $\mu_f^{\mathrm{vis}}$ is the liquid dynamic viscosity. With liquid acceleration neglected,
+\eqref{eq:mom_fluid} gives the following flux. Only the liquid is mobile
+relative to the skeleton, so the generalized Darcy flux of the baseline theory \cite{foster2026reacting} carries over intact, with the liquid volume fraction $\phi_f = \phi S_f$ replacing the total porosity and the permeability scaled by the Corey relative permeability, $\mbf{k} = k_{\mathrm{rel}}(S_f)\,\mbf{k}_{\mathrm{int}}$. In the current configuration,
+\begin{equation}
+  \mbf{w}_f = \rho_f\,\boldsymbol{\tilde\lambda}
+  \Big[\rho_f\,\mbf{g} - \phi_f\nabla_{\mbf{x}}\pf
+       + c_f^+\big(\nabla_{\mbf{x}}\tau - \vs\big)\Big],
+  \qquad
+  \boldsymbol{\tilde\lambda} = \big(\phi_f^2\mu_f^{\mathrm{vis}}\,\mbf{k}^{-1} + c_f^+\mbf{I}\big)^{-1},
+  \label{eq:darcy_current}
+\end{equation}
+where $\rho_f = \phi_f\rf$ is the partial liquid density and $\mbf{w}_f = \rho_f(\mbf{v}_f - \vs)$ is the relative liquid mass flux. The reaction-induced correction $c_f^+(\nabla_{\mbf{x}}\tau - \vs)$ and modified mobility follow by inserting the fixed pure-drag law into the reacting liquid momentum equation \eqref{eq:mom_fluid}. The one structural change is that $\phi_f$ and $\mbf{k}$ now both depend on $S_f$. This couples the flux nonlinearly to the saturation, and it is how drying regions shut off transport.
+
+The unclamped tensor
+$\phi_f^2\mu_f^{\mathrm{vis}}\mbf k^{-1}+c_f^+\mbf I$ must remain positive definite.
+For liquid consumption its smallest eigenvalue can approach zero despite
+positive permeability. A numerical floor on this coefficient changes the
+constitutive law when active; positivity must be checked before applying
+any floor. Positive modified mobility is not sufficient for the full
+dissipation inequality \eqref{eq:reaction_entropy_contribution}.
+
+Pulling back to the solid reference configuration with
+\begin{equation}
+  \W = J_s\Fs^{-1}\mbf{w}_f, \qquad
+  \Lambdatil = J_s\Fs^{-1}\boldsymbol{\tilde\lambda}\,\Fs^{-T},
+  \label{eq:pullback_flux}
+\end{equation}
+gives
+\begin{equation}
+  \W = \rf\,\phi_f\,\Lambdatil
+  \Big[\rho_f\,\Fs^{T}\mbf{g} - \phi_f\nabla_{\X}\pf
+       + c_f^+\big(\nabla_{\X}\tau - \Fs^{T}\vs\big)\Big].
+  \label{eq:darcy_reference}
+\end{equation}
+
+\subsection{Mobility Decomposition for the Enriched Discretization}
+
+The enriched Galerkin discretization requires the flux to be exposed as a linear map acting on the gradients of the two enriched scalar fields. We therefore introduce the symmetric positive-definite pressure mobility and the sign-indefinite exchange-potential mobility,
+\begin{equation}
+  \Mten \equiv \rf\,\phi_f^2\,\Lambdatil,
+  \qquad
+  \Mtau \equiv \rf\,\phi_f\,c_f^+\,\Lambdatil,
+  \label{eq:mobilities}
+\end{equation}
+so that \eqref{eq:darcy_reference} decomposes as
+\begin{equation}
+  \W = \rho_f^2\,\Lambdatil\Fs^{T}\mbf{g}
+       - \rho_f c_f^+\,\Lambdatil\Fs^{T}\vs
+       \;-\; \Mten\,\nabla_{\X}\pf \;+\; \Mtau\,\nabla_{\X}\tau .
+  \label{eq:flux_decomposed}
+\end{equation}
+The two mobilities in \eqref{eq:mobilities} behave differently. $\Mten$ inherits the positive definiteness of $\Lambdatil$ and therefore delivers the coercive elliptic operator that the pressure equation requires, while $\Mtau$ carries the sign of the liquid supply $c_f^+$ and changes sign with the direction of the reaction. The exchange-potential gradient supplies a separate contribution to \eqref{eq:flux_decomposed}. Its evolution \eqref{eq:tau_chemical} requires initial data and the history of skeleton velocity, so it is generally carried as a field in the coupled solve (Section~\ref{sec:exchange_potential}). For a stationary skeleton with uniform initial potential, this contribution vanishes.
+
+\subsection{Saturation-Weighted Reaction Kinetics}
+
+The reaction rate is formulated per unit current mixture volume and weighted by the liquid saturation. Thus it measures product mass generated per unit time in the volume presently occupied by the mixture. Availability functions $A_\phi(\phi)$ and $A_S(S_f)$ account for the pore space and liquid accessible to the reaction, respectively,
+\begin{equation}
+  c_\xi^+ = \nu_\xi r,
+  \qquad
+  r = m_B\,r_0\,a_0\,S_f\,(1 - \zeta)\,A_\phi(\phi)\,A_S(S_f),
+  \qquad
+  \zeta \equiv \frac{\phi_B}{1 - \phi},
+  \label{eq:kinetics}
+\end{equation}
+Here $m_B$ is the molar mass of the solid product $B$ (kg\,mol$^{-1}$), $r_0$ is the surface reaction rate constant (mol\,m$^{-2}$\,s$^{-1}$), and $a_0$ is the nominal reactive surface area per unit current mixture volume (m$^{-1}$). This prescribed area density is held fixed; the factors multiplying it describe changes in reactive availability. Thus $r$ is a product mass production rate per unit current mixture volume (kg\,m$^{-3}$\,s$^{-1}$), and $c_\xi^+$ has the same volume normalization. A source integrated over the solid reference volume instead carries $J_s c_\xi^+=J_s\nu_\xi r$, because $\dv=J_s\dV$. The dimensionless coefficients $\nu_\xi$ give the mass consumed or produced in each constituent per unit mass of product, with $\nu_B = 1$, and $\zeta$ is the extent of conversion of the solid skeleton \cite{evans2018,coussy2007revisiting}. The liquid supply follows from the mixture mass constraint, $c_f^+ = -(c_A^+ + c_B^+)$, and $c_g^+ = 0$ by \eqref{eq:trapped_limit}. The availability functions are dimensionless, nonnegative constitutive choices specified for each problem; their reference values are held fixed. Taking $A_\phi=A_S=1$ removes these availability gates. The manufactured problem and homogeneous reductions instead prescribe a constant product rate to obtain explicit forcing and mass-balance references. The application cases specify them in \eqref{eq:kinetics_gated} and \eqref{eq:kinetics_injected}. The porosity function reduces the rate as product fills the pore space, while the saturation function distinguishes liquid that can react from liquid that is unavailable or initially in equilibrium with the reactant.
+
+The accumulated mass coordinate $c_\xi$ in
+Appendix~\ref{app:variational} belongs to the reference configuration of
+phase $\xi$. Its rate is therefore
+\begin{equation}
+ \left.\frac{\partial c_\xi}{\partial t}\right|_{\mbf X_\xi}
+   =J_\xi c_\xi^+=J_\xi\nu_\xi r.
+ \label{eq:phase_reference_production}
+\end{equation}
+For $A$ and $B$, $J_\xi=J_s$ and the solid-reference rate is $J_s\nu_\xi r$.
+For mobile liquid the phase-reference accumulated history must not be
+identified with a history following the solid trajectory.
+
+The factor $S_f$ in \eqref{eq:kinetics} closes a two-way coupling that has no counterpart in the fully saturated theory. Hydration cannot proceed where there is no liquid, so $r \to 0$ as $S_f \to 0$ and the reaction front is confined to the wetted region; conversely, the reaction consumes liquid at a rate proportional to the local saturation, driving $S_f$ down precisely where the reaction is most active. The saturation front is therefore self-sharpening. Together with the weak diffusive regularization that $k_{\mathrm{rel}}(S_f)$ provides at low saturation, this makes the saturation equation derived next nearly hyperbolic, and it is the reason we stabilize the saturation transport with an entropy viscosity, which enters the saturation equation and, as a liquid mass flux, the overall mass balance (Section~\ref{sec:entropy}).
+
+\section{Mass Balances}
+\label{sec:mass_balances}
+
+Throughout these balances, an overdot denotes differentiation at fixed solid reference position $\X$, following the solid trajectory $\mbf{x}_s(\X,t) = \X + \mbf{u}_s(\X,t)$. For any scalar field $q$, this rate is $\dot q = \left.\partial q/\partial t\right|_{\X} = \left.\partial q/\partial t\right|_{\mbf{x}} + \vs\cdot\nabla_{\mbf{x}}q$, with the first derivative understood to act on the field pulled back to the solid reference configuration. In particular, $\dot S_f$ and $\dot{\bar p}_f$ measure changes at a moving solid material point; liquid motion relative to that point is accounted for by the flux $\W$.
+
+The solid mass balances are unchanged from the baseline theory \cite{foster2026reacting}. Summing the reactant and product balances gives the porosity balance
+\begin{equation}
+  -\dot\phi + (1 - \phi)\,\mathrm{tr}(\Ls)
+  - \frac{c_A^+}{\bar\rho_A} - \frac{c_B^+}{\bar\rho_B} = 0,
+  \label{eq:solid_porosity}
+\end{equation}
+with $\Ls = \dot{\Fs}\Fs^{-1}$ the solid velocity gradient; the reactant balance is solved for $\phi_A$, and $\phi_B = 1 - \phi - \phi_A$ closes the volume-fraction constraint.
+
+What is new in the four-phase system is confined to the pore fluids. Condition \eqref{eq:trapped_limit} makes a separate gas balance redundant, so we work with two other scalar equations: the liquid balance, which gives a saturation equation, and the sum of the liquid and gas balances, which gives an overall pressure equation in which the total pore-fluid mass is stored against the single mobile flux $\W$.
+
+\subsection{Fluid Saturation Equation}
+
+Pulling the liquid mass balance back to the solid reference configuration, substituting $\phi_f = \phi S_f$, and expanding by the product rule gives
+\begin{equation}
+  \rf\,\phi\,\dot S_f + \rf\,S_f\,\dot\phi + \phi\,S_f\,\dot{\bar{\rho}}_f
+  + \phi\,S_f\,\rf\,\mathrm{tr}(\Ls)
+  + \frac{1}{J_s}\nabla_{\X}\cdot\W = c_f^+ .
+  \label{eq:sat_intermediate}
+\end{equation}
+Eliminating $\dot\phi$ with the porosity balance \eqref{eq:solid_porosity} makes the two skeleton-dilatation contributions combine exactly,
+\begin{equation}
+  \rf S_f(1-\phi)\,\mathrm{tr}(\Ls)
+  + \phi\,S_f\,\rf\,\mathrm{tr}(\Ls)
+  = \rf\,S_f\,\mathrm{tr}(\Ls),
+  \label{eq:dilatation_collapse}
+\end{equation}
+so the bulk dilatation acts on the liquid through two routes whose weights sum to one, whatever the current porosity. Introducing the liquid equation of state $\dot{\bar{\rho}}_f = (\bar{\rho}_f / K_f) \dot{\bar{p}}_f$ and dividing by $\rf$ gives the balance in volumetric form,
+\begin{equation}
+  \phi\,\dot S_f + \frac{\phi_f}{K_f}\,\dot{\bar{p}}_f + S_f\,\mathrm{tr}(\Ls)
+  - S_f\left(\frac{c_A^+}{\bar\rho_A} + \frac{c_B^+}{\bar\rho_B}\right)
+  + \frac{1}{J_s\rf}\,\nabla_{\X}\cdot\W - \frac{c_f^+}{\rf} = 0 .
+  \label{eq:saturation_eq}
+\end{equation}
+
+\subsection{Overall Pressure Equation}
+\label{sec:pressure_eq}
+
+Since the trapped gas contributes to storage but not to flux, summing the liquid and gas balances produces an equation in which the entire pore-fluid mass is stored against the single flux $\W$. Defining the saturation-weighted pore density
+\begin{equation}
+  \hat\rho \equiv S_f\,\rf + (1 - S_f)\,\rg ,
+  \label{eq:pore_density}
+\end{equation}
+the combined balance reads
+\begin{equation}
+  \hat\rho\,\dot\phi + \phi\,\dot{\hat\rho} + \phi\,\hat\rho\,\mathrm{tr}(\Ls)
+  + \frac{1}{J_s}\nabla_{\X}\cdot\W - c_f^+ = 0 .
+  \label{eq:combined_balance}
+\end{equation}
+Expanding $\dot{\hat\rho}$ by the chain rule, substituting the liquid and gas equations of state \eqref{eq:gas_eos} together with the diagnostic recovery \eqref{eq:pg_diag}, and eliminating $\dot\phi$ through \eqref{eq:solid_porosity}, gives the pressure equation solved for $\pf$,
+\begin{equation}
+  C_p\,\dot{\bar{p}}_f + C_S\,\dot S_f + \hat\rho\,\mathrm{tr}(\Ls)
+  - \hat\rho\left(\frac{c_A^+}{\bar\rho_A} + \frac{c_B^+}{\bar\rho_B}\right)
+  + \frac{1}{J_s}\,\nabla_{\X}\cdot\W - c_f^+ = 0 ,
+  \label{eq:pressure_eq}
+\end{equation}
+with storage coefficients
+\begin{equation}
+  C_p \equiv \phi\left[S_f\,\frac{\rf}{K_f}
+      + (1 - S_f)\,\frac{M_g}{RT}\right],
+  \qquad
+  C_S \equiv \phi\left[\rf - \rg
+      + (1 - S_f)\,\frac{M_g}{RT}\,p_c'(S_f)\right].
+  \label{eq:CpCs}
+\end{equation}
+
+Both coefficients have a direct physical reading. $C_p$ is the sum of the liquid and gas compressibilities weighted by the fraction of pore space each occupies, and it is always positive. $C_S$ is where the diagnostic gas closure shows up. Its first part, $\rf - \rg > 0$, is purely kinematic: replacing gas by liquid at fixed pore volume adds mass. Its second part exists only because the gas is compressible \emph{and} slaved to the capillary relation: a change in saturation changes $\pg$ through \eqref{eq:pg_diag} by $p_c'\,\dot S_f$, which compresses or expands the trapped gas and so alters the stored mass at fixed $\pf$. Since $p_c' < 0$, this capillary-compressive contribution opposes the kinematic one, and $C_S$ carries no definite sign. 
+
+\section{Chemical Potentials and Evolution of the Exchange Potential}
+\label{sec:exchange_potential}
+
+Adding reacting mass changes both the phase free energy and the volume
+available to the other constituents. The appropriate insertion work therefore
+includes the mechanical and capillary work associated with that addition.
+We first define its thermodynamic counterpart. At fixed temperature, current
+specimen volume and solid deformation, the specific chemical potential is
+\begin{equation}
+ \mu_\xi
+ \equiv \left.\frac{\partial e}{\partial\rho_\xi}
+ \right|_{T,\Fs,\{\rho_\zeta\}_{\zeta\ne\xi}},\qquad
+ e=\sum_\xi\rho_\xi\psi_\xi+\phi\gamma_{fg}(S_f).
+ \label{eq:chemical_potential_definition}
+\end{equation}
+Here $e$ is free energy per current mixture volume and
+$\mu_\xi$ has units of energy per mass. The derivative is taken on
+the constrained constitutive state: solid intrinsic densities are fixed,
+the volume fractions sum to one, and liquid and gas satisfy the capillary
+relation. It holds the other phase masses fixed, rather than holding every
+volume fraction fixed. In particular, adding incompressible solid reduces
+porosity. The chemical potentials $\mu_\xi$ are distinct from the
+pressure-valued mass multipliers $\pi_\xi$ in Appendix~\ref{app:variational}.
+
+The constrained energy differential, derived in
+Appendix~\ref{sec:chemical_potential_derivation}, is
+\begin{align}
+ de={}&\psi_A\,d\rho_A+\psi_B\,d\rho_B
+ +\left(\psi_f+\frac{\pf}{\rf}\right)d\rho_f
+ +\left(\psi_g+\frac{\pg}{\rg}\right)d\rho_g\notag\\
+ &+(P_\phi^\star-\bar p_E)\,d\phi,\qquad
+ d\phi=-\frac{d\rho_A}{\bar\rho_A}-\frac{d\rho_B}{\bar\rho_B}.
+ \label{eq:constrained_chemical_differential}
+\end{align}
+Comparing the coefficient of each independent mass increment with
+\eqref{eq:chemical_potential_definition} gives
+\begin{align}
+ \mu_\xi&=\psi_\xi+
+       \frac{\bar p_E-P_\phi^\star}{\bar\rho_\xi},
+       &&\xi=A,B,\notag\\
+ \mu_\zeta&=\psi_\zeta+\frac{\bar p_\zeta}{\bar\rho_\zeta},
+       &&\zeta=f,g.
+ \label{eq:chemical_potentials}
+\end{align}
+The pressure contribution for a solid is the work of displacing pore space,
+including the common porosity derivative of both solid energies. It is not
+an intrinsic-density derivative of an incompressible solid. The liquid
+potential is its specific Gibbs free energy. Chemical reference constants
+remain part of every $\psi_\xi$ and cannot be inferred from elastic moduli
+or compressibility alone.
+
+The exchange potential $\tau$, with units m$^2$/s, enforces mixture mass
+conservation. Its material rate has the same units as specific energy. With
+insertion work $(\psi_\xi+\mc L_\xi)\delta c_\xi/J_\xi$,
+reactant stationarity gives
+\begin{equation}
+ \dot\tau=\left.\frac{\partial\tau}{\partial t}\right|_{\X}
+ =\tfrac12|\vs|^2+\mc L_A-
+       \frac{\bar p_E-P_\phi^\star}{\bar\rho_A}.
+ \label{eq:tau_evolution}
+\end{equation}
+The pressure identification is
+\begin{equation}
+ \lambda=P_\phi^\star-\bar p_E,\qquad
+ \bar p_E=S_f\pf+(1-S_f)\pg-\gamma_{fg}
+ =\pf+(1-S_f)p_c-\gamma_{fg}.
+ \label{eq:lambda_identification}
+\end{equation}
+We close the transfer work by equating the reactant insertion work to its
+chemical potential:
+\begin{equation}
+ \psi_A+\mc L_A=\mu_A,\qquad
+ \mc L_A=\frac{\bar p_E-P_\phi^\star}{\bar\rho_A}.
+ \label{eq:chemical_insertion_work}
+\end{equation}
+Substitution into \eqref{eq:tau_evolution} cancels the constrained
+pressure work and yields the evolution law used throughout this paper,
+\begin{equation}
+ \boxed{\dot\tau=\tfrac12|\vs|^2.}
+ \label{eq:tau_chemical}
+\end{equation}
+This closure assigns the thermodynamic cost of adding reactant mass to
+its chemical potential. A uniform chemical reference constant occurs equally
+in $\psi_A$ and $\mu_A$, so it cancels from $\mc L_A$ while
+remaining in the reaction affinity. The affinity interpretation below motivates this constitutive
+identification.
+
+The product and liquid transfer equations must hold for the same scalar
+$\tau$. They determine
+\begin{align}
+ \mc L_B&=\frac{\bar p_E-P_\phi^\star}{\bar\rho_B},
+ \label{eq:LB_recovery}\\
+ \mc L_f&=\frac{\pf}{\rf}
+       +(\mbf v_f-\vs)\cdot\nabla_{\mbf x}\tau
+       -\tfrac12(|\mbf v_f|^2-|\vs|^2).
+ \label{eq:Lf_recovery}
+\end{align}
+Thus $\psi_B+\mc L_B=\mu_B$ as well. Liquid insertion work also
+contains relative-motion work, because liquid follows a different
+trajectory. Independently imposing $\psi_f+\mc L_f=\mu_f$ would
+discard that contribution unless it vanishes. Inert trapped gas has
+$c_g^+=0$ and no transfer-stationarity equation.
+
+With $c_\xi^+=\nu_\xi r$, the chemical affinity per unit product mass is
+\begin{equation}
+ \mathcal A=-\sum_{\xi=A,B,f}\nu_\xi\mu_\xi.
+ \label{eq:chemical_affinity}
+\end{equation}
+The complete isothermal dissipation inequality becomes
+\begin{align}
+ \mathcal D={}&\phi_f^2\mu_f^{\mathrm{vis}}\mbf u_f\cdot\mbf k^{-1}\mbf u_f
+ +\mathcal A\,r\notag\\
+ &+c_f^+\left[\tfrac12(|\mbf v_f|^2-|\vs|^2)
+                    -\mbf u_f\cdot\nabla\tau\right]\ge0,
+ \qquad\mbf u_f=\mbf v_f-\vs.
+ \label{eq:chemical_affinity_dissipation}
+\end{align}
+The familiar affinity--rate product is recovered exactly as the chemical
+part of the reaction power per unit current mixture volume. Both $r$ and
+$\mathcal D$ use this volume measure, so no Jacobian enters $\mathcal A r$. When relative-motion work vanishes it is the
+entire reaction contribution. With slip, that work must also be tested;
+positive affinity and positive permeability alone do not establish the full
+inequality. The closure is adopted on this thermodynamic basis, while the
+prescribed kinetic laws in the examples remain separate constitutive data.
+Their execution does not identify real-material chemical reference energies.
+
+Equation~\eqref{eq:tau_chemical} is a local material evolution equation with
+initial data and no independent spatial boundary condition. For a stationary
+skeleton and initially uniform $\tau$, its gradient remains zero. Reaction
+can nevertheless drive reservoir replenishment through internally generated
+pressure gradients. Spatially varying skeleton velocity can generate a
+$\tau$ gradient through its kinetic energy; the corresponding force is
+retained in the liquid flux. The consistent weak form is given in
+Section~\ref{sec:eg_tau}.
+
+\section{Enriched Galerkin Spatial Discretization}
+\label{sec:eg}
+
+A standard continuous discretization of the system above fails for two independent reasons, and this section and the next deal with one each. The first is a conservation defect: a continuous Galerkin (CG) scheme cannot state an element-local mass balance, so the Darcy flux it produces carries a per-element imbalance. The second is a dispersion defect: a centered discretization of the nearly hyperbolic saturation balance \eqref{eq:saturation_eq} oscillates at the reaction front, driving $S_f$ outside $[0,1]$ where the Brooks--Corey closure \eqref{eq:brooks_corey} and the diagnostic gas density \eqref{eq:rhog_diag} cease to be defined. The first defect belongs to the flux that \emph{drives} the transport, the second to the field being transported. This section treats the first; the entropy stabilization developed next treats the second.
+
+\subsection{Why CG is not locally conservative}
+\label{sec:cg_defect}
+
+Local conservation requires the mass balance to hold on each mesh element: the change in stored mass and the contributions from skeleton deformation and reaction must balance the net mass flux through that element's boundary. Let $\mc{T}_h = \{E\}$ be a shape-regular partition of the solid reference domain $\Omega_0$, and let $\Gamma_{\mathrm{int}}$ denote its interior facets $e = \partial E^+\cap\partial E^-$. Integrating the pressure balance \eqref{eq:pressure_eq} over an element gives the required balance,
+\begin{equation}
+  \int_E J_s\Big[C_p\,\dot{\bar{p}}_f + C_S\,\dot S_f + \hat\rho\,\mathrm{tr}(\Ls)
+  - \hat\rho\Big(\frac{c_A^+}{\bar\rho_A} + \frac{c_B^+}{\bar\rho_B}\Big) - c_f^+\Big]\dV
+  + \oint_{\partial E}\W\cdot\mbf{N}\dA = 0
+  \qquad \forall\, E \in \mc{T}_h ,
+  \label{eq:local_conservation}
+\end{equation}
+where $\mbf{N}$ is the outward reference normal. The volume integral accounts for storage, skeleton dilatation and reaction, while the boundary integral is the net outward mass flux.
+
+To impose \eqref{eq:local_conservation} as a discrete equation, the test space must contain the element indicator $\chi_E$, equal to one on $E$ and zero elsewhere. This function isolates the balance on $E$, but it jumps across the element boundary and therefore does not belong to the continuous Galerkin (CG) test space. A CG nodal test function instead extends over the patch of elements sharing that node. Its equation enforces a weighted balance over that patch and allows imbalances on individual elements to cancel. Thus satisfying every CG equation does not ensure that \eqref{eq:local_conservation} holds on every element.
+
+This distinction matters because the Darcy flux from the pressure equation also drives the nearly hyperbolic saturation balance \eqref{eq:saturation_eq}. In purely parabolic flow, diffusion smooths the effect of an element-level imbalance. Here that error can be carried toward the reaction front without being smoothed away. Enriched Galerkin (EG) adds one piecewise-constant unknown per element to the continuous space. The resulting test space contains $\chi_E$, so the method can enforce the mass balance on each element through a common numerical flux across each shared facet. The next subsections construct this space and its facet fluxes.
+
+\subsection{The Enriched Space}
+\label{sec:broken_spaces}
+
+Write $H^1(\mc{T}_h)$ for the broken Sobolev space over the mesh, equipped with the elementwise broken gradient $\nabla_h$. With $V_h^{\mathrm{CG}}$ the continuous $\mathbb{Q}_1$ space and $V_h^{P_0}$ the space of element-wise constants, the enriched space is their sum \cite{sun2009locally,lee2016locally},
+\begin{equation}
+  V_h^{\mathrm{EG}} = V_h^{\mathrm{CG}} + V_h^{P_0} \subset H^1(\mc{T}_h),
+  \label{eq:eg_space}
+\end{equation}
+and each enriched field is carried as a continuous component plus an element-wise constant enrichment,
+\begin{equation}
+  \hat p = \pf + p_f^{\mathrm{enr}},
+  \qquad
+  \hat S = S_f + S_f^{\mathrm{enr}} .
+  \label{eq:eg_split}
+\end{equation}
+The displacement remains continuous and is discretized one order higher than the continuous fluid components. Porosity, reactant volume fraction, liquid density and exchange potential obey spatially local evolution equations and are approximated in the continuous $\mathbb{Q}_1$ space. The gradient of $\tau$ contributes to the liquid flux, but its own evolution equation has no spatial operator. A continuous approximation supplies this gradient without an element-wise constant enrichment; local fluid conservation follows from the pressure and saturation test spaces and their numerical fluxes. Section~\ref{sec:eg_tau} gives the continuous exchange-potential weak form.
+
+Physical diagnostics must use the total field in \eqref{eq:eg_split}, not either component separately. On an element $E$, the saturation reconstructed from the solution coefficients is
+\begin{equation}
+  \hat S|_E(\X)=\sum_{i\in\mathcal{N}(E)}N_i(\X)S_{f,i}+S_{f,E}^{\mathrm{enr}},
+  \label{eq:eg_raw_trace}
+\end{equation}
+where $\mathcal{N}(E)$ is the set of continuous nodes of $E$. At a shared node there is one value for each adjacent element trace. These values must not be averaged before checking admissibility. The same reconstruction gives physical pressure. A first-order monomial auxiliary projection does not generally reproduce a bilinear $\mathbb{Q}_1+P_0$ field on quadrilaterals: it omits the bilinear cross term. Such a projected field may be useful for visualization, but its extrema do not certify bounds on the solution. On the rectangular $\mathbb{Q}_1$ meshes used here, the shape functions are nonnegative and sum to one, so bounds on every element's vertex traces bound that element's reconstructed field; quadrature-point checks also report the states used by the constitutive laws. Clamping a material-law argument regularizes its evaluation and does not constrain the solved field.
+
+The $P_0$ enrichment is cheap for the following reasons. Because the element indicator $\chi_E$ belongs to the enriched space, the element-local mass balance \eqref{eq:local_conservation} is one of the unconstrained physical residual equations. It holds to the nonlinear solve tolerance when that row is satisfied without an additional constraint source. The multiplier formulation below makes this qualification explicit. The broken gradient of a piecewise constant is zero, $\nabla_h v_e \equiv 0$, so the enrichment adds no volume gradient terms, and the pressure equation tested with the element indicator contains only what \eqref{eq:local_conservation} needs: storage, dilatation, sources and facet fluxes. Finally, the continuous component is single-valued across element boundaries, so every facet jump belongs to the enrichment,
+\begin{equation}
+  \jump{\hat p} = \jump{p_f^{\mathrm{enr}}},
+  \qquad
+  \jump{\hat S} = \jump{S_f^{\mathrm{enr}}} .
+  \label{eq:jump_identity}
+\end{equation}
+All facet terms therefore act on the $P_0$ variables only, and the sparsity pattern of the continuous part is unchanged. On a quadrilateral mesh with $N$ nodes, $\dim V_h^{\mathrm{EG}} \approx 2N$ against $4N$ for $\mathbb{Q}_1$ DG (Table~\ref{tab:dof}), and the difference grows with dimension and polynomial order.
+
+\paragraph{Null mode.}
+The same total field can be represented by more than one split between its continuous and enriched components. Both spaces contain the global constants, so the sum in \eqref{eq:eg_space} is not direct. For example, shifting $\pf \mapsto \pf + c$ and $p_f^{\mathrm{enr}} \mapsto p_f^{\mathrm{enr}} - c$ leaves $\hat p$ unchanged. If every residual is evaluated on the total fields and their total rates, this shift is an exact null mode of the Jacobian. A strong Dirichlet condition on the continuous component anywhere on the boundary fixes the split, whereas a physical boundary condition imposed weakly on the total field does not.
+
+Fixing the split and prescribing a physical boundary value are different operations. If $u_c=g$ alone, then $\hat u=g+u_e$, not necessarily $g$. A boundary penalty on $u_e$ can therefore change the total boundary value and the physical solution. Conversely, a zero-mean condition adds a restriction if strong continuous data already fix the split.
+
+Where the split remains free, we select its unique representative by requiring the enrichment to have zero mean over the solid reference domain,
+\begin{equation}
+  \int_{\Omega_0} u_e\,\dV = \sum_{E\in\mc{T}_h}|E|\,u_{e,E}=0,
+  \qquad u_e = p_f^{\mathrm{enr}}\ \text{or}\ S_f^{\mathrm{enr}} .
+  \label{eq:eg_zero_mean}
+\end{equation}
+Here $|E|$ is the reference volume of element $E$; in an axisymmetric calculation it includes the radial integration weight. To see what the constraint changes, consider any split $\hat u=u_c+u_e$. Let $m_e=|\Omega_0|^{-1}\int_{\Omega_0}u_e\,\dV$ and replace $(u_c,u_e)$ by $(u_c+m_e,u_e-m_e)$. The new split satisfies \eqref{eq:eg_zero_mean} without changing $\hat u$, its broken gradient or its facet jumps. The constraint removes one redundant coefficient while leaving the physical enriched space unchanged.
+
+The element indicator also remains in this space, so the element-local balance is retained. To see this, define $P_{0,0}=\{v_e\in V_h^{P_0}:\int_{\Omega_0}v_e\,\dV=0\}$. Then $\chi_E=(\chi_E-|E|/|\Omega_0|)+|E|/|\Omega_0|$, where the first term belongs to $P_{0,0}$ and the second belongs to the continuous space.
+
+We use this enrichment-mean convention for both pressure and saturation: the continuous component carries the background value, and the enrichment carries the element-wise correction. For a free, total-field split, constraining the continuous pressure instead would select an equivalent physical space. The tested numerical improvement was modest, however, and did not resolve the poorly scaled nonlinear solve. The same choice for saturation also has an additional restriction: a nonnegative continuous component with zero integral would have to vanish everywhere. Applying the zero-mean condition to both enrichments avoids using different conventions for the two fields. A bound on the continuous saturation component alone does not ensure that the total saturation lies between zero and one; these physical bounds must be checked on the sum of the components.
+
+The implementation retains every element's enrichment degree of freedom and adds one global scalar Lagrange multiplier for each free split. No element coefficient is eliminated. Let $R_p(v)$ and $R_S(v)$ denote the physical residuals, including the boundary and stabilization terms, and let $N_i$ and $\chi_E$ be the continuous nodal basis and the element indicator. The augmented finite element equations are
+\begin{align}
+ R_{p_{c,i}} &= R_p(N_i), &
+ R_{p_{e,E}} &= R_p(\chi_E)+\eta_p|E|, &
+ R_{\eta_p} &= \sum_E |E|p_{e,E}=0, \notag\\
+ R_{S_{c,i}} &= R_S(N_i), &
+ R_{S_{e,E}} &= R_S(\chi_E)+\eta_S|E|, &
+ R_{\eta_S} &= \sum_E |E|S_{e,E}=0 .
+ \label{eq:eg_mean_residuals}
+\end{align}
+Each field residual is set to zero. The additional Jacobian entries are
+\begin{equation}
+ K_{p_{e,E},\eta_p}=K_{\eta_p,p_{e,E}}=|E|,
+ \qquad
+ K_{S_{e,E},\eta_S}=K_{\eta_S,S_{e,E}}=|E|,
+ \qquad
+ K_{\eta_p,\eta_p}=K_{\eta_S,\eta_S}=0 .
+ \label{eq:eg_mean_jacobian}
+\end{equation}
+The multiplier provides one way to assemble the constrained equations. One enrichment coefficient per free field could instead be eliminated globally: choosing an element $K$ gives $u_{e,K}=-|K|^{-1}\sum_{E\ne K}|E|u_{e,E}$. This leaves $N_E-1$ independent enrichment coefficients. If $u_e=Tz$, the reduced residual and Jacobian must use $T^TR_e$ and the corresponding transformed Jacobian blocks; simply dropping the element-$K$ equation is insufficient. This particular elimination couples element $K$ to the rest of the mesh. We retain the scalar multipliers to preserve the element-local enrichment basis and impose each mean constraint through an additional scalar row and column.
+
+The multiplier formulation requires both off-diagonal blocks in \eqref{eq:eg_mean_jacobian}; the scalar equation has no multiplier diagonal. The scalar residual is the reference-domain integral of the enrichment, evaluated with the same element volumes used in the multiplier terms and Jacobian blocks. The radial integration weight is included in axisymmetry.
+
+The multiplier also provides a check on the physical balances. For a free, total-field split, the continuous test $v_c=1$ and the enrichment test $v_e=1$ give the same physical residual. Subtracting their augmented equations gives $\eta_u|\Omega_0|=0$, so the exact multiplier vanishes. Component bounds or other split-dependent operators can break this argument. The multipliers should vanish, to solver tolerance, when the original balances are satisfied. A nonzero multiplier supplies a uniform source to the enrichment rows, so satisfaction of the mean alone does not establish satisfaction of the physical local balances. Subtracting the mean only after a solve would leave its Jacobian singular.
+
+We do not apply an extra mean constraint where a strong condition already fixes the continuous component. This convention fixes the decomposition, not the mean of the physical pressure; a separate physical pressure reference is required only if the governing problem itself admits an additive pressure constant. Bounds or penalties applied to a continuous component alone are not invariant under the mean transfer. If such a bound is active, replacing a split anchor by \eqref{eq:eg_zero_mean} can change the total solution; the constraint then cannot be interpreted as a pure gauge choice. This must be checked separately from the physical boundary data and from the nonlinear solver tolerance.
+
+\figEGspace
+
+\begin{table}[!t]
+\centering
+\caption{Scalar degrees of freedom per field and the level at which mass
+is conserved, on a quadrilateral mesh with $N$ nodes and $N_E$ elements.
+On a structured mesh $N_E\approx N$, so EG roughly doubles the unknowns of
+CG where DG quadruples them; the margin widens with spatial dimension and
+polynomial order. The element-wise statements refer to the physical residual equations, without active constraints that replace them or add sources.}
+\label{tab:dof}
+\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+space & basis & scalar d.o.f. & local mass conservation \\
+\midrule
+CG & $\mathbb{Q}_1$ & $N$ & over nodal patches; $O(h)$ element defect \\
+EG & $\mathbb{Q}_1 + P_0$ & $N+N_E\approx 2N$ & element-wise, exact \\
+DG & $\mathbb{Q}_1$ & $4N_E\approx 4N$ & element-wise, exact \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Facet Terms and the Penalty}
+\label{sec:facet_terms}
+\label{sec:trace_ops}
+
+On an interior facet let the reference unit normal $\nrm$ point from $E^+$ to $E^-$ and write $\avg{v} = \tfrac12(v^++v^-)$, $\jump{v} = v^+-v^-$, with reference facet size $h_e = \min(h_{E^+},h_{E^-})$; Fig.~\ref{fig:facet_conservation}(a) fixes the orientation with which every facet integral is assembled. Because $\hat v \in V_h^{\mathrm{EG}}$ is discontinuous, integrating the flux divergence by parts is legitimate only element by element, and reassembling the boundary sum facet by facet gives
+\begin{equation}
+  \sum_E\oint_{\partial E}\hat v\,\W\cdot\mbf{N}\dA
+  = \sum_{e\in\Gamma_{\mathrm{int}}}\int_e\Big(\avg{\W}\cdot\nrm\,\jump{\hat v}
+  + \jump{\W}\cdot\nrm\,\avg{\hat v}\Big)\dGam
+  + \int_{\partial\Omega_0}\hat v\,\W\cdot\mbf{N}\dA .
+  \label{eq:facet_split}
+\end{equation}
+The exact solution has $\jump{\W}\cdot\nrm = 0$, so the second interior term is dropped and the two-valued facet flux is replaced by the single-valued numerical flux $\avg{\W}\cdot\nrm$. The scheme is then consistent but not stable, because nothing controls $\jump{\hat p}$ and the whole enrichment block lies in the kernel of the resulting form. We therefore append the standard interior-penalty pair: an adjoint term $\epsilon_s\avg{\Mten\nabla_h\hat v}\cdot\nrm\jump{\hat p}$, admissible for any $\epsilon_s$ because $\jump{\hat p}$ vanishes on the exact solution, and a penalty $\sigma_e^p\jump{\hat p}\jump{\hat v}$. A trace-inverse estimate fixes the penalty as \cite{riviere2008discontinuous,arnold2002unified}
+\begin{equation}
+  \sigma_e^{p} = \frac{\gamma_p}{h_e}\,\avg{K_{\mathrm{perm}}},
+  \qquad
+  K_{\mathrm{perm}} \equiv \nrm\cdot\Mten\,\nrm ,
+  \qquad
+  \gamma_p > \gamma_{\min}\sim C_{\mathrm{inv}} ,
+  \label{eq:penalty_def}
+\end{equation}
+with $\Mten = \rf\phi_f^2\Lambdatil$ the pressure mobility of \eqref{eq:mobilities}. Scaling the penalty by the normal--normal component of the pulled-back mobility gives $\sigma_e^p\jump{\hat p}$ the dimensions of the facet flux $\avg{\W}\cdot\nrm$. Since $\Lambdatil = J_s\Fs^{-1}\boldsymbol{\tilde\lambda}\Fs^{-T}$ already contains the finite-strain kinematics and the relative permeability $k_{\mathrm{rel}}(\hat S)$, $\gamma_p$ is a dimensionless constant that does not have to change with the mesh, the deformation or the saturation. An insufficient penalty can fail the required coercivity bound.
+An excessive penalty suppresses enrichment jumps and worsens conditioning,
+but any finite penalty retains the indicator-row balance of its numerical
+flux, including the penalty contribution. It does not remove local
+conservation merely by making the jump small. The adjoint term needs care in an implementation. On the $P_0$ rows $\nabla_h\hat v \equiv 0$, so the adjoint term lives entirely on the continuous rows, and an implementation that assembles the facet triple on the enrichment rows alone realizes the incomplete variant ($\epsilon_s = 0$) whatever $\epsilon_s$ it nominally carries. All calculations below use the incomplete pressure variant, with $\gamma_p=4$ in the physical examples and $\gamma_p=40$ in the manufactured problem. The entropy-diffusion adjoint terms are assembled on the continuous rows in both fluid balances.
+
+\figFacetConservation
+
+\subsection{The Discrete Pressure and Saturation Equations}
+\label{sec:eg_pressure}
+
+The liquid is the only phase with a relative mass flux. We therefore use one numerical liquid mass flux in both fluid balances, so their difference preserves the trapped-gas inventory. The construction follows the conservative wetting-phase flux of Lee and Wheeler~\cite{lee2018enriched}: an averaged Darcy flux and a pressure-jump penalty, reused in the saturation equation. Their miscible-displacement method~\cite{lee2017adaptive} instead upwinds a transported concentration against a separately computed conservative flow flux. Here saturation enters the constitutive liquid flux itself; no independent one-sided transport flux is substituted into the liquid balance.
+
+Define the reference phase mass densities and the backward-Euler difference
+\begin{equation}
+ \mathcal M_\ell=J_s\phi\hat S\,\rf,\qquad
+ \mathcal M_g=J_s\phi(1-\hat S)\,\rg,\qquad
+ \delta_t M=\frac{M^n-M^{n-1}}{\Delta t}.
+ \label{eq:eg_inventory_storage}
+\end{equation}
+Both old inventories are initialized from the prescribed initial primitive fields. For spatially varying data this includes the initial deformation and the gas equation of state; evaluating an inventory with an uninitialized upstream constitutive property would introduce an artificial first-step mass change.
+
+On an interior facet the common numerical liquid mass flux is
+\begin{equation}
+ q_e^\star=\avg{\W}\cdot\nrm
+       +\frac{\gamma_p}{h_e}\avg{\nrm\cdot\Mten\nrm}\,\jump{\hat p}.
+ \label{eq:shared_liquid_flux}
+\end{equation}
+The first term averages the constitutive flux evaluated with the total pressure and saturation traces. The second is the pressure penalty of \eqref{eq:penalty_def}. This is a centered, conservative flux; control of saturation oscillations comes from the paired artificial liquid flux in Section~\ref{sec:entropy}. The pressure adjoint term is omitted in the calculations below, giving the incomplete interior-penalty variant. The same flux definition is used in the manufactured solution, both homogeneous reductions, the gravity current, the localized band and the core flood.
+
+For independent EG tests $\hat v=v_c+v_e$, the pressure and liquid-mass equations are
+\begin{align}
+ 0={}&\int_{\Omega_0}\big[\hat v\,\delta_t(\mathcal M_\ell+\mathcal M_g)
+       -\nabla_h\hat v\cdot\W-\hat vJ_sc_f^+\big]\dV
+       +\sum_{e\in\Gamma_{\rm int}}\int_e q_e^\star\jump{\hat v}\dGam
+       \notag\\
+ &+\int_{\partial\Omega_0}\hat v\,q_\partial^\star\dA
+       +\eta_p\int_{\Omega_0}v_e\dV-\int_{\Omega_0}\hat v f_p\dV,
+ \label{eq:eg_pressure_weak}
+\\
+ 0={}&\int_{\Omega_0}\big[\hat v\,\delta_t\mathcal M_\ell
+       -\nabla_h\hat v\cdot\W-\hat vJ_sc_f^+\big]\dV
+       +\sum_{e\in\Gamma_{\rm int}}\int_e q_e^\star\jump{\hat v}\dGam
+       \notag\\
+ &+\int_{\partial\Omega_0}\hat v\,q_\partial^\star\dA
+       +\eta_S\int_{\Omega_0}v_e\dV-\int_{\Omega_0}\hat v f_\ell\dV.
+ \label{eq:eg_saturation_weak}
+\end{align}
+Here $q_\partial^\star$ is the prescribed mass flux or weak pressure-reservoir flux, and $f_p,f_\ell$ are manufactured mass sources, zero in the physical examples. Both equations are in mass units, including the liquid equation whose unknown is saturation. The differential saturation equation \eqref{eq:saturation_eq} remains useful for analyzing the transport, but dividing its discrete test row by a spatially varying density would define a different discrete equation. We retain mass form in every case. The zero-mean equations \eqref{eq:eg_mean_residuals} normalize each free split.
+
+Testing \eqref{eq:eg_pressure_weak} with the element indicator removes the volume-gradient term and gives the local total-fluid balance
+\begin{equation}
+ \int_E\delta_t(\mathcal M_\ell+\mathcal M_g)\dV
+ +\oint_{\partial E}q^\star\dA
+ -\int_E J_sc_f^+\dV+\eta_p|E|=\int_E f_p\dV.
+ \label{eq:p0_projection}
+\end{equation}
+Subtracting the liquid indicator equation, and writing $G_E=\int_E \mathcal M_g\dV$, gives
+\begin{equation}
+ \delta_tG_E+|E|(\eta_p-\eta_S)=\int_E(f_p-f_\ell)\dV.
+ \label{eq:eg_conservative_gas}
+\end{equation}
+The physical liquid flux, its pressure penalty and the paired stabilization flux all cancel. Thus there is no numerical gas transport between elements; the multiplier contribution and the stored gas inventories must still be measured. This cancellation holds for variable liquid density because both rows carry mass fluxes, rather than independently density-divided face fluxes.
+
+\subsection{Local Exchange-Potential Evolution}
+\label{sec:eg_tau}
+
+The adopted law \eqref{eq:tau_chemical} is discretized with
+$\tau_h,v_h\in V_h^{\mathrm{CG}}$. Its weak residual is
+\begin{equation}
+ R_\tau(v_h)=\int_{\Omega_0}J_s v_h
+       \left(\dot\tau_h-\tfrac12|\vs|^2\right)\dV=0
+       \qquad\forall v_h\in V_h^{\mathrm{CG}}.
+ \label{eq:tau_local_weak}
+\end{equation}
+The initial value is projected into the continuous space. Because the
+evolution equation is local, it requires no spatial boundary datum. The
+gradient of the resulting field contributes to the liquid flux in both
+fluid balances. Their element-indicator equations and shared numerical
+mass flux enforce local fluid conservation.
+
+\subsection{Weak Boundary Conditions for the Enrichments}
+\label{sec:weak_bcs}
+
+The displacement retains the mechanical boundary conditions of each problem. At a pressure reservoir, the total EG pressure is imposed weakly on both continuous and enrichment rows through the single numerical mass flux
+\begin{equation}
+ q_\partial^\star=\W\cdot\mbf N
+ +\frac{\gamma_p}{h_E}(\mbf N\cdot\Mten\mbf N)(\hat p-g_p).
+ \label{eq:nitsche_p}
+\end{equation}
+The liquid row receives exactly the same mass flux,
+\begin{equation}
+ r_\partial^S=\hat v\,q_\partial^\star=r_\partial^p.
+ \label{eq:nitsche_S_pressure}
+\end{equation}
+This boundary treatment permits inflow and outflow and supplies no independent saturation datum. With trapped gas, the local gas inventory and the imposed liquid pressure determine the admissible saturation response. The manufactured problem uses its exact pressure as $g_p$ and consistent volume sources; the injected-flux gravity patch instead prescribes $q_\partial^\star$. No-flux faces set it to zero. The reservoir penalty is retained in the liquid ledger, since its omission from either row would create a numerical gas source in the boundary element. A weak pressure datum does not force the computed pressure trace to equal $g_p$ pointwise.
+
+For each pressure or saturation component that carries no strong condition, the split is fixed by \eqref{eq:eg_zero_mean}. The physical Nitsche terms above are retained, but no separate boundary penalty proportional to $p_f^{\mathrm{enr}}$ or $S_f^{\mathrm{enr}}$ is added to fix the decomposition. Such a penalty acts on several boundary-element coefficients rather than only on the global constant mode, and can change the boundary solution. A change of the split leaves the residual invariant only when constitutive laws, storage, kinetics and stabilization use the same total fields and total rates; a constraint cannot repair an equation that instead reads one component alone.
+
+\section{Entropy-Viscosity Stabilization}
+\label{sec:entropy}
+
+The enriched discretization of \S\ref{sec:eg} uses the shared locally conservative liquid mass flux \eqref{eq:shared_liquid_flux}. This centered flux does not by itself control saturation oscillations. Within an element, however, the discretization of \eqref{eq:saturation_eq} is centered and therefore dispersive at an under-resolved front. The resulting oscillations push $\hat S$ outside $[0,1]$, where the Brooks--Corey law \eqref{eq:brooks_corey} is undefined, the diagnostic gas density \eqref{eq:rhog_diag} turns negative, $C_p$ and $\hat\rho$ lose their signs, and the Newton solver evaluates a Jacobian at a state for which the closures do not exist. We therefore add a residual-based entropy viscosity \cite{guermond2011entropy}: it vanishes to discretization order where the solution is smooth, is capped at fronts by the viscosity of a first-order monotone scheme, and is assembled entirely from reference-configuration quantities.
+
+\subsection{Characteristic Speed and Entropy Residual}
+\label{sec:char_speed}
+\label{sec:entropy_residual}
+
+Both the pressure gradient and the reaction drive liquid transport. The speed used to scale the artificial viscosity must account for how their combined reference volumetric flux $\mbf{Q} = \W/\rf$ changes with saturation. Dividing \eqref{eq:saturation_eq} by $\phi$ exposes the storage factor associated with this transport,
+\begin{equation}
+  \dot{\hat S} + \frac{1}{J_s\phi}\nabla_{\X}\cdot\mbf{Q}
+  = \frac{c_f^+}{\phi\,\rf} + \cdots,
+  \qquad \mbf{Q} = \frac{\W}{\rf},
+  \label{eq:sat_characteristic}
+\end{equation}
+where the omitted terms are the liquid-compressibility, dilatation and reaction-volume terms of \eqref{eq:saturation_eq}, together with $-(J_s\phi)^{-1}\mbf{Q}\cdot\nabla_{\X}\ln\rf$ from expanding $\rf^{-1}\nabla_{\X}\cdot\W$. To extract a local transport coefficient, we differentiate the constitutive flux with respect to $\hat S$, holding the pressure, exchange potential, their gradients, the deformation, porosity and other state variables fixed. The saturation dependence of the reaction rate and mobilities is retained. Writing
+\begin{equation}
+  \mbf{D} = \rf\Fs^T\mbf{g} - \nabla_h\hat p,
+  \qquad
+  \mbf{H} = \nabla_h\tau_h - \Fs^T\vs,
+  \qquad
+  \mbf{Q} = \frac{1}{\rf}\big(\Mten\mbf{D} + \Mtau\mbf{H}\big),
+  \label{eq:char_flux_drives}
+\end{equation}
+exposes the two driving terms in \eqref{eq:flux_decomposed}, evaluated on the total enriched pressure and saturation and the continuous exchange potential with the elementwise broken gradient $\nabla_h$. The density $\rf$ is the intrinsic liquid density; it is unenriched and is distinct from the saturation-weighted pore density $\hat\rho$ of \eqref{eq:pore_density}. The resulting reference-configuration transport velocity is
+\begin{empheq}[box=\fbox]{equation}
+  \mbf{a} = \frac{1}{J_s\phi}\frac{\partial\mbf{Q}}{\partial\hat S}
+  = \frac{1}{J_s\phi\rf}
+    \left[\frac{\partial\Mten}{\partial\hat S}\mbf{D}
+          + \frac{\partial\Mtau}{\partial\hat S}\mbf{H}\right].
+  \label{eq:char_speed}
+\end{empheq}
+Here the derivatives act on every saturation-dependent factor in \eqref{eq:mobilities}, including $c_f^+$ and $\Lambdatil$. This is the characteristic velocity of the scalar transport problem with the other fields frozen, structurally related to Buckley--Leverett transport \cite{aziz1979petroleum}; it is a local scale for stabilization, not a propagation speed derived for the full coupled pressure--saturation--mechanics system.
+
+We evaluate these derivatives by automatic differentiation of the same mobilities used to assemble the physical flux. A constant increment of the continuous saturation degrees of freedom changes $\hat S$ by that increment and leaves its broken gradient unchanged, because the continuous basis is a partition of unity. Summing the mobility derivatives with respect to those degrees of freedom therefore gives the derivatives in \eqref{eq:char_speed}. The piecewise-constant enrichment contributes to the state at which the mobilities and reaction are evaluated; it is held fixed during this increment, so the total saturation is not changed twice. The driving terms $\mbf{D}$ and $\mbf{H}$ are held fixed when the resulting mobility derivatives are contracted with them.
+
+The reaction material evaluates its rate and availability functions on the same total saturation used by the flux. Automatic differentiation carries their saturation dependence through both the reaction forcing and the inverse mobility in \eqref{eq:char_speed}. This includes the availability functions specified in \eqref{eq:kinetics_gated} and \eqref{eq:kinetics_injected}, so changing the local reaction law requires no separate rate formula in the viscosity calculation, provided that its saturation dependence is retained in the automatic-differentiation evaluation. At a nonsmooth availability threshold, the reaction supplies its left and right saturation derivatives; we use the larger norm of the resulting transport velocities for the viscosity bound. Elsewhere, the active constitutive branch supplies the derivative.
+
+The viscosity is thus scaled by the saturation sensitivity of the complete flux. Pressure-driven and reaction-driven contributions can nearly cancel at a state while their saturation derivatives remain nonzero. In that case a small net $\mbf{Q}$ still produces a nonzero transport velocity through \eqref{eq:char_speed}.
+
+The transport velocity supplies the local scale for the viscosity cap. To determine where dissipation is needed, we also require a residual that measures how well the computed fields satisfy the balances. We weight this residual with the sensitivity of the convex entropy
+\begin{equation}
+  E(S) = -\ln\!\big(\lvert S(1 - S)\rvert + \varepsilon_E\big),
+  \qquad
+  E'(S) = \frac{2S - 1}{S(1 - S) + \varepsilon_E},
+  \label{eq:entropy_pair}
+\end{equation}
+with $\varepsilon_E \ll 1$. On $(0,1)$ the modulus is inactive and $E''(S)>0$. The modulus keeps the entropy real, and clamping $\hat S$ to $[0,1]$ before evaluating the logarithm confines its evaluation to the physical saturation range. These safeguards allow the entropy to be evaluated even when $\hat S$ temporarily leaves that range, as the stabilization is intended to prevent.
+
+A resolved reacting solution should not be marked as a front merely because its source is nonzero. The detector therefore retains the complete liquid mass balance, including its reference inventory and source, rather than replacing the flux divergence by only $\mbf a\cdot\nabla_{\X}\hat S$. It must also see errors carried by the element enrichments. The trapped-gas balance alone cannot do this: a stationary oscillatory saturation can preserve gas inventory while its liquid flux remains discontinuous.
+
+To approximate the complete flux divergence from the quadrature data supplied by the constitutive materials, let $\mathcal P_E\W$ be the affine least-squares fit to the physical Darcy mass flux at the element quadrature points. The fit uses reference coordinates and quadrature weights. Define $\mathcal D_E\W=\nabla_{\X}\!\cdot(\mathcal P_E\W)$ in Cartesian coordinates. In the axisymmetric reduction, $\mathcal D_E$ is the meridional divergence of the fit plus $W_r/r$, evaluated from the unprojected radial flux. At an accepted state $t_n$, the liquid residual is
+\begin{equation}
+ r_{\ell,E}^{n}=\delta_t\mathcal M_{\ell,h}^{n}
+       +\mathcal D_E\W^{n}
+       -J_s^{n}c_f^{+,n}-f_\ell^{n}.
+ \label{eq:liquid_detector_residual}
+\end{equation}
+Here $\delta_t$ uses the same backward-Euler reference inventory as \eqref{eq:eg_inventory_storage}; $f_\ell$ is zero in the physical cases and is the manufactured mass source in \S\ref{sec:mms}. Thus changes of porosity, deformation and liquid density remain in the detector. At initialization there is no previous inventory increment, and its rate is set to zero.
+
+A volume reconstruction does not contain the distributional residual at an interior facet. We include that contribution through the jumps of the physical normal flux and raw saturation. For $h_F$ equal to the smaller adjoining element edge length, define
+\begin{equation}
+ j_E^n=\max_{\substack{F\subset\partial E\cap\Gamma_{\rm int}\\\mbf X\in\mathcal Q_F}}
+ \left\{\frac{|\jump{\W^n}\cdot\mbf N_F|}
+ {h_F\min_{\pm}(J_s\phi\rf)^\pm}
+ +\frac{\max_{\pm}|\mbf a^\pm\cdot\mbf N_F|}{h_F}
+       |\jump{\hat S^n}|\right\},
+ \label{eq:liquid_detector_jump}
+\end{equation}
+with $j_E=0$ if the element has no interior facet. The maximum is over the face quadrature points $\mathcal Q_F$ and both adjacent traces. Both terms have units of a saturation rate. The flux in this diagnostic is the physical Darcy flux; the shared conservative numerical flux in \eqref{eq:shared_liquid_flux} is unchanged. The entropy-weighted indicator at a volume quadrature point is
+\begin{empheq}[box=\fbox]{equation}
+ R_E^n(\mbf X)=|E'(\hat S^n)|\,
+  \max\left(\frac{|r_{\ell,E}^{n}(\mbf X)|}{J_s^n\phi^n\rf^n},\ j_E^n\right).
+ \label{eq:entropy_residual}
+\end{empheq}
+A stationary cellwise oscillation can have zero gas residual and zero volume liquid residual, while \eqref{eq:liquid_detector_jump} remains nonzero. Conversely, a resolved source is subtracted in \eqref{eq:liquid_detector_residual} rather than interpreted as transport error. These properties distinguish the detector from either a gas-inventory check or a source-blind advective residual. They do not imply a maximum principle; raw element traces and conserved inventories are checked independently.
+
+\subsection{Construction of the Artificial Viscosity}
+\label{sec:nu_h}
+
+Both ingredients of the viscosity are scaled by the streamwise extent of the element along the flow direction $\hat{\mbf{a}} = \mbf{a}/\lvert\mbf{a}\rvert$,
+\begin{equation}
+  h_E = \max_{\mbf{X}_i,\mbf{X}_j \in \mathrm{vert}(E)}\big(\mbf{X}_i - \mbf{X}_j\big)\cdot\hat{\mbf{a}},
+  \label{eq:h_streamwise}
+\end{equation}
+with the smallest edge length as fallback where $\lvert\mbf{a}\rvert \to 0$. This is the cell size the front actually traverses, so the coefficients below can be held fixed; on a mesh graded along the flow but coarse transverse to it, the element diameter would instead report the transverse width and force an \emph{ad hoc} rescaling with aspect ratio. The entropy viscosity is
+\begin{equation}
+  \nu_{\mathrm{ent}}(\mbf X) = \lambda_{\mathrm{Ent}}\,h_E^2\,\frac{R_E(\mbf X)}{N},
+  \qquad
+  N = \max\big(E_{\max} - E_{\min},\,N_{\min}\big),
+  \label{eq:nu_ent}
+\end{equation}
+with $\lambda_{\mathrm{Ent}}=1$ in all six examples. Here $E_{\max}$ and $E_{\min}$ are the extrema of the element means of $E(\hat S)$, computed directly from the same accepted raw fields as the residual before the viscosity is evaluated. This avoids reading an entropy auxiliary from the preceding step. The normalization $N$ is a computable surrogate for the global entropy spread $\lVert E - \bar E\rVert_{L^\infty}$ and renders the indicator scale-free; without it $\nu_{\mathrm{ent}}$ would inherit the arbitrary offset and amplitude of $E$. Its floor $N_{\min}$ prevents a division by zero on a uniform initial state, and the $O(1)$ discrepancy between the spread and the true $L^\infty$ deviation is absorbed into $\lambda_{\mathrm{Ent}}$. Dimensionally $[h_E^2][R_E] = \mathrm{m^2\,s^{-1}}$, a diffusivity, as required.
+
+At an unresolved front, an $O(1)$ saturation jump divided by $h_F$ gives an $O(h^{-1})$ facet indicator. Its entropy viscosity then has the $O(h)$ scale of first-order transport diffusion. We cap it by
+\begin{equation}
+  \nu_{\mathrm{lin}}(\mbf X)=\lambda_{\mathrm{Lin}}\,h_E\,|\mbf a|,
+  \qquad\lambda_{\mathrm{Lin}}=2,
+  \label{eq:nu_lin}
+\end{equation}
+using the same coefficient in every example. The assembled coefficient is the element mean of the pointwise minimum,
+\begin{empheq}[box=\fbox]{equation}
+ \nu_h\big\vert_E=\Pi_0^E\!\left[
+  \max\big(0,\min(\nu_{\mathrm{lin}},\nu_{\mathrm{ent}})\big)\right],
+ \label{eq:nu_h}
+\end{empheq}
+where $\Pi_0^E$ uses the reference volume measure, including the radial weight in the axisymmetric case. The linear scale is a cap, not a floor imposed throughout the calculation. On resolved fields, bounded residuals give an $O(h^2)$ entropy contribution; the manufactured refinement study checks whether the complete discretization retains its measured spatial orders. Neither this scaling argument nor the scalar transport scale establishes monotonicity of the coupled EG system.
+
+The coefficient is prepared from the accepted state $t_n$ and frozen during the solve for $t_{n+1}$. Sources, inventory differences, flux reconstruction, interface jumps and entropy normalization are evaluated at that same accepted state. All lengths, fluxes and gradients are in the reference configuration. The six examples use this common evaluation and the same viscosity constants; there is no gravity-specific viscosity floor or storage correction.
+
+\figEntropy
+
+\subsection{Stabilized Saturation Weak Form}
+\label{sec:stabilized_weak}
+
+The same artificial liquid mass flux is added to both fluid balances. Its volume form is $-\nu_h\nabla_h\hat S$, so its mass form is $-\rf\nu_h\nabla_h\hat S$. The liquid-mass residual receives
+\begin{align}
+ r_S^{\rm ent}(\hat S,\hat v)={}&\int_{\Omega_0}\rf\nu_h\nabla_h\hat S\cdot\nabla_h\hat v\dV
+ +\sum_{e\in\Gamma_{\rm int}}\int_e\Big[
+ -\avg{\rf\nu_h\nabla_h\hat S}\cdot\nrm\jump{\hat v}\notag\\
+ &+\epsilon_s\avg{\rf\nu_h\nabla_h\hat v}\cdot\nrm\jump{\hat S}
+ +\frac{\gamma_\nu}{h_e}\avg{\rf\nu_h}\jump{\hat S}\jump{\hat v}\Big]\dGam.
+ \label{eq:entropy_stabilization}
+\end{align}
+The total-fluid residual receives the identical form tested against the pressure space,
+\begin{equation}
+ r_p^{\rm ent}(\hat S,\hat v)=r_S^{\rm ent}(\hat S,\hat v).
+ \label{eq:entropy_stabilization_p}
+\end{equation}
+The diffusion acts on total saturation, including its jumps, on both rows. Its continuous adjoint terms use $\epsilon_s=-1$. The facet fluxes therefore cancel in \eqref{eq:eg_conservative_gas}; adding stabilization to the saturation equation alone would instead create a gas source. The paired form also preserves the physical element balances while damping oscillations in the liquid field.
+
+Where $\nu_h$ vanishes under refinement on smooth solutions,
+\eqref{eq:entropy_stabilization} and \eqref{eq:entropy_stabilization_p}
+provide a consistent regularization. Their purpose is to reduce oscillations
+near unresolved fronts without imposing uniform diffusion everywhere.
+These terms do not prove a maximum principle for
+the coupled enriched solution. Raw bounds and refinement must be checked
+independently, and this artificial dissipation is distinct from the physical
+inequality \eqref{eq:reaction_entropy_contribution}.
+
+
+\section{The Discrete System and Its Solution}
+\label{sec:system}
+
+Collecting Sections~\ref{sec:momentum_balance}--\ref{sec:exchange_potential}, the model carries seven primary fields, eight scalar unknowns in two dimensions. Table~\ref{tab:unknowns} lists them against the equation that determines each and the space in which it is discretized. Pressure and saturation are enriched. The augmented solve adds one global scalar multiplier per free pressure or saturation split; these are constraint unknowns, not additional physical fields. The displacement is continuous and one order higher, and the remaining four obey spatially local evolution equations and are left continuous, as argued in \S\ref{sec:broken_spaces}. The product volume fraction is not an unknown: it is recovered algebraically from the constraint, $\phi_B = 1 - \phi - \phi_A$, as are the phase volume fractions $\phi_f = \phi\hat S$ and $\phi_g = \phi(1-\hat S)$ and the whole gas state through the diagnostic recovery \eqref{eq:pg_diag}--\eqref{eq:phig_diag}.
+
+\begin{table}[htbp]
+\centering
+\caption{The seven primary unknowns, their governing equations, and their
+reference discrete spaces. The exchange potential is continuous in every coupled example. The mass-form application operators are specified in their respective result sections. $\phi_B$, $\phi_f$, $\phi_g$, $\pg$ and $\rg$ are algebraic
+consequences and are not solved for.}
+\label{tab:unknowns}
+\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+unknown & symbol & equation & space \\
+\midrule
+solid displacement & $\mbf{u}_s$ & momentum balance, \S\ref{sec:momentum_balance} & $[\mathbb{Q}_2]^2$, continuous \\
+liquid pressure & $\hat p = \pf + p_f^{\mathrm{enr}}$ & overall mass \eqref{eq:eg_pressure_weak} $+$ \eqref{eq:entropy_stabilization_p} & $V_h^{\mathrm{EG}}$ \\
+liquid saturation & $\hat S = S_f + S_f^{\mathrm{enr}}$ & saturation \eqref{eq:eg_saturation_weak} $+$ \eqref{eq:entropy_stabilization} & $V_h^{\mathrm{EG}}$ \\
+exchange potential & $\tau_h$ & local evolution \eqref{eq:tau_local_weak} & $V_h^{\mathrm{CG}}$ \\
+porosity & $\phi$ & solid mass \eqref{eq:solid_porosity} & $\mathbb{Q}_1$, continuous \\
+reactant fraction & $\phi_A$ & reactant mass, \S\ref{sec:mass_balances} & $\mathbb{Q}_1$, continuous \\
+liquid density & $\rf$ & equation of state & $\mathbb{Q}_1$, continuous \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The residuals are implemented in the MOOSE finite element framework \cite{harbour2025moose} and solved monolithically by Newton's method with automatic differentiation supplying the physical residual Jacobians and exact assembled couplings supplying the scalar mean constraints, so no constitutive tangent operator is hand-coded and the cross-couplings of Table~\ref{tab:unknowns} are carried exactly. The $\mathbb{Q}_2$--$\mathbb{Q}_1$ displacement--pressure pairing is Taylor--Hood-like and avoids locking in the nearly incompressible poromechanical limit \cite{brezzi1991stability}. Time integration uses backward Euler with adaptive step control, except for the fixed-step comparisons described below. Backtracking line search is required, because an undamped Newton step on the full system can overshoot into $J_s < 0$, from which the logarithmic distention energy cannot recover. The entropy viscosity is prepared from each accepted state for the next step and held frozen through that solve, as specified in \S\ref{sec:nu_h}. Automatic differentiation is used to evaluate the local transport derivative when constructing this coefficient. The resulting viscosity is then stored as a real-valued coefficient, so the Newton solver differentiates the physical residuals while holding the stabilization fixed; no second derivative of the reaction law is required.
+
+The nearly gas-free undrained benchmark requires scaling that includes the off-diagonal pressure--saturation couplings. Its input uses full-Jacobian automatic scaling, absolute and relative nonlinear tolerances of $10^{-12}$, and the paired mass-form diffusion \eqref{eq:entropy_stabilization}--\eqref{eq:entropy_stabilization_p}. A small relative residual alone was insufficient with diagonal scaling: the initial scaled residual was about $6.5\times10^{11}$, allowing appreciable errors in other fields at apparent convergence. The mean constraint removes the redundant split, while the full-Jacobian scaling and nonlinear tolerances address convergence of the coupled solve.
+
+All computations except the axisymmetric gravity current of \S\ref{sec:lyle}, in which the mechanics is switched off, are two-dimensional plane strain with $\mathbb{Q}_2/\mathbb{Q}_1$ elements. The verification study of \S\ref{sec:mms} is posed on the unit square with uniform $n \times n$ meshes, since mesh refinement there must be uniform in both directions. The two application cases (Sections~\ref{sec:phiA} and~\ref{sec:coreflood}) use the reference domain $0 \le x \le 0.5$\,m, $0 \le y \le 2.0$\,m, with $1 \times 121$ elements for the localized band and $1 \times 160$ for the core flood. Their fields vary only along $y$, so a single element across the strip suffices, and their profiles are plotted against $y$. The corrected homogeneous reduction inputs instead use a unit square with $10 \times 1$ elements; no spatial profile needs to be resolved in that test.
+
+All reacting examples use \eqref{eq:chemical_insertion_work} and the local
+exchange-potential law \eqref{eq:tau_chemical}. The numerical results below
+for the coupled problems are regenerated from fresh runs. The rigid,
+nonreacting gravity benchmark uses the same shared centered mass flux; its
+fixed skeleton and zero reaction remove the exchange-potential contribution. Analytical references,
+raw-field checks and numerical accuracy are stated separately for each problem.
+
+\section{Verification: Method of Manufactured Solutions}
+\label{sec:mms}
+
+The manufactured problem tests the corrected constrained stress, the complete
+variable-density liquid-flux divergence and the adopted chemical-potential
+closure. It uses the same phase-inventory storage, shared liquid mass flux and paired
+liquid stabilization as the application calculations.
+
+\subsection{Construction}
+
+The Method of Manufactured Solutions \cite{roache2002code} verifies the implementation, not the model. A smooth field is prescribed for every unknown and substituted into the strong form to produce consistent source terms, and the discrete solution is then required to converge to the prescribed field at the theoretical rate. For a system of this size it is the only available test that exercises every residual row and every coupling at the same time; no benchmark with an analytical solution does.
+
+Every field is manufactured as a temporal envelope multiplying a spatial polynomial,
+\begin{equation}
+  q^{E}(x,y,t) = q_0 + a_q\,\theta_q(t)\,g_q(x,y),
+  \qquad
+  \theta_q(t) = 1 + b_q\,t,
+  \label{eq:mms_form}
+\end{equation}
+on the unit square $\Omega = [0,L]^2$ with $L = 1$\,m, over $t \in [0,T]$ with $T = 0.1$\,s. The spatial shapes are
+\begin{align}
+  g_{u_x} &= \tfrac13\big(x^3 + 2x^2y - xy^2 + y^3\big), &
+  g_{u_y} &= \tfrac15\big(x^3 - x^2y + 3xy^2 + 2y^3\big), \notag\\
+  g_p &= 1 - 4x - 4y - x^3 + \tfrac12 y^3 - \tfrac32 xy^2, &
+  g_S &= (x+y)(x-y)^2, \notag\\
+  g_\phi &= \tfrac12 x^3 + x^2 y - xy^2, &
+  g_{\phi_A} &= 1 - y^3 + \tfrac12 x^2 y,
+  \label{eq:mms_shapes}\\
+  g_\tau &= x^3 - 2xy^2 + y^3, &
+  g_{\rho} &= xy(1-x) + \tfrac13 y^3, \notag
+\end{align}
+with coordinates non-dimensionalized by $L$, and with amplitudes $u_0 = 10^{-3}$\,m, $p_0 = 3\times10^{6}$\,Pa and $\Delta p = 2\times10^{5}$\,Pa, $S_0 = 0.45$ and $\Delta S = 0.15$, $\phi_0 = 0.25$ and $\Delta\phi = 0.05$, $\phi_{A,0} = 0.40$ and $\Delta\phi_A = 0.06$, $\tau_0 = 600$\,m$^2$\,s$^{-1}$, and a density perturbation of $2\%$ of $\rho_{f0}$. The temporal rates lie in $b_q \in [0.10,\,0.40]$\,s$^{-1}$.
+
+Two choices in \eqref{eq:mms_form}--\eqref{eq:mms_shapes} matter most. The first is the polynomial degree. Every shape is cubic, the lowest degree outside \emph{both} finite element spaces of Table~\ref{tab:unknowns}: a field of degree $\le 1$ is reproduced exactly by the $\mathbb{Q}_1$ continuous component of the enriched pairs, and a field of degree $\le 2$ by the $\mathbb{Q}_2$ displacement space. The second is that every field has its own coefficients and its own temporal rate $b_q$.
+
+\subsection{The Admissible Window}
+\label{sec:mms_window}
+
+Each constitutive relation of \S\ref{sec:constitutive} is defined, and clamped for robustness, only on a bounded argument range. A manufactured trajectory that touches a clamp is compared against a different, clamp-active constitutive law over part of the domain, and the inconsistency does not announce itself in the reported rates. The amplitudes in \eqref{eq:mms_form} are therefore chosen so that no clamp activates anywhere on $\Omega\times[0,T]$. Table~\ref{tab:mms_window} reports the attained ranges against the guarded ones. No entry comes close to its guard, so the rates below measure the discretization and not a limiter.
+
+\begin{table}[htbp]
+\centering
+\caption{Range attained by each constrained quantity over the manufactured
+space--time slab, against the range the corresponding constitutive relation is
+guarded for.}
+\label{tab:mms_window}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+quantity & attained & guarded \\
+\midrule
+$\hat S$ (saturation)        & $[0.450,\ 0.604]$ & $(S_r,1) = (0.15,\,1)$ \\
+$S_e$ (effective saturation) & $[0.353,\ 0.534]$ & $(\varepsilon,\,1]$ \\
+$\phi$ (porosity)            & $[0.239,\ 0.288]$ & $(0,\,1)$ \\
+$\phi_A$ (reactant fraction) & $[0.400,\ 0.469]$ & $(0,\,1)$ \\
+$\phi_B$ (product fraction)  & $[0.243,\ 0.357]$ & $(0,\,1)$ \\
+$J_s$ (solid Jacobian)       & $[1.000,\ 1.004]$ & $J_s > 0$ \\
+$\hat p$ (pressure)          & $[11.6,\ 32.0]\times10^{5}$\,Pa & $\hat p > 0$ \\
+$\rf$ (liquid density)       & $[999.6,\ 1011.6]$\,kg\,m$^{-3}$ & $\rf > 0$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Temporal Treatment}
+
+Every primitive field in \eqref{eq:mms_form} is linear in time, but its phase inventory is nonlinear. The manufactured mass sources must therefore match the storage operators actually being tested. If $f_p^{\rm pr}$ and $f_S^{\rm pr}$ denote the manufactured sources of the primitive fluid equations, and $f_\phi,f_\rho$ those of the porosity and density equations, the product rule gives the continuous mass sources
+\begin{align}
+ f_p^{\rm m}&=f_p^{\rm pr}+\phi\hat S f_\rho-\hat\rho f_\phi,\notag\\
+ f_\ell^{\rm m}&=\rf f_S^{\rm pr}+\phi\hat S f_\rho-\rf\hat S f_\phi.
+ \label{eq:mms_mass_source}
+\end{align}
+Here all coefficients are evaluated at the exact manufactured fields. For the spatial study, each mass source is augmented by
+$\delta_tM^E-\partial_tM^E$, with $M^E=\mathcal M_\ell^E+\mathcal M_g^E$ or $\mathcal M_\ell^E$ as appropriate. This time-discrete manufactured forcing makes the exact fields satisfy the backward-Euler storage relation and isolates spatial error while exercising the same storage kernel used in the physical cases. The initial stored inventories are evaluated from the prescribed fields, including their nonuniform deformation and capillary gas density. The primitive sources still supply the remaining local equations and the differential residual monitor used by the viscosity detector.
+
+\subsection{From Residual to Source}
+\label{sec:mms_sources}
+
+Eight distinct continuum sources force the two momentum components, pressure,
+saturation, porosity, reactant fraction, liquid density and exchange potential.
+They are regenerated by substitution of the exact fields into the corrected
+strong forms. In particular,
+\begin{equation}
+ f_\tau=J_s\left(\partial_t\tau^E-
+                  \tfrac12|\partial_t\mbf u_s^E|^2\right).
+ \label{eq:mms_tau_source}
+\end{equation}
+The continuous $\tau$ equation receives this source and time derivative. No
+exchange-potential flux divergence or boundary penalty is present. The fluid sources are converted to mass form by \eqref{eq:mms_mass_source},
+including the time-discrete inventory correction. The stress source counts the
+constrained porosity contribution once.
+
+\subsection{Verification Setup}
+
+The manufactured problem is posed on the unit square, discretized with $n\times n$ $\mathbb{Q}_2/\mathbb{Q}_1$ elements and advanced to $T = 0.1$\,s. The geometry differs from the strip used for the application cases of \S\ref{sec:phiA} and \S\ref{sec:coreflood}: refinement here must be uniform in both directions, so the domain is square and the manufactured fields vary in both $x$ and $y$. Every unknown is initialized to its exact value at $t = 0$; the two $\mathbb{P}_0$ enrichments receive no initial condition and default to zero, which is exact, since the manufactured enrichment vanishes identically.
+
+Displacement takes the exact strong boundary trace on all four sides.
+Both fluid equations use the exact pressure through the common weak reservoir flux,
+with their free splits normalized by the enrichment-mean constraints. The local exchange-potential,
+porosity, reactant and density equations take initial data and body sources;
+they require no independent spatial boundary values. The manufactured volume sources and initial gas inventory supply the
+saturation evolution; there is no separate saturation boundary flux.
+
+The reference permeability is $k_0 = 3.57\times10^{-14}$\,m$^2$, chosen together with the porosity window of Table~\ref{tab:mms_window} so that the advective transport in the saturation row is well resolved by the tested meshes while the Kozeny--Carman multiplier $K/K_0$ still varies by a factor of two across the domain, driven by the discrete $\mathbb{Q}_1$ porosity. The permeability feedback is fully active: the flux always goes through $\phi \to k \to \Lambdatil$, and both flow rows use $k$ directly. The entropy-viscosity stabilization of \S\ref{sec:entropy} is active on both the saturation and the pressure rows, as in the application cases, and its cell residual is evaluated against the manufactured sources so that it measures the residual of the forced problem.
+
+\subsection{Results}
+
+\input{figs/shared-eg/mms-results}
+
+\begin{table}[htbp]
+\centering
+\caption{Fresh spatial refinement with the adopted chemical-potential closure.
+Errors at $T=0.1$\,s; successive rates use mesh halving, and ``fit'' is the
+least-squares slope over the four levels.}
+\label{tab:mms}
+\footnotesize
+\resizebox{\textwidth}{!}{\input{figs/shared-eg/mms-rates}}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\resizebox{\textwidth}{!}{\input{figs/shared-eg/mms.pgf}}
+\caption{Manufactured-solution errors from fresh coupled runs on
+$4\times4$ through $32\times32$ meshes. The exchange-potential errors test
+the local equation in the continuous space. Pressure and saturation norms use the raw enriched sum;
+$H^1$ denotes the elementwise gradient seminorm.}
+\label{fig:mms}
+\end{figure}
+
+\section{Reduction to the Three-Phase Limit}
+\label{sec:reduction}
+
+A saturated reduction supplies an independent mass-balance reference for
+constant production per unit solid reference volume. The numerical checks must distinguish that exact
+limiting problem from a nearly saturated four-phase calculation with a small,
+finite trapped-gas inventory.
+
+\subsection{Drained and Undrained Cases}
+
+Foster et al.~\cite{foster2026reacting} examined drained and undrained
+configurations of the three-phase model. Here the sealed sample has zero
+normal liquid flux and no imposed pressure datum. Reaction consumes liquid,
+and pressure and deformation respond internally. The drained sample contacts
+reservoirs at the reference pressure on all four sides. Pressure is imposed
+weakly on the total enriched field and the same numerical liquid mass flux
+enters both fluid equations. Saturation remains an initial condition rather
+than an additional boundary datum. These configurations test the different
+ways in which a net reaction-volume deficit can be accommodated.
+
+\subsection{Material and limiting reference}
+
+Both configurations use the anhydrite--gypsum system, ${A} + \mathrm{H_2O} \to {B}$, with $\rho_{A0} = 2960$ and $\rho_{B0} = 2300$~kg/m$^3$ and stoichiometric coefficients $\nu_A = -0.791$, $\nu_B = 1$, $\nu_f = -0.209$, which satisfy the mixture constraint $\sum_\xi \nu_\xi = 0$ exactly. The solid volume produced per kilogram of product,
+\begin{equation}
+  \frac{1}{\rho_{B0}} - \frac{0.791}{\rho_{A0}}
+  = 4.348\times10^{-4} - 2.672\times10^{-4}
+  = +1.676\times10^{-4}~\mathrm{m^3/kg},
+  \label{eq:swelling}
+\end{equation}
+is positive: the reaction swells the solid. The initial state is $\phi_f = 0.441$, $\phi_A = 0.559$, $\phi_B = 0$, and the product mass source per unit solid reference volume is held constant so that a closed-form reference exists.
+
+Both numerical cases use $K_f=2.2\times10^{15}$\,Pa and start at
+$S_f=0.9999$, $\rf=1000$\,kg/m$^3$
+and reference liquid pressure zero, with $\phi_0=0.441$ and
+$\phi_{A0}=0.559$. They use the same constant solid-reference product rate
+$J_s r=100$\,kg\,m$^{-3}$\,s$^{-1}$. This benchmark prescription
+makes the current-volume rate $r$ vary as $1/J_s$ when the sample deforms. The sealed parameter reduction takes
+$p_d=10^{12}$\,Pa and specific gas constant $10^{15}$\,J/(kg\,K);
+the drained case takes $p_d=10^5$\,Pa and $4124$\,J/(kg\,K), both at
+$473.15$\,K. The extreme sealed parameters define a formal limiting test,
+rather than a calibrated gas. They do not set its gas inventory identically
+to zero.
+
+The numerical boundary and storage choices are checked against the trapped-gas
+balance rather than treating an independently prescribed saturation as a way
+to remove gas. The exact saturated reference below assumes incompressible
+liquid and no gas. Any finite-gas or compressible-liquid calculation must be
+reported as an approximation to that reference, with its actual gas inventory
+and saturation range stated. A capillary clamp cannot establish a valid
+three-phase limit.
+
+\subsection{The Three-Phase Reference}
+
+Under these conditions the three-phase theory has a closed-form solution, so the reference is analytic and not a second simulation. Prescribing constant solid-reference rates $\dot c_\xi = J_s\nu_\xi r$ and using the Lagrangian volume fractions $\Phi_\xi = J_s\phi_\xi$, the undrained mass balances integrate to
+\begin{align}
+  \Phi(t) &= \phi_0 - \frac{\dot c_A + \dot c_B}{\bar\rho_f} t, \notag \\
+  \Phi_A(t) &= \phi_{A0} + \frac{\dot c_A}{\bar\rho_A} t, \notag \\
+  \Phi_B(t) &= \phi_{B0} + \frac{\dot c_B}{\bar\rho_B} t, \notag \\
+  J_s(t) &= 1 + \dot c_A\Big(\frac{1}{\bar\rho_A} - \frac{1}{\bar\rho_f}\Big)t + \dot c_B\Big(\frac{1}{\bar\rho_B} - \frac{1}{\bar\rho_f}\Big)t, \label{eq:ode_undrained}
+\end{align}
+with $\phi_\xi = \Phi_\xi/J_s$. In the drained case the skeleton does not deform, $J_s \equiv 1$, and the volume fractions follow directly,
+\begin{align}
+  \phi(t) &= \phi_0 - \Big(\frac{\dot c_A}{\bar\rho_A} + \frac{\dot c_B}{\bar\rho_B}\Big)t, \notag \\
+  \phi_A(t) &= \phi_{A0} + \frac{\dot c_A}{\bar\rho_A} t, \notag \\
+  \phi_B(t) &= \phi_{B0} + \frac{\dot c_B}{\bar\rho_B} t.
+  \label{eq:ode_drained}
+\end{align}
+
+\subsection{Results}
+
+\input{figs/shared-eg/reduction-results}
+
+\begin{figure}[htbp]
+\centering
+\resizebox{0.485\linewidth}{!}{\input{figs/shared-eg/reduction-sealed.pgf}}\hfill
+\resizebox{0.485\linewidth}{!}{\input{figs/shared-eg/reduction-drained.pgf}}
+\caption{Fresh drained and sealed calculations with the chemical-potential
+closure, compared with the constant-rate saturated references
+\eqref{eq:ode_undrained}--\eqref{eq:ode_drained}. The numerical state and
+its limiting assumptions are distinguished in the text. Top panels show $J_s$; lower panels show porosity and the two solid volume
+fractions. Solid curves give the saturated references and open markers give
+reference-volume means reconstructed from raw finite element coefficients.}
+\label{fig:reduction}
+\end{figure}
+
+\input{figs/shared-eg/reduction-table}
+
+The reaction adds solid volume, but consumes a larger liquid volume per unit
+product mass. A sealed sample must accommodate that net deficit internally;
+a drained sample can replenish liquid from its surroundings. This boundary
+condition distinction, rather than solid shrinkage, explains the contraction
+of the saturated sealed reference.
+
+\section{An Axisymmetric Gravity Current}
+\label{sec:lyle}
+
+The manufactured and three-phase benchmarks do not isolate a moving transport front. This section compares a restricted rigid, nonreacting calculation with the similarity scaling of Lyle et al.~\cite{lyle2005axisymmetric} for an axisymmetric gravity current in a porous layer. Currents of this kind describe spreading fluids of contrasting density~\cite{huppert1995gravity,woods2000dynamics,nordbotten2005injection,bachu2005evaluation}; the Lyle solution is a porous-medium counterpart of the viscous gravity-current similarity solution~\cite{huppert1982propagation}. Here reaction and mechanics are absent, and the reference scales use the prescribed parameters and measured maximum saturation without calibration to the measured front.
+
+The gravity calculation retains the coupled EG pressure and saturation fields and uses the same shared centered liquid mass flux as the other examples. The common adaptive entropy viscosity is active; the conserved inventories, raw bounds and refinement sensitivity are checked separately.
+
+\subsection{The Similarity Solution}
+\label{sec:lyle_similarity}
+
+Lyle et al.~\cite{lyle2005axisymmetric} consider a fluid of density $\rho$ released at a constant volume rate from a point on the impermeable floor of a porous layer of permeability $k$ and porosity $\phi$, saturated with a lighter fluid. The released fluid spreads as a thin current of thickness $h(r,t)$. If the current is thin compared with its radial extent, the pressure in it is hydrostatic, the horizontal gradient that drives it is $\rho g'\,\partial_r h$ with $g'$ the reduced gravity, and the motion of the ambient fluid is negligible~\cite{huppert1995gravity}. Darcy's law and continuity then give
+\begin{equation}
+  \p{h}{t} - \frac{\gamma}{r}\p{}{r}\!\left(r\,h\,\p{h}{r}\right) = 0,
+  \qquad
+  2\pi\int_0^{r_N(t)} r\,h\,\mathrm{d}r = \tilde Q\,t,
+  \qquad
+  h(r_N, t) = 0,
+  \label{eq:lyle_pde}
+\end{equation}
+with $r_N(t)$ the front. The diffusivity $\gamma$ and the pore-volume release rate $\tilde Q$ are given for the present model in \eqref{eq:lyle_params} below. The first of \eqref{eq:lyle_pde} is a nonlinear diffusion equation of porous-medium type, of the kind whose self-similar solutions are treated by Barenblatt et al.~\cite{barenblatt1990theory}. Problem \eqref{eq:lyle_pde} has the similarity solution
+\begin{equation}
+  r_N(t) = \eta_N\,(\gamma\tilde Q)^{1/4}\,t^{1/2},
+  \qquad
+  h(r,t) = h_s\,f(y),
+  \qquad
+  h_s = \eta_N^2\,(\tilde Q/\gamma)^{1/2},
+  \qquad
+  y = \frac{r}{r_N(t)},
+  \label{eq:lyle_similarity}
+\end{equation}
+in which the shape factor solves the eigenvalue problem
+\begin{equation}
+  (y f f')' + \tfrac12\,y^2 f' = 0,
+  \qquad
+  f(1) = 0,
+  \qquad
+  \eta_N = \Big[2\pi\int_0^1 y f\,\mathrm{d}y\Big]^{-1/4}.
+  \label{eq:lyle_shape}
+\end{equation}
+These are Eqs.~(2.10)--(2.14) of~\cite{lyle2005axisymmetric} for a constant release rate. Two features of \eqref{eq:lyle_similarity} are used below. The front advances as $t^{1/2}$, an exponent that follows from dimensional analysis alone and does not depend on $\eta_N$, $\gamma$ or $\tilde Q$. And the thickness scale $h_s$ is independent of time, so the profile keeps its height and only stretches radially. Near the front $f \approx \tfrac12(1 - y)$, and near the source $f \sim (-\ln y)^{1/2}$~\cite{lyle2005axisymmetric}. We integrate \eqref{eq:lyle_shape} numerically from $y = 1$ with the near-front asymptote as the starting value. The same integrator reproduces the closed-form instantaneous-release value $\eta_N = 2/\pi^{1/4} = 1.502251$ to six digits. For constant release it gives $\eta_N = 1.1552$ and $\int_0^1 y f\,\mathrm{d}y = 0.08936$.
+
+\paragraph{Reduction of the four-phase model.}
+With the reaction off ($c_\xi^+ = 0$), the skeleton rigid ($\Fs = \mbf{I}$, $J_s = 1$) and the liquid density held fixed, the saturation balance \eqref{eq:saturation_eq} reduces to $\phi\,\partial_t S_f + \nabla\cdot\mbf{Q} = 0$, and the flux \eqref{eq:darcy_reference} reduces to Darcy's law, $\mbf{Q} = \W/\rf = -(k\,k_{\mathrm{rel}}(S_f)/\mu_f^{\mathrm{vis}})(\nabla\pf - \rf\mbf{g})$. Three idealizations carry this onto \eqref{eq:lyle_pde}. First, the current is thin and the liquid in it is hydrostatic, and at its upper surface $\pf = \pg - p_c$. Second, the capillary fringe is negligible, $p_c \ll \rf g h$. Third, the gas above the current is at a horizontally uniform pressure. Then $\partial_r\pf = \rf g'\,\partial_r h$ throughout the current, where $g' = g(1 - \rg/\rf)$. If, in addition, the liquid behind the interface has a uniform saturation $S_{\max}$ and the medium ahead of it holds immobile connate liquid at $S_f(0) = S_0$, integrating the saturation balance over the depth gives \eqref{eq:lyle_pde} with
+\begin{equation}
+  \gamma = \frac{\rf\,k\,k_{\mathrm{rel}}(S_{\max})\,g'}{\phi_{\mathrm{eff}}\,\mu_f^{\mathrm{vis}}},
+  \qquad
+  \tilde Q = \frac{Q_f}{\phi_{\mathrm{eff}}},
+  \qquad
+  \phi_{\mathrm{eff}} = \phi\,(S_{\max} - S_0),
+  \label{eq:lyle_params}
+\end{equation}
+where $Q_f$ is the volume rate of liquid delivered. The current gains only the pore volume $\phi_{\mathrm{eff}}$ per unit height, because the liquid displaces gas only from $S_0$ to $S_{\max}$, and it moves with the mobility $k\,k_{\mathrm{rel}}(S_{\max})$ and not $k$. In the two-liquid experiments of~\cite{lyle2005axisymmetric}, $S_{\max} = 1$, $S_0 = 0$ and $k_{\mathrm{rel}} = 1$, and \eqref{eq:lyle_params} returns their $\gamma = \rho k g'/(\phi\mu^{\mathrm{vis}})$. The rate $\tilde Q$ in \eqref{eq:lyle_pde} is a pore-volume rate in either case: the continuity equation that leads to \eqref{eq:lyle_pde} carries the porosity, so the liquid volume in the current is $\phi_{\mathrm{eff}}$ times the volume $2\pi\int r h\,\mathrm{d}r$.
+
+The trapped gas makes the uniform-saturation idealization approximate. Subtracting $\rf$ times the saturation balance \eqref{eq:saturation_eq} from the overall balance \eqref{eq:combined_balance} eliminates the liquid flux and leaves the local trapped-gas mass balance. With $\phi$, $J_s$ and $RT/M_g$ fixed, $(1-S_f)\pg$ is constant in time at each point, so
+\begin{equation}
+  (1 - S_f)\,\pg = (1 - S_0)\,p_{g0},
+  \label{eq:lyle_gaslaw}
+\end{equation}
+with $p_{g0}$ the initial gas pressure. Inside the current, $\pg = \pf + p_c$ increases with depth hydrostatically, so by \eqref{eq:lyle_gaslaw} the saturation increases toward the floor. It reaches its maximum at the floor beneath the source, and it cannot reach unity at any finite pressure. We take $S_{\max}$ to be that maximum, measured from the run. The value $k\,k_{\mathrm{rel}}(S_{\max})$ is the largest mobility sampled in the calculation. Substitution into \eqref{eq:lyle_params} gives a sharp-interface reference scale; it is not a proved upper bound for the front of the diffuse, trapped-gas problem. We also report the faster sharp-interface reference obtained with $k_{\mathrm{rel}} = 1$. Neither curve is an exact solution of the simulated reduction.
+
+\subsection{Configuration}
+
+The restricted gravity calculation uses the axisymmetric geometry of the experiments of~\cite{lyle2005axisymmetric}: radius $R=0.61$\,m, height $H=0.25$\,m, permeability $k=6.8\times10^{-9}$\,m$^2$ and porosity $\phi=0.37$. Reaction and skeleton motion are absent, and porosity and liquid density are constant. Both pressure and saturation are evolved in the $\mathbb Q_1+P_0$ EG space. We compare $45\times30$ and $90\times60$ meshes using the same injection patch and $86$ prescribed backward-Euler time steps to $400$\,s; the figures use the finer mesh. Table~\ref{tab:lyle} lists the parameters.
+
+The injection patch has the fixed radius $r_p=0.61/9$\,m on both meshes. Its flux density is $1.31\times10^{-5}/(\pi\,0.07^2)$\,m/s, with a linear ramp over the first $2$\,s; the final actual liquid-volume rate is $1.2281456286\times10^{-5}$\,m$^3$/s. The rest of the floor and the top are impermeable, and the axis has zero radial area. At the outer wall, a weak reservoir prescribes total liquid pressure $p_0=1790$\,Pa and permits either inflow or outflow. It imposes no saturation datum. Initially, pressure and saturation are uniform at $p_0$ and $S_0=0.05$.
+
+\begin{table}[htbp]
+\centering
+\caption{Parameters of the gravity-current case. The viscosity, gravity, ambient pressure and $RT/M_g$ are not laboratory values; they are chosen so that the idealizations behind \eqref{eq:lyle_params} hold inside the four-phase model.}
+\label{tab:lyle}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+\multicolumn{2}{@{}l}{\emph{geometry}} \\
+domain radius $R$, height $H$ & $0.61$\,m, $0.25$\,m \\
+plotted mesh, $(r, z)$ & $90\times60$, $6.78\times4.17$\,mm \\
+injection patch radius $r_p$ & $0.0678$\,m, on the floor \\
+\midrule
+\multicolumn{2}{@{}l}{\emph{medium and liquid}} \\
+permeability $k$, porosity $\phi$ & $6.8\times10^{-9}$\,m$^2$, $0.37$ \\
+density $\rf$, viscosity $\mu_f^{\mathrm{vis}}$ & $1000$\,kg/m$^3$, $0.221$\,Pa\,s \\
+gravity $\lvert\mbf{g}\rvert$ & $62.6$\,m/s$^2$ \\
+delivered rate $Q_f$ & $1.228\times10^{-5}$\,m$^3$/s, ramped over $2$\,s \\
+\midrule
+\multicolumn{2}{@{}l}{\emph{saturation closures}} \\
+$S_f(0)$, $S_r$, $S_{nr}$ & $0.05$, $0.02$, $0$ \\
+$p_d$, $d$, $m$ & $1$\,Pa, $2$, $2$ \\
+effective-saturation floors (capillary, mobility) & $10^{-3}$, $10^{-4}$ \\
+\midrule
+\multicolumn{2}{@{}l}{\emph{trapped gas}} \\
+initial pressure $p_0$ & $1790$\,Pa \\
+$RT/M_g$ & $179$\,J/kg \\
+\midrule
+\multicolumn{2}{@{}l}{\emph{switched off}} \\
+$\mbf{u}_s$, $\tau$, $\phi$, $\phi_A$, $\rf$ & held at initial values \\
+reaction rate & $0$ \\
+\midrule
+\multicolumn{2}{@{}l}{\emph{numerics}} \\
+spatial approximation & $\mathbb{Q}_1+P_0$ EG, shared centered mass flux \\
+time integration & backward Euler, $86$ steps to $400$\,s \\
+raw saturation guard & $-10^{-8}\leq\hat S\leq1+10^{-8}$ \\
+relative nonlinear tolerance & $10^{-6}$ \\
+
+
+\bottomrule
+\end{tabular}
+\end{table}
+
+The viscosity $\mu_f^{\mathrm{vis}}=0.221$\,Pa\,s, gravity magnitude $62.6$\,m/s$^2$, ambient pressure and $RT/M_g=179$\,J/kg are chosen for a numerical scaling comparison, not to reproduce the laboratory fluids. The small capillary entry pressure keeps the capillary fringe thin relative to the layer. The largest raw saturation over all saved states of the plotted run is $0.83168$. The initial pressure is uniform rather than hydrostatic, so connate liquid also drains toward the floor. Its basal contribution is removed in the equivalent-thickness diagnostic defined below, not in the conserved liquid inventory.
+
+\subsection{Conservative EG Calculation}
+\label{sec:lyle_fallback}
+
+The gravity case uses the common phase-inventory equations \eqref{eq:eg_pressure_weak}--\eqref{eq:eg_saturation_weak} and shared centered flux \eqref{eq:shared_liquid_flux}. Here $J_s=1$, porosity and liquid density are fixed, and $c_f^+=0$. Pressure and saturation remain independent EG unknowns; gas pressure is evaluated from their total fields. No algebraic gas-inventory constraint replaces either fluid equation.
+
+We use the adaptive entropy viscosity of Section~\ref{sec:entropy} to damp oscillations at the moving saturation front. Its magnitude is selected by \eqref{eq:nu_h} from the liquid-balance residual and the flux and saturation jumps across element interfaces, using the same coefficients as the other examples.
+
+\subsection{Measuring the Current}
+\label{sec:lyle_measure}
+
+The current has a diffuse upper edge, so comparison with the sharp-interface solution~\cite{lyle2005axisymmetric} requires a measure of thickness. We use the height of a layer at saturation $S_{\max}$ containing the same excess liquid above the initial saturation $S_0$,
+\begin{equation}
+  h(r,t) = \frac{1}{S_{\max} - S_0}\int_0^H \big(\hat S(r,z,t) - S_0\big)^{+}\,\mathrm{d}z \;-\; h_b(t),
+  \label{eq:lyle_thickness}
+\end{equation}
+where $(a)^+=\max(a,0)$. The first term is evaluated from the total EG saturation at radial cell midpoints. Its median over the outer third of the radial domain defines $h_b(t)$, which removes the basal film produced by drainage of the initial liquid. Thus $h$ measures the current above that background film.
+
+To locate the front, we use the linear near-front form of the similarity profile, $f\approx\tfrac12(1-y)$. We fit a straight line through the computed thicknesses between $5\%$ and $35\%$ of the fixed reference scale $h_s^{(1)}=0.10657$\,m, evaluated with $k_{\mathrm{rel}}=1$, and extrapolate to $h=0$. The resulting position is $r_N(t)$. The front-law fit uses $3r_p<r_N<0.9R$ to exclude the injection patch and outer boundary; for the plotted run this corresponds to $75.3\leq t\leq400$\,s.
+
+\subsection{Results and Verification}
+
+Figures~\ref{fig:lyle_fields} and~\ref{fig:lyle_profiles} show the $90\times60$ EG solution. Liquid accumulates near the source and spreads radially along the floor, with saturation decreasing upward and toward the front. Gas pressure rises as the liquid compresses the trapped gas. Near the source, the finite injection patch produces a flatter thickness profile than the point-source similarity solution.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.85\textwidth]{figs/eg-gravity/gravity-fields.pdf}
+\caption{EG gravity current at $99.268$, $201.268$ and $400$\,s. Color shows total liquid saturation in the lower $0.15$\,m; the black bar marks the injection patch. Gold curves show equivalent thickness \eqref{eq:lyle_thickness}, and red dashed curves show the similarity profile evaluated with $k_{\mathrm{rel}}(S_{\max})$. Gold and red vertical dotted lines mark the computed and reference fronts.}
+\label{fig:lyle_fields}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figs/eg-gravity/gravity-profiles.pdf}
+\caption{Measurements from the $90\times60$ EG calculation. (a) Equivalent thickness and the similarity reference. (b) Floor saturation. (c) Scaled thickness against $r/r_N$. (d) Front position and the two sharp-interface references. (e) Front divided by $t^{1/2}$; the dotted line is the fixed-exponent fit. (f) Saturation against gas-pressure compression at $400$\,s, compared with the trapped-gas relation \eqref{eq:lyle_gaslaw}.}
+\label{fig:lyle_profiles}
+\end{figure}
+
+The current spreads while its thickness changes more slowly. Its front follows $t^{0.49230}$, close to the similarity exponent $1/2$. With that exponent fixed, the fitted prefactor is $0.02317$\,m\,s$^{-1/2}$, compared with $0.02425$\,m\,s$^{-1/2}$ for the reference using $k_{\mathrm{rel}}(S_{\max})$ (Table~\ref{tab:lyle_front}). At $400$\,s the measured front is $0.46198$\,m. The similarity solution provides a spreading scale for this diffuse, trapped-gas current rather than a pointwise exact solution.
+
+\begin{table}[htbp]
+\centering
+\caption{Front-law fit and sharp-interface reference scales. The EG front is measured from the equivalent thickness.}
+\label{tab:lyle_front}
+\small
+\begin{tabular}{@{}lcc@{}}
+\toprule
+quantity & exponent & fixed-$1/2$ prefactor (m\,s$^{-1/2}$) \\
+\midrule
+EG current & $0.49230$ & $0.02317$ \\
+reference, $k_{\mathrm{rel}}(S_{\max})$ & $0.5$ & $0.02425$ \\
+reference, $k_{\mathrm{rel}}=1$ & $0.5$ & $0.02664$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Computed saturations remain in $[0,1]$ on both meshes. On the $90\times60$ mesh, the maximum cumulative liquid mass imbalance is $8.3\times10^{-13}$\,kg, and the largest relative change in an element's trapped-gas inventory is $1.2\times10^{-7}$.
+
+At $400$\,s the $45\times30$ and $90\times60$ saturation fields differ by $6.14\%$ in a volume-weighted root-mean-square comparison, normalized by the finer field's departure from $S_0$. Halving every time interval on the coarse mesh changes the final field by $0.30\%$ using the same relative measure. The solution is therefore more sensitive to spatial resolution than to time-step size on these meshes; mesh independence has not yet been established.
+
+\section{A Localized Reactant Band}
+\label{sec:phiA}
+
+\subsection{Configuration}
+
+The manufactured problem tests smooth coupled fields, while the restricted gravity calculation omits reaction and deformation. We now consider localized conversion with both couplings active and equal-pressure reservoirs. Reaction, pore-volume change and mechanical adjustment can still generate pressure gradients inside the strip.
+
+In this case a concentrated deposit of solid reactant sits at the middle of an otherwise nearly fully reacted skeleton,
+\begin{equation}
+  \phi_A(y, 0) = 0.01
+  + 0.84\,\exp\!\left[-\frac{(y - y_c)^2}{2\sigma^2}\right],
+  \qquad y_c = 1\ \mathrm{m},\quad \sigma = 0.15\ \mathrm{m},
+  \label{eq:phiA_ic}
+\end{equation}
+so $\phi_A$ peaks at $0.85$ on the mid-plane and relaxes to the ambient $0.01$ within roughly $0.5$\,m on either side. The mesh carries $121$ elements over the $2$\,m strip, so $h = 0.0165$\,m and the Gaussian is resolved over nine elements per standard deviation; every length scale in the initial data is resolved. Any steep gradients that appear later are produced by the solution and do not come from an unresolved jump imposed at $t = 0$. The porosity is uniform at $\phi_0 = 0.10$ and the liquid saturation at $S_f(0) = 0.2444$, above the residual value $S_r = 0.15$. Both $y$-faces contact liquid reservoirs with the same prescribed total liquid pressure, $\hat p = 2.5\times10^{7}$\,Pa. Liquid may enter or leave through either face; its mass flux is computed from the coupled solution rather than prescribed to vanish. Saturation is initialized but is not fixed at either boundary after initialization. The gas remains trapped, so its inventory, the capillary closure and the evolving pore volume determine the saturation response. The reservoirs provide an unlimited supply of available water, not an unlimited rate of inflow: permeability, capillarity, reaction and the internal pressure and exchange-potential gradients still limit replenishment. In the discrete model the pressure data act on the total enriched field through a weak reservoir operator; the computed trace need not equal the datum pointwise. The $x$-faces are rollers, and the vertical displacement is fixed only on the mid-plane $y = y_c$, which removes the rigid translation of the strip without restraining its expansion toward either face. Table~\ref{tab:band} lists the parameters.
+
+The initial state is mechanically equilibrated. At $\Fs=\mbf I$,
+the effective solid stress vanishes and the total stress is
+$-\bar p_{E0}\mbf I$, where the initial capillary state gives
+$\bar p_{E0}=25.113333333$\,MPa. Constant nominal end tractions
+$\mbf t_0=-\bar p_{E0}\mbf N$ balance this stress. The lateral rollers
+supply the transverse reactions. This loading avoids an instantaneous
+initial displacement adjustment in the quasi-static model, which would
+otherwise feed the kinetic source of \eqref{eq:tau_chemical}.
+
+The applied pressure drop is zero. Reaction can still generate internal
+pressure gradients as it consumes liquid and changes pore volume. The adopted
+law \eqref{eq:tau_chemical} has no pressure or elastic-energy source; starting
+from uniform $\tau$, only spatially varying skeleton kinetic energy can
+generate its gradient. The calculation retains this force in the liquid
+momentum equation and reports pressure, exchange potential and total liquid
+flux separately.
+
+The rate constant in \eqref{eq:kinetics} is ramped linearly from $r_0 = 1$ to $r_0 = 10$ over the first $50$\,s and then held. In this case the availability functions in \eqref{eq:kinetics} are
+\begin{equation}
+  A_\phi(\phi) = \min\!\left(1, \frac{\phi}{\phi_0}\right),
+  \qquad
+  A_S(S_f) = \min\!\left(1, \frac{S_e}{S_e^0}\right),
+  \label{eq:kinetics_gated}
+\end{equation}
+with $\phi_0$ and $S_e^0$ the initial porosity and effective saturation. Both factors equal one at $t = 0$ and are capped at one, so they act only where the porosity or the saturation has fallen below its initial value. They are needed because this reaction closes its own pore space. The factor $S_f$ in \eqref{eq:kinetics} is a fraction of the pore volume, so it can stay near its initial value while the liquid content $\phi S_f$ is exhausted, and on its own it does not stop the reaction as the pores close. The porosity factor does. The saturation factor removes the liquid sink as $S_f \to S_r$, where $k_{\mathrm{rel}}$, and with it the mobility in the facet terms of the pressure enrichment, would otherwise collapse within a single step.
+
+\begin{table}[htbp]
+\centering
+\caption{Parameters of the localized-band case. The solid, liquid and gas
+properties and the stabilization constants are shared with the core flood of
+\S\ref{sec:coreflood} (Table~\ref{tab:coreflood}).}
+\label{tab:band}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+\multicolumn{2}{@{}l}{\emph{solids and reaction}} \\
+densities $\rho_{A0}$, $\rho_{B0}$ & $3300$, $2550$\,kg/m$^3$ \\
+shear moduli $G_A$, $G_B$ & $65$, $30$\,GPa \\
+distention moduli $K^\star_A$, $K^\star_B$ & $5$, $5$\,GPa \\
+stoichiometry $\nu_A$, $\nu_B$, $\nu_f$ & $-0.87$, $1$, $-0.13$ \\
+reactant $\phi_A$ initial & Gaussian, Eq.~\eqref{eq:phiA_ic} \\
+reaction rate & Eq.~\eqref{eq:kinetics} with \eqref{eq:kinetics_gated}, $r_0$ ramped from $1$ to $10$ over $50$\,s \\
+\midrule
+\multicolumn{2}{@{}l}{\emph{medium, liquid and gas}} \\
+porosity $\phi_0$ & $0.10$ \\
+permeability $k_0$ & $1\times10^{-8}$\,m$^2$, Kozeny--Carman on \\
+density $\rho_{f0}$, viscosity $\mu_f^{\mathrm{vis}}$ & $1000$\,kg/m$^3$, $1.3\times10^{-4}$\,Pa\,s \\
+gas constant $R/M_g$, temperature $T$ & $4124$\,J/(kg\,K), $473.15$\,K \\
+\midrule
+\multicolumn{2}{@{}l}{\emph{saturation closures}} \\
+$S_f(0)$, $S_r$, $S_{nr}$ & $0.2444$, $0.15$, $0$ \\
+$p_d$, $d$, $m$ & $1\times10^{5}$\,Pa, $2$, $2$ ($k_{\mathrm{rel}}$ on) \\
+\midrule
+\multicolumn{2}{@{}l}{\emph{boundary conditions}} \\
+$y = 0$ and $y = 2$\,m, total-pressure data & $\hat p = 2.5\times10^{7}$\,Pa at both faces \\
+liquid boundary exchange & computed flux; saturation not prescribed \\
+nominal end traction & $\mbf t_0=-25.113333333\,\mbf N$ MPa, constant \\
+gas boundary exchange & zero relative flux (trapped gas) \\
+applied pressure drop & $0$ \\
+\midrule
+\multicolumn{2}{@{}l}{\emph{numerics}} \\
+mesh, $T_{\rm end}$ & $1\times121$, $500$\,s \\
+pressure and entropy facet penalties $\gamma_p$, $\gamma_\nu$ & $4$, $4$ \\
+fluid facet flux & shared centered mass flux \\
+$\lambda_{\mathrm{Ent}}$, $\lambda_{\mathrm{Lin}}$, $\varepsilon_E$ & $1$, $2$, $10^{-4}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Response of the reacting strip}
+Figures~\ref{fig:phiA} and~\ref{fig:band_histories} show the spatial fields
+and their integrated liquid budget.
+\input{figs/shared-eg/band-results}
+
+\begin{figure}[htbp]
+\centering
+\resizebox{\textwidth}{!}{\input{figs/shared-eg/band.pgf}}
+\caption{Localized reacting band with the adopted chemical-potential closure.
+Profiles along $x=0.25$\,m span the full reference domain $0\le y\le2$\,m
+at the indicated saved times. Liquid pressure and saturation include their
+constant element enrichments; disconnected traces preserve their jumps.
+Exchange potential is continuous. Gas pressure is recovered from those raw fields. Liquid and gas pressures
+are relative to the common $25$\,MPa reservoir datum. The conversion panel
+reports $100(1-\phi_A/\phi_A^0)$; the shaded interval marks one initial
+Gaussian width on either side of its centre.
+The exchange potential is relative to its bottom-face value, and the flux
+panel reports element means of the physical Piola mass flux.}
+\label{fig:phiA}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\resizebox{\textwidth}{!}{\input{figs/shared-eg/band-histories.pgf}}
+\caption{Integrated response of the equilibrated reacting band. Reservoir
+exchange uses the shared numerical liquid mass flux, including weak pressure
+penalties. Positive bottom values denote inflow and positive top values denote
+outflow; negative top values denote replenishment there. Net inflow minus
+reaction consumption gives the change of stored liquid. Masses are per unit
+out-of-plane thickness.}
+\label{fig:band_histories}
+\end{figure}
+
+\input{figs/shared-eg/band-verification}
+
+\clearpage
+\section{Core Flooding}
+\label{sec:coreflood}
+
+\subsection{Configuration}
+
+An imposed pressure difference now drives liquid through an initially uniform reacting core. As liquid enters, it compresses the trapped gas and raises saturation, making more liquid available for reaction. Saturation and pressure therefore evolve together as the wetting region advances.
+
+The core is $2$\,m long and $0.5$\,m wide, with initial reactant fraction $\phi_A=0.40$, porosity $\phi_0=0.25$ and permeability $k_0=1.5\times10^{-14}$\,m$^2$ ($\approx15$\,mD). The capillary entry pressure $p_d=2.5\times10^5$\,Pa is consistent with the Leverett estimate $p_d\sim\sigma\sqrt{\phi/k}$ for $\sigma=0.06$\,N/m. Initially, liquid occupies $30\%$ of the pore space and gas occupies the remainder, at a liquid pressure of $25$\,MPa.
+
+The inlet reservoir pressure rises from $25$ to $35$\,MPa over $20$\,s, while the outlet remains at $25$\,MPa. Both ends use the pressure-reservoir condition, leaving saturation to evolve with liquid inflow, reaction and gas compression. Roller constraints on the lateral faces and zero axial displacement at both ends confine the core. The calculation covers $1500$\,s on a $1\times160$ mesh (Table~\ref{tab:coreflood}).
+
+The initial connate liquid is assumed to be in equilibrium with the reactant. We represent the availability of additional liquid by retaining $A_\phi$ from \eqref{eq:kinetics_gated} and choosing
+\begin{equation}
+  A_S(S_f) = \max\!\left(0, \frac{S_f - S_f(0)}{1 - S_f(0)}\right),
+  \label{eq:kinetics_injected}
+\end{equation}
+with $r_0=1$. This saturation-based availability activates reaction where the advancing liquid raises $S_f$ above its initial value.
+
+\begin{table}[htbp]
+\centering
+\caption{Parameters of the core flood. Solid and fluid properties, stoichiometry, capillary exponents and stabilization coefficients are shared with the localized band (Table~\ref{tab:band}).}
+\label{tab:coreflood}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+\multicolumn{2}{@{}l}{\emph{solids and reaction}} \\
+reactant $\phi_A$ initial & $0.40$, uniform \\
+reaction rate & Eq.~\eqref{eq:kinetics} with \eqref{eq:kinetics_injected}, $r_0 = 1$ \\
+\midrule
+\multicolumn{2}{@{}l}{\emph{medium}} \\
+porosity $\phi_0$ & $0.25$ \\
+permeability $k_0$ & $1.5\times10^{-14}$\,m$^2$ \\
+\midrule
+\multicolumn{2}{@{}l}{\emph{saturation closures}} \\
+$S_f(0)$, $S_r$, $S_{nr}$ & $0.30$, $0.15$, $0$ \\
+$p_d$, $d$, $m$ & $2.5\times10^{5}$\,Pa, $2$, $2$ \\
+\midrule
+\multicolumn{2}{@{}l}{\emph{boundary conditions}} \\
+inlet reservoir, $y = 0$ & $2.5\times10^{7}$ to $3.5\times10^{7}$\,Pa over $20$\,s \\
+outlet reservoir, $y = 2$\,m & $2.5\times10^{7}$\,Pa \\
+applied pressure drop & $1.0\times10^{7}$\,Pa $= 40\,p_d$ \\
+\midrule
+\multicolumn{2}{@{}l}{\emph{numerics}} \\
+mesh, $T_{\rm end}$ & $1\times160$, $1500$\,s \\
+pressure and entropy facet penalties $\gamma_p$, $\gamma_\nu$ & $4$, $4$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The trapped gas limits the saturation attainable under the imposed pressure. At fixed pore volume, its mass balance gives
+\begin{equation}
+  (1-S)\big(\bar p_f + p_c(S)\big) = \big(1 - S_f(0)\big)\big(\bar p_{\rm out} + p_c(S_f(0))\big),
+  \label{eq:compression_curve}
+\end{equation}
+so a finite pressure increase leaves part of the pore space occupied by gas. In the coupled calculation, deformation and reaction also change the pore volume and hence the local saturation.
+
+\subsection{Results and Verification}
+
+Figure~\ref{fig:cf} shows pressure and saturation rising as the wetting region advances from the inlet. Reaction converts reactant to product behind it, reducing porosity most strongly near the inlet. Increasing saturation raises relative permeability, while pore filling lowers intrinsic permeability through the Kozeny--Carman relation. These two effects act in opposite directions on liquid mobility.
+
+Near the inlet, saturation rises during the pressure ramp and then declines gradually as reaction fills the pores. At nearly fixed gas pressure, the trapped gas occupies an approximately fixed volume and therefore a growing fraction of the remaining pore space. This explains why continued injection can accompany a local decrease in liquid saturation.
+
+\input{figs/shared-eg/core-results}
+
+\begin{figure}[htbp]
+\centering
+\resizebox{\textwidth}{!}{\input{figs/shared-eg/core.pgf}}
+\caption{Pressure-driven reactive core flood. Panels (a)--(e) show liquid saturation, liquid pressure above the $25$\,MPa back pressure, porosity, reactant fraction and product fraction along the reference core. Panel (f) shows the mean liquid flux at each end, computed from the numerical mass rate divided by reference liquid density and face area; positive values denote inflow at the inlet and outflow at the outlet.}
+\label{fig:cf}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\resizebox{\textwidth}{!}{\input{figs/shared-eg/core-histories.pgf}}
+\caption{Cumulative reservoir exchange and liquid budget in the core flood. Net inflow supplies reaction consumption and the increase in stored liquid. Masses refer to unit out-of-plane thickness.}
+\label{fig:core_histories}
+\end{figure}
+
+\input{figs/shared-eg/core-verification}
+
+\clearpage
+\section{Conclusions}
+\label{sec:conclusions}
+
+The four-phase formulation couples solid conversion, liquid consumption,
+trapped-gas storage and finite deformation through a common constrained free
+energy. Its interfacial contribution determines capillary pressure and the
+equivalent pore pressure. The porosity derivatives of both solid energies
+enter the constrained stress and mass-insertion work consistently.
+
+Defining chemical potentials as constrained free-energy derivatives supplies
+a thermodynamic basis for the adopted transfer closure. Equating reactant
+insertion work to its chemical potential gives $\dot\tau=|\vs|^2/2$.
+The product work has the same chemical interpretation; liquid work additionally
+contains relative-motion terms. The dissipation consequently contains
+chemical affinity times reaction rate and the work associated with liquid
+slip. Mechanical parameters alone do not determine the chemical reference
+energies or establish admissibility for an actual reacting material.
+
+For a stationary skeleton and uniform initial exchange potential, the adopted
+law preserves $\nabla\tau=0$. Reaction can still drive liquid motion through
+pressure gradients generated by liquid consumption and evolving pore volume.
+Equal reservoir pressures remove the applied pressure drop, while allowing
+that internal response. During nonuniform skeleton motion, kinetic-energy
+gradients can generate an exchange-potential gradient; its force remains in
+the liquid momentum balance.
+
+The numerical formulation evolves the exchange potential locally and uses the
+same physical liquid mass flux in both fluid balances. Entropy viscosity is
+numerical regularization and does not replace the physical dissipation test.
+Its detector retains the liquid inventory, source, reconstructed flux divergence
+and interior-facet jumps. Raw enriched bounds, phase inventories and refinement
+remain separate checks. The example
+results are interpreted within their reported analytical, discretization and
+convergence limits. The nonreacting gravity calculation exercises a conservative EG
+transport reduction; its mesh sensitivity and the absence of reaction and
+deformation limit the conclusions drawn for the fully coupled system.
+
+The adopted closure gives a definite constitutive model for subsequent
+material testing. Independently measured pressure, liquid exchange,
+deformation and reaction progress can test its predictions after permeability,
+kinetics and chemical data are characterized. The present calculations do not
+constitute that physical validation.
+
+\appendix
+\input{variational_principle_appendix}
+\input{derivation_resolution_note}
+
+\bibliography{all}
+\bibliographystyle{plain}
+
+\end{document}

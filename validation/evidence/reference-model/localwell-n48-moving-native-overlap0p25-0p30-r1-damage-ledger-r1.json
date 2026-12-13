@@ -1,0 +1,62 @@
+{
+  "scope": "Verify nodal damage constraints and retain finite-step endpoint work.\n\nAssemble the manuscript pressure-potential derivative and viscous damage row\nbefore applying bounds. Report upper-bound reactions and their backward-Euler\nendpoint work. The nodal constraint gate is separate from the existing mechanical work gate.\n",
+  "case": "localwell-n48-moving-native-overlap0p25-0p30-r1",
+  "records": [
+    {
+      "saved_state_index": 1,
+      "time": 0.3,
+      "constraint_ledger": {
+        "passed": true,
+        "primal_tolerance": 1e-12,
+        "relative_force_gate": 2e-06,
+        "maximum_primal_violation": 0.0,
+        "force_scale": 3.5939091855094166e-07,
+        "relative_normal_cone_equation_defect": 5.67991566081975e-11,
+        "relative_complementarity_defect": 0.0,
+        "upper_nodes": 0,
+        "lower_nodes": 168,
+        "free_nodes": 2216,
+        "newly_upper_unique_nodes": 0,
+        "upper_endpoint_constraint_work": 0.0,
+        "lower_endpoint_constraint_work": 0.0,
+        "endpoint_normal_cone_work": 0.0,
+        "nodal_damage_row_power": -1.0613805821052948e-18,
+        "damage_row_power_plus_constraint_work": -1.0613805821052948e-18
+      },
+      "free_damage_nodes": 2216,
+      "upper_damage_nodes": 0,
+      "new_upper_damage_nodes": 0,
+      "maximum_projected_damage_residual": 2.0413101066338887e-17,
+      "maximum_free_damage_residual": 2.0413101066338887e-17,
+      "maximum_upper_wrong_sign_residual": 0.0,
+      "assembled_damage_row_power": -1.0613805821052954e-18,
+      "endpoint_upper_constraint_work": 0.0,
+      "raw_aggregate_weak_defect": -9.306484619400757e-13,
+      "aggregate_defect_plus_upper_constraint_work": -9.306484619400757e-13,
+      "damage_row_power_plus_upper_constraint_work": -1.0613805821052954e-18,
+      "maximum_upper_reaction": 0.0
+    }
+  ],
+  "normal_cone_ledger_passed": true,
+  "nodal_ledger_vectors": "build/reference-model/localwell-n48-moving-native-overlap0p25-0p30-r1-damage-ledger-r1-nodal-ledger.npz",
+  "diagnostic_only": true,
+  "physical_acceptance_established": false,
+  "existing_mechanical_gate_waived": false,
+  "physical_opening_resolution_verified": false,
+  "equation_traces": [
+    "eq:ct-irreversibility",
+    "eq:ct-damage-weak",
+    "eq:active-constituent-damage-force"
+  ],
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/measure_damage_bound_work_r2.py": "46fc44b7385392c29f4d82efd6b52f86f8c89f2506e371cf851412214e1eb9a1",
+    "build/reference-model/localwell-n48-moving-native-overlap0p25-0p30-r1-damage-ledger-r1-nodal-ledger.npz": "dbaa9365c12a32272991091035506b7719dbd943e0545950be557bb5abee6d94",
+    "validation/evidence/reference-model/damage-bound-normal-cone-ledger-controls-r1.json": "4f683b5e2dc9111aa9b50396435f6e9ac24337fd55e86eb4701e4a4a1d85f52c",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/damage_bound_ledger.py": "458ae5f18e5417deefbd8bfd8a8ad9c4ac685d5e0f3ddc394cdf8b2d1aa2c642",
+    "validation/evidence/reference-model/localwell-n48-moving-native-overlap0p25-0p30-r1.json": "b3412e1cd5c979bc1bed7c2cd62f55a588ba29c302f81ee2e8b256b657b79230",
+    "validation/evidence/reference-model/localwell-n48-moving-native-overlap0p25-0p30-r1-raw-mechanical-r1.json": "d49bd745283b62dcf8988fa6022f0aa74feb290e8db4b99d12d9cbaffc145eda",
+    "build/reference-model/localwell-n48-moving-native-overlap0p25-0p30-r1.e": "60f138ba4e54650be52e09a4e652fd9165389afad1af104c8fc4826dc468fefd",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/batched_compliant_essential_work.py": "288aa7dd04bc3d0f4fa5e51dc4b44fad4d172902dc90e32539cf03a5e4148de6",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/damaged_grain_field_reference.py": "aa25527946fc578eea6ad57527803521a32dfd19c3229f3e9dc69aebd104e95f"
+  }
+}

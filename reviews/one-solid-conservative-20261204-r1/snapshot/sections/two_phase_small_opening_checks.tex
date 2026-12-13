@@ -1,0 +1,44 @@
+\subsection{Computational small-opening checks}
+\label{sec:verification-small-opening}
+
+We test the ordering in Eq.~\eqref{eq:ct-native-wl-scaling} with one solid
+and incompressible water. Gas is fixed absent in this specialization.
+The nondimensional material data are $G=0.375$, $K=0.625$,
+$K_s=K/0.55$, $\phi_{s0}=0.9$, $\ell_0=1$ and
+$\phi_{s0}\widehat G_{cs}=0.9375\times10^{-6}$. Each calculation uses the
+same finite constitutive law, with $G_{cs}=\eta^2\widehat G_{cs}$ and
+$p=\eta\widehat p$. The elastic and mineral moduli remain fixed.
+
+The quarter-circle has radius $30\ell_0$, a prescribed seed half-length
+$5\ell_0$, crack-region spacing $0.5\ell_0$ and four nonzero exterior
+modes. Each scale has its own equilibrated zero-pressure initial crack.
+Two pressure increments reach $\widehat p=4\times10^{-6}$ and
+$8\times10^{-6}$. The three cases, $\eta=1$, $1/2$ and $1/4$, pass
+independent checks of initial equilibrium, native-state continuity, damage
+constraints, mechanical weak work and pressure-source work. Pressure is
+prescribed in this test; no phase transport equation is solved.
+
+Figure~\ref{fig:verification-small-opening} compares the normalized
+displacement $\widehat{\mathbf u}_\eta=\mathbf u_\eta/\eta$ and damage
+profiles. At the final pressure, the maximum nodal displacement difference
+between adjacent scales decreases from $3.5556\times10^{-6}$ to
+$1.7773\times10^{-6}$. The corresponding maximum nodal damage differences
+are $1.0381\times10^{-5}$ and $4.9330\times10^{-6}$. The ratios are
+$0.500$ and $0.475$, consistent with a first-order finite-opening correction
+on this fixed mesh. The finest finite scale supplies the comparison
+reference; it is not an independent exact small-strain solution. These short
+pressure prefixes do not establish spatial convergence or a propagation
+pressure.
+
+\begin{figure}[tbp]
+ \centering
+ \includegraphics[width=\textwidth]{build/reference-model/wilson-landis/circular-small-opening-three-pressure-prefixes-paper-r2.pdf}
+ \caption{Controlled small-opening calculations with the finite material.
+ (a) Normalized opening at $(0,2\ell_0)$.
+ (b) Normalized opening increments relative to the $\eta=1/4$ calculation.
+ (c) Final damage profiles relative to that calculation. The increment
+ $\Delta\widehat u_y$ is measured from the prepared state, and the subscript
+ $1/4$ denotes the finest finite scale. Each case uses an independently equilibrated
+ initial state and the same mesh and normalized pressure history.}
+ \label{fig:verification-small-opening}
+\end{figure}

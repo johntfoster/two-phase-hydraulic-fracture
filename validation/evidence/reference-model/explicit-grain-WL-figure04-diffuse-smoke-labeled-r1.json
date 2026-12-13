@@ -1,0 +1,34 @@
+{
+  "scope": "Current one-solid diffuse-surface curves in Figure4(c,d), without fitting.\n\nThe same-mesh reservoir boundary assumptions and zero damaged compliance\nremain explicit. Geometry schematics(a,b) are not numerical result panels.\n",
+  "boundary_scope": "Same-mesh prescribed pressure/damage reservoir with recorded additional motion assumption; no fitted ordinates",
+  "cases": [
+    {
+      "case": "explicit-grain-WL-reservoir-smoke-r1",
+      "comparisons": {
+        "settlement": {
+          "maximum_absolute_published_difference": 0.02919731348949428,
+          "rms_published_difference": 0.011483722343677444,
+          "maximum_published_half_stroke": 0.00593798573349818,
+          "maximum_uniform_Biot_series_difference": 0.017833766347903124
+        },
+        "pressure": {
+          "maximum_absolute_published_difference": 0.10075116475898493,
+          "rms_published_difference": 0.03842553432113353,
+          "maximum_published_half_stroke": 0.016356627498257458,
+          "maximum_uniform_Biot_series_difference": 0.07744363273364752
+        }
+      }
+    }
+  ],
+  "consecutive_case_differences": [],
+  "matched_pair_differences": [],
+  "source_sha256": {
+    "validation/evidence/reference-model/explicit-grain-WL-reservoir-smoke-r1.json": "5a4e71c8739210038254fbed57fc7927faf3e2b594e645fa16a6d0c6e8bb8ef0",
+    "validation/evidence/reference-model/explicit-grain-WL-reservoir-smoke-r1-mass-reservoir.json": "b485f9cbef2415711439b668b5061cf5311790610b29b340d64e7925105de4b9",
+    "references/data/wilson-landis-published-curves/fig4-diffuse-settlement.csv": "72e7e3b12f1fd192bc2e280af5751c1c10cd70ca99fe37974bc11ac58cdbfdee",
+    "references/data/wilson-landis-published-curves/fig4-diffuse-pressure.csv": "447e4286183d11fb6f84136e0de03bac4c558512a5c9e7d78d8cc88cdb1cc079"
+  },
+  "artifact": "build/reference-model/wilson-landis/explicit-grain-WL-figure04-diffuse-smoke-labeled-r1.pdf",
+  "artifact_sha256": "ac81119cc740735db4770eeee2f06bcbf979392255106b3b9ffadf7a1576c0be",
+  "driver_sha256": "66937658e88d03e40db61b86093f3e73c8b6908c912c94953df8f89a38d161a2"
+}

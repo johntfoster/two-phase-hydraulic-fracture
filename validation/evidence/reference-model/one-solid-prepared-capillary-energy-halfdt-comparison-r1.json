@@ -1,0 +1,39 @@
+{
+  "scope": "Compare completed energy ledgers at matched source history and end time.\n\nReports temporal-remainder trends; two steps do not establish an asymptotic\norder or an energy-decay theorem. Existing conservation/work gates still apply.\n",
+  "matched_source_control_passed": true,
+  "source_start_time": 0.01,
+  "prescribed_water_mass": 0.0005,
+  "actual_water_mass_changes": [
+    0.0005000000000006111,
+    0.0005000000000006111
+  ],
+  "summaries": [
+    {
+      "case": "one-solid-prepared-intrinsic-capillary-exact-BC-six-step-r1",
+      "dt": 0.01,
+      "final_temporal_remainder": -1.6950861074329412e-06,
+      "integrated_temporal_remainder": -1.0030524811197455e-07,
+      "maximum_relative_chemical_mass_residual": 8.786023607873406e-10
+    },
+    {
+      "case": "one-solid-prepared-intrinsic-capillary-fixed-start-dt0p005-r1",
+      "dt": 0.005,
+      "final_temporal_remainder": -8.440885967127984e-07,
+      "integrated_temporal_remainder": -5.260982894278026e-08,
+      "maximum_relative_chemical_mass_residual": 6.351410318450637e-10
+    }
+  ],
+  "fine_over_coarse_absolute_temporal_remainder": {
+    "final_temporal_remainder": 0.49796207579749224,
+    "integrated_temporal_remainder": 0.5244972714094671
+  },
+  "asymptotic_order_or_energy_decay_established": false,
+  "opening_resolution_item9": "outstanding",
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/compare_intrinsic_energy_time_steps.py": "4c8068e211b7ededc21ce1d8bb96fda69271b694c895623b4048dc6435ab2dd4",
+    "validation/evidence/reference-model/one-solid-prepared-capillary-fluid-energy-ledger-r2.json": "98ffe7cbc9f9ad5fc742560ce95a4eabfee2d4019399e2b63da81e9c57faa670",
+    "validation/evidence/reference-model/one-solid-prepared-capillary-halfdt-fluid-energy-ledger-r1.json": "f5ea6ab8664666841dee8314982992d03dc9dda57bba8ecde0f63b9518766d91",
+    "validation/evidence/reference-model/one-solid-prepared-intrinsic-capillary-exact-BC-six-step-r1.json": "70de788395c017ff0841f1b592df4b45645818b9392a43b9eb29d592995e2078",
+    "validation/evidence/reference-model/one-solid-prepared-intrinsic-capillary-fixed-start-dt0p005-r1.json": "16fa24c9364d22e11289ff25aef48bde9fde82391a59c60310b6604bff101f9f"
+  }
+}

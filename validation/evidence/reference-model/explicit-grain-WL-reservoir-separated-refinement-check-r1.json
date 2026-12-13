@@ -1,0 +1,72 @@
+{
+  "scope": "Bind the separated diffuse-consolidation comparisons to matched inputs.",
+  "matched_parameter_changes": [
+    [
+      "name",
+      "steps"
+    ],
+    [
+      "cells",
+      "initial_diffuse_surface_displacement",
+      "initial_profile",
+      "maximum_local_initial_equilibrium_defect",
+      "name",
+      "reference_mesh_width",
+      "reservoir_cells"
+    ]
+  ],
+  "spatial_pair_time_sequence_identical": true,
+  "interpolated_initial_profile_spatial_differences": {
+    "displacement": 5.0467900900019735e-09,
+    "pressure": 4.3546776969972945e-15
+  },
+  "comparisons": [
+    {
+      "varied": "steps",
+      "first": {
+        "cells": 800,
+        "steps": 160,
+        "printed_trace": true
+      },
+      "second": {
+        "cells": 800,
+        "steps": 320,
+        "printed_trace": true
+      },
+      "maximum_interpolated_change": {
+        "settlement": 0.0014568866243352963,
+        "pressure": 0.00469136238191592
+      }
+    },
+    {
+      "varied": "cells",
+      "first": {
+        "cells": 800,
+        "steps": 320,
+        "printed_trace": true
+      },
+      "second": {
+        "cells": 1600,
+        "steps": 320,
+        "printed_trace": true
+      },
+      "maximum_interpolated_change": {
+        "settlement": 8.934392095127919e-05,
+        "pressure": 7.169757139990907e-06
+      }
+    }
+  ],
+  "bindings": {
+    "validation/evidence/reference-model/explicit-grain-WL-reservoir-n800-t160-r1.json": "7d4da865f7c55555ac7f9c3d3cbaa3d5688cae43cec059c74e4ff2d0add3a38e",
+    "validation/evidence/reference-model/explicit-grain-WL-reservoir-n800-t160-r1-mass-reservoir.json": "b08cbe4f3053bf462f537fd8c4ee970aa82c877ba32d2cbd95c71f7acd110e79",
+    "validation/evidence/reference-model/explicit-grain-WL-reservoir-n800-t320-r1.json": "21f9f3e2c12344aa3c04e4e8c0df106b5f0998dc802e3d9ee5968626ed80ec54",
+    "validation/evidence/reference-model/explicit-grain-WL-reservoir-n800-t320-r1-mass-reservoir.json": "faf9b0c315ac6f5a9c621e710e17132575e4ca3052d314d9a18affbe87393c7e",
+    "validation/evidence/reference-model/explicit-grain-WL-reservoir-n1600-t320-r1.json": "b442f1736656db3b59805f3d8172d77bf0814504b77e082fdeac292324d83e85",
+    "validation/evidence/reference-model/explicit-grain-WL-reservoir-n1600-t320-r1-mass-reservoir.json": "29f72e0269671f2050a421e4423f55ddd2ecb51f0c08e10195a4d8f0890904d3",
+    "validation/evidence/reference-model/explicit-grain-WL-figure04-diffuse-labeled-r2.json": "8c281705459770a6e1fa3ae05ebda729b8cc060d53030791b5ff7a7557c005e6"
+  },
+  "driver_sha256": "9563efe83b60e04e6924cf66f78de4a00d24421b300bedd5e567ca3d6e673865",
+  "passed": true,
+  "temporal_extrapolation_established": false,
+  "exact_published_recovery_established": false
+}

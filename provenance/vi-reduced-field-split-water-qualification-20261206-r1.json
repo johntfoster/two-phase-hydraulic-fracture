@@ -1,0 +1,84 @@
+{
+  "scope": "Small physical-compliance single-water algebraic solver qualification. Frozen finite constitutive and conservative EG residual sources unchanged; no physical aperture or propagation acceptance.",
+  "qualified_scope": "n24 water on one and two MPI ranks",
+  "library_sha256": "6163b11dd70814a69d2da37efe6e5456a51b6d0fbd1b778d15df848e58493da6",
+  "physical_beta_s": 0.04,
+  "physical_viscosities": true,
+  "original_damage_bound_solver_and_nonlinear_tolerances": true,
+  "linear_relative_tolerance": 1e-11,
+  "linear_absolute_tolerance": 1e-16,
+  "explicit_true_convergence_enabled": true,
+  "krylov_restart": 10,
+  "rebuilt_direct_maximum_field_difference": 5.511307225812172e-15,
+  "MPI2_maximum_field_difference": 1.144223604754302e-14,
+  "serial_MPI2_maximum_field_difference": 1.239286451237831e-14,
+  "linear_iteration_counts": [
+    151,
+    12,
+    9,
+    5,
+    1
+  ],
+  "maximum_linear_true_residual_over_gate": 0.7850959403680172,
+  "solver_counts": {
+    "linear_iterations": {
+      "reference": [
+        0.0,
+        0.0,
+        4.0
+      ],
+      "current": [
+        0.0,
+        0.0,
+        178.0
+      ]
+    },
+    "nonlinear_iterations": {
+      "reference": [
+        0.0,
+        0.0,
+        4.0
+      ],
+      "current": [
+        0.0,
+        0.0,
+        5.0
+      ]
+    }
+  },
+  "maximum_element_phase_mass_rate_defects": {
+    "w": 2.3011128962025096e-16
+  },
+  "global_phase_mass_defects": {
+    "w": 2.7712207528729493e-16
+  },
+  "maximum_relative_mechanical_work_defect": 5.831719985907903e-14,
+  "maximum_relative_chemical_mass_defect": 9.618719171822896e-14,
+  "minimum_sampled_pore_fraction": 0.19999914758264858,
+  "capillary_two_fluid_qualified": false,
+  "refined_memory_feasibility_verified": false,
+  "item9_complete": false,
+  "item10_complete": false,
+  "all_Wilson_Landis_figures_complete": false,
+  "bindings": {
+    "validation/evidence/reference-model/vi-true-water-small-controls-r1-execution.json": "1e3c824b9ebfc66a47f57a16a7af4992274306bcf2045e01075af9d4c6f196ab",
+    "validation/evidence/reference-model/vi-field-split-cohort3-build-r1.json": "716a09dbe86bf945922f5604157f257de3ff2627c89af897e52415eb0acdd483",
+    ".agent-runtime/vi-field-split-cohort-r3/source-manifest-r1.json": "cb6e023764a5f50d7122123b77ef77d86634c1d6a1be3c3595d081454f8f9e2d",
+    "moose_app/include/preconditioners/VIReducedFieldSplitPreconditioner.h": "67688405875dbe386a59f7476320900dd0315e235edf17f0ade6ccc5bdbda350",
+    "moose_app/src/preconditioners/VIReducedFieldSplitPreconditioner.C": "f1eef764a5c17a811508e62e6a86496731c57659bea3a40ebf3830f6e1ec7f41",
+    "moose_app/EQUATION_MAP.md": "79e2138b7240fa4438b9765076ffe2d954c6aa7f59b903a99d8f2c28f4cd6ae8",
+    "validation/theory_traceability.yml": "fac6a4b2e548069a5be9e28350b22671f10d0f5e9b53121d13d5baff839db615",
+    "validation/verification-matrix.md": "40dc15fdd91ed14c05bfe4817edb6b48bf48bee47ab8790b24f6546f03330250",
+    "agent_workflows/vi-reduced-field-split.md": "dc5efedcbc804a18301a8c9c1c2e2b151a43b2d27949f1ef526c901cbbf0fc55",
+    ".archive/20261206-pre-qualified-water-vi-split-checkpoint/manifest.json": "475b8fdb7edd95bed1f325750c373c54c3f7e9f55ec31244eda89005d8102285",
+    "validation/evidence/reference-model/vi-true-water-small-controls-r1-rebuilt-field-control.json": "346f0778ecc6ac874184c83416f024dbeae954d6f2878fa215d23fd3af8387b3",
+    "validation/evidence/reference-model/vi-true-water-small-controls-r1-MPI2-fields.json": "f3040a638968906c9b497fe6dceff518f1f42f2342df7ff78d8d6fb0bdb11d8e",
+    "validation/evidence/reference-model/vi-true-water-small-controls-r1-MPI2-true-residuals.json": "cc5d7da273b889078713cff79bf7a693685bd83dc9cda55aa0d3dbad010c37ac",
+    "validation/evidence/reference-model/vi-true-water-small-controls-r1-MPI2-mass.json": "9341850ea0daf4f18aeaa48c4ff739a5a54b21987864bdbf8de99f9b52de3267",
+    "validation/evidence/reference-model/vi-true-water-small-controls-r1-MPI2-essential-work.json": "51e1a1b9616d99c82044d930bed1fa64bedfa62ec340cfe36540dc846bf5e8f2",
+    "validation/evidence/reference-model/vi-true-water-small-controls-r1-MPI2-fluid-work.json": "8844bae1757469a30fdfcbafa35dc4693458ccf720f510610421792c7491edd7",
+    "validation/evidence/reference-model/vi-true-water-small-controls-r1-MPI2-domain.json": "0192500329d44a70b1bac1cb3b2073cf5b24f8b6758cc11a03b2e6259cb4e181",
+    "validation/evidence/reference-model/vi-true-water-small-controls-r1-MPI1-fields.json": "79c9c6b797a4377374b97850d84cf2c9f18d654eee3bb86cf6df40d542b9f5f6",
+    "validation/evidence/reference-model/vi-true-water-small-controls-r1-MPI1-true-residuals.json": "66b74de10a84b5dc8d10291d501ecc7be4dbde572af575d73cd177d1a754a282"
+  }
+}

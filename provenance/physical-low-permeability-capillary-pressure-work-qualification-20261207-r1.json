@@ -1,0 +1,83 @@
+{
+  "scope": "Nonzero capillary gas-water24x24 low-permeability closed-box history with physical phase viscosities and grain compliance; original phase mass, mechanical/fluid work and domain gates passed after stronger algebraic convergence.",
+  "passed": true,
+  "case": "pressure-work-low-permeability-capillary-gas-water-n24-nonlinear1e14-r1",
+  "baseline_failed_case_preserved": "pressure-work-low-permeability-capillary-gas-water-n24-r1",
+  "baseline_case_remains_unaccepted": true,
+  "only_numerical_changes": [
+    "nonlinear absolute tolerance1e-13 to1e-14",
+    "per-variable residual reporting"
+  ],
+  "physical_data_and_time_step_unchanged": true,
+  "unchanged_mechanical_work_gate": 2e-06,
+  "baseline_maximum_relative_work_defect": 2.0820583632764785e-06,
+  "maximum_relative_mechanical_work_defect": 3.9632837394607893e-11,
+  "maximum_relative_chemical_mass_residual": 2.75754016889927e-12,
+  "maximum_relative_energy_reconstruction_defect": 5.563488886445794e-15,
+  "global_phase_mass_defects": {
+    "g": 4.336808689942018e-19,
+    "w": 6.110563444128303e-16
+  },
+  "maximum_element_phase_mass_rate_defects": {
+    "g": 1.0483531708538828e-19,
+    "w": 2.0220677343621398e-16
+  },
+  "maximum_total_pressure_mass_rate_defect": 2.0231160875329937e-16,
+  "nonzero_unequal_density_artificial_pressure_mass_divergence": 1.2849664545034725e-07,
+  "both_phase_accepted_state_entropy_contract": {
+    "active": true,
+    "same_accepted_state_maximum_verified": true,
+    "maximum_shared_coefficient_error": 1.0164395367051604e-20,
+    "total_pressure_density_difference_wiring_verified": true,
+    "consumed_state": "previous accepted output, index k-1"
+  },
+  "maximum_saved_field_difference": 6.844116439662644e-10,
+  "largest_difference_quantity": "cell entropy_residual; physical primary differences are smaller",
+  "physical_observable_differences": {
+    "reconstruction": "All saved times and each element corner: p_w=CG1+P0; p_g=p_w+curvature*S_g; S_g=CG1+P0. Velocity differences are unweighted nodal vector norms.",
+    "water_pressure_maximum_difference_Pa": 6.069501978345215e-05,
+    "gas_pressure_maximum_difference_Pa": 6.032090459484607e-05,
+    "saturation_maximum_difference": 4.485911642149176e-12,
+    "gas_intrinsic_nodal_velocity_maximum_difference_m_per_s": 7.73158479174473e-13,
+    "water_intrinsic_nodal_velocity_maximum_difference_m_per_s": 6.19250985201591e-13
+  },
+  "nonlinear_iterations": {
+    "pressure-work-low-permeability-capillary-gas-water-n24-r1": [
+      0,
+      0,
+      2,
+      2,
+      3
+    ],
+    "pressure-work-low-permeability-capillary-gas-water-n24-nonlinear1e14-r1": [
+      0,
+      0,
+      3,
+      3,
+      3
+    ]
+  },
+  "capillary_curvature_Pa": 100000,
+  "permeability_m2": 1e-18,
+  "physical_mineral_compliance_per_Pa": 3.3333333333333335e-11,
+  "capillarity_active_in_matrix_and_full_damage": true,
+  "physical_opening_resolution_verified": false,
+  "propagation_or_time_step_convergence_verified": false,
+  "bindings": {
+    "validation/evidence/reference-model/low-k-capillary-nonlinear-accuracy-control-r1.json": "b822a875e84ed4da0b2727accfb02c45bca6a710da06f681fb0469c03d8c3d15",
+    "validation/evidence/reference-model/pressure-work-low-permeability-capillary-gas-water-n24-nonlinear1e14-r1-audits-r1-execution.json": "03fcc6f7cb42384993cf775fcd3667f75425f8d9aaa68fb564d1a7d4fc4a8d38",
+    "validation/evidence/reference-model/pressure-work-low-permeability-capillary-gas-water-n24-nonlinear1e14-r1.json": "34e7625ab3df66fe64853a183af6cec309f93a2ad32bcca84d94c798dacd29e7",
+    "validation/evidence/reference-model/pressure-work-low-permeability-capillary-gas-water-n24-nonlinear1e14-r1-input-control-r1.json": "c3ff042c0f53473ec7d76661e0343e6e30d47c68f4389c19b9a4ba93ca424214",
+    "validation/evidence/reference-model/low-k-capillary-first-loaded-displacement-work-r1.json": "49cf5b6e9b0b13a1281640649738413acca69f12e9bf6085dca262a1356600b9",
+    "validation/evidence/reference-model/low-k-capillary-tight-first-loaded-displacement-work-r1.json": "7a59fa3ad21d793fe24907227e384a9ff26ab4eaf5de1e05831a80998e262e99",
+    "provenance/low-permeability-capillary-work-gate-failure-20261207-r1.json": "e42b1d5ec23d5afecec799f1a433c4f89185812821ec3526b6da620b0a054885",
+    "validation/evidence/reference-model/pressure-work-low-permeability-capillary-gas-water-n24-nonlinear1e14-r1-transfer-r1.json": "375e05dd976ad7016f98ac4fea7de62aa44534ed7c0d85e6c142ba8e88dda288",
+    "validation/evidence/reference-model/pressure-work-low-permeability-capillary-gas-water-n24-nonlinear1e14-r1-domain-r1.json": "0ba746c45b2ccd6c3374319da15bbfe75a32814f7fa04a878e3c3c6d4d622c99",
+    "validation/evidence/reference-model/pressure-work-low-permeability-capillary-gas-water-n24-nonlinear1e14-r1-mass-r1.json": "c451059c66a06d11f363de61cc65c662e4e147a441f368adfc2646c818cc1cc7",
+    "validation/evidence/reference-model/pressure-work-low-permeability-capillary-gas-water-n24-nonlinear1e14-r1-mechanical-r1.json": "2a21ac835c2026beda1bab28ef9fad408f615eb6d62a85009a72baef747c44b2",
+    "validation/evidence/reference-model/pressure-work-low-permeability-capillary-gas-water-n24-nonlinear1e14-r1-damage-ledger-r1.json": "7c3d1cf1d198ca795b86f97bb3dd46d155ea7797b4bc25aff87f40801288ca2b",
+    "validation/evidence/reference-model/pressure-work-low-permeability-capillary-gas-water-n24-nonlinear1e14-r1-constrained-work-r1.json": "5afbeb04b4c6920b147a76fb45bb200dca82a266d3065e2169ab311c754b98fb",
+    "validation/evidence/reference-model/pressure-work-low-permeability-capillary-gas-water-n24-nonlinear1e14-r1-fluid-work-r1.json": "bdd2a28322823ed1b41e7c614138309872bc0397bd57a6d21887b86938bdfc31",
+    "validation/evidence/reference-model/pressure-work-low-permeability-capillary-gas-water-n24-nonlinear1e14-r1-fluid-constraint-work-r1.json": "753e14ae6eda8c87ffa327c8ed57bf0e5b8d5f0db1f8f20c651ee7a453953ff8"
+  }
+}

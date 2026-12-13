@@ -1,0 +1,126 @@
+{
+  "timestamp": "2026-12-05T19:43:30.815806+00:00",
+  "scope": "Stable numerical evaluation of the sole finite elastic law using eigenvalues of H+H^T+H^T H. No alternative constitutive model or small-strain substitution.",
+  "candidate_library_sha256": "c23032c94e99bd4a5e6e97035f155068b681ff973b3c889793ac2fc3254c1870",
+  "source_difference_from_BA_cohort": [
+    "src/materials/ADReferenceDamageEnergy.C"
+  ],
+  "old_root_and_KGD_library_sha256": "207202fcdf5585252d9ceb2256eec2545a47d1768ea69fd419ce086a98e06903",
+  "old_fine_library_sha256": "ba4524ccaa019a63e8605dd67be225d6ac912ab6fbea426bcb403d9bfbb27112",
+  "existing_mapped_libraries_unchanged": true,
+  "high_precision_reference": "ninety-digit Decimal analytic intact zero-pressure neo-Hookean Piola stress and energy; H prescribed directly through Q2 displacement fields",
+  "material_cases": 15,
+  "gradient_range": [
+    1e-18,
+    0.0001
+  ],
+  "maximum_relative_stress_error": 6.665870659118666e-13,
+  "maximum_relative_energy_error": 7.408063356751484e-14,
+  "old_negative_control_maximum_stress_relative_error": 8.890058181486842e-05,
+  "old_negative_control_gradient": 1e-12,
+  "finite_replay_cases": 10,
+  "volume_jacobian_relative_Frobenius": [
+    6.37636e-08,
+    6.37401e-08
+  ],
+  "bootstrap_exclusions": "r1 lacked framework-data symlink; logs preserved; small-gradient r2 artifact name truncated by with_suffix, no comparison adopted",
+  "coupled_candidate_replays": "still running; no propagation, rank-equivalence or solver-floor removal claim",
+  "item9": "outstanding",
+  "objects": [
+    {
+      "path": "moose_app/src/materials/ADReferenceDamageEnergy.C",
+      "sha256": "a948b3a432ead67f7fdc7ff079f2ab53e8ae0c7d0a1d245ec2962a44baa5b5e8",
+      "archive": ".archive/shifted-elastic-spectrum-material-controls-20261205-r1/objects/a948b3a432ead67f7fdc7ff079f2ab53e8ae0c7d0a1d245ec2962a44baa5b5e8"
+    },
+    {
+      "path": ".archive/20261205-before-shifted-elastic-spectrum/ADReferenceDamageEnergy.C",
+      "sha256": "48fc7e8fd8f226827c100aba12267dcc51815b4f555505c97277e1217bf5f591",
+      "archive": ".archive/shifted-elastic-spectrum-material-controls-20261205-r1/objects/48fc7e8fd8f226827c100aba12267dcc51815b4f555505c97277e1217bf5f591"
+    },
+    {
+      "path": ".agent-runtime/shifted-elastic-spectrum-cohort-r1/moose_app/src/materials/ADReferenceDamageEnergy.C",
+      "sha256": "a948b3a432ead67f7fdc7ff079f2ab53e8ae0c7d0a1d245ec2962a44baa5b5e8",
+      "archive": ".archive/shifted-elastic-spectrum-material-controls-20261205-r1/objects/a948b3a432ead67f7fdc7ff079f2ab53e8ae0c7d0a1d245ec2962a44baa5b5e8"
+    },
+    {
+      "path": ".agent-runtime/shifted-elastic-spectrum-cohort-r1/moose_app/lib/libfour_phase_fracture-opt.so.0",
+      "sha256": "c23032c94e99bd4a5e6e97035f155068b681ff973b3c889793ac2fc3254c1870",
+      "archive": ".archive/shifted-elastic-spectrum-material-controls-20261205-r1/objects/c23032c94e99bd4a5e6e97035f155068b681ff973b3c889793ac2fc3254c1870"
+    },
+    {
+      "path": ".agent-runtime/shifted-elastic-spectrum-cohort-r1/moose_app/four_phase_fracture-opt",
+      "sha256": "d9d8f942ab783815dc51303a6bfed19f27508f4966e891a7750967b6aa9b8164",
+      "archive": ".archive/shifted-elastic-spectrum-material-controls-20261205-r1/objects/d9d8f942ab783815dc51303a6bfed19f27508f4966e891a7750967b6aa9b8164"
+    },
+    {
+      "path": "validation/reference_model/verify_small_gradient_material.py",
+      "sha256": "933e266d599bc84c41c23e47856f3497dac2c3af07a366cad002ccc8ce2c5926",
+      "archive": ".archive/shifted-elastic-spectrum-material-controls-20261205-r1/objects/933e266d599bc84c41c23e47856f3497dac2c3af07a366cad002ccc8ce2c5926"
+    },
+    {
+      "path": ".archive/20261205-before-small-gradient-artifact-name-fix/verify_small_gradient_material.py",
+      "sha256": "bd1b92b9e721ada8bdea22b3728ad7c4a1a4ba7a429b1c102634c207b1128478",
+      "archive": ".archive/shifted-elastic-spectrum-material-controls-20261205-r1/objects/bd1b92b9e721ada8bdea22b3728ad7c4a1a4ba7a429b1c102634c207b1128478"
+    },
+    {
+      "path": "validation/reference_model/verify_one_solid_material.py",
+      "sha256": "ba724e6ed89d73ce07c446748d196a1724fb0c3a59261afcf53e1e4f993035f1",
+      "archive": ".archive/shifted-elastic-spectrum-material-controls-20261205-r1/objects/ba724e6ed89d73ce07c446748d196a1724fb0c3a59261afcf53e1e4f993035f1"
+    },
+    {
+      "path": "validation/reference_model/verify_one_solid_jacobian.py",
+      "sha256": "dab14d96211c44f0c7777d1ab50d58e9eaa88832ecdda4c0141ee3b7a0ef5a02",
+      "archive": ".archive/shifted-elastic-spectrum-material-controls-20261205-r1/objects/dab14d96211c44f0c7777d1ab50d58e9eaa88832ecdda4c0141ee3b7a0ef5a02"
+    },
+    {
+      "path": "validation/reference_model/SHIFTED_SPECTRUM.md",
+      "sha256": "0a4b151b5e29869cae3208305efaaccee798d7f2f2af18e36e035e791bf04cf7",
+      "archive": ".archive/shifted-elastic-spectrum-material-controls-20261205-r1/objects/0a4b151b5e29869cae3208305efaaccee798d7f2f2af18e36e035e791bf04cf7"
+    },
+    {
+      "path": "moose_app/EQUATION_MAP.md",
+      "sha256": "e14363a05a34a4a9939c07442c130c073f33373b05c17a652fe932e926131b15",
+      "archive": ".archive/shifted-elastic-spectrum-material-controls-20261205-r1/objects/e14363a05a34a4a9939c07442c130c073f33373b05c17a652fe932e926131b15"
+    },
+    {
+      "path": "validation/evidence/reference-model/unshifted-small-gradient-negative-r1.json",
+      "sha256": "bc8b23faa480e4183b610aed403cadcbc810b9640a12f4a1ed8837a4f168fb04",
+      "archive": ".archive/shifted-elastic-spectrum-material-controls-20261205-r1/objects/bc8b23faa480e4183b610aed403cadcbc810b9640a12f4a1ed8837a4f168fb04"
+    },
+    {
+      "path": "validation/evidence/reference-model/shifted-small-gradient-material-r1.json",
+      "sha256": "69e19fdfd5dc94efc03a1cc694cfbcdf8a3381ae5b4b184b7b1bda857874b915",
+      "archive": ".archive/shifted-elastic-spectrum-material-controls-20261205-r1/objects/69e19fdfd5dc94efc03a1cc694cfbcdf8a3381ae5b4b184b7b1bda857874b915"
+    },
+    {
+      "path": "validation/evidence/reference-model/shifted-small-gradient-material-r2.json",
+      "sha256": "d5f51b0d2748f40e8d0eef5a6a94e8350aa946261b9974a961b453439f86e064",
+      "archive": ".archive/shifted-elastic-spectrum-material-controls-20261205-r1/objects/d5f51b0d2748f40e8d0eef5a6a94e8350aa946261b9974a961b453439f86e064"
+    },
+    {
+      "path": "validation/evidence/reference-model/shifted-small-gradient-material-r3.json",
+      "sha256": "d49828bd47db0ef310d3ee0d6815e2b710995dbf7d0c52595cdd7713b4f997ea",
+      "archive": ".archive/shifted-elastic-spectrum-material-controls-20261205-r1/objects/d49828bd47db0ef310d3ee0d6815e2b710995dbf7d0c52595cdd7713b4f997ea"
+    },
+    {
+      "path": "validation/evidence/reference-model/shifted-finite-material-replay-r1.json",
+      "sha256": "96a4eb5ed8d43a0bb1d34b2ed5d7dab0f988cb0f06573f712647c651177f2749",
+      "archive": ".archive/shifted-elastic-spectrum-material-controls-20261205-r1/objects/96a4eb5ed8d43a0bb1d34b2ed5d7dab0f988cb0f06573f712647c651177f2749"
+    },
+    {
+      "path": "validation/evidence/reference-model/shifted-finite-material-replay-r2.json",
+      "sha256": "934308f9a5909fadd4786a35ec53616c4cf107b8494f04eaa491a1259cba0e7b",
+      "archive": ".archive/shifted-elastic-spectrum-material-controls-20261205-r1/objects/934308f9a5909fadd4786a35ec53616c4cf107b8494f04eaa491a1259cba0e7b"
+    },
+    {
+      "path": "validation/evidence/reference-model/shifted-volume-jacobian-r1.json",
+      "sha256": "e02a4caaacbd318515722722905fdad5f7a739a14b65d57950e7b0cc07556c0a",
+      "archive": ".archive/shifted-elastic-spectrum-material-controls-20261205-r1/objects/e02a4caaacbd318515722722905fdad5f7a739a14b65d57950e7b0cc07556c0a"
+    },
+    {
+      "path": "validation/evidence/reference-model/shifted-volume-jacobian-r2.json",
+      "sha256": "0c1ab5c6532c5fa4a60f4adb2dec0440cf40e910cab17c6abab03c351c5b2f03",
+      "archive": ".archive/shifted-elastic-spectrum-material-controls-20261205-r1/objects/0c1ab5c6532c5fa4a60f4adb2dec0440cf40e910cab17c6abab03c351c5b2f03"
+    }
+  ]
+}

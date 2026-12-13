@@ -1,0 +1,100 @@
+{
+  "case": "pressure-work-low-permeability-capillary-gas-water-n24-r1",
+  "started_unix": 1796703753.5619667,
+  "stage": "stopped_for_inspection",
+  "stages": [
+    {
+      "label": "transfer",
+      "command": [
+        "/home/jfoster/miniconda3/envs/moose/bin/python3",
+        "validation/reference_model/verify_prepared_intrinsic_transfer.py",
+        "pressure-work-low-permeability-capillary-gas-water-n24-r1",
+        "--require-exact-boundary",
+        "--require-exact-seed",
+        "--name",
+        "pressure-work-low-permeability-capillary-gas-water-n24-r1-transfer-r1"
+      ],
+      "exit_code": 0,
+      "receipt": "validation/evidence/reference-model/pressure-work-low-permeability-capillary-gas-water-n24-r1-transfer-r1.json"
+    },
+    {
+      "label": "domain",
+      "command": [
+        "/home/jfoster/miniconda3/envs/moose/bin/python3",
+        "validation/reference_model/audit_qualified_compliant_domain.py",
+        "pressure-work-low-permeability-capillary-gas-water-n24-r1",
+        "--name",
+        "pressure-work-low-permeability-capillary-gas-water-n24-r1-domain-r1"
+      ],
+      "exit_code": 0,
+      "receipt": "validation/evidence/reference-model/pressure-work-low-permeability-capillary-gas-water-n24-r1-domain-r1.json"
+    },
+    {
+      "label": "mass",
+      "command": [
+        "/home/jfoster/miniconda3/envs/moose/bin/python3",
+        "validation/reference_model/audit_both_phase_compliant_mass.py",
+        "pressure-work-low-permeability-capillary-gas-water-n24-r1",
+        "--name",
+        "pressure-work-low-permeability-capillary-gas-water-n24-r1-mass-r1"
+      ],
+      "exit_code": 0,
+      "receipt": "validation/evidence/reference-model/pressure-work-low-permeability-capillary-gas-water-n24-r1-mass-r1.json"
+    },
+    {
+      "label": "mechanical",
+      "command": [
+        "/home/jfoster/miniconda3/envs/moose/bin/python3",
+        "validation/reference_model/audit_scalar_root_batched_mechanical.py",
+        "pressure-work-low-permeability-capillary-gas-water-n24-r1",
+        "--name",
+        "pressure-work-low-permeability-capillary-gas-water-n24-r1-mechanical-r1"
+      ],
+      "exit_code": 1,
+      "receipt": "validation/evidence/reference-model/pressure-work-low-permeability-capillary-gas-water-n24-r1-mechanical-r1.json"
+    },
+    {
+      "label": "damage-ledger",
+      "command": [
+        "/home/jfoster/miniconda3/envs/moose/bin/python3",
+        "validation/reference_model/measure_damage_bound_work_r2.py",
+        "pressure-work-low-permeability-capillary-gas-water-n24-r1",
+        "--mechanical",
+        "pressure-work-low-permeability-capillary-gas-water-n24-r1-mechanical-r1",
+        "--states",
+        "1",
+        "2",
+        "3",
+        "4",
+        "--name",
+        "pressure-work-low-permeability-capillary-gas-water-n24-r1-damage-ledger-r1"
+      ],
+      "exit_code": 0,
+      "receipt": "validation/evidence/reference-model/pressure-work-low-permeability-capillary-gas-water-n24-r1-damage-ledger-r1.json"
+    },
+    {
+      "label": "constrained-work",
+      "command": [
+        "/home/jfoster/miniconda3/envs/moose/bin/python3",
+        "validation/reference_model/audit_intrinsic_pressure_gradient_mechanical.py",
+        "pressure-work-low-permeability-capillary-gas-water-n24-r1",
+        "--raw-mechanical",
+        "pressure-work-low-permeability-capillary-gas-water-n24-r1-mechanical-r1",
+        "--nodal-ledger",
+        "pressure-work-low-permeability-capillary-gas-water-n24-r1-damage-ledger-r1",
+        "--domain-gate",
+        "pressure-work-low-permeability-capillary-gas-water-n24-r1-domain-r1",
+        "--pressure-reader-qualification",
+        "intrinsic-pressure-compiled-work-pairing-r1",
+        "--name",
+        "pressure-work-low-permeability-capillary-gas-water-n24-r1-constrained-work-r1"
+      ],
+      "exit_code": 1,
+      "receipt": "validation/evidence/reference-model/pressure-work-low-permeability-capillary-gas-water-n24-r1-constrained-work-r1.json"
+    }
+  ],
+  "observed_unix": 1796703803.6562412,
+  "passed": false,
+  "error": "AssertionError()",
+  "traceback": "Traceback (most recent call last):\n  File \"/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/audit-pressure-work-low-permeability-capillary-gas-water-n24-r1.py\", line 56, in <module>\n    constrained, _ = execute('constrained-work', 'audit_intrinsic_pressure_gradient_mechanical.py',\n                     ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n        [case, '--raw-mechanical', raw, '--nodal-ledger', ledger, '--domain-gate', domain, '--pressure-reader-qualification', 'intrinsic-pressure-compiled-work-pairing-r1'])\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/audit-pressure-work-low-permeability-capillary-gas-water-n24-r1.py\", line 43, in execute\n    assert result.returncode == 0 and record[gate]\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+}

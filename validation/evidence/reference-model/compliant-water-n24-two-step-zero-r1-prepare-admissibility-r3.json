@@ -1,0 +1,65 @@
+{
+  "case": "compliant-water-n24-two-step-zero-r1-prepare",
+  "passed": true,
+  "history": [
+    {
+      "time": 0.0,
+      "minimum_J": 1.0,
+      "minimum_pore_by_entity": {
+        "volume": 0.19999999999999996,
+        "facet": 0.19999999999999996,
+        "corner": 0.19999999999999996
+      },
+      "minimum_density_ratio": 1.0,
+      "raw_saturation_bounds": [
+        0.0,
+        0.0
+      ],
+      "raw_damage_bounds": [
+        2.1942684993054743e-16,
+        1.0
+      ],
+      "passed": true
+    },
+    {
+      "time": 1.0,
+      "minimum_J": 0.9999987822612634,
+      "minimum_pore_by_entity": {
+        "volume": 0.1999992332587046,
+        "facet": 0.19999917575068304,
+        "corner": 0.1999991464351938
+      },
+      "minimum_density_ratio": 1.0,
+      "raw_saturation_bounds": [
+        0.0,
+        0.0
+      ],
+      "raw_damage_bounds": [
+        0.0,
+        1.0
+      ],
+      "passed": true
+    }
+  ],
+  "every_saved_state": true,
+  "phase_field_storage": {
+    "pw": "nodal_CG1",
+    "sg": "nodal_CG1"
+  },
+  "polynomial_positivity_certificate": false,
+  "compliance_audit_scope": "Bind existing independent field audits to the explicit item10 mineral law.\n\nOnly reader functions in this process are replaced. Source files and old\nreceipts remain unchanged. All existing mass/work/admissibility gates remain.\n",
+  "beta_s": 0.0,
+  "grain_compliance_choice": "zero",
+  "compliance_field_reader_control": "validation/evidence/reference-model/finite-grain-compliance-field-reference-r1.json",
+  "opening_resolution_item9": "outstanding",
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/audit_compliant_fracture.py": "0c8d1531abfd2fe05a43031a2e7b1a7f21872d3e2cd57f2b06bba9d4992116e1",
+    "validation/evidence/reference-model/compliant-water-n24-two-step-zero-r1-prepare.json": "d89b4d2cf5b9752802d2a140605d430b584dfc1c9399e42703c8f78d5da87b02",
+    "validation/evidence/reference-model/finite-grain-compliance-field-reference-r1.json": "457c9acaa25a0a101643aa9d7b0ba248b092d1b4261945ee0cb1d6f7d73701f6",
+    ".agent-runtime/reference-model/compliant-water-n24-two-step-zero-r1/grain-compliance-manifest.json": "3701860c1ebf2615d7cf810b0b340886dc90419289b9b07adcf19a1b1a3d8cde",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/damaged_grain_reference.py": "801f602854ce7e51656d179aa31e6a507041de67dc73c48d70b2eef8123512f5",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/damaged_grain_field_reference.py": "aa25527946fc578eea6ad57527803521a32dfd19c3229f3e9dc69aebd104e95f",
+    "build/reference-model/compliant-water-n24-two-step-zero-r1-prepare.e": "f3db8da6954d004172a7afeff009b2aab4207fc5268fca0ffd1e00b347baff2c",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/diagnose_compliant_admissibility.py": "49f2e48dd657491600e18348bf7a050d43af42122cd8231dcf409f9591500f9b"
+  }
+}

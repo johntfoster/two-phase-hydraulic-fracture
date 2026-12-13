@@ -1,0 +1,65 @@
+{
+  "scope": "Verification fixture and postprocessing update; no constitutive or C++ operator change. Parent centered EG/entropy viscosity and Q2 displacement retained.",
+  "updated_at": "2026-12-04T06:04:37.265267+00:00",
+  "evidence": [
+    {
+      "path": "validation/evidence/reference-model/injection-time-protocol.json",
+      "sha256": "89d40b74eff7df3d8a33c24ba4eae3971421a033d05f0b27f4cb673ac379cf87"
+    },
+    {
+      "path": "validation/evidence/reference-model/arithmetic-time-start-water-n8-smoke-mass.json",
+      "sha256": "82ae91529b3a21b334b7bd0122b9fabe21100b0d02586d5c48ccb5ef4d28d081"
+    },
+    {
+      "path": "validation/evidence/reference-model/arithmetic-time-start-gas-water-n8-smoke-mass.json",
+      "sha256": "67a0ee4c56b0ab3b96c40f617e53449ad8b530773c4632a20c7da143f0eaad9a"
+    },
+    {
+      "path": "validation/evidence/reference-model/source-observables-verification.json",
+      "sha256": "1df6e47a3e6ee9cfc78dc74cc2a5df9f1d0ee16856fa269d6e1e3bde4c297642"
+    },
+    {
+      "path": "validation/evidence/reference-model/gas-injection-coarse-source-comparison.json",
+      "sha256": "3b88447a74d6939cc9524c97f9d676cdd43e4e236f29ec3d653452b5ac2edfe1"
+    },
+    {
+      "path": "validation/evidence/reference-model/figure-05-additional-length-comparison-labeled.json",
+      "sha256": "a00c5a7629a3592a24cb5bcaf90982bf941d13f37754f3185940f45f9e713d33"
+    },
+    {
+      "path": "validation/evidence/reference-model/current-benchmark-comparison-bundle.json",
+      "sha256": "855847d2a0f7b760f0a309329390d1c0970623729517baef49db441c3a38c4f7"
+    }
+  ],
+  "frozen_cohort_manifest": {
+    "path": ".agent-runtime/source-time-refinement-cohort/manifest.json",
+    "sha256": "b608b318ef62a86aa640149e9ff7ec3a24fd024ea3eb2d41a61fd9abae352a59"
+  },
+  "current_sources": [
+    {
+      "path": "validation/reference_model/fracture_injection.py",
+      "sha256": "7e7c47d8e9bfac76dcdc61a154f6226ecf47130fa081b3c6e7b8273117c65480"
+    },
+    {
+      "path": "validation/reference_model/run_point_trace_fracture.py",
+      "sha256": "c7e1bb411e295f552b3675441f6ee3855bb8f66b6547e598fdc315b41ef9b483"
+    },
+    {
+      "path": "validation/reference_model/fracture_observables.py",
+      "sha256": "595bda2ecf799bc03b2cf623a63d0a41bb037e7546e34952121928c7362b838b"
+    },
+    {
+      "path": "validation/reference_model/compare_gas_injection.py",
+      "sha256": "ac2c5d4f214b375ef0dfaf97253a8ff510762f126cfea80bdf59168a1bc45349"
+    },
+    {
+      "path": "validation/reference_model/verify_injection_time_protocol.py",
+      "sha256": "14444d2a560072eb5a8a03cd3ec79c994ca1321ccc9aadb3336ca4daf2753639"
+    }
+  ],
+  "limitations": [
+    "Coarse gas comparisons match reference injected volume; actual EOS volumes differ",
+    "Fine mesh and fixed-switch time studies still live",
+    "Full Wilson\u2013Landis figures and final acceptance remain incomplete"
+  ]
+}

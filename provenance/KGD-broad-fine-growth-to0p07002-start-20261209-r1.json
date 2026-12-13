@@ -1,0 +1,57 @@
+{
+  "recorded_utc": "2026-12-10T00:52:12.971064+00:00",
+  "scope": "Continue the fully qualified broad fine trajectory by one bounded propagation interval; no model or library replacement.",
+  "handle": {
+    "pid": 3485422,
+    "birth_ticks": 31618097,
+    "script": ".agent-runtime/queue-KGD-fine-profile-growth-t0p07002-r1.py",
+    "script_sha256": "8815bb27b6371f9f63618f4da813c7e979de8296fc677496f26d8711fa1f9a22",
+    "command": [
+      "/home/jfoster/miniconda3/envs/moose/bin/python3",
+      "-u",
+      ".agent-runtime/queue-KGD-fine-profile-growth-t0p07002-r1.py"
+    ],
+    "started_unix": 1796863896.2799058
+  },
+  "actual_workers": [
+    {
+      "pid": 3485551,
+      "birth_ticks": 31618840,
+      "state": "R",
+      "affinity": [
+        2
+      ],
+      "libraries": {
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/damaged-grain-compliance-cohort-r1/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "f79f04a964e664433c6c673316f7dcf7b783399ac11807743939f6bba34284a5"
+      }
+    },
+    {
+      "pid": 3485552,
+      "birth_ticks": 31618840,
+      "state": "R",
+      "affinity": [
+        3
+      ],
+      "libraries": {
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/damaged-grain-compliance-cohort-r1/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "f79f04a964e664433c6c673316f7dcf7b783399ac11807743939f6bba34284a5"
+      }
+    }
+  ],
+  "normalized_interval": [
+    0.05002,
+    0.07002
+  ],
+  "expected_new_advances": 1,
+  "resource_budget_seconds": 14400,
+  "stop_on_first_nonlinear_failure": true,
+  "nonlinear_iteration_budget": 80,
+  "nonlinear_tolerances_unchanged": true,
+  "temporal_accuracy_verified": false,
+  "bindings": {
+    ".agent-runtime/detached-launches/KGD-fine-profile-growth-t0p07002-r1-launch.json": "9a547d87d7bf76b52bd1ead0452715b12c49ecbc873d650903f3500f62c91167",
+    ".agent-runtime/queue-KGD-fine-profile-growth-t0p07002-r1.py": "8815bb27b6371f9f63618f4da813c7e979de8296fc677496f26d8711fa1f9a22",
+    "validation/evidence/reference-model/KGD-fine-profile-growth-t0p07002-plan-r1.json": "dc41c748749b7923a2277d429c1d275e920092f5f1c39b054e1f6c453171a6b9",
+    "validation/evidence/reference-model/KGD-fine-profile-growth-t0p07002-input-qualification-r1.json": "838c34f2646ee2b9e8516a3091b7cb90dffc4523ad22aad153bd317e275ba5af",
+    "provenance/KGD-fine-original-endpoint-qualified-20261209-r1.json": "062705259f4e288a1b70e872e6b3346b0e06e4304545cfe9822727e32ae891fd"
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "scope": "Check initial crack bounds and KKT residuals from the scalar finite potential.",
+  "case": "circular-crack-preparation-a5-h0p5-R30-m4-eta0p5-r1",
+  "passed": true,
+  "maximum_scaled_KKT_violation": 1.9168355596364817e-13,
+  "reference_fracture_energy_scale": 2.34375e-07,
+  "omission_controls": {
+    "without_gradient": 0.09807248844594703,
+    "without_local": 0.09807248844592252
+  },
+  "damage_bounds": [
+    2.772596678982227e-07,
+    1.0
+  ],
+  "initial_guess_to_prepared_minimum_change": -0.273044281640221,
+  "interior_nodes": 808,
+  "lower_nodes": 0,
+  "upper_nodes": 0,
+  "starter_nodes": 11,
+  "derivative_step": 0.0001,
+  "scaled_KKT_gate": 0.0001,
+  "interpretation": "Zero-pressure initial-state minimization with0/1 bounds. The exponential solver guess may decrease during preparation. Irreversible loading history begins after this state.",
+  "limitations": [
+    "Sampled constitutive derivatives and discrete nodal KKT check, not a global-minimum proof.",
+    "This verifies initial data, not a propagation pressure or source-figure match."
+  ],
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/scaled-pressure-cohort-r1/validation/reference_model/wilson_landis/verify_prepared_crack_phase.py": "369479cb0dafd97bdfdbcf4e7e64d6d459fa3032e86ef1eb50b7663e0eee1678",
+    "validation/evidence/reference-model/circular-crack-preparation-a5-h0p5-R30-m4-eta0p5-r1.json": "d088302042fc5df0d12bf319b1f5445d0472106b79e7ad8dfd3bc8124d51a7ac",
+    ".agent-runtime/reference-model/wilson-landis/circular-crack-preparation-a5-h0p5-R30-m4-eta0p5-phase-r1/disk.msh": "1791624a1d9855cfc75b9e1a3aabda737caeb1f392ff7bcb6a7fcfae61960c16",
+    "build/reference-model/wilson-landis/circular-crack-preparation-a5-h0p5-R30-m4-eta0p5-r1.e": "8d7c89a1ee933b3b9104f0626a5f72fafbb4e6408bd911cdcb3aa872b1db6887",
+    ".agent-runtime/reference-model/wilson-landis/circular-crack-preparation-a5-h0p5-R30-m4-eta0p5-phase-r1/nodal-phase-residual.npz": "b9330425a1ceff72cb0c43dbe041ae31bf093819bf39160517d5061ad8a5a1b5",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/scaled-pressure-cohort-r1/validation/reference_model/model.py": "800a8ab8b723017ef1f7bc79df5a0ec383c7756217aa466d593c714122ff2bc5",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/scaled-pressure-cohort-r1/validation/reference_model/wilson_landis/circular_fixed_crack.py": "50f914f03829ce37f9add3304b0901d2afaf8455fa9eec90576760f656e25451",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/scaled-pressure-cohort-r1/validation/reference_model/wilson_landis/rectangular_circular_mesh.py": "533969016d687b60853dd6392728442f5eb85b0dc7e5f1580e115f7982f506b0",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/scaled-pressure-cohort-r1/validation/reference_model/wilson_landis/circular_mesh.py": "b93ee25666c89977c9bf878dc921084b26c6c168be343f2b7f016c90ccda209f",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/scaled-pressure-cohort-r1/validation/reference_model/wilson_landis/pressure_case_data.py": "65e6eeb1d846ab14dc41c7e0b8130dc8d5fb1a1b6c29d30cc6aa19602c408563"
+  }
+}

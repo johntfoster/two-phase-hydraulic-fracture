@@ -1,0 +1,74 @@
+{
+  "scope": "Sample every saved circular preparation state without fluid-field proxies.\n\nThe auxiliary pressure is required to be exactly zero. Reconstruct Q2 solid\nmotion and Q1 damage on the actual reference map at volume, face and corner\npoints. This is sampled admissibility, not a global positivity certificate.\n",
+  "case": "current-circular-mechanical-preparation-a10-h0p5-R60-r1",
+  "passed": true,
+  "records": [
+    {
+      "time": 0.0,
+      "minimum_pore_fraction": {
+        "volume": 0.0010000000000000009,
+        "face": 0.0010000000000000009,
+        "corner": 0.0010000000000000009
+      },
+      "minimum_J": 1.0,
+      "raw_damage_range": [
+        9.357622968840175e-14,
+        1.0
+      ],
+      "worst": {
+        "element": 376,
+        "kind": "volume",
+        "local_coordinates": [
+          -0.7745966692414834,
+          -0.7745966692414834
+        ],
+        "pore_fraction": 0.0010000000000000009,
+        "J": 1.0,
+        "damage": 0.009326638906031071
+      },
+      "passed": true
+    },
+    {
+      "time": 1.0,
+      "minimum_pore_fraction": {
+        "volume": 0.0009999999879616568,
+        "face": 0.0009999998266187488,
+        "corner": 0.000999999826618416
+      },
+      "minimum_J": 0.9999999998016567,
+      "raw_damage_range": [
+        9.357622968840175e-14,
+        1.0
+      ],
+      "worst": {
+        "element": 0,
+        "kind": "corner",
+        "local_coordinates": [
+          -1.0,
+          1.0
+        ],
+        "pore_fraction": 0.000999999826618416,
+        "J": 0.9999999998016567,
+        "damage": 0.7781509812136693
+      },
+      "passed": true
+    }
+  ],
+  "all_saved_states_sampled": true,
+  "points_per_element_per_state": 25,
+  "raw_fields_used_without_clipping": true,
+  "pressure_exactly_zero": true,
+  "global_polynomial_positivity_certificate": false,
+  "coupled_flow_or_propagation_verified": false,
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/verify_circular_preparation_admissibility.py": "0bee3845137c200d8f8a0fc7df4ed8d191c7abd3b8ae9e288d8cb10273fc4dd0",
+    "validation/evidence/reference-model/current-circular-mechanical-preparation-a10-h0p5-R60-r1.json": "18a80b3a369a7bfa0d6afac7763733551b457dfaa6b6f80544e08876ed3ef4e2",
+    "build/reference-model/wilson-landis/current-circular-mechanical-preparation-a10-h0p5-R60-r1.e": "59a247d64beb665b6dbc4f005a67be1a17cbb28816cbfd7a842f4849975f8641",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/model.py": "800a8ab8b723017ef1f7bc79df5a0ec383c7756217aa466d593c714122ff2bc5",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/circular_kgd_fields.py": "119d62f335eec0be4f7ab3dd709559cb5eb7ee26a0bdd961b80c51c824cad520",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/batched_pressure_potential.py": "2baa47fcebd1e163fb37d81a18c929f89560c941bcdca8813921f5b8729d6cde",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/verify_circular_mechanical_preparation_domain.py": "a5e917ff5b8e7256b6b24dc15b602776a1d96a8388e694334dc161cd43e25e24",
+    ".agent-runtime/reference-model/current-circular-mechanical-preparation-a10-h0p5-R60-r1/solid.i": "6d304456b964d438f6acfa33fee0e8ed0fc6d2483fb34d22b9bc99684ae0046b"
+  },
+  "mechanical_preparation_EOS_metadata": "Both zero fluid moduli verified in captured material input; no sampler change."
+}

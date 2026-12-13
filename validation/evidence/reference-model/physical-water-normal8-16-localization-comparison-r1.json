@@ -1,0 +1,83 @@
+{
+  "scope": "Compare static localization using the same qualified reader on both meshes.\n\nWhole-cell inclusion brackets use the recorded nonnegative cell integrals;\nthey are bookkeeping bounds, not rigorous quadrature error certificates.\nThey describe excess strain, not phase flow or physical crack-wall locations.\n",
+  "records": [
+    {
+      "reference_station": 3.5,
+      "coarse": {
+        "opening_nm": 69.90193051033086,
+        "effective_current_elements": 12.408722160265047,
+        "strain_localization_width_nm": 440.4707606080389,
+        "positive_integral": 6.993827619652815e-05,
+        "negative_integral": -4.918329390449955e-09,
+        "cells_carrying_90_percent": 66,
+        "whole_cell_inclusion_bracket_positive_strain_fraction_inside_candidate": [
+          0.07363815947845118,
+          0.08628819837034053
+        ]
+      },
+      "fine": {
+        "opening_nm": 69.89656513329022,
+        "effective_current_elements": 24.8222612891558,
+        "strain_localization_width_nm": 440.5996398567768,
+        "positive_integral": 6.993290912481446e-05,
+        "negative_integral": -4.917798402136174e-09,
+        "cells_carrying_90_percent": 132,
+        "whole_cell_inclusion_bracket_positive_strain_fraction_inside_candidate": [
+          0.07361811604703175,
+          0.0799218071492005
+        ]
+      },
+      "relative_refinement_changes": {
+        "opening_nm": 7.676166962426837e-05,
+        "strain_localization_width_nm": 0.0002925087473511193,
+        "positive_integral": 7.674600958061823e-05,
+        "negative_integral": 0.00010797276959339161
+      }
+    },
+    {
+      "reference_station": 3.875,
+      "coarse": {
+        "opening_nm": 39.38011250095169,
+        "effective_current_elements": 7.20882381932992,
+        "strain_localization_width_nm": 412.40043018561875,
+        "positive_integral": 4.1595699052072465e-05,
+        "negative_integral": -2.3264456064293304e-06,
+        "cells_carrying_90_percent": 63,
+        "whole_cell_inclusion_bracket_positive_strain_fraction_inside_candidate": [
+          0.03883020048071265,
+          0.051898663489408636
+        ]
+      },
+      "fine": {
+        "opening_nm": 39.37760529432955,
+        "effective_current_elements": 14.41588969409814,
+        "strain_localization_width_nm": 412.4476575904607,
+        "positive_integral": 4.159298900983938e-05,
+        "negative_integral": -2.3262378015771374e-06,
+        "cells_carrying_90_percent": 125,
+        "whole_cell_inclusion_bracket_positive_strain_fraction_inside_candidate": [
+          0.04533700027513043,
+          0.05187931060285858
+        ]
+      },
+      "relative_refinement_changes": {
+        "opening_nm": 6.36708759560413e-05,
+        "strain_localization_width_nm": 0.00011450520804962523,
+        "positive_integral": 6.515622698916458e-05,
+        "negative_integral": 8.933087238636277e-05
+      }
+    }
+  ],
+  "bindings": {
+    "validation/evidence/reference-model/physical-water-normal8-static-opening-centered-gradient-r1.json": "0e394dff8f39f82a0450f11ad5d8af93a82946158d3e4148ceacc4ea042a3e89",
+    "validation/evidence/reference-model/physical-water-normal8-localization-centered-gradient-check-r1.json": "971de57ccc4a72cabc5cc045553b04073c23398dbaf55ffb49456c5b3cc2e759",
+    "validation/evidence/reference-model/physical-water-normal16-static-opening-centered-gradient-r1.json": "8f43220683b36a857990155cd7a81a4821116c8839a8266b0b1cc2335fa81996",
+    "validation/evidence/reference-model/physical-water-normal16-localization-centered-gradient-check-r1.json": "15deec2680d6c8f3fef0b7496728fbfdc3826da74e958e0f3748bf59baf9211f"
+  },
+  "driver_sha256": "d35414aef31ac16e502b31757945ef5908cf05b32d5a5669e1d0f13af0115c36",
+  "measurement_inputs_verified": true,
+  "physical_sides_accepted": false,
+  "phase_flow_verified": false,
+  "propagation_verified": false,
+  "physical_viscosity_range_established": false
+}

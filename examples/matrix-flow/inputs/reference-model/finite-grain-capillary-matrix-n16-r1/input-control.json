@@ -1,0 +1,35 @@
+{
+  "scope": "Closed rigid-core capillary diffusion with the active finite material.\n\nTrace: eq:ct-current-mass, eq:ct-capillary-chain, eq:ct-flow-brinkman.\nKeep the parent centered EG operators and their accepted-state EV objects.\n",
+  "parameters": {
+    "name": "finite-grain-capillary-matrix-n16-r1",
+    "stage": "closed_capillary_matrix_redistribution",
+    "cells": 16,
+    "end": 0.2,
+    "dt": 0.0125,
+    "capillary_curvature": 0.2,
+    "reference_porosity": 0.25,
+    "reference_diffusivity": null,
+    "grain_compliance_choice": "physical",
+    "beta_s": 0.04,
+    "K_s": 25.0,
+    "constant_relative_permeabilities": true,
+    "external_mass_supply": false,
+    "displacement_order": "SECOND",
+    "pressure_and_saturation": "CG1+P0 centered conservative EG with accepted-state entropy viscosity",
+    "app": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/damaged-grain-compliance-cohort-r1/moose_app/four_phase_fracture-opt",
+    "mpi_entrypoint_source": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/finite_grain_capillary_matrix.py",
+    "physical_case_manifest": ".agent-runtime/reference-model/finite-grain-capillary-matrix-n16-r1/input-control.json",
+    "finite_grain_closed_core": true,
+    "reference_type": "Independent conserved-volume finite-grain diffusion",
+    "preceding_finite_grain_entrypoint": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/capillary_matrix_redistribution.py"
+  },
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/capillary_matrix_redistribution.py": "74ce2b8cf3d1735eaa48c0db2c39668e6871913eb4e08299833ab633a1a29adb",
+    ".agent-runtime/reference-model/finite-grain-capillary-matrix-n16-r1/flow.i": "69a9a7b5023f91212fc8820111616938ec7cc798b3c530e8be8801d62ff60ef8",
+    "agent_workflows/capillary-matrix-redistribution.md": "d213b62e89a8198998d5b80831227ed009d553a335539b492e662cf589ae8eee",
+    "validation/reference_model/core_flood.py": "f0e45e6d0877baaa76a847b927573476b0a2de8de94861b0d2c7cc7c9f63d2db",
+    "validation/reference_model/verify_explicit_grain_core_flood.py": "87e825f1034e796c00b450c6d5143b92429ebea295ef4561b4b5fcba69e16a20",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/finite_grain_capillary_matrix.py": "457f83511dbe9943fc05486b23908e34a24ed4dc6a410bedef018fcbdfad45c3"
+  },
+  "input_change": "Only K_s and its physical compliance beta_s change from the nearly incompressible-grain core."
+}

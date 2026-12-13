@@ -1,0 +1,46 @@
+{
+  "passed": true,
+  "scope": "Check preparation transfer and source-free stationarity before fluid injection.",
+  "case": "vi-true-gas-water-n24-mpi2-r2",
+  "prepared_from": "vi-true-rebuild-gas-water-n24-direct-r1-prepare",
+  "source_free_first_step": 0.05,
+  "source_free_last_step": 0.05,
+  "source_free_states_checked": 2,
+  "exact_seed_required": true,
+  "maximum_fixed_seed_damage_error": 0.0,
+  "exact_seed_passed": true,
+  "exact_boundary_required": true,
+  "initial_and_first_step_boundary_displacement_maximum": 0.0,
+  "exact_boundary_passed": true,
+  "errors": {
+    "initial_ux": 1.4823076576950256e-21,
+    "source_free_ux": 0.0,
+    "initial_uy": 2.3763391188943096e-21,
+    "source_free_uy": 0.0,
+    "initial_d": 0.0,
+    "source_free_d": 0.0,
+    "source_free_pressure": 0.0,
+    "source_free_saturation": 0.0,
+    "source_free_fluid_velocity": 0.0
+  },
+  "gates": {
+    "initial_ux": 1e-10,
+    "source_free_ux": 1e-10,
+    "initial_uy": 1e-10,
+    "source_free_uy": 1e-10,
+    "initial_d": 1e-10,
+    "source_free_d": 1e-10,
+    "source_free_pressure": 1e-09,
+    "source_free_saturation": 1e-09,
+    "source_free_fluid_velocity": 1e-10
+  },
+  "raw_non_DOF_damage_output_is_not_the_test": true,
+  "physical_opening_or_propagation_agreement_established": false,
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/verify_prepared_intrinsic_transfer.py": "d127f1edfedc8113d1b8d2d6bb34408767cbb681408643ee5ef290439c296064",
+    "validation/evidence/reference-model/vi-true-gas-water-n24-mpi2-r2.json": "05132ced3fd1487cc7e07ba2eb74cbbe88f235bf02e5fb6d716c9a1256194f44",
+    "validation/evidence/reference-model/vi-true-rebuild-gas-water-n24-direct-r1-prepare.json": "f23effc8cd3aade3d90abc067684016a6d1bad4063addb255c6a789d293b1d33",
+    "build/reference-model/vi-true-gas-water-n24-mpi2-r2.e": "4c6dd9b63225829dd1f1a118880f0eb3da469b236e168d9f033e01a635c927a8",
+    "build/reference-model/vi-true-rebuild-gas-water-n24-direct-r1-prepare.e": "785e879148f869bafff8d1cd21e171c8192753f7fc4a10f4f4a8b2c1efbec9fe"
+  }
+}

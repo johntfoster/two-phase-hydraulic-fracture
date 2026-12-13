@@ -1,0 +1,106 @@
+{
+  "scope": "Continue a completed prescribed-pressure history from its latest native state.",
+  "parameters": {
+    "name": "circular-prepared-pressure-a10-h0p2-R30-m8-t1p5-r1",
+    "spacing": 0.2,
+    "radius": 30.0,
+    "half_length": 10.0,
+    "modes": 8,
+    "app": ".agent-runtime/loaded-exterior-cohort-r1/moose_app/four_phase_fracture-opt",
+    "pressure": 0.0002,
+    "loading": "zero-total-stress",
+    "dt": 0.01,
+    "end": 1.5,
+    "pressure_rate": 0.0004
+  },
+  "exit_code": 1,
+  "reference_coefficients": {
+    "G": 0.375,
+    "K": 0.625,
+    "B": 0.44999999999999996,
+    "fluid_fraction": 0.09999999999999998,
+    "solid_fractions": [
+      0.9,
+      0.0
+    ],
+    "intrinsic_G": [
+      0.41666666666666663,
+      0.0
+    ],
+    "intrinsic_K_dr": [
+      0.6944444444444444,
+      0.0
+    ],
+    "intrinsic_B": [
+      0.38888888888888884,
+      0.0
+    ],
+    "calibration_solid_fractions": [
+      0.9,
+      0.0
+    ],
+    "normalization": "G/K input per calibration reference mixture volume; phase intrinsic tangents G/phi_s0 and K/phi_s0; actual phase-volume weights."
+  },
+  "remote_total_stress": 0.0,
+  "prepared_case": "circular-crack-preparation-a10-h0p2-R30-m8-r1",
+  "restart_source": "circular-prepared-pressure-a10-h0p2-R30-m8-t1p05-r1",
+  "restart_time": 1.05,
+  "checkpoint_step": 5,
+  "checkpoint_sha256": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/build/reference-model/wilson-landis/circular-prepared-pressure-a10-h0p2-R30-m8-t1p05-r1_cp/0005-mesh.cpa.gz/1/header.gz": "b633a551ec3d2a039460d0897f2b9a39932bdc48f2e8133146de9a60db426e1d",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/build/reference-model/wilson-landis/circular-prepared-pressure-a10-h0p2-R30-m8-t1p05-r1_cp/0005-mesh.cpa.gz/1/split-1-0.gz": "5c2b4efc97c1bf98e617b6d351675d6a1bbbd2b04d4dbbb7722cbb0b641377c4",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/build/reference-model/wilson-landis/circular-prepared-pressure-a10-h0p2-R30-m8-t1p05-r1_cp/0005-mesh.cpa.gz/meta_data_mesh.rd/data": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/build/reference-model/wilson-landis/circular-prepared-pressure-a10-h0p2-R30-m8-t1p05-r1_cp/0005-mesh.cpa.gz/meta_data_mesh.rd/header": "c163a910625e340d8ef23bacac17fe23a6f11c7967e7367f7b1377576475114e",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/build/reference-model/wilson-landis/circular-prepared-pressure-a10-h0p2-R30-m8-t1p05-r1_cp/0005-restart-0.rd/data": "6674f69482f4025158e9b177acf8a6feee7381824d00f6c7e3fe4799a78eafa8",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/build/reference-model/wilson-landis/circular-prepared-pressure-a10-h0p2-R30-m8-t1p05-r1_cp/0005-restart-0.rd/header": "52ac3dcad6ff4db0204df5a6f9cdaa2970014740619bcf91ae5d9e960f267037"
+  },
+  "command": [
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/loaded-exterior-cohort-r1/moose_app/four_phase_fracture-opt",
+    "--n-threads=1",
+    "-i",
+    ".agent-runtime/reference-model/wilson-landis/circular-prepared-pressure-a10-h0p2-R30-m8-t1p5-r1/solid.i",
+    "Outputs/file_base=build/reference-model/wilson-landis/circular-prepared-pressure-a10-h0p2-R30-m8-t1p5-r1"
+  ],
+  "library_sha256": "b2bddf3b31902d868ddffbee0fd128187505707cca8469e7e2f35d7a88c26a38",
+  "observed_process": {
+    "pid": 913094,
+    "birth": "48653963",
+    "libraries": {
+      "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/loaded-exterior-cohort-r1/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "b2bddf3b31902d868ddffbee0fd128187505707cca8469e7e2f35d7a88c26a38"
+    }
+  },
+  "authority": [
+    "eq:ct-damage",
+    "eq:active-constituent-damage-force",
+    "eq:active-exterior-loaded-functional"
+  ],
+  "limitations": [
+    "Prescribed pressure and unchanged finite material; no fluid transport or source-figure match.",
+    "Native field/history and loaded phase/source-work audits are required."
+  ],
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/circular-phase-KKT-cohort-r2/validation/reference_model/wilson_landis/continue_prepared_crack_pressure.py": "45a14ef6ccd206ab4cc36945719e87707be5ecc6235de1b4e38a910957e2bfdb",
+    "validation/evidence/reference-model/circular-prepared-pressure-a10-h0p2-R30-m8-t1p05-r1.json": "3cbb8bdc70827ee0bcec533caf7fcac6d4dce12b039ccf6afb2612b8cb360e75",
+    ".agent-runtime/reference-model/wilson-landis/circular-prepared-pressure-a10-h0p2-R30-m8-t1p05-r1/solid.i": "207944f9e19134ac566d84f1ebe1d4a48dcabf50be8af8a66a963014909ded77",
+    ".agent-runtime/reference-model/wilson-landis/circular-prepared-pressure-a10-h0p2-R30-m8-t1p5-r1/solid.i": "8c1c6515638b2cd7294e25784da801fb75a9215f907bcb9d7c4697385287b5ad",
+    ".agent-runtime/reference-model/wilson-landis/circular-prepared-pressure-a10-h0p2-R30-m8-t1p5-r1/solid.log": "51f397ec78a29ad51b38cd69b12e6d41b45e507e86428ad4705bea1aa4563d86",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/build/reference-model/wilson-landis/circular-prepared-pressure-a10-h0p2-R30-m8-t1p05-r1_cp/0005-mesh.cpa.gz/1/header.gz": "b633a551ec3d2a039460d0897f2b9a39932bdc48f2e8133146de9a60db426e1d",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/build/reference-model/wilson-landis/circular-prepared-pressure-a10-h0p2-R30-m8-t1p05-r1_cp/0005-mesh.cpa.gz/1/split-1-0.gz": "5c2b4efc97c1bf98e617b6d351675d6a1bbbd2b04d4dbbb7722cbb0b641377c4",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/build/reference-model/wilson-landis/circular-prepared-pressure-a10-h0p2-R30-m8-t1p05-r1_cp/0005-mesh.cpa.gz/meta_data_mesh.rd/data": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/build/reference-model/wilson-landis/circular-prepared-pressure-a10-h0p2-R30-m8-t1p05-r1_cp/0005-mesh.cpa.gz/meta_data_mesh.rd/header": "c163a910625e340d8ef23bacac17fe23a6f11c7967e7367f7b1377576475114e",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/build/reference-model/wilson-landis/circular-prepared-pressure-a10-h0p2-R30-m8-t1p05-r1_cp/0005-restart-0.rd/data": "6674f69482f4025158e9b177acf8a6feee7381824d00f6c7e3fe4799a78eafa8",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/build/reference-model/wilson-landis/circular-prepared-pressure-a10-h0p2-R30-m8-t1p05-r1_cp/0005-restart-0.rd/header": "52ac3dcad6ff4db0204df5a6f9cdaa2970014740619bcf91ae5d9e960f267037",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/pressurize_prepared_crack.py": "a7494ba61710293c64006e943384dd4b18d6f95db80346f599b4333251ceeec6",
+    ".agent-runtime/reference-model/wilson-landis/circular-crack-preparation-a10-h0p2-R30-m8-r1/disk.msh": "940ddb2889ba194ce90daeb341f829bef132465e2549f502e6a95e47392f8d94",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/prepare_circular_crack.py": "1954f8d21d3453591f7076898fd5e8090a631c2000528e74cfba6d873e147fdf",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/circular_fixed_crack.py": "50f914f03829ce37f9add3304b0901d2afaf8455fa9eec90576760f656e25451",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/rectangular_circular_mesh.py": "533969016d687b60853dd6392728442f5eb85b0dc7e5f1580e115f7982f506b0",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/verify_loaded_finite_patch.py": "c34111699d1be0782973f8206bc1fca02170e5e0c2eef581536c75cde7b22838",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/verify_circular_finite_solid.py": "57804af612c44b64aa86fa8d6086cc7d93ee55a0a504a2543667ba475e43bb2a",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/exterior_phase_properties.py": "7c23bafc22b1493e845869da69cd4f9b32c08ae18aa9e6c0371c14cd8680be4c",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/model.py": "800a8ab8b723017ef1f7bc79df5a0ec383c7756217aa466d593c714122ff2bc5",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/input_file.py": "2a981b5a4d908f2407aaad0d946c6f1636154b8b693c18c7703875d210575fd9",
+    "build/reference-model/wilson-landis/circular-prepared-pressure-a10-h0p2-R30-m8-t1p5-r1.e": "5eb0bd72503b428770244283874da59b1d442c95143bc9ce5af17e889eeee47b",
+    "build/reference-model/wilson-landis/circular-prepared-pressure-a10-h0p2-R30-m8-t1p5-r1.csv": "f9aca39e182c7eb57f0e5744fdc41774b9843b685f0d63c5c44449c1cbce3cd2"
+  }
+}

@@ -1,0 +1,1489 @@
+{
+  "scope": "Fresh one-solid explicit-surface consolidation with the current material.\n\nUse the preserved finite-material generator only as an input template. Adapt\nits one-solid interface and require explicit zero damaged-grain compliance.\nThe intact pressure-only benchmark retains centered EG and Q2 displacement;\nit does not test saturation transport, shock stabilization or fracture growth.\n",
+  "case": "explicit-grain-WL-consolidation-n400-t160-r1",
+  "parameters": {
+    "G": 1.0,
+    "K": 1.452380952380952,
+    "Ku": 1.75,
+    "Ks": 2.64069264069264,
+    "storage": 0.6803999999999994,
+    "Kfluid": 0.18252871086853764,
+    "B": 0.45,
+    "porosity": 0.1,
+    "Cd": 2.7857142857142856,
+    "diffusivity": 1.3278584707156145,
+    "L": 200.0,
+    "pressure_load": 0.0001,
+    "initial_stretch": 0.9999675691047641,
+    "initial_pressure": 2.1451054541057517e-05,
+    "initial_displacement": 0.006486179047171525,
+    "cells": 400,
+    "steps": 160,
+    "beta_s": 0.0,
+    "material_interface": "one_solid_s_g_w",
+    "grain_compliance_choice": "explicit_zero",
+    "source_generator_sha256": "31af7bc4749cf2a0ec6ce8362f60bd046f7bfe99222d64d7ba7c60c4a31984e0",
+    "input_port_changes": "one-solid material interface and explicit beta_s only",
+    "name": "explicit-grain-WL-consolidation-n400-t160-r1",
+    "app": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/damaged-grain-compliance-cohort-r1/moose_app/four_phase_fracture-opt",
+    "mpi_entrypoint_source": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/consolidation_explicit_grain.py"
+  },
+  "records": [
+    {
+      "tau": 1.0000000000000072e-05,
+      "settlement": 0.9974757096569462,
+      "reference_settlement": 0.9972079220028411,
+      "pressure": 0.21451054811283998,
+      "reference_pressure": 0.21450021450021461,
+      "settlement_error": 0.0002677876541050672,
+      "pressure_error": 1.033361262536836e-05
+    },
+    {
+      "tau": 1.0750942544106742e-05,
+      "settlement": 0.9973308491352666,
+      "reference_settlement": 0.997104985010928,
+      "pressure": 0.21451054811283998,
+      "reference_pressure": 0.2145002145002144,
+      "settlement_error": 0.0002258641243385595,
+      "pressure_error": 1.0333612625590405e-05
+    },
+    {
+      "tau": 1.1558276558668754e-05,
+      "settlement": 0.9971921653247671,
+      "reference_settlement": 0.9969982529873879,
+      "pressure": 0.21451054811283998,
+      "reference_pressure": 0.21450021450021484,
+      "settlement_error": 0.00019391233737919844,
+      "pressure_error": 1.0333612625146316e-05
+    },
+    {
+      "tau": 1.2426236719115233e-05,
+      "settlement": 0.9970554848530282,
+      "reference_settlement": 0.9968875860188158,
+      "pressure": 0.21451054811283998,
+      "reference_pressure": 0.2145002145002144,
+      "settlement_error": 0.00016789883421242102,
+      "pressure_error": 1.0333612625590405e-05
+    },
+    {
+      "tau": 1.3359375700667705e-05,
+      "settlement": 0.9969189203456565,
+      "reference_settlement": 0.9967728390335462,
+      "pressure": 0.21451054811283998,
+      "reference_pressure": 0.21450021450021461,
+      "settlement_error": 0.00014608131211035769,
+      "pressure_error": 1.033361262536836e-05
+    },
+    {
+      "tau": 1.4362588058301997e-05,
+      "settlement": 0.9967813062736841,
+      "reference_settlement": 0.9966538616114813,
+      "pressure": 0.21451054811283998,
+      "reference_pressure": 0.21450021450021484,
+      "settlement_error": 0.0001274446622028247,
+      "pressure_error": 1.0333612625146316e-05
+    },
+    {
+      "tau": 1.5441135899948172e-05,
+      "settlement": 0.9966418249096999,
+      "reference_settlement": 0.9965304977869073,
+      "pressure": 0.21451054811283998,
+      "reference_pressure": 0.21450021450021495,
+      "settlement_error": 0.00011132712279260382,
+      "pressure_error": 1.0333612625035293e-05
+    },
+    {
+      "tau": 1.6600676487608986e-05,
+      "settlement": 0.9964998526155282,
+      "reference_settlement": 0.9964025858440406,
+      "pressure": 0.21451054811283998,
+      "reference_pressure": 0.2145002145002144,
+      "settlement_error": 9.726677148758078e-05,
+      "pressure_error": 1.0333612625590405e-05
+    },
+    {
+      "tau": 1.7847291911160026e-05,
+      "settlement": 0.9963548828836929,
+      "reference_settlement": 0.9962699581050386,
+      "pressure": 0.21451054811283998,
+      "reference_pressure": 0.2145002145002144,
+      "settlement_error": 8.492477865429393e-05,
+      "pressure_error": 1.0333612625590405e-05
+    },
+    {
+      "tau": 1.9187520990478116e-05,
+      "settlement": 0.9962064837547954,
+      "reference_settlement": 0.9961324407101921,
+      "pressure": 0.21451054811283,
+      "reference_pressure": 0.2145002145002144,
+      "settlement_error": 7.404304460323363e-05,
+      "pressure_error": 1.0333612615598398e-05
+    },
+    {
+      "tau": 2.0628393573248007e-05,
+      "settlement": 0.9960542724671966,
+      "reference_settlement": 0.9959898533900158,
+      "pressure": 0.21451054811283998,
+      "reference_pressure": 0.21450021450021484,
+      "settlement_error": 6.441907718079953e-05,
+      "pressure_error": 1.0333612625146316e-05
+    },
+    {
+      "tau": 2.217746740832147e-05,
+      "settlement": 0.9958978994483808,
+      "reference_settlement": 0.995842009228935,
+      "pressure": 0.21451054811283998,
+      "reference_pressure": 0.2145002145002144,
+      "settlement_error": 5.589021944585326e-05,
+      "pressure_error": 1.0333612625590405e-05
+    },
+    {
+      "tau": 2.3842867788067228e-05,
+      "settlement": 0.9957370376996398,
+      "reference_settlement": 0.9956887144202614,
+      "pressure": 0.21451054811283,
+      "reference_pressure": 0.21450021450021461,
+      "settlement_error": 4.8323279378426065e-05,
+      "pressure_error": 1.0333612615376353e-05
+    },
+    {
+      "tau": 2.5633330167625106e-05,
+      "settlement": 0.9955713754604542,
+      "reference_settlement": 0.9955297680121352,
+      "pressure": 0.21451054811283,
+      "reference_pressure": 0.21450021450021484,
+      "settlement_error": 4.160744831893659e-05,
+      "pressure_error": 1.0333612615154308e-05
+    },
+    {
+      "tau": 2.755824598462616e-05,
+      "settlement": 0.9954006109543987,
+      "reference_settlement": 0.9953649616440994,
+      "pressure": 0.21451054811283,
+      "reference_pressure": 0.21450021450021484,
+      "settlement_error": 3.564931029931273e-05,
+      "pressure_error": 1.0333612615154308e-05
+    },
+    {
+      "tau": 2.9627711919708633e-05,
+      "settlement": 0.9952244485037127,
+      "reference_settlement": 0.9951940792739636,
+      "pressure": 0.21451054811283,
+      "reference_pressure": 0.21450021450021484,
+      "settlement_error": 3.0369229749083182e-05,
+      "pressure_error": 1.0333612615154308e-05
+    },
+    {
+      "tau": 3.1852582856214335e-05,
+      "settlement": 0.9950425955712728,
+      "reference_settlement": 0.995016896894598,
+      "pressure": 0.21451054811283,
+      "reference_pressure": 0.21450021450021473,
+      "settlement_error": 2.56986766747902e-05,
+      "pressure_error": 1.033361261526533e-05
+    },
+    {
+      "tau": 3.424452881685693e-05,
+      "settlement": 0.9948547604461958,
+      "reference_settlement": 0.9948331822402849,
+      "pressure": 0.21451054811283,
+      "reference_pressure": 0.21450021450021495,
+      "settlement_error": 2.157820591086601e-05,
+      "pressure_error": 1.0333612615043286e-05
+    },
+    {
+      "tau": 3.681609617600479e-05,
+      "settlement": 0.9946606503861466,
+      "reference_settlement": 0.9946426944822463,
+      "pressure": 0.21451054811283,
+      "reference_pressure": 0.21450021450021495,
+      "settlement_error": 1.7955903900301884e-05,
+      "pressure_error": 1.0333612615043286e-05
+    },
+    {
+      "tau": 3.958077346865471e-05,
+      "settlement": 0.9944599700887603,
+      "reference_settlement": 0.9944451839129432,
+      "pressure": 0.21451054811283,
+      "reference_pressure": 0.21450021450021484,
+      "settlement_error": 1.4786175817071978e-05,
+      "pressure_error": 1.0333612615154308e-05
+    },
+    {
+      "tau": 4.2553062141282385e-05,
+      "settlement": 0.9942524204038571,
+      "reference_settlement": 0.9942403916187402,
+      "pressure": 0.21451054811283998,
+      "reference_pressure": 0.21450021450021484,
+      "settlement_error": 1.2028785116857676e-05,
+      "pressure_error": 1.0333612625146316e-05
+    },
+    {
+      "tau": 4.5748552615673677e-05,
+      "settlement": 0.9940376972237037,
+      "reference_settlement": 0.9940280491404972,
+      "pressure": 0.21451054811283,
+      "reference_pressure": 0.2145002145002144,
+      "settlement_error": 9.648083206470481e-06,
+      "pressure_error": 1.0333612615598398e-05
+    },
+    {
+      "tau": 4.918400606471679e-05,
+      "settlement": 0.9938154905059678,
+      "reference_settlement": 0.9938078781216518,
+      "pressure": 0.21451054811283,
+      "reference_pressure": 0.21450021450021484,
+      "settlement_error": 7.612384316013632e-06,
+      "pressure_error": 1.0333612615154308e-05
+    },
+    {
+      "tau": 5.287744232907835e-05,
+      "settlement": 0.9935854833959695,
+      "reference_settlement": 0.9935795899433254,
+      "pressure": 0.21451054811283,
+      "reference_pressure": 0.2145002145002144,
+      "settlement_error": 5.8934526441234425e-06,
+      "pressure_error": 1.0333612615598398e-05
+    },
+    {
+      "tau": 5.684823443592544e-05,
+      "settlement": 0.9933473514232725,
+      "reference_settlement": 0.9933428853459769,
+      "pressure": 0.21451054811283,
+      "reference_pressure": 0.21450021450021473,
+      "settlement_error": 4.4660772955396055e-06,
+      "pressure_error": 1.033361261526533e-05
+    },
+    {
+      "tau": 6.111721021545619e-05,
+      "settlement": 0.9931007617538062,
+      "reference_settlement": 0.9930974540371086,
+      "pressure": 0.21451054811283,
+      "reference_pressure": 0.21450021450021461,
+      "settlement_error": 3.3077166976536176e-06,
+      "pressure_error": 1.0333612615376353e-05
+    },
+    {
+      "tau": 6.570676154824868e-05,
+      "settlement": 0.9928453724829965,
+      "reference_settlement": 0.9928429742845066,
+      "pressure": 0.21451054811283,
+      "reference_pressure": 0.21450021450021473,
+      "settlement_error": 2.398198489905745e-06,
+      "pressure_error": 1.033361261526533e-05
+    },
+    {
+      "tau": 7.064096181645568e-05,
+      "settlement": 0.9925808319586196,
+      "reference_settlement": 0.9925791124944896,
+      "pressure": 0.21451054811283,
+      "reference_pressure": 0.21450021450021461,
+      "settlement_error": 1.7194641299678182e-06,
+      "pressure_error": 1.0333612615376353e-05
+    },
+    {
+      "tau": 7.594569217491738e-05,
+      "settlement": 0.9923067781243592,
+      "reference_settlement": 0.9923055227746034,
+      "pressure": 0.21451054811283,
+      "reference_pressure": 0.21450021450021484,
+      "settlement_error": 1.2553497558132065e-06,
+      "pressure_error": 1.0333612615154308e-05
+    },
+    {
+      "tau": 8.164877730449761e-05,
+      "settlement": 0.9920228378772411,
+      "reference_settlement": 0.9920218464801976,
+      "pressure": 0.21451054811283,
+      "reference_pressure": 0.21450021450021473,
+      "settlement_error": 9.913970434594077e-07,
+      "pressure_error": 1.033361261526533e-05
+    },
+    {
+      "tau": 8.778013135972776e-05,
+      "settlement": 0.9917286264328058,
+      "reference_settlement": 0.9917277117442821,
+      "pressure": 0.21451054811283,
+      "reference_pressure": 0.21450021450021428,
+      "settlement_error": 9.146885237010238e-07,
+      "pressure_error": 1.033361261570942e-05
+    },
+    {
+      "tau": 9.437191487625386e-05,
+      "settlement": 0.9914237466937638,
+      "reference_settlement": 0.991422732990054,
+      "pressure": 0.21451054811283,
+      "reference_pressure": 0.2145002145002144,
+      "settlement_error": 1.0137037097512902e-06,
+      "pressure_error": 1.0333612615598398e-05
+    },
+    {
+      "tau": 0.00010145870346119723,
+      "settlement": 0.9911077886176974,
+      "reference_settlement": 0.9911065104254488,
+      "pressure": 0.21451054811283,
+      "reference_pressure": 0.21450021450021473,
+      "settlement_error": 1.2781922485993746e-06,
+      "pressure_error": 1.033361261526533e-05
+    },
+    {
+      "tau": 0.00010907766915109185,
+      "settlement": 0.9907803285810466,
+      "reference_settlement": 0.9907786295190606,
+      "pressure": 0.21451054811283,
+      "reference_pressure": 0.21450021450021461,
+      "settlement_error": 1.6990619859935663e-06,
+      "pressure_error": 1.0333612615376353e-05
+    },
+    {
+      "tau": 0.00011726877538885514,
+      "settlement": 0.9904409287360941,
+      "reference_settlement": 0.9904386604567383,
+      "pressure": 0.21451054811283,
+      "reference_pressure": 0.21450021450021428,
+      "settlement_error": 2.2682793557882164e-06,
+      "pressure_error": 1.033361261570942e-05
+    },
+    {
+      "tau": 0.0001260749866423395,
+      "settlement": 0.9900891363587642,
+      "reference_settlement": 0.9900861575781493,
+      "pressure": 0.21451054811283,
+      "reference_pressure": 0.21450021450021461,
+      "settlement_error": 2.978780614837362e-06,
+      "pressure_error": 1.0333612615376353e-05
+    },
+    {
+      "tau": 0.00013554249376408178,
+      "settlement": 0.989724483185027,
+      "reference_settlement": 0.9897206587925695,
+      "pressure": 0.21451054811283,
+      "reference_pressure": 0.21450021450021428,
+      "settlement_error": 3.8243924574965504e-06,
+      "pressure_error": 1.033361261570942e-05
+    },
+    {
+      "tau": 0.00014572095627426033,
+      "settlement": 0.9893464847337532,
+      "reference_settlement": 0.9893416849731355,
+      "pressure": 0.21451054811283,
+      "reference_pressure": 0.21450021450021473,
+      "settlement_error": 4.799760617735238e-06,
+      "pressure_error": 1.033361261526533e-05
+    },
+    {
+      "tau": 0.00015666376283769495,
+      "settlement": 0.98895463961469,
+      "reference_settlement": 0.9889487393287643,
+      "pressure": 0.21451054811283,
+      "reference_pressure": 0.21450021450021484,
+      "settlement_error": 5.900285925730664e-06,
+      "pressure_error": 1.0333612615154308e-05
+    },
+    {
+      "tau": 0.0001684283113011648,
+      "settlement": 0.9885484288193095,
+      "reference_settlement": 0.9885413067529187,
+      "pressure": 0.21451054811283,
+      "reference_pressure": 0.2145002145002144,
+      "settlement_error": 7.122066390752302e-06,
+      "pressure_error": 1.0333612615598398e-05
+    },
+    {
+      "tau": 0.00018107630975997948,
+      "settlement": 0.9881273149935595,
+      "reference_settlement": 0.9881188531483596,
+      "pressure": 0.21451054811283,
+      "reference_pressure": 0.21450021450021461,
+      "settlement_error": 8.461845199980722e-06,
+      "pressure_error": 1.0333612615376353e-05
+    },
+    {
+      "tau": 0.00019467410023285098,
+      "settlement": 0.9876907416906012,
+      "reference_settlement": 0.9876808247270079,
+      "pressure": 0.21451054811283,
+      "reference_pressure": 0.2145002145002144,
+      "settlement_error": 9.916963593314954e-06,
+      "pressure_error": 1.0333612615598398e-05
+    },
+    {
+      "tau": 0.00020929300664290773,
+      "settlement": 0.9872381326024274,
+      "reference_settlement": 0.9872266472839917,
+      "pressure": 0.21451054811283,
+      "reference_pressure": 0.21450021450021461,
+      "settlement_error": 1.148531843575551e-05,
+      "pressure_error": 1.0333612615376353e-05
+    },
+    {
+      "tau": 0.00022500970893013373,
+      "settlement": 0.9867688907687412,
+      "reference_settlement": 0.9867557254449281,
+      "pressure": 0.21451054811283,
+      "reference_pressure": 0.21450021450021473,
+      "settlement_error": 1.316532381312463e-05,
+      "pressure_error": 1.033361261526533e-05
+    },
+    {
+      "tau": 0.00024190664525740871,
+      "settlement": 0.9862823977618916,
+      "reference_settlement": 0.986267441885458,
+      "pressure": 0.21451054811283,
+      "reference_pressure": 0.21450021450021461,
+      "settlement_error": 1.4955876433631055e-05,
+      "pressure_error": 1.0333612615376353e-05
+    },
+    {
+      "tau": 0.00026007244442000885,
+      "settlement": 0.9857780128464807,
+      "reference_settlement": 0.9857611565220042,
+      "pressure": 0.21451054811283,
+      "reference_pressure": 0.2145002145002144,
+      "settlement_error": 1.6856324476455242e-05,
+      "pressure_error": 1.0333612615598398e-05
+    },
+    {
+      "tau": 0.0002796023907265003,
+      "settlement": 0.9852550721121454,
+      "reference_settlement": 0.9852362056726948,
+      "pressure": 0.21451054811283,
+      "reference_pressure": 0.21450021450021473,
+      "settlement_error": 1.8866439450593298e-05,
+      "pressure_error": 1.033361261526533e-05
+    },
+    {
+      "tau": 0.00030059892378955506,
+      "settlement": 0.984712887578357,
+      "reference_settlement": 0.9846919011873536,
+      "pressure": 0.21451054811283,
+      "reference_pressure": 0.21450021450021461,
+      "settlement_error": 2.098639100334143e-05,
+      "pressure_error": 1.0333612615376353e-05
+    },
+    {
+      "tau": 0.0003231721758481966,
+      "settlement": 0.9841507462698234,
+      "reference_settlement": 0.9841275295454128,
+      "pressure": 0.21451054811283,
+      "reference_pressure": 0.21450021450021484,
+      "settlement_error": 2.3216724410524137e-05,
+      "pressure_error": 1.0333612615154308e-05
+    },
+    {
+      "tau": 0.0003474405494397972,
+      "settlement": 0.9835679092609778,
+      "reference_settlement": 0.9835423509205724,
+      "pressure": 0.21451054811283,
+      "reference_pressure": 0.2145002145002144,
+      "settlement_error": 2.5558340405407165e-05,
+      "pressure_error": 1.0333612615598398e-05
+    },
+    {
+      "tau": 0.00037353133845202435,
+      "settlement": 0.9829636106882349,
+      "reference_settlement": 0.9829355982109698,
+      "pressure": 0.21451054811283,
+      "reference_pressure": 0.21450021450021461,
+      "settlement_error": 2.8012477265138003e-05,
+      "pressure_error": 1.0333612615376353e-05
+    },
+    {
+      "tau": 0.00040158139581211537,
+      "settlement": 0.9823370567286503,
+      "reference_settlement": 0.9823064760335998,
+      "pressure": 0.21451054811283,
+      "reference_pressure": 0.21450021450021428,
+      "settlement_error": 3.0580695050574924e-05,
+      "pressure_error": 1.033361261570942e-05
+    },
+    {
+      "tau": 0.0004317378513158379,
+      "settlement": 0.9816874245433095,
+      "reference_settlement": 0.9816541596816578,
+      "pressure": 0.21451054811283,
+      "reference_pressure": 0.21450021450021461,
+      "settlement_error": 3.326486165167175e-05,
+      "pressure_error": 1.0333612615376353e-05
+    },
+    {
+      "tau": 0.0004641588833612806,
+      "settlement": 0.9810138611842242,
+      "reference_settlement": 0.9809777940434449,
+      "pressure": 0.21451054811283,
+      "reference_pressure": 0.21450021450021461,
+      "settlement_error": 3.606714077930562e-05,
+      "pressure_error": 1.0333612615376353e-05
+    },
+    {
+      "tau": 0.0004990145486354004,
+      "settlement": 0.9803154824627949,
+      "reference_settlement": 0.980276492481414,
+      "pressure": 0.21451054811283,
+      "reference_pressure": 0.2145002145002144,
+      "settlement_error": 3.8989981380854744e-05,
+      "pressure_error": 1.0333612615598398e-05
+    },
+    {
+      "tau": 0.0005364876741052651,
+      "settlement": 0.9795913717787157,
+      "reference_settlement": 0.9795493356698907,
+      "pressure": 0.21451054811283,
+      "reference_pressure": 0.2145002145002144,
+      "settlement_error": 4.203610882502762e-05,
+      "pressure_error": 1.0333612615598398e-05
+    },
+    {
+      "tau": 0.0005767748159927355,
+      "settlement": 0.978840578907329,
+      "reference_settlement": 0.978795370389942,
+      "pressure": 0.21451054811283,
+      "reference_pressure": 0.21450021450021428,
+      "settlement_error": 4.520851738698539e-05,
+      "pressure_error": 1.033361261570942e-05
+    },
+    {
+      "tau": 0.0006200872907625806,
+      "settlement": 0.978062118743877,
+      "reference_settlement": 0.9780136082798176,
+      "pressure": 0.21451054811283,
+      "reference_pressure": 0.2145002145002144,
+      "settlement_error": 4.8510464059403624e-05,
+      "pressure_error": 1.0333612615598398e-05
+    },
+    {
+      "tau": 0.0006666522835319534,
+      "settlement": 0.9772549700030282,
+      "reference_settlement": 0.9772030245393195,
+      "pressure": 0.21451054811283,
+      "reference_pressure": 0.21450021450021461,
+      "settlement_error": 5.194546370868025e-05,
+      "pressure_error": 1.0333612615376353e-05
+    },
+    {
+      "tau": 0.0007167140397149731,
+      "settlement": 0.9764180738717237,
+      "reference_settlement": 0.9763625565864088,
+      "pressure": 0.21451054811283,
+      "reference_pressure": 0.2145002145002144,
+      "settlement_error": 5.5517285314943265e-05,
+      "pressure_error": 1.0333612615598398e-05
+    },
+    {
+      "tau": 0.0007705351461530523,
+      "settlement": 0.975550332613567,
+      "reference_settlement": 0.9754911026642807,
+      "pressure": 0.21451054811283,
+      "reference_pressure": 0.2145002145002144,
+      "settlement_error": 5.92299492863102e-05,
+      "pressure_error": 1.0333612615598398e-05
+    },
+    {
+      "tau": 0.0008283979084506592,
+      "settlement": 0.9746506081229883,
+      "reference_settlement": 0.97458752039709,
+      "pressure": 0.21451054811283,
+      "reference_pressure": 0.21450021450021461,
+      "settlement_error": 6.308772589835865e-05,
+      "pressure_error": 1.0333612615376353e-05
+    },
+    {
+      "tau": 0.0008906058317411741,
+      "settlement": 0.973717720426975,
+      "reference_settlement": 0.9736506252924261,
+      "pressure": 0.21451054811283,
+      "reference_pressure": 0.21450021450021484,
+      "settlement_error": 6.709513454894456e-05,
+      "pressure_error": 1.0333612615154308e-05
+    },
+    {
+      "tau": 0.000957485212649538,
+      "settlement": 0.9727504461326291,
+      "reference_settlement": 0.9726791891885828,
+      "pressure": 0.21451054811283,
+      "reference_pressure": 0.21450021450021461,
+      "settlement_error": 7.125694404630512e-05,
+      "pressure_error": 1.0333612615376353e-05
+    },
+    {
+      "tau": 0.001029386850802787,
+      "settlement": 0.9717475168182687,
+      "reference_settlement": 0.9716719386445726,
+      "pressure": 0.21451054811283,
+      "reference_pressure": 0.21450021450021461,
+      "settlement_error": 7.557817369607811e-05,
+      "pressure_error": 1.0333612615376353e-05
+    },
+    {
+      "tau": 0.0011066878888639604,
+      "settlement": 0.9707076173659915,
+      "reference_settlement": 0.9706275532708032,
+      "pressure": 0.21451054811283,
+      "reference_pressure": 0.21450021450021461,
+      "settlement_error": 8.0064095188348e-05,
+      "pressure_error": 1.0333612615376353e-05
+    },
+    {
+      "tau": 0.0011897937907435823,
+      "settlement": 0.9696293842334829,
+      "reference_settlement": 0.9695446639981865,
+      "pressure": 0.21451054811283,
+      "reference_pressure": 0.2145002145002144,
+      "settlement_error": 8.472023529637607e-05,
+      "pressure_error": 1.0333612615598398e-05
+    },
+    {
+      "tau": 0.0012791404683619406,
+      "settlement": 0.9685114024557503,
+      "reference_settlement": 0.9684218512834559,
+      "pressure": 0.21451054811283,
+      "reference_pressure": 0.2145002145002144,
+      "settlement_error": 8.955117229436649e-05,
+      "pressure_error": 1.0333612615598398e-05
+    },
+    {
+      "tau": 0.0013751965681201234,
+      "settlement": 0.9673522069266508,
+      "reference_settlement": 0.9672576432483032,
+      "pressure": 0.21451054811283998,
+      "reference_pressure": 0.2145002145002144,
+      "settlement_error": 9.456367834759227e-05,
+      "pressure_error": 1.0333612625590405e-05
+    },
+    {
+      "tau": 0.0014784659290712917,
+      "settlement": 0.9661502782914578,
+      "reference_settlement": 0.9660505137499166,
+      "pressure": 0.21451054811288,
+      "reference_pressure": 0.2145002145002144,
+      "settlement_error": 9.976454154125847e-05,
+      "pressure_error": 1.0333612665613945e-05
+    },
+    {
+      "tau": 0.0015894902256865166,
+      "settlement": 0.9649040407366828,
+      "reference_settlement": 0.9647988803803851,
+      "pressure": 0.21451054811304998,
+      "reference_pressure": 0.2145002145002144,
+      "settlement_error": 0.00010516035629770659,
+      "pressure_error": 1.033361283558909e-05
+    },
+    {
+      "tau": 0.0017088518090775352,
+      "settlement": 0.9636118603838275,
+      "reference_settlement": 0.9635011023923403,
+      "pressure": 0.21451054811379996,
+      "reference_pressure": 0.21450021450021484,
+      "settlement_error": 0.00011075799148718701,
+      "pressure_error": 1.033361358512841e-05
+    },
+    {
+      "tau": 0.0018371767615786396,
+      "settlement": 0.9622720431474999,
+      "reference_settlement": 0.9621554785481278,
+      "pressure": 0.21451054811689999,
+      "reference_pressure": 0.21450021450021484,
+      "settlement_error": 0.00011656459937214869,
+      "pressure_error": 1.033361668514865e-05
+    },
+    {
+      "tau": 0.001975138180710061,
+      "settlement": 0.9608828325135499,
+      "reference_settlement": 0.96076024488968,
+      "pressure": 0.21451054812882,
+      "reference_pressure": 0.21450021450021728,
+      "settlement_error": 0.000122587623869852,
+      "pressure_error": 1.0333628602726685e-05
+    },
+    {
+      "tau": 0.00212345970974857,
+      "settlement": 0.9594424072350629,
+      "reference_settlement": 0.9593135724261697,
+      "pressure": 0.21451054817175,
+      "reference_pressure": 0.21450021450024115,
+      "settlement_error": 0.00012883480889325227,
+      "pressure_error": 1.0333671508849784e-05
+    },
+    {
+      "tau": 0.0022829193334233675,
+      "settlement": 0.9579488789435937,
+      "reference_settlement": 0.9578135647364118,
+      "pressure": 0.21451054831732,
+      "reference_pressure": 0.214500214500429,
+      "settlement_error": 0.00013531420718193576,
+      "pressure_error": 1.0333816891000547e-05
+    },
+    {
+      "tau": 0.002454353458646582,
+      "settlement": 0.9564002896724024,
+      "reference_settlement": 0.9562582554828774,
+      "pressure": 0.21451054878261,
+      "reference_pressure": 0.2145002145017183,
+      "settlement_error": 0.0001420341895250754,
+      "pressure_error": 1.0334280891699521e-05
+    },
+    {
+      "tau": 0.002638661301683963,
+      "settlement": 0.954794609288392,
+      "reference_settlement": 0.9546456058340473,
+      "pressure": 0.21451055018742,
+      "reference_pressure": 0.21450021450943635,
+      "settlement_error": 0.0001490034543446539,
+      "pressure_error": 1.0335677983641656e-05
+    },
+    {
+      "tau": 0.0028368096047763024,
+      "settlement": 0.9531297328297579,
+      "reference_settlement": 0.9529735017917406,
+      "pressure": 0.21451055420231,
+      "reference_pressure": 0.21450021455015378,
+      "settlement_error": 0.0001562310380173182,
+      "pressure_error": 1.0339652156216017e-05
+    },
+    {
+      "tau": 0.003049837706952088,
+      "settlement": 0.9514034777454948,
+      "reference_settlement": 0.9512397514199059,
+      "pressure": 0.21451056508546998,
+      "reference_pressure": 0.21450021474111225,
+      "settlement_error": 0.00016372632558891986,
+      "pressure_error": 1.035034435772908e-05
+    },
+    {
+      "tau": 0.003278862995629292,
+      "settlement": 0.9496135810333245,
+      "reference_settlement": 0.9494420819712452,
+      "pressure": 0.21451059312173,
+      "reference_pressure": 0.21450021554372767,
+      "settlement_error": 0.00017149906207925003,
+      "pressure_error": 1.0377578002318533e-05
+    },
+    {
+      "tau": 0.0035250867676009136,
+      "settlement": 0.9477576962723095,
+      "reference_settlement": 0.9475781369079034,
+      "pressure": 0.21451066189266998,
+      "reference_pressure": 0.21450021858993973,
+      "settlement_error": 0.0001795593644061677,
+      "pressure_error": 1.0443302730256399e-05
+    },
+    {
+      "tau": 0.0037898005301469227,
+      "settlement": 0.9458333905460733,
+      "reference_settlement": 0.9456454728123186,
+      "pressure": 0.21451082281991,
+      "reference_pressure": 0.21450022910352085,
+      "settlement_error": 0.00018791773375470555,
+      "pressure_error": 1.0593716389145635e-05
+    },
+    {
+      "tau": 0.004074392775323598,
+      "settlement": 0.9438381412528292,
+      "reference_settlement": 0.9436415561841827,
+      "pressure": 0.21451118273182,
+      "reference_pressure": 0.21450026231776298,
+      "settlement_error": 0.00019658506864650427,
+      "pressure_error": 1.0920414057008498e-05
+    },
+    {
+      "tau": 0.004380356262962909,
+      "settlement": 0.9417693327979658,
+      "reference_settlement": 0.9415637601193132,
+      "pressure": 0.21451195343925,
+      "reference_pressure": 0.2145003589521841,
+      "settlement_error": 0.0002055726786526213,
+      "pressure_error": 1.1594487065891279e-05
+    },
+    {
+      "tau": 0.004709295850583353,
+      "settlement": 0.9396242531644403,
+      "reference_settlement": 0.9394093608660861,
+      "pressure": 0.21451353642351,
+      "reference_pressure": 0.21450061935315656,
+      "settlement_error": 0.00021489229835425228,
+      "pressure_error": 1.291707035344647e-05
+    },
+    {
+      "tau": 0.005062936911282351,
+      "settlement": 0.9374000903574483,
+      "reference_settlement": 0.9371755342549081,
+      "pressure": 0.21451666039313,
+      "reference_pressure": 0.21450127271984742,
+      "settlement_error": 0.00022455610254024094,
+      "pressure_error": 1.5387673282574177e-05
+    },
+    {
+      "tau": 0.005443134383763518,
+      "settlement": 0.9350939287174811,
+      "reference_settlement": 0.9348593519960567,
+      "pressure": 0.21452259390500997,
+      "reference_pressure": 0.21450280669322008,
+      "settlement_error": 0.00023457672142435104,
+      "pressure_error": 1.9787211789884518e-05
+    },
+    {
+      "tau": 0.005851882501969492,
+      "settlement": 0.9327027450977953,
+      "reference_settlement": 0.9324577778410297,
+      "pressure": 0.21453345829606,
+      "reference_pressure": 0.2145061921789141,
+      "settlement_error": 0.0002449672567655936,
+      "pressure_error": 2.7266117145902102e-05
+    },
+    {
+      "tau": 0.006291325255353916,
+      "settlement": 0.9302234049012491,
+      "reference_settlement": 0.9299676636023707,
+      "pressure": 0.21455266634375,
+      "reference_pressure": 0.21451324601553,
+      "settlement_error": 0.000255741298878398,
+      "pressure_error": 3.9420328219991196e-05
+    },
+    {
+      "tau": 0.006763767634659983,
+      "settlement": 0.9276526579705896,
+      "reference_settlement": 0.9273857450267595,
+      "pressure": 0.21458550782988,
+      "reference_pressure": 0.21452717637409813,
+      "settlement_error": 0.0002669129438300777,
+      "pressure_error": 5.833145578187926e-05
+    },
+    {
+      "tau": 0.007271687722192063,
+      "settlement": 0.9249871343277791,
+      "reference_settlement": 0.9247086375159509,
+      "pressure": 0.21463989333974,
+      "reference_pressure": 0.2145533487947543,
+      "settlement_error": 0.0002784968118282327,
+      "pressure_error": 8.654454498571718e-05
+    },
+    {
+      "tau": 0.007817749689997535,
+      "settlement": 0.9222233397560262,
+      "reference_settlement": 0.9219328316899552,
+      "pressure": 0.21472725179780996,
+      "reference_pressure": 0.21460029186136675,
+      "settlement_error": 0.00029050806607100466,
+      "pressure_error": 0.00012695993644321057
+    },
+    {
+      "tau": 0.00840481777413779,
+      "settlement": 0.9193576512195086,
+      "reference_settlement": 0.9190546887866436,
+      "pressure": 0.21486355619798,
+      "reference_pressure": 0.2146809304402414,
+      "settlement_error": 0.0003029624328649838,
+      "pressure_error": 0.00018262575773861367
+    },
+    {
+      "tau": 0.009035971298343886,
+      "settlement": 0.9163863121147479,
+      "reference_settlement": 0.9160704358917613,
+      "pressure": 0.21507042781158997,
+      "reference_pressure": 0.21481399415237,
+      "settlement_error": 0.00031587622298656637,
+      "pressure_error": 0.00025643365921995676
+    },
+    {
+      "tau": 0.009714520825869946,
+      "settlement": 0.9133054273490686,
+      "reference_settlement": 0.9129761609930565,
+      "pressure": 0.21537624508433,
+      "reference_pressure": 0.2150255054137803,
+      "settlement_error": 0.0003292663560121589,
+      "pressure_error": 0.00035073967054971567
+    },
+    {
+      "tau": 0.010444025524245299,
+      "settlement": 0.9101109582431408,
+      "reference_settlement": 0.9097678078521784,
+      "pressure": 0.21581716337009,
+      "reference_pressure": 0.21535021306116853,
+      "settlement_error": 0.0003431503909624434,
+      "pressure_error": 0.0004669503089214655
+    },
+    {
+      "tau": 0.011228311834035318,
+      "settlement": 0.9067987172598195,
+      "reference_settlement": 0.9064411706876953,
+      "pressure": 0.21643793946531997,
+      "reference_pressure": 0.21583281251927622,
+      "settlement_error": 0.00035754657212427876,
+      "pressure_error": 0.0006051269460437547
+    },
+    {
+      "tau": 0.012071493539502712,
+      "settlement": 0.9033643625724228,
+      "reference_settlement": 0.902991888663279,
+      "pressure": 0.21729245365313,
+      "reference_pressure": 0.2165287880267508,
+      "settlement_error": 0.0003724739091438556,
+      "pressure_error": 0.0007636656263791952
+    },
+    {
+      "tau": 0.01297799334647531,
+      "settlement": 0.8998033925117712,
+      "reference_settlement": 0.8994154401769672,
+      "pressure": 0.21844383320252,
+      "reference_pressure": 0.21750472952879651,
+      "settlement_error": 0.00038795233480404256,
+      "pressure_error": 0.0009391036737234904
+    },
+    {
+      "tau": 0.013952566080576313,
+      "settlement": 0.8961111399785553,
+      "reference_settlement": 0.895707136955012,
+      "pressure": 0.21996410468323999,
+      "reference_pressure": 0.2188380152235062,
+      "settlement_error": 0.00040400302354326456,
+      "pressure_error": 0.0011260894597337756
+    },
+    {
+      "tau": 0.015000323627513558,
+      "settlement": 0.8922827670013612,
+      "reference_settlement": 0.8918621179748143,
+      "pressure": 0.22193333585019998,
+      "reference_pressure": 0.22061580533431913,
+      "settlement_error": 0.0004206490265469265,
+      "pressure_error": 0.0013175305158808492
+    },
+    {
+      "tau": 0.016126761746240958,
+      "settlement": 0.8883132597796563,
+      "reference_settlement": 0.8878753432951496,
+      "pressure": 0.22443826748829,
+      "reference_pressure": 0.2229333557251011,
+      "settlement_error": 0.00043791648450663967,
+      "pressure_error": 0.0015049117631888986
+    },
+    {
+      "tau": 0.01733778889563391,
+      "settlement": 0.8841974248151157,
+      "reference_settlement": 0.8837415879930716,
+      "pressure": 0.22757047685814,
+      "reference_pressure": 0.2258917226971684,
+      "settlement_error": 0.0004558368220440867,
+      "pressure_error": 0.0016787541609716017
+    },
+    {
+      "tau": 0.01863975722588189,
+      "settlement": 0.8799298871369954,
+      "reference_settlement": 0.8794554366530698,
+      "pressure": 0.23142415247761,
+      "reference_pressure": 0.22959498456061345,
+      "settlement_error": 0.0004744504839255814,
+      "pressure_error": 0.0018291679169965547
+    },
+    {
+      "tau": 0.020039495897155524,
+      "settlement": 0.8755050922053641,
+      "reference_settlement": 0.8750112793050727,
+      "pressure": 0.23609359074295,
+      "reference_pressure": 0.23414714515397084,
+      "settlement_error": 0.0004938129002913794,
+      "pressure_error": 0.001946445588979162
+    },
+    {
+      "tau": 0.02154434690031921,
+      "settlement": 0.8709173138450149,
+      "reference_settlement": 0.8704033104540446,
+      "pressure": 0.24167054532678997,
+      "reference_pressure": 0.23964890589445098,
+      "settlement_error": 0.0005140033909702968,
+      "pressure_error": 0.0020216394323389897
+    },
+    {
+      "tau": 0.023162203567563815,
+      "settlement": 0.8661606715092175,
+      "reference_settlement": 0.8656255339576248,
+      "pressure": 0.24824156884787,
+      "reference_pressure": 0.2461944955174289,
+      "settlement_error": 0.0005351375515927348,
+      "pressure_error": 0.0020470733304411015
+    },
+    {
+      "tau": 0.024901551974979015,
+      "settlement": 0.8612291612330082,
+      "reference_settlement": 0.8606717779997719,
+      "pressure": 0.2558854829574,
+      "reference_pressure": 0.253868732229224,
+      "settlement_error": 0.000557383233236286,
+      "pressure_error": 0.0020167507281759756
+    },
+    {
+      "tau": 0.026771515454209138,
+      "settlement": 0.8561167056875004,
+      "reference_settlement": 0.8555357261792444,
+      "pressure": 0.26467109900536,
+      "reference_pressure": 0.26274446515096916,
+      "settlement_error": 0.0005809795082559743,
+      "pressure_error": 0.0019266338543908468
+    },
+    {
+      "tau": 0.02878190244668816,
+      "settlement": 0.8508172296125691,
+      "reference_settlement": 0.8502109725409496,
+      "pressure": 0.27465528905603,
+      "reference_pressure": 0.2728805052168891,
+      "settlement_error": 0.0006062570716195426,
+      "pressure_error": 0.00177478383914087
+    },
+    {
+      "tau": 0.03094325795144394,
+      "settlement": 0.8453247673631182,
+      "reference_settlement": 0.8446911098484753,
+      "pressure": 0.28588147893714,
+      "reference_pressure": 0.2843201147822467,
+      "settlement_error": 0.0006336575146429491,
+      "pressure_error": 0.0015613641548932744
+    },
+    {
+      "tau": 0.03326691883634568,
+      "settlement": 0.8396336091272832,
+      "reference_settlement": 0.838969861065497,
+      "pressure": 0.29837860403326,
+      "reference_pressure": 0.29709008423242045,
+      "settlement_error": 0.0006637480617862623,
+      "pressure_error": 0.0012885198008395493
+    },
+    {
+      "tau": 0.03576507330290184,
+      "settlement": 0.8337384913693162,
+      "reference_settlement": 0.8330412634357837,
+      "pressure": 0.31216053721665,
+      "reference_pressure": 0.311200385996775,
+      "settlement_error": 0.0006972279335325515,
+      "pressure_error": 0.0009601512198749718
+    },
+    {
+      "tau": 0.038450824816527396,
+      "settlement": 0.8276348351129621,
+      "reference_settlement": 0.8268999124142223,
+      "pressure": 0.32722596874164,
+      "reference_pressure": 0.32664436346163017,
+      "settlement_error": 0.0007349226987397595,
+      "pressure_error": 0.0005816052800098337
+    },
+    {
+      "tau": 0.04133826083760121,
+      "settlement": 0.8213190328259999,
+      "reference_settlement": 0.8205412689358136,
+      "pressure": 0.34355869170504,
+      "reference_pressure": 0.3433993850605871,
+      "settlement_error": 0.0007777638901863559,
+      "pressure_error": 0.00015930664445290565
+    },
+    {
+      "tau": 0.04444252671383631,
+      "settlement": 0.814788781055747,
+      "reference_settlement": 0.8139620283485665,
+      "pressure": 0.36112822497838,
+      "reference_pressure": 0.36142787215588656,
+      "settlement_error": 0.000826752707180578,
+      "pressure_error": 0.000299647177506579
+    },
+    {
+      "tau": 0.04777990512153994,
+      "settlement": 0.8080434519016274,
+      "reference_settlement": 0.8071605433042487,
+      "pressure": 0.37989068928375996,
+      "reference_pressure": 0.3806785927867603,
+      "settlement_error": 0.0008829085973787176,
+      "pressure_error": 0.0007879035030003423
+    },
+    {
+      "tau": 0.05136790147245623,
+      "settlement": 0.8010844922812473,
+      "reference_settlement": 0.8001372867324802,
+      "pressure": 0.39978984215976,
+      "reference_pressure": 0.4010881019301218,
+      "settlement_error": 0.0009472055487671494,
+      "pressure_error": 0.0012982597703617982
+    },
+    {
+      "tau": 0.05522533573417279,
+      "settlement": 0.7939158362020629,
+      "reference_settlement": 0.7928953355303304,
+      "pressure": 0.4207581747869,
+      "reference_pressure": 0.42258220352531384,
+      "settlement_error": 0.0010205006717324272,
+      "pressure_error": 0.0018240287384138631
+    },
+    {
+      "tau": 0.059372441145711254,
+      "settlement": 0.786544312282555,
+      "reference_settlement": 0.7854408515165332,
+      "pressure": 0.44271797876078994,
+      "reference_pressure": 0.44507731215511526,
+      "settlement_error": 0.0011034607660217466,
+      "pressure_error": 0.0023593333943253136
+    },
+    {
+      "tau": 0.0638309703460918,
+      "settlement": 0.7789800268893116,
+      "reference_settlement": 0.7777835340461441,
+      "pressure": 0.46558230435833003,
+      "reference_pressure": 0.4684816055102774,
+      "settlement_error": 0.0011964928431674737,
+      "pressure_error": 0.0028993011519473644
+    },
+    {
+      "tau": 0.06862430947254339,
+      "settlement": 0.7712367026155866,
+      "reference_settlement": 0.7699370186643164,
+      "pressure": 0.48925575343119,
+      "reference_pressure": 0.49269588464609715,
+      "settlement_error": 0.0012996839512702252,
+      "pressure_error": 0.0034401312149071606
+    },
+    {
+      "tau": 0.07377760082683345,
+      "settlement": 0.7633319523904191,
+      "reference_settlement": 0.7619191981515547,
+      "pressure": 0.51363507861215,
+      "reference_pressure": 0.517614097810027,
+      "settlement_error": 0.0014127542388643333,
+      "pressure_error": 0.003979019197877021
+    },
+    {
+      "tau": 0.07931787475313457,
+      "settlement": 0.755287471105164,
+      "reference_settlement": 0.7537524458076693,
+      "pressure": 0.53860959373767,
+      "reference_pressure": 0.5431235327126314,
+      "settlement_error": 0.0015350252974947187,
+      "pressure_error": 0.004513938974961329
+    },
+    {
+      "tau": 0.08527419141915901,
+      "settlement": 0.7471291289520203,
+      "reference_settlement": 0.7454637251359899,
+      "pressure": 0.56406143491373,
+      "reference_pressure": 0.5691047359456171,
+      "settlement_error": 0.0016654038160304196,
+      "pressure_error": 0.005043301031887104
+    },
+    {
+      "tau": 0.09167779324425772,
+      "settlement": 0.7388869533629427,
+      "reference_settlement": 0.7370845744363035,
+      "pressure": 0.58986574346194,
+      "reference_pressure": 0.5954312690304256,
+      "settlement_error": 0.0018023789266392587,
+      "pressure_error": 0.005565525568485663
+    },
+    {
+      "tau": 0.09856226877395706,
+      "settlement": 0.7305949892091358,
+      "reference_settlement": 0.7286509585035683,
+      "pressure": 0.6158908669964299,
+      "reference_pressure": 0.6219694499891509,
+      "settlement_error": 0.0019440307055674788,
+      "pressure_error": 0.0060785829927210155
+    },
+    {
+      "tau": 0.10596372886056854,
+      "settlement": 0.7222910296016787,
+      "reference_settlement": 0.7202029822430338,
+      "pressure": 0.64199868966968,
+      "reference_pressure": 0.6485782505499285,
+      "settlement_error": 0.0020880473586448733,
+      "pressure_error": 0.0065795608802484695
+    },
+    {
+      "tau": 0.1139209960739254,
+      "settlement": 0.7140162122197999,
+      "reference_settlement": 0.7117844625403416,
+      "pressure": 0.6680452050220899,
+      "reference_pressure": 0.6751095185294183,
+      "settlement_error": 0.0022317496794583835,
+      "pressure_error": 0.00706431350732839
+    },
+    {
+      "tau": 0.12247580833582379,
+      "settlement": 0.705814478757912,
+      "reference_settlement": 0.7034423555977469,
+      "pressure": 0.69388143432302,
+      "reference_pressure": 0.7014086730109585,
+      "settlement_error": 0.002372123160165107,
+      "pressure_error": 0.007527238687938587
+    },
+    {
+      "tau": 0.13167303784614853,
+      "settlement": 0.6977318981606621,
+      "reference_settlement": 0.6952260379566441,
+      "pressure": 0.71935477086295,
+      "reference_pressure": 0.7273159807634038,
+      "settlement_error": 0.0025058602040179956,
+      "pressure_error": 0.007961209900453792
+    },
+    {
+      "tau": 0.14156092644919802,
+      "settlement": 0.6898158581754291,
+      "reference_settlement": 0.687186441532797,
+      "pressure": 0.7443107986887799,
+      "reference_pressure": 0.7526684723156662,
+      "settlement_error": 0.0026294166426321652,
+      "pressure_error": 0.00835767362688633
+    },
+    {
+      "tau": 0.1521913386745937,
+      "settlement": 0.6821141347515883,
+      "reference_settlement": 0.6793750470776276,
+      "pressure": 0.7685955958585999,
+      "reference_pressure": 0.7773025019816364,
+      "settlement_error": 0.002739087673960694,
+      "pressure_error": 0.008706906123036484
+    },
+    {
+      "tau": 0.16362003378012652,
+      "settlement": 0.6746738551436303,
+      "reference_settlement": 0.6718427471088964,
+      "pressure": 0.79205849069803,
+      "reference_pressure": 0.8010569033580381,
+      "settlement_error": 0.0028311080347339646,
+      "pressure_error": 0.008998412660008115
+    },
+    {
+      "tau": 0.1759069582234985,
+      "settlement": 0.6675403781863596,
+      "reference_settlement": 0.6646385986097234,
+      "pressure": 0.8145551977862501,
+      "reference_pressure": 0.823776643560304,
+      "settlement_error": 0.0029017795766361765,
+      "pressure_error": 0.009221445774053927
+    },
+    {
+      "tau": 0.18911656009694272,
+      "settlement": 0.6607561237675337,
+      "reference_settlement": 0.6578084972213465,
+      "pressure": 0.83595122107082,
+      "reference_pressure": 0.8453168367364239,
+      "settlement_error": 0.0029476265461871876,
+      "pressure_error": 0.009365615665603899
+    },
+    {
+      "tau": 0.20331812717414688,
+      "settlement": 0.6543593923828399,
+      "reference_settlement": 0.651393817309754,
+      "pressure": 0.85612537680599,
+      "reference_pressure": 0.8655469400398692,
+      "settlement_error": 0.0029655750730859243,
+      "pressure_error": 0.009421563233879215
+    },
+    {
+      "tau": 0.21858615034246892,
+      "settlement": 0.6483832239144929,
+      "reference_settlement": 0.645430074851454,
+      "pressure": 0.8749732609585399,
+      "reference_pressure": 0.8843549232169758,
+      "settlement_error": 0.0029531490630388957,
+      "pressure_error": 0.009381662258435952
+    },
+    {
+      "tau": 0.2350007143269438,
+      "settlement": 0.6428543513183942,
+      "reference_settlement": 0.6399456809957936,
+      "pressure": 0.8924104664088599,
+      "reference_pressure": 0.9016511774626236,
+      "settlement_error": 0.0029086703226005595,
+      "pressure_error": 0.009240711053763673
+    },
+    {
+      "tau": 0.25264791775530654,
+      "settlement": 0.6377923085666354,
+      "reference_settlement": 0.6349608617430306,
+      "pressure": 0.90837534693699,
+      "reference_pressure": 0.9173719130729832,
+      "settlement_error": 0.0028314468236048107,
+      "pressure_error": 0.0089965661359932
+    },
+    {
+      "tau": 0.2716203247675541,
+      "settlement": 0.6332087518391775,
+      "reference_settlement": 0.6304868217650472,
+      "pressure": 0.92283112991446,
+      "reference_pressure": 0.9314817929035794,
+      "settlement_error": 0.002721930074130241,
+      "pressure_error": 0.008650662989119318
+    },
+    {
+      "tau": 0.29201745053877304,
+      "settlement": 0.6291070476961058,
+      "reference_settlement": 0.6265252264995794,
+      "pressure": 0.93576719982517,
+      "reference_pressure": 0.9439755644412048,
+      "settlement_error": 0.0025818211965263904,
+      "pressure_error": 0.008208364616034802
+    },
+    {
+      "tau": 0.3139462832618973,
+      "settlement": 0.6254821712684766,
+      "reference_settlement": 0.6230680651582885,
+      "pressure": 0.94719941139754,
+      "reference_pressure": 0.9548784914458504,
+      "settlement_error": 0.002414106110188108,
+      "pressure_error": 0.007679080048310305
+    },
+    {
+      "tau": 0.3375218453284588,
+      "settlement": 0.6223209414141448,
+      "reference_settlement": 0.6200979377301644,
+      "pressure": 0.95716934402293,
+      "reference_pressure": 0.9642454487126885,
+      "settlement_error": 0.002223003683980429,
+      "pressure_error": 0.0070761046897585
+    },
+    {
+      "tau": 0.36286779665071855,
+      "settlement": 0.6196025990025738,
+      "reference_settlement": 0.617588781871154,
+      "pressure": 0.96574247611379,
+      "reference_pressure": 0.9721586296372783,
+      "settlement_error": 0.002013817131419793,
+      "pressure_error": 0.006416153523488233
+    },
+    {
+      "tau": 0.3901170832898648,
+      "settlement": 0.6172997104551883,
+      "reference_settlement": 0.6155070223233196,
+      "pressure": 0.9730053347421699,
+      "reference_pressure": 0.9787239212609207,
+      "settlement_error": 0.0017926881318687249,
+      "pressure_error": 0.00571858651875079
+    },
+    {
+      "tau": 0.4194126347923909,
+      "settlement": 0.6153793535060524,
+      "reference_settlement": 0.6138130890181576,
+      "pressure": 0.9790617557492199,
+      "reference_pressure": 0.9840661165932126,
+      "settlement_error": 0.001566264487894875,
+      "pressure_error": 0.0050043608439926945
+    },
+    {
+      "tau": 0.45090811389255675,
+      "settlement": 0.6138045185209212,
+      "reference_settlement": 0.6124632142405492,
+      "pressure": 0.9840284642993999,
+      "reference_pressure": 0.9883232468557457,
+      "settlement_error": 0.0013413042803720465,
+      "pressure_error": 0.004294782556345744
+    },
+    {
+      "tau": 0.4847687225130523,
+      "settlement": 0.6125356394949728,
+      "reference_settlement": 0.611411388880359,
+      "pressure": 0.9880302465871099,
+      "reference_pressure": 0.9916404120076863,
+      "settlement_error": 0.0011242506146138531,
+      "pressure_error": 0.00361016542057635
+    },
+    {
+      "tau": 0.5211720682918074,
+      "settlement": 0.6115321567424132,
+      "reference_settlement": 0.6106113377156308,
+      "pressure": 0.99119502165129,
+      "reference_pressure": 0.994163551250997,
+      "settlement_error": 0.0009208190267824268,
+      "pressure_error": 0.0029685295997069483
+    },
+    {
+      "tau": 0.5603090961798595,
+      "settlement": 0.6107540103399632,
+      "reference_settlement": 0.610018367947756,
+      "pressure": 0.9936491315911,
+      "reference_pressure": 0.9960336132637565,
+      "settlement_error": 0.0007356423922072475,
+      "pressure_error": 0.00238448167265648
+    },
+    {
+      "tau": 0.6023850899970197,
+      "settlement": 0.6101629705604482,
+      "reference_settlement": 0.6095909562508551,
+      "pressure": 0.99551314586673,
+      "reference_pressure": 0.9973815510870421,
+      "settlement_error": 0.000572014309593083,
+      "pressure_error": 0.0018684052203120638
+    },
+    {
+      "tau": 0.6476207491984745,
+      "settlement": 0.6097237284198941,
+      "reference_settlement": 0.6092919673191823,
+      "pressure": 0.9968984221211599,
+      "reference_pressure": 0.998324479164743,
+      "settlement_error": 0.0004317611007117472,
+      "pressure_error": 0.0014260570435831177
+    },
+    {
+      "tau": 0.6962533465004378,
+      "settlement": 0.6094046941915624,
+      "reference_settlement": 0.6090894382998722,
+      "pressure": 0.9979045879767701,
+      "reference_pressure": 0.9989631994604682,
+      "settlement_error": 0.00031525589169023593,
+      "pressure_error": 0.0010586114836981242
+    },
+    {
+      "tau": 0.7485379724368412,
+      "settlement": 0.6091784811802878,
+      "reference_settlement": 0.6089569128533029,
+      "pressure": 0.9986180154178499,
+      "reference_pressure": 0.9993811479239142,
+      "settlement_error": 0.00022156832698494444,
+      "pressure_error": 0.0007631325060643013
+    },
+    {
+      "tau": 0.8047488733750905,
+      "settlement": 0.609022082285892,
+      "reference_settlement": 0.6088733582978941,
+      "pressure": 0.9991112640190201,
+      "reference_pressure": 0.9996446557931647,
+      "settlement_error": 0.00014872398799792297,
+      "pressure_error": 0.000533391774144687
+    },
+    {
+      "tau": 0.8651808900090339,
+      "settlement": 0.6089167738826412,
+      "reference_settlement": 0.6088227413841363,
+      "pressure": 0.99944338413553,
+      "reference_pressure": 0.9998042874856221,
+      "settlement_error": 9.403249850492568e-05,
+      "pressure_error": 0.00036090335009208996
+    },
+    {
+      "tau": 0.9301510038746981,
+      "settlement": 0.608847801886595,
+      "reference_settlement": 0.6087933660736009,
+      "pressure": 0.99966090700793,
+      "reference_pressure": 0.9998969290591413,
+      "settlement_error": 5.44358129941358e-05,
+      "pressure_error": 0.00023602205121131536
+    },
+    {
+      "tau": 1.000000000000007,
+      "settlement": 0.6088039163931936,
+      "reference_settlement": 0.6087770865611865,
+      "pressure": 0.99979931243146,
+      "reference_pressure": 0.9999482701213704,
+      "settlement_error": 2.6829832007191357e-05,
+      "pressure_error": 0.0001489576899104117
+    }
+  ],
+  "maximum_global_water_mass_defect": 2.3312246683407367e-08,
+  "mass_gate": 1e-07,
+  "expected_loaded_states": 160,
+  "initial_mass_error": 0.0,
+  "maximum_settlement_series_error": 0.0029655750730859243,
+  "maximum_pressure_series_error": 0.009421563233879215,
+  "passed": true,
+  "acceptance_scope": "execution, complete history and global inventory only; series discrepancies reported",
+  "figure4_all_panels_recovered": false,
+  "propagation_verified": false,
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/consolidation_explicit_grain.py": "d8f09c10edaa90c5dc59cf150cca0f01b672f72cf0710e2dd197574d40bd0c2a",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/consolidation.py": "31af7bc4749cf2a0ec6ce8362f60bd046f7bfe99222d64d7ba7c60c4a31984e0",
+    "validation/evidence/reference-model/explicit-grain-WL-consolidation-n400-t160-r1.json": "3c45c8be83ea146778f9451a36618c9ffcace423a39cf81a4618426ae5f01c6c",
+    "build/reference-model/explicit-grain-WL-consolidation-n400-t160-r1.csv": "c3c8d3ef19079eb6911c7fb587395794fc163acd5858e6e2c92ce5ddc1d2126f"
+  }
+}

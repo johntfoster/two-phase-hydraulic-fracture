@@ -1,0 +1,31 @@
+{
+  "stage": "stopped_for_inspection",
+  "passed": false,
+  "started_unix": 1796782330.6950107,
+  "stages": [
+    {
+      "label": "KGD-h0p2-prescribed-seed-start-r1",
+      "exit_code": 0,
+      "receipt": "validation/evidence/reference-model/KGD-h0p2-prescribed-seed-start-r1.json"
+    },
+    {
+      "label": "KGD-h0p2-prescribed-seed-start-r1-initial-transfer",
+      "exit_code": 0,
+      "receipt": "validation/evidence/reference-model/KGD-h0p2-prescribed-seed-start-r1-initial-transfer-r1.json"
+    },
+    {
+      "label": "KGD-h0p2-prescribed-seed-start-r1-physics",
+      "exit_code": 1,
+      "receipt": "validation/evidence/reference-model/KGD-h0p2-prescribed-seed-start-r1-constraint-audits-r1-execution.json"
+    }
+  ],
+  "full_KGD_agreement_verified": false,
+  "observed_unix": 1796786478.0271547,
+  "error": "AssertionError()",
+  "traceback": "Traceback (most recent call last):\n  File \"/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/queue-KGD-prescribed-seed-fine-startup-r1.py\", line 62, in <module>\n    run(case+'-physics', [py,\n    ~~~^^^^^^^^^^^^^^^^^^^^^^\n        'validation/reference_model/wilson_landis/audit_kgd_with_constraint_work.py', case],\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n        E/(case+'-constraint-audits-r1-execution.json'))\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/queue-KGD-prescribed-seed-fine-startup-r1.py\", line 41, in run\n    assert code == 0\n           ^^^^^^^^^\nAssertionError\n",
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/queue-KGD-prescribed-seed-fine-startup-r1.py": "aa686631dade09ed5c0eb0d9885d38f4ae9c52369d0170b50a5d3d53ae9f672e",
+    "validation/evidence/reference-model/KGD-h0p2-prescribed-seed-start-r1.json": "f148e8cc0e8a189342aed66ebb171181ef04b65fd4e4e3fc33c85cbee54baff4",
+    "validation/evidence/reference-model/KGD-h0p2-prescribed-seed-start-r1-initial-transfer-r1.json": "c57ba95cbdf1ce056ed8f759db80c459a883db3202ada56811dd650f52f5a672"
+  }
+}

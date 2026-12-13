@@ -1,0 +1,26 @@
+{
+  "scope": "Failed preliminary boundary multiplier conditioning gate; no MOOSE object or adoption claim.",
+  "command": "OPENBLAS_NUM_THREADS=1 python3 validation/reference_model/wilson_landis/verify_normal_trace_space.py",
+  "exit_code": 1,
+  "F": [
+    [
+      1,
+      0
+    ],
+    [
+      0,
+      1
+    ]
+  ],
+  "required_minimum_row_normalized_singular_value": 0.05,
+  "observed_minimum": 0.03138998124128486,
+  "source": "validation/reference_model/wilson_landis/verify_normal_trace_space.py",
+  "source_sha256": "71a75e313d1c80437f27630c6058142ace90c7e15dcfa2fc38baecba0524019e",
+  "preserved_source": ".archive/20261203-previous-work/circular-boundary-implementation/verify_normal_trace_space-first-candidate.py",
+  "next": "Diagnose rank/conditioning and use a justified norm before selecting the normal-trace discretization. Original failed gate is retained.",
+  "first_failing_core_subdivisions": 16,
+  "prior_core_subdivisions_passing_same_gate": [
+    4,
+    8
+  ]
+}

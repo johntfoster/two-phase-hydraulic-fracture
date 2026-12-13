@@ -1,0 +1,91 @@
+{
+  "scope": "Initial transient refinements only. Spatial refinement also changes prescribed seed-band width h/2; energy residuals are measured backward-Euler defects, not imposed identities.",
+  "comparisons": [
+    {
+      "study": "pointwise_time",
+      "cases": [
+        {
+          "case": "kgd-viscosity-phi0p01-B0p02-R40",
+          "spacing": 0.5,
+          "seed_band_half_width": 0.25,
+          "dt": 0.000125,
+          "final_time": 0.001,
+          "final_inlet_pressure": 0.00445463636575651,
+          "maximum_accepted_inlet_pressure": 0.00445463636575651,
+          "final_full_seed_face_opening": 0.0023036948098346,
+          "numerical_pressure_work_fraction": 0.04769766544185006,
+          "physical_dissipation": 1.9393734183643026e-07,
+          "integrated_energy_defect": 5.409601480391002e-08,
+          "global_mass_defect": 2.293063471308504e-13,
+          "element_mass_rate_defect": 1.1354615641860344e-09
+        },
+        {
+          "case": "kgd-viscosity-phi0p01-B0p02-R40-dt6p25em5",
+          "spacing": 0.5,
+          "seed_band_half_width": 0.25,
+          "dt": 6.25e-05,
+          "final_time": 0.001,
+          "final_inlet_pressure": 0.00450957642074039,
+          "maximum_accepted_inlet_pressure": 0.00450957642074039,
+          "final_full_seed_face_opening": 0.0023212332183724,
+          "numerical_pressure_work_fraction": 0.049962214776638675,
+          "physical_dissipation": 1.85503620915205e-07,
+          "integrated_energy_defect": 2.7814286189914037e-08,
+          "global_mass_defect": 5.0931698095113553e-14,
+          "element_mass_rate_defect": 5.50136782074212e-10
+        }
+      ],
+      "final_pressure_relative_change": 0.012333230026633224,
+      "final_opening_relative_change": 0.0076131649309305605,
+      "energy_defect_ratio": 0.514165161532447
+    },
+    {
+      "study": "corner_space",
+      "cases": [
+        {
+          "case": "kgd-viscosity-corner-aperture-R40-preflight",
+          "spacing": 0.5,
+          "seed_band_half_width": 0.25,
+          "dt": 0.000125,
+          "final_time": 0.001,
+          "final_inlet_pressure": 0.0038934719332232074,
+          "maximum_accepted_inlet_pressure": 0.0038934719332232074,
+          "final_full_seed_face_opening": 0.0021769478887814,
+          "numerical_pressure_work_fraction": 0.0355869413542381,
+          "physical_dissipation": 2.5361894428343353e-07,
+          "integrated_energy_defect": 4.745915171343242e-08,
+          "global_mass_defect": 2.293063471308504e-13,
+          "element_mass_rate_defect": 1.0479513368232876e-09
+        },
+        {
+          "case": "kgd-viscosity-corner-aperture-R40-h0p25-preflight",
+          "spacing": 0.25,
+          "seed_band_half_width": 0.125,
+          "dt": 0.000125,
+          "final_time": 0.001,
+          "final_inlet_pressure": 0.003808134245430206,
+          "maximum_accepted_inlet_pressure": 0.005838325608340246,
+          "final_full_seed_face_opening": 0.00197034412907436,
+          "numerical_pressure_work_fraction": 0.015568028442683105,
+          "physical_dissipation": 9.28180296918404e-07,
+          "integrated_energy_defect": 8.697033072308231e-08,
+          "global_mass_defect": 7.935340752551756e-14,
+          "element_mass_rate_defect": 7.117575140371442e-10
+        }
+      ],
+      "final_pressure_relative_change": -0.02191814638878231,
+      "final_opening_relative_change": -0.09490523901455972,
+      "energy_defect_ratio": 1.832530240915937
+    }
+  ],
+  "source_receipt_sha256": {
+    "kgd-viscosity-phi0p01-B0p02-R40": "5c08003c9c8a0a6fd05dd49c9bfe2637874802ba2267e5053452a51ba93df651",
+    "kgd-viscosity-phi0p01-B0p02-R40-dt6p25em5": "d3afc46de7b44b545f9662f37cca46c56f031700294e9bad2f9c3cf0687f72e7",
+    "kgd-water-preflight-mass-power": "4a7deab291f15e4063b0d6d7777aed21754344756e482d55c2ca6864ecdb3e9b",
+    "kgd-water-preflight-half-dt-mass-power": "918fdaf1dae67e5552d165ce9af8e1eb36cfa2fa82aad400d45aa0005e4b7dc7",
+    "kgd-viscosity-corner-aperture-R40-preflight": "90f46d6ae5870ba2eafb92f3536eeb8d3bb617a73caa30acd49483ebdfd84aa7",
+    "kgd-viscosity-corner-aperture-R40-h0p25-preflight": "b2df80fe3a48fce7217ca0a9f2d4006960ffc824b5d6d728d3bcdc35ffef5600",
+    "kgd-corner-preflight-mass-power": "f15acbe33b6fb14f22b8801c8308b239fad38d410cc7b08bd64a2980662d51f9",
+    "kgd-corner-h0p25-mass-power": "69806d9facbd83743a0ad622c8f6025a49db5ce9b71bcabeb70d57e35ef9c97a"
+  }
+}

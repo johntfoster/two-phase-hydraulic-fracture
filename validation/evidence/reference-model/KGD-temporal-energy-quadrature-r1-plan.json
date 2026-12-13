@@ -1,0 +1,32 @@
+{
+  "scope": "Measure fixed-field energy quadrature sensitivity without changing a solve.\n\nThe qualified coarse endpoint is held fixed. Reference bulk energy excludes\nthe exterior modal energy. Components use the existing independent material\nreader. This diagnostic neither qualifies pressure convergence nor changes\nthe quadrature used by any recorded physical balance.\n",
+  "source_case": "KGD-coarse-temporal-dt0p005-to0p292743-r1",
+  "orders": [
+    3,
+    4,
+    5,
+    6,
+    8,
+    10,
+    12
+  ],
+  "hypotheses": [
+    "The fixed-state bulk energy has appreciable spatial quadrature sensitivity.",
+    "Component integrals distinguish elastic spectral integration from mineral/fracture terms.",
+    "Any fixed-field sensitivity does not by itself identify a coupled-pressure cause."
+  ],
+  "source_fields_unchanged": true,
+  "new_nonlinear_solves": false,
+  "physical_gates_unchanged": true,
+  "quadrature_convergence_claimed": false,
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/check_temporal_energy_quadrature_r1.py": "55511964d09ccd553c842969eca2894bd0067225e6e5252c275e99d7f088e6e6",
+    "validation/evidence/reference-model/KGD-coarse-temporal-refinement-recovered-comparison-r2.json": "49a7de97f9d0122f57ed5123039c2d88bd30dc8932bd62affdce6fe1e5ec03c2",
+    "validation/evidence/reference-model/KGD-coarse-temporal-dt0p005-to0p292743-r1.json": "047cbd45d651faca29943c8adb87c3930f13e2c2c371b0a29d0275a34d26b4da",
+    "build/reference-model/wilson-landis/KGD-coarse-temporal-dt0p005-to0p292743-r1.e": "befd16c04c5a13a65b503e05ff3de681f678385ab2368bd8337931ce7f959675",
+    "validation/evidence/reference-model/KGD-coarse-temporal-dt0p005-to0p292743-r1-constraint-audits-r3-execution.json": "7e2fcc599950468654e203e95b394816d6634ea6fbc06a1f8d1beef840a049dc",
+    "validation/evidence/reference-model/KGD-coarse-temporal-dt0p005-to0p292743-r1-end-explicit-native-readback-r1.json": "2ec42b71ac19bfce56b9edf0161bf18fbc11c4213a45531429519dc6aa6bfdf5",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/circular_kgd_fields.py": "119d62f335eec0be4f7ab3dd709559cb5eb7ee26a0bdd961b80c51c824cad520",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/batched_pressure_potential.py": "2baa47fcebd1e163fb37d81a18c929f89560c941bcdca8813921f5b8729d6cde"
+  }
+}

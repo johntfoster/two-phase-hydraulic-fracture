@@ -1,0 +1,69 @@
+status: maintained_build_operator_and_small_coupled_controls_passed
+historical_map: validation/intrinsic_pressure_work_traceability.yml
+authority:
+  - eq:ct-tractions
+  - eq:ct-flow-reference-weak
+  - eq:active-velocity-pressure-volume
+  - eq:active-velocity-pressure-face
+derivation: references/notes/intrinsic-pressure-work-by-parts.md
+configuration: reference_cells_and_faces_with_J_F_inverse_transpose
+FE: continuous_quadratic_intrinsic_velocity_and_displacement_EG_pressure_and_saturation
+objects:
+  ADFractureFluidBalance:
+    family: material
+    selection: optional_pressure_gradient_property_intrinsic_velocity_and_intrinsic_Newtonian_shear_only
+    change: replace_pressure_volume_product_gradient_by_phase_fraction_times_reference_pressure_gradient
+    retained: [Darcy_drag, intrinsic_shear, inertia, gravity, phase_mass_flux, relative_flux_viscous_fraction_gradient]
+    AD: fraction_geometry_and_pressure_gradient_state_dependencies
+  ADFracturePhasePressureGradient:
+    family: material
+    consumes: [water_pressure, pressure_enrichment, gas_saturation, saturation_enrichment, constant_capillary_curvature]
+    returns: reference_phase_pressure_gradient
+    AD: continuous_pressure_and_saturation_gradient_columns
+  ADFracturePressureJumpFace:
+    family: AD_DG_momentum_kernel
+    consumes: [phase_fraction, phase_pressure_enrichment_jump, J, F_inverse]
+    contribution: minus_mean_fraction_times_pressure_jump_times_common_cofactor_normal_and_continuous_velocity_test
+    AD: both_cells_including_geometry_and_capillary_enrichment
+  ADFracturePressureExteriorWork:
+    family: AD_integrated_boundary_condition
+    consumes: [phase_fraction, full_intrinsic_phase_pressure, J, F_inverse]
+    contribution: minus_phase_fraction_times_pressure_times_cofactor_normal_and_velocity_test
+    AD: complete_boundary_state
+retained_model: sole_active_finite_pressure_coupling_damage_energy
+changed_conservation_or_stabilization: none
+legacy_relative_flux_benchmark_pressure_path: unchanged
+selection_contract: volume_gradient_interior_pressure_jump_and_exterior_pressure_work_as_one_set
+fraction_gradient_elision: only_after_all_consumers_are_removed_with_existing_runtime_guard
+prior_isolated_qualification:
+  residual: validation/evidence/reference-model/intrinsic-pressure-compiled-residuals-r2.json
+  work: validation/evidence/reference-model/intrinsic-pressure-compiled-work-pairing-r1.json
+  water_coupled: validation/evidence/reference-model/intrinsic-pressure-water-coupled-equivalence-r1.json
+required_fresh_qualification:
+  - frozen_maintained_source_build_and_protected_binary_hashes
+  - compiled_rows_quadrature_and_missing_face_exterior_negative_controls
+  - independent_finite_material_weak_work
+  - all_pressure_saturation_geometry_and_enrichment_AD_columns
+  - coupled_water_and_capillary_phase_mass_and_work
+physical_opening_resolution_verified: false
+
+fresh_qualification:
+  build: validation/evidence/reference-model/maintained-pressure-work-source-r1-build-r1.json
+  compiled_rows: validation/evidence/reference-model/maintained-pressure-work-compiled-rows-r1.json
+  state_Jacobian: validation/evidence/reference-model/maintained-pressure-work-state-Jacobian-r1.json
+  independent_work: validation/evidence/reference-model/maintained-pressure-work-independent-pairing-r1.json
+  water_coupled: validation/evidence/reference-model/maintained-pressure-water-coupled-equivalence-r1.json
+  capillary_coupled: validation/evidence/reference-model/maintained-pressure-capillary-coupled-equivalence-r1.json
+  unchanged_absolute_field_gate: 5.0e-11
+  unchanged_relative_mechanical_and_phase_work_gate: 2.0e-6
+  water_maximum_absolute_field_difference: 2.0355852420328446e-13
+  capillary_maximum_absolute_field_difference: 4.110600748674642e-12
+  unequal_density_total_artificial_mass_divergence_nonzero: true
+  no_physical_propagating_opening_validation_implied: true
+
+MPI_qualification:
+  capillary_replay: validation/evidence/reference-model/maintained-pressure-capillary-n8-gradient-mpi2-r1.json
+  independent_ledgers: validation/evidence/reference-model/maintained-pressure-capillary-n8-gradient-mpi2-r1-audits-r1-execution.json
+  serial_MPI2_parity: validation/evidence/reference-model/maintained-pressure-capillary-MPI2-field-parity-r1.json
+  maximum_absolute_field_difference: 7.494891751495814e-14
+  unchanged_absolute_field_gate: 5.0e-11

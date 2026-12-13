@@ -1,0 +1,27 @@
+{
+  "scope": "Native input initialization only; no solved-field acceptance.",
+  "passed": true,
+  "exit_code": 0,
+  "command": [
+    ".agent/shared/skills/setup-moose-conda/scripts/moose_conda_env.sh",
+    "run",
+    "--",
+    "taskset",
+    "-c",
+    "5",
+    "/home/jfoster/miniconda3/envs/moose/bin/mpiexec",
+    "--bind-to",
+    "none",
+    "-n",
+    "1",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/damaged-grain-compliance-cohort-r1/moose_app/four_phase_fracture-opt",
+    "--check-input",
+    "-i",
+    ".agent-runtime/reference-model/wilson-landis/KGD-source-resolution-h0p2-cold-r1/flow.i"
+  ],
+  "bindings": {
+    "validation/evidence/reference-model/KGD-source-resolution-h0p2-cold-r1-input.json": "ab6451850c905139c85982ff0e158daa4a3ea30272f7a13206af6c63e389777d",
+    ".agent-runtime/reference-model/wilson-landis/KGD-source-resolution-h0p2-cold-r1/flow.i": "8a701c317668224d0956c34825c147800fdb5ccff10ad962b7f9da94979f268b",
+    ".agent-runtime/detached-launches/KGD-spatial-cold-r1-native-input-check.log": "ff4a288d43e4a69d7989c62597c9794a2765ae1722a4e37fcf2104cafba9f643"
+  }
+}

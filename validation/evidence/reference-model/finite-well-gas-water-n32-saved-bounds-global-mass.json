@@ -1,0 +1,56 @@
+{
+  "scope": "Saved-field physical saturation bounds and compiled global inventory checks only; independent constitutive and full element flux audit remains separate",
+  "cases": [
+    {
+      "case": "finite-well-gas-water-n32-dt0p01-mpi4-t3p2",
+      "steps": 320,
+      "final_time": 3.1999999999999758,
+      "execution_exit_code": 0,
+      "raw_enriched_saturation_bounds": [
+        0.09562669580508272,
+        0.1006295446915921
+      ],
+      "bound_scope": "Complete Q1+P0 field on every saved quadrilateral, including all one-sided corner traces",
+      "phases": {
+        "g": {
+          "initial_mass": 0.7200350120446717,
+          "final_mass": 0.7232250120440711,
+          "supplied_reference_mass": 0.003189999999999976,
+          "maximum_global_mass_defect": 6.005803493414064e-13,
+          "maximum_cell_sum_vs_global_report_defect": 1.3322676295501878e-15
+        },
+        "w": {
+          "initial_mass": 6.480315108402046,
+          "final_mass": 6.509025108402207,
+          "supplied_reference_mass": 0.02870999999999978,
+          "maximum_global_mass_defect": 3.7006427653155094e-13,
+          "maximum_cell_sum_vs_global_report_defect": 1.2434497875801753e-14
+        }
+      },
+      "parameters": {
+        "cells": 32,
+        "gas": 0.1,
+        "matched": false,
+        "dt": 0.01,
+        "end": 3.2,
+        "rate": 0.01,
+        "freeze": false,
+        "water_bulk": 10.0,
+        "gas_source_fraction": 0.1,
+        "capillary_curvature": 0.0,
+        "limited_newton": false,
+        "well_half_width": 0.75,
+        "condense_solid_velocity": true,
+        "name": "finite-well-gas-water-n32-dt0p01-mpi4-t3p2",
+        "app": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/finite-well-cohort/moose_app/four_phase_fracture-opt",
+        "checkpoint": true,
+        "mpi_ranks": 4
+      },
+      "source_sha256": {
+        "build/reference-model/finite-well-gas-water-n32-dt0p01-mpi4-t3p2.e": "ebbd4c6fca49f976a9490c77f1c9b5390e2a506c188abc09a2ea9a15aac1461b",
+        "validation/evidence/reference-model/finite-well-gas-water-n32-dt0p01-mpi4-t3p2.json": "03d91344a90ee830b4a47f981b93cb19d8cfba20f210d6af6b0a5eee88375413"
+      }
+    }
+  ],
+  "driver_sha256": "efe9485a40fe2d1136cf82301d91838cbae281bf6bd5d33fe85a1dbf7382dc2a"
+}

@@ -1,0 +1,39 @@
+{
+  "scope": "Test the split stopping norm at exact upper and lower contact roots.\n\nThe bounded equation is d-2=0 or d+1=0 on 0<=d<=1; its VI root has a\nnonzero raw force. The independent flow equation is p-0.3=0. A correct\nconstrained stopping check must accept both roots with zero VI defect.\n",
+  "passed": false,
+  "records": [
+    {
+      "label": "upper",
+      "expected_d": 1.0,
+      "expected_raw_force": -1.0,
+      "expected_VI_defect": 0.0,
+      "exit_code": 1,
+      "ranks_verified": true,
+      "accepted": false,
+      "values_correct": false
+    },
+    {
+      "label": "lower",
+      "expected_d": 0.0,
+      "expected_raw_force": 1.0,
+      "expected_VI_defect": 0.0,
+      "exit_code": 1,
+      "ranks_verified": true,
+      "accepted": false,
+      "values_correct": false
+    }
+  ],
+  "library_sha256": "3f2bd82f28fb80ad7bffd87bcdf13647d3c573166299f23e24da778146ca6f93",
+  "physical_fracture_validation": false,
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/verify_lw_active_bound_norm.py": "f2047c885508fed934920988210cfb29f0c940dcea74439a77686972380b9663",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/lee-wheeler-extrapolated-momentum-cohort-r1/moose_app/four_phase_fracture-opt": "050212d34d90a15b23ffe1e94abb5735a359d3b9382c114b18b9020a6a1ecd2d",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/lee-wheeler-extrapolated-momentum-cohort-r1/moose_app/lib/libfour_phase_fracture-opt.so.0": "3f2bd82f28fb80ad7bffd87bcdf13647d3c573166299f23e24da778146ca6f93",
+    "validation/evidence/reference-model/LW-active-bound-convergence-control-r1-upper.json": "ece0b98645161716d7201b2388473b602bf4602001864342dbb006955cfeac59",
+    ".agent-runtime/reference-model/wilson-landis/LW-active-bound-convergence-control-r1-upper/control.i": "84dcc5d755726736c4a259a7294c8cc4d0e6739f32015e316b897e9ca747d7d9",
+    ".agent-runtime/reference-model/wilson-landis/LW-active-bound-convergence-control-r1-upper/LW-active-bound-convergence-control-r1-upper.log": "6e37e1c848ef52ef9bb5d688cef2f721c1bb2a4dfa536352c5a199b5f9372d53",
+    "validation/evidence/reference-model/LW-active-bound-convergence-control-r1-lower.json": "0f346dd1579eb49d98b2617ddd50b30b5be7c383018479187da2c2009ca083c7",
+    ".agent-runtime/reference-model/wilson-landis/LW-active-bound-convergence-control-r1-lower/control.i": "7f372cf8f1978a8fe2c1bac7b52896183f05b24a33ac00ed726a7adef0d9be89",
+    ".agent-runtime/reference-model/wilson-landis/LW-active-bound-convergence-control-r1-lower/LW-active-bound-convergence-control-r1-lower.log": "e76cef656910643428c346db3e69de5065f13e209eac5caf35dd8d35116e3d99"
+  }
+}

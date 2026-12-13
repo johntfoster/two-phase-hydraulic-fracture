@@ -1,0 +1,167 @@
+\section{The small-strain limit and the Wilson--Landis model}
+\label{sec:wl-limit}
+
+The damaged energy~\eqref{eq:solid-energy} was constructed to recover the
+intact finite law exactly. Away from $\alpha=0$ we cannot demand exact
+agreement with a small-strain model, but we can ask what the finite theory
+becomes when deformation, pressure and crack energy are all small. This
+section shows that, with $\beta_s=0$, a single incompressible pore fluid and
+no capillary energy, the leading-order energy is the poro-enthalpy of Wilson
+and Landis~\cite{wilson2016hydraulic}. The result fixes how the finite model
+must be specialized and scaled when we compare with their benchmarks in
+Section~\ref{sec:benchmarks}.
+
+\subsection{Constitutive limit}
+
+Let $\eta\to0$ at fixed damage field and reference crack gradient, and scale
+\begin{equation}
+ \mathbf F=\mathbf I+\eta\nabla_{\mathbf X}\widehat{\mathbf u},\qquad
+ \bar p_E=\eta\widehat p,\qquad G_{cs}=\eta^2\widehat G_{cs},\qquad
+ \widehat{\boldsymbol\varepsilon}
+ =\operatorname{sym}\nabla_{\mathbf X}\widehat{\mathbf u}.
+ \label{eq:wl-scaling}
+\end{equation}
+Scaling the fracture energy with $\eta^2$ keeps the elastic and crack
+energies of the same order. This is the small-opening fracture regime
+$G_c/(K\ell_0)=O(\eta^2)$ in which a linearized theory describes a
+propagating crack. Linearizing the mineral equation~\eqref{eq:mineral-equation}
+gives
+\begin{equation}
+ \phi_{s0}(\bar J-1)
+ =\eta\frac K{K_s}\big(1-m(\alpha)\big)
+       \operatorname{tr}\widehat{\boldsymbol\varepsilon}
+ -\eta\,C(\alpha)\,\widehat p+O(\eta^2).
+ \label{eq:mineral-linearized}
+\end{equation}
+Substituting this root into the mixture potential $W'-J\bar p_E$, with
+$W'=W+\phi_{s0}\bar p_E\bar J$, and removing the constant initial
+pore-volume term gives
+\begin{equation}
+\begin{split}
+ \lim_{\eta\to0}
+ \frac{W'-J\bar p_E+\eta(1-\phi_{s0})\widehat p}{\eta^2}
+ ={}&g(\alpha)\Omega^+(\widehat{\boldsymbol\varepsilon})
+          +\Omega^-(\widehat{\boldsymbol\varepsilon})
+ -\big[B_0+(1-B_0)m(\alpha)\big]\widehat p
+          \operatorname{tr}\widehat{\boldsymbol\varepsilon}\\
+ &-\frac{C(\alpha)}{2}\widehat p^2
+ +\phi_{s0}\widehat G_{cs}
+   \left[\frac{\alpha^2}{4\ell_0}+\ell_0|\nabla_{\mathbf X}\alpha|^2\right].
+\end{split}
+\label{eq:wl-limit-energy}
+\end{equation}
+With $\beta_s=0$ the storage coefficient is
+$C=(1-m)(\phi_{s0}-K/K_s)/K_s$, and Eq.~\eqref{eq:wl-limit-energy} is
+Eq.~(2.52) of Wilson and Landis under the identifications
+\begin{equation}
+ \mu^s=G,\qquad \alpha_{\rm WL}=B_0=1-\frac K{K_s},\qquad
+ \varphi_0=1-\phi_{s0},\qquad
+ \frac1N=\frac{\phi_{s0}-K/K_s}{K_s},\qquad
+ \widehat G_c=\phi_{s0}\widehat G_{cs},
+ \label{eq:wl-parameter-map}
+\end{equation}
+together with their integrity variable $1-\alpha$. Here $\alpha_{\rm WL}$ is
+their Biot coefficient, $\varphi_0$ their initial porosity and $N$ their Biot
+modulus. The last identification in Eq.~\eqref{eq:wl-parameter-map} reproduces
+their relation $1/N=(\alpha_{\rm WL}-\varphi_0)(1-\alpha_{\rm WL})/K$, so it
+introduces no new modulus. Differentiating Eq.~\eqref{eq:wl-limit-energy}
+recovers their stress, increment of fluid content, damage force and
+microstress. In particular, the damaged Biot coefficient and storage are
+\begin{equation}
+ B(\alpha)=B_0+(1-B_0)m(\alpha),\qquad
+ \left.\frac{\partial(J\phi)}{\partial\bar p_E}\right|_{\mathbf F,\alpha}
+ =C(\alpha),
+ \label{eq:damaged-biot}
+\end{equation}
+which is the third requirement of Section~\ref{sec:damage-energy}. Degrading
+only the distension penalty of the intact law would not produce both
+relations; the factor $1-m(\alpha)$ inside the square and the storage
+interpolation in $C(\alpha)$ are both necessary.
+
+The finite theory differs from the Wilson--Landis model in three ways that
+vanish in this limit: the logarithmic strain and its finite spectral split,
+the crack energy per current solid volume and its spatial gradient metric, and
+the nonlinear mineral equation. A fourth difference does not vanish: with the
+physical compliance $\beta_s=1/K_s$, the fully broken material retains
+storage $\phi_{s0}/K_s$ at first order in pressure. Recovering the
+Wilson--Landis model therefore requires both the small-strain limit and the
+choice $\beta_s=0$. In the benchmarks we keep the finite material and make
+these two choices explicitly; no separate small-strain material is used.
+
+\subsection{Hydraulic scaling}
+\label{sec:hydraulic-scaling}
+
+The constitutive limit alone does not fix how a flow problem approaches the
+small-strain limit. For a single incompressible fluid driven by an injection
+rate $Q$ per unit out-of-plane length, the leading fluid content in a cell is
+$O(\eta)$. If the injection, permeability and time also scale as
+\begin{equation}
+ t=\eta^{-3}\widehat t,\qquad Q=\eta^4\widehat Q,\qquad
+ \kappa=\eta^3\widehat\kappa,
+ \label{eq:hydraulic-scaling}
+\end{equation}
+with fixed viscosity, then the storage rate, the divergence of the relative
+flux, the Darcy force and the pressure gradient balance at every order of
+$\eta$. With these scalings the dimensionless toughness of
+Detournay~\cite{detournay2004} that distinguishes toughness- and
+viscosity-dominated propagation is independent of $\eta$, so a family of
+finite-deformation calculations with decreasing $\eta$ approaches one
+small-strain history. We compare such histories at matched
+$\widehat t=\eta^3t$ using the rescaled displacement $\mathbf u/\eta$, pressure
+$\bar p_E/\eta$ and the unscaled damage field.
+
+\subsection{Flow in openings narrower than an element}
+\label{sec:wl-flow-closure}
+
+The hydraulic scaling makes the crack opening $w=O(\eta)$, while the element
+size $h$ stays fixed. In the limit the opening therefore lies inside one
+row of elements, and the shear term of Eq.~\eqref{eq:brinkman} can resolve
+the velocity only on the element scale. Consider a fully damaged element of
+width $h$, filled with one fluid, whose normal stretch is $\lambda=1+w/h$,
+and let $\phi_f$ be its fluid fraction. Pressure force and shear are both
+weighted by $\phi_f$ in Eq.~\eqref{eq:brinkman}, so the element carries the
+volume flow $\phi_f h^3/(12\mu_f)$ per unit pressure gradient, whereas the
+slit carries $w^3/(12\mu_f)$. Two errors follow. A band of broken material with
+reference porosity $\varphi_0$ conducts as if it were an open channel of
+width $h$, and the conductance of the opening itself scales with $h$ rather
+than $w$. Both errors grow without bound as $w/h\to0$.
+
+Wilson and Landis met the same difficulty with an apparent viscosity that
+depends on an element estimate of the opening \cite{wilson2016hydraulic}.
+We adopt their factor and weight it by the total fluid fraction
+$\phi=\phi_g+\phi_w=1-\phi_s$:
+\begin{equation}
+ \mu_f^{\rm app}
+ =\mu_f\,\phi\left(\frac{\lambda}{\lambda-1}\right)^{3},
+ \qquad \lambda\geq\lambda_c .
+ \label{eq:apparent-viscosity}
+\end{equation}
+With $\phi=(\lambda-1)/\lambda$ in an otherwise closed element, phase $f$
+then carries the element flow $S_f(\lambda-1)^3h^3/(12\mu_f)=S_fw^3/(12\mu_f)$,
+which is the fraction-weighted slit law~\eqref{eq:cubic-law} for a crack
+filled by both fluids. Weighting by the phase fraction $\phi_f$ instead
+would remove the saturation from the phase flow, which is the defect of the
+flux-gradient form discussed in Section~\ref{sec:flow-closure}. The factor
+tends to one as the opening is resolved, so it does not alter the
+continuum model. It is a property of the discretization, not of
+the fluid. The stretch $\lambda$ is the element estimate of
+\cite[Appendix~B]{wilson2016hydraulic}, computed from the corner nodes of
+each quadratic element, and the lower bound $\lambda_c$ suppresses flow
+in damaged elements that have not opened. Because $\lambda$ treats the
+element as a single slit, the fractions $\phi_f$ and $\phi$ that enter the
+shear closure of a corrected element are taken as element means as well;
+the intrinsic density keeps the pointwise fraction. Without this, the
+quadratic displacement field, which places most of an element's opening
+in the half next to the crack plane, makes the element conduct up to
+several times the slit value (Section~\ref{sec:slit-flow}). Following
+\cite[Appendix~C]{wilson2016hydraulic}, the factor is smoothed for
+$\lambda<1+2(\lambda_c-1)$, and we take
+$\lambda_c=1+2\eta\sqrt{\widehat G_c/(E\ell_0)}$.
+Equation~\eqref{eq:apparent-viscosity} multiplies only the shear term; the
+Darcy term and the rate potential are otherwise unchanged. We verify the correction against the slit law in
+Section~\ref{sec:slit-flow}. It matters when viscous dissipation in the
+crack affects the solution: we use it in the viscosity-dominated KGD
+calculation and in the gas--water fractures of
+Section~\ref{sec:two-phase-fracture}. In the toughness-dominated KGD
+calculation the fluid viscosity is negligible, and the matrix flow
+calculations contain no crack.

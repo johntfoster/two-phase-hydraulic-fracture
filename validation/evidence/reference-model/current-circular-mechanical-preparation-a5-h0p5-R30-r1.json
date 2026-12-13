@@ -1,0 +1,158 @@
+{
+  "scope": "Observed MPI execution and exact-input replay of a completed MOOSE case.\n\nRank processes, loaded application libraries, inputs and outputs are recorded.\nA successful replay is an execution control, not propagation convergence.\n",
+  "parameters": {
+    "name": "current-circular-mechanical-preparation-a5-h0p5-R30-r1",
+    "half_length": 5.0,
+    "spacing": 0.5,
+    "radius": 30.0,
+    "modes": 4,
+    "scale": 0.01,
+    "porosity": 0.001,
+    "biot": 0.01,
+    "ranks": 1,
+    "app": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/damaged-grain-compliance-cohort-r1/moose_app/four_phase_fracture-opt",
+    "stage": "mechanical_preparation",
+    "material_interface": "one_solid_s_g_w",
+    "beta_s": 0.0,
+    "grain_compliance_choice": "explicit_zero",
+    "G": 0.375,
+    "K": 0.625,
+    "K_s": 0.6313131313131313,
+    "reference_solid_fraction": 0.999,
+    "Gc": 9.375000000000001e-11,
+    "ell_s": 2.0,
+    "opening_scale": 0.01,
+    "exterior_G": 0.375,
+    "exterior_K": 0.625,
+    "exterior_pressure_perturbation": 0.0,
+    "remote_total_stress": 0.0,
+    "exterior_faces": 26,
+    "initial_half_length": 5.0,
+    "quadrature_order": "FIFTH",
+    "quadrature_type": "GAUSS",
+    "reference_coefficients": {
+      "G": 0.375,
+      "K": 0.625,
+      "B": 0.009999999999999908,
+      "fluid_fraction": 0.0010000000000000009,
+      "solid_fractions": [
+        0.999,
+        0.0
+      ],
+      "intrinsic_G": [
+        0.37537537537537535,
+        0.0
+      ],
+      "intrinsic_K_dr": [
+        0.6256256256256256,
+        0.0
+      ],
+      "intrinsic_B": [
+        0.009009009009008917,
+        0.0
+      ],
+      "calibration_solid_fractions": [
+        0.999,
+        0.0
+      ],
+      "normalization": "G/K input per calibration reference mixture volume; phase intrinsic tangents G/phi_s0 and K/phi_s0; actual phase-volume weights."
+    },
+    "reference_mesh_runtime_path": ".agent-runtime/reference-model/current-circular-mechanical-preparation-a5-h0p5-R30-r1/disk.msh",
+    "physical_case_manifest": ".agent-runtime/reference-model/current-circular-mechanical-preparation-a5-h0p5-R30-r1/preparation-manifest.json",
+    "checkpoint_manifest": ".agent-runtime/reference-model/current-circular-mechanical-preparation-a5-h0p5-R30-r1/checkpoint-manifest.json",
+    "mpi_entrypoint_source": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/prepare_explicit_circular_mechanics.py",
+    "mpi_ranks": 1
+  },
+  "exit_code": 0,
+  "history": [
+    {
+      "time": "0",
+      "current_volume": "0",
+      "energy": "0",
+      "modal_0": "0",
+      "modal_1": "0",
+      "modal_2": "0",
+      "modal_3": "0",
+      "modal_4": "0",
+      "modal_5": "0",
+      "modal_6": "0",
+      "modal_7": "0",
+      "modal_8": "0",
+      "opening_probe": "0",
+      "stored_energy": "0",
+      "tip_displacement": "0",
+      "tip_phase": "0",
+      "amplitudes_0": "0",
+      "amplitudes_1": "0",
+      "amplitudes_2": "0",
+      "amplitudes_3": "0",
+      "amplitudes_4": "0",
+      "amplitudes_5": "0",
+      "amplitudes_6": "0",
+      "amplitudes_7": "0",
+      "amplitudes_8": "0"
+    },
+    {
+      "time": "1",
+      "current_volume": "706.85796417876",
+      "energy": "2.8689279964429e-10",
+      "modal_0": "1.6675592970119e-11",
+      "modal_1": "-2.8409824373226e-11",
+      "modal_2": "9.8889926542008e-12",
+      "modal_3": "-3.7924395823731e-13",
+      "modal_4": "-6.9703193136752e-14",
+      "modal_5": "-8.1202145886865e-15",
+      "modal_6": "-3.3210668157949e-15",
+      "modal_7": "-2.0093871731081e-16",
+      "modal_8": "-1.198249286933e-16",
+      "opening_probe": "2.4235816808028e-10",
+      "stored_energy": "2.8689279964429e-10",
+      "tip_displacement": "0",
+      "tip_phase": "0.50575675064943",
+      "amplitudes_0": "1.6675592970119e-11",
+      "amplitudes_1": "-2.8409824373226e-11",
+      "amplitudes_2": "9.8889926542008e-12",
+      "amplitudes_3": "-3.7924395823731e-13",
+      "amplitudes_4": "-6.9703193136752e-14",
+      "amplitudes_5": "-8.1202145886865e-15",
+      "amplitudes_6": "-3.3210668157949e-15",
+      "amplitudes_7": "-2.0093871731081e-16",
+      "amplitudes_8": "-1.198249286933e-16"
+    }
+  ],
+  "input_sha256": "50df9aec117de84c650e221ba02317f07683a60317aeb3b5b6b477a7ce2ddc69",
+  "library_sha256": "f79f04a964e664433c6c673316f7dcf7b783399ac11807743939f6bba34284a5",
+  "library_unchanged": true,
+  "observed_rank_processes": {
+    "62928": {
+      "birth_ticks": 9283956,
+      "rank": 0,
+      "libraries": {
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/damaged-grain-compliance-cohort-r1/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "f79f04a964e664433c6c673316f7dcf7b783399ac11807743939f6bba34284a5"
+      }
+    }
+  },
+  "all_ranks_library_verified": true,
+  "command": [
+    "mpiexec",
+    "-n",
+    "1",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/damaged-grain-compliance-cohort-r1/moose_app/four_phase_fracture-opt",
+    "--n-threads=1",
+    "-i",
+    ".agent-runtime/reference-model/current-circular-mechanical-preparation-a5-h0p5-R30-r1/solid.i",
+    "Outputs/file_base=build/reference-model/wilson-landis/current-circular-mechanical-preparation-a5-h0p5-R30-r1"
+  ],
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/mpi_case_runner.py": "19fb17064d7a7439c5c1cec4bcd59c17c4d58b99b39d60573f80da21ad286d49",
+    ".agent-runtime/reference-model/current-circular-mechanical-preparation-a5-h0p5-R30-r1/solid.i": "50df9aec117de84c650e221ba02317f07683a60317aeb3b5b6b477a7ce2ddc69",
+    ".agent-runtime/reference-model/current-circular-mechanical-preparation-a5-h0p5-R30-r1/current-circular-mechanical-preparation-a5-h0p5-R30-r1.log": "76e23ad5f97dd9f2ac0573864941a999d97f16c88d9f826dd6e97c6023520c27",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/damaged-grain-compliance-cohort-r1/moose_app/four_phase_fracture-opt": "57e4f75b92a5bfb03969808d73a10c0b24f043e1af08ef3246019d127d5c375a",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/damaged-grain-compliance-cohort-r1/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "f79f04a964e664433c6c673316f7dcf7b783399ac11807743939f6bba34284a5",
+    "build/reference-model/wilson-landis/current-circular-mechanical-preparation-a5-h0p5-R30-r1.e": "6aa8a1b1ac5183d24616065db259b644d2480bc253e9930e857c48f11e185ecc",
+    "build/reference-model/wilson-landis/current-circular-mechanical-preparation-a5-h0p5-R30-r1.csv": "0bd948c7ad9ad8c3e557bf61898c3716ab9cc45460a44c82c4369a9a8625b1aa",
+    ".agent-runtime/reference-model/current-circular-mechanical-preparation-a5-h0p5-R30-r1/disk.msh": "1791624a1d9855cfc75b9e1a3aabda737caeb1f392ff7bcb6a7fcfae61960c16",
+    ".agent-runtime/reference-model/current-circular-mechanical-preparation-a5-h0p5-R30-r1/preparation-manifest.json": "06ebe5155898f58797aebdbadfb8e0745a0512634aaee0561df0875309958c42",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/prepare_explicit_circular_mechanics.py": "f87ea8e9eedcf9d57ff404a3e31d9442a5e8dc972f710c10215a2434215f886f"
+  }
+}

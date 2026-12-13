@@ -1,0 +1,45 @@
+{
+  "scope": "Independent finite prescribed-geometry Taylor\u2013Hood Q2/Q1 flow reference; no production discretization or solid-law change",
+  "case": "orientation-p1q1-a0p01024-repeat68-width4",
+  "pressure_space": "Continuous Q1 without constant enrichment or EG numerical flux; pressure multiplier of current divergence",
+  "boundary": "Same closed far walls and prescribed reservoir pressure traction. Natural velocity trace supplies the continuous mass boundary term; no additional pressure-penalty boundary flux.",
+  "parameters": {
+    "lattice_p": 1,
+    "lattice_q": 1,
+    "angle_degrees": 45.0,
+    "opening": 0.01024,
+    "spacing": 0.25,
+    "half_width": 4.0,
+    "repeat": 68,
+    "length": 24.041630560342615,
+    "fully_damaged_band": [
+      -0.2651650429449553,
+      0.2651650429449553
+    ],
+    "critical_stretch": 1.0001,
+    "damage_decay_length": 2.0,
+    "nominal_pressure_gradient": -1.0,
+    "mineral_bulk": 100000000000000.0,
+    "displacement": "Q1 step interpolated exactly into continuous Q2; full Q2 physical deformation",
+    "boundary": "Finite reservoirs p=-x, pressure-only fluid traction; closed far walls; no periodic identification",
+    "closure": "Named legacy comparison with corner aperture; sole active finite solid material",
+    "linear_solver": "MUMPS with ICNTL14=400 workspace allowance"
+  },
+  "reference_mean_flow": 1.0621483812700642e-07,
+  "moose_EG_mean_flow": 1.0578248105361692e-07,
+  "poiseuille": 8.947848533333335e-08,
+  "reference_relative_poiseuille_error": 0.1870433180817186,
+  "EG_relative_reference_difference": -0.004070590145536013,
+  "relative_algebraic_residual": 4.3894425616751076e-15,
+  "maximum_Q1_continuity_residual": 9.504639256137358e-15,
+  "physical_power": 2.553577913742588e-06,
+  "reservoir_power": 2.5535785377228354e-06,
+  "relative_power_defect": 2.443552207695483e-07,
+  "reference_has_elementwise_mass_ledger": false,
+  "bindings": {
+    "validation/evidence/reference-model/orientation-p1q1-a0p01024-repeat68-width4.json": "96be3b235f9a410cffb03e9417425980ed13be14c5f4239b4d8347381e439e93",
+    "validation/evidence/reference-model/orientation-p1q1-a0p01024-repeat68-width4-mass-work.json": "0cf6bfdbb63fd49d23e07374e7262374e276ef91d0b779e0dd0bebbbfff7ab2a",
+    "build/reference-model/wilson-landis/orientation/orientation-p1q1-a0p01024-repeat68-width4.e": "e2a7a8d2ae6a81e56de6141a62728bc5dd69081ef7a4366f10789bcd16ea8126"
+  },
+  "driver_sha256": "e10f7f8d72383aef408636de8b31ccbbe00b8a7558ae1679ac96e21d08039b1d"
+}

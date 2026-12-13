@@ -1,0 +1,71 @@
+{
+  "scope": "Stop the slower ordinary coarse continuation to prioritize KGD profile/fine convergence work",
+  "decision_unix": 1796919649.6066942,
+  "reason": "Independent predictor has advanced beyond the ordinary continuation and its source increment passed all six physical audits; retain ordinary accepted prefix as unqualified evidence and release four CPU slots",
+  "case": "KGD-main-clock-corrected-t2p51002-r2",
+  "owned_MPI_launcher": {
+    "pid": 695507,
+    "birth_ticks": 35836103,
+    "command": [
+      "/home/jfoster/miniconda3/envs/moose/bin/mpiexec",
+      "--bind-to",
+      "none",
+      "-n",
+      "4",
+      "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/damaged-grain-compliance-cohort-r1/moose_app/four_phase_fracture-opt",
+      "--n-threads=1",
+      "-i",
+      ".agent-runtime/reference-model/wilson-landis/KGD-main-clock-corrected-t2p51002-r2/flow.i",
+      "--recover",
+      "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.archive/KGD-main-clock-corrected-t2p51002-r2-native-source/0144",
+      "Outputs/file_base=build/reference-model/wilson-landis/KGD-main-clock-corrected-t2p51002-r2"
+    ]
+  },
+  "verified_workers": [
+    {
+      "pid": 695520,
+      "birth_ticks": 35836107,
+      "affinity": [
+        7
+      ],
+      "libraries": {
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/damaged-grain-compliance-cohort-r1/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "f79f04a964e664433c6c673316f7dcf7b783399ac11807743939f6bba34284a5"
+      }
+    },
+    {
+      "pid": 695517,
+      "birth_ticks": 35836106,
+      "affinity": [
+        0
+      ],
+      "libraries": {
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/damaged-grain-compliance-cohort-r1/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "f79f04a964e664433c6c673316f7dcf7b783399ac11807743939f6bba34284a5"
+      }
+    },
+    {
+      "pid": 695518,
+      "birth_ticks": 35836106,
+      "affinity": [
+        1
+      ],
+      "libraries": {
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/damaged-grain-compliance-cohort-r1/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "f79f04a964e664433c6c673316f7dcf7b783399ac11807743939f6bba34284a5"
+      }
+    },
+    {
+      "pid": 695519,
+      "birth_ticks": 35836106,
+      "affinity": [
+        4
+      ],
+      "libraries": {
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/damaged-grain-compliance-cohort-r1/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "f79f04a964e664433c6c673316f7dcf7b783399ac11807743939f6bba34284a5"
+      }
+    }
+  ],
+  "signal": "SIGTERM to verified owned MPI launcher only",
+  "solver_failure_inferred": false,
+  "predictor_trajectory_equivalence_claimed": false,
+  "accepted_prefix_physically_qualified": false,
+  "full_KGD_validation": false
+}

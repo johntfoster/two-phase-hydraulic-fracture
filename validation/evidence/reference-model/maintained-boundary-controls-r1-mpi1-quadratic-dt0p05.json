@@ -1,0 +1,98 @@
+{
+  "scope": "Observed MPI execution and exact-input replay of a completed MOOSE case.\n\nRank processes, loaded application libraries, inputs and outputs are recorded.\nA successful replay is an execution control, not propagation convergence.\n",
+  "parameters": {
+    "app": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/maintained-boundary-source-build-r1/moose_app/four_phase_fracture-opt",
+    "stage": "maintained-source discrete moving-wall control",
+    "mpi_entrypoint_source": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/verify_maintained_boundary_snapshot.py",
+    "mpi_ranks": 1
+  },
+  "exit_code": 0,
+  "history": [
+    {
+      "time": "0",
+      "ux_error": "0",
+      "uy_error": "0",
+      "vwx_error": "0.0033416562759606",
+      "vwy_error": "0.0032046190621248"
+    },
+    {
+      "time": "0.05",
+      "ux_error": "3.7946464472783e-20",
+      "uy_error": "4.9626961077549e-20",
+      "vwx_error": "9.1180722500761e-19",
+      "vwy_error": "9.1738931878619e-19"
+    },
+    {
+      "time": "0.1",
+      "ux_error": "2.0230989829322e-19",
+      "uy_error": "1.3066981157116e-19",
+      "vwx_error": "2.7620372001056e-18",
+      "vwy_error": "2.5703245898407e-18"
+    },
+    {
+      "time": "0.15",
+      "ux_error": "3.6148228109506e-19",
+      "uy_error": "2.586008150566e-19",
+      "vwx_error": "5.4526681501592e-18",
+      "vwy_error": "6.7660804885039e-18"
+    },
+    {
+      "time": "0.2",
+      "ux_error": "5.1053182403751e-19",
+      "uy_error": "6.1809033645353e-19",
+      "vwx_error": "7.2994198984433e-18",
+      "vwy_error": "8.5822505670093e-18"
+    },
+    {
+      "time": "0.25",
+      "ux_error": "6.1787935437188e-19",
+      "uy_error": "8.4051031675302e-19",
+      "vwx_error": "1.2126734148621e-17",
+      "vwy_error": "1.8034986501246e-17"
+    },
+    {
+      "time": "0.3",
+      "ux_error": "1.2041004931343e-18",
+      "uy_error": "1.238174797792e-18",
+      "vwx_error": "2.7861659833173e-17",
+      "vwy_error": "2.4250536161932e-17"
+    }
+  ],
+  "input_sha256": "8a9f9ad10a0729fe321be50d8e6dbc7d8ae5084e15f0f03110a21dd8d04ac117",
+  "library_sha256": "e8e23ba1394c81884b0f163f441e25aeab8a46e9d4d1eb9556adba09ed14516b",
+  "library_unchanged": true,
+  "observed_rank_processes": {
+    "710476": {
+      "birth_ticks": 35882442,
+      "rank": 0,
+      "libraries": {
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/maintained-boundary-source-build-r1/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "e8e23ba1394c81884b0f163f441e25aeab8a46e9d4d1eb9556adba09ed14516b"
+      }
+    }
+  },
+  "all_ranks_library_verified": true,
+  "command": [
+    "/usr/bin/timeout",
+    "90",
+    "/home/jfoster/miniconda3/envs/moose/bin/mpiexec",
+    "--bind-to",
+    "none",
+    "-n",
+    "1",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/maintained-boundary-source-build-r1/moose_app/four_phase_fracture-opt",
+    "--n-threads=1",
+    "-i",
+    ".agent-runtime/reference-model/maintained-boundary-controls-r1-mpi1-quadratic-dt0p05/control.i",
+    "Outputs/file_base=.agent-runtime/reference-model/maintained-boundary-controls-r1-mpi1-quadratic-dt0p05/result"
+  ],
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/mpi_case_runner.py": "19fb17064d7a7439c5c1cec4bcd59c17c4d58b99b39d60573f80da21ad286d49",
+    ".agent-runtime/reference-model/maintained-boundary-controls-r1-mpi1-quadratic-dt0p05/control.i": "8a9f9ad10a0729fe321be50d8e6dbc7d8ae5084e15f0f03110a21dd8d04ac117",
+    ".agent-runtime/reference-model/maintained-boundary-controls-r1-mpi1-quadratic-dt0p05/maintained-boundary-controls-r1-mpi1-quadratic-dt0p05.log": "7e5dfaca519f28907a44056fefbc312879d1fd36e43cd4b7438d03737edeae67",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/maintained-boundary-source-build-r1/moose_app/four_phase_fracture-opt": "3df18ac3795cab718b7ef30e7d074a1116952778169c84878d301174772c5548",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/maintained-boundary-source-build-r1/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "e8e23ba1394c81884b0f163f441e25aeab8a46e9d4d1eb9556adba09ed14516b",
+    ".agent-runtime/reference-model/maintained-boundary-controls-r1-mpi1-quadratic-dt0p05/result.e": "64434c757115245dd4806aebd17a7df0ee14e487ae8e608c8404ebf48c9cac7c",
+    ".agent-runtime/reference-model/maintained-boundary-controls-r1-mpi1-quadratic-dt0p05/result.csv": "a0473cbb648532d56d73358d3225d1047a5c9c8e1ff379b36708dc07107418ac",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/verify_maintained_boundary_snapshot.py": "8fe8b007c83b44342f3d46c552630a7f231dc41d984cadcf651c15da81e1b318"
+  }
+}

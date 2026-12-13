@@ -1,0 +1,106 @@
+{
+  "recorded_utc": "2026-12-09T14:27:48.703155+00:00",
+  "classification": "progress",
+  "refined_displacement_actions_complete": true,
+  "best_global_errors": {
+    "ux": {
+      "variable": "ux",
+      "step": 1e-12,
+      "action_norm": 551681.6879795672,
+      "fd_norm": 551681.6865346599,
+      "error_norm": 0.002738532320223082,
+      "relative_error": 4.963971761057456e-09
+    },
+    "uy": {
+      "variable": "uy",
+      "step": 1e-12,
+      "action_norm": 1607760.8627876274,
+      "fd_norm": 1607760.862802386,
+      "error_norm": 0.0018973188047902167,
+      "relative_error": 1.1801001309986717e-09
+    }
+  },
+  "best_damage_row_errors": {
+    "ux": {
+      "column": "ux",
+      "row": "d",
+      "step": 1e-12,
+      "action_norm": 0.8246663638022858,
+      "error_norm": 7.038442451856818e-09,
+      "relative_error": 8.534896972643217e-09
+    },
+    "uy": {
+      "column": "uy",
+      "row": "d",
+      "step": 1e-11,
+      "action_norm": 1.4265569841141166,
+      "error_norm": 1.2719883574987638e-09,
+      "relative_error": 8.91649174665575e-10
+    }
+  },
+  "missing_tangent_term_demonstrated": false,
+  "full_matrix_certified": false,
+  "physical_energy_curvature_certified": false,
+  "compact_early_growth_all_six_audits_passed": true,
+  "complete_prescribed_time_history_retained": true,
+  "early_growth_endpoint": {
+    "requested_normalized_time": 0.05002,
+    "indices": [
+      11,
+      11
+    ],
+    "actual_normalized_times": [
+      0.05002,
+      0.05002
+    ],
+    "absolute_time_difference": 0.0,
+    "normalized_time_matching_tolerance": 1e-12,
+    "metrics": {
+      "displacement": {
+        "absolute_reference_core_L2_difference": 1.2242761171856905e-12,
+        "fine_reference_core_L2_norm": 9.862209938031645e-05,
+        "relative_L2_difference": 1.2413811152655691e-08,
+        "maximum_sampled_absolute_difference": 5.574283142094001e-13
+      },
+      "displacement_increment": {
+        "absolute_reference_core_L2_difference": 1.2242697967009819e-12,
+        "fine_reference_core_L2_norm": 9.862119863859405e-05,
+        "relative_L2_difference": 1.2413860443812135e-08,
+        "maximum_sampled_absolute_difference": 5.574244140726642e-13
+      },
+      "pressure": {
+        "absolute_reference_core_L2_difference": 4.2076538417120013e-16,
+        "fine_reference_core_L2_norm": 3.312993749560512e-05,
+        "relative_L2_difference": 1.2700458134791746e-11,
+        "maximum_sampled_absolute_difference": 6.547522330628379e-17
+      },
+      "relative_volume_flux": {
+        "absolute_reference_core_L2_difference": 4.800799303502839e-16,
+        "fine_reference_core_L2_norm": 5.1543305798893696e-09,
+        "relative_L2_difference": 9.314108261185455e-08,
+        "maximum_sampled_absolute_difference": 5.015567189451494e-16
+      },
+      "damage": {
+        "absolute_reference_core_L2_difference": 8.043885429397247e-09,
+        "fine_reference_core_L2_norm": 2.7632690534121807,
+        "relative_L2_difference": 2.9110033347872434e-09,
+        "maximum_sampled_absolute_difference": 7.139163742389416e-09
+      }
+    }
+  },
+  "target25_extent_verified": false,
+  "fine_native_snapshot_preserved": true,
+  "selected_fine_normalized_time": 0.04627,
+  "fine_snapshot_source_physics_and_zero_step_replay_pending": true,
+  "production_physics_or_solver_changed": false,
+  "full_KGD_agreement_verified": false,
+  "physical_opening_range_verified": false,
+  "bindings": {
+    "validation/evidence/reference-model/KGD-loaded-split-refined-displacement-tangent-summary-r1.json": "a979cd37678b1a8e35bfc993862aafcdf68fa67134311facfefd29b3c3342c4a",
+    "validation/evidence/reference-model/KGD-loaded-split-tangent-small-u-initial-parity-r1.json": "5f7da62fbf01b3d2a309bf44e366006e92bcff13a2b884a2cc81ef5cdd5df3be",
+    "validation/evidence/reference-model/KGD-core120-vs40-h0p5-matched-early-growth-r1.json": "44154604a4745eade8dc1fbfa12859694f3d3be78706503317cab6eca5699770",
+    "validation/evidence/reference-model/KGD-fine-accepted-step8-native-snapshot-r1.json": "e63b9d3ec95b686c41721cf5943ac598d09f097530b0de22a7cc5da6270ee736",
+    "validation/evidence/reference-model/KGD-target25-core40-h0p5-sequence-t0p05002-r1-constraint-audits-r3-execution.json": "0e37db8f569cb2ff79aca6a12b30b8d5b50041a6e89557746673cb1a1cf3a05a",
+    "agent_workflows/split-refined-displacement-tangent.md": "ff5722f5d6d26c2a18bd6c9397a4c42a5b0f2ac119d3bfbe15a68a45e1c1922b"
+  }
+}

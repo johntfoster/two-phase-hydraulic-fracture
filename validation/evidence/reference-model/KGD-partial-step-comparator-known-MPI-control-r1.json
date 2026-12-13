@@ -1,0 +1,117 @@
+{
+  "scope": "Compare two audited KGD methods on a shared accepted physical increment.\n\nRetain the5e-11 full-field gate. Report permitted endpoint-clock roundoff and\ninterpolated Q1 output separately from independent preceding-state DOFs.\nNo solver promotion or isolated runtime conclusion follows from this check.\n",
+  "comparison_completed": true,
+  "passed": true,
+  "strict_full_field_parity_passed": true,
+  "cases": [
+    "KGD-fine-third-window-accepted-prefix-r1",
+    "KGD-fine-four-rank-overlap-to0p232743-r2"
+  ],
+  "older_volume": 0.19274308349609376,
+  "parent_volume": 0.21274308349609375,
+  "target_volume": 0.23274308349609374,
+  "maximum_absolute_solution_difference": 3.291739439619662e-16,
+  "absolute_solution_gate": 5e-11,
+  "solution_differences": {
+    "nodal/bounds_dummy": 0.0,
+    "nodal/d": 3.291739439619662e-16,
+    "nodal/pw": 1.0587911840678754e-20,
+    "nodal/qx": 2.7385019049848226e-16,
+    "nodal/qy": 8.867091502700404e-17,
+    "nodal/ux": 1.6940658945086007e-20,
+    "nodal/uy": 4.743384504624082e-20,
+    "cell/cell_h@eb1": 0.0,
+    "cell/pressure_cell@eb1": 3.1515347119551138e-21,
+    "cell/water_mass_cell@eb1": 4.358492733391728e-17,
+    "cell/normal_reaction_w@eb2": 5.9326638367014276e-21,
+    "scalar/pressure_gauge": 3.658562939709755e-29,
+    "scalar/amplitudes_0": 8.470329472543003e-22,
+    "scalar/amplitudes_1": 1.6940658945086007e-21,
+    "scalar/amplitudes_2": 1.376428539288238e-21,
+    "scalar/amplitudes_3": 1.4723814903443893e-22,
+    "scalar/amplitudes_4": 2.125854174261281e-22,
+    "scalar/amplitudes_5": 5.838214914005127e-22,
+    "scalar/amplitudes_6": 4.1402974597693263e-22,
+    "scalar/amplitudes_7": 7.212990707655393e-23,
+    "scalar/amplitudes_8": 9.877851197913356e-23
+  },
+  "preceding_states": [
+    {
+      "source_state_position": 0,
+      "independent_fields_and_scalars_exact": true
+    },
+    {
+      "source_state_position": 1,
+      "independent_fields_and_scalars_exact": true
+    }
+  ],
+  "time_comparisons": [
+    {
+      "default_time": 192743.08349609372,
+      "candidate_time": 192743.08349609372,
+      "absolute_difference": 0.0,
+      "qualified_clock_bound": 9.313225746154785e-10
+    },
+    {
+      "default_time": 212743.08349609372,
+      "candidate_time": 212743.08349609372,
+      "absolute_difference": 0.0,
+      "qualified_clock_bound": 9.313225746154785e-10
+    },
+    {
+      "default_time": 232743.08349609372,
+      "candidate_time": 232743.08349609372,
+      "absolute_difference": 0.0,
+      "qualified_clock_bound": 9.313225746154785e-10
+    }
+  ],
+  "endpoint_times_exact": true,
+  "physical_operator_sections_identical": true,
+  "all_six_physical_checks_and_exact_native_readbacks_passed": true,
+  "different_accepted_cutback_histories": false,
+  "postprocessor_differences": {
+    "integral_pressure_cell": 0.0,
+    "modal_0": 8.470329472543003e-22,
+    "modal_1": 1.6940658945086007e-21,
+    "modal_2": 1.376428539288238e-21,
+    "modal_3": 1.4723814903443893e-22,
+    "modal_4": 2.125854174261281e-22,
+    "modal_5": 5.838214914005127e-22,
+    "modal_6": 4.1402974597693263e-22,
+    "modal_7": 7.212990707655393e-23,
+    "modal_8": 9.877851197913356e-23,
+    "pressure_continuous": 2.117582368135751e-22,
+    "pressure_enrichment": 6.552948774196474e-23,
+    "tip_damage": 0.0,
+    "upper_displacement_probe": 2.0328790734103208e-20,
+    "water_mass": 1.0658141036401503e-14
+  },
+  "production_solver_promoted": false,
+  "isolated_runtime_speedup_established": false,
+  "full_KGD_agreement_verified": false,
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/compare_qualified_kgd_step_solvers_r1.py": "4a379c0242d2461534bc74caa902690c2b14ff376cae0138b117e71e28e1aff0",
+    "validation/evidence/reference-model/KGD-fine-third-window-accepted-prefix-r1-original-audits-r2-common-damage.json": "914c2d83a8bc8799efee54d59122838c27d9aabf080c854e69b8cdb42cd33046",
+    "validation/evidence/reference-model/KGD-fine-third-window-accepted-prefix-r1-original-audits-r2-damage-history.json": "f8aa3bad876514b4b72a502113b7e93bdf2639e00e40dbcc3b6452644aba69a8",
+    "validation/evidence/reference-model/KGD-fine-third-window-accepted-prefix-r1-stable-enrichment-mass-r1.json": "e4bf29698accec67844b1ea0187e1b1381d704e5c3e97067b067e57873ba9556",
+    "validation/evidence/reference-model/KGD-fine-third-window-accepted-prefix-r1-original-audits-r2-admissibility.json": "528fdccb619432c49dd3a7317da8acaf44ab8a3d426011df7ab076e48f934abd",
+    "validation/evidence/reference-model/KGD-fine-third-window-accepted-prefix-r1-stable-enrichment-constraint-work-r1.json": "efc871d2ec2f4e282230905bba9db2814617af92e73f02e8fdcc84f881e62fdb",
+    "validation/evidence/reference-model/KGD-fine-third-window-accepted-prefix-r1-original-audits-r2-matrix-storage.json": "ef2f5509f16ed827efe07cf3c52936b2a86ebc38dbb830bcc2de3157ceac5f85",
+    "validation/evidence/reference-model/KGD-fine-third-window-accepted-prefix-r1.json": "7ecaebf696d7453696f79c5fc326a33f2b1f90b9a3427a19e11b8a152d9b41b9",
+    "validation/evidence/reference-model/KGD-fine-third-window-accepted-prefix-r1-constraint-audits-r3-execution.json": "710cdb5b1b1c02400d8788800ff36d6531cd5f77adf4801fbbaed3ccf1b22de7",
+    "validation/evidence/reference-model/KGD-fine-third-window-accepted-prefix-r1-end-native-readback-r1.json": "dad2153677e44b70c2d7b0c4c7773dcc4bc7acf9760f3dbc76b95056c182ca34",
+    "build/reference-model/wilson-landis/KGD-fine-third-window-accepted-prefix-r1.e": "48d392d3a3faed8f7a47b33b2eaaec8b6b203fe22a1c58aea2d26f7411283f51",
+    ".agent-runtime/reference-model/wilson-landis/KGD-fine-third-window-accepted-prefix-r1/flow.i": "37f217104c52792dfc406fc7dae965a7e5c96fef9cedcedfaa29654321bf6f16",
+    "validation/evidence/reference-model/KGD-fine-four-rank-overlap-to0p232743-r2-original-audits-r2-common-damage.json": "958738499f0f270c51a097a920b2c786201f65575fa4ede30d2545265d9799b1",
+    "validation/evidence/reference-model/KGD-fine-four-rank-overlap-to0p232743-r2-original-audits-r2-damage-history.json": "80b5c021ac7fe410a81edd70114a8b1bd6faf9b522af29d0b6110a002d3f3163",
+    "validation/evidence/reference-model/KGD-fine-four-rank-overlap-to0p232743-r2-stable-enrichment-mass-r1.json": "c6e45c69bdb6b1356f6492e7d88aa9434b30d2b44e372606f13ed6c7801a5f87",
+    "validation/evidence/reference-model/KGD-fine-four-rank-overlap-to0p232743-r2-original-audits-r2-admissibility.json": "a4bc07b3fb3c170cc7a529e182abcdb40eeaf6c29770c4058b00ca5fe464ede6",
+    "validation/evidence/reference-model/KGD-fine-four-rank-overlap-to0p232743-r2-stable-enrichment-constraint-work-r1.json": "9a255c59bd12d124dce0c5331f30c01deebe0ab08ab4a01895121249964e19e1",
+    "validation/evidence/reference-model/KGD-fine-four-rank-overlap-to0p232743-r2-original-audits-r2-matrix-storage.json": "d3b1228de6260040884f2b3e9d3e00991aae044e472b83a8190a9176b212ce9d",
+    "validation/evidence/reference-model/KGD-fine-four-rank-overlap-to0p232743-r2.json": "031a1e51617666e44d148f2a7fee186a832c3ccea9f50a5804166cb1054c6491",
+    "validation/evidence/reference-model/KGD-fine-four-rank-overlap-to0p232743-r2-constraint-audits-r3-execution.json": "f327b6641a2ca082865f7861c4c5179e8fac0832eef5e6330370aa2f3d680f68",
+    "validation/evidence/reference-model/KGD-fine-four-rank-overlap-to0p232743-r2-end-explicit-native-readback-r1.json": "cf870d4d7bca3eb4d9543fa3d1052143440b48f0da31e45c7f3ca7c561ec6a47",
+    "build/reference-model/wilson-landis/KGD-fine-four-rank-overlap-to0p232743-r2.e": "66e1f6cbb39ce51949f0a7cbcbd4c159218cfa678085f5a04aaf918a09b72f1a",
+    ".agent-runtime/reference-model/wilson-landis/KGD-fine-four-rank-overlap-to0p232743-r2/flow.i": "f4e4b33c19a08065839631b60f70c07e45d2f0f7f37ce07223ae47d7785527e9"
+  }
+}

@@ -1,0 +1,96 @@
+{
+  "scope": "Bind complete source/replay audits before adopting a copied native state.\n\nQualification covers the named state and its tested overlapping step only.\nIt establishes neither parent execution completion nor timestep convergence.\n",
+  "passed": true,
+  "capture_case": "physical-water-scalar-last-n24-native-capture-r1",
+  "replay_case": "physical-water-scalar-last-n24-captured-native-replay-r1",
+  "native_state_and_tested_overlap_qualified": true,
+  "checkpoint_base": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/reference-model/physical-water-scalar-last-n24-native-capture-r1/native-checkpoint/0088",
+  "library_sha256": "6163b11dd70814a69d2da37efe6e5456a51b6d0fbd1b778d15df848e58493da6",
+  "qualified_time": 4.499999999999992,
+  "bundles": {
+    "source": {
+      "case": "physical-water-scalar-last-n24-native-capture-r1",
+      "states": 89,
+      "intervals": 88,
+      "start": 0.1,
+      "end": 4.5,
+      "full_history_gates_passed": true
+    },
+    "replay": {
+      "case": "physical-water-scalar-last-n24-captured-native-replay-r1",
+      "states": 2,
+      "intervals": 1,
+      "start": 4.5,
+      "end": 4.55,
+      "full_history_gates_passed": true
+    }
+  },
+  "negative_controls": [
+    {
+      "family": "source",
+      "defect": "wrong_case",
+      "rejected": true
+    },
+    {
+      "family": "source",
+      "defect": "missing_last_interval",
+      "rejected": true
+    },
+    {
+      "family": "source",
+      "defect": "failed_nodal_force",
+      "rejected": true
+    },
+    {
+      "family": "source",
+      "defect": "omitted_fraction_gradient",
+      "rejected": true
+    },
+    {
+      "family": "replay",
+      "defect": "wrong_case",
+      "rejected": true
+    },
+    {
+      "family": "replay",
+      "defect": "missing_last_interval",
+      "rejected": true
+    },
+    {
+      "family": "replay",
+      "defect": "failed_nodal_force",
+      "rejected": true
+    },
+    {
+      "family": "replay",
+      "defect": "omitted_fraction_gradient",
+      "rejected": true
+    }
+  ],
+  "parent_execution_complete": false,
+  "time_step_convergence_verified": false,
+  "physical_propagation_or_opening_verified": false,
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/qualify_captured_native_checkpoint.py": "48737ef13bd9ba0dabb5e49816de610a8372198687dee1f56200393ff9fe7e9a",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/accepted_history_snapshot.py": "812d1806f4f4a8ca84eb1ecc9c74e075752caeb181d70d63ecd74db75aca7044",
+    "validation/evidence/reference-model/physical-water-scalar-last-n24-native-capture-r1.json": "65ff03e085c8f77dbdc2989c931358111bbd8fd27e091752f6196c31bd822042",
+    "validation/evidence/reference-model/physical-water-scalar-last-n24-native-capture-r1-native-checkpoint.json": "18576ad2aef25380867ac45d8df68e22bbb73cf9dd50abbc34ae84db08519605",
+    "validation/evidence/reference-model/physical-water-scalar-last-n24-captured-native-replay-r1.json": "69b6bbbcf0cda2cfdeaa343b321e7c23c6f1da38ecd63a151c2c2301db57013f",
+    "validation/evidence/reference-model/physical-water-scalar-last-n24-native-capture-field-replay-r1.json": "7fd938ed65970b213fd1637f63f9cf385dee31f921e84534749bb74491bf6f8d",
+    ".agent-runtime/reference-model/physical-water-scalar-last-n24-native-capture-r1/flow.i": "250150872eaa31e79d43fb77fcbed297675131a1c553c79476c6ba4005c639b1",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/vi-field-split-cohort-r3/moose_app/lib/libfour_phase_fracture-opt.so.0": "6163b11dd70814a69d2da37efe6e5456a51b6d0fbd1b778d15df848e58493da6",
+    ".agent-runtime/reference-model/physical-water-scalar-last-n24-captured-native-replay-r1/flow.i": "4478ab16842c5da316b2563e5c7fd3ec04e9ca972abd434e5d62c280c9aa96b3",
+    "validation/evidence/reference-model/physical-water-scalar-last-n24-native-source-domain-r1.json": "f29dbf1015fd3d7658bb0f80c41e001d59f15ab8991578c974ca2f780df51c0a",
+    "validation/evidence/reference-model/physical-water-scalar-last-n24-native-source-mass-r1.json": "1f1d48001daa99c9385b11238a730c0af4519e4b9161f923b95d3c4e58043eb4",
+    "validation/evidence/reference-model/physical-water-scalar-last-n24-native-source-damage-ledger-r1.json": "43720edb7e68a8fe7d27344a4d0d12234bb7960561932ccbd6ff71ad508831b3",
+    "validation/evidence/reference-model/physical-water-scalar-last-n24-native-source-constrained-work-r1.json": "911eb98c7535a14e3ee84fda9593cf3c1f0d6dafa244b31f9d73d6f485224612",
+    "validation/evidence/reference-model/physical-water-scalar-last-n24-native-source-fluid-work-r1.json": "9a86615b246e26e53c0bc132c3e03647e0059ac3b16576ce4eabf581d19fb8ba",
+    "validation/evidence/reference-model/physical-water-scalar-last-n24-native-source-fluid-constraint-work-r1.json": "bc8beb7b0e2e86606be8313a3733d5c75427b2a01a960054414ad66f25392a30",
+    "validation/evidence/reference-model/physical-water-scalar-last-n24-captured-replay-domain-r1.json": "910842e0fa026757dd9a2e9b83fbd9f119f12fca91adb3e3c080ce263d26dffd",
+    "validation/evidence/reference-model/physical-water-scalar-last-n24-captured-replay-mass-r1.json": "6510f6fe46b4ea74dc399d45238a685e60080237912407dac7ea3233a15ac4e3",
+    "validation/evidence/reference-model/physical-water-scalar-last-n24-captured-replay-damage-ledger-r1.json": "dfcee4e948433b19d19cb866ca33efc9d48d8598b01c50ab0f31b46e35893db9",
+    "validation/evidence/reference-model/physical-water-scalar-last-n24-captured-replay-constrained-work-r1.json": "3bc1ba3155816a3eee05b4f5056dce6c29d356d12f90728a46ac58352d4dd356",
+    "validation/evidence/reference-model/physical-water-scalar-last-n24-captured-replay-fluid-work-r1.json": "0d718902d7e1ad3746278e74bb74fa32b12ce247bcffd2f57c9b1af26c90b4d5",
+    "validation/evidence/reference-model/physical-water-scalar-last-n24-captured-replay-fluid-constraint-work-r1.json": "6d7ef33f524290fc3eb20dbe882cb63de3bca471e2f1f747a8c6d673e9c3d6df"
+  }
+}

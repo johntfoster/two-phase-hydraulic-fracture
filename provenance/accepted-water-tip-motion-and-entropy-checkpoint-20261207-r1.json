@@ -1,0 +1,168 @@
+{
+  "recorded_at": "2026-12-07T15:00:05.688401+00:00",
+  "classification": "progress",
+  "previous_goal_turn": "progress",
+  "scope": "Qualify active-entropy batched mass ledger against scalar control; independently measure seed-connected reference advance separately from current advection in immutable201-state physical water output.",
+  "gas_water_scalar_batch_maximum_difference": 5.336266102203091e-23,
+  "tip_reader_completed_reference_exact": true,
+  "rendered_tip_motion_inspected": true,
+  "final_tip_measurements": [
+    {
+      "threshold": 0.25,
+      "right_reference_advance_m": 0.0012219238762629328,
+      "right_tip_advection_m": 1.0789248498888073e-07
+    },
+    {
+      "threshold": 0.5,
+      "right_reference_advance_m": 0.0011741797235236087,
+      "right_tip_advection_m": 1.6104190801247143e-07
+    },
+    {
+      "threshold": 0.75,
+      "right_reference_advance_m": 0.0010983853325985998,
+      "right_tip_advection_m": 2.498967861477297e-07
+    }
+  ],
+  "full_water_snapshot_mass_work_pending": true,
+  "physical_opening_resolution_verified": false,
+  "full_goal_complete": false,
+  "item10_complete": false,
+  "observed": {
+    "physical-water-n24-growth-snapshot-audit-pipeline-r2": {
+      "confirmed_live": true,
+      "state": {
+        "case": "physical-water-n24-growth-accepted-snapshot-r1",
+        "stage": "mechanical",
+        "stages": [
+          {
+            "mode": "mass",
+            "receipt": "validation/evidence/reference-model/physical-water-n24-growth-snapshot-batched-mass-r1.json",
+            "exit_code": 0,
+            "sha256": "524b2ae323951d7a4adf7b633e823ff20df62fdbd8599b4f3f3df409dc69f5b9",
+            "adopted_after_qualification": true
+          }
+        ],
+        "started_unix": 1796655096.5485508,
+        "source_run_completion_verified": false,
+        "snapshot_restart_qualified": false,
+        "physical_opening_resolution_verified": false,
+        "bindings": {
+          "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/audit-water-growth-snapshot-r2.py": "8fe7ac85de361cf65447258c7f2d68ef3c01f84d7e201799fc2613da95690813",
+          "provenance/accepted-history-audit-qualification-20261207-r1.json": "5994889d56d95c14dc9525140f55f70861190125fa33f91fe054211ef44afd72",
+          "validation/evidence/reference-model/physical-water-n24-growth-accepted-snapshot-r1.json": "9daf546f43ac331ac1b635388658de6bc86ceae98f35611b6107a5a30eadcef0",
+          "validation/evidence/reference-model/physical-water-n24-growth-snapshot-domain-r1.json": "8195db7889cd55d84b57ee5711ae6cdb9d1c0256b3961e48fb1f344605fb6811",
+          "validation/evidence/reference-model/physical-water-n24-growth-snapshot-initial-r1.json": "5eb7c4eda193adbb835a4ce96f9b74ab22ba435c962d4cb911b5497255abd50e",
+          "validation/reference_model/audit_accepted_history.py": "cc8f8541c19dab434c503e3956c6b92db705e34774f241d4f2c7de040e66ff42",
+          "provenance/batched-compliant-mass-water-qualification-20261207-r1.json": "6ffde8d116d018e976c61c0a90bd32e32c92e7f07e08ba908cd46fd1c4f419b1",
+          "validation/evidence/reference-model/physical-water-n24-growth-snapshot-batched-mass-r1.json": "524b2ae323951d7a4adf7b633e823ff20df62fdbd8599b4f3f3df409dc69f5b9"
+        },
+        "observed_unix": 1796655096.5688086,
+        "command": [
+          "/home/jfoster/miniconda3/envs/moose/bin/python",
+          "validation/reference_model/audit_accepted_history.py",
+          "physical-water-n24-growth-accepted-snapshot-r1",
+          "--mode",
+          "mechanical",
+          "--name",
+          "physical-water-n24-growth-snapshot-mechanical-r2",
+          "--domain-gate",
+          "physical-water-n24-growth-snapshot-domain-r1"
+        ],
+        "active_child": {
+          "pid": 581672,
+          "birth_ticks": 10738125
+        }
+      }
+    },
+    "physical-water-n24-growth-snapshot-scalar-comparison-r1": {
+      "confirmed_live": true,
+      "state": {
+        "stage": "waiting_for_original_scalar_mass",
+        "source_run_completion_verified": false,
+        "bindings": {
+          "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/compare-growth-snapshot-scalar-mass-r1.py": "b02f0e961b31e378f8ecd6d51fef5d41bece36f812b87d9c82f16a55e04a944d",
+          "validation/evidence/reference-model/physical-water-n24-growth-snapshot-audit-pipeline-r1-handoff-r1.json": "95b9a4eb48d9d9fa49ea00889e7bf0c6b43d0be92707bc653127edac8b333f46",
+          "validation/evidence/reference-model/physical-water-n24-growth-snapshot-batched-mass-r1.json": "524b2ae323951d7a4adf7b633e823ff20df62fdbd8599b4f3f3df409dc69f5b9"
+        },
+        "observed_unix": 1796655605.4817152,
+        "original_scalar_child_live": true
+      }
+    },
+    "gas-water-n24-four-step-physics-audits-r1": {
+      "confirmed_live": true,
+      "state": {
+        "stage": "fluid-work",
+        "started_unix": 1796655139.972189,
+        "case": "gas-water-n24-four-step-EV-ledger-control-r1",
+        "stages": [
+          {
+            "label": "transfer",
+            "exit_code": 0,
+            "receipt": "validation/evidence/reference-model/gas-water-n24-four-step-transfer-r1.json"
+          },
+          {
+            "label": "domain",
+            "exit_code": 0,
+            "receipt": "validation/evidence/reference-model/gas-water-n24-four-step-domain-r1.json"
+          },
+          {
+            "label": "mechanical",
+            "exit_code": 0,
+            "receipt": "validation/evidence/reference-model/gas-water-n24-four-step-mechanical-r1.json"
+          },
+          {
+            "label": "essential-work",
+            "exit_code": 0,
+            "receipt": "validation/evidence/reference-model/gas-water-n24-four-step-essential-work-r1.json"
+          }
+        ],
+        "bindings": {
+          "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/run-gas-water-four-step-physics-audits-r1.py": "34e7bf422c528c54b08850d10da73592bbb4a88815d3c116fc5fd95bb53670da",
+          "validation/evidence/reference-model/gas-water-n24-four-step-EV-ledger-control-r1.json": "8ab7407ba2310cba9a8335a6a22060452a9ece4e1070245bfa96dde10db57a00",
+          "validation/evidence/reference-model/scalar-last-gas-water-n24-field-control-r1.json": "8db248fa3854dea116818116a617a4037b64b52f481cb03267f40c0f9b9db221"
+        },
+        "observed_unix": 1796655388.608612,
+        "active_child": {
+          "pid": 592267,
+          "birth_ticks": 10767330,
+          "command": [
+            "/home/jfoster/miniconda3/envs/moose/bin/python",
+            "validation/reference_model/audit_compliant_fracture.py",
+            "gas-water-n24-four-step-EV-ledger-control-r1",
+            "--mode",
+            "fluid",
+            "--mechanical",
+            "gas-water-n24-four-step-essential-work-r1",
+            "--name",
+            "gas-water-n24-four-step-fluid-work-r1"
+          ]
+        }
+      }
+    },
+    "physical-water-n24-growth-snapshot-centerline-pipeline-r1": {
+      "confirmed_live": true,
+      "state": {
+        "stage": "waiting_for_completed_history_centerline_control",
+        "completed_control_child": {
+          "pid": 596130,
+          "birth_ticks": 10778342
+        },
+        "full_physics_acceptance_verified": false,
+        "physical_opening_resolution_verified": false,
+        "observed_unix": 1796655549.1021495
+      }
+    }
+  },
+  "bindings": {
+    "provenance/batched-compliant-mass-entropy-qualification-20261207-r1.json": "973db8be690e30675727f1bdf973cc12971aca218c06de68af7110403663ad31",
+    "validation/evidence/reference-model/physical-water-n24-snapshot-tip-reader-control-r3.json": "989325b5a00658cf97eb388e8c9e47e1c0531481145b00a9e458dc3c20229205",
+    "validation/evidence/reference-model/physical-water-n24-growth-snapshot-straight-tips-r1.json": "4fc8d0f03a7c4de1f646ea30c2bae0a3113b7b2a09e5db8174671d2fb0197ddf",
+    "validation/evidence/reference-model/physical-water-n24-growth-snapshot-tip-motion-r1.json": "84689e457c01918cf731ee3d46649081ba5120cca44a4451538d15ee6efba20a",
+    "build/reference-model/physical-water-n24-growth-snapshot-tip-motion-r1.pdf": "50d507caf278d3cc9418eee53218a2e94eaf9be368158c9034864a3a603f35d4",
+    "build/reference-model/physical-water-n24-growth-snapshot-tip-motion-r1.png": "15e131b1203938e0ae8a79fc8b43e287ab5827c71e73f39095acb3f9e5c6a213",
+    ".agent-runtime/detached-launches/physical-water-n24-growth-snapshot-audit-pipeline-r2-supervisor.json": "7224bdd5421fb144d0daaa9bf25454de7b8fa655dbc959ecf3ffbb50e6aec748",
+    ".agent-runtime/detached-launches/physical-water-n24-growth-snapshot-scalar-comparison-r1-supervisor.json": "612d45ae0dd0165cd3f20c5182b84ba291e747a87377b8c6d912eb4927327bed",
+    ".agent-runtime/detached-launches/gas-water-n24-four-step-physics-audits-r1-supervisor.json": "178e8ee690c952a06e3925e17d5dde5d06a8739812be2ccf9ac89a87605d9c46",
+    ".agent-runtime/detached-launches/physical-water-n24-growth-snapshot-centerline-pipeline-r1-supervisor.json": "a35809491c1b773010c7834b20ecc39fcff04e2359b27894bea61b036776a0b4"
+  }
+}

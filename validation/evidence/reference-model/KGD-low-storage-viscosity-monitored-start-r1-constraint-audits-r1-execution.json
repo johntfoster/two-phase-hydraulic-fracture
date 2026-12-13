@@ -1,0 +1,54 @@
+{
+  "scope": "Run the KGD physical suite with discrete damage-cone work accounted for.\n\nPreserve original short-run work results, including failures when nodes first\nreach full damage. All damage, mass, domain and storage checks are unchanged.\nThe work check adds the independently reconstructed endpoint constraint term\nat the original 2e-6 relative tolerance. This is an explicit audit extension;\nit does not label the original six-check suite as passed.\n",
+  "case": "KGD-low-storage-viscosity-monitored-start-r1",
+  "passed": true,
+  "stages": [
+    {
+      "label": "common-damage",
+      "exit_code": 0,
+      "receipt": "validation/evidence/reference-model/KGD-low-storage-viscosity-monitored-start-r1-original-audits-r2-common-damage.json"
+    },
+    {
+      "label": "damage-history",
+      "exit_code": 0,
+      "receipt": "validation/evidence/reference-model/KGD-low-storage-viscosity-monitored-start-r1-original-audits-r2-damage-history.json"
+    },
+    {
+      "label": "mass",
+      "exit_code": 0,
+      "receipt": "validation/evidence/reference-model/KGD-low-storage-viscosity-monitored-start-r1-original-audits-r2-mass.json"
+    },
+    {
+      "label": "admissibility",
+      "exit_code": 0,
+      "receipt": "validation/evidence/reference-model/KGD-low-storage-viscosity-monitored-start-r1-original-audits-r2-admissibility.json"
+    },
+    {
+      "label": "work",
+      "exit_code": 0,
+      "receipt": "validation/evidence/reference-model/KGD-low-storage-viscosity-monitored-start-r1-constraint-work-history-r1.json"
+    },
+    {
+      "label": "matrix-storage",
+      "exit_code": 0,
+      "receipt": "validation/evidence/reference-model/KGD-low-storage-viscosity-monitored-start-r1-original-audits-r2-matrix-storage.json"
+    }
+  ],
+  "original_physical_gates_unchanged": false,
+  "physical_tolerances_unchanged": true,
+  "damage_constraint_work_accounted": true,
+  "original_short_run_work": "validation/evidence/reference-model/KGD-low-storage-viscosity-monitored-start-r1-original-audits-r2-work.json",
+  "original_short_run_work_passed": true,
+  "full_KGD_agreement_verified": false,
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/audit_kgd_with_constraint_work.py": "11be231d739bace0e8d4f9eb5fcb3b76dd720907a4d011a1d8d6ed2a377ece03",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/verify_kgd_constraint_work.py": "64cc39ff97ab38f2339b64b85989c585afc7063de987c20f9b53e38df73c0dcd",
+    "validation/evidence/reference-model/KGD-low-storage-viscosity-monitored-start-r1-original-audits-r2-work.json": "a8d45fa9048c4a577d6b5b568cece9c72464715ba1ad604d4b45a5596b9fd3e2",
+    "validation/evidence/reference-model/KGD-low-storage-viscosity-monitored-start-r1-original-audits-r2-common-damage.json": "6e891d1ad41e83441d29325dda7708eeaf91d4cfa4d01cb18dc7103c13d49ed2",
+    "validation/evidence/reference-model/KGD-low-storage-viscosity-monitored-start-r1-original-audits-r2-damage-history.json": "a8f4ead43f734bc5019de03fa9c3c923613b210f666ed234e69cbcd0570cc016",
+    "validation/evidence/reference-model/KGD-low-storage-viscosity-monitored-start-r1-original-audits-r2-mass.json": "e4b1caff70a78ee4cb7d52a78e30ab23a7f467fdf6c4d945979fda19f2ca41ad",
+    "validation/evidence/reference-model/KGD-low-storage-viscosity-monitored-start-r1-original-audits-r2-admissibility.json": "743792886b0fdd66ef4f732f890505ebee2a428ac4d15363e42288efdfc197f4",
+    "validation/evidence/reference-model/KGD-low-storage-viscosity-monitored-start-r1-constraint-work-history-r1.json": "f615e378d79186d19043d74b71fb22047dae4331aa6bac132b73735a88eb2878",
+    "validation/evidence/reference-model/KGD-low-storage-viscosity-monitored-start-r1-original-audits-r2-matrix-storage.json": "f6b364408b70b9e13e4414a665409cbb5f4fa5bdcb7db0fa5c76d0704fd3ef2c"
+  }
+}

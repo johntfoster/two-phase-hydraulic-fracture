@@ -1,0 +1,82 @@
+{
+  "passed": true,
+  "scope": "Measure reference-source allocation around the starter centerline.\n\nRead the actual separable quartic water-source function and phase-field length\nfrom each input. Geometric reference strips are not damage-band widths or\nphysical openings. Source allocation alone does not explain crack growth.\n",
+  "records": [
+    {
+      "case": "pressure-work-compliant-skeleton-low-permeability-n24-t1-r1",
+      "source_start_nd": 0.050000000100000004,
+      "water_mass_source_rate_nd": 0.01,
+      "well_half_width_nd": 0.75,
+      "phase_field_length_nd": 0.1,
+      "well_half_width_over_ell": 7.5,
+      "source_integral": 0.9999999999999988,
+      "analytic_fraction": "(15/8)*(b/r-(2/3)*(b/r)^3+(1/5)*(b/r)^5), b=min(strip_half_width,r)",
+      "allocation": [
+        {
+          "reference_normal_strip_half_width_over_ell": 1,
+          "reference_normal_strip_half_width_nd": 0.1,
+          "source_fraction_inside_strip": 0.24705283950617282,
+          "source_fraction_outside_strip": 0.7529471604938272,
+          "independent_Gauss12_integral": 0.2470528395061727
+        },
+        {
+          "reference_normal_strip_half_width_over_ell": 2,
+          "reference_normal_strip_half_width_nd": 0.2,
+          "source_fraction_inside_strip": 0.47680197530864193,
+          "source_fraction_outside_strip": 0.5231980246913581,
+          "independent_Gauss12_integral": 0.4768019753086416
+        },
+        {
+          "reference_normal_strip_half_width_over_ell": 3,
+          "reference_normal_strip_half_width_nd": 0.30000000000000004,
+          "source_fraction_inside_strip": 0.6738400000000001,
+          "source_fraction_outside_strip": 0.3261599999999999,
+          "independent_Gauss12_integral": 0.6738399999999997
+        }
+      ],
+      "strip_is_measured_physical_opening": false
+    },
+    {
+      "case": "pressure-work-stiff-water-low-permeability-target8-verified-static-superlu-dist-mpi4-r1",
+      "source_start_nd": 0.050000000100000004,
+      "water_mass_source_rate_nd": 0.01,
+      "well_half_width_nd": 0.75,
+      "phase_field_length_nd": 0.1,
+      "well_half_width_over_ell": 7.5,
+      "source_integral": 0.9999999999999988,
+      "analytic_fraction": "(15/8)*(b/r-(2/3)*(b/r)^3+(1/5)*(b/r)^5), b=min(strip_half_width,r)",
+      "allocation": [
+        {
+          "reference_normal_strip_half_width_over_ell": 1,
+          "reference_normal_strip_half_width_nd": 0.1,
+          "source_fraction_inside_strip": 0.24705283950617282,
+          "source_fraction_outside_strip": 0.7529471604938272,
+          "independent_Gauss12_integral": 0.2470528395061727
+        },
+        {
+          "reference_normal_strip_half_width_over_ell": 2,
+          "reference_normal_strip_half_width_nd": 0.2,
+          "source_fraction_inside_strip": 0.47680197530864193,
+          "source_fraction_outside_strip": 0.5231980246913581,
+          "independent_Gauss12_integral": 0.4768019753086416
+        },
+        {
+          "reference_normal_strip_half_width_over_ell": 3,
+          "reference_normal_strip_half_width_nd": 0.30000000000000004,
+          "source_fraction_inside_strip": 0.6738400000000001,
+          "source_fraction_outside_strip": 0.3261599999999999,
+          "independent_Gauss12_integral": 0.6738399999999997
+        }
+      ],
+      "strip_is_measured_physical_opening": false
+    }
+  ],
+  "analytic_vs_Gauss12_absolute_gate": 2e-14,
+  "propagation_cause_established": false,
+  "physical_opening_range_verified": null,
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/verify_reference_well_allocation.py": "fa3bb827f9642c6f0a1ed695096ebba5cde18591064f14355d94677976c9a8de",
+    ".agent-runtime/reference-model/pressure-work-compliant-skeleton-low-permeability-n24-t1-r1/flow.i": "9a1fb295723dfd231e6cd116ef77ed2a91e70ecf0c88b85152048c90ca23c98b",
+    ".agent-runtime/reference-model/pressure-work-stiff-water-low-permeability-target8-verified-static-superlu-dist-mpi4-r1/flow.i": "be56cac954822e253756a21b799d7cf73dfd8888b22fcce39cd8442550d05dff"
+  }
+}

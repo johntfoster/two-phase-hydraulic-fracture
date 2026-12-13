@@ -1,0 +1,91 @@
+{
+  "scope": "One-solid intrinsic fracture with finite mechanical equilibrium preparation.\n\nPrepare displacement/damage at uniform prescribed phase pressures/saturation,\nthen initialize fluid inventories on that state. A source-free first flow step\nchecks stationarity before injection. No source-figure or opening-resolution\nagreement is implied. Preparation uses the same finite material, not a second law.\n",
+  "parameters": {
+    "name": "one-solid-intrinsic-mesh-guess-normal48-r1",
+    "cells": 8,
+    "gas": 0.0,
+    "capillary_curvature": 0.0,
+    "dt": 0.01,
+    "end": 0.06,
+    "rate": 0.1,
+    "water_bulk": 10.0,
+    "gas_viscosity": 0.05,
+    "water_viscosity": 0.2,
+    "well_half_width": 0.75,
+    "source_start_time": 0.01,
+    "mesh_file": "build/reference-model/transverse-mesh-continuation-r2/normal48.msh",
+    "preparation_initial_guess": "one-solid-intrinsic-mesh-guess-normal32-r1-prepare",
+    "prepare_only": true,
+    "quadrature_order": "FIFTH",
+    "prepared_from": null,
+    "app": ".agent-runtime/hydraulic-small-opening-cohort-r2/moose_app/four_phase_fracture-opt",
+    "material_interface": "one_solid_s_g_w",
+    "material": {
+      "G": 0.3,
+      "K": 0.6,
+      "K_s": 3.0,
+      "reference_solid_fraction": 0.8,
+      "reference_density": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "toughness": 0.0025,
+      "length": 0.5,
+      "degradation_shape": 1.01,
+      "gas_viscosity": 0.05,
+      "water_viscosity": 0.2,
+      "permeability": 1e-05
+    },
+    "matched": false,
+    "freeze": false,
+    "condense_solid_velocity": true,
+    "point_trace": "arithmetic",
+    "gas_source_fraction": 0.0,
+    "viscosity_units": "fixed_verification_units_not_a_validated_physical_opening_range",
+    "preparation": "same_finite_material_uniform_pressure_and_saturation_equilibrium_before_fluid_inventory",
+    "reference_mesh_kind": "file_QUAD9",
+    "reference_mesh_sha256": "ed87a18d9daf6d081c62ed2734dc9bb995bc70e79e383f3e4f0abfdd2443d074",
+    "reference_mesh_runtime_path": ".agent-runtime/reference-meshes/ed87a18d9daf6d081c62ed2734dc9bb995bc70e79e383f3e4f0abfdd2443d074.msh",
+    "bulk_subdomain": "domain",
+    "preparation_initial_guess_receipt_sha256": "4c664b7ab751f54ef96c1484b2570a674c73da4cd746fd14b44ef55aae69fa12",
+    "preparation_initial_guess_exodus_sha256": "3f529d6b21b9a4811eb9d9da0b20b3112e42e1b41d9443da3a50d8fed77ec4e7",
+    "initial_guess_is_not_a_loading_history": true,
+    "stage": "mechanical_preparation"
+  },
+  "exit_code": 0,
+  "history": [
+    {
+      "time": "0",
+      "energy": "0.0044846709567465"
+    },
+    {
+      "time": "1",
+      "energy": "0.0044733357182894"
+    }
+  ],
+  "observed_process": {
+    "pid": 2448332,
+    "birth_ticks": 54477368,
+    "libraries": {
+      "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/hydraulic-small-opening-cohort-r2/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "207202fcdf5585252d9ceb2256eec2545a47d1768ea69fd419ce086a98e06903"
+    }
+  },
+  "library_sha256": "207202fcdf5585252d9ceb2256eec2545a47d1768ea69fd419ce086a98e06903",
+  "library_unchanged": true,
+  "input_sha256": "cb8d1eb093cfaafa640a1914dd6fd2d9158f1a6a805b1cf87c140501a5c77ea1",
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/prepared-intrinsic-mesh-guess-driver-r1/prepared_intrinsic_fracture.py": "546103f93218aa63fea7b0256cd230df72a7c921561407ba01dc6837e365642c",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/prepared-intrinsic-mesh-guess-driver-r1/fracture_injection.py": "2b08edbe32f741fe2863857a575500d0ce0a5042b4691c2354a3888e17e7005b",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/prepared-intrinsic-mesh-guess-driver-r1/input_file.py": "2a981b5a4d908f2407aaad0d946c6f1636154b8b693c18c7703875d210575fd9",
+    ".agent-runtime/reference-model/one-solid-intrinsic-mesh-guess-normal48-r1/prepare.i": "cb8d1eb093cfaafa640a1914dd6fd2d9158f1a6a805b1cf87c140501a5c77ea1",
+    ".agent-runtime/reference-model/one-solid-intrinsic-mesh-guess-normal48-r1/one-solid-intrinsic-mesh-guess-normal48-r1-prepare.log": "792b849df0c51e86f726c4cd1a2e0046c5dace295b70c1a022a345dc0f9328bf",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/hydraulic-small-opening-cohort-r2/moose_app/four_phase_fracture-opt": "7ac436fb61aabde7950da0afb253c1204dbb400ac2e36f334ba610dfeaabf373",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/hydraulic-small-opening-cohort-r2/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "207202fcdf5585252d9ceb2256eec2545a47d1768ea69fd419ce086a98e06903",
+    "build/reference-model/one-solid-intrinsic-mesh-guess-normal48-r1-prepare.e": "50afbef189c3605291f1b6e0d048295718015e0d23482f99491194b7c7f254b7",
+    "build/reference-model/one-solid-intrinsic-mesh-guess-normal48-r1-prepare.csv": "62efb0529c912712742460b799d0c00f0225c0668c0106cc86558a086ef0d6bc",
+    ".agent-runtime/reference-meshes/ed87a18d9daf6d081c62ed2734dc9bb995bc70e79e383f3e4f0abfdd2443d074.msh": "ed87a18d9daf6d081c62ed2734dc9bb995bc70e79e383f3e4f0abfdd2443d074",
+    "validation/evidence/reference-model/one-solid-intrinsic-mesh-guess-normal32-r1-prepare.json": "4c664b7ab751f54ef96c1484b2570a674c73da4cd746fd14b44ef55aae69fa12",
+    "build/reference-model/one-solid-intrinsic-mesh-guess-normal32-r1-prepare.e": "3f529d6b21b9a4811eb9d9da0b20b3112e42e1b41d9443da3a50d8fed77ec4e7"
+  }
+}

@@ -1,0 +1,186 @@
+\subsection{Consolidation with an explicit reservoir surface}
+\label{sec:wl-consolidation-checks}
+
+We test the intact poromechanical response by compressing a layer of
+reference thickness $L$. Its left surface is loaded by a fluid reservoir
+at pressure $p_0$, and its right surface is fixed and impermeable.
+The initial state is the uniform undrained equilibrium under that load.
+Gas is absent and damage is held at zero. The finite constituent law
+remains active, with explicit $\beta_s=0$; at zero damage this choice
+coincides with the intact reference response.
+
+For the small-strain comparison, let $K_w$ denote the intrinsic water bulk
+modulus and $\varphi_0$ the reference porosity. The intact pressure-storage
+coefficient $S_p$, undrained bulk modulus $K_u$ and consolidation diffusivity
+$c$ are
+\begin{align}
+ B&=1-K/K_s,\qquad S_p=\frac{B-\varphi_0}{K_s}+\frac{\varphi_0}{K_w},
+ \label{eq:wl-consolidation-storage}\\
+ K_u&=K+\frac{B^2}{S_p},\qquad
+ c=\frac{\kappa}{\mu_w^{\rm visc}}
+       \left(S_p+\frac{B^2}{K+4G/3}\right)^{-1}.
+ \label{eq:wl-consolidation-diffusivity}
+\end{align}
+Here $\kappa$ is the intact permeability and $\mu_w^{\rm visc}$ is water
+viscosity. These coefficients give the consolidation problem in
+Eq.~(4.6) of \cite{wilson2016hydraulic}. Write
+$\tau=ct/(4L^2)$ and $\Pi_i=B/[S_p(K_u+4G/3)]$ for the dimensionless time
+and initial undrained pressure ratio. The far-boundary and layer-average
+pressure ratios are
+\begin{align}
+ \frac{\bar p_w(L,t)}{p_0}
+ &=1-(1-\Pi_i)\sum_{n=0}^{\infty}
+   \frac{4(-1)^n}{\pi(2n+1)}e^{-(2n+1)^2\pi^2\tau},
+ \label{eq:wl-consolidation-pressure-series}\\
+ \Pi_{\rm av}(\tau)
+ &=1-(1-\Pi_i)\sum_{n=0}^{\infty}
+   \frac{8}{\pi^2(2n+1)^2}e^{-(2n+1)^2\pi^2\tau}.
+ \label{eq:wl-consolidation-average-series}
+\end{align}
+With $u^*=p_0L/(K_u+4G/3)$, integration of the axial strain gives
+\begin{equation}
+ \frac{u(0,t)}{u^*}
+ =\frac{K_u+4G/3}{K+4G/3}\left[1-B\Pi_{\rm av}(\tau)\right].
+ \label{eq:wl-consolidation-settlement-series}
+\end{equation}
+
+The nondimensional data are $G=1$, $\nu=0.22$, $\nu_u=0.26$, $B=0.45$,
+$\varphi_0=0.1$, $L=200$, $\kappa=\mu_w^{\rm visc}=1$ and $p_0=10^{-4}$.
+Matching these drained and undrained moduli gives $K=1.452381$,
+$K_s=2.640693$ and $K_w=0.182529$. Thus, water is explicitly compressible
+in this comparison. We match the source's listed effective storage data;
+the incompressibility statement in its Fig.~4 caption is a separate
+assumption. The computations use the finite material at this small load,
+while Eqs.~\eqref{eq:wl-consolidation-pressure-series}--\eqref{eq:wl-consolidation-settlement-series}
+are linearized references.
+
+Displacement, solid velocity and relative water flux use quadratic elements.
+Pressure uses continuous linear elements enriched by cell constants, with
+the centered shared mass flux and reservoir pressure penalty in
+Eqs.~\eqref{eq:active-eg-phase-flux} and~\eqref{eq:active-eg-reservoir-flux}.
+The saturation gradient and jump are zero, so the paired artificial
+saturation-diffusion terms vanish. This comparison tests consolidation;
+the entropy detector and saturation transport are tested separately by
+the matrix floods.
+
+Table~\ref{tab:wl-consolidation-checks} gives the completed joint space and
+time refinements. Times are spaced logarithmically over
+$10^{-5}\leq\tau\leq1$, and backward Euler advances the separate water
+inventory. The maximum errors decrease by approximately one half when
+both the cell and time-step counts double. Joint refinement does not
+isolate spatial and temporal errors or remove the finite-load correction.
+\begin{table}[htbp]
+ \centering
+ \caption{Maximum normalized errors of the intact finite-material
+ consolidation solution against the linearized series.}
+ \label{tab:wl-consolidation-checks}
+ \begin{tabular}{rrrr}
+  Cells & Time steps & Settlement error & Pressure error \\
+  \hline
+  100 & 40 & $1.12365\times10^{-2}$ & $3.54961\times10^{-2}$ \\
+  200 & 80 & $5.86410\times10^{-3}$ & $1.85614\times10^{-2}$ \\
+  400 & 160 & $2.96558\times10^{-3}$ & $9.42156\times10^{-3}$
+ \end{tabular}
+\end{table}
+
+An independent field reconstruction solves the intact mineral equation
+and integrates each cell inventory using the saved quadratic deformation
+and enriched pressure. It checks both the cell and continuous mass rows,
+including the interior pressure penalty and reservoir boundary flux.
+Across these three histories, the maximum mass-rate defects are below
+$1.24\times10^{-13}$, the inventory difference from the application is
+below $6.44\times10^{-13}$ and the global inventory defect is below
+$4.28\times10^{-8}$. Sampled volume and element-end states have positive
+Jacobian, pore fraction and water density. These are sampled admissibility
+checks. Omitting the interior pressure-penalty flux gives a mass-rate
+defect of $7.10\times10^{-6}$ in the separate 40-cell control, above the
+unchanged $10^{-8}$ gate. The diffuse-surface curves and crack propagation require separate comparisons.
+
+Figure~\ref{fig:wl-consolidation-current} compares these solutions with the
+explicit-surface curves in Fig.~4(c,d) of \cite{wilson2016hydraulic} and
+the independent series. We interpolate each computed curve in logarithmic
+time at the digitized source samples. The finest maximum normalized
+differences from those samples are $1.685\times10^{-3}$ for settlement
+and $2.796\times10^{-3}$ for pressure. These source-curve differences
+and the series errors in Table~\ref{tab:wl-consolidation-checks} are
+separate comparisons.
+\begin{figure}[htbp]
+ \centering
+ \includegraphics[width=\linewidth]{build/reference-model/wilson-landis/explicit-grain-WL-figure04-explicit-labeled-r2.pdf}
+ \caption{Current one-solid finite-material counterparts to
+ Wilson--Landis Fig.~4(c,d), with explicit zero damaged-grain compliance.
+ The colored curves are fresh computations, the dotted curves are the
+ digitized published results, and the dashed curves are the independent
+ linearized series. Compressible water matches the listed effective storage.
+ The boundary is an explicit reservoir surface; the diffuse-surface curves
+ are a separate comparison.}
+ \label{fig:wl-consolidation-current}
+\end{figure}
+
+\paragraph{Diffuse surface.}
+The phase-field counterpart places a reservoir on the same mesh at
+$-R\leq X\leq0$, following the geometry in Fig.~4(b) and the pressure
+and damage data in Eq.~(4.8) of \cite{wilson2016hydraulic}. We prescribe
+\begin{equation}
+ \bar p_w=p_0,\qquad \alpha=1,\qquad -R\leq X\leq0,
+ \label{eq:wl-diffuse-reservoir-data}
+\end{equation}
+and extend the normal solid displacement and velocity constantly through
+the reservoir:
+\begin{equation}
+ u(X,t)=u(0,t),\qquad v_s(X,t)=v_s(0,t),\qquad -R\leq X\leq0.
+ \label{eq:wl-diffuse-reservoir-motion}
+\end{equation}
+The interface motion remains unknown. Its constant extension is an
+additional reservoir assumption, enforced by nodal equality penalties.
+The pressure enrichment is zero in the reservoir. The interface at $X=0$
+is internal, and its tractions follow from the coupled solution.
+For $X>0$, damage starts from $\exp[-X/(2\ell_0)]$ and obeys the
+irreversibility constraint. The material uses explicit $\beta_s=0$ and
+$G_{cs}=10^{-8}$, with the other material data unchanged. Flow uses the
+named benchmark potential in Eq.~\eqref{eq:legacy-eg-flux-rate} and the
+printed bulk correction in Eq.~\eqref{eq:printed-wl-bulk-rate}, with
+$\mu_{w,{\rm app}}^{\rm visc}=\mu_w^{\rm visc}$ in this consolidation fixture.
+
+We take $R=10\ell_0$. Coarse controls with 80 positive-side cells and
+12 time steps double the reservoir width or increase the motion-equality
+penalty tenfold. Both controls leave normalized settlement unchanged;
+the maximum normalized pressure difference is below $1.01\times10^{-14}$.
+Prescribed reservoir mass rows supply reaction sources. We therefore
+check the unconstrained positive-side inventory using the shared numerical
+mass flux at $X=0$, rather than treating the entire reservoir as closed.
+The 400-cell, 80-step case passes this ledger with maximum cell mass-rate
+defect $8.89\times10^{-14}$ and global solid-region water-inventory defect
+$4.30\times10^{-8}$. Its sampled pore fractions remain positive.
+
+We refine space and time together from 400 cells and 80 steps to
+1600 cells and 320 steps. The maximum changes between successive
+solutions decrease from $2.774\times10^{-3}$ to $1.448\times10^{-3}$
+for normalized settlement and from $9.042\times10^{-3}$ to
+$4.686\times10^{-3}$ for normalized pressure. These joint refinements
+do not separate spatial and temporal errors. All three histories pass
+the independent positive-side mass ledger. On the finest mesh, the
+maximum cell mass-rate defect is $1.01\times10^{-13}$, the inventory
+difference from the application is $1.20\times10^{-12}$ and the global
+water-inventory defect is $1.20\times10^{-8}$.
+
+Figure~\ref{fig:wl-diffuse-consolidation-current} shows the diffuse-surface
+comparisons. At the finest resolution, the maximum normalized differences
+from the digitized published curves are $6.157\times10^{-3}$ for
+settlement and $1.292\times10^{-2}$ for pressure. These differences
+increase over the present refinement sequence, even as the differences
+between computed solutions decrease. The calculations therefore retain
+a discrepancy with the source curves under the stated reservoir and
+material assumptions. The intact Biot series is a separate reference;
+it does not include the diffuse damaged surface.
+\begin{figure}[htbp]
+ \centering
+ \includegraphics[width=\linewidth]{build/reference-model/wilson-landis/explicit-grain-WL-figure04-diffuse-labeled-r1.pdf}
+ \caption{Diffuse-surface counterparts to Wilson--Landis Fig.~4(c,d).
+ Colored curves show joint space and time refinement with the current
+ finite material and explicit zero damaged-grain compliance. The
+ dash-dotted curves are digitized published results, and the dashed
+ curves are the intact Biot series. The reservoir motion extension and
+ compressible-water storage are the assumptions stated in the text.}
+ \label{fig:wl-diffuse-consolidation-current}
+\end{figure}

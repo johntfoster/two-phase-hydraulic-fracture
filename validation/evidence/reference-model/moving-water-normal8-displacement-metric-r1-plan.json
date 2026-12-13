@@ -1,0 +1,46 @@
+{
+  "scope": "Fine five-step numerical minimization followed by the original static problem; no physical flow or opening gate claimed",
+  "required_passed_controls": [
+    "validation/evidence/reference-model/static-displacement-metric-patch-r1.json",
+    "validation/evidence/reference-model/static-displacement-metric-auditor-zero-r1-comparison.json",
+    "validation/evidence/reference-model/static-displacement-metric-coarse-controls-r1-owner-execution.json",
+    "validation/evidence/reference-model/moving-water-normal8-displacement-metric-r1-input-equivalence-r1.json"
+  ],
+  "preserved_strict_reference_comparison": "validation/evidence/reference-model/static-energy-merit-r5-coarse-r1-reference-comparison-r1.json",
+  "strict_reference_field_gate_not_changed": true,
+  "field_difference_scope": "5.3868e-10 at reference damage8.4316e-9; where damage>=.001 the maximum difference is2.22045e-16. Physical force, damage, energy and domain gates pass independently.",
+  "ordinary_KGD_resource_owner": {
+    "pid": 1274335,
+    "birth_ticks": 47232411,
+    "script": ".agent-runtime/queue-KGD-viscosity-target50-three-rank-ordinary-overlap-r1.py",
+    "script_sha256": "c1e940e1fcb1e87870d71d7582a952a6391f301ce8430d90c348b5c4849bbbf9",
+    "started_unix": 1797020039.4204648
+  },
+  "ordinary_KGD_success_not_required_for_independent_static_physics": true,
+  "cpus": [
+    4
+  ],
+  "mpi_ranks": 1,
+  "physical_cores": 1,
+  "five_numerical_steps": true,
+  "numerical_pseudo_dt": 0.001,
+  "displacement_metric": 100,
+  "damage_metric": 1,
+  "physical_beta_s": 3.3333333333333335e-05,
+  "nonlinear_and_physical_gates_unchanged": true,
+  "numerical_wall_seconds": 14400,
+  "original_static_wall_seconds": 7200,
+  "original_KGD_allocations_unchanged": true,
+  "bindings": {
+    ".agent-runtime/queue-moving-water-normal8-displacement-metric-r1.py": "bf7e29944f3f49566f380b3360ab22d84d01e71626ce2b0bb4bac8077fc50bbf",
+    "validation/evidence/reference-model/static-displacement-metric-patch-r1.json": "929c1828985e95e2b426b9c4d55114beac066e97ed9106383078e9d1ea669073",
+    "validation/evidence/reference-model/static-displacement-metric-auditor-zero-r1-comparison.json": "14c335347aafc91728375388c87326d2e7d4fb70a33bbf29757dacd515f4a1e9",
+    "validation/evidence/reference-model/static-displacement-metric-coarse-controls-r1-owner-execution.json": "4429bf0892d6119f6120f4c6b1530c965eaeb624fff38e44ed17bb4bf14a3f54",
+    "validation/evidence/reference-model/moving-water-normal8-displacement-metric-r1-input-equivalence-r1.json": "716d4dc0aa485961e44ea1961f188ed62e2f7ab97468d361d07fffb7a35478f7",
+    "validation/reference_model/prepare_static_energy_merit_initializer_r8.py": "d89a88fa9e209fb0d620391878bb5c52673b97b5e034fc36113112affc842026",
+    "validation/reference_model/audit_static_proximal_initializer_r2.py": "13c37a90f6f37c4e6f21b4010b18f82999d85b32a5c4ff54dd09888a23446fac",
+    "validation/evidence/reference-model/moving-water-normal8-displacement-metric-r1-input-r1.json": "347695f30a6d1462f0dae37620a2ed37c641e7a3210ff5d7f1f4bdf70b7f1ff5",
+    "validation/evidence/reference-model/static-frozen-direction-normal8-capped-diagnosis-r1.json": "58313d54442486a3614af764c728a35e38f60430eca40a4ee361b26b148791c1",
+    "validation/evidence/reference-model/static-energy-merit-r5-reference-difference-localization-r1.json": "6f655f757b57f265a637a7c4248e0c9bafefb82e76651c7f923b08cae1ca94fd"
+  }
+}

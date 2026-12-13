@@ -1,0 +1,90 @@
+{
+  "created_utc": "2026-12-08T13:48:47.243047+00:00",
+  "scope": "Own refined equilibrium acceptance and verified forward process observations; no accepted loaded state, propagation or opening range inferred.",
+  "own_refined_static_equilibrium_and_domain_passed": true,
+  "static_force_divided_by_G": 1.7257248714309403e-12,
+  "static_damage_KKT": 6.916865761642969e-11,
+  "static_relative_energy_difference": 3.534169144361435e-14,
+  "fresh_water_loading_live_workers": [
+    {
+      "pid": 3126892,
+      "birth_ticks": 18974638,
+      "rank": 0,
+      "cpu": 4
+    },
+    {
+      "pid": 3126893,
+      "birth_ticks": 18974638,
+      "rank": 1,
+      "cpu": 9
+    },
+    {
+      "pid": 3126894,
+      "birth_ticks": 18974638,
+      "rank": 2,
+      "cpu": 14
+    },
+    {
+      "pid": 3126895,
+      "birth_ticks": 18974638,
+      "rank": 3,
+      "cpu": 15
+    }
+  ],
+  "live_controller_witnesses": [
+    {
+      "pid": 3112356,
+      "birth_ticks": 18947692,
+      "command": "bash .agent/shared/skills/setup-moose-conda/scripts/moose_conda_env.sh run -- python3 .agent-runtime/queue-reliable-lu-target8-forward-r1.py ",
+      "live_at_checkpoint": true
+    },
+    {
+      "pid": 3130915,
+      "birth_ticks": 18981353,
+      "command": "bash .agent/shared/skills/setup-moose-conda/scripts/moose_conda_env.sh run -- python3 .agent-runtime/queue-reliable-target16-forward-r1.py ",
+      "live_at_checkpoint": true
+    },
+    {
+      "pid": 3140425,
+      "birth_ticks": 18996447,
+      "command": "bash .agent/shared/skills/setup-moose-conda/scripts/moose_conda_env.sh run -- python3 .agent-runtime/queue-localwell-t0p3-current-flow-r1.py ",
+      "live_at_checkpoint": true
+    }
+  ],
+  "new_inventories": true,
+  "native_restart": false,
+  "physical_grain_compliance": "1/K_s",
+  "physical_water_viscosity_Pa_s": 0.001,
+  "capillary_two_phase_followup": "same positive law in matrix, transition and fully damaged material",
+  "target16_waits_for_target8_checks": true,
+  "loading_aggregate_RSS_cap_bytes": 17179869184,
+  "localwell_source_end_seconds_unchanged": 1.0,
+  "localwell_accepted_prefix_seconds": 0.3,
+  "localwell_sampled_min_corner_porosity": 0.1898405879217453,
+  "localwell_damage_contour_advances_m": [
+    1.3644597853357254e-08,
+    9.096398568608778e-09,
+    4.548199283860299e-09
+  ],
+  "localwell_reference_cell_spacing_m": 0.000125,
+  "resolved_propagation_verified": false,
+  "refined_nonlinear_loading_verified": false,
+  "physical_opening_range_verified": null,
+  "canonical_manuscript_changed": false,
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/checkpoint-refined-forward-r1.py": "acce369ed7cf840ba4e4bd039d18e9e2382b8274c897fa76bce5f79b1d7c1388",
+    "provenance/reliable-linear-refinement-six-control-qualification-20261208-r1.json": "6c23723a035c4a260982350f7b9b15998ac33c810c2ff98908751c797431f296",
+    "validation/evidence/reference-model/graded-original-accurate-residual-r2.json": "cd446b0c938dd570fb04c68be4e3f1d252fed6b2527bd832f6aa2a6acba5ed76",
+    "validation/evidence/reference-model/reliable-lu-physical-water-target8-preparation-r1-prepare.json": "9cd97af9d0ab6ea5b9cc8ac1a206ab83530efd9d070cf0b1c974241dbb65b0fb",
+    "validation/evidence/reference-model/reliable-lu-physical-water-target8-preparation-r1-equilibrium-r1.json": "b3dd970c7b63c58bba88c9556dd0576137ce4a71a3c84717e94a9623db4fb387",
+    "validation/evidence/reference-model/reliable-lu-physical-water-target8-preparation-r1-domain-r1.json": "35cac7b920a9f2c56bb98cafd26b965b5834336d2ba5338f28bb53d905b40bc2",
+    "validation/evidence/reference-model/reliable-lu-physical-water-target8-preparation-r1-queue-execution-r2.json": "2a0b9c691f77a431426965a4c53e90d6bee6f2676be56556e2b9e8820404da13",
+    ".agent-runtime/reference-model/reliable-lu-physical-water-target8-four-step-r1/reliable-solver-input-contract.json": "b8e82f957a19e3fa13ef94c1805797be0c65c027781ebada5356e2034f13bb6f",
+    "validation/evidence/reference-model/localwell-n48-water-t0p3-accepted-snapshot-r1.json": "fff82f2b033fda6777f2c20069e2f4325b55ea0ffe6573b00db572577344f9dc",
+    "validation/evidence/reference-model/localwell-n48-water-t0p3-domain-r1.json": "ac0d60b0878f134fc0ce19fce8f5b9df77c803c64a696e35ce7c259838963050",
+    "validation/evidence/reference-model/localwell-n48-water-t0p3-tip-r1.json": "7a86cb7be17507c2ca705f0efabef458e51627a53ff5882ec47c4f1cd6f82efe",
+    ".agent-runtime/detached-launches/reliable-lu-target8-forward-r1-queue-launch.json": "771acc0a3bc492ca4b477eda95e6acdf33340bfb407f45060805a7b133e201f8",
+    ".agent-runtime/detached-launches/reliable-lu-target16-forward-r1-queue-launch.json": "72657ebfca8ecd9f4c9c088e42eb4312bde3e5111b4252d124af18e08afc53ee",
+    ".agent-runtime/detached-launches/localwell-t0p3-current-flow-r1-launch.json": "6c18490079924425ac8c88fdeec3dde914db6f203efdcb8005def3aabbf71208"
+  }
+}

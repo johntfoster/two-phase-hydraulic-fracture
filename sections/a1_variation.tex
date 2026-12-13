@@ -1,0 +1,138 @@
+\section{Hamilton--d'Alembert variation}
+\label{app:variation}
+
+This appendix derives the reversible relations of
+Section~\ref{sec:governing} from a constrained variational statement,
+following the parent theory~\cite{parent2026}. Each phase carries its fixed
+reference mass density $\rho_{\xi0}$ on its own material region
+$\mathcal B_{\xi0}$, with Jacobian $J_\xi$ ($J_s=J$). The statement is
+\begin{equation}
+ \delta\int_{t_1}^{t_2}(T-U)\,dt+
+ \int_{t_1}^{t_2}(\delta W+\delta C_1+\delta C_2)\,dt=0,
+ \label{eq:app-action}
+\end{equation}
+with kinetic energy
+$T=\int_{\mathcal B}\sum_\xi\rho_\xi|\mathbf v_\xi|^2/2\,dv$ and stored energy
+$U=\int_{\mathcal B}(\sum_\xi\rho_\xi\psi_\xi+\phi\gamma)\,dv$. The solid specific
+energy is $\psi_s=\psi_s^{\rm b}+h_s/\bar\rho_s$, where
+$\rho_{s0}\psi_s^{\rm b}$ is the bulk part of Eq.~\eqref{eq:solid-energy} and
+$h_s$ is the crack energy per unit current solid volume. The constraints
+require that the phase volumes fill the mixture and that each phase volume
+agree with its mass and intrinsic density:
+\begin{equation}
+ C_1=\int_{\mathcal B}\lambda\left(\sum_\xi\phi_\xi-1\right)dv,\qquad
+ C_2=\sum_\xi\int_{\mathcal B_{\xi0}}\pi_\xi
+ \left(J_\xi-\frac{\rho_{\xi0}}{\phi_\xi\bar\rho_\xi}\right)dV_\xi .
+ \label{eq:app-constraints}
+\end{equation}
+The virtual work combines body forces, interphase forces, boundary
+tractions and crack microforces:
+\begin{equation}
+ \delta W=
+ \int_{\mathcal B}\sum_\xi
+       \left(\rho_\xi\mathbf g+\mathbf b_\xi\right)\cdot\delta\mathbf x_\xi\,dv
+ +\int_{\partial\mathcal B}\sum_\xi\mathbf t_\xi\cdot\delta\mathbf x_\xi\,da
+ -\int_{\mathcal B}R_\alpha\delta\alpha\,dv ,
+ \label{eq:app-virtual-work}
+\end{equation}
+where $\sum_\xi\mathbf b_\xi=\mathbf 0$. At an impermeable boundary the fluid
+and solid variations share their normal component, so only the sum of the
+phase normal tractions is prescribed there.
+
+\paragraph{Pressures.}
+Varying the intrinsic densities gives the multipliers
+$\pi_\xi=\phi_\xi\bar p_\xi$ with intrinsic pressures
+\begin{equation}
+ \bar p_s=\bar\rho_s^2\frac{\partial\psi_s^{\rm b}}{\partial\bar\rho_s}-h_s,
+ \qquad
+ \bar p_f=\bar\rho_f^2\frac{d\psi_f}{d\bar\rho_f}.
+ \label{eq:app-pressures}
+\end{equation}
+The crack energy enters $\bar p_s$ with a negative sign because $h_s$ is
+measured per unit current solid volume. Varying the fractions gives
+$\bar p_\xi-\gamma_\xi=-\lambda$ for every phase, with $\gamma_s=0$. Setting
+$\bar p_E=-\lambda$ yields Eq.~\eqref{eq:pressure-equilibrium}. In terms of
+the reference variables of Eq.~\eqref{eq:solid-energy}, $\bar p_s=\bar p_E$ is
+$\partial W/\partial\bar J=-\phi_{s0}\bar p_E$, which is the mineral
+equation~\eqref{eq:mineral-equation}.
+
+\paragraph{Motions.}
+Varying the solid motion at fixed reference crack gradient gives the
+effective solid stress
+\begin{equation}
+ \boldsymbol\sigma_s'=\rho_s\frac{\partial\psi_s^{\rm b}}{\partial\mathbf F}
+ \mathbf F^T-\nabla_{\mathbf x}\alpha\otimes\boldsymbol\xi_\alpha ,
+ \label{eq:app-effective-stress}
+\end{equation}
+where the second term comes from the deformation dependence of
+$\nabla_{\mathbf x}\alpha$ in Eq.~\eqref{eq:crack-gradient}. The capillary
+energy is integrated over a region that moves with the solid, so its
+variation contains a boundary term. It also depends on $\alpha$, which is
+carried by the solid, so that its spatial variation is
+$\delta\alpha-\delta\mathbf x_s\cdot\nabla_{\mathbf x}\alpha$:
+\begin{equation}
+ \delta\int_{\mathcal B(t)}\phi\gamma\,dv
+ =\int_{\mathcal B}\sum_f\gamma_f
+  \left(\delta_f\phi_f-\delta\mathbf x_f\cdot\nabla_{\mathbf x}\phi_f\right)dv
+ +\int_{\mathcal B}\phi\frac{\partial\gamma}{\partial\alpha}
+  \left(\delta\alpha-\delta\mathbf x_s\cdot\nabla_{\mathbf x}\alpha\right)dv
+ +\int_{\partial\mathcal B}\phi\gamma\,\delta\mathbf x_s\cdot\mathbf n\,da .
+ \label{eq:app-domain-variation}
+\end{equation}
+Collecting terms gives the phase momentum balances
+\begin{equation}
+ \begin{aligned}
+ \rho_s\mathbf a_s
+ &=\nabla_{\mathbf x}\cdot\boldsymbol\sigma_s'
+ -(1-\phi)\nabla_{\mathbf x}\bar p_E
+ +\phi\frac{\partial\gamma}{\partial\alpha}\nabla_{\mathbf x}\alpha
+ +\rho_s\mathbf g+\mathbf b_s,\\
+ \rho_f\mathbf a_f&=-\phi_f\nabla_{\mathbf x}\bar p_f
+ +\rho_f\mathbf g+\mathbf b_f,
+ \end{aligned}
+ \label{eq:app-momentum}
+\end{equation}
+and the natural tractions
+\begin{equation}
+ \mathbf t_s=\left[\boldsymbol\sigma_s'-(1-\phi)\bar p_E\mathbf I
+              +\phi\gamma\mathbf I\right]\mathbf n,\qquad
+ \mathbf t_f=-\phi_f\bar p_f\mathbf n .
+ \label{eq:app-tractions}
+\end{equation}
+Summing Eq.~\eqref{eq:app-momentum} over the phases and using
+$\bar p_f=\bar p_E+\gamma_f$ with
+$\sum_f\phi_f\nabla_{\mathbf x}\gamma_f
+=\phi\,(\partial\gamma/\partial\alpha)\nabla_{\mathbf x}\alpha$, which follows
+from Euler's identity and the chain rule, gives the same capillary force with
+opposite sign from the fluids. The two cancel, and
+\begin{equation}
+ \sum_\xi\rho_\xi\mathbf a_\xi
+ =\nabla_{\mathbf x}\cdot\left(\boldsymbol\sigma_s'-\bar p_E\mathbf I\right)
+  +\rho\mathbf g .
+ \label{eq:app-total-momentum}
+\end{equation}
+Its reference form with negligible accelerations is
+Eq.~\eqref{eq:total-momentum}, with
+$\mathbf P=J(\boldsymbol\sigma_s'-\bar p_E\mathbf I)\mathbf F^{-T}$. Writing
+$J\rho_s\psi_s^{\rm b}+J\phi_sh_s=W$ shows that this equals
+Eq.~\eqref{eq:total-stress}. Adding the viscous stresses of
+Eq.~\eqref{eq:viscous-stress} to the fluid equations gives
+Eq.~\eqref{eq:brinkman}.
+
+\paragraph{Crack field.}
+Varying $\alpha$ gives the energetic force and microstress
+\begin{equation}
+ Y=\rho_s\frac{\partial\psi_s^{\rm b}}{\partial\alpha}
+   +\phi_s\frac{G_{cs}}{2\ell_0}\alpha
+   +\phi\frac{\partial\gamma}{\partial\alpha},\qquad
+ \boldsymbol\xi_\alpha=2\phi_sG_{cs}\ell_0\nabla_{\mathbf x}\alpha,
+ \label{eq:app-damage-force}
+\end{equation}
+per unit current volume, the last term from
+Eq.~\eqref{eq:app-domain-variation}, and the microforce balance
+$Y+R_\alpha-\nabla_{\mathbf x}\cdot\boldsymbol\xi_\alpha=0$. Multiplying by $J$
+and pulling back gives Eqs.~\eqref{eq:damage-force-definition}
+and~\eqref{eq:microforce-balance} with $Y_0=JY$. The divergence of
+$\boldsymbol\xi_\alpha$ contains gradients of the solid fraction and of the
+deformation metric, so the crack equation is not a Laplacian with constant
+coefficient once the solid deforms.

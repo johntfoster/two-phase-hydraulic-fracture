@@ -1,0 +1,36 @@
+{
+  "observed_utc": "2026-12-04T08:07:58.771303+00:00",
+  "scope": "Held-damage coupled reservoir Jacobian; framework kinematic row transfer versus equality penalty",
+  "relative_Jacobian_errors": {
+    "kinematic": 0.12077,
+    "penalty": 2.7708e-08
+  },
+  "probe_did_not_solve_trajectory": true,
+  "probe_exit_codes": {
+    "kinematic": 1,
+    "penalty": 1
+  },
+  "exit_reason": "Planned single Newton iteration and abort_on_solve_fail; only Jacobian diagnostic used",
+  "damage_fixed_in_auxiliary_system": true,
+  "reason": "Ordinary positive finite differences at d=1 leave the admissible domain, so damage is fixed for this constraint diagnostic. This is not a full damage-Jacobian test.",
+  "framework_constraint_source_sha256": {
+    ".agent-runtime/moose/framework/src/constraints/NodalConstraint.C": "e5daeccd9a33da28b66be526c861def6e436f1ac6890ffc1c8211438727f717b",
+    ".agent-runtime/moose/framework/src/constraints/EqualValueBoundaryConstraint.C": "c0e5de8a684bee417166cdc14e788216e5156f13e759eb08122433f9a5ee50d1"
+  },
+  "failed_evolving_attempt": {
+    "exit_code": -15,
+    "accepted_steps": 0,
+    "controlled_stop_witness": ".agent-runtime/reservoir-kinematic-controlled-stop.json"
+  },
+  "archive_sha256": {
+    ".archive/20261203-previous-work/reservoir-constraint-diagnostic/5d62ac7262833707-reservoir-kinematic-controlled-stop.json": "5d62ac7262833707a5ef0f28c2ea84fb709345782dd7b4aec4d17b090a9d7b6c",
+    ".archive/20261203-previous-work/reservoir-constraint-diagnostic/e53947e4647e7d56-reservoir-fixed-damage-kinematic-jacobian.i": "e53947e4647e7d561e2a514cc65362f86fc8c0a682a0d37ae299b6278b42ace0",
+    ".archive/20261203-previous-work/reservoir-constraint-diagnostic/359f20e3e40f0d44-reservoir-fixed-damage-kinematic-jacobian.log": "359f20e3e40f0d44876fedd8f22b0c5f084aa94b10f4be1720aa5877a4fb58ba",
+    ".archive/20261203-previous-work/reservoir-constraint-diagnostic/3551900c43558770-reservoir-fixed-damage-penalty-jacobian.i": "3551900c43558770ef4c0e5420df8bef6076fa00db8f7a7827981d3d9149cc6e",
+    ".archive/20261203-previous-work/reservoir-constraint-diagnostic/fcf8ea87de1db515-reservoir-fixed-damage-penalty-jacobian.log": "fcf8ea87de1db5154508b1bef28bef078d85a3f807f16196e55bade37861b975",
+    ".archive/20261203-previous-work/reservoir-constraint-diagnostic/f5eba906de2c6011-consolidation-reservoir-n80-t12-R10-Gc1em08-printed.i": "f5eba906de2c6011f3f3853423bef9b73f5be12d4a1bf067ee97a408570232bc",
+    ".archive/20261203-previous-work/reservoir-constraint-diagnostic/bc3348163f8f8bd3-consolidation-reservoir-n80-t12-R10-Gc1em08-printed.log": "bc3348163f8f8bd327dbcb75e975de944fe033902ae046cbebc882e3d25aa03a",
+    ".archive/20261203-previous-work/reservoir-constraint-diagnostic/6b4c7bad89274c1f-consolidation-reservoir-n80-t12-R10-Gc1em08-printed.json": "6b4c7bad89274c1fb8ed42b42e621a5ccf6b7b3c1dedb17efeb0dd8f85d7bf26"
+  },
+  "active_generator_uses": "penalty; historical kinematic source archived; width and coefficient checks required"
+}

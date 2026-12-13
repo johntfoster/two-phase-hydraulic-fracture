@@ -1,0 +1,140 @@
+{
+  "scope": "Compiled facet roundoff control for the centered EG pressure penalty.\n\nTwo P0 tests receive equal/opposite fluxes; no volume law or flow is solved.\nContinuous pressure/saturation offsets cancel analytically. Compare assembled\nresidual norm against the decimal-exact P0 jump, including linear capillarity.\n",
+  "passed": true,
+  "records": [
+    {
+      "case": "water-cg0-full",
+      "gas": false,
+      "continuous_pressure": 0.0,
+      "split": false,
+      "expected_norm": 2.262741699796952e-07,
+      "computed_norm": 2.2627416997969512e-07,
+      "relative_error": 3.509430122413729e-16,
+      "within_existing_2e_minus6_gate": true,
+      "observed_libraries": {
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/damaged-grain-compliance-cohort-r1/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "f79f04a964e664433c6c673316f7dcf7b783399ac11807743939f6bba34284a5"
+      }
+    },
+    {
+      "case": "water-cg0-P0",
+      "gas": false,
+      "continuous_pressure": 0.0,
+      "split": true,
+      "expected_norm": 2.262741699796952e-07,
+      "computed_norm": 2.2627416997969512e-07,
+      "relative_error": 3.509430122413729e-16,
+      "within_existing_2e_minus6_gate": true,
+      "observed_libraries": {
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/damaged-grain-compliance-cohort-r1/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "f79f04a964e664433c6c673316f7dcf7b783399ac11807743939f6bba34284a5"
+      }
+    },
+    {
+      "case": "water-cg0.0001-full",
+      "gas": false,
+      "continuous_pressure": 0.0001,
+      "split": false,
+      "expected_norm": 2.262741699796952e-07,
+      "computed_norm": 2.262681094999655e-07,
+      "relative_error": 2.678378946319572e-05,
+      "within_existing_2e_minus6_gate": false,
+      "observed_libraries": {
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/damaged-grain-compliance-cohort-r1/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "f79f04a964e664433c6c673316f7dcf7b783399ac11807743939f6bba34284a5"
+      }
+    },
+    {
+      "case": "water-cg0.0001-P0",
+      "gas": false,
+      "continuous_pressure": 0.0001,
+      "split": true,
+      "expected_norm": 2.262741699796952e-07,
+      "computed_norm": 2.2627416997969512e-07,
+      "relative_error": 3.509430122413729e-16,
+      "within_existing_2e_minus6_gate": true,
+      "observed_libraries": {
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/damaged-grain-compliance-cohort-r1/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "f79f04a964e664433c6c673316f7dcf7b783399ac11807743939f6bba34284a5"
+      }
+    },
+    {
+      "case": "gas-cg0-full",
+      "gas": true,
+      "continuous_pressure": 0.0,
+      "split": false,
+      "expected_norm": 1.1313708498984763e-07,
+      "computed_norm": 1.13157054151233e-07,
+      "relative_error": 0.00017650411787759542,
+      "within_existing_2e_minus6_gate": false,
+      "observed_libraries": {
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/damaged-grain-compliance-cohort-r1/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "f79f04a964e664433c6c673316f7dcf7b783399ac11807743939f6bba34284a5"
+      }
+    },
+    {
+      "case": "gas-cg0-P0",
+      "gas": true,
+      "continuous_pressure": 0.0,
+      "split": true,
+      "expected_norm": 1.1313708498984763e-07,
+      "computed_norm": 1.1313708498984767e-07,
+      "relative_error": 3.509430122413728e-16,
+      "within_existing_2e_minus6_gate": true,
+      "observed_libraries": {
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/damaged-grain-compliance-cohort-r1/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "f79f04a964e664433c6c673316f7dcf7b783399ac11807743939f6bba34284a5"
+      }
+    },
+    {
+      "case": "gas-cg0.0001-full",
+      "gas": true,
+      "continuous_pressure": 0.0001,
+      "split": false,
+      "expected_norm": 1.1313708498984763e-07,
+      "computed_norm": 1.13157054151233e-07,
+      "relative_error": 0.00017650411787759542,
+      "within_existing_2e_minus6_gate": false,
+      "observed_libraries": {
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/damaged-grain-compliance-cohort-r1/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "f79f04a964e664433c6c673316f7dcf7b783399ac11807743939f6bba34284a5"
+      }
+    },
+    {
+      "case": "gas-cg0.0001-P0",
+      "gas": true,
+      "continuous_pressure": 0.0001,
+      "split": true,
+      "expected_norm": 1.1313708498984763e-07,
+      "computed_norm": 1.1313708498984767e-07,
+      "relative_error": 3.509430122413728e-16,
+      "within_existing_2e_minus6_gate": true,
+      "observed_libraries": {
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/damaged-grain-compliance-cohort-r1/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "f79f04a964e664433c6c673316f7dcf7b783399ac11807743939f6bba34284a5"
+      }
+    }
+  ],
+  "library_sha256": "f79f04a964e664433c6c673316f7dcf7b783399ac11807743939f6bba34284a5",
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/verify_eg_enrichment_jump_precision.py": "41cebd2848fb124d5dc22f303cd97201b80d0b4c7f043a37b3c401bd4e16f55e",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/damaged-grain-compliance-cohort-r1/moose_app/four_phase_fracture-opt": "57e4f75b92a5bfb03969808d73a10c0b24f043e1af08ef3246019d127d5c375a",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/damaged-grain-compliance-cohort-r1/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "f79f04a964e664433c6c673316f7dcf7b783399ac11807743939f6bba34284a5",
+    ".agent-runtime/reference-model/EG-enrichment-pressure-jump-compiled-r2/water-cg0-full.i": "ceb2b019254606512d4ca09034f2e36d748766deecd5ae9f83efcc30c268186f",
+    ".agent-runtime/reference-model/EG-enrichment-pressure-jump-compiled-r2/water-cg0-full.log": "7e00669805d4cbd13d4991dd038e0b534c3d94071515e8714f596a18edf65234",
+    ".agent-runtime/reference-model/EG-enrichment-pressure-jump-compiled-r2/water-cg0-full.csv": "7f139154c1b6939bca9f8968377aef01d7157999ed0535d0f3f270b6bd2c7f5f",
+    ".agent-runtime/reference-model/EG-enrichment-pressure-jump-compiled-r2/water-cg0-P0.i": "8eccaada5b04f0751e410605d715f95f27a726ddbdb4d692cb7a28f30fea0b59",
+    ".agent-runtime/reference-model/EG-enrichment-pressure-jump-compiled-r2/water-cg0-P0.log": "33a16cd4cc3e0efd926a662e905c28a9f8fd244dc450174b4b376403e9f8e5a6",
+    ".agent-runtime/reference-model/EG-enrichment-pressure-jump-compiled-r2/water-cg0-P0.csv": "7f139154c1b6939bca9f8968377aef01d7157999ed0535d0f3f270b6bd2c7f5f",
+    ".agent-runtime/reference-model/EG-enrichment-pressure-jump-compiled-r2/water-cg0.0001-full.i": "069b358e26bf4ead649d1b0a56471f7373ac1d29755339ade619a57c2ac0a639",
+    ".agent-runtime/reference-model/EG-enrichment-pressure-jump-compiled-r2/water-cg0.0001-full.log": "7ca706ac67f3320ecd957e4d6ae6d97a7a7d2859cb1d0a186e1f409e27145a8d",
+    ".agent-runtime/reference-model/EG-enrichment-pressure-jump-compiled-r2/water-cg0.0001-full.csv": "3e27525e94fd841ed1c753ac82db215f878b49cddecee2403e20995fbd0f3d0a",
+    ".agent-runtime/reference-model/EG-enrichment-pressure-jump-compiled-r2/water-cg0.0001-P0.i": "aa7e71433685f982830c8991c3bdbb2813ea5607ec663916ca558a4b75384da9",
+    ".agent-runtime/reference-model/EG-enrichment-pressure-jump-compiled-r2/water-cg0.0001-P0.log": "f62f91c1aab9f01a86c9dd0461eaa9f93cd3c0c62640f2b283df575afa2e36dd",
+    ".agent-runtime/reference-model/EG-enrichment-pressure-jump-compiled-r2/water-cg0.0001-P0.csv": "7f139154c1b6939bca9f8968377aef01d7157999ed0535d0f3f270b6bd2c7f5f",
+    ".agent-runtime/reference-model/EG-enrichment-pressure-jump-compiled-r2/gas-cg0-full.i": "c5b1bb97973a5356f0d24756da8f5cbc6c014ff6e5c209636040819bed87aa6a",
+    ".agent-runtime/reference-model/EG-enrichment-pressure-jump-compiled-r2/gas-cg0-full.log": "2f9866d9f5a129e40c82a50aec05b9010407b8f033ea52c238ff75f2ee86bd24",
+    ".agent-runtime/reference-model/EG-enrichment-pressure-jump-compiled-r2/gas-cg0-full.csv": "c6fd9a52252d57b3eac1c6135c5b1b394c74c6b84d1a8a5c9d295dd690c82e45",
+    ".agent-runtime/reference-model/EG-enrichment-pressure-jump-compiled-r2/gas-cg0-P0.i": "6c8ed543258708029810e922fdc10e6ab00a412705984cf9ef70cd3d9d35b46e",
+    ".agent-runtime/reference-model/EG-enrichment-pressure-jump-compiled-r2/gas-cg0-P0.log": "8648792b0334ebca86965ed9aaf43453573346c9960552f50c1c1f44ade9d04e",
+    ".agent-runtime/reference-model/EG-enrichment-pressure-jump-compiled-r2/gas-cg0-P0.csv": "a21c028b931cbbcedd82767daf203cb050993b6be5694ddf0c0b49b3fa02cd92",
+    ".agent-runtime/reference-model/EG-enrichment-pressure-jump-compiled-r2/gas-cg0.0001-full.i": "d1f71302699c5d052aff84944c48a3c8b18ffdb5a8f0c1ce87547e9ef55683ea",
+    ".agent-runtime/reference-model/EG-enrichment-pressure-jump-compiled-r2/gas-cg0.0001-full.log": "18a885594e5681d0aa5c225f7d2f0a8b092064f6f030fd752107dbce298e5aad",
+    ".agent-runtime/reference-model/EG-enrichment-pressure-jump-compiled-r2/gas-cg0.0001-full.csv": "c6fd9a52252d57b3eac1c6135c5b1b394c74c6b84d1a8a5c9d295dd690c82e45",
+    ".agent-runtime/reference-model/EG-enrichment-pressure-jump-compiled-r2/gas-cg0.0001-P0.i": "ddbddddf774eb2b467b79cad16e041fe812a609dc6f7fcb9d7f296dd5594bf09",
+    ".agent-runtime/reference-model/EG-enrichment-pressure-jump-compiled-r2/gas-cg0.0001-P0.log": "5a521dab246c27572e8b7f243d484d92fe85284df66a263060cdec2fd50af4b3",
+    ".agent-runtime/reference-model/EG-enrichment-pressure-jump-compiled-r2/gas-cg0.0001-P0.csv": "a21c028b931cbbcedd82767daf203cb050993b6be5694ddf0c0b49b3fa02cd92"
+  }
+}

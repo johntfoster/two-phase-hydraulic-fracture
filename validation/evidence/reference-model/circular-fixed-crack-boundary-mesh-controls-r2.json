@@ -1,0 +1,40 @@
+{
+  "scope": "Labeled fixed-crack boundary, mesh and prescribed-load controls.",
+  "passed_primary_work_and_state_gates": true,
+  "probe": "u_y(0,2)",
+  "probe_values": {
+    "m2": 0.00069620540840948,
+    "m4": 0.00069620540276256,
+    "m8": 0.00069620540276252,
+    "radius": 0.00069619261795559,
+    "mesh": 0.00087040735687183,
+    "loading": 0.00035016521962866
+  },
+  "relative_changes": {
+    "mode2_to4": -8.11099702669197e-09,
+    "mode4_to8": -5.746444943685603e-14,
+    "radius30_to60": -1.83635560989671e-05,
+    "spacing0p5_to0p2": 0.25021632038200553,
+    "zero_total_stress_to_zero_far_strain": -0.49703748600744
+  },
+  "maximum_relative_virtual_work_defect": 1.1688460291910695e-10,
+  "minimum_sampled_pore_fraction": 0.09996386391311785,
+  "convergence_established": false,
+  "source_figure_adoption": false,
+  "limitations": [
+    "Damage is prescribed; this is not a propagation threshold.",
+    "Only one spatial refinement and one radius change; graded exterior geometry changes.",
+    "Uniform pressure, B0, solid fraction and remote total stress are explicit verification choices."
+  ],
+  "bindings": {
+    "validation/evidence/reference-model/circular-fixed-crack-a5-h0p5-R30-m2-audit-r1.json": "c650714181dde457598ec98af542a99260bd96146110cd11df271d2ced479277",
+    "validation/evidence/reference-model/circular-fixed-crack-a5-h0p5-R30-m4-audit-r1.json": "6bedd2a2d5d32b316e0304e881d35375622f219756bcd8a607b8e4d2eb00b725",
+    "validation/evidence/reference-model/circular-fixed-crack-a5-h0p5-R30-m8-audit-r1.json": "ced054d6fa537706994499f5e6465f9f97d3e696c5753143f2756bdc144feeb5",
+    "validation/evidence/reference-model/circular-fixed-crack-a5-h0p5-R60-m4-audit-r1.json": "9d8f2a3d77ad5fe01846e408e3ffedb3e5b89edaedf340b3315d11f421cd9eb4",
+    "validation/evidence/reference-model/circular-fixed-crack-a5-h0p2-R30-m8-audit-r1.json": "caceb012b9e8487b12b75f920cdd6faaaa915a8f71e05dd46737d1c557986fb6",
+    "validation/evidence/reference-model/circular-fixed-crack-a5-h0p5-R30-m4-farstrain-audit-r1.json": "c6fe24b931383e14c9684b4ccb86c6fb3ad3682fce0a8b8f02ff0990c5c6c349",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/compare_circular_fixed_crack.py": "264e8dbcdc5a58ea44f12eadaee94f9467f24b9582a98a942397508000d762aa"
+  },
+  "artifact": "build/reference-model/wilson-landis/circular-fixed-crack-boundary-mesh-controls-r2.pdf",
+  "artifact_sha256": "251d1c94c34789a6ef388e33c132331b4fe3bef5483dd29b64afabb4ecd5c36a"
+}

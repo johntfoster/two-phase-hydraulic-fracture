@@ -1,0 +1,141 @@
+{
+  "recorded_utc": "2026-12-08T18:51:01.795178+00:00",
+  "goal_status": "active",
+  "previous_goal_turn_classification": "progress: completed physical-water source collected and larger KGD test launched on released CPU7",
+  "this_goal_turn_classification": "progress: revised material-path two-step history passed all6original gates and matched-field comparison; physical-water full20ms passed all8original gates; Table16 incorporated in rebuilt/inspected66-page paper with all12figure bindings unchanged",
+  "material_startup": {
+    "case": "KGD-porosity-path-eta0p005-pressure-rows-short-r1",
+    "all_six_original_gates_passed": true,
+    "opening_scales": [
+      0.01,
+      0.005
+    ],
+    "last_matched_normalized_time": 2e-05,
+    "endpoint_relative_L2": {
+      "displacement_increment": 0.03911496257335436,
+      "relative_volume_flux": 0.002534528943535499,
+      "EG_pressure": 0.006379594116818431,
+      "damage": 9.360479549296277e-09,
+      "damage_increment": 0.1313159926011003,
+      "fluid_volume_increment": 0.0027660386569534337
+    },
+    "maximum_absolute_damage_increment_difference": 1.512329700359416e-08,
+    "asymptotic_rate_established": false,
+    "propagating_KGD_agreement_verified": false
+  },
+  "physical_water": {
+    "case": "pressure-work-stiff-water-low-permeability-n24-t2-r1",
+    "all_eight_original_loading_gates_passed": true,
+    "physical_time_s": 0.02,
+    "physical_mineral_Ks_Pa": 30000000000.0,
+    "physical_opening_resolution_verified": false,
+    "current_section_measurements": "running"
+  },
+  "canonical_manuscript": {
+    "manifest": "validation/evidence/reference-model/coupled-porosity-path-startup-r1-manuscript.json",
+    "pdf": "build/main.pdf",
+    "pages": 66,
+    "figure_count": 12,
+    "all12figure_artifacts_and_page_bindings_unchanged": true,
+    "rendered_pages_inspected": [
+      65,
+      66
+    ],
+    "table": {
+      "number": 16,
+      "page": 66,
+      "label": "tab:joint-coupled-startup"
+    },
+    "scientific_review_acceptance_pending": true
+  },
+  "queues": [
+    {
+      "name": "KGD-time-qualified-adaptive-forward-r2",
+      "stage": "adaptive_prefix",
+      "frozen_state": ".agent-runtime/KGD-revised-path-startup-and-water-ledgers-checkpoint-20261208-r1/KGD-time-qualified-adaptive-forward-r2-state.json"
+    },
+    {
+      "name": "KGD-startup-jacobian-lag2-r1",
+      "stage": "one_fixed_step",
+      "frozen_state": ".agent-runtime/KGD-revised-path-startup-and-water-ledgers-checkpoint-20261208-r1/KGD-startup-jacobian-lag2-r1-state.json"
+    },
+    {
+      "name": "KGD-startup-time-ladder-r2",
+      "stage": "dt1e-2-execution",
+      "frozen_state": ".agent-runtime/KGD-revised-path-startup-and-water-ledgers-checkpoint-20261208-r1/KGD-startup-time-ladder-r2-state.json"
+    },
+    {
+      "name": "pressure-work-stiff-water-low-permeability-n24-t2-r1-current-sections-r1",
+      "stage": "opening-state16",
+      "frozen_state": ".agent-runtime/KGD-revised-path-startup-and-water-ledgers-checkpoint-20261208-r1/pressure-work-stiff-water-low-permeability-n24-t2-r1-current-sections-r1-state.json"
+    }
+  ],
+  "verified_live_workers": [
+    {
+      "pid": 1113144,
+      "birth_ticks": 20642101,
+      "state": "R",
+      "affinity": [
+        0
+      ],
+      "command": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/damaged-grain-compliance-cohort-r1/moose_app/four_phase_fracture-opt --n-threads=1 -i .agent-runtime/reference-model/wilson-landis/KGD-time-qualified-adaptive-prefix-r2/flow.i --recover /home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.archive/KGD-time-qualified-adaptive-prefix-r2-native-source/0004 Outputs/file_base=build/reference-model/wilson-landis/KGD-time-qualified-adaptive-prefix-r2 "
+    },
+    {
+      "pid": 1287249,
+      "birth_ticks": 20765510,
+      "state": "R",
+      "affinity": [
+        7
+      ],
+      "command": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/damaged-grain-compliance-cohort-r1/moose_app/four_phase_fracture-opt --n-threads=1 -i .agent-runtime/reference-model/wilson-landis/KGD-startup-fixed-dt1e-2-one-step-r1/flow.i --recover /home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.archive/KGD-startup-fixed-dt1e-2-one-step-r1-native-source/0002 Outputs/file_base=build/reference-model/wilson-landis/KGD-startup-fixed-dt1e-2-one-step-r1 "
+    },
+    {
+      "pid": 1324594,
+      "birth_ticks": 20796458,
+      "state": "R",
+      "affinity": [
+        4
+      ],
+      "command": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/damaged-grain-compliance-cohort-r1/moose_app/four_phase_fracture-opt --n-threads=1 -i .agent-runtime/reference-model/wilson-landis/KGD-startup-fixed-dt1e-3-lag2-one-step-r1/flow.i --recover /home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.archive/KGD-startup-fixed-dt1e-3-lag2-one-step-r1-native-source/0002 Outputs/file_base=build/reference-model/wilson-landis/KGD-startup-fixed-dt1e-3-lag2-one-step-r1 "
+    }
+  ],
+  "item9": {
+    "verified_physical_opening_range": null,
+    "near_tip_resolution_limit": null,
+    "approximately8_finer_gate": "outstanding"
+  },
+  "item10": {
+    "physical_mineral_compliance_retained": true,
+    "matched_WL_beta_s": 0,
+    "physical_mineral_Ks_Pa": 30000000000.0
+  },
+  "user_core_flood_scope_untouched": true,
+  "full_KGD_agreement_verified": false,
+  "full_goal_completed": false,
+  "bindings": {
+    "validation/evidence/reference-model/KGD-porosity-path-eta0p005-startup-original-audits-r1-execution.json": "196048083f6c263e8b36e2442ad078bdfaa4454cf631f798342d0444aaca9175",
+    "validation/evidence/reference-model/KGD-porosity-path-eta0p005-common-damage-r1.json": "7d0d1832bea751c1563f49a6d2dae6b9a59e17b472e9c24050b6cf80d370ce6d",
+    "validation/evidence/reference-model/KGD-porosity-path-eta0p005-damage-history-r1.json": "c82b206eac19812a187ecd8a9566351ef58af01fc337bfc0a1d13b65e970d48b",
+    "validation/evidence/reference-model/KGD-porosity-path-eta0p005-mass-r1.json": "f823ff725d7dcd8e630a4deca1fa8af3b632e6324d6c5f787c124ecdfb5d71f8",
+    "validation/evidence/reference-model/KGD-porosity-path-eta0p005-admissibility-r1.json": "4ef3c5f1c4b1e5b2b1001493ac98207ad463ac30e393559e4fc682c228c1b9d2",
+    "validation/evidence/reference-model/KGD-porosity-path-eta0p005-work-r1.json": "6a72f8ca870e53d87a8452f97b612ed5759ac40fc49d874baaf0c9dd5e13fd83",
+    "validation/evidence/reference-model/KGD-porosity-path-eta0p005-matrix-storage-r1.json": "0a72daa788c0fc8ed59cef1c8ec3b6594251b3ec4799bfa19b6c797822e04e31",
+    "validation/evidence/reference-model/pressure-work-stiff-water-low-permeability-n24-t2-r1-audits-r1-execution.json": "807d2ebbed7f97652770b499995f74795f99947dbbe8b0cb47246c47bfcd50eb",
+    "validation/evidence/reference-model/pressure-work-stiff-water-low-permeability-n24-t2-r1-fields-r1.json": "3654a6d8089ed866885bbf2c7dd97cdbdceea7b8a4868b759fff739bd7fb9395",
+    "validation/evidence/reference-model/pressure-work-stiff-water-low-permeability-n24-t2-r1-domain-r1.json": "f8877cfb67418fa917ff08d4912771f42ac3a7c1c049993cf942234f2a04fcc1",
+    "validation/evidence/reference-model/pressure-work-stiff-water-low-permeability-n24-t2-r1-mass-r1.json": "3672ecbab30e6eb06575dc90ca6e1a87b2f445a87d9a0fd3cd8deb848d64d053",
+    "validation/evidence/reference-model/pressure-work-stiff-water-low-permeability-n24-t2-r1-mechanical-r1.json": "94612ac58efb1f2fdf1b90d9bdfc1c9bc76f352a658773116718a336eb359cc8",
+    "validation/evidence/reference-model/pressure-work-stiff-water-low-permeability-n24-t2-r1-damage-ledger-r1.json": "822306f12ec6fcd53b1925d97429a2feeb3c0ec58bb19f103169bf6dc69d3e04",
+    "validation/evidence/reference-model/pressure-work-stiff-water-low-permeability-n24-t2-r1-constrained-work-r1.json": "c8239f899a6bd33a327f2a9ec25696b2a5dfaa6de05f33efdef503ce7f59d299",
+    "validation/evidence/reference-model/pressure-work-stiff-water-low-permeability-n24-t2-r1-fluid-work-r1.json": "7e2a7e6fca3bfef5da8d5f7c7b1242b4b322458a9921ba549b5c449c5fcf5eb8",
+    "validation/evidence/reference-model/pressure-work-stiff-water-low-permeability-n24-t2-r1-fluid-constraint-work-r1.json": "2bc1a88e38aabf7bf665576646aa75ea712f12c1fd665bf6249170e19286ede5",
+    "validation/evidence/reference-model/KGD-porosity-path-startup-field-differences-r1.json": "2ca4b7249ee628976179b6f3acb396ca06c131dc8a5b39f81f851f76ec066900",
+    "validation/evidence/reference-model/coupled-porosity-path-startup-r1-manuscript.json": "23cb8e423168bc01880b6b13c6b751d2db20cb3c9fe4c9227301ef1ed6007b45",
+    "provenance/coupled-porosity-path-startup-prior-bindings-20261208-r1.json": "c00b6a8a880af209157ec8158a127cff57e4354ff0999e3d16fc3b10e58be9f6",
+    ".agent-runtime/KGD-revised-path-startup-and-water-ledgers-checkpoint-20261208-r1/KGD-time-qualified-adaptive-forward-r2-state.json": "976f3e46ca0a41bcd4233bdf638403bf97f37c9fcb67f515ef2e7fd704be927c",
+    ".agent-runtime/KGD-revised-path-startup-and-water-ledgers-checkpoint-20261208-r1/KGD-startup-jacobian-lag2-r1-state.json": "ca2f1e272a178668a5cbc30dfc6da5ebb55690da108b20e3dbd93a6a649c2c51",
+    ".agent-runtime/KGD-revised-path-startup-and-water-ledgers-checkpoint-20261208-r1/KGD-startup-time-ladder-r2-state.json": "28a0dae469536cd81411605891cd3c9ce77adac84f2f0595fa818a51abd28281",
+    ".agent-runtime/KGD-revised-path-startup-and-water-ledgers-checkpoint-20261208-r1/pressure-work-stiff-water-low-permeability-n24-t2-r1-current-sections-r1-state.json": "ceb5ccc2c818e31c3f8d065a4855df324248960827128553035ba547350a35a1",
+    ".agent-runtime/KGD-revised-path-startup-and-water-ledgers-checkpoint-20261208-r1/goal-checkpoint-before.json": "62a153afe310a829d1f16829d64e8ea362705acb4fe479a6fc0b52dc165a176a"
+  }
+}

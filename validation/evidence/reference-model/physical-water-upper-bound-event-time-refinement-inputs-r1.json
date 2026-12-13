@@ -1,0 +1,66 @@
+{
+  "scope": "Prepare native-restart timestep controls around the measured growth events.\n\nUse the audited closed time20 checkpoint for state/history, and immutable\naccepted output only for target times. Generate a replay control and half/\nquarter event intervals without running a new nonlinear solve.\n",
+  "passed_input_plan": true,
+  "controls": [
+    {
+      "factor": 1,
+      "deck": ".agent-runtime/reference-model/physical-water-upper-bound-event-time-refinement-inputs-r1/factor1.i",
+      "intervals": 200,
+      "minimum_planned_dt": 0.0007812499999992895,
+      "maximum_event_dt": 0.05000000000000071,
+      "dtmin": 0.000390625,
+      "all_original_target_times_retained": true,
+      "exact_replay_time_grid": true,
+      "nonlinear_solve_requested": false
+    },
+    {
+      "factor": 2,
+      "deck": ".agent-runtime/reference-model/physical-water-upper-bound-event-time-refinement-inputs-r1/factor2.i",
+      "intervals": 233,
+      "minimum_planned_dt": 0.00039062499999786837,
+      "maximum_event_dt": 0.02500000000000213,
+      "dtmin": 0.0001953125,
+      "all_original_target_times_retained": true,
+      "exact_replay_time_grid": false,
+      "nonlinear_solve_requested": false
+    },
+    {
+      "factor": 4,
+      "deck": ".agent-runtime/reference-model/physical-water-upper-bound-event-time-refinement-inputs-r1/factor4.i",
+      "intervals": 299,
+      "minimum_planned_dt": 0.00019531249999715783,
+      "maximum_event_dt": 0.012500000000002842,
+      "dtmin": 9.765625e-05,
+      "all_original_target_times_retained": true,
+      "exact_replay_time_grid": false,
+      "nonlinear_solve_requested": false
+    }
+  ],
+  "source_checkpoint_case": "physical-grain-water-n24-native-t20-r1",
+  "native_checkpoint_base": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/build/reference-model/physical-grain-water-n24-native-t20-r1_cp/0200",
+  "checkpoint_files_sha256": {},
+  "focus_saved_state": 167,
+  "focus_time": 27.986718750000115,
+  "final_time": 28.242187500000117,
+  "state_imported_from_audited_native_checkpoint": true,
+  "live_snapshot_used_only_for_target_times": true,
+  "physics_mesh_loads_and_solver_tolerances_unchanged": true,
+  "native_transfer_and_replay_control_acceptance_established": false,
+  "time_step_convergence_verified": false,
+  "physical_propagation_acceptance_established": false,
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/prepare_damage_event_time_refinement.py": "a251bf70e488570d80dd4774120eacbd00015a55f0129e22074a9da90cf3149e",
+    "validation/evidence/reference-model/physical-grain-water-n24-native-t20-r1.json": "141ed385d9ed9ee5f111e8a91d1e251eb728eea07dc111f0d94efe3fd02d1a8b",
+    "validation/evidence/reference-model/physical-grain-water-n24-t20-mass-r1.json": "842bcc2cc72699b395f4db085d45f0fdc25b4b5ddd399f783dfd568c7d3faabd",
+    "validation/evidence/reference-model/physical-grain-water-n24-t20-admissibility-r1.json": "f9e6ff77107e0e075f3c68a4d501cdac6fc7ffd7a0cada9228daa8417d058f8b",
+    "validation/evidence/reference-model/physical-grain-water-n24-t20-essential-work-r1.json": "719f38058da3733cd6a3fb4b7073bd912b29405ba944de07642ec8da4564cbd5",
+    "validation/evidence/reference-model/physical-grain-water-n24-t20-fluid-work-r1.json": "efb6f2d0a00643ab5c5dc308678b136940b5a73518ca1d56272775232352f5c3",
+    ".agent-runtime/reference-model/physical-water-upper-bound-event-time-refinement-inputs-r1/factor1.i": "d3d9f2fce65c9317fb393da33a059a1b707f12ce45b809b988f39d084ab52c1f",
+    ".agent-runtime/reference-model/physical-water-upper-bound-event-time-refinement-inputs-r1/factor2.i": "29f90869fbbd0fa0b798c8f84b33bcab152b2cc76a058fea3a60ed5a068a2551",
+    ".agent-runtime/reference-model/physical-water-upper-bound-event-time-refinement-inputs-r1/factor4.i": "d90bdcff53a008489665d09072aef680a1e606be78e2221f1a23a1e6c50f7397",
+    "validation/evidence/reference-model/physical-water-n24-growth-accepted-snapshot-r1.json": "9daf546f43ac331ac1b635388658de6bc86ceae98f35611b6107a5a30eadcef0",
+    "build/reference-model/physical-water-n24-growth-accepted-snapshot-r1.e": "ecd46770cf1452a180c3df162b38586af5304ddc885459b523b6e683fec934bc",
+    ".agent-runtime/reference-model/physical-grain-water-n24-native-t20-r1/flow.i": "b031c46098a0809430c4578ed66c3fced8cb10ed7a31ce9ce6923f652406c8fb",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/continue_audited_compliant_water.py": "7a96e2bba7e060ca69c38b335348a7968daf11ccf8b3d5430e22d86bd31402b7"
+  }
+}

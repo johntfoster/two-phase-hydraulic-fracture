@@ -1,0 +1,83 @@
+{
+  "scope": "Fixed-state quadrature sensitivity of a closed mechanical opening control.\n\nThis diagnostic does not re-equilibrate fields and cannot establish quadrature\nconvergence, a pressure peak, pore admissibility or physical flow resolution.\n",
+  "case": "circular-energy-normalized-opening-replay-r1",
+  "diagnostic_completed": true,
+  "baseline_work_gate_reproduced": true,
+  "time": 1.02,
+  "pressure": 8.000000000000008e-08,
+  "records": [
+    {
+      "order": "FIFTH",
+      "points_per_axis": 3,
+      "energy": 2.870025940910282e-10,
+      "water_volume": 0.7068607566065015,
+      "endpoint_increment_work": -1.87907058179518e-15,
+      "normalized_mechanical_max": 3.916700200438586e-20,
+      "normalized_modal_max": 1.5711261759679068e-21,
+      "common_scaled_inactive_damage_l2": 7.672050908734625e-15,
+      "mechanical_change_from_executed_rule_max": 0.0,
+      "scaled_damage_change_from_executed_rule_l2": 0.0,
+      "relative_energy_change_from_executed_rule": 0.0
+    },
+    {
+      "order": "NINTH",
+      "points_per_axis": 5,
+      "energy": 2.8700480916880437e-10,
+      "water_volume": 0.706860756606501,
+      "endpoint_increment_work": 3.357241223110405e-16,
+      "normalized_mechanical_max": 1.937051637137623e-06,
+      "normalized_modal_max": 6.797665246680835e-14,
+      "common_scaled_inactive_damage_l2": 1.8333776914035213e-05,
+      "mechanical_change_from_executed_rule_max": 1.9370516371376207e-06,
+      "scaled_damage_change_from_executed_rule_l2": 1.8333776914758298e-05,
+      "relative_energy_change_from_executed_rule": 7.717971271939672e-06
+    },
+    {
+      "order": "ELEVENTH",
+      "points_per_axis": 6,
+      "energy": 2.8700487685105184e-10,
+      "water_volume": 0.7068607566065015,
+      "endpoint_increment_work": 4.034180360569839e-16,
+      "normalized_mechanical_max": 1.711580832372168e-06,
+      "normalized_modal_max": 6.797509523411906e-14,
+      "common_scaled_inactive_damage_l2": 1.925613875810266e-05,
+      "mechanical_change_from_executed_rule_max": 1.711580832372166e-06,
+      "scaled_damage_change_from_executed_rule_l2": 1.9256138758827474e-05,
+      "relative_energy_change_from_executed_rule": 7.953795786654048e-06
+    },
+    {
+      "order": "FIFTEENTH",
+      "points_per_axis": 8,
+      "energy": 2.8700450617531586e-10,
+      "water_volume": 0.7068607566065013,
+      "endpoint_increment_work": 3.280912002323116e-17,
+      "normalized_mechanical_max": 1.4878229675997497e-06,
+      "normalized_modal_max": 6.797509366127632e-14,
+      "common_scaled_inactive_damage_l2": 1.6937469485761347e-05,
+      "mechanical_change_from_executed_rule_max": 1.4878229675997476e-06,
+      "scaled_damage_change_from_executed_rule_l2": 1.6937469486487997e-05,
+      "relative_energy_change_from_executed_rule": 6.6622543733805805e-06
+    }
+  ],
+  "fields_re_equilibrated": false,
+  "quadrature_convergence_verified": false,
+  "pressure_peak_verified": false,
+  "physical_flow_resolution_verified": false,
+  "next": "Re-solve with refined quadrature and retain unchanged domain, force and work gates before convergence claims.",
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/diagnose_stable_circular_quadrature_r2.py": "dc709fe9f0fd52b0f679f15ada2f76bce6ba4392ce033737782e0f43e6532148",
+    "validation/evidence/reference-model/circular-energy-normalized-opening-replay-r1.json": "ca946f2f6a9d530fe11a985107c2ed7ce53f0a4822fcbdb5ddb85ca61034668c",
+    "validation/evidence/reference-model/circular-stable-gradient-opening-work-control-r1.json": "81b645f902ce009cfc6e2e08c6ed6ff93de9204ce3a75a3f1824b0f5336f639f",
+    "build/reference-model/wilson-landis/circular-energy-normalized-opening-replay-r1.e": "52cab37e6afec332dc80601dfa7497f3867a0ad8f76ae470843e4fb2710c3a79",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/audit_stable_gradient_circular_opening.py": "391e7de62e172000d717044a55d0244713417fdc0e6cb03edc38bb83fe1dabd7",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/stable_gradient_circular_assembly.py": "1c752777c6412aae46a9d558bd2b9fde0a98407106e23c21754e379d7f4f7dae",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/stable_gradient_pressure_potential.py": "fa354a9a4c5ac7f9c34d2305e5f2c93e5e8dd70048240e40d69c9dc8abc50782",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/circular_kgd_fields.py": "119d62f335eec0be4f7ab3dd709559cb5eb7ee26a0bdd961b80c51c824cad520",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/verify_explicit_circular_native_history.py": "4293fac44ee107cd466f3edd02b860a933001fa2c365907e33073eada118b76f",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/audit_explicit_pressurized_equilibrium.py": "997af81f9497f8c4d933342f5dcd4f3580bc7566013f9d0b6d77c3ad5b64237f",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/verify_exterior_loaded_reference.py": "de3dfeb1033985640439906224361de2a6954ad3b6645ac7b4cb4da0570145df",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/model.py": "800a8ab8b723017ef1f7bc79df5a0ec383c7756217aa466d593c714122ff2bc5",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/integration_rule.py": "4b9ea4e1782762858c0b516ff9ad84d96c143a73c25077e7f613f7fd3062a57b",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/damaged_grain_field_reference.py": "aa25527946fc578eea6ad57527803521a32dfd19c3229f3e9dc69aebd104e95f"
+  }
+}

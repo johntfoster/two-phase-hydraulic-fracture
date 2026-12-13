@@ -1,0 +1,91 @@
+{
+  "recorded_utc": "2026-12-08T22:21:29.363767+00:00",
+  "goal_status": "active",
+  "previous_goal_turn_classification": "verified wait: final baseline step live and reader regression passed",
+  "this_goal_turn_classification": "progress: baseline application completed; all six physical audits and growing serial/MPI field gates passed; finer0.005history started",
+  "tested_window": [
+    0.01002,
+    0.05002
+  ],
+  "normalized_step": 0.01,
+  "application_costs": [
+    {
+      "case": "KGD-onset-window-dt0p01-r1",
+      "application_seconds": 4058.41
+    },
+    {
+      "case": "KGD-onset-mpi4-dt0p01-r1",
+      "application_seconds": 1256.1
+    }
+  ],
+  "observed_serial_over_MPI4_application_cost_ratio": 3.2309609107555133,
+  "repeatable_speedup_established": false,
+  "primary_rank_field_differences": {
+    "displacement_increment": {
+      "maximum_absolute_difference": 9.376491080136625e-17,
+      "relative_maximum_difference": 3.614904847920805e-12,
+      "passed": true
+    },
+    "relative_volume_flux": {
+      "maximum_absolute_difference": 1.6341753711818013e-17,
+      "relative_maximum_difference": 1.650710233880795e-09,
+      "passed": true
+    },
+    "total_pressure_at_reference_element_centers": {
+      "maximum_absolute_difference": 4.506215279392878e-18,
+      "relative_maximum_difference": 1.7204847252520193e-12,
+      "passed": true
+    }
+  },
+  "all_six_original_physical_audits_on_both_histories_passed": true,
+  "original_time_flux_failure_not_relabelled": true,
+  "active_finer_stage": "KGD-onset-mpi4-dt0p005-r1",
+  "verified_live_finer_producer": {
+    "pid": 2991234,
+    "birth_ticks": 22069334,
+    "command": [
+      "/home/jfoster/miniconda3/envs/moose/bin/python3",
+      "validation/reference_model/wilson_landis/continue_verified_mpi_kgd_r2.py",
+      "KGD-mpi4-native-loaded-step-r1",
+      "--audit-summary",
+      "KGD-mpi4-native-loaded-step-r1-original-audits-r2-execution",
+      "--name",
+      "KGD-onset-mpi4-dt0p005-r1",
+      "--comparison-end",
+      ".05002",
+      "--comparison-step",
+      ".005",
+      "--comparison-step-cap",
+      ".02",
+      "--cpus",
+      "0",
+      "1",
+      "4",
+      "7"
+    ]
+  },
+  "canonical_manuscript_manifest": "validation/evidence/reference-model/KGD-onset-window-r1-manuscript.json",
+  "canonical_manuscript_unchanged": true,
+  "full_KGD_agreement_verified": false,
+  "item9": {
+    "verified_physical_opening_range": null,
+    "near_tip_resolution_limit": null,
+    "approximately8_finer_gate": "outstanding"
+  },
+  "item10": {
+    "matched_beta_s": 0,
+    "physical_Ks_Pa": 30000000000.0,
+    "first_outstanding": "resolved physical-viscosity opening and capillary gas-water counterpart"
+  },
+  "full_goal_completed": false,
+  "bindings": {
+    "validation/evidence/reference-model/KGD-growing-serial-MPI4-parity-r1.json": "c374d4a726d52f40f71c760d7bb2160d358eb9e64161044826f5e0dbcc0aebba",
+    "validation/evidence/reference-model/KGD-milestone-MPI-reader-regression-r1.json": "5de84f032f46d244a3c8595afbaddf5e665d61efd548978e819baed059bd9a90",
+    "validation/evidence/reference-model/KGD-onset-window-dt0p01-r1-original-audits-r2-execution.json": "b6577865ec3b903f4c8a514172de68819fee2f4de0369f62408db596dc343e71",
+    "validation/evidence/reference-model/KGD-onset-window-dt0p01-r1.json": "a7572aca2139f061a397e32b882bdfcc12d68f9bb63f186a497acd80e1eab598",
+    ".agent-runtime/reference-model/wilson-landis/KGD-onset-window-dt0p01-r1/KGD-onset-window-dt0p01-r1.log": "eb33895cca187bf9ce2e0941a52ffbf3ad888a64a454fe693901180daa2b0e1e",
+    "validation/evidence/reference-model/KGD-onset-mpi4-dt0p01-r1-original-audits-r2-execution.json": "fce4fbe9a3b51d8c83f08dba9b034ad0e26babe3455fb026b7925bd6a670d306",
+    "validation/evidence/reference-model/KGD-onset-mpi4-dt0p01-r1.json": "9e849708460ee1caace379cffc06e76834661385983795622f6979e617c94aba",
+    ".agent-runtime/reference-model/wilson-landis/KGD-onset-mpi4-dt0p01-r1/KGD-onset-mpi4-dt0p01-r1.log": "8cd8a749d16f7ad058bda6b9b6e5e4af8c9b044770f2167bd8f4148077c161c9"
+  }
+}

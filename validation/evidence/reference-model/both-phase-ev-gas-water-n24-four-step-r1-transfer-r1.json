@@ -1,0 +1,46 @@
+{
+  "passed": true,
+  "scope": "Check preparation transfer and source-free stationarity before fluid injection.",
+  "case": "both-phase-ev-gas-water-n24-four-step-r1",
+  "prepared_from": "both-phase-ev-gas-water-n24-preparation-r1-prepare",
+  "source_free_first_step": 0.05,
+  "source_free_last_step": 0.05,
+  "source_free_states_checked": 2,
+  "exact_seed_required": true,
+  "maximum_fixed_seed_damage_error": 0.0,
+  "exact_seed_passed": true,
+  "exact_boundary_required": true,
+  "initial_and_first_step_boundary_displacement_maximum": 0.0,
+  "exact_boundary_passed": true,
+  "errors": {
+    "initial_ux": 1.5881867761018131e-21,
+    "source_free_ux": 0.0,
+    "initial_uy": 2.3763391188943096e-21,
+    "source_free_uy": 0.0,
+    "initial_d": 0.0,
+    "source_free_d": 0.0,
+    "source_free_pressure": 0.0,
+    "source_free_saturation": 0.0,
+    "source_free_fluid_velocity": 0.0
+  },
+  "gates": {
+    "initial_ux": 1e-10,
+    "source_free_ux": 1e-10,
+    "initial_uy": 1e-10,
+    "source_free_uy": 1e-10,
+    "initial_d": 1e-10,
+    "source_free_d": 1e-10,
+    "source_free_pressure": 1e-09,
+    "source_free_saturation": 1e-09,
+    "source_free_fluid_velocity": 1e-10
+  },
+  "raw_non_DOF_damage_output_is_not_the_test": true,
+  "physical_opening_or_propagation_agreement_established": false,
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/verify_prepared_intrinsic_transfer.py": "d127f1edfedc8113d1b8d2d6bb34408767cbb681408643ee5ef290439c296064",
+    "validation/evidence/reference-model/both-phase-ev-gas-water-n24-four-step-r1.json": "03c02eda51401aaa9a22f2473cdd38d04fbc2bc97c69dfe60c1a0994ac9efb91",
+    "validation/evidence/reference-model/both-phase-ev-gas-water-n24-preparation-r1-prepare.json": "8d5d961f4a12fbcefdc8d78d2998de46c6d94b8869c9c98313d4d212f4d0fab1",
+    "build/reference-model/both-phase-ev-gas-water-n24-four-step-r1.e": "d1a6ca32b2a469a5eba16164a2193b437ad14f991e2b08d0987b75bdb8de56ed",
+    "build/reference-model/both-phase-ev-gas-water-n24-preparation-r1-prepare.e": "7f74aca1767dcdf70cfb6d8aebbcffa5ed687bb37912e4fb798e34a627de69db"
+  }
+}

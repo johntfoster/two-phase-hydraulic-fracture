@@ -1,0 +1,37 @@
+{
+  "passed": true,
+  "scope": "Compiled intact-patch parity and finite-difference scalar pressure column.\n\nHold damage at zero on a small circular mesh. Compare the preserved app,\nthe new default function path and the new scalar-pressure path. This tests\nthe boundary implementation, not crack growth or source-figure recovery.\n",
+  "records": [
+    {
+      "case": "circular-scalar-pressure-compiled-controls-mpi2-r1-old-function",
+      "mode": "old-function",
+      "all_ranks_library_verified": true
+    },
+    {
+      "case": "circular-scalar-pressure-compiled-controls-mpi2-r1-new-function",
+      "mode": "new-function",
+      "all_ranks_library_verified": true
+    },
+    {
+      "case": "circular-scalar-pressure-compiled-controls-mpi2-r1-new-scalar",
+      "mode": "new-scalar",
+      "all_ranks_library_verified": true,
+      "jacobian_relative_errors": [
+        6.44627e-09
+      ]
+    }
+  ],
+  "maximum_field_and_modal_differences": [
+    0.0,
+    1.819797347616661e-23
+  ],
+  "field_gate": 5e-11,
+  "jacobian_gate": 1e-06,
+  "opening_control_and_propagation_verified": false,
+  "bindings": {
+    "validation/evidence/reference-model/circular-scalar-pressure-compiled-controls-mpi2-r1-old-function.json": "f17961a7d243147afca308164c38736ac37319dc0898eebc4759d2aa0d280f46",
+    "validation/evidence/reference-model/circular-scalar-pressure-compiled-controls-mpi2-r1-new-function.json": "49f27d315625b7d0d4ccd7740e9bc32d0a976ca9cf614722bfb09841b2408c75",
+    "validation/evidence/reference-model/circular-scalar-pressure-compiled-controls-mpi2-r1-new-scalar.json": "c590f96df227c33cc3a29c5a748bdafbf4afbf0bf44682650cdb0d5283b378ac",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/verify_circular_scalar_pressure_control.py": "b4e1da70f04d9a7244b2451c17d0f117e99b13739ce8945de619bd3f35bf98a0"
+  }
+}

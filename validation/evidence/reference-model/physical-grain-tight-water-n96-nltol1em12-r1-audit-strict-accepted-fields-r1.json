@@ -1,0 +1,68 @@
+{
+  "scope": "Compare a successful tolerance control with accepted states of a failed run.\n\nThe reference execution keeps its failed status. Only its recorded, saved\naccepted states are eligible for comparison. Retain the native restart field\ngate; this comparison does not replace independent mass, work or domain audits.\n",
+  "passed": false,
+  "reference": "physical-grain-tight-water-n96-native-t1-r1",
+  "case": "physical-grain-tight-water-n96-nltol1em12-r1",
+  "source_execution_exit_code": 1,
+  "source_execution_receipt_unchanged": true,
+  "reference_full_requested_interval_complete": false,
+  "candidate_execution_exit_code": 0,
+  "times": [
+    0.1,
+    0.15
+  ],
+  "absolute_gate": 5e-11,
+  "maximum_absolute_field_difference": 2.428350402539081e-06,
+  "field_errors": {
+    "vals_nod_var1": 0.0,
+    "vals_nod_var2": 2.428350402539081e-06,
+    "vals_nod_var3": 1.0885173974206977e-10,
+    "vals_nod_var4": 0.0,
+    "vals_nod_var5": 2.99535166093344e-12,
+    "vals_nod_var6": 2.5234760244949306e-11,
+    "vals_nod_var7": 1.2286573602970918e-07,
+    "vals_nod_var8": 2.291763814908209e-09,
+    "vals_elem_var1eb1": 4.96172531187406e-13,
+    "vals_elem_var2eb1": 7.168106441746147e-09,
+    "vals_elem_var3eb1": 8.957476566040512e-09,
+    "global_energy": 5.545842343029125e-18,
+    "global_gas_fraction": 0.0,
+    "global_integral_pressure_cell": 5.293955920339377e-23,
+    "global_mass_w": 5.329070518200751e-15,
+    "global_opening_lip": 1.2736464443871554e-13,
+    "global_pressure": 2.642043485032164e-14,
+    "global_tip_damage": 4.5267753131031374e-10,
+    "global_pressure_gauge": 1.7082640060008228e-20
+  },
+  "solver_counters": {
+    "linear_iterations": {
+      "reference": [
+        0.0,
+        20.0
+      ],
+      "current": [
+        0.0,
+        11.0
+      ]
+    },
+    "nonlinear_iterations": {
+      "reference": [
+        0.0,
+        20.0
+      ],
+      "current": [
+        0.0,
+        11.0
+      ]
+    }
+  },
+  "independent_mass_work_domain_gates_established": false,
+  "propagation_verified": false,
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/compare_compliant_accepted_prefix.py": "2b41d18b4d1c91321af26bcb3cfa9d5a252f148c872ca603f8aa6c60fdef1629",
+    "validation/evidence/reference-model/physical-grain-tight-water-n96-native-t1-r1.json": "fe81d07069618716e11a8a9174668c0a14dca111fc3bd1c524804df68eab0e54",
+    "validation/evidence/reference-model/physical-grain-tight-water-n96-nltol1em12-r1.json": "fb9051ea2180a61942afe56e858505ac457347097e28f1a7c5cc9e480c88cd89",
+    "build/reference-model/physical-grain-tight-water-n96-native-t1-r1.e": "374d8694d95d466f166cb04e963b65fba7f76a61a9919883f4c746358373accb",
+    "build/reference-model/physical-grain-tight-water-n96-nltol1em12-r1.e": "7dc54d3db007f9cb0bf6e0a83e96fc42ec202b270ac6d3f9e08635c0b4dec8fe"
+  }
+}

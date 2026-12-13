@@ -1,0 +1,64 @@
+{
+  "scope": "Continue the fully audited equivalent-gauge physical-water history to20ms only after the matched accepted-history field gate passes. Keep all physical equations, mesh, time steps and strict solver tolerances. New propagation/opening/mass/work checks remain required.",
+  "command": [
+    ".agent/shared/skills/setup-moose-conda/scripts/moose_conda_env.sh",
+    "run",
+    "--",
+    "python3",
+    "validation/reference_model/continue_audited_compliant_water.py",
+    "physical-stiff-water-low-permeability-n24-component-gauge-t1p05-r1",
+    "--name",
+    "physical-stiff-water-low-permeability-n24-component-gauge-t2-r1",
+    "--end",
+    "2",
+    "--mass-gate",
+    "physical-stiff-water-low-permeability-n24-component-gauge-t1p05-r1-mass-r1",
+    "--admissibility-gate",
+    "physical-stiff-water-low-permeability-n24-component-gauge-t1p05-r1-domain-r1",
+    "--mechanical-gate",
+    "physical-stiff-water-low-permeability-n24-component-gauge-t1p05-r1-constrained-work-r1",
+    "--fluid-gate",
+    "physical-stiff-water-low-permeability-n24-component-gauge-t1p05-r1-fluid-work-r1"
+  ],
+  "process_address_space_limit_bytes": 12884901888,
+  "local_MUMPS_factor_caps_MB": {
+    "solid_damage": 2048,
+    "fluid": 2048
+  },
+  "global_memory_floor_bytes": 6442450944,
+  "worker_placements": [
+    {
+      "pid": 3928791,
+      "birth_ticks": 14475312,
+      "rank": 0,
+      "cpu": 6,
+      "limits": "Limit                     Soft Limit           Hard Limit           Units     \nMax cpu time              unlimited            unlimited            seconds   \nMax file size             unlimited            unlimited            bytes     \nMax data size             unlimited            unlimited            bytes     \nMax stack size            8388608              unlimited            bytes     \nMax core file size        0                    unlimited            bytes     \nMax resident set          unlimited            unlimited            bytes     \nMax processes             254756               254756               processes \nMax open files            1048576              1048576              files     \nMax locked memory         8414863360           8414863360           bytes     \nMax address space         12884901888          12884901888          bytes     \nMax file locks            unlimited            unlimited            locks     \nMax pending signals       254756               254756               signals   \nMax msgqueue size         819200               819200               bytes     \nMax nice priority         0                    0                    \nMax realtime priority     0                    0                    \nMax realtime timeout      unlimited            unlimited            us        \n"
+    },
+    {
+      "pid": 3928792,
+      "birth_ticks": 14475312,
+      "rank": 1,
+      "cpu": 14,
+      "limits": "Limit                     Soft Limit           Hard Limit           Units     \nMax cpu time              unlimited            unlimited            seconds   \nMax file size             unlimited            unlimited            bytes     \nMax data size             unlimited            unlimited            bytes     \nMax stack size            8388608              unlimited            bytes     \nMax core file size        0                    unlimited            bytes     \nMax resident set          unlimited            unlimited            bytes     \nMax processes             254756               254756               processes \nMax open files            1048576              1048576              files     \nMax locked memory         8414863360           8414863360           bytes     \nMax address space         12884901888          12884901888          bytes     \nMax file locks            unlimited            unlimited            locks     \nMax pending signals       254756               254756               signals   \nMax msgqueue size         819200               819200               bytes     \nMax nice priority         0                    0                    \nMax realtime priority     0                    0                    \nMax realtime timeout      unlimited            unlimited            us        \n"
+    }
+  ],
+  "started_unix": 1796692441.9376256,
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/run-stiff-water-component-gauge-t2-r1.py": "cfdc76fc7a1142791e51be29f586e7c684dd8a672d6b84f74dbe807f9598c8a0",
+    "validation/reference_model/continue_audited_compliant_water.py": "7a96e2bba7e060ca69c38b335348a7968daf11ccf8b3d5430e22d86bd31402b7"
+  },
+  "child": {
+    "pid": 3924806,
+    "birth_ticks": 14472663
+  },
+  "observed_unix": 1796776034.2218444,
+  "MemAvailable_bytes": 40369176576,
+  "owned_mpi": {
+    "pid": 3928779,
+    "birth_ticks": 14475307
+  },
+  "stage": "diagnostic_terminal",
+  "wrapper_exit_code": 1,
+  "finished_unix": 1796776035.226307,
+  "loaded_flow_accepted": false
+}

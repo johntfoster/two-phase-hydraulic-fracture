@@ -1,0 +1,26 @@
+scope: Solver-only controls for the unchanged intrinsic-flow finite-deformation system
+small_entrypoint: validation/reference_model/replay_intrinsic_direct_solver_control.py
+refined_entrypoint: validation/reference_model/prepared_verified_static_monitored_solver.py
+new_MOOSE_objects: none
+residual_equations:
+  - eq:ct-constituent-energy
+  - eq:ct-flow-reference-weak
+  - eq:ct-damage
+  - eq:ct-damaged-grain-compliance
+linear_solver: Full-matrix LU/SuperLU_DIST preconditioning with outer FGMRES
+true_linear_residual_gates:
+  relative: 1e-11
+  absolute: 1e-16
+retained_input: All physical, finite-element, stabilization, loading, boundary, nonlinear tolerance and time-step declarations
+small_qualification: pressure-work-capillary-gas-water-n8-superlu-dist-mpi4-r1-qualification-r1
+small_checks:
+  - All saved physical nodal, elemental and global fields at the unchanged 5e-11 absolute gate
+  - True linear residuals at declared tolerances
+  - All original eight transfer, admissibility, phase mass and mechanical/fluid work checks
+actual_fine_input_contract: graded-monitored-solver-actual-input-contract-r1
+refined_source: Independently verified same-library static equilibrium, new phase inventories
+baseline_terminal_guard: Keep original baseline running; candidate starts only after repeated nonfinite-update terminal failure without a resource stop
+baseline_success_guard: Reuse accepted baseline instead of launching another solve
+baseline_scientific_failure_guard: Stop for inspection rather than automatically replaying a successfully executed but unaccepted baseline
+refined_execution_accepted: false
+physical_viscosity_opening_range_established: false

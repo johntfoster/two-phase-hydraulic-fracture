@@ -1,0 +1,59 @@
+{
+  "scope": "Closed pure-water EG flow with natural tangential traction on one curved mesh.\n\nThe sole finite material is specialized to fixed absent solids and gas,\nincompressible water and prescribed identity deformation. This is a boundary\nand conservation check, not a growing fracture or published-figure match.\n",
+  "authority": [
+    "eq:active-normal-flow-field-row",
+    "eq:active-normal-flow-constraint-row",
+    "eq:ct-flow-viscous-stress",
+    "eq:active-eg-phase-flux"
+  ],
+  "result": {
+    "maximum_cell_mass_residual": 4.529757548990516e-15,
+    "maximum_CG_mass_residual": 1.2510825708744733e-14,
+    "zero_exterior_numerical_mass_flux": true,
+    "maximum_face_normal_volume_moment": 1.7397108059702404e-15,
+    "global_cell_mass_residual": -2.6860732509718955e-14,
+    "paired_facet_sum": 0.0,
+    "gauge_cg": -1.053304117258e-17,
+    "gauge_cell": -9.640856691267e-17,
+    "viscous_heating": 243.0182097988834,
+    "compiled_heating_relative_defect": 1.3988810110276972e-14,
+    "body_work": 243.01823028599017,
+    "numerical_pressure_work": 2.0487105700114486e-05,
+    "pressure_volume_work": 0.030549343530127823,
+    "boundary_pressure_lift_work": -0.03052885642441711,
+    "boundary_reaction_work": -2.9006744922677186e-15,
+    "boundary_squared_tangential_velocity": 1071.6222794539365,
+    "relative_power_defect": 4.444213741019967e-15
+  },
+  "jacobian_defects": [],
+  "command": [
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/normal-flow-boundary-cohort-r3/moose_app/four_phase_fracture-opt",
+    "--n-threads=1",
+    "-i",
+    ".agent-runtime/reference-model/wilson-landis/circular-water-flow-n8-r3/flow.i",
+    "Outputs/file_base=build/reference-model/wilson-landis/circular-water-flow-n8-r3"
+  ],
+  "library_sha256": "5e2fe9ea7ebc9858879ed12768aded234d875c0ce87a55c40e793284580bdd64",
+  "actual_libraries": [
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/normal-flow-boundary-cohort-r3/moose_app/lib/libfour_phase_fracture-opt.so.0"
+  ],
+  "exit_code": 0,
+  "MPI_ranks": 1,
+  "observed_processes": {
+    "334223": {
+      "birth": "47224146",
+      "libraries": {
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/normal-flow-boundary-cohort-r3/moose_app/lib/libfour_phase_fracture-opt.so.0": "5e2fe9ea7ebc9858879ed12768aded234d875c0ce87a55c40e793284580bdd64"
+      }
+    }
+  },
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/normal-flow-boundary-cohort-r3/validation/reference_model/wilson_landis/verify_circular_water_flow.py": "7f2a8f97a0edd9c3fabad90d5d57826bb20bd4a4190ade0b651c8b2311661447",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/normal-flow-boundary-cohort-r3/validation/reference_model/wilson_landis/circular_mesh.py": "b93ee25666c89977c9bf878dc921084b26c6c168be343f2b7f016c90ccda209f",
+    ".agent-runtime/reference-model/wilson-landis/circular-water-flow-n8-r3/disk.msh": "62ba22344b2337a5803b40ca1561680dbdc4e35e1c66371518bf20068513368b",
+    ".agent-runtime/reference-model/wilson-landis/circular-water-flow-n8-r3/flow.i": "b969ebd1786fbc51c070b282d0b3769a61cb58ed8fd13d16bd9aa833c04f9ae2",
+    ".agent-runtime/reference-model/wilson-landis/circular-water-flow-n8-r3/flow.log": "26846a8b83a80eb9e4730613effd1608f2fe15cc369aafc7e708ec5e8496d7cb",
+    "build/reference-model/wilson-landis/circular-water-flow-n8-r3.e": "c059878c7c0ebca991e9cf6f59a4123e17cc1d6a2411870ff811cb6831510133",
+    "build/reference-model/wilson-landis/circular-water-flow-n8-r3.csv": "61cb17cb35be516ffc186e1b4c8608db55401cfd3a6cf08b556f2e82de2c476c"
+  }
+}

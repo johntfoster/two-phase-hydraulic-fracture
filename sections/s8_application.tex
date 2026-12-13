@@ -1,0 +1,88 @@
+\section{Gas--water fracture}
+\label{sec:two-phase-fracture}
+
+The verification calculations tested each part of the model separately and
+then reproduced the single-fluid KGD solutions. We now use the full model
+for the problem that motivated it: a crack driven by one fluid through rock
+whose pores hold two. The calculations show how the initial gas content and
+the injected phase change the pressure needed to break the rock, the shape
+of the crack and the distribution of the fluids around it.
+
+\subsection{Problem}
+\label{sec:gw-problem}
+
+A seed crack of length $2$ lies at the centre of a square block of side
+$24$. The block is clamped and sealed on all four sides, so that neither
+solid nor fluid crosses the boundary; the boundary is far enough from the
+crack that it barely constrains the opening. The seed is imposed by holding
+$\alpha=1$ on the segment $|x|\leq1$, $y=0$, with the damage profile of the
+regularized crack as initial condition. Fluid enters at a constant mass rate through a compact source at the
+crack centre, of half-width $0.3$ along the crack and $0.19$, one element,
+across it.
+All quantities are scaled by the shear modulus and the seed half-length.
+
+To give the fluid properties realistic magnitudes, we read the scaled
+variables with $G=10$~GPa, lengths in metres and times in seconds. The solid
+has $G=1$, $K=2.5$, $K_s=25$, $\phi_{s0}=0.8$ and $\beta_s=0.04$, and its
+fracture energy is $G_c=\phi_{s0}G_{cs}=1.68\times10^{-5}$ with
+$\ell_s=0.4$. The water has reference density $1$, bulk modulus $0.22$
+(2.2~GPa) and viscosity $10^{-13}$ (1~mPa\,s). The gas is
+ideal~\eqref{eq:fluid-eos}, with reference density $0.1$ at the initial
+absolute pressure $2\times10^{-3}$ (20~MPa) and viscosity $2\times10^{-15}$
+(0.02~mPa\,s); it is therefore about a hundred times more compressible
+than water. The intrinsic permeability is $10^{-17}$ (about 10~$\mu$D,
+a tight-gas sandstone) and the matrix relative permeabilities are
+$k_{rf}=S_f^2+10^{-4}$. In the crack the relative permeabilities are those of
+layered slit flow~\eqref{eq:slit-relperm}. The interfacial
+energy~\eqref{eq:crack-capillary-quadratic} has $c_R=10^{-4}$, so the matrix
+capillary pressure is at most 1~MPa, and $c_F=10^{-8}$, about 100~Pa,
+the scale $2\sigma/w$ of a water--gas meniscus spanning an opening of a few
+millimetres. The block starts unloaded, at zero water pressure, measured
+from the initial state, and uniform gas saturation $S_{g0}$.
+
+We consider three cases. Water is injected at the rate $0.1$ (0.1~m$^2$/s
+per unit thickness) into rock with $S_{g0}=0.6$ and with $S_{g0}=0.3$; gas
+is injected into rock with $S_{g0}=0.1$ at the mass rate $3\times10^{-3}$,
+a volume rate of $0.01$ at three times the initial gas pressure. With
+the plane-strain modulus $E'=2.96$ and $K_{Ic}=\sqrt{E'G_c}=7.05\times10^{-3}$,
+the dimensionless toughness~\eqref{eq:kgd-toughness} is $\mathcal K\approx17$
+for water and about $80$ for gas, so both cracks grow in the
+toughness-dominated regime. The linear-elastic estimate of the breakdown
+pressure of the seed crack, $K_{Ic}/\sqrt{\pi}=4.0\times10^{-3}$ (40~MPa),
+is twice the initial gas pressure, so the gas in and near the crack is
+compressed severalfold. The model has no in-situ stress, and the toughness,
+large for rock, stands in for the confinement that would otherwise set the
+breakdown pressure. The opening at breakdown, $4K_{Ic}/(E'\sqrt\pi)\approx
+5\times10^{-3}$, is a few hundredths of an element, so strains are small
+and the crack flow is carried by the sub-element
+correction~\eqref{eq:apparent-viscosity}. The gas gives the pore space a large
+storage, about $\phi S_g/P_g$ per unit pressure. The largest store the
+injected water meets is the gas already in the pores of the seeded band,
+about $0.2$ by volume, where the damaged material conducts fluid readily.
+Before the crack can break down the water must compress this gas to three
+times its initial absolute pressure, which takes a volume of about $0.13$;
+at the rate $0.01$ that would take some thirteen time units, and in trial
+runs the inlet pressure was still a twentieth of the breakdown pressure after
+one. The higher rate shortens this pressurization stage without leaving the
+toughness-dominated regime. At 10~$\mu$D the matrix itself takes up little
+water on the time scale of the calculations.
+
+The mesh of quadratic elements has size $h=0.2$ in a band
+$|x|\leq4.5$, $|y|\leq0.75$ around the crack path, $0.5$ in a transition
+zone of width $2$ around the band and $2.5$ beyond it. The apparent viscosity uses $\lambda_c=1.0001$. Damage growth is
+regularized by $\eta_\alpha=2\times10^{-7}$, which is small compared with
+$G_c/\ell_s$ divided by the time step, and the time step is at most $0.05$.
+The flow weights~\eqref{eq:flow-weights} use $n=8$.
+
+The enriched Galerkin transport scheme is not positivity preserving. When
+injected water sweeps the gas from the crack, the gas saturation at a few
+nodes behind the front undershoots zero by up to about $0.02$ before the
+entropy viscosity damps it. We therefore accept saturations within $0.02$
+of the interval $[0,1]$ in the constitutive evaluation, and in the
+Brinkman mobility of each phase we bound the phase fraction from below by
+$10^{-4}$; the mass balances themselves are not modified.
+
+\subsection{Results}
+\label{sec:gw-results}
+
+Results pending.

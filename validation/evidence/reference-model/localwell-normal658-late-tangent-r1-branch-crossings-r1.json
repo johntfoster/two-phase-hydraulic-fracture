@@ -1,0 +1,129 @@
+{
+  "scope": "Inspect the actual near-plateau state without rerunning the preparation.\n\nReconstruct the PETSc monitor vectors using exported nodal DOF maps. Check\nthe initial vector against both saved initial fields and identify the last\nvector through the bounded damage direction. Count changes in the signs of\nthe two in-plane logarithmic principal strains under the measured probes.\nThese statistics do not certify the matrix or prove a stagnation mechanism.\n",
+  "analysis_completed": true,
+  "nonlinear_state_index": 4,
+  "state_residual": 2.362491e-09,
+  "jacobian_call": 6,
+  "initial_scaling_jacobian_counted": true,
+  "correction": "Jacobian call6 is at nonlinear state4; the initial scaling Jacobian is also counted.",
+  "monitored_vectors": 5,
+  "physical_dofs": 595437,
+  "original_and_probe_initial_field_errors": {
+    "ux": 0.0,
+    "uy": 0.0,
+    "d": 0.0
+  },
+  "initial_monitor_vector_field_errors": {
+    "ux": 0.0,
+    "uy": 0.0,
+    "d": 0.0
+  },
+  "bounded_damage_direction_identifies_last_vector": true,
+  "damage_range": [
+    1.1013312621269436e-09,
+    1.0
+  ],
+  "minimum_J": 0.9945982004660482,
+  "quadrature_points": 1046016,
+  "reference_measure": 36.000000000000114,
+  "stiffness_contrast_measure": 0.20807358366476453,
+  "damaged_region_inplane_strains_near_zero": {
+    "1e-06": 172,
+    "1e-08": 0,
+    "1e-10": 0,
+    "1e-12": 0
+  },
+  "crossings": [
+    {
+      "variable": "ux",
+      "step": 1e-07,
+      "crossing_points": 86615,
+      "crossing_points_damage_above_0p01": 36981,
+      "crossed_stiffness_contrast_measure": 0.004454517452701915,
+      "fraction_of_stiffness_contrast_measure_crossed": 0.02140837570173618
+    },
+    {
+      "variable": "ux",
+      "step": 1e-09,
+      "crossing_points": 993,
+      "crossing_points_damage_above_0p01": 330,
+      "crossed_stiffness_contrast_measure": 3.845699575408676e-05,
+      "fraction_of_stiffness_contrast_measure_crossed": 0.0001848240179111171
+    },
+    {
+      "variable": "ux",
+      "step": 1e-11,
+      "crossing_points": 3,
+      "crossing_points_damage_above_0p01": 0,
+      "crossed_stiffness_contrast_measure": 1.5545353947708223e-09,
+      "fraction_of_stiffness_contrast_measure_crossed": 7.47108483158244e-09
+    },
+    {
+      "variable": "ux",
+      "step": 1e-13,
+      "crossing_points": 0,
+      "crossing_points_damage_above_0p01": 0,
+      "crossed_stiffness_contrast_measure": 0.0,
+      "fraction_of_stiffness_contrast_measure_crossed": 0.0
+    },
+    {
+      "variable": "uy",
+      "step": 1e-07,
+      "crossing_points": 536252,
+      "crossing_points_damage_above_0p01": 78637,
+      "crossed_stiffness_contrast_measure": 0.011585981048982992,
+      "fraction_of_stiffness_contrast_measure_crossed": 0.05568213343049648
+    },
+    {
+      "variable": "uy",
+      "step": 1e-09,
+      "crossing_points": 3818,
+      "crossing_points_damage_above_0p01": 746,
+      "crossed_stiffness_contrast_measure": 0.00012066840625065893,
+      "fraction_of_stiffness_contrast_measure_crossed": 0.0005799314075595127
+    },
+    {
+      "variable": "uy",
+      "step": 1e-11,
+      "crossing_points": 24,
+      "crossing_points_damage_above_0p01": 9,
+      "crossed_stiffness_contrast_measure": 2.061703992180464e-06,
+      "fraction_of_stiffness_contrast_measure_crossed": 9.908533105779326e-06
+    },
+    {
+      "variable": "uy",
+      "step": 1e-13,
+      "crossing_points": 0,
+      "crossing_points_damage_above_0p01": 0,
+      "crossed_stiffness_contrast_measure": 0.0,
+      "fraction_of_stiffness_contrast_measure_crossed": 0.0
+    }
+  ],
+  "constant_out_of_plane_zero_strain_excluded": true,
+  "material_law_changed": false,
+  "stagnation_cause_proved": false,
+  "full_matrix_certified": false,
+  "physical_equilibrium_qualified": false,
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/analyze_localwell_static_branch_crossings.py": "85f6736eae5a3704edd0c94a229e5a332362828a555346f3d7aa4cc4e01c8695",
+    "validation/evidence/reference-model/localwell-normal658-late-tangent-r1-diagnostic-r1.json": "b2647b3d4108e12cf3aa29c703bacfd6ae5bbce29cd995b2d7da50e577cf4e2f",
+    "validation/evidence/reference-model/localwell-normal658-late-tangent-r1.json": "47bb14283064079c99d350ef8b016aa051edd01bfad8139df1ca62ef1cfc9c7f",
+    ".agent-runtime/reference-model/localwell-normal658-late-tangent-r1/nonlinear-solution.m": "8e79a2ed0f4615a2b18310cd264c3ced72fa2b466e3cc7c55bd304d19774e97f",
+    ".agent-runtime/reference-model/localwell-normal658-late-tangent-r1/rank-logs/rank0.log": "ab8fb926e9a845322cc3a18b85464e42fb05e3d305df363b4619482b3556d1e7",
+    "build/reference-model/localwell-normal-level658-preparation-r1-prepare.e": "db6185079df8b776660db701ed44445ae24526a6aa0d87595e9dfd6f791c2d9b",
+    "build/reference-model/localwell-normal658-late-tangent-r1.e": "e025bfb826b1cc2c1178d338f3ef83d52687415168d11fb1ab0b84c0f434b4ce",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/circular_kgd_fields.py": "119d62f335eec0be4f7ab3dd709559cb5eb7ee26a0bdd961b80c51c824cad520",
+    ".agent-runtime/reference-model/localwell-normal658-late-tangent-r1/direction.ux.0.csv": "78510a01ded9b3c909f006e968b9c88eca0806117775d54eca0f7a333ad38579",
+    ".agent-runtime/reference-model/localwell-normal658-late-tangent-r1/direction.ux.1.csv": "4914a2b2a0830b57a481a0aff683dc45d4e82b4572e48499b27c3f7132fefc4b",
+    ".agent-runtime/reference-model/localwell-normal658-late-tangent-r1/direction.ux.2.csv": "60269cc583a8900d6684a3acf22b059f51fb8d280f1dc22b65cc8c6e9010e21e",
+    ".agent-runtime/reference-model/localwell-normal658-late-tangent-r1/direction.ux.3.csv": "2720ca492554d72714240f9915f314852eed8c5ad8a1e6dbcca996450014c839",
+    ".agent-runtime/reference-model/localwell-normal658-late-tangent-r1/direction.uy.0.csv": "8c15a60f4bae23951f4f29cc71556b3b2e3118fc09088d6bf919e059198f777c",
+    ".agent-runtime/reference-model/localwell-normal658-late-tangent-r1/direction.uy.1.csv": "a0616194b1b8b525d2b7b855a39bbe2231bc73d4789f0b3f64fc98f4d4ed7ecf",
+    ".agent-runtime/reference-model/localwell-normal658-late-tangent-r1/direction.uy.2.csv": "3f1271912907f96042a7ec91e0ae33db64e841ec310907c09e69134705a732f2",
+    ".agent-runtime/reference-model/localwell-normal658-late-tangent-r1/direction.uy.3.csv": "43c7319ceb63a6939572a9ade1e43cc6dd191d743ebc3e7d689a3d0367aa9e59",
+    ".agent-runtime/reference-model/localwell-normal658-late-tangent-r1/direction.d.0.csv": "1fc53d2fcae8d5723a1111ba5723408105844456d15e6bdac41d9756192d9057",
+    ".agent-runtime/reference-model/localwell-normal658-late-tangent-r1/direction.d.1.csv": "2d885d1eb930bc89eb3c287d674ef1ee8d5b0a75c92caaa5183f4206dd14974d",
+    ".agent-runtime/reference-model/localwell-normal658-late-tangent-r1/direction.d.2.csv": "e9619423c368974359286341311fb5c1c95db65a4481e86abe923f7dde335975",
+    ".agent-runtime/reference-model/localwell-normal658-late-tangent-r1/direction.d.3.csv": "564f62306bde03b7877204329f067d41cf1146c09ca615951b24a744554fbbc9"
+  }
+}

@@ -1,0 +1,32 @@
+scope: Carry the qualified guarded calculation option into the maintained app
+object: ADReferenceDamageEnergy
+family: AD material
+manuscript_authority:
+  - eq:ct-constituent-energy
+  - eq:active-phase-reconstruction
+  - eq:active-fluid-storage
+  - eq:ct-flow-relative-gradient
+  - eq:ct-flow-relative-weak
+reference_configuration: Material energy and Piola stress; current spatial phase-fraction gradients
+variables: [quadratic_displacement, damage, EG_pressure, EG_saturation]
+properties: [fracture_gas_fraction_gradient, fracture_water_fraction_gradient]
+default_compute_fraction_gradients: true
+ad_expectation: Preserve all requested values and derivatives
+optional_skip: Only unconsumed fraction-gradient work and its Hessian requests
+runtime_guard: Reject either active gradient consumer during setup and volume/face/neighbor evaluations
+additional_physical_closure: none
+source: .agent-runtime/fraction-gradient-elision-cohort-r2/moose_app
+source_verification:
+  coarse: validation/evidence/reference-model/KGD-current-growth-elision-overlap-verification-r1.json
+  fine: validation/evidence/reference-model/KGD-fine-gradient-elision-overlap-verification-r3.json
+canonical_checks:
+  - independent finite-grain material values and force derivatives at both compliance endpoints
+  - default versus disabled unconsumed material values
+  - rejection with either requested phase-fraction gradient
+production_trajectories: Frozen libraries and inputs unchanged
+limits: No new KGD convergence or physical opening resolution claim
+canonical_verification_status: passed
+canonical_verification:
+  material: validation/evidence/reference-model/canonical-gradient-elision-material-r1.json
+  dependencies: validation/evidence/reference-model/canonical-gradient-elision-dependencies-r1.json
+canonical_KGD_trajectory_qualification: not_established

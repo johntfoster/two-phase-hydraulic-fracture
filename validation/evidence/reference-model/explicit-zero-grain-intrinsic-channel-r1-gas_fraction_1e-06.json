@@ -1,0 +1,75 @@
+{
+  "scope": "Observed MPI execution and exact-input replay of a completed MOOSE case.\n\nRank processes, loaded application libraries, inputs and outputs are recorded.\nA successful replay is an execution control, not propagation convergence.\n",
+  "parameters": {
+    "stage": "prescribed_state_intrinsic_flow",
+    "grain_compliance_choice": "zero",
+    "beta_s": 0.0,
+    "fixture_options": {
+      "fraction": 0.999999,
+      "phases": [
+        "g"
+      ]
+    },
+    "app": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/damaged-grain-compliance-cohort-r1/moose_app/four_phase_fracture-opt",
+    "mpi_entrypoint_source": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/fixed_channel_compliance.py",
+    "mpi_ranks": 1
+  },
+  "exit_code": 0,
+  "history": [
+    {
+      "time": "0",
+      "bodypower_g": "0",
+      "dragpower_g": "0",
+      "flux_g": "0",
+      "fraction_integral_g": "8.00000000023e-07",
+      "heating_g": "0",
+      "tau_g_left": "0",
+      "tau_g_right": "0",
+      "tau_integral_g": "0"
+    },
+    {
+      "time": "1",
+      "bodypower_g": "3.3333333334292e-07",
+      "dragpower_g": "0",
+      "flux_g": "3.3333333334292e-07",
+      "fraction_integral_g": "8.00000000023e-07",
+      "heating_g": "3.3333333334292e-07",
+      "tau_g_left": "4.000000000115e-07",
+      "tau_g_right": "-4.000000000115e-07",
+      "tau_integral_g": "0"
+    }
+  ],
+  "input_sha256": "7d4ce402b5b051e165a73319800ce17b3670e73e29b8f8c5e16b5ac695066f64",
+  "library_sha256": "f79f04a964e664433c6c673316f7dcf7b783399ac11807743939f6bba34284a5",
+  "library_unchanged": true,
+  "observed_rank_processes": {
+    "2537086": {
+      "birth_ticks": 6366007,
+      "rank": 0,
+      "libraries": {
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/damaged-grain-compliance-cohort-r1/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "f79f04a964e664433c6c673316f7dcf7b783399ac11807743939f6bba34284a5"
+      }
+    }
+  },
+  "all_ranks_library_verified": true,
+  "command": [
+    "mpiexec",
+    "-n",
+    "1",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/damaged-grain-compliance-cohort-r1/moose_app/four_phase_fracture-opt",
+    "--n-threads=1",
+    "-i",
+    ".agent-runtime/reference-model/explicit-zero-grain-intrinsic-channel-r1/gas_fraction_1e-06.i",
+    "Outputs/file_base=build/reference-model/explicit-zero-grain-intrinsic-channel-r1/gas_fraction_1e-06"
+  ],
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/mpi_case_runner.py": "19fb17064d7a7439c5c1cec4bcd59c17c4d58b99b39d60573f80da21ad286d49",
+    ".agent-runtime/reference-model/explicit-zero-grain-intrinsic-channel-r1/gas_fraction_1e-06.i": "7d4ce402b5b051e165a73319800ce17b3670e73e29b8f8c5e16b5ac695066f64",
+    ".agent-runtime/reference-model/explicit-zero-grain-intrinsic-channel-r1/explicit-zero-grain-intrinsic-channel-r1-gas_fraction_1e-06.log": "1d5bb96e726c2b71de8be8f596cc9ee71c35fe5a5c5152b2ea713683fe6add03",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/damaged-grain-compliance-cohort-r1/moose_app/four_phase_fracture-opt": "57e4f75b92a5bfb03969808d73a10c0b24f043e1af08ef3246019d127d5c375a",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/damaged-grain-compliance-cohort-r1/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "f79f04a964e664433c6c673316f7dcf7b783399ac11807743939f6bba34284a5",
+    "build/reference-model/explicit-zero-grain-intrinsic-channel-r1/gas_fraction_1e-06.e": "f44fda574d82b2f84fae64f78500cd0d33054ef81cd64400fd3f8bd722379764",
+    "build/reference-model/explicit-zero-grain-intrinsic-channel-r1/gas_fraction_1e-06.csv": "9e6546f00f3acedf4b498c8d83cf831987d6644ef76f5b1f53c59e40051818ad",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/fixed_channel_compliance.py": "107ce23f28d352afa7a06eb2fe087acf12f4e514d99ba140c7fb196ff43965cd"
+  }
+}

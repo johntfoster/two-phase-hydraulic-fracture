@@ -1,0 +1,93 @@
+{
+  "stage": "fit_window_sensitivity_measured",
+  "case": "physical-water-n24-growth-accepted-snapshot-r1",
+  "records": [
+    {
+      "saved_state_index": 170,
+      "scale": 1.5,
+      "receipt": "validation/evidence/reference-model/physical-water-n24-growth-stage170-fit-window15-r1.json",
+      "sha256": "7ab1fdddd7b02bfcf317e447d654e2d0cace3d764aa8ad343972646b109ce99b",
+      "preferred_fits_available": 5
+    },
+    {
+      "saved_state_index": 170,
+      "scale": 2.0,
+      "receipt": "validation/evidence/reference-model/physical-water-n24-growth-stage170-fit-window20-r1.json",
+      "sha256": "b0b6a818420bc1e912b4a9be4d69e7a94de22f1c08cd6d46853923f7c62f1285",
+      "preferred_fits_available": 5
+    },
+    {
+      "saved_state_index": 178,
+      "scale": 1.5,
+      "receipt": "validation/evidence/reference-model/physical-water-n24-growth-stage178-fit-window15-r1.json",
+      "sha256": "61c5202056aa59732c151ee711fda53f524afaf243473627e899e2c3f24b4355",
+      "preferred_fits_available": 5
+    },
+    {
+      "saved_state_index": 178,
+      "scale": 2.0,
+      "receipt": "validation/evidence/reference-model/physical-water-n24-growth-stage178-fit-window20-r1.json",
+      "sha256": "48b9ca312129a59638dcb54157c5a3c0258ca4129d0db27323d35c678e3d11b0",
+      "preferred_fits_available": 5
+    },
+    {
+      "saved_state_index": 184,
+      "scale": 1.5,
+      "receipt": "validation/evidence/reference-model/physical-water-n24-growth-stage184-fit-window15-r1.json",
+      "sha256": "50dc8f7f5e1adc47a4d92dc29950a1d340e727f784dc4fc43812eb829a56c9d8",
+      "preferred_fits_available": 5
+    },
+    {
+      "saved_state_index": 184,
+      "scale": 2.0,
+      "receipt": "validation/evidence/reference-model/physical-water-n24-growth-stage184-fit-window20-r1.json",
+      "sha256": "e8eaeceef6b8618850fe69a67c029dc6726b41c49c11245c7ae2913b97cc6020",
+      "preferred_fits_available": 5
+    },
+    {
+      "saved_state_index": 200,
+      "scale": 1.5,
+      "receipt": "validation/evidence/reference-model/physical-water-n24-growth-stage200-fit-window15-r1.json",
+      "sha256": "3ada3baeddd6b4120beb481f3d71987dd21bc79befee3a80411611379998cb59",
+      "preferred_fits_available": 5
+    },
+    {
+      "saved_state_index": 200,
+      "scale": 2.0,
+      "receipt": "validation/evidence/reference-model/physical-water-n24-growth-stage200-fit-window20-r1.json",
+      "sha256": "cef8200aa29f43ac74ef8c489e0d10e121ae0653ca9271932c32e19efd407b7e",
+      "preferred_fits_available": 5
+    }
+  ],
+  "diagnostic_measurements_only": true,
+  "physical_opening_resolution_verified": false,
+  "full_physics_acceptance_verified": false,
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/measure-water-growth-fit-window-sensitivity-r1.py": "eea5c8ef5efdd6e42bd976b48a3deeb922cc1611d37e8e82a3b2753d9b0fef28",
+    "validation/evidence/reference-model/physical-water-n24-growth-fast-stage-selection-r2.json": "5d2e79329db8775588d07430b2ef3bbf4e701925c52e4b83cef1240d7c581ec6",
+    "validation/evidence/reference-model/scaled-window-opening-controls-r1.json": "11340f29bd8cb796cb6c863ebc34f8ca92be933bc2aeb5cf121d167683a9a665",
+    "validation/evidence/reference-model/physical-water-n24-scaled-window-identity-control-r1.json": "d543298c30f52f978e754a2b045c659ab65c7e912e918cda2b3ffc5bc8a9b294"
+  },
+  "observed_unix": 1796658873.6646228,
+  "command": [
+    "/home/jfoster/miniconda3/envs/moose/bin/python",
+    "validation/reference_model/measure_scaled_window_opening.py",
+    "--normal-window-scale",
+    "2.0",
+    "--mode",
+    "opening",
+    "--domain-gate",
+    "physical-water-n24-growth-snapshot-domain-r1",
+    "physical-water-n24-growth-accepted-snapshot-r1",
+    "--tip-locations",
+    "physical-water-n24-growth-fast-centerline-r1",
+    "--state",
+    "200",
+    "--straight-horizontal-symmetry",
+    "--name",
+    "physical-water-n24-growth-stage200-fit-window20-r1"
+  ],
+  "passed": true,
+  "original_failed_preferred_fits_preserved": true,
+  "physical_sides_accepted": false
+}

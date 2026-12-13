@@ -1,0 +1,132 @@
+{
+  "passed": true,
+  "scope": "Check saved explicit-compliance EG box fields against homogeneous phase masses.\n\nUse each run's actual grain compliance and initial phase inventory. The\ndisplacement-derived solid rate is zero at INITIAL, before a time increment;\nintrinsic fluid initial rates in that representation are also initialized zero.\nAfter the first step all four representations have the same affine rate.\n",
+  "cases": [
+    {
+      "case": "explicit-physical-capillary-box-velocity-independent-r1",
+      "states": 4,
+      "beta_s": 0.0375,
+      "maximum_field_errors": {
+        "displacement": 6.938893903907228e-18,
+        "pressure": 1.9984014443252818e-15,
+        "saturation": 2.220446049250313e-16,
+        "fluid_velocity_or_relative_flux": 1.1206313654810174e-15,
+        "solid_velocity": 6.104810818432384e-17
+      }
+    },
+    {
+      "case": "explicit-physical-capillary-box-velocity-condensed-r1",
+      "states": 4,
+      "beta_s": 0.0375,
+      "maximum_field_errors": {
+        "displacement": 6.938893903907228e-18,
+        "pressure": 2.0539125955565396e-15,
+        "saturation": 1.3877787807814457e-16,
+        "fluid_velocity_or_relative_flux": 1.2967057982926633e-15,
+        "solid_velocity": 0.0
+      }
+    },
+    {
+      "case": "explicit-physical-capillary-box-relative-independent-r1",
+      "states": 4,
+      "beta_s": 0.0375,
+      "maximum_field_errors": {
+        "displacement": 5.204170427930421e-18,
+        "pressure": 2.0539125955565396e-15,
+        "saturation": 1.6653345369377348e-16,
+        "fluid_velocity_or_relative_flux": 2.8464277847562394e-17,
+        "solid_velocity": 4.707614824837683e-17
+      }
+    },
+    {
+      "case": "explicit-physical-capillary-box-relative-condensed-r1",
+      "states": 4,
+      "beta_s": 0.0375,
+      "maximum_field_errors": {
+        "displacement": 5.204170427930421e-18,
+        "pressure": 1.942890293094024e-15,
+        "saturation": 1.6653345369377348e-16,
+        "fluid_velocity_or_relative_flux": 2.5545965502731172e-17,
+        "solid_velocity": 0.0
+      }
+    },
+    {
+      "case": "explicit-zero-capillary-box-velocity-independent-r1",
+      "states": 4,
+      "beta_s": 0.0,
+      "maximum_field_errors": {
+        "displacement": 7.806255641895632e-18,
+        "pressure": 2.6645352591003757e-15,
+        "saturation": 1.3877787807814457e-16,
+        "fluid_velocity_or_relative_flux": 9.185360805297194e-16,
+        "solid_velocity": 5.898059818321144e-17
+      }
+    },
+    {
+      "case": "explicit-zero-capillary-box-velocity-condensed-r1",
+      "states": 4,
+      "beta_s": 0.0,
+      "maximum_field_errors": {
+        "displacement": 5.204170427930421e-18,
+        "pressure": 2.3869795029440866e-15,
+        "saturation": 2.220446049250313e-16,
+        "fluid_velocity_or_relative_flux": 8.170547571850761e-16,
+        "solid_velocity": 0.0
+      }
+    },
+    {
+      "case": "explicit-zero-capillary-box-relative-independent-r1",
+      "states": 4,
+      "beta_s": 0.0,
+      "maximum_field_errors": {
+        "displacement": 5.204170427930421e-18,
+        "pressure": 2.3869795029440866e-15,
+        "saturation": 1.6653345369377348e-16,
+        "fluid_velocity_or_relative_flux": 2.426876286022675e-17,
+        "solid_velocity": 4.559458868483999e-17
+      }
+    },
+    {
+      "case": "explicit-zero-capillary-box-relative-condensed-r1",
+      "states": 4,
+      "beta_s": 0.0,
+      "maximum_field_errors": {
+        "displacement": 5.204170427930421e-18,
+        "pressure": 2.4424906541753444e-15,
+        "saturation": 1.1102230246251565e-16,
+        "fluid_velocity_or_relative_flux": 2.3873252136719236e-17,
+        "solid_velocity": 0.0
+      }
+    }
+  ],
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/verify_compliant_closed_fields.py": "49858935cb8485ad16fd28a2609744f2ce84c56f00e7328c24c3b6edddaf972d",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/model.py": "800a8ab8b723017ef1f7bc79df5a0ec383c7756217aa466d593c714122ff2bc5",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/damaged_grain_reference.py": "801f602854ce7e51656d179aa31e6a507041de67dc73c48d70b2eef8123512f5",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/generate_one_solid_probe.py": "11325fcf92332d7ec9aa57e6651c4a2b0678a3ee118e366109613cdecabe19ad",
+    "validation/evidence/reference-model/explicit-physical-capillary-box-velocity-independent-r1.json": "0922020bd01b7a523c4f783049bdb58a5f87c9ba71952a7fa0224ab0eb79fbec",
+    "build/reference-model/explicit-physical-capillary-box-velocity-independent-r1.e": "95b7434f56863ebedb79b08445177bba18e5fccccb4f418c02c5f1e2e75790f3",
+    "build/reference-model/explicit-physical-capillary-box-velocity-independent-r1.csv": "36f8db3b2d3d6c8cf5fa60317290b81213c1b2a96b231bf30419fe8271012e00",
+    "validation/evidence/reference-model/explicit-physical-capillary-box-velocity-condensed-r1.json": "bc433755dbc3aee8a474f77a86c9a247336c0045e1eb4ed135bc7e163205ab66",
+    "build/reference-model/explicit-physical-capillary-box-velocity-condensed-r1.e": "3254c6a7d3be61a08399121f7902407504bb8ca2b996b3de4107c6b73a0325eb",
+    "build/reference-model/explicit-physical-capillary-box-velocity-condensed-r1.csv": "19d5b477c516f1432c94c8179c31a854eed825ffbd88bdfece7b0fb8ea3332d1",
+    "validation/evidence/reference-model/explicit-physical-capillary-box-relative-independent-r1.json": "1afb21d78e2c5f93c080db1857dc746c3345361c81735f9f4da3a67b943aeeb4",
+    "build/reference-model/explicit-physical-capillary-box-relative-independent-r1.e": "d94da4f8a6a9cab9c9df69e2e32ba4c8bb8ee5d0b1f9262295f3189c27f591ce",
+    "build/reference-model/explicit-physical-capillary-box-relative-independent-r1.csv": "5c99d5e1b5cab5ae7b3b989a67b66ba160ae4fcafa42538ebbf6302343809f54",
+    "validation/evidence/reference-model/explicit-physical-capillary-box-relative-condensed-r1.json": "ceb05eb5f3c9e092865770984ccd0f350204587dcfa47ac188109ea2fc59430d",
+    "build/reference-model/explicit-physical-capillary-box-relative-condensed-r1.e": "38859dbbdf74081226f90081ed88151d9faea5f9baa32b845b6c77ad28c70ba3",
+    "build/reference-model/explicit-physical-capillary-box-relative-condensed-r1.csv": "d67390d17d0d56380ccaae499f9c358ab5adbe22b28dbdc27e64ed92494d407f",
+    "validation/evidence/reference-model/explicit-zero-capillary-box-velocity-independent-r1.json": "69283605873e668842aacf246b403c8cbdd5d25bb3b76e53385eec2c124d5f86",
+    "build/reference-model/explicit-zero-capillary-box-velocity-independent-r1.e": "e30dd19255d15fc1dc9cd3bf5a0ca75da5efe95b0cc7158c69e220bc481e2e31",
+    "build/reference-model/explicit-zero-capillary-box-velocity-independent-r1.csv": "ebf9d775c1e0025cb02dd8c0794adee0183daf7a03f2822f48d46e3569742e80",
+    "validation/evidence/reference-model/explicit-zero-capillary-box-velocity-condensed-r1.json": "487a4c1b9a3b64bed51e7df06a518fbfdbeab9f3de5baed1ce48ccb8d4e3e7fe",
+    "build/reference-model/explicit-zero-capillary-box-velocity-condensed-r1.e": "632833fc13776872b73b611c8d40ff77568c81a5191ecd511c152055e020b383",
+    "build/reference-model/explicit-zero-capillary-box-velocity-condensed-r1.csv": "9fff56b62cdcf55e1a4cf9d8f8ed82e22fcacab93c66e6110adca3148059e9dd",
+    "validation/evidence/reference-model/explicit-zero-capillary-box-relative-independent-r1.json": "381926396a47f90f22376837967bba22c0f416b87fd82b6117f2355e2dec56c8",
+    "build/reference-model/explicit-zero-capillary-box-relative-independent-r1.e": "04001107e3d84f865452bfd14903367567abe56f0361194a12a23e4c0543ec65",
+    "build/reference-model/explicit-zero-capillary-box-relative-independent-r1.csv": "6a665ac563e2c3a5ad7496443d5ddd54bb5cc9d4d2d15a9418e5378476da5df9",
+    "validation/evidence/reference-model/explicit-zero-capillary-box-relative-condensed-r1.json": "9e5cdbff4ace6593e7b7d6735a69b2d3a29e8b2b0a1948fda29a855c9043a355",
+    "build/reference-model/explicit-zero-capillary-box-relative-condensed-r1.e": "a74cd1e9c1cf1905e519efc5777a8abeb0978148e881219c2c158f3c577acc42",
+    "build/reference-model/explicit-zero-capillary-box-relative-condensed-r1.csv": "8fd613e51b5fa54a47b314a16d75e91d30e9e95c573bd38370e38803d9023ac8"
+  }
+}

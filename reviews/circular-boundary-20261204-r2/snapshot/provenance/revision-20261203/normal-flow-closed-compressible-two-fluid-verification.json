@@ -1,0 +1,177 @@
+{
+  "timestamp": "2026-12-04T20:45:25.872714+00:00",
+  "goal_status": "active_incomplete",
+  "previous_turn_classification": "progress",
+  "scientific_or_production_object_change": false,
+  "compiled_library_sha256": "5e2fe9ea7ebc9858879ed12768aded234d875c0ce87a55c40e793284580bdd64",
+  "test_scope": "Fixed absent solids, prescribed identity deformation, two fixed-present compressible fluids with capillarity; separate uniform incompressible limit. No moving-solid, aggregate-equilibrium or fracture-figure claim.",
+  "method": "Parent centered conservative CG1/P0 pressure/saturation, accepted-state frozen complete-inventory entropy viscosity, intrinsic phase-volume-weighted Newtonian shear, Q2 fluid/displacement fields, separate normal reaction for each fluid.",
+  "six_audits_passed": true,
+  "maximum_cell_mass_rate_residual": 1.4412440425132234e-13,
+  "maximum_inventory_defect": 2.842170943040401e-14,
+  "maximum_relative_weak_momentum_work_defect": 9.865232699504393e-16,
+  "maximum_nonuniform_detector_scaled_error": 2.8688162956314045e-13,
+  "uniform_detector_scaled_error": 1.2336651098903016e-08,
+  "detector_threshold_unchanged": 2e-07,
+  "sensor_reference_correction": "Independent reference originally used the stable PDE storage increment for the detector. Corrected to complete reconstructed inventory differences, as in the pinned parent. All unchanged saved states pass the original strict gate; PDE storage remains separately checked by its stable product increment.",
+  "original_failed_sensor_receipts_preserved": true,
+  "historical_source_resolution": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/circular_two_fluid.py@circular-gas-water-compressible-n2-r1": ".archive/20261203-previous-work/circular-two-fluid-initial-diagnostics/circular_two_fluid.py",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/verify_circular_two_fluid.py@circular-gas-water-compressible-n2-audit-r1": ".archive/20261203-previous-work/circular-two-fluid-initial-diagnostics/verify_circular_two_fluid.py",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/verify_circular_two_fluid.py@circular-gas-water-incompressible-uniform-n2-physical-report-r3": ".archive/20261203-previous-work/circular-two-fluid-sensor-reference-before-correction/verify_circular_two_fluid.py",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/compare_circular_two_fluid.py@circular-gas-water-boundary-comparison-r1": ".archive/20261203-previous-work/circular-two-fluid-sensor-reference-before-correction/compare_circular_two_fluid.py"
+  },
+  "maximum_coupled_transient_Jacobian_defect": 5.5475e-09,
+  "maximum_scaled_MPI_field_difference": 2.148008974885371e-13,
+  "maximum_incompressible_limit_field_defect": 1.304512053934559e-15,
+  "negative_controls": {
+    "current_instead_of_frozen_viscosity_cell_residual": 0.061009736244736906,
+    "omitted_continuous_adjoint_residual": 0.00024522774782172126,
+    "omitted_pressure_fraction_face_relative_work_defect": 5.878846636400053e-07,
+    "omitted_boundary_pressure_lift_relative_work_defect": 0.0005131078764369868
+  },
+  "normal_trace": [
+    {
+      "g": {
+        "normal_to_total_relative_volume_flux_L2_ratio": 0.03558157141330467,
+        "maximum_face_mean_volume_flux": 6.407634839389331e-17
+      },
+      "w": {
+        "normal_to_total_relative_volume_flux_L2_ratio": 0.03487329163470523,
+        "maximum_face_mean_volume_flux": 4.358492733391728e-17
+      }
+    },
+    {
+      "g": {
+        "normal_to_total_relative_volume_flux_L2_ratio": 0.00960456831369686,
+        "maximum_face_mean_volume_flux": 6.08237418764368e-17
+      },
+      "w": {
+        "normal_to_total_relative_volume_flux_L2_ratio": 0.009492123772950964,
+        "maximum_face_mean_volume_flux": 5.057803134644878e-17
+      }
+    },
+    {
+      "g": {
+        "normal_to_total_relative_volume_flux_L2_ratio": 0.0357137527258849,
+        "maximum_face_mean_volume_flux": 9.194034422677078e-17
+      },
+      "w": {
+        "normal_to_total_relative_volume_flux_L2_ratio": 0.03500392301151531,
+        "maximum_face_mean_volume_flux": 4.597017211338539e-17
+      }
+    }
+  ],
+  "energy_scope": "Intrinsic heating and weak momentum work asserted; backward Euler energy defect and signed numerical chemical work measured separately.",
+  "plot_inspected": "circular-gas-water-boundary-comparison-r2.pdf",
+  "remaining": [
+    "Moving-solid finite A/B phase, chemical and aggregate work",
+    "Combined circular mechanical exterior work with physical fluid/solid coupling",
+    "Independent scientific boundary acceptance and source-specific mode/domain/mesh/time convergence",
+    "All Wilson-Landis ranges and merger convergence; final scientific/editorial acceptance"
+  ],
+  "process_reconciliation": [
+    {
+      "pid": 3833540,
+      "expected_birth": "46121727",
+      "state": "S",
+      "birth": "46121727",
+      "same_process": true
+    },
+    {
+      "pid": 3561896,
+      "expected_birth": "45774533",
+      "state": "absent"
+    },
+    {
+      "pid": 3110899,
+      "expected_birth": "44929760",
+      "state": "absent"
+    }
+  ],
+  "actual_live_workers": [
+    {
+      "pid": "74467",
+      "birth": "46728458",
+      "state": "R",
+      "output_base": "build/reference-model/wilson-landis/kgd-printed-viscosity-R40-h0p2-L7-recovered-fields-storagewide-t0p001",
+      "libraries": {
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/entropy-restart-cohort/moose_app/lib/libfour_phase_fracture-opt.so.0": "9e02c91a7ef6b58d54ad990141b363f37bd6f8049a18937ad7f1ce1b39a4e8a1"
+      },
+      "last_saved_CSV_time": 0.0001875
+    },
+    {
+      "pid": "74468",
+      "birth": "46728458",
+      "state": "R",
+      "output_base": "build/reference-model/wilson-landis/kgd-printed-viscosity-R40-h0p2-L7-recovered-fields-storagewide-t0p001",
+      "libraries": {
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/entropy-restart-cohort/moose_app/lib/libfour_phase_fracture-opt.so.0": "9e02c91a7ef6b58d54ad990141b363f37bd6f8049a18937ad7f1ce1b39a4e8a1"
+      },
+      "last_saved_CSV_time": 0.0001875
+    },
+    {
+      "pid": "74469",
+      "birth": "46728458",
+      "state": "R",
+      "output_base": "build/reference-model/wilson-landis/kgd-printed-viscosity-R40-h0p2-L7-recovered-fields-storagewide-t0p001",
+      "libraries": {
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/entropy-restart-cohort/moose_app/lib/libfour_phase_fracture-opt.so.0": "9e02c91a7ef6b58d54ad990141b363f37bd6f8049a18937ad7f1ce1b39a4e8a1"
+      },
+      "last_saved_CSV_time": 0.0001875
+    },
+    {
+      "pid": "74470",
+      "birth": "46728458",
+      "state": "R",
+      "output_base": "build/reference-model/wilson-landis/kgd-printed-viscosity-R40-h0p2-L7-recovered-fields-storagewide-t0p001",
+      "libraries": {
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/entropy-restart-cohort/moose_app/lib/libfour_phase_fracture-opt.so.0": "9e02c91a7ef6b58d54ad990141b363f37bd6f8049a18937ad7f1ce1b39a4e8a1"
+      },
+      "last_saved_CSV_time": 0.0001875
+    }
+  ],
+  "bindings": {
+    "validation/evidence/reference-model/circular-gas-water-compressible-n2-jacobian-r2.json": "87920a7cc55aac983eb4c0a7b56549f92ed2d1e37fdd91f4526c9487bcafc3ae",
+    "validation/reference_model/wilson_landis/CIRCULAR_BOUNDARY.md": "bc90482a206d8d22218f26ae95f6ac04d0b5f5f625e39c6c1923b6acf34eb1f5",
+    "validation/evidence/reference-model/circular-gas-water-compressible-n2-halfstep-audit-r3.json": "a278b24390d45ff577da3f3c572aea218cefcf05ecbb786fe7c4a8a75b94932f",
+    "validation/evidence/reference-model/circular-gas-water-compressible-n2-audit-r1.json": "37b010c167dca32f82f8063108737716ba613bd0652a846155aa20d696a14230",
+    ".archive/20261203-previous-work/circular-two-fluid-sensor-reference-before-correction/verify_circular_two_fluid.py": "6abc714dc06c0f68466aca9fc7b23ff1df4025d6d120234414db6d76d7da7d24",
+    "validation/evidence/reference-model/circular-gas-water-boundary-comparison-r2.json": "c964b2c69e3bd2f2ab1fe9a93d331d433bd43f5b6882c0dd5efebd17de054c3e",
+    ".agent-runtime/circular-two-fluid-sensor-diagnostic/details.json": "c3e55d1484b49c6ad6b526bbe84c3ba68bd5c1c95eaafc7790b6c221b0515678",
+    "validation/evidence/reference-model/circular-gas-water-compressible-n2-halfstep-r2.json": "3bb72d9aed904210852b071cc283807f75839efb5b76f9a8283693398550dfea",
+    "validation/evidence/reference-model/circular-gas-water-compressible-n4-audit-r3.json": "c7dedf90d3cdf82c02051bf81cb46d2f4ba1310babe1914862d26abdeb5d4aba",
+    "validation/reference_model/wilson_landis/verify_circular_two_fluid.py": "bc1a955fb2c1f24780f26579e1b10578077d4d49029cbfab05756ebffb0f2094",
+    "references/notes/circular-normal-flow.md": "d4778398588a459dbb4c094ffe4b14581b2bac2eb1e88a831fc8fa28d143454f",
+    ".archive/20261203-previous-work/circular-two-fluid-sensor-reference-before-correction/compare_circular_two_fluid.py": "0bb6b79489c0a9f78d14245c1726035218fffa981ac2a7084bb69238d1dce6e9",
+    ".archive/20261203-previous-work/circular-two-fluid-initial-diagnostics/verify_circular_two_fluid.py": "72df9cd218a4a27dc636a696b4ef97e2150c5a60ea8529dff071e7f330d881a5",
+    "validation/reference_model/wilson_landis/compare_circular_two_fluid.py": "826badf208414ba02444b6b6a4afe310ba49a7b22dad973a37e7a2ce6bca9d0c",
+    "build/reference-model/wilson-landis/circular-gas-water-boundary-comparison-r2.pdf": "7b2b46d4fe362cbb94c6f3f7b543bf5f5e4d4fcfb7df95c33baad1927a2790c9",
+    "validation/evidence/reference-model/circular-gas-water-compressible-n2-mpi2-audit-r3.json": "16faeb4be26775ca08041891282d65fdd9e5fab628f77f7aedefee8eed6ccf8f",
+    "validation/evidence/reference-model/circular-gas-water-compressible-n2-audit-r3.json": "a4425e74452beb8da342d0bcb8db375f7a0de1df7a4f8536b62221e25654c92c",
+    "validation/theory_traceability.yml": "442ad968a436a54a5a2d27ade2b6730eb47046f37917fe27e2a8e56c4e708423",
+    ".agent-runtime/circular-two-fluid-cohort-r1/manifest.json": "bdf674b5b4c9a8f3832c7448e8ca5cc9698f83b060a43c7adefa43c2737f61c4",
+    ".agent-runtime/circular-gas-water-incompressible-uniform-n2-physical-report-r3.log": "73e273b8ef22a859d9e3368f89c53b581b3f0bf23002b9ad37a242bf6c182b12",
+    ".agent-runtime/circular-two-fluid-cohort-r2/manifest.json": "d25d1524dab4aa933cdf92901b8633a3caa30ec2debfeb1aebe6eac7349bc708",
+    "validation/evidence/reference-model/circular-gas-water-incompressible-uniform-n2-r2.json": "68a5bf8a0d96711abfaa171480b95cb4af5ef68bf095aebc2c0f24ddc9f3dd31",
+    "validation/evidence/reference-model/circular-gas-water-incompressible-uniform-n2-audit-r3.json": "81ea5f7377cd147398ea5488e1e252b93accb5aa0efe0d51123040c61baae59a",
+    "moose_app/EQUATION_MAP.md": "fb9c3c982e446c0ed7e7fefac9f029498a638df33c7ab270191d49ec9ea69f06",
+    ".agent-runtime/circular-two-fluid-cohort-r3/manifest.json": "315c5bc0c27b464e58c9c189bc6e2e7907ecda215bf7f43904e92f7c1bebaf89",
+    "validation/evidence/reference-model/circular-gas-water-incompressible-uniform-n2-physical-report-r3.json": "fa3fa7e9c933619e82a31becccde35a1d2250b38392faa6c66d061a63a71f702",
+    ".agent-runtime/circular-two-fluid-sensor-diagnostic/run.log": "018a6d608f10be444bf31a9aa9a62e08066a19fb435c987fee35cc00cf5a45c2",
+    "validation/reference_model/wilson_landis/circular_two_fluid.py": "e4eba82cca03ccd30efb5cb7c8fd5e254fa44a7b0a45a9b76270bba1464ab3af",
+    ".agent-runtime/circular-two-fluid-sensor-diagnostic/diagnose.py": "80bf2a82d2b177ea3404f227ce9a895ef106f20ddbf16bb13d4e0a80307419a7",
+    ".archive/20261203-previous-work/circular-two-fluid-initial-diagnostics/circular_two_fluid.py": "34db2b24eb9999c2d4faa55b6de4d1fe96e6c6b97b0145a6cddfb48ce4b017cf",
+    "validation/evidence/reference-model/circular-gas-water-compressible-n2-r1.json": "9c4a51d6de9b13024ab41b2a345ea6cc73caf088bab2c059562dea10f845a670",
+    "validation/evidence/reference-model/circular-gas-water-compressible-n2-mpi2-r2.json": "6a4aa1f61b6b79b97c353e1f599abb21d1e89f174b88d1292e61c9230dc80723",
+    ".agent-runtime/circular-gas-water-incompressible-uniform-n2-audit-r2.log": "d602bed7c584d2329178d6c95b95e5be7d25af236f2b4f0c6e0297abf3dac6a8",
+    "validation/reference_model/wilson_landis/CIRCULAR_TWO_FLUID.md": "f5c604bd4a8a7c3bc47ad80f773cb52c3840dc1af1b83766a61a5a11198773c6",
+    "validation/evidence/reference-model/circular-gas-water-compressible-n2-r2.json": "3203d8274941a26b9bf63f1176897555b00582f1a026838fa7d4bfc3787e517d",
+    "build/reference-model/wilson-landis/circular-gas-water-boundary-comparison-r2-inspect.png": "d1236578cb084000144462c0df9ab43f14e9facfa00a9c643f068b3f94ce3217",
+    "validation/evidence/reference-model/circular-gas-water-compressible-n4-r2.json": "1c0c2104a8ee9f9f35e37c3d9200d512219e2d1e156ef255ded3de9b2f4ac2a2",
+    ".agent-runtime/normal-flow-boundary-cohort-r3/manifest.json": "9e5f3f6f46aa8f2ce71e0dfebd0b592053e106681c2efa351748aaca3165abeb",
+    "validation/evidence/reference-model/circular-gas-water-compressible-n2-jacobian-audit-r3.json": "ab236a406ae2e644adc04fd8ff50b5f24c6712d88d2fa3cc24bfb3905f44ec33",
+    "validation/evidence/reference-model/circular-gas-water-boundary-comparison-r1.json": "94b3b6687cf1bf150d6334d978f379ce309735354f192cdaed679d9caec79e6f",
+    "validation/verification-matrix.md": "c3eb4e2eb867d518c59a7066b5e98dbe79575dbc0a7d1a78792fb3e09f81fcc8"
+  }
+}

@@ -1,0 +1,145 @@
+{
+  "scope": "Check the compiled zero-rate merit derivative against an assembled damage row.\n\nThis diagnostic holds displacement and pressure fixed, varies the sole interior\nQ1 damage node of a two-by-two Q2 mesh, and performs no equilibrium solve.\nIt does not qualify a positive-rate initializer or physical crack opening.\n",
+  "passed": true,
+  "zero_rate_endpoint_only": true,
+  "common_scale": 0.0009999999999999998,
+  "assembled_damage_row": 6.699010219925005e-06,
+  "cases": [
+    {
+      "increment": 0,
+      "energy": 0.0045036461750445,
+      "exit_code": 1,
+      "mapped_libraries": {
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/static-energy-merit-source-r3/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "d09b067ba5b7fa9b9d37401e58dbbc06c3a715e33320858302b8b608f3f83283"
+      }
+    },
+    {
+      "increment": 0.01,
+      "energy": 0.0045711871800557,
+      "exit_code": 0,
+      "mapped_libraries": {
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/static-energy-merit-source-r3/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "d09b067ba5b7fa9b9d37401e58dbbc06c3a715e33320858302b8b608f3f83283"
+      }
+    },
+    {
+      "increment": -0.01,
+      "energy": 0.0044372069764857,
+      "exit_code": 0,
+      "mapped_libraries": {
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/static-energy-merit-source-r3/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "d09b067ba5b7fa9b9d37401e58dbbc06c3a715e33320858302b8b608f3f83283"
+      }
+    },
+    {
+      "increment": 0.001,
+      "energy": 0.0045103506942963,
+      "exit_code": 0,
+      "mapped_libraries": {
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/static-energy-merit-source-r3/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "d09b067ba5b7fa9b9d37401e58dbbc06c3a715e33320858302b8b608f3f83283"
+      }
+    },
+    {
+      "increment": -0.001,
+      "energy": 0.0044969526738572,
+      "exit_code": 0,
+      "mapped_libraries": {
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/static-energy-merit-source-r3/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "d09b067ba5b7fa9b9d37401e58dbbc06c3a715e33320858302b8b608f3f83283"
+      }
+    },
+    {
+      "increment": 0.0001,
+      "energy": 0.0045043161311568,
+      "exit_code": 0,
+      "mapped_libraries": {
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/static-energy-merit-source-r3/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "d09b067ba5b7fa9b9d37401e58dbbc06c3a715e33320858302b8b608f3f83283"
+      }
+    },
+    {
+      "increment": -0.0001,
+      "energy": 0.0045029763291129,
+      "exit_code": 0,
+      "mapped_libraries": {
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/static-energy-merit-source-r3/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "d09b067ba5b7fa9b9d37401e58dbbc06c3a715e33320858302b8b608f3f83283"
+      }
+    },
+    {
+      "increment": 1e-05,
+      "energy": 0.0045037131656976,
+      "exit_code": 0,
+      "mapped_libraries": {
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/static-energy-merit-source-r3/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "d09b067ba5b7fa9b9d37401e58dbbc06c3a715e33320858302b8b608f3f83283"
+      }
+    },
+    {
+      "increment": -1e-05,
+      "energy": 0.0045035791854932,
+      "exit_code": 0,
+      "mapped_libraries": {
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/static-energy-merit-source-r3/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "d09b067ba5b7fa9b9d37401e58dbbc06c3a715e33320858302b8b608f3f83283"
+      }
+    }
+  ],
+  "derivatives": [
+    {
+      "step": 0.01,
+      "scaled_energy_derivative": 6.699010178499996e-06,
+      "scaled_damage_row": 6.699010219925005e-06,
+      "relative_error": 6.183750733690374e-09
+    },
+    {
+      "step": 0.001,
+      "scaled_energy_derivative": 6.699010219549799e-06,
+      "scaled_damage_row": 6.699010219925005e-06,
+      "relative_error": 5.600919728010467e-11
+    },
+    {
+      "step": 0.0001,
+      "scaled_energy_derivative": 6.699010219502094e-06,
+      "scaled_damage_row": 6.699010219925005e-06,
+      "relative_error": 6.313050082695781e-11
+    },
+    {
+      "step": 1e-05,
+      "scaled_energy_derivative": 6.6990102199834794e-06,
+      "scaled_damage_row": 6.699010219925005e-06,
+      "relative_error": 8.728795464207906e-12
+    }
+  ],
+  "positive_rate_control_still_required": true,
+  "fine_initializer_qualified": false,
+  "physical_opening_qualified": false,
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/check_static_merit_damage_derivative_r2.py": "7fe16b21c0b4455ae88763268e5e304e50f97c50372d133e7e04412f788f13b3",
+    ".agent-runtime/reference-model/static-energy-merit-scaled-invariant-r1/prepare.i": "1054c85d1400a405e958b491159934e3fedf662aeb989cd66f00f3a87fb68e67",
+    "validation/evidence/reference-model/static-energy-merit-scaled-invariant-r1.json": "d64a333523a17312056d09446cef199a130d7ad6995fb032ffa17b08d1275c83",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/static-energy-merit-source-r3/moose_app/lib/libfour_phase_fracture-opt.so.0": "d09b067ba5b7fa9b9d37401e58dbbc06c3a715e33320858302b8b608f3f83283",
+    "validation/evidence/reference-model/static-merit-zero-rate-damage-derivative-r2-plan.json": "26d9bb8e2336ca4b7efe220983ee7975223fe0ed371bd232101595d3070faded",
+    ".agent-runtime/reference-model/static-merit-zero-rate-damage-derivative-r2/0/row.d.0.csv": "18a11bc4588559b06ba26eb1a0e292dff816a071b10a02e7aa558de97b2df037",
+    ".agent-runtime/reference-model/static-merit-zero-rate-damage-derivative-r2/0/probe.i": "92b29cb8772e421f043c79167ac8c5014671f719d9da0170d5b05a7de11a8f20",
+    ".agent-runtime/reference-model/static-merit-zero-rate-damage-derivative-r2/0/probe.log": "39844d055b397f029889c3fd8620551997a722265bfcea9f900c7d8eaa18b928",
+    ".agent-runtime/reference-model/static-merit-zero-rate-damage-derivative-r2/0/probe.csv": "960d2e417f8b801afbf85407580129474eb56d90142c8e4cb8137fcd55d63d54",
+    ".agent-runtime/reference-model/static-merit-zero-rate-damage-derivative-r2/1/probe.i": "84a421c918796debffb25ed2c0cf9f7daccc028f77293c5546eeda0cff5af6c9",
+    ".agent-runtime/reference-model/static-merit-zero-rate-damage-derivative-r2/1/probe.log": "53bd61dd842f28388bcb834e899f4cfd269e6017a52958196c09d632809ae18c",
+    ".agent-runtime/reference-model/static-merit-zero-rate-damage-derivative-r2/1/probe.csv": "860eecf123b008ec0cf2ab565d81cd513c1ab2eda16a9184fabe2a980219295a",
+    ".agent-runtime/reference-model/static-merit-zero-rate-damage-derivative-r2/2/probe.i": "c0523c099806d578950537685bb90e663879d6f5dd75fdd9d860f30407a8f92d",
+    ".agent-runtime/reference-model/static-merit-zero-rate-damage-derivative-r2/2/probe.log": "b448cf70f0f3034abcf8b89df1d97ad67a0602509516967fa53befa9a71efe4a",
+    ".agent-runtime/reference-model/static-merit-zero-rate-damage-derivative-r2/2/probe.csv": "c8791db086d7ad7e09cb9f060c81f25a275e7aae9aa097829ade511089df57c9",
+    ".agent-runtime/reference-model/static-merit-zero-rate-damage-derivative-r2/3/probe.i": "9293395da32fa4fec4d40c573f36b03aa343685a5187c2b4f7194661eb6104a6",
+    ".agent-runtime/reference-model/static-merit-zero-rate-damage-derivative-r2/3/probe.log": "8b3c5781845d7ea685b3b3f28adfb197febbd9eb4b0d044b71b936e63c8061cd",
+    ".agent-runtime/reference-model/static-merit-zero-rate-damage-derivative-r2/3/probe.csv": "4e708df48c522f2e408497db9cd26c30885151f70ba07b431ffd3fc51ea67ec0",
+    ".agent-runtime/reference-model/static-merit-zero-rate-damage-derivative-r2/4/probe.i": "fba135a89cd41bdf1f202abee1ff3e045556fb59c5a62a3fd8742272f81223e9",
+    ".agent-runtime/reference-model/static-merit-zero-rate-damage-derivative-r2/4/probe.log": "0ff2633826b526739223a4b494550f61de325d0c6b2f42c7cfb11248fb45cfec",
+    ".agent-runtime/reference-model/static-merit-zero-rate-damage-derivative-r2/4/probe.csv": "d11aa8701b6e917d0763f32049bb9eb6febe3a4a203414ccc77b84ee213668b6",
+    ".agent-runtime/reference-model/static-merit-zero-rate-damage-derivative-r2/5/probe.i": "26d8edd848f4ce755378830ff820755920c50e1cce364704e2cf83d067b9a951",
+    ".agent-runtime/reference-model/static-merit-zero-rate-damage-derivative-r2/5/probe.log": "90b9117e410093dae9100815e3ff6cdc685cce6d295e908140b72d81a352183b",
+    ".agent-runtime/reference-model/static-merit-zero-rate-damage-derivative-r2/5/probe.csv": "2f19e7376d796a41d59bcf330a97e27025be949549d03f1bbb9e7e26099721f7",
+    ".agent-runtime/reference-model/static-merit-zero-rate-damage-derivative-r2/6/probe.i": "b9c7621c19a409afab16209a04455ceaa3c09e01ff4815890ad1ce9bf0eb1bdf",
+    ".agent-runtime/reference-model/static-merit-zero-rate-damage-derivative-r2/6/probe.log": "1431b0237fb8d08e67d24ed6523d81c9711716437f55f8779f7f0c2264268f8a",
+    ".agent-runtime/reference-model/static-merit-zero-rate-damage-derivative-r2/6/probe.csv": "2056c8a036ff5f8de4476ba8778d9f457d06dd8ae09c59416562c03afd698f85",
+    ".agent-runtime/reference-model/static-merit-zero-rate-damage-derivative-r2/7/probe.i": "b274dd264547a5f95aec5d6c1646824473a1365a189e01fde06a6cc9dd220ead",
+    ".agent-runtime/reference-model/static-merit-zero-rate-damage-derivative-r2/7/probe.log": "dd8ed38865d5603b67c643ff2dfd6a47ce4ab485130870e5c9e5371530a5e444",
+    ".agent-runtime/reference-model/static-merit-zero-rate-damage-derivative-r2/7/probe.csv": "c09ebfc6e6200f6ccb56a05babd5dab3a1a5422f06db81892543fa4e0b47d898",
+    ".agent-runtime/reference-model/static-merit-zero-rate-damage-derivative-r2/8/probe.i": "ae03f2ac4c36538a07b2bc0352d35d2e31a787625fb8ccf23223f4896d3d1aa6",
+    ".agent-runtime/reference-model/static-merit-zero-rate-damage-derivative-r2/8/probe.log": "bd71f7516f1c98220e52d92c1fb99fea68859b845cd03022bc6935856e559015",
+    ".agent-runtime/reference-model/static-merit-zero-rate-damage-derivative-r2/8/probe.csv": "e207dc9e52f02135fd7dbb0162425a2721611fbde4bafedf54d3497580c28e29"
+  }
+}

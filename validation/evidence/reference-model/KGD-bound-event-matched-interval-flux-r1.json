@@ -1,0 +1,52 @@
+{
+  "scope": "Compare backward-Euler fluxes accumulated over identical accepted intervals.\n\nEach saved flux belongs to its preceding accepted time interval. Fine fluxes\nare accumulated with their actual durations; no state or flux is interpolated.\nThis diagnostic retains the separate failed endpoint-flux accuracy gate.\n",
+  "diagnostic_completed": true,
+  "coarse_case": "KGD-profile-range-mpi4-t0p07002-r2",
+  "fine_case": "KGD-bound-event-dt0p005-accepted-closure-r1",
+  "original_endpoint_comparison_passed": false,
+  "original_endpoint_flux_relative_difference": 0.08124984804450607,
+  "original_endpoint_flux_gate_unchanged": true,
+  "intervals": [
+    {
+      "coarse_accepted_state": 12,
+      "fine_accepted_states": [
+        12,
+        13,
+        14,
+        15
+      ],
+      "interval": [
+        50019.99999999999,
+        70019.99999999999
+      ],
+      "comparison_time_interval": [
+        0.05002,
+        0.07002
+      ],
+      "duration_weighted_flux": {
+        "relative_reference_volume_L2_difference": 0.030151805797454568,
+        "absolute_reference_volume_L2_difference": 1.7192848215056027e-10,
+        "fine_reference_volume_L2_norm": 5.70209569886108e-09,
+        "maximum_absolute_difference": 1.4593500910133518e-10
+      }
+    }
+  ],
+  "full_window_integrated_relative_volume_flux": {
+    "relative_reference_volume_L2_difference": 0.03015180579745457,
+    "absolute_reference_volume_L2_difference": 3.438569643011205e-06,
+    "fine_reference_volume_L2_norm": 0.00011404191397722157,
+    "maximum_absolute_difference": 2.9187001820267126e-06
+  },
+  "temporal_accuracy_or_KGD_agreement_established": false,
+  "saved_states_interpolated": false,
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/diagnose_matched_interval_flux_r2.py": "87ceaa0112fc1fe6d7a2eeafa01053b6543f09c7eb9856bfa76965583e058551",
+    "validation/evidence/reference-model/KGD-bound-event-dt0p02-vs0p005-comparison-r1.json": "209408cb65ca3be8ddfdae8897305cd1077ec16b03a2abd9958036920174c8f1",
+    "validation/evidence/reference-model/KGD-profile-range-mpi4-t0p07002-r2.json": "295dd4221c9bdaa3c8afefcc20f41262fc88cd19e1a6fa2beacaeca0ad539b92",
+    "validation/evidence/reference-model/KGD-bound-event-dt0p005-accepted-closure-r1.json": "112160a7b908a22226d415c6a6f5c65d91383cabf7c238825f185e23907e0a52",
+    "build/reference-model/wilson-landis/KGD-profile-range-mpi4-t0p07002-r2.e": "ac4c7e4db0ff4742b23f1679a0d6cd605c378e58fe6a15799e55a71bc5baa5f4",
+    "build/reference-model/wilson-landis/KGD-bound-event-dt0p005-accepted-closure-r1.e": "26ab3c4e59f3681a8507798998f66e47b035aada38ecba56ac90bec3967d9e48",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/circular_kgd_fields.py": "119d62f335eec0be4f7ab3dd709559cb5eb7ee26a0bdd961b80c51c824cad520",
+    "validation/evidence/reference-model/KGD-first-profile-mpi4-t0p15002-dt0p005-r1.json": "12d7a7a4bd5d1b6fba613835b5848ae82292ffb162a8e1c9e97cc9de11ca0d51"
+  }
+}

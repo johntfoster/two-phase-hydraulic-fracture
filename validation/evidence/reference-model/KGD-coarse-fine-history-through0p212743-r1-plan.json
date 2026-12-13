@@ -1,0 +1,48 @@
+{
+  "scope": "Extend qualified coarse history to the next qualified fine accepted prefix, after physical-water owner releases its CPUs. Preserve original six physical/native gates.",
+  "source_case": "KGD-coarse-fine-history-through0p15002-r1",
+  "history_case": "KGD-fine-profile-accepted-through0p212743-r1",
+  "history_native_readback": "KGD-fine-profile-accepted-through0p212743-r1-end-native-readback-r1",
+  "restart_control_qualification": "validation/evidence/reference-model/KGD-restart-overlap-assembled-audits-r1-owner-execution.json",
+  "mpi_ranks": 2,
+  "library_sha256": "cb6505b0ff7d14ca2996518c4870e46be9d4275824941f7e224341fa62e19844",
+  "cpus": [
+    4,
+    5
+  ],
+  "nonlinear_iteration_budget": 80,
+  "extension_wall_limit_seconds": 7200,
+  "zero_advance_wall_limit_seconds": 300,
+  "aggregate_RSS_limit_GiB": 16,
+  "minimum_available_memory_GiB": 6,
+  "first_failed_nonlinear_attempt_stops": true,
+  "extra_cutback_steps_accepted": false,
+  "physical_tolerances_changed": false,
+  "source_physics_and_published_viscosity_correction_retained": true,
+  "native_checkpoint_index_must_be_explicit": true,
+  "physical_opening_gate9_qualified": false,
+  "bindings": {
+    ".agent-runtime/queue-KGD-matched-mesh-through0p212743-r1.py": "3b0f29fe3a95dc90de764de8313a182e8a8b6a4b15cd0a77f363843aa2807e35",
+    "validation/reference_model/wilson_landis/continue_kgd_matched_mesh_history_r1.py": "762e19b7f3b69ea4c987daa0b06820d462741cd0c2ec8759ff3d4d3b6da7c5ae",
+    "validation/evidence/reference-model/KGD-restart-overlap-assembled-audits-r1-owner-execution.json": "c94481ef2846811288c3f7745d1c09e10792465ca58193b892e0be1229be1fa4",
+    "validation/evidence/reference-model/KGD-coarse-fine-history-through0p15002-r1.json": "501852919df9a7f21211dae0945ab685887d42274e2f2b73a6d883f32dd9daef",
+    "validation/evidence/reference-model/KGD-coarse-fine-history-through0p15002-r1-constraint-audits-r3-execution.json": "fee7d67c9251e2c6c4f9812a057b9fb45722875c9d346886116163aed034e01a",
+    "validation/evidence/reference-model/KGD-coarse-fine-history-through0p15002-r1-end-explicit-native-readback-r1.json": "f9cfcc1d1e2ce948b39bedce5ce41a7605e2a2aba58a8b213de128e9126e3ed2",
+    "validation/evidence/reference-model/KGD-fine-profile-accepted-through0p212743-r1.json": "fa391a4aacd4965fb99943d1d7e166821498dcd338e502e9d759ad1aa92c54d5",
+    "provenance/KGD-fine-second-profile-wall-cap-20261210-r1.json": "ca50dfb9ad65146391bca56a840f09cd0f9b8b0eae74203f06dae39fb08c7fdf"
+  },
+  "dependency_handles": [
+    {
+      "pid": 3257745,
+      "birth_ticks": 40608331,
+      "owner": ".agent-runtime/queue-KGD-fine-second-profile-accepted-prefix-r1.py",
+      "owner_sha256": "e182587719142c5d343c360fb5011409c501c44431381997d873e96dd670283c"
+    },
+    {
+      "pid": 3254775,
+      "birth_ticks": 40594301,
+      "owner": ".agent-runtime/queue-moving-water-semismooth-r2.py",
+      "owner_sha256": "f8b9a4f4d0caadebc1f881c58cb758bd25350a6b07c57372a2c890b594a49668"
+    }
+  ]
+}

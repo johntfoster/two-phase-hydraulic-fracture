@@ -1,0 +1,173 @@
+{
+  "scope": "Independently sample finite circular KGD states at volume, face and corner points.\n\nThese samples supplement solver-point checks; they do not certify positivity\nat every point of a quadratic cell. No clipping or phase appearance is used.\n",
+  "case": "KGD-fine-four-rank-third-accepted-prefix-r1",
+  "passed": true,
+  "execution_exit_code": 0,
+  "accepted_steps": 4,
+  "requested_end": 332743.0834960937,
+  "last_accepted_time": 332743.0834960937,
+  "requested_time_reached": true,
+  "diagnostic_scope": "completed_execution",
+  "records": [
+    {
+      "time": 252743.08349609372,
+      "minimum_pore_fraction": {
+        "volume": 0.0009994425601263484,
+        "face": 0.0009410816234704212,
+        "corner": 0.0009410815734017408
+      },
+      "minimum_J": 0.9999409981281103,
+      "raw_damage_range": [
+        1.1316822143982215e-07,
+        1.0
+      ],
+      "worst": {
+        "element": 0,
+        "kind": "corner",
+        "local_coordinates": [
+          -1.0,
+          1.0
+        ],
+        "reference_position": [
+          0.0,
+          0.2
+        ],
+        "pore_fraction": 0.0009410815734017408,
+        "J": 0.9999409981281103,
+        "damage": 0.9873814751140529,
+        "pressure": 1.3943872490997766e-06
+      },
+      "passed": true
+    },
+    {
+      "time": 272743.0834960937,
+      "minimum_pore_fraction": {
+        "volume": 0.0009994502791272459,
+        "face": 0.0009395446497635995,
+        "corner": 0.0009395446030342536
+      },
+      "minimum_J": 0.9999394616629733,
+      "raw_damage_range": [
+        1.292740566172671e-07,
+        1.0
+      ],
+      "worst": {
+        "element": 0,
+        "kind": "corner",
+        "local_coordinates": [
+          -1.0,
+          1.0
+        ],
+        "reference_position": [
+          0.0,
+          0.2
+        ],
+        "pore_fraction": 0.0009395446030342536,
+        "J": 0.9999394616629733,
+        "damage": 0.9879666754049433,
+        "pressure": 1.358970597517739e-06
+      },
+      "passed": true
+    },
+    {
+      "time": 292743.0834960937,
+      "minimum_pore_fraction": {
+        "volume": 0.0009994575908159734,
+        "face": 0.0009380784089955096,
+        "corner": 0.0009380783651700122
+      },
+      "minimum_J": 0.9999379957673762,
+      "raw_damage_range": [
+        1.4655048927763966e-07,
+        1.0
+      ],
+      "worst": {
+        "element": 0,
+        "kind": "corner",
+        "local_coordinates": [
+          -1.0,
+          1.0
+        ],
+        "reference_position": [
+          0.0,
+          0.2
+        ],
+        "pore_fraction": 0.0009380783651700122,
+        "J": 0.9999379957673762,
+        "damage": 0.9884893090218386,
+        "pressure": 1.3270480910745156e-06
+      },
+      "passed": true
+    },
+    {
+      "time": 312743.0834960937,
+      "minimum_pore_fraction": {
+        "volume": 0.0009994646456527034,
+        "face": 0.0009366823464758067,
+        "corner": 0.000936682305216397
+      },
+      "minimum_J": 0.9999365999208988,
+      "raw_damage_range": [
+        1.6500062319757892e-07,
+        1.0
+      ],
+      "worst": {
+        "element": 0,
+        "kind": "corner",
+        "local_coordinates": [
+          -1.0,
+          1.0
+        ],
+        "reference_position": [
+          0.0,
+          0.2
+        ],
+        "pore_fraction": 0.000936682305216397,
+        "J": 0.9999365999208988,
+        "damage": 0.9889576583700954,
+        "pressure": 1.297782607245743e-06
+      },
+      "passed": true
+    },
+    {
+      "time": 332743.0834960937,
+      "minimum_pore_fraction": {
+        "volume": 0.000999471343621395,
+        "face": 0.0009353439587360494,
+        "corner": 0.000935343919749447
+      },
+      "minimum_J": 0.9999352616436423,
+      "raw_damage_range": [
+        1.8463830652463173e-07,
+        1.0
+      ],
+      "worst": {
+        "element": 0,
+        "kind": "corner",
+        "local_coordinates": [
+          -1.0,
+          1.0
+        ],
+        "reference_position": [
+          0.0,
+          0.2
+        ],
+        "pore_fraction": 0.000935343919749447,
+        "J": 0.9999352616436423,
+        "damage": 0.9893811501917332,
+        "pressure": 1.2709873202796515e-06
+      },
+      "passed": true
+    }
+  ],
+  "points_per_element_per_state": 25,
+  "raw_fields_used_without_clipping": true,
+  "global_polynomial_positivity_certificate": false,
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/verify_circular_kgd_admissibility.py": "799305e53f9436da6a7ddbaae911c1bb490e1652579dfc63c9ba05de509c5138",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/circular_kgd_fields.py": "119d62f335eec0be4f7ab3dd709559cb5eb7ee26a0bdd961b80c51c824cad520",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/batched_pressure_potential.py": "2baa47fcebd1e163fb37d81a18c929f89560c941bcdca8813921f5b8729d6cde",
+    "validation/evidence/reference-model/KGD-fine-four-rank-third-accepted-prefix-r1.json": "879c0833f915829283d6942c58b8f1071b3a4eff85705b6e0b273603cc10516c",
+    "build/reference-model/wilson-landis/KGD-fine-four-rank-third-accepted-prefix-r1.e": "88f9d844bec91353d80556348fc4ce54b4d1444d5895a9cd81e1b40e20acb1e1"
+  }
+}

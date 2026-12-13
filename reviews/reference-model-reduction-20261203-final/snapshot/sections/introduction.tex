@@ -1,0 +1,58 @@
+\section{Introduction}
+
+A reaction can change the volume of a porous solid even when the total mass
+is conserved. As one mineral is consumed and another forms, the change in
+mineral volume must be accommodated by deformation, a change in pore
+volume, or both. If a crack grows during this process, the solids exposed
+to the crack can also change. The energy of a given crack can therefore
+change during reaction even when the toughness of each mineral is constant.
+
+We develop a finite-deformation formulation for this coupling in a porous
+medium with a solid reactant $A$, a solid product $B$, gas $g$, and water
+$w$. Each of the four phases is compressible. The two solids move together
+as one skeleton and share a single crack phase field, which is zero in intact
+material and one in fully broken material. Each solid keeps its own
+intrinsic density (the mass per unit volume of the mineral itself),
+degradation function, and fracture toughness. The crack energy of each solid
+is weighted by the volume that solid occupies, so reaction changes the energy
+of a crack by changing the volumes, not the toughnesses. This choice has two
+consequences. The crack energy acts as an added pressure on each solid, and
+the gradient of the crack field, which deforms with the skeleton, contributes
+to the mixture stress. Both follow from differentiating the same stored
+energy.
+
+We follow the multicomponent porous-media formulation of \cite{parent2026},
+which builds on variational reacting-mixture theory
+\cite{drumheller1980thermomechanical,drumheller2000}. In that formulation
+each phase carries its own reference mass, mass produced by reaction enters
+the phase that receives it, and the work of this transfer is tracked by a
+transfer potential. Finite-deformation poromechanics also depends on
+separating the response at fixed mineral density from the response at fixed
+pressure \cite{foster2025}. Keeping that separation lets us describe both
+solids with a logarithmic energy for distension and for mineral compression,
+and it recovers the nonlinear Biot tangent of \cite{fosterBiotCoupling} in the
+intact solid--water limit. The crack contribution follows the stored-energy
+approach to variational fracture \cite{bourdin2008} and the finite-deformation
+treatment of internal-variable power \cite{borden2016}.
+
+The paper proceeds as follows. Sections~\ref{sec:ct-setting} and
+\ref{sec:ct-energy} define the kinematics, mass balances, and stored energy.
+Section~\ref{sec:ct-variation} applies Hamilton--d'Alembert stationarity and
+the isothermal entropy inequality to obtain pressure equilibrium, momentum
+balance, and irreversible crack evolution. We consider a closed material
+region whose boundary moves with the skeleton and is impermeable to the fluids.
+On that region the capillary energy moves with the boundary, while the work
+done in changing a fluid's density follows the motion of that fluid.
+Section~\ref{sec:ct-mineral-coupling} uses the logarithmic energy to obtain
+the pressure tangent and constructs a damage extension of the reference
+model with a Wilson--Landis small-strain limit. Section~\ref{sec:ct-crack-flow} then treats flow in the
+damaged region. Following the Brinkman-type description of Wilson and Landis
+\cite{wilson2016hydraulic}, a single rate potential combines drag against
+the matrix with viscous shear in the fluid. The fraction of shear stiffness
+that remains weights the drag, and the fraction that has been lost weights
+the viscous term, so the flow changes from Darcy-like to Stokes-like as the
+crack opens. Section~\ref{sec:verification} reports derivative checks and
+one-dimensional numerical benchmarks, which test the constitutive relations
+and the discretization. The appendices give the detailed variation, the
+thermodynamic derivation, the reference weak forms, and the homogeneous
+benchmark.

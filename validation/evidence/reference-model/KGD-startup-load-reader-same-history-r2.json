@@ -1,0 +1,92 @@
+{
+  "scope": "Compare one larger first increment with the audited KGD startup path.\n\nKeep the same mesh, prepared fields, physical input and nonlinear tolerances.\nAllow only the time-stepper, time cap and observational variable norms to\ndiffer. Match geometry exactly across MPI numbering. This endpoint check\ndoes not establish a temporal convergence rate or propagation accuracy.\n",
+  "comparison_completed": true,
+  "passed": true,
+  "same_history_control": true,
+  "reference_case": "KGD-mpi4-native-loaded-step-r1",
+  "candidate_case": "KGD-mpi4-native-loaded-step-r1",
+  "accepted_times": [
+    [
+      0.0,
+      10.0,
+      20.0,
+      10019.999999999998
+    ],
+    [
+      0.0,
+      10.0,
+      20.0,
+      10019.999999999998
+    ]
+  ],
+  "matched_initial_fields_exact": true,
+  "mesh_mapping_exact": true,
+  "only_input_differences": "TimeStepper block, endpoint/cap and qualified stopping tolerance, built-in observational variable norms",
+  "metrics": {
+    "pressure": {
+      "absolute_reference_volume_L2_difference": 0.0,
+      "reference_volume_L2_norm": 0.0001351464720378727,
+      "relative_L2_difference": 0.0,
+      "maximum_sampled_absolute_difference": 0.0
+    },
+    "displacement_increment": {
+      "absolute_reference_volume_L2_difference": 0.0,
+      "reference_volume_L2_norm": 5.178850397176032e-05,
+      "relative_L2_difference": 0.0,
+      "maximum_sampled_absolute_difference": 0.0
+    },
+    "relative_volume_flux": {
+      "absolute_reference_volume_L2_difference": 0.0,
+      "reference_volume_L2_norm": 4.176837263296139e-09,
+      "relative_L2_difference": 0.0,
+      "maximum_sampled_absolute_difference": 0.0
+    },
+    "damage": {
+      "absolute_reference_volume_L2_difference": 0.0,
+      "reference_volume_L2_norm": 2.3029346313035415,
+      "relative_L2_difference": 0.0,
+      "maximum_sampled_absolute_difference": 0.0
+    }
+  },
+  "scalars": {
+    "inlet_pressure": {
+      "reference": 9.531408172362512e-07,
+      "candidate": 9.531408172362512e-07,
+      "relative_difference": 0.0
+    },
+    "upper_offset_displacement_increment": {
+      "reference": 5.719459120686254e-06,
+      "candidate": 5.719459120686254e-06,
+      "relative_difference": 0.0
+    }
+  },
+  "all_initial_masks_and_element_blocks_matched": true,
+  "working_target_checks": {
+    "pressure": true,
+    "displacement_increment": true,
+    "relative_volume_flux": true,
+    "maximum_sampled_absolute_damage_difference": true,
+    "inlet_pressure": true,
+    "upper_offset_displacement_increment": true
+  },
+  "primary_relative_target": 0.005,
+  "damage_absolute_target": 0.001,
+  "temporal_rate_established": false,
+  "full_KGD_agreement_verified": false,
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/compare_kgd_startup_load_controls_r2.py": "a6f20ec1279fd872e2f5c822333acccd32b0b19fe04c3a59159f9388cbde05ab",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/circular_kgd_fields.py": "119d62f335eec0be4f7ab3dd709559cb5eb7ee26a0bdd961b80c51c824cad520",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/verify_unused_gradient_coupled_parity.py": "48e393ab88afdd2a1a98c25885f1b6fad777212315cc60a7b6fc21a435710db2",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/compare_joint_startup_scales.py": "0acf5866817061d553b07de663337fa4733fb140a0e8f2f8afb6ba98fd9e33c2",
+    "validation/evidence/reference-model/KGD-mpi4-native-loaded-step-r1-original-audits-r2-common-damage.json": "44e4334f246de3d534d35639b40888aa936cb64af39dd971de2acdd172d13c23",
+    "validation/evidence/reference-model/KGD-mpi4-native-loaded-step-r1-original-audits-r2-damage-history.json": "352408b9e17bec400cc76b62eb2fdc8e543717cfe478eb2cd8b0c15b48ae2726",
+    "validation/evidence/reference-model/KGD-mpi4-native-loaded-step-r1-original-audits-r2-mass.json": "1df8402b9471069655fca2f109c083f3d03acff1ec503fade1f0feb9751b7643",
+    "validation/evidence/reference-model/KGD-mpi4-native-loaded-step-r1-original-audits-r2-admissibility.json": "54399d612dadb2d2e023bfb2eaaa75c1d433dc7496b902877720c9b249a771e2",
+    "validation/evidence/reference-model/KGD-mpi4-native-loaded-step-r1-original-audits-r2-work.json": "a321ad3e9718ce58b722b6e8583b346bad233d1920f32790c535c473683b5ab9",
+    "validation/evidence/reference-model/KGD-mpi4-native-loaded-step-r1-original-audits-r2-matrix-storage.json": "0eb11ed76d8f81e7626e815f378acd3c884c7d20f0712c9970883da98e342850",
+    "validation/evidence/reference-model/KGD-mpi4-native-loaded-step-r1-original-audits-r2-execution.json": "785a3a3ad2ca360027d89b9c505986a60a51b0f035407a0976fd28032533037c",
+    "validation/evidence/reference-model/KGD-mpi4-native-loaded-step-r1.json": "03756d5559347d2b199063cad4137b6d1f9901259de3cf7278148117cc8f157c",
+    "build/reference-model/wilson-landis/KGD-mpi4-native-loaded-step-r1.e": "56dbecafa77e84a5949a79ec8f9634a1bce6ff9b36f7bdfe11dcf50d2113de3d",
+    ".agent-runtime/reference-model/wilson-landis/KGD-mpi4-native-loaded-step-r1/flow.i": "d124bbc7ab4d3cb4ea79d7282e557adfab8b1475e4ce8a52c61e7f6679541bc1"
+  }
+}

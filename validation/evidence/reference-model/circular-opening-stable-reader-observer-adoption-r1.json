@@ -1,0 +1,29 @@
+{
+  "scope": "Replace waiting observers after independent stable-gradient reader qualification; running simulation untouched.",
+  "retired_waiting_observers": [
+    {
+      "name": "circular-opening-peak-a5-target55-r1-peak-analysis-pipeline-r1",
+      "handle": {
+        "pid": 349896,
+        "birth_ticks": 10108149,
+        "script": ".agent-runtime/queue-current-opening-peak-analysis-r1.py",
+        "started_unix": 1796648796.8021407
+      },
+      "stage": "waiting_for_closed_history_domain_and_work"
+    },
+    {
+      "name": "circular-opening-peak-a5-target55-r1-audit-pipeline-r2",
+      "handle": {
+        "pid": 248623,
+        "birth_ticks": 9840595,
+        "started_unix": 1796646121.2590358,
+        "script": ".agent-runtime/queue-circular-opening-peak-a5-target55-r2.py"
+      },
+      "stage": "waiting_for_terminal_history"
+    }
+  ],
+  "reason": "F-based reader has demonstrated small-strain precision error above the unchanged force gate; H-based reader passes high precision, finite differences, saved-state and genuine-failure controls.",
+  "qualification": "provenance/circular-stable-gradient-reader-qualification-20261207-r1.json",
+  "simulation_restarted": false,
+  "observed_unix": 1796649958.6875234
+}

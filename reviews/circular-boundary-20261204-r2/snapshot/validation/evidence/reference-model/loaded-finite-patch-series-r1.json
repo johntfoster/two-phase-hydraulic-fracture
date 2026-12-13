@@ -1,0 +1,713 @@
+{
+  "scope": "Finite-material pressure patches with the parent-weighted loaded exterior.\n\nPressure and damage are prescribed. This verifies nonlinear mechanical\nwork, reference tangents and geometric refinement, not phase-mass transport\nor hydraulic propagation. The finite constituent law is the sole material.\n",
+  "passed": true,
+  "preflight_only": false,
+  "cases": [
+    {
+      "case": "n2-A-water-p0p004-mpi1",
+      "core_subdivisions": 2,
+      "pressure": 0.004,
+      "two_solids": false,
+      "gas_saturation": 0.0,
+      "ranks": 1,
+      "exterior_coefficients": {
+        "G": 0.375,
+        "K": 0.625,
+        "B": 0.44999999999999996,
+        "fluid_fraction": 0.09999999999999998,
+        "solid_fractions": [
+          0.9,
+          0.0
+        ],
+        "intrinsic_G": [
+          0.41666666666666663,
+          0.0
+        ],
+        "intrinsic_K_dr": [
+          0.6944444444444444,
+          0.0
+        ],
+        "intrinsic_B": [
+          0.38888888888888884,
+          0.0
+        ],
+        "calibration_solid_fractions": [
+          0.9,
+          0.0
+        ],
+        "normalization": "G/K input per calibration reference mixture volume; phase intrinsic tangents G/phi_s0 and K/phi_s0; actual phase-volume weights."
+      },
+      "checks": {
+        "linear_exterior_dilation": 0.0012,
+        "independent_finite_circle_dilation": 0.001204720930626548,
+        "finite_to_linear_relative_difference": 0.003934108855456837,
+        "affine_finite_reference_relative_field_error": 4.934995741512565e-06,
+        "modal_projection_defect": 5.543556669934893e-17,
+        "independent_stored_energy": 0.0009653735265833489,
+        "independent_current_volume": 201.50010612488168,
+        "pressure_transform_bulk_virtual_work": -1.7148774569367188e-06,
+        "loaded_exterior_virtual_work": 1.714877456849033e-06,
+        "relative_virtual_work_defect": 5.113234031855849e-11,
+        "perturbation_exterior_energy": 3.360025966127679e-09,
+        "particular_field_cross_work": 1.7081574049167781e-06,
+        "minimum_sampled_pore_fraction": 0.10207250757955788
+      },
+      "compiled_energy_relative_defect": 9.746425888579324e-12,
+      "compiled_volume_relative_defect": 8.326672684688674e-15,
+      "actual_processes": {
+        "613692": {
+          "birth": "47822450",
+          "libraries": {
+            "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/loaded-exterior-cohort-r1/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "b2bddf3b31902d868ddffbee0fd128187505707cca8469e7e2f35d7a88c26a38"
+          }
+        }
+      },
+      "command": [
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/loaded-exterior-cohort-r1/moose_app/four_phase_fracture-opt",
+        "--n-threads=1",
+        "-i",
+        ".agent-runtime/reference-model/wilson-landis/loaded-finite-patch-series-r1/n2-A-water-p0p004-mpi1.i",
+        "Outputs/file_base=build/reference-model/wilson-landis/loaded-finite-patch-series-r1/n2-A-water-p0p004-mpi1"
+      ],
+      "exit_code": 0,
+      "bindings": {
+        ".agent-runtime/reference-model/wilson-landis/loaded-finite-patch-series-r1/n2-A-water-p0p004-mpi1.msh": "f8d17fdd76693c0af2692941be53813c7805ec2abcbe7de177289b73989b41c4",
+        ".agent-runtime/reference-model/wilson-landis/loaded-finite-patch-series-r1/n2-A-water-p0p004-mpi1.i": "2cce1143c25a1517047567e4478734b623452b677acd22a2a43a7e42ad0e1174",
+        ".agent-runtime/reference-model/wilson-landis/loaded-finite-patch-series-r1/n2-A-water-p0p004-mpi1.log": "a38efdd98e10e914cb94514349dc0666110f69d6419441253b1e3cb7b40d2446",
+        "build/reference-model/wilson-landis/loaded-finite-patch-series-r1/n2-A-water-p0p004-mpi1.e": "9ecaf883ef7777b25edc38ddbc4e81a07f626465d28718da6dc1efecaad76c98",
+        "build/reference-model/wilson-landis/loaded-finite-patch-series-r1/n2-A-water-p0p004-mpi1.csv": "176ff0440a8e6bc559701a592d09542da4e75dadd9a396a40e6d7e41a1ac7c27"
+      }
+    },
+    {
+      "case": "n2-A-water-p0p002-mpi1",
+      "core_subdivisions": 2,
+      "pressure": 0.002,
+      "two_solids": false,
+      "gas_saturation": 0.0,
+      "ranks": 1,
+      "exterior_coefficients": {
+        "G": 0.375,
+        "K": 0.625,
+        "B": 0.44999999999999996,
+        "fluid_fraction": 0.09999999999999998,
+        "solid_fractions": [
+          0.9,
+          0.0
+        ],
+        "intrinsic_G": [
+          0.41666666666666663,
+          0.0
+        ],
+        "intrinsic_K_dr": [
+          0.6944444444444444,
+          0.0
+        ],
+        "intrinsic_B": [
+          0.38888888888888884,
+          0.0
+        ],
+        "calibration_solid_fractions": [
+          0.9,
+          0.0
+        ],
+        "normalization": "G/K input per calibration reference mixture volume; phase intrinsic tangents G/phi_s0 and K/phi_s0; actual phase-volume weights."
+      },
+      "checks": {
+        "linear_exterior_dilation": 0.0006,
+        "independent_finite_circle_dilation": 0.0006011781612117919,
+        "finite_to_linear_relative_difference": 0.0019636020196532847,
+        "affine_finite_reference_relative_field_error": 2.4633558291956762e-06,
+        "modal_projection_defect": 1.2868358741566978e-17,
+        "independent_stored_energy": 0.00024087772262791678,
+        "independent_current_volume": 201.25724414963537,
+        "pressure_transform_bulk_virtual_work": -2.135634246881135e-07,
+        "loaded_exterior_virtual_work": 2.135634245856105e-07,
+        "relative_virtual_work_defect": 4.799651627960367e-10,
+        "perturbation_exterior_energy": 2.0926505770386313e-10,
+        "particular_field_cross_work": 2.1314489447020277e-07,
+        "minimum_sampled_pore_fraction": 0.10103612579377375
+      },
+      "compiled_energy_relative_defect": 3.5569325262940765e-12,
+      "compiled_volume_relative_defect": 2.3092638912203256e-14,
+      "actual_processes": {
+        "613787": {
+          "birth": "47822696",
+          "libraries": {
+            "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/loaded-exterior-cohort-r1/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "b2bddf3b31902d868ddffbee0fd128187505707cca8469e7e2f35d7a88c26a38"
+          }
+        }
+      },
+      "command": [
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/loaded-exterior-cohort-r1/moose_app/four_phase_fracture-opt",
+        "--n-threads=1",
+        "-i",
+        ".agent-runtime/reference-model/wilson-landis/loaded-finite-patch-series-r1/n2-A-water-p0p002-mpi1.i",
+        "Outputs/file_base=build/reference-model/wilson-landis/loaded-finite-patch-series-r1/n2-A-water-p0p002-mpi1"
+      ],
+      "exit_code": 0,
+      "bindings": {
+        ".agent-runtime/reference-model/wilson-landis/loaded-finite-patch-series-r1/n2-A-water-p0p002-mpi1.msh": "f8d17fdd76693c0af2692941be53813c7805ec2abcbe7de177289b73989b41c4",
+        ".agent-runtime/reference-model/wilson-landis/loaded-finite-patch-series-r1/n2-A-water-p0p002-mpi1.i": "ebb293cfa058eae3a8b811af9e2e109df9b69697e6b66bd0248e0c10cd93d3f6",
+        ".agent-runtime/reference-model/wilson-landis/loaded-finite-patch-series-r1/n2-A-water-p0p002-mpi1.log": "4fcecaaae978c968f69609ae45f9f78a1034c09f00987d29e2241c4e7a5985fa",
+        "build/reference-model/wilson-landis/loaded-finite-patch-series-r1/n2-A-water-p0p002-mpi1.e": "6d067587bee7b008b4fedea1aa3e792d797b2bb77d50dfb2b76a6014b668322b",
+        "build/reference-model/wilson-landis/loaded-finite-patch-series-r1/n2-A-water-p0p002-mpi1.csv": "b9f0f0db630e336accd4b9ed6852f397307c4bc230ce583d46f7f0b51e9c10e9"
+      }
+    },
+    {
+      "case": "n2-A-water-p0p001-mpi1",
+      "core_subdivisions": 2,
+      "pressure": 0.001,
+      "two_solids": false,
+      "gas_saturation": 0.0,
+      "ranks": 1,
+      "exterior_coefficients": {
+        "G": 0.375,
+        "K": 0.625,
+        "B": 0.44999999999999996,
+        "fluid_fraction": 0.09999999999999998,
+        "solid_fractions": [
+          0.9,
+          0.0
+        ],
+        "intrinsic_G": [
+          0.41666666666666663,
+          0.0
+        ],
+        "intrinsic_K_dr": [
+          0.6944444444444444,
+          0.0
+        ],
+        "intrinsic_B": [
+          0.38888888888888884,
+          0.0
+        ],
+        "calibration_solid_fractions": [
+          0.9,
+          0.0
+        ],
+        "normalization": "G/K input per calibration reference mixture volume; phase intrinsic tangents G/phi_s0 and K/phi_s0; actual phase-volume weights."
+      },
+      "checks": {
+        "linear_exterior_dilation": 0.0003,
+        "independent_finite_circle_dilation": 0.0003002942823991941,
+        "finite_to_linear_relative_difference": 0.0009809413306470375,
+        "affine_finite_reference_relative_field_error": 1.2307751069217614e-06,
+        "modal_projection_defect": 1.7163079107634792e-17,
+        "independent_stored_energy": 6.0161453171967713e-05,
+        "independent_current_volume": 201.13622499157455,
+        "pressure_transform_bulk_virtual_work": -2.6645879836297748e-08,
+        "loaded_exterior_virtual_work": 2.664587985132141e-08,
+        "relative_virtual_work_defect": 5.638268033136244e-10,
+        "perturbation_exterior_energy": 1.30561568065063e-11,
+        "particular_field_cross_work": 2.66197675377084e-08,
+        "minimum_sampled_pore_fraction": 0.1005180313109697
+      },
+      "compiled_energy_relative_defect": 9.230638475798969e-11,
+      "compiled_volume_relative_defect": 2.2648549702353193e-14,
+      "actual_processes": {
+        "613949": {
+          "birth": "47822954",
+          "libraries": {
+            "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/loaded-exterior-cohort-r1/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "b2bddf3b31902d868ddffbee0fd128187505707cca8469e7e2f35d7a88c26a38"
+          }
+        }
+      },
+      "command": [
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/loaded-exterior-cohort-r1/moose_app/four_phase_fracture-opt",
+        "--n-threads=1",
+        "-i",
+        ".agent-runtime/reference-model/wilson-landis/loaded-finite-patch-series-r1/n2-A-water-p0p001-mpi1.i",
+        "Outputs/file_base=build/reference-model/wilson-landis/loaded-finite-patch-series-r1/n2-A-water-p0p001-mpi1"
+      ],
+      "exit_code": 0,
+      "bindings": {
+        ".agent-runtime/reference-model/wilson-landis/loaded-finite-patch-series-r1/n2-A-water-p0p001-mpi1.msh": "f8d17fdd76693c0af2692941be53813c7805ec2abcbe7de177289b73989b41c4",
+        ".agent-runtime/reference-model/wilson-landis/loaded-finite-patch-series-r1/n2-A-water-p0p001-mpi1.i": "e881c836497a1f692ba3aea354b227c766efed52287b3a4e2f32576010d70dbb",
+        ".agent-runtime/reference-model/wilson-landis/loaded-finite-patch-series-r1/n2-A-water-p0p001-mpi1.log": "8418f859c2f98ddbe6b8a7064c3a3c1e26d6872859a329794e36de21b12dbad8",
+        "build/reference-model/wilson-landis/loaded-finite-patch-series-r1/n2-A-water-p0p001-mpi1.e": "2a0bfcfa2942138cc6ef7eb64f93704d3d5eab804a65ea12156485dcfd9152b8",
+        "build/reference-model/wilson-landis/loaded-finite-patch-series-r1/n2-A-water-p0p001-mpi1.csv": "2d6bac07d7bf53b6f3bb6d4dcb5040616a20479acc697a8a0829db782216a617"
+      }
+    },
+    {
+      "case": "n2-AB-gas-water-p0p004-mpi1",
+      "core_subdivisions": 2,
+      "pressure": 0.004,
+      "two_solids": true,
+      "gas_saturation": 0.25,
+      "ranks": 1,
+      "exterior_coefficients": {
+        "G": 0.375,
+        "K": 0.625,
+        "B": 0.7416666666666666,
+        "fluid_fraction": 0.09999999999999998,
+        "solid_fractions": [
+          0.4,
+          0.5
+        ],
+        "intrinsic_G": [
+          0.5,
+          0.35
+        ],
+        "intrinsic_K_dr": [
+          0.7499999999999999,
+          0.65
+        ],
+        "intrinsic_B": [
+          0.625,
+          0.7833333333333333
+        ],
+        "calibration_solid_fractions": [
+          0.4,
+          0.5
+        ],
+        "normalization": "G/K input per calibration reference mixture volume; phase intrinsic tangents G/phi_s0 and K/phi_s0; actual phase-volume weights."
+      },
+      "checks": {
+        "linear_exterior_dilation": 0.0019777777777777775,
+        "independent_finite_circle_dilation": 0.0019862725158236597,
+        "finite_to_linear_relative_difference": 0.004295092270389863,
+        "affine_finite_reference_relative_field_error": 5.396807585250773e-06,
+        "modal_projection_defect": 1.0668549377257364e-16,
+        "independent_stored_energy": 0.0017065833436623425,
+        "independent_current_volume": 201.81481537854603,
+        "pressure_transform_bulk_virtual_work": -5.087540011000501e-06,
+        "loaded_exterior_virtual_work": 5.087540011135943e-06,
+        "relative_virtual_work_defect": 2.6622348332473488e-11,
+        "perturbation_exterior_energy": 1.087895982109449e-08,
+        "particular_field_cross_work": 5.065782091493754e-06,
+        "minimum_sampled_pore_fraction": 0.10356159543802856
+      },
+      "compiled_energy_relative_defect": 4.126698982531707e-12,
+      "compiled_volume_relative_defect": 1.9761969838327786e-14,
+      "actual_processes": {
+        "614240": {
+          "birth": "47823223",
+          "libraries": {
+            "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/loaded-exterior-cohort-r1/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "b2bddf3b31902d868ddffbee0fd128187505707cca8469e7e2f35d7a88c26a38"
+          }
+        }
+      },
+      "command": [
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/loaded-exterior-cohort-r1/moose_app/four_phase_fracture-opt",
+        "--n-threads=1",
+        "-i",
+        ".agent-runtime/reference-model/wilson-landis/loaded-finite-patch-series-r1/n2-AB-gas-water-p0p004-mpi1.i",
+        "Outputs/file_base=build/reference-model/wilson-landis/loaded-finite-patch-series-r1/n2-AB-gas-water-p0p004-mpi1"
+      ],
+      "exit_code": 0,
+      "bindings": {
+        ".agent-runtime/reference-model/wilson-landis/loaded-finite-patch-series-r1/n2-AB-gas-water-p0p004-mpi1.msh": "f8d17fdd76693c0af2692941be53813c7805ec2abcbe7de177289b73989b41c4",
+        ".agent-runtime/reference-model/wilson-landis/loaded-finite-patch-series-r1/n2-AB-gas-water-p0p004-mpi1.i": "b88526ce67bc1a4007a6347507d2d9a85ef99cd41ac38dac091b92a34060067b",
+        ".agent-runtime/reference-model/wilson-landis/loaded-finite-patch-series-r1/n2-AB-gas-water-p0p004-mpi1.log": "462d1c0f01124e14dcedec30e204dc50fb549cb15e5390bc348d0ee636d9dd95",
+        "build/reference-model/wilson-landis/loaded-finite-patch-series-r1/n2-AB-gas-water-p0p004-mpi1.e": "be757498ec202b21174adc245ca336609b6b31b292399523589efbae7c8bf9fa",
+        "build/reference-model/wilson-landis/loaded-finite-patch-series-r1/n2-AB-gas-water-p0p004-mpi1.csv": "3acadd4b71776c24ad7810517dbb142e0491418d2af75b56c1ba1772fd4d63f6"
+      }
+    },
+    {
+      "case": "n2-AB-gas-water-p0p002-mpi1",
+      "core_subdivisions": 2,
+      "pressure": 0.002,
+      "two_solids": true,
+      "gas_saturation": 0.25,
+      "ranks": 1,
+      "exterior_coefficients": {
+        "G": 0.375,
+        "K": 0.625,
+        "B": 0.7416666666666666,
+        "fluid_fraction": 0.09999999999999998,
+        "solid_fractions": [
+          0.4,
+          0.5
+        ],
+        "intrinsic_G": [
+          0.5,
+          0.35
+        ],
+        "intrinsic_K_dr": [
+          0.7499999999999999,
+          0.65
+        ],
+        "intrinsic_B": [
+          0.625,
+          0.7833333333333333
+        ],
+        "calibration_solid_fractions": [
+          0.4,
+          0.5
+        ],
+        "normalization": "G/K input per calibration reference mixture volume; phase intrinsic tangents G/phi_s0 and K/phi_s0; actual phase-volume weights."
+      },
+      "checks": {
+        "linear_exterior_dilation": 0.0009888888888888888,
+        "independent_finite_circle_dilation": 0.0009910075573886048,
+        "finite_to_linear_relative_difference": 0.0021424737637577955,
+        "affine_finite_reference_relative_field_error": 2.6899494581098423e-06,
+        "modal_projection_defect": 7.827939685345342e-17,
+        "independent_stored_energy": 0.0004251859707075568,
+        "independent_current_volume": 201.41409240264457,
+        "pressure_transform_bulk_virtual_work": -6.330805441843908e-07,
+        "loaded_exterior_virtual_work": 6.330805442132854e-07,
+        "relative_virtual_work_defect": 4.5641306521835725e-11,
+        "perturbation_exterior_energy": 6.767267721194624e-10,
+        "particular_field_cross_work": 6.317270906690464e-07,
+        "minimum_sampled_pore_fraction": 0.10178048987906108
+      },
+      "compiled_energy_relative_defect": 1.4506174039752295e-12,
+      "compiled_volume_relative_defect": 2.275957200481571e-14,
+      "actual_processes": {
+        "614327": {
+          "birth": "47823521",
+          "libraries": {
+            "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/loaded-exterior-cohort-r1/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "b2bddf3b31902d868ddffbee0fd128187505707cca8469e7e2f35d7a88c26a38"
+          }
+        }
+      },
+      "command": [
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/loaded-exterior-cohort-r1/moose_app/four_phase_fracture-opt",
+        "--n-threads=1",
+        "-i",
+        ".agent-runtime/reference-model/wilson-landis/loaded-finite-patch-series-r1/n2-AB-gas-water-p0p002-mpi1.i",
+        "Outputs/file_base=build/reference-model/wilson-landis/loaded-finite-patch-series-r1/n2-AB-gas-water-p0p002-mpi1"
+      ],
+      "exit_code": 0,
+      "bindings": {
+        ".agent-runtime/reference-model/wilson-landis/loaded-finite-patch-series-r1/n2-AB-gas-water-p0p002-mpi1.msh": "f8d17fdd76693c0af2692941be53813c7805ec2abcbe7de177289b73989b41c4",
+        ".agent-runtime/reference-model/wilson-landis/loaded-finite-patch-series-r1/n2-AB-gas-water-p0p002-mpi1.i": "32bf9dbe8081de8bddd7b5a8024016520ef8b7b4141f665cabef0624781243c3",
+        ".agent-runtime/reference-model/wilson-landis/loaded-finite-patch-series-r1/n2-AB-gas-water-p0p002-mpi1.log": "892cc6a5dd9a6e7701d7e7521fbdd087e623d7a766181070f652a520007d25cf",
+        "build/reference-model/wilson-landis/loaded-finite-patch-series-r1/n2-AB-gas-water-p0p002-mpi1.e": "382d24b54a334b9b58dadf35f00c47f7d84e028bf06fc91732309d92c69781fe",
+        "build/reference-model/wilson-landis/loaded-finite-patch-series-r1/n2-AB-gas-water-p0p002-mpi1.csv": "6a97bf57f1c281f34be491343d37591ef62c41d53964e732c3cd003aacf3bfc7"
+      }
+    },
+    {
+      "case": "n2-AB-gas-water-p0p001-mpi1",
+      "core_subdivisions": 2,
+      "pressure": 0.001,
+      "two_solids": true,
+      "gas_saturation": 0.25,
+      "ranks": 1,
+      "exterior_coefficients": {
+        "G": 0.375,
+        "K": 0.625,
+        "B": 0.7416666666666666,
+        "fluid_fraction": 0.09999999999999998,
+        "solid_fractions": [
+          0.4,
+          0.5
+        ],
+        "intrinsic_G": [
+          0.5,
+          0.35
+        ],
+        "intrinsic_K_dr": [
+          0.7499999999999999,
+          0.65
+        ],
+        "intrinsic_B": [
+          0.625,
+          0.7833333333333333
+        ],
+        "calibration_solid_fractions": [
+          0.4,
+          0.5
+        ],
+        "normalization": "G/K input per calibration reference mixture volume; phase intrinsic tangents G/phi_s0 and K/phi_s0; actual phase-volume weights."
+      },
+      "checks": {
+        "linear_exterior_dilation": 0.0004944444444444444,
+        "independent_finite_circle_dilation": 0.0004949734871968045,
+        "finite_to_linear_relative_difference": 0.0010699741058968683,
+        "affine_finite_reference_relative_field_error": 1.342973011950016e-06,
+        "modal_projection_defect": 2.7023739149201198e-17,
+        "independent_stored_energy": 0.00010611467428476796,
+        "independent_current_volume": 201.2145231806946,
+        "pressure_transform_bulk_virtual_work": -7.895716168685633e-08,
+        "loaded_exterior_virtual_work": 7.895716171203751e-08,
+        "relative_virtual_work_defect": 3.189220236026804e-10,
+        "perturbation_exterior_energy": 4.2195733057169786e-11,
+        "particular_field_cross_work": 7.887277024592316e-08,
+        "minimum_sampled_pore_fraction": 0.10089016856983735
+      },
+      "compiled_energy_relative_defect": 4.007016940477115e-11,
+      "compiled_volume_relative_defect": 2.2870594307278225e-14,
+      "actual_processes": {
+        "614375": {
+          "birth": "47823813",
+          "libraries": {
+            "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/loaded-exterior-cohort-r1/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "b2bddf3b31902d868ddffbee0fd128187505707cca8469e7e2f35d7a88c26a38"
+          }
+        }
+      },
+      "command": [
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/loaded-exterior-cohort-r1/moose_app/four_phase_fracture-opt",
+        "--n-threads=1",
+        "-i",
+        ".agent-runtime/reference-model/wilson-landis/loaded-finite-patch-series-r1/n2-AB-gas-water-p0p001-mpi1.i",
+        "Outputs/file_base=build/reference-model/wilson-landis/loaded-finite-patch-series-r1/n2-AB-gas-water-p0p001-mpi1"
+      ],
+      "exit_code": 0,
+      "bindings": {
+        ".agent-runtime/reference-model/wilson-landis/loaded-finite-patch-series-r1/n2-AB-gas-water-p0p001-mpi1.msh": "f8d17fdd76693c0af2692941be53813c7805ec2abcbe7de177289b73989b41c4",
+        ".agent-runtime/reference-model/wilson-landis/loaded-finite-patch-series-r1/n2-AB-gas-water-p0p001-mpi1.i": "cc3e6b1d58b0a81b6a70fe28cb717c3a2fa99aa802a1e75b103f82e0b3d72764",
+        ".agent-runtime/reference-model/wilson-landis/loaded-finite-patch-series-r1/n2-AB-gas-water-p0p001-mpi1.log": "c4900ada511c7e3929a1d617de5a257ef305e5017fa3ebcce6087a0a1d56f0a3",
+        "build/reference-model/wilson-landis/loaded-finite-patch-series-r1/n2-AB-gas-water-p0p001-mpi1.e": "2eeae0fe615f1a3e625016dfa3d0f252f7c929578b376e3bd99e30cb054e642f",
+        "build/reference-model/wilson-landis/loaded-finite-patch-series-r1/n2-AB-gas-water-p0p001-mpi1.csv": "04d6fd548984ac99e2b7da66526ffdd4b76e32ee5c3a6ee73d6e35089e8d320c"
+      }
+    },
+    {
+      "case": "n4-A-water-p0p002-mpi1",
+      "core_subdivisions": 4,
+      "pressure": 0.002,
+      "two_solids": false,
+      "gas_saturation": 0.0,
+      "ranks": 1,
+      "exterior_coefficients": {
+        "G": 0.375,
+        "K": 0.625,
+        "B": 0.44999999999999996,
+        "fluid_fraction": 0.09999999999999998,
+        "solid_fractions": [
+          0.9,
+          0.0
+        ],
+        "intrinsic_G": [
+          0.41666666666666663,
+          0.0
+        ],
+        "intrinsic_K_dr": [
+          0.6944444444444444,
+          0.0
+        ],
+        "intrinsic_B": [
+          0.38888888888888884,
+          0.0
+        ],
+        "calibration_solid_fractions": [
+          0.9,
+          0.0
+        ],
+        "normalization": "G/K input per calibration reference mixture volume; phase intrinsic tangents G/phi_s0 and K/phi_s0; actual phase-volume weights."
+      },
+      "checks": {
+        "linear_exterior_dilation": 0.0006,
+        "independent_finite_circle_dilation": 0.0006011781612117919,
+        "finite_to_linear_relative_difference": 0.0019636020196532847,
+        "affine_finite_reference_relative_field_error": 3.5598798144643696e-07,
+        "modal_projection_defect": 8.136937304503711e-17,
+        "independent_stored_energy": 0.0002409298002618963,
+        "independent_current_volume": 201.30075654026086,
+        "pressure_transform_bulk_virtual_work": -2.1361041370117253e-07,
+        "loaded_exterior_virtual_work": 2.1361041365671362e-07,
+        "relative_virtual_work_defect": 2.081308010526177e-10,
+        "perturbation_exterior_energy": 2.0931184872463698e-10,
+        "particular_field_cross_work": 2.1319178995926444e-07,
+        "minimum_sampled_pore_fraction": 0.10103613061185057
+      },
+      "compiled_energy_relative_defect": 3.5541569687325136e-12,
+      "compiled_volume_relative_defect": 4.218847493575595e-15,
+      "actual_processes": {
+        "614474": {
+          "birth": "47824096",
+          "libraries": {
+            "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/loaded-exterior-cohort-r1/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "b2bddf3b31902d868ddffbee0fd128187505707cca8469e7e2f35d7a88c26a38"
+          }
+        }
+      },
+      "command": [
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/loaded-exterior-cohort-r1/moose_app/four_phase_fracture-opt",
+        "--n-threads=1",
+        "-i",
+        ".agent-runtime/reference-model/wilson-landis/loaded-finite-patch-series-r1/n4-A-water-p0p002-mpi1.i",
+        "Outputs/file_base=build/reference-model/wilson-landis/loaded-finite-patch-series-r1/n4-A-water-p0p002-mpi1"
+      ],
+      "exit_code": 0,
+      "bindings": {
+        ".agent-runtime/reference-model/wilson-landis/loaded-finite-patch-series-r1/n4-A-water-p0p002-mpi1.msh": "2ab636cfbd82067df0c5f4f7a7241786d7ca1eafe71a127e6af3aacb6a7c232c",
+        ".agent-runtime/reference-model/wilson-landis/loaded-finite-patch-series-r1/n4-A-water-p0p002-mpi1.i": "2c4fd3e468b907d075f57eab54ab6d59818f8bc7d0299e8f6e249d84329ad8b9",
+        ".agent-runtime/reference-model/wilson-landis/loaded-finite-patch-series-r1/n4-A-water-p0p002-mpi1.log": "43c32c38a6d0fdcab9c5d27a498a0957b9fd148a339c0f20568b779dbefdc94e",
+        "build/reference-model/wilson-landis/loaded-finite-patch-series-r1/n4-A-water-p0p002-mpi1.e": "e7fa80aecc76e2f545a71406272bf00e3bed4ef913d0ce97df47d7a7a81275f9",
+        "build/reference-model/wilson-landis/loaded-finite-patch-series-r1/n4-A-water-p0p002-mpi1.csv": "ccdb0e583c1f0edbc77ad9dc2cb95fb881513a8d3970520259a2b6592a10fbd2"
+      }
+    },
+    {
+      "case": "n4-AB-gas-water-p0p002-mpi1",
+      "core_subdivisions": 4,
+      "pressure": 0.002,
+      "two_solids": true,
+      "gas_saturation": 0.25,
+      "ranks": 1,
+      "exterior_coefficients": {
+        "G": 0.375,
+        "K": 0.625,
+        "B": 0.7416666666666666,
+        "fluid_fraction": 0.09999999999999998,
+        "solid_fractions": [
+          0.4,
+          0.5
+        ],
+        "intrinsic_G": [
+          0.5,
+          0.35
+        ],
+        "intrinsic_K_dr": [
+          0.7499999999999999,
+          0.65
+        ],
+        "intrinsic_B": [
+          0.625,
+          0.7833333333333333
+        ],
+        "calibration_solid_fractions": [
+          0.4,
+          0.5
+        ],
+        "normalization": "G/K input per calibration reference mixture volume; phase intrinsic tangents G/phi_s0 and K/phi_s0; actual phase-volume weights."
+      },
+      "checks": {
+        "linear_exterior_dilation": 0.0009888888888888888,
+        "independent_finite_circle_dilation": 0.0009910075573886048,
+        "finite_to_linear_relative_difference": 0.0021424737637577955,
+        "affine_finite_reference_relative_field_error": 3.8875303007771105e-07,
+        "modal_projection_defect": 4.705437428587089e-17,
+        "independent_stored_energy": 0.00042527789470127867,
+        "independent_current_volume": 201.45763870358275,
+        "pressure_transform_bulk_virtual_work": -6.332198384593341e-07,
+        "loaded_exterior_virtual_work": 6.332198384532884e-07,
+        "relative_virtual_work_defect": 9.547549356219086e-12,
+        "perturbation_exterior_energy": 6.7687808808266e-10,
+        "particular_field_cross_work": 6.318660822771229e-07,
+        "minimum_sampled_pore_fraction": 0.10178050574769093
+      },
+      "compiled_energy_relative_defect": 1.4547252291663426e-12,
+      "compiled_volume_relative_defect": 1.3655743202889425e-14,
+      "actual_processes": {
+        "614551": {
+          "birth": "47824594",
+          "libraries": {
+            "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/loaded-exterior-cohort-r1/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "b2bddf3b31902d868ddffbee0fd128187505707cca8469e7e2f35d7a88c26a38"
+          }
+        }
+      },
+      "command": [
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/loaded-exterior-cohort-r1/moose_app/four_phase_fracture-opt",
+        "--n-threads=1",
+        "-i",
+        ".agent-runtime/reference-model/wilson-landis/loaded-finite-patch-series-r1/n4-AB-gas-water-p0p002-mpi1.i",
+        "Outputs/file_base=build/reference-model/wilson-landis/loaded-finite-patch-series-r1/n4-AB-gas-water-p0p002-mpi1"
+      ],
+      "exit_code": 0,
+      "bindings": {
+        ".agent-runtime/reference-model/wilson-landis/loaded-finite-patch-series-r1/n4-AB-gas-water-p0p002-mpi1.msh": "2ab636cfbd82067df0c5f4f7a7241786d7ca1eafe71a127e6af3aacb6a7c232c",
+        ".agent-runtime/reference-model/wilson-landis/loaded-finite-patch-series-r1/n4-AB-gas-water-p0p002-mpi1.i": "9c6965298eb407aed7b32f7a1dd3c03e8ec0d13f375299137469b18b90198e7a",
+        ".agent-runtime/reference-model/wilson-landis/loaded-finite-patch-series-r1/n4-AB-gas-water-p0p002-mpi1.log": "d0e0b95852ce99ade535fd177aec458d8084bf233cbf0f7f649bd39681a89cee",
+        "build/reference-model/wilson-landis/loaded-finite-patch-series-r1/n4-AB-gas-water-p0p002-mpi1.e": "392c749214f4457eb5c72764c12c3edac5cd292c6d384beffd34cd2f1115dfde",
+        "build/reference-model/wilson-landis/loaded-finite-patch-series-r1/n4-AB-gas-water-p0p002-mpi1.csv": "6b3d69f0e8de559286100a7d4f3c4d16bb50bacfcd8e32ff445c9f7eda8f173c"
+      }
+    },
+    {
+      "case": "n2-AB-gas-water-p0p002-mpi2",
+      "core_subdivisions": 2,
+      "pressure": 0.002,
+      "two_solids": true,
+      "gas_saturation": 0.25,
+      "ranks": 2,
+      "exterior_coefficients": {
+        "G": 0.375,
+        "K": 0.625,
+        "B": 0.7416666666666666,
+        "fluid_fraction": 0.09999999999999998,
+        "solid_fractions": [
+          0.4,
+          0.5
+        ],
+        "intrinsic_G": [
+          0.5,
+          0.35
+        ],
+        "intrinsic_K_dr": [
+          0.7499999999999999,
+          0.65
+        ],
+        "intrinsic_B": [
+          0.625,
+          0.7833333333333333
+        ],
+        "calibration_solid_fractions": [
+          0.4,
+          0.5
+        ],
+        "normalization": "G/K input per calibration reference mixture volume; phase intrinsic tangents G/phi_s0 and K/phi_s0; actual phase-volume weights."
+      },
+      "checks": {
+        "linear_exterior_dilation": 0.0009888888888888888,
+        "independent_finite_circle_dilation": 0.0009910075573886048,
+        "finite_to_linear_relative_difference": 0.0021424737637577955,
+        "affine_finite_reference_relative_field_error": 2.689949455349769e-06,
+        "modal_projection_defect": 9.389190813724468e-17,
+        "independent_stored_energy": 0.00042518597070755634,
+        "independent_current_volume": 201.41409240264457,
+        "pressure_transform_bulk_virtual_work": -6.330805441933687e-07,
+        "loaded_exterior_virtual_work": 6.330805442133976e-07,
+        "relative_virtual_work_defect": 3.163727151915739e-11,
+        "perturbation_exterior_energy": 6.767267721197014e-10,
+        "particular_field_cross_work": 6.317270906691581e-07,
+        "minimum_sampled_pore_fraction": 0.10178048987906108
+      },
+      "compiled_energy_relative_defect": 1.4496182032530669e-12,
+      "compiled_volume_relative_defect": 2.275957200481571e-14,
+      "actual_processes": {
+        "614753": {
+          "birth": "47825259",
+          "libraries": {
+            "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/loaded-exterior-cohort-r1/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "b2bddf3b31902d868ddffbee0fd128187505707cca8469e7e2f35d7a88c26a38"
+          }
+        },
+        "614754": {
+          "birth": "47825259",
+          "libraries": {
+            "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/loaded-exterior-cohort-r1/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "b2bddf3b31902d868ddffbee0fd128187505707cca8469e7e2f35d7a88c26a38"
+          }
+        }
+      },
+      "command": [
+        "mpiexec",
+        "-n",
+        "2",
+        "env",
+        "LD_PRELOAD=/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/loaded-exterior-cohort-r1/moose_app/lib/libfour_phase_fracture-opt.so.0",
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/loaded-exterior-cohort-r1/moose_app/four_phase_fracture-opt",
+        "--n-threads=1",
+        "-i",
+        ".agent-runtime/reference-model/wilson-landis/loaded-finite-patch-series-r1/n2-AB-gas-water-p0p002-mpi2.i",
+        "Outputs/file_base=build/reference-model/wilson-landis/loaded-finite-patch-series-r1/n2-AB-gas-water-p0p002-mpi2"
+      ],
+      "exit_code": 0,
+      "bindings": {
+        ".agent-runtime/reference-model/wilson-landis/loaded-finite-patch-series-r1/n2-AB-gas-water-p0p002-mpi2.msh": "f8d17fdd76693c0af2692941be53813c7805ec2abcbe7de177289b73989b41c4",
+        ".agent-runtime/reference-model/wilson-landis/loaded-finite-patch-series-r1/n2-AB-gas-water-p0p002-mpi2.i": "97e15f7799777bd0fe37d6ab5bc12d5727b542ceb038cfa123db009345424a32",
+        ".agent-runtime/reference-model/wilson-landis/loaded-finite-patch-series-r1/n2-AB-gas-water-p0p002-mpi2.log": "b483adcf5030b00b218b9059ecad0bde2cb138795f6edadf349ceaa1d283a5a2",
+        "build/reference-model/wilson-landis/loaded-finite-patch-series-r1/n2-AB-gas-water-p0p002-mpi2.e": "385c1f22cd69f4aeeb6431d688bbc84a44b9199b6d152aacca19d46ac6867cca",
+        "build/reference-model/wilson-landis/loaded-finite-patch-series-r1/n2-AB-gas-water-p0p002-mpi2.csv": "4155724ef3f06a237b72f56f84998df729ccb788375c207871d9f90d3e973c5b"
+      }
+    }
+  ],
+  "library_sha256": "b2bddf3b31902d868ddffbee0fd128187505707cca8469e7e2f35d7a88c26a38",
+  "authority": [
+    "eq:active-exterior-parent-aggregation",
+    "eq:active-exterior-reference-coefficients",
+    "eq:active-exterior-loaded-functional",
+    "eq:active-exterior-loaded-field-row"
+  ],
+  "limitations": [
+    "Prescribed pressure and fixed damage; no phase mass or entropy solve.",
+    "Linear exterior reference tangent; finite interior approaches it as pressure/strain vanish.",
+    "No growing crack or source-figure adoption."
+  ],
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/verify_loaded_finite_patch.py": "c34111699d1be0782973f8206bc1fca02170e5e0c2eef581536c75cde7b22838",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/verify_circular_finite_solid.py": "57804af612c44b64aa86fa8d6086cc7d93ee55a0a504a2543667ba475e43bb2a",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/exterior_phase_properties.py": "7c23bafc22b1493e845869da69cd4f9b32c08ae18aa9e6c0371c14cd8680be4c",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/verify_exterior_loaded_reference.py": "de3dfeb1033985640439906224361de2a6954ad3b6645ac7b4cb4da0570145df",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/circular_mesh.py": "b93ee25666c89977c9bf878dc921084b26c6c168be343f2b7f016c90ccda209f",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/model.py": "800a8ab8b723017ef1f7bc79df5a0ec383c7756217aa466d593c714122ff2bc5"
+  }
+}

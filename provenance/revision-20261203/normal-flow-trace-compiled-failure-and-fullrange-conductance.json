@@ -1,0 +1,112 @@
+{
+  "timestamp": "2026-12-04T19:56:35.731542+00:00",
+  "status": "active_goal_incomplete",
+  "completed": [
+    "Manuscript C.7 traces DG0 pressure-lift boundary rows and work identities before implementation.",
+    "ADPhaseNoNormalFlow compiles; no scientific volume material or EG/EV stabilization changes.",
+    "All14 binary-normalized Figure11 tail cases complete; independent receipt/mesh/library/audit binding combines64 original cases into78 conductance cases.",
+    "Canonical48-page labeled dossier refreshed, prior versions preserved."
+  ],
+  "normal_flow": {
+    "compiled": true,
+    "gate": "failed",
+    "root_cause": "unresolved_pinned_lower_FE_mapping_crash",
+    "hydraulic_adoption": false,
+    "phase_mass_and_full_coupled_gates": "pending"
+  },
+  "figure11": {
+    "cases": 78,
+    "original_unit_cases": 64,
+    "binary_normalized_cases": 14,
+    "matched_markers": 51,
+    "RMS_difference_percentage_points": 20.546393270691794,
+    "maximum_absolute_difference_percentage_points": 39.879269959588186,
+    "original_failed_unit_audit_preserved": true,
+    "source_reproduced": false
+  },
+  "manuscript": {
+    "pages": 34,
+    "rendered_pages_inspected": [
+      32,
+      33
+    ],
+    "build": "latexmk -lualatex -outdir=build main.tex",
+    "clean": true
+  },
+  "dossier": {
+    "pages": 48,
+    "inspected": [
+      "cover",
+      "Figure11_completed_conductance"
+    ]
+  },
+  "process_reconciliation": [
+    {
+      "pid": 182273,
+      "expected_birth": "46971517",
+      "state": "absent"
+    },
+    {
+      "pid": 3833540,
+      "expected_birth": "46121727",
+      "state": "S",
+      "birth": "46121727",
+      "same_process": true
+    },
+    {
+      "pid": 3620439,
+      "expected_birth": null,
+      "state": "absent"
+    },
+    {
+      "pid": 3561896,
+      "expected_birth": "45774533",
+      "state": "S",
+      "birth": "45774533",
+      "same_process": true
+    },
+    {
+      "pid": 2972454,
+      "expected_birth": null,
+      "state": "absent"
+    },
+    {
+      "pid": 3110899,
+      "expected_birth": "44929760",
+      "state": "S",
+      "birth": "44929760",
+      "same_process": true
+    },
+    {
+      "pid": 2893306,
+      "expected_birth": null,
+      "state": "S",
+      "birth": "44337247",
+      "same_process": true
+    }
+  ],
+  "bindings": {
+    "sections/reference_equations.tex": "8a312b4d9c7df444bbb9535eed2b5b2780346b3e3b80aac1d50bcf72ae089265",
+    "moose_app/EQUATION_MAP.md": "b270775b0e807bb46b3c218f90efe919c10fed1a0911fc24e2b012f62d964e8f",
+    "validation/theory_traceability.yml": "a17c3f5c4fb0097fb94d21594e8c531ce7673ad21c954f5eca4554ae3646226f",
+    "moose_app/include/bcs/ADPhaseNoNormalFlow.h": "8f37ee2e1a582cecb2fb676a78625d661e08565162db9978e7423888def5aaa9",
+    "moose_app/src/bcs/ADPhaseNoNormalFlow.C": "b8cf3f1e9237f29cf03418bfb247ced71079bf59ce916c2b166a00d80b048d0d",
+    "validation/reference_model/wilson_landis/verify_normal_flow_boundary.py": "3d266ad6d051d0943f78d8c5d1d984f1c9401365af2a13eb0ddc9a3b99969002",
+    "validation/reference_model/wilson_landis/compare_orientation_normalized_fullrange.py": "ad23a695e2287b636446cfc35237bece15dce9720e6dec8a4531db0b4545409d",
+    "validation/reference_model/wilson_landis/bundle_current_comparisons.py": "16e8cc5cfba1b402afd1f15fcdbb3268b064cb0f5544a21c5d8341300247e240",
+    "references/notes/circular-normal-flow.md": "fd3e2f2a5cbcf6cd9594dc20c8aea2fbc503649894d5cc295649964555191770",
+    "build/main.pdf": "030789159ae06a00312cd9f5746a62d4fbb660b5ecc7ecc73b0ed2d786f824a8",
+    "build/main.log": "37a3df6d89734fe9a12227a9c0d8732b54f100ca6b0f1c1fbb78704a0e3d7689",
+    ".agent-runtime/normal-flow-build-r1.log": "9b0232c13f099e7b0fbd5a991d8d0ed7426093976cd01923c82acaa861a7cbbb",
+    "validation/evidence/reference-model/normal-flow-boundary-initial-failures-r1.json": "57a438f256efc9c9b068ec8210ce191a40de924ad58107a6d2cbcca798f39fbd",
+    "validation/evidence/reference-model/figure-11-completed-conductance78-labeled.json": "b2c20839ff65232dd5e4759f8509db7f74d03ae0f233f05d2f531671a11b559e",
+    "validation/evidence/reference-model/current-benchmark-comparison-bundle.json": "49a3d0e6d62b9bb1febf12e96f2505ec6c975303725ed6293084da08851fdc80",
+    "build/reference-model/wilson-landis-benchmark-comparison.pdf": "2a7d6a6a2f1d2d7b71507c0d2019c41d74630035b88a0bd92e53572f0ca47da7",
+    ".agent-runtime/orientation-binary-tail-v1-study-state.json": "cb7cf7d73241b6550eccf70b18f7c0c9c1a790da3f4eab1629ab7baf22e65a02",
+    "build/reference-model/wilson-landis/figure-11-completed-conductance78-labeled.pdf": "6bc498b5e5547f40d7bd22b493dd8bdec9e8a7941f0d24dee1e6db688eb6b635",
+    "build/normal-flow-equations-32.png": "692c15edfb9458a1ff393bf897b895efe1b3b97c55fe969ce13eb4d8c7ec8a28",
+    "build/normal-flow-equations-33.png": "050260b41a6d34deadbaff0fd2610fbbf4921fc09c9e240f1990d1dce32a4e37",
+    "build/reference-model/normalized78-cover-final.png": "8cbfd88d15df402173f3d94e72f2be8408eac6157d0b405efba48610e47305d4"
+  },
+  "active_library_sha256": "fbe16c2b52e62c60b1ce9f3f259e972b12c785bf1d96af6e57d82adf04f5056d"
+}

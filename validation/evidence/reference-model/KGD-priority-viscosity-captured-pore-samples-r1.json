@@ -1,0 +1,66 @@
+{
+  "scope": "Sample raw pore fractions in frozen accepted states from an observed live run.\n\nReuse the circular field reconstruction at the original volume, face and\ncorner points. Selected-state samples do not certify every polynomial point,\na completed history, conservation, work or KGD agreement.\n",
+  "source_case": "WL-viscosity-qualified-unused-gradient-target12-t6-r2",
+  "capture": "validation/evidence/reference-model/KGD-priority-viscosity-latest-diagnostic-states-r2.json",
+  "passed": true,
+  "selected_saved_state_records": [
+    {
+      "source_state": 0,
+      "time": 0.0,
+      "minimum_pore_fraction": {
+        "volume": 0.0009999999833205026,
+        "face": 0.000999999871773673,
+        "corner": 0.000999999871802836
+      },
+      "minimum_J": 0.9999999998529049,
+      "raw_damage_range": [
+        -5.5201544954679845e-22,
+        1.0
+      ],
+      "passed": true
+    },
+    {
+      "source_state": 101,
+      "time": 51578.70722333022,
+      "minimum_pore_fraction": {
+        "volume": 0.0009955433473356559,
+        "face": 0.0009769985263544563,
+        "corner": 0.0009802410791687505
+      },
+      "minimum_J": 0.9999768687053336,
+      "raw_damage_range": [
+        -2.882061154857424e-22,
+        1.0
+      ],
+      "passed": true
+    },
+    {
+      "source_state": 102,
+      "time": 52478.56797988473,
+      "minimum_pore_fraction": {
+        "volume": 0.000995583916611794,
+        "face": 0.0009768844652945801,
+        "corner": 0.0009801857854242729
+      },
+      "minimum_J": 0.999976755728667,
+      "raw_damage_range": [
+        -2.882061154857424e-22,
+        1.0
+      ],
+      "passed": true
+    }
+  ],
+  "points_per_element_per_state": 25,
+  "raw_fields_used_without_clipping": true,
+  "global_polynomial_positivity_certificate": false,
+  "completed_execution_qualified": false,
+  "complete_history_qualified": false,
+  "KGD_agreement_verified": false,
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/audit_captured_pore_samples.py": "7714be1a5c8490a107015050fea45b9e187dfb63ec304fa8d81c36f50a84b6a2",
+    "validation/evidence/reference-model/KGD-priority-viscosity-latest-diagnostic-states-r2.json": "e691aecf7dbe707294e437113e49c53831eb893ae3793a2caafdaf4f4942fa21",
+    "build/reference-model/wilson-landis/KGD-priority-viscosity-latest-diagnostic-states-r2/states.npz": "210b72c3e22d6be9c876af680922179baf8768546accfee7b6b5bb0a121b3f95",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/circular_kgd_fields.py": "119d62f335eec0be4f7ab3dd709559cb5eb7ee26a0bdd961b80c51c824cad520",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/batched_pressure_potential.py": "2baa47fcebd1e163fb37d81a18c929f89560c941bcdca8813921f5b8729d6cde"
+  }
+}

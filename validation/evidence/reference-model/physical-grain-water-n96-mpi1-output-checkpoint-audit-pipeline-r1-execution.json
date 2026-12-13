@@ -1,0 +1,74 @@
+{
+  "case": "physical-grain-water-n96-mpi1-output-checkpoint-r1",
+  "scope": "Read-only one-rank checkpoint-output pair comparison, then transfer, mass, sampled-domain and work audits. Stop at any failed gate; no propagation or opening-resolution acceptance.",
+  "stage": "all_required_fine_water_prefix_gates_passed",
+  "stages": [
+    {
+      "name": "physical-grain-water-n96-mpi1-output-checkpoint-overlap-r1",
+      "exit_code": 0,
+      "receipt": "validation/evidence/reference-model/physical-grain-water-n96-mpi1-output-checkpoint-overlap-r1.json",
+      "log": ".agent-runtime/detached-launches/physical-grain-water-n96-mpi1-output-checkpoint-overlap-r1-pipeline.log",
+      "completed_unix": 1796575274.458886
+    },
+    {
+      "name": "physical-grain-water-n96-mpi1-output-checkpoint-transfer-r1",
+      "exit_code": 0,
+      "receipt": "validation/evidence/reference-model/physical-grain-water-n96-mpi1-output-checkpoint-transfer-r1.json",
+      "log": ".agent-runtime/detached-launches/physical-grain-water-n96-mpi1-output-checkpoint-transfer-r1-pipeline.log",
+      "completed_unix": 1796575274.9513988
+    },
+    {
+      "name": "physical-grain-water-n96-mpi1-output-checkpoint-mass-r1",
+      "exit_code": 0,
+      "receipt": "validation/evidence/reference-model/physical-grain-water-n96-mpi1-output-checkpoint-mass-r1.json",
+      "log": ".agent-runtime/detached-launches/physical-grain-water-n96-mpi1-output-checkpoint-mass-r1-pipeline.log",
+      "completed_unix": 1796575714.9671059
+    },
+    {
+      "name": "physical-grain-water-n96-mpi1-output-checkpoint-admissibility-r1",
+      "exit_code": 0,
+      "receipt": "validation/evidence/reference-model/physical-grain-water-n96-mpi1-output-checkpoint-admissibility-r1.json",
+      "log": ".agent-runtime/detached-launches/physical-grain-water-n96-mpi1-output-checkpoint-admissibility-r1-pipeline.log",
+      "completed_unix": 1796576110.39375
+    },
+    {
+      "name": "physical-grain-water-n96-mpi1-output-checkpoint-mechanical-r1",
+      "exit_code": 1,
+      "receipt": "validation/evidence/reference-model/physical-grain-water-n96-mpi1-output-checkpoint-mechanical-r1.json",
+      "log": ".agent-runtime/detached-launches/physical-grain-water-n96-mpi1-output-checkpoint-mechanical-r1-pipeline.log",
+      "completed_unix": 1796576656.6567447,
+      "raw_passed": false,
+      "acceptance": "Requires qualified essential-test work audit."
+    },
+    {
+      "name": "physical-grain-water-n96-mpi1-output-checkpoint-essential-work-r1",
+      "exit_code": 0,
+      "receipt": "validation/evidence/reference-model/physical-grain-water-n96-mpi1-output-checkpoint-essential-work-r1.json",
+      "log": ".agent-runtime/detached-launches/physical-grain-water-n96-mpi1-output-checkpoint-essential-work-r1-pipeline.log",
+      "completed_unix": 1796576663.9215498
+    },
+    {
+      "name": "physical-grain-water-n96-mpi1-output-checkpoint-fluid-work-r1",
+      "exit_code": 0,
+      "receipt": "validation/evidence/reference-model/physical-grain-water-n96-mpi1-output-checkpoint-fluid-work-r1.json",
+      "log": ".agent-runtime/detached-launches/physical-grain-water-n96-mpi1-output-checkpoint-fluid-work-r1-pipeline.log",
+      "completed_unix": 1796577357.35809
+    }
+  ],
+  "started_unix": 1796571613.3637006,
+  "source_hashes": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/queue-mpi1-output-water-audits-r1.py": "23da8cd361aed3f41f35d23903c2ce3487bfd52c194e67b494a6a2bc00e81bfa",
+    "validation/reference_model/audit_compliant_fracture.py": "0c8d1531abfd2fe05a43031a2e7b1a7f21872d3e2cd57f2b06bba9d4992116e1",
+    "validation/reference_model/verify_prepared_intrinsic_transfer.py": "d127f1edfedc8113d1b8d2d6bb34408767cbb681408643ee5ef290439c296064",
+    "validation/reference_model/audit_compliant_essential_work.py": "6d8cd2e4952812f0e83385457a7b7d9813352027aa7977fe3505120ff2e93380",
+    ".agent-runtime/detached-launches/physical-grain-water-n96-mpi1-output-checkpoint-r1.json": "aa6842e734948f5fdbeefe168d0e55eeaa05fa1727ba9e1e3c9b35b323c1905e",
+    "validation/reference_model/compare_compliant_checkpoint_fields.py": "32787da5ad15fb8050f224fa3ad1dbc0d33ac828710ca7e1f07d8b1690c166c2"
+  },
+  "observed_unix": 1796577357.3589332,
+  "loading_wrapper_live": true,
+  "field_sha256": "9c88fed5f5b43316249e34d267a98733e83e1f3162d8b959399191e8b9543c21",
+  "passed": true,
+  "completed_unix": 1796577357.3592021,
+  "propagation_verified": false,
+  "physical_opening_resolution_verified": false
+}

@@ -1,0 +1,445 @@
+schema: reference-model-multiphase-v1
+normal_flow_boundary:
+  authority: sec:active-normal-flow-boundary
+  pullback: eq:active-normal-flow-pullback
+  field_row: eq:active-normal-flow-field-row
+  constraint_row: eq:active-normal-flow-constraint-row
+  pressure_work: eq:active-normal-flow-pressure-work
+  reaction_work: eq:active-normal-flow-reaction-work
+  object: ADPhaseNoNormalFlow
+  variables: quadratic_fluid_components_and_face_constant_multiplier
+  configuration: reference_faces_with_complete_AD_state_derivatives
+  discrete_constraint: face_mean_normal_relative_volume_flux
+  exterior_numerical_phase_mass_flux: zero_on_both_EG_rows
+  additional_physical_dissipation: none
+  reference_gate: validation/evidence/reference-model/normal-flux-pressure-lift-reference-r1.json
+  compilation: passed
+  compiled_gates: passed_fixed_and_coupled_boundary_and_pure_water_flow
+  failed_gate_evidence: validation/evidence/reference-model/normal-flow-boundary-initial-failures-r1.json
+  fixed_state_boundary: validation/evidence/reference-model/normal-flow-boundary-discrete-r3.json
+  coupled_state_boundary: validation/evidence/reference-model/normal-flow-boundary-coupled-state-r3.json
+  coupled_state_MPI2: validation/evidence/reference-model/normal-flow-boundary-coupled-state-mpi2-r3.json
+  pure_water_flow_and_refinement: validation/evidence/reference-model/circular-water-boundary-trace-refinement-r1.json
+  lower_Hessian_registration: validation/evidence/reference-model/lower-dimension-hessian-prerequest-r1.json
+  physical_two_fluid_fixed_reference: validation/evidence/reference-model/circular-gas-water-boundary-comparison-r2.json
+  two_fluid_phase_storage_and_frozen_entropy: validation/evidence/reference-model/circular-gas-water-compressible-n2-audit-r3.json
+  two_fluid_incompressible_limit: validation/evidence/reference-model/circular-gas-water-incompressible-uniform-n2-audit-r3.json
+  historical_multi_solid_phase_work: validation/evidence/reference-model/circular-moving-gas-water-n2-balance-r1.json
+  combined_exterior_work: validation/evidence/reference-model/circular-prescribed-exterior-n2-balance-r1.json
+  independent_scientific_review: reviews/circular-boundary-20261204-r2/acceptance-summary.md
+  source_figure_adoption: pending
+circular_benchmark_exterior:
+  authority: sec:active-circular-exterior
+  functional: eq:active-exterior-functional
+  field_row: eq:active-exterior-field-row
+  modal_row: eq:active-exterior-modal-row
+  fixed_reference_geometry: eq:active-exterior-circle-measure
+  interior_solid: sole_active_finite_deformation_constituent_law
+  exterior: linearized_intact_drained_zero_remote_pressure_and_load
+  physical_limits: quarter_symmetry_and_no_coupled_exterior_flow
+  objects: [QuarterCircleExteriorData, ADQuarterCircleExterior, ADQuarterCircleExteriorModes]
+  analytical_reference: validation/evidence/reference-model/circular-exterior-reference-r1.json
+  mesh_prerequisite: validation/evidence/reference-model/circular-mesh-material-r1.json
+  discrete_boundary: validation/evidence/reference-model/circular-boundary-discrete-r2.json
+  finite_material_mechanical_patch: validation/evidence/reference-model/circular-finite-solid-r1.json
+  coupled_flow_fracture_verification: pending
+  mpi_boundary_verification: validation/evidence/reference-model/circular-boundary-mpi2-r1.json
+active_law: eq:ct-constituent-energy
+single_solid_reduction: sec:ct-native-wl-limit
+primitive_material_symbols: [G, K, K_s, phi_s0, rho_bar_s0]
+solid_motion: single_skeleton
+crack_field: single_solid_internal_variable
+solid_phases: [s]
+fluid_phases: [g, w]
+chemical_sources: absent
+phase_appearance: disabled
+fixed_absent_phase_reduction: permitted
+reference_mass: J_rho_phase
+fluid_storage: separate_backward_euler_of_reconstructed_masses
+storage_arithmetic_precision:
+  evidence_scope: historical_layout_one_solid_precision_replay_pending
+  active: cancellation_resistant_evaluation_of_same_backward_euler_difference
+  probe: validation/evidence/reference-model/storage-small-increment-original.json
+  independent_reference: ninety_digit_finite_mineral_law_in_prescribed_affine_history
+  measured_limit: zero_active_phase_rate_at_representable_strain_increment_1em16
+  scalar_candidate: validation/evidence/reference-model/storage-small-increment-scalar-identity.json
+  candidate_is_production: false
+  general_implementation: moose_app/src/materials/ADReferenceDamageEnergy.C
+  tiny_increment_replay: validation/evidence/reference-model/storage-small-increment-stable.json
+  general_history: validation/evidence/reference-model/stable-storage-general-history.json
+  damage_active_jacobian: validation/evidence/reference-model/stable-storage-damage-jacobian.json
+  phase_ledgers: validation/evidence/reference-model/stable-storage-fracture-mass.json
+  finite_compression_original_failure: validation/evidence/reference-model/finite-storage-compression-original.json
+  finite_compression_replay: validation/evidence/reference-model/finite-storage-compression-wide.json
+  small_increment_wide_replay: validation/evidence/reference-model/storage-small-increment-wide.json
+  general_history_wide_replay: validation/evidence/reference-model/storage-wide-general-history.json
+  pressure_ramp_wide_jacobian: validation/evidence/reference-model/storage-wide-pressure-ramp-jacobian.json
+  large_change_evaluation: equivalent_absolute_logarithms_and_mineral_roots
+  same_library_native_restart: validation/evidence/reference-model/storage-native-restart-preserved-entropy.json
+  native_restart_entropy_state: retain_saved_accepted_coefficient_and_diagnostics_at_initialization
+  native_restart_scope: four_step_gas_water_smoke_not_older_layouts_or_failed_run_recovery
+  required_next_work: references/notes/storage-increment-precision.md
+  causal_solver_stall_attribution: unproved
+pressure_saturation_discretization: CG1_plus_elementwise_DG0
+displacement_discretization: continuous_quadratic
+active_viscous_closure: phase_volume_weighted_intrinsic_newtonian
+comparison_viscous_closure: explicitly_matched_wilson_landis
+alternative_solid_laws: forbidden
+old_results_verify_active_code: false
+intrinsic_fluid_velocity_discretization: continuous_quadratic
+intrinsic_pressure_face: eq:active-velocity-pressure-face
+damage_viscosity_reference_weight: J
+implementation_status: coupled_constitutive_flow_verified_benchmarks_in_progress
+entropy_viscosity_source: provenance/four-phase-eg-entropy-viscosity-20261203.json
+production_transport_flux: centered_shared_EG
+production_stabilization: complete_cell_facet_entropy_viscosity
+entropy_viscosity_status: Darcy_and_intrinsic_Brinkman_smoke_verified
+Brinkman_pressure_scale: eq:active-eg-brinkman-mobility
+Brinkman_transport_scale: eq:active-eg-brinkman-speed
+point_injection_and_detector_source: eq:active-eg-point-source
+point_injection_trace: arithmetic_incidence_average
+legacy_point_trace: explicitly_named_single_owner
+prescribed_volume_point_residual: eq:active-eg-volume-point-source
+independent_upwind_transport: retired
+legacy_comparison_pressure_weight: eq:legacy-eg-pressure-weight
+legacy_comparison_transport_scale: eq:legacy-eg-transport-scale
+printed_wl_bulk_rate: eq:printed-wl-bulk-rate
+printed_wl_bulk_stress: eq:printed-wl-bulk-stress
+printed_wl_bulk_heating: eq:printed-wl-bulk-heating
+printed_wl_pressure_weight: eq:printed-wl-eg-pressure-weight
+baseline_density_upwind_mass_object: archived_and_unregistered
+residual_domain_recovery:
+  object: FractureProblem
+  option: recover_function_domain_errors
+  default: false
+  scope: solver_globalization_only_no_physical_equation_change
+  known_solution: provenance/revision-20261203/domain-recovery-known-solution-vi.json
+  covered: [serial_backtracking, two_rank_nonuniform_state, fixed_damage_VI, default_preservation]
+  coupled_benchmark_status: fresh_Lobatto7_KGD_control_running
+jacobian_action_diagnostic:
+  object: FractureJacobianProbeProblem
+  production_inputs_select_object: false
+  scope: first_Newton_state_of_existing_mapped_residuals
+  increments: centered_differences_with_time_history_and_other_fields_fixed
+  termination: deliberate_after_measurement_never_physical_convergence
+  known_solution: provenance/revision-20261203/jacobian-action-known-solution.json
+  independent_reference: exact_square_Q1_consistent_mass_matrix_for_log_one_plus_pressure
+  preexisting_source_preservation: provenance/revision-20261203/jacobian-action-production-source-preservation.json
+  loaded_crack_state: completed_increment_studies_and_row_localization_stable_energy_replay_no_material_improvement
+  loaded_action_analysis: validation/evidence/reference-model/kgd-loaded-jacobian-action-analysis.json
+  pressure_increment_check: validation/evidence/reference-model/kgd-loaded-jacobian-pressure-scale-check.json
+  displacement_increment_check: validation/evidence/reference-model/kgd-loaded-jacobian-displacement-scale-check.json
+  row_report_controls: provenance/revision-20261203/jacobian-action-known-solution-rows.json
+  row_analysis: validation/evidence/reference-model/kgd-loaded-jacobian-row-analysis.json
+  stable_row_analysis: validation/evidence/reference-model/kgd-loaded-jacobian-row-analysis-stable.json
+  direction_export_controls: provenance/revision-20261203/jacobian-direction-export-known.json
+  direction_export_source_preservation: provenance/revision-20261203/jacobian-direction-export-source-preservation.json
+  branch_analysis: validation/evidence/reference-model/kgd-loaded-strain-branch-analysis.json
+  branch_row_summary: validation/evidence/reference-model/kgd-loaded-branch-row-diagnostic-summary.json
+  branch_scope: measured_crossings_and_separate_mechanical_pressure_trends_not_full_tangent_or_nonlinear_convergence
+spectral_numerical_evaluation:
+  active_energy: [eq:ct-reference-finite-split, eq:ct-constituent-energy]
+  scope: same_energy_formula_stable_evaluation_and_consistent_spectral_lift
+  branch_controls: [near-identity-spectral-tangent-original, near-identity-spectral-tangent-original-3d, near-identity-spectral-tangent-corrected, near-identity-spectral-tangent-corrected-3d]
+  high_precision: provenance/revision-20261203/stable-spectral-energy-high-precision.json
+  reproducible_driver: validation/reference_model/verify_spectral_energy_precision.py
+  current_material: validation/evidence/reference-model/stable-spectral-material.json
+  current_intrinsic_jacobian: validation/evidence/reference-model/stable-spectral-eg-jacobian.json
+  current_printed_jacobian: validation/evidence/reference-model/stable-spectral-printed-eg-jacobian.json
+  limitation: local_fixes_do_not_establish_loaded_tangent_or_nonlinear_fracture_convergence
+legacy_corner_aperture_estimate: eq:legacy-corner-aperture
+merger_compressible_inventory:
+  authority: [eq:active-phase-reconstruction, eq:active-fluid-storage]
+  driver: validation/reference_model/wilson_landis/diagnose_merger_inventory.py
+  reference_measure: J_times_phase_fraction_times_intrinsic_density
+  comparison: independent_LambertW_mineral_root_linear_fluid_EOS_compiled_cell_masses_and_complete_volume_source_mass_history
+  pressure_observable: validation/evidence/reference-model/merger-pressure-observable-check.json
+  scope: measured_endpoint_inventory_partition_not_pressure_error_cause_or_convergence
+prescribed_volume_point_source: eq:active-eg-volume-source-tangent
+prescribed_volume_point_source_scope: single_fluid_benchmark_until_detector_mass_conversion_verified
+
+material_unused_elastic_work:
+  object: ADReferenceDamageEnergy
+  authority: eq:ct-constituent-energy
+  mechanism: MaterialBase_isPropertyActive
+  skipped_only_if_unrequested: [reference_energy, solid_Piola, all_Piola_components, damage_force]
+  preserve: [AD_when_requested, mineral_roots, phase_fraction_gradients, separate_phase_storage, degradation_weights]
+  physical_model_change: false
+  full_stateful_initialization: required
+  validation_status: targeted_gates_passed
+  proof: provenance/revision-20261203/active-property-evaluation-verification.json
+  requested_properties: validation/evidence/reference-model/active-property-flow-comparison-r4.json
+  stateful_history: validation/evidence/reference-model/active-property-stateful-energy-history-r6.json
+  transient_replay: validation/evidence/reference-model/active-property-transient-gas-water-comparison-r1.json
+  core16_replay: validation/evidence/reference-model/active-property-core-flood-eg-ev-r3.json
+
+curved_moving_solid_two_fluid_work:
+  authority: [eq:ct-total-momentum, eq:active-constituent-piola, eq:ct-flow-viscous-stress, eq:active-fluid-storage, eq:ct-fluid-eos, eq:active-exterior-functional, eq:active-exterior-field-row, eq:active-exterior-modal-row, eq:active-normal-flow-field-row, eq:active-normal-flow-constraint-row]
+  driver: validation/reference_model/wilson_landis/circular_moving_two_fluid.py
+  work_verifier: validation/reference_model/wilson_landis/verify_circular_moving_work.py
+  chemical_verifier: validation/reference_model/wilson_landis/verify_circular_moving_chemical.py
+  runbook: validation/reference_model/wilson_landis/CIRCULAR_MOVING_TWO_FLUID.md
+  FE: Q2_displacement_and_intrinsic_velocities_CG1_P0_pressure_and_saturation_DG0_boundary_reactions
+  reference_measure: scalar_constituent_potential_phase_masses_and_pulled_back_intrinsic_shear
+  compiled_change: none
+  fixed_damage: 0.35
+  controls: distinct_finite_A_B_gas_water_data_closed_relative_phase_flux_angular_follower_load_linear_exterior_tangent
+  verified_scope: separate_global_inventories_aggregate_exterior_weak_power_intrinsic_heating_material_differential_chemical_conjugacy
+  local_EG_verifier: validation/reference_model/wilson_landis/verify_circular_moving_eg.py
+  combined_balance_verifier: validation/reference_model/wilson_landis/verify_circular_moving_balance.py
+  refined_balance_with_bound_witness: validation/reference_model/wilson_landis/verify_circular_moving_refined_balance.py
+  local_EG_and_work_status: six_short_curved_coupled_cases_pass_positive_gates_with_explicit_fine_mesh_omission_witness_scope
+  refinement_evidence: validation/evidence/reference-model/circular-moving-mesh-time-controls-r2.json
+  chemical_scope: measured_physical_EOS_test_projection_error_and_finite_step_material_exterior_defects_separate_from_heating
+  open_scope: temporal_accuracy_radius_modes_source_loading_damage_evolution_and_whole_goal_final_acceptance
+  initial_identity_switch: generalized_spectral_derivative_not_classical_one_sided_FD
+
+circular_uniform_exterior_loading:
+  objects: [QuarterCircleExteriorData, ADQuarterCircleExterior, ADQuarterCircleExteriorModes]
+  authority: [eq:active-exterior-reference-coefficients, eq:active-exterior-particular-strain, eq:active-exterior-particular-displacement, eq:active-exterior-loaded-moment, eq:active-exterior-loaded-functional, eq:active-exterior-loaded-modal-row, eq:active-exterior-loaded-field-row, eq:active-exterior-loaded-power]
+  prescribed_data: spatially_uniform_equivalent_pressure_and_diagonal_total_nominal_stress_functions_of_time
+  state: intact_drained_linear_reference_exterior_tangent
+  primary_fields: Q2_displacement_and_even_scalar_modes
+  configuration: actual_reference_affine_trace_and_nominal_remote_traction_polar_weight_for_homogeneous_perturbation
+  AD: same_displacement_scalar_cross_blocks_prescribed_loads_have_no_solution_derivatives
+  interior_law_change: false
+  phase_mass_change: false
+  source_limit: single_solid_B0_equals_1_minus_K_over_Ks
+  mixture_authority: parent_phase_stress_and_Biot_rollup_with_explicit_phase_volume_weights
+  normalization: intrinsic_phase_G_and_K_are_reference_mixture_G_over_calibration_phi_and_K_over_calibration_phi
+  property_converter: validation/reference_model/wilson_landis/exterior_phase_properties.py
+  mixture_verifier: validation/reference_model/wilson_landis/verify_exterior_phase_properties.py
+  reference_driver: validation/reference_model/wilson_landis/verify_exterior_loaded_reference.py
+  hydraulic_figure_adoption: false
+  compiled_verification: passed_loaded_discrete_Jacobian_MPI_threads_and_zero_load_moving_EG_replay
+  nonzero_loaded_finite_interior: nine_pressure_patches_pass_work_small_pressure_limit_geometry_and_MPI
+  nonzero_loaded_coupled_EG: three_closed_gas_water_ramps_pass_local_masses_detector_phase_normal_and_combined_work
+  prescribed_load_power: affine_background_motion_and_remote_nominal_stress_each_have_omission_witnesses
+  transient_exterior_BE_defect: independently_checked_positive_quadratic_mode_increment
+  nonzero_loaded_reference: validation/evidence/reference-model/loaded-exterior-finite-and-coupled-checks-r3.json
+  loaded_runbook: validation/reference_model/wilson_landis/LOADED_EXTERIOR.md
+  accuracy_scope: last_time_halving_changes_total_nonuniform_displacement_2p97_and_2p61_percent
+  parent_mixture_evidence: validation/evidence/reference-model/exterior-parent-phase-weights-r1.json
+
+circular_boundary_scoped_review:
+  snapshot: 336a354846b4e0cb2d5ab7c3c59571e3769113abd308bd7b83428923bc2c3fdc
+  independent_exact_ACCEPT: 3
+  editorial_cycles_without_source_edits: 3
+  proof: provenance/revision-20261203/circular-boundary-scoped-acceptance.json
+  whole_goal_final_acceptance: false
+  supplemental_refinement: validation/evidence/reference-model/circular-prescribed-exterior-further-refinement-r2.json
+  exact_frozen_replay: validation/evidence/reference-model/circular-prescribed-exterior-frozen-replay-r1-balance.json
+
+circular_fixed_damage_crack:
+  authority: [eq:ct-constituent-energy, eq:active-exterior-loaded-functional, eq:active-exterior-circle-measure]
+  driver: validation/reference_model/wilson_landis/circular_fixed_crack.py
+  independent_work: validation/reference_model/wilson_landis/verify_circular_fixed_crack.py
+  geometry: validation/reference_model/wilson_landis/rectangular_circular_mesh.py
+  geometry_gate: validation/evidence/reference-model/rectangular-circular-geometry-r4.json
+  kinematics: validation/reference_model/wilson_landis/diagnose_fixed_crack_kinematics.py
+  source_cohort: .agent-runtime/circular-fixed-crack-cohort-r1
+  comparison: validation/evidence/reference-model/circular-fixed-crack-boundary-mesh-controls-r2.json
+  verified: seven_prescribed_pressure_fixed_damage_cases_pass_material_boundary_work_energy_volume_and_sampled_pore_checks
+  pressure_and_damage: prescribed_fields_no_mass_or_damage_equation
+  mesh_probe_change_h0p5_to_h0p2: 25p02_percent
+  remote_loading_probe_change: minus49p70_percent
+  growing_crack_or_source_figure_adoption: false
+  independent_review_of_new_fixed_crack_cases: pending
+
+circular_fixed_crack_three_meshes:
+  comparison: validation/evidence/reference-model/circular-fixed-crack-three-mesh-controls-r1.json
+  solver_failure: validation/evidence/reference-model/circular-fixed-crack-a5-h0p1-R30-m8-r1.json
+  solver_retry: validation/evidence/reference-model/circular-fixed-crack-a5-h0p1-R30-m8-max80-r1.json
+  retry_physics_and_tolerances: unchanged_iteration_budget_only
+  last_spatial_probe_change: 10p98_percent
+  spatial_convergence_established: false
+
+circular_prepared_crack_loading:
+  authority: [eq:ct-damage, eq:active-constituent-damage-force, eq:active-exterior-loaded-functional]
+  initial_driver: validation/reference_model/wilson_landis/prepare_circular_crack.py
+  pressure_driver: validation/reference_model/wilson_landis/pressurize_prepared_crack.py
+  initial_damage_KKT: validation/reference_model/wilson_landis/verify_prepared_crack_phase.py
+  loaded_damage_KKT: validation/reference_model/wilson_landis/verify_loaded_prepared_crack_phase.py
+  history_check: validation/reference_model/wilson_landis/verify_prepared_pressure_history.py
+  source_work_check: validation/reference_model/wilson_landis/verify_prepared_pressure_power.py
+  proof: provenance/revision-20261203/circular-prepared-crack-and-pressure-prefix-r1.json
+  source_cohort: .agent-runtime/circular-prepared-crack-cohort-r1
+  initial_state: zero_pressure_finite_equilibrium_with_prescribed_line_damage
+  initial_guess: exponential_profile_may_decrease_before_physical_loading_history
+  loading_history: previous_accepted_damage_lower_bound_after_native_prepared_restart
+  verified_scope: initial_and_loaded_damage_KKT_native_field_continuity_irreversibility_saved_states_and_short_pressure_source_work
+  pressure_and_transport: prescribed_incompressible_water_pressure_bath_no_solved_phase_mass_rows
+  spatial_time_and_source_match: pending
+  independent_review_of_preparation_and_loaded_cases: pending
+  source_figure_adoption: false
+
+circular_boundary_fresh_final_review:
+  snapshot: 1297c49ef07e3d1e05add4b305f2d8e92829e3517058662cb5dd5656dbd4652a
+  fresh_final_exact_ACCEPT_after_editorial: 3
+  proof: provenance/revision-20261203/circular-boundary-fresh-final-acceptance.json
+  local_fresh_final_requirement_satisfied: true
+  whole_goal_final_acceptance: false
+
+circular_fine_prepared_crack:
+  proof: provenance/revision-20261203/circular-fine-prepared-crack-r1.json
+  case: circular-crack-preparation-a5-h0p2-R30-m8-r1
+  phase_and_mechanical_work_gates: passed
+  two_step_loaded_history_work_and_source_power: passed
+  two_step_wrong_pressure_omission_witness: below_unchanged_threshold_not_qualified
+  witness_evidence: provenance/revision-20261203/fine-pressure-prefix-insufficient-omission-witness-r1.json
+  continuation_driver: validation/reference_model/wilson_landis/continue_prepared_crack_pressure.py
+  continuation_history_check: validation/reference_model/wilson_landis/verify_pressure_continuation_history.py
+  source_figure_adoption: false
+
+circular_fine_pressure_eight_advances:
+  proof: provenance/revision-20261203/circular-fine-pressure-eight-advance-qualified-r1.json
+  primary_phase_receipt: validation/evidence/reference-model/circular-prepared-pressure-a5-h0p2-R30-m8-t1p1-phase-r2.json
+  source_ambiguous_phase_r1: diagnostic_only_excluded_from_qualification
+  history_mechanical_phase_and_source_work_gates: passed
+  original_shorter_failed_omission_witness: preserved_unchanged
+  contour_diagnostic: validation/evidence/reference-model/circular-fine-pressure-eight-advance-contours-r1.json
+  propagation_threshold_established: false
+
+prescribed_pressure_stability_protocol:
+  authority: [eq:active-exterior-modal-norm, eq:active-exterior-energy, eq:active-exterior-particular-displacement]
+  note: references/notes/pressure-controlled-propagation-criterion.md
+  algebra_check: validation/reference_model/wilson_landis/verify_prescribed_pressure_stability_algebra.py
+  evidence: validation/evidence/reference-model/prescribed-pressure-stability-algebra-r1.json
+  scope: exact_finite_dimensional_exterior_pressure_conjugate_and_fixed_pressure_modal_direction
+  stable_negative_load_slope_counterexample: verified
+  fracture_eigenmode_or_threshold_verified: false
+
+fixed_pressure_curvature_measurement:
+  authority: [eq:ct-reference-pressure-transform, eq:ct-damage, eq:active-exterior-loaded-functional]
+  auditor: validation/reference_model/wilson_landis/measure_prepared_pressure_curvature.py
+  source_cohort: .agent-runtime/pressure-curvature-cohort-r1
+  proof: provenance/revision-20261203/fixed-pressure-two-direction-curvature-r1.json
+  analytic_controls: two_quadratic_hessians_at_three_difference_sizes_including_a_negative_direction
+  measured_scope: last_displacement_increment_and_free_damage_increment_at_two_accepted_states
+  full_stability_or_propagation_threshold: false
+
+explicit_terminal_pressure_prefix_reader:
+  reader: validation/reference_model/wilson_landis/pressure_run_record.py
+  controls: validation/evidence/reference-model/pressure-run-record-guards-r3.json
+  completed_run_regression: provenance/revision-20261203/explicit-pressure-prefix-reader-verified-r1.json
+  failed_execution_exit_code: retained_explicitly_in_audit_execution_context
+  source_execution_receipt: immutable
+  physical_equations_and_numerical_gates: unchanged
+  physical_failed_prefix_audit: pending
+
+prepared_published_lengths:
+  length10_pressure_prefix: provenance/revision-20261203/circular-a10-pressure-five-advance-qualified-r1.json
+  length15_initial_equilibrium: provenance/revision-20261203/circular-a15-prepared-crack-r1.json
+  source_figure_adoption: false
+
+controlled_small_opening_pressure_paths:
+  authority: [eq:ct-native-wl-scaling, eq:ct-native-wl-limit-energy]
+  protocol: references/notes/small-opening-pressure-paths.md
+  initial_driver: validation/reference_model/wilson_landis/prepare_scaled_circular_crack.py
+  independent_data: validation/reference_model/wilson_landis/pressure_case_data.py
+  pressure_scaling: eta
+  constituent_fracture_energy_scaling: eta_squared
+  elastic_mineral_data_geometry_and_discretization: fixed
+  separate_initial_equilibrium_for_each_scale: required
+  full_spatial_or_propagation_limit: pending
+
+
+propagating_opening_resolution_item9:
+  completion_item: 9
+  status: outstanding
+  protocol: validation/reference_model/wilson_landis/OPENING_RESOLUTION.md
+  authority: [eq:ct-flow-rate-potential, eq:ct-flow-viscous-stress, eq:ct-flow-reference-weak, eq:ct-flow-viscous-dissipation, eq:ct-flow-plate-limit]
+  sequence: [fixed_geometry_baseline, propagating_single_fluid, propagating_capillary_gas_water]
+  physical_viscosity_branch_aperture_multiplier: absent
+  matched_Wilson_Landis_published_correction: retained_separately
+  target_current_elements_across_measured_opening: [8, 16, 32]
+  opening: objective_normal_difference_of_extrapolated_solid_traces_at_common_reference_point
+  mesh_spacing: actual_quadratic_current_map_normal_chords
+  localization: opening_excess_stretch_and_phase_velocity_gradients_with_carrying_cell_counts
+  damage_band_width: measured_separately
+  observables: [phase_transverse_velocity_profiles, phase_volume_fluxes, applicable_slit_conductance, moving_section_mass_work_ledgers]
+  working_spatial_accuracy_percent:
+    opening: 2
+    phase_volume_flux: 2
+    relative_L2_velocity_profile_difference: 5
+    peak_speed: 5
+  existing_conservation_and_work_gates: unchanged
+  verified_opening_range: not_established
+  near_tip_resolution_limit: not_established
+  single_fluid_complete: false
+  capillary_gas_water_complete: false
+  geometry_implementation: validation/reference_model/wilson_landis/opening_geometry.py
+  geometry_controls: validation/evidence/reference-model/opening-current-geometry-controls-r4.json
+  saved_field_diagnostic: validation/evidence/reference-model/one-solid-kgd-current-opening-diagnostic-r4.json
+  physical_side_identification: not_accepted
+  velocity_heating_localization_and_phase_profiles: pending
+
+
+one_solid_two_fluid_specialization:
+  physical_phases: [s, g, w]
+  fixed_solid_mass: eq:ct-reference-mass
+  fracture_density: eq:ct-fracture-density
+  conservative_action_work: eq:ct-virtual-work
+  intrinsic_relative_gradient: eq:ct-flow-relative-gradient
+  intrinsic_relative_weak: eq:ct-flow-relative-weak
+  aggregate_viscous_work: eq:ct-flow-aggregate-weak
+  chemical_sources_and_transfer_potential: absent
+  accepted_finite_constitutive_and_reduction_displays: unchanged
+  one_solid_interface_adaptation: material_and_momentum_ported_baseline_verified
+  fresh_scientific_review: three_scoped_ACCEPTs_round2_final_project_review_pending
+  propagating_opening_resolution_item9: outstanding
+  prior_multi_solid_receipts: retained_in_original_scope
+
+one_solid_interface_verification:
+  material_equations: [eq:ct-reference-mass, eq:ct-constituent-energy, eq:ct-mineral-pressure-residual, eq:active-constituent-piola, eq:active-constituent-damage-force]
+  momentum_equation: eq:ct-total-momentum
+  solid_material_entries: 1
+  intrinsic_density_order: [s, g, w]
+  variable_solid_mass: rejected
+  material_gate: validation/evidence/reference-model/one-solid-compiled-material-r1.json
+  jacobian_gate: validation/evidence/reference-model/one-solid-volume-jacobian-r1.json
+  storage_gate: validation/evidence/reference-model/one-solid-storage-history-r1.json
+  matrix_gate: validation/evidence/reference-model/one-solid-core-flood-eg-ev-r1.json
+  matrix_refinement: joint_mesh_and_time
+  capillary_box: validation/evidence/reference-model/one-solid-capillary-box-field-reference-r1.json
+  intrinsic_fixed_openings: validation/evidence/reference-model/one-solid-intrinsic-fixed-channels-r2.json
+  KGD_input_port: two_step_finite_square_preflight_only
+  spatial_capillary_matrix_and_circular_fracture_inputs: pending
+  opening_resolution_item9: outstanding
+
+one_solid_coupled_baseline:
+  hydraulic_small_opening_family:
+    authority: [eq:wl-hydraulic-time-fields, eq:wl-hydraulic-data, eq:wl-hydraulic-stretch, eq:wl-hydraulic-viscosity-identity, eq:wl-hydraulic-mass-order, eq:wl-hydraulic-force-order]
+    input_adapter: validation/reference_model/wilson_landis/circular_kgd.py
+    exact_check: validation/evidence/reference-model/hydraulic-small-opening-exact-and-viscosity-r3.json
+    physical_viscosity: fixed
+    closure: named_printed_trace_with_published_apparent_viscosity
+    finite_material: unchanged
+    compiled_family: six_scales_two_comparison_advances_normalized_mass_work_and_admissibility_passed
+    compiled_comparison: validation/evidence/reference-model/hydraulic-small-opening-coupled-six-scale-comparison-r2.json
+    full_propagation_convergence: pending
+    eta1_longer_paths: failed_execution_and_corner_admissibility
+    longer_eta0p01_history: live_check_checkpoint
+    new_scientific_review: pending
+    active_intrinsic_item9_evidence: false
+  circular_KGD_adapter: validation/reference_model/wilson_landis/circular_kgd.py
+  circular_KGD_authority: [eq:active-exterior-field-row, eq:active-exterior-modal-row, eq:active-normal-flow-field-row, eq:active-normal-flow-constraint-row]
+  circular_KGD_equilibrated_preparation: zero_pressure_finite_material_before_initial_fluid_inventory
+  circular_KGD_mass_baseline: validation/evidence/reference-model/one-solid-circular-kgd-mass-r3.json
+  circular_KGD_work_baseline: validation/evidence/reference-model/one-solid-circular-kgd-endpoint-work-r2.json
+  circular_KGD_adoption: two_step_baseline_passed_full_histories_and_boundary_source_limit_convergence_pending
+  circular_KGD_native_restart: validation/evidence/reference-model/one-solid-circular-kgd-native-field-replay-r1.json
+  circular_KGD_restart_guards: validation/evidence/reference-model/one-solid-circular-kgd-native-guards-r1.json
+  circular_KGD_three_step_sampled_admissibility: validation/evidence/reference-model/one-solid-circular-kgd-three-step-admissibility-r1.json
+  circular_KGD_adaptive_startup: live_run_not_complete
+  proof: provenance/one-solid-coupled-capillary-slits-and-source-allocation-20261204-r1.json
+  capillary_authority: [eq:ct-reference-mass, eq:active-fluid-storage, eq:ct-total-energy]
+  intrinsic_flow_authority: [eq:ct-flow-relative-weak, eq:ct-flow-viscous-dissipation, eq:ct-flow-plate-limit]
+  point_source_authority: eq:active-eg-point-source
+  point_source_containing_set: active_bulk_reference_cells_only
+  point_source_regression: serial_MPI2_and_relocated_cohort_passed
+  initial_bootstrap_failure: excluded_from_defect_evidence
+  KGD_endpoint_work: passed_unchanged_relative_gate_2e-6
+  signed_material_backward_Euler_remainder: measured_not_energy_stability
+  full_propagation_and_source_figure_agreement: not_established
+  opening_resolution_item9: outstanding

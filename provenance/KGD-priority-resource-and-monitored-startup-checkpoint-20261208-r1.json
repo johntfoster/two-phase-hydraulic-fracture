@@ -1,0 +1,211 @@
+{
+  "recorded_utc": "2026-12-09T00:32:10.366286+00:00",
+  "previous_goal_turn_classification": "progress: EG-safe common-partition spatial reader and independent exact controls, guarded actual comparison queued",
+  "current_goal_turn_classification": "progress: next propagation milestone physically audited/rendered; monitored matched-mesh inputs built and native-initialized; preserved superseded equivalent-gauge diagnostic; released cores assigned to KGD load/mesh study",
+  "latest_audited_KGD_time": 0.15002,
+  "latest_audited_damage_contours": {
+    "0.25": 14.2807121311176,
+    "0.5": 13.094648239346522,
+    "0.75": 12.396482865639083
+  },
+  "latest_KGD_six_physical_checks_passed": true,
+  "full_profiles25_50_75_available": false,
+  "latest_labeled_diagnostic": "validation/evidence/reference-model/KGD-constraint-profile-range-mpi4-t0p15002-r1-constraint-qualified-labeled-progress-r1.json",
+  "labeled_diagnostic_visually_inspected": true,
+  "monitored_input_initializations_passed": true,
+  "monitored_load_solve_accepted": false,
+  "monitored_case_rank_plan": {
+    "KGD-h0p5-monitored-large-start-r1": [
+      2
+    ],
+    "KGD-h0p2-monitored-large-start-r1": [
+      2,
+      3
+    ]
+  },
+  "original_fine_startup_modified_or_restarted": false,
+  "read_only_debugger_log": ".agent-runtime/KGD-fine-residual-readonly-types-r1.log",
+  "debugger_did_not_call_inferior_functions": true,
+  "debugger_limitation": "Optimized PETSc/MOOSE libraries have no SNES/Vec type information; no equation-block cause identified.",
+  "resource_handoff": "provenance/KGD-priority-equivalent-gauge-supersession-20261208-r1.json",
+  "inherited_entrypoint_checksum_disposition": "Monitored runner updates entrypoint path. Its actual executed source is bound separately below and by the terminal receipt bindings; an inherited mpi_entrypoint_sha256 is not evidence for that updated path.",
+  "actual_monitored_runner": "validation/reference_model/wilson_landis/run_kgd_monitored_startup.py",
+  "live_jobs": [
+    {
+      "controller": "KGD-constraint-profile-range-MPI4-r1",
+      "stage": "KGD-constraint-profile-range-mpi4-t0p31002-r1",
+      "error": null,
+      "child": {
+        "pid": 3298964,
+        "birth_ticks": 22819015,
+        "command": [
+          "/home/jfoster/miniconda3/envs/moose/bin/python3",
+          "validation/reference_model/wilson_landis/continue_kgd_constraint_profile_range.py",
+          "KGD-constraint-profile-range-mpi4-t0p15002-r1",
+          "--audit-summary",
+          "KGD-constraint-profile-range-mpi4-t0p15002-r1-constraint-audits-r1-execution",
+          "--name",
+          "KGD-constraint-profile-range-mpi4-t0p31002-r1",
+          "--comparison-end",
+          ".31002",
+          "--comparison-step",
+          ".02",
+          "--comparison-step-cap",
+          ".02",
+          "--keep-adaptive-dt",
+          "--cpus",
+          "0",
+          "1",
+          "4",
+          "7"
+        ]
+      },
+      "producer_confirmed_live": true
+    },
+    {
+      "controller": "KGD-spatial-cold-r1",
+      "stage": "short-refined-hydraulic-control",
+      "error": null,
+      "child": {
+        "pid": 3107938,
+        "birth_ticks": 22264137,
+        "command": [
+          "/home/jfoster/miniconda3/envs/moose/bin/python3",
+          "validation/reference_model/wilson_landis/run_kgd_spatial_loading.py",
+          "validation/evidence/reference-model/KGD-source-resolution-h0p2-cold-r1-input.json",
+          "--cpu",
+          "5"
+        ]
+      },
+      "producer_confirmed_live": true
+    },
+    {
+      "controller": "KGD-monitored-startup-r2",
+      "stage": "KGD-h0p5-monitored-large-start-r1",
+      "error": null,
+      "child": {
+        "pid": 3304949,
+        "birth_ticks": 22838340,
+        "command": [
+          "/home/jfoster/miniconda3/envs/moose/bin/python3",
+          "validation/reference_model/wilson_landis/run_kgd_monitored_startup.py",
+          "validation/evidence/reference-model/KGD-h0p5-monitored-large-start-r1-input.json",
+          "--cpus",
+          "2"
+        ]
+      },
+      "producer_confirmed_live": true
+    }
+  ],
+  "verified_live_workers": [
+    {
+      "pid": 3107964,
+      "birth_ticks": 22264153,
+      "state": "R",
+      "affinity": [
+        5
+      ],
+      "cpu_seconds": 5871.36,
+      "deck": ".agent-runtime/reference-model/wilson-landis/KGD-source-resolution-h0p2-cold-r1/flow.i",
+      "libraries": {
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/damaged-grain-compliance-cohort-r1/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "f79f04a964e664433c6c673316f7dcf7b783399ac11807743939f6bba34284a5"
+      }
+    },
+    {
+      "pid": 3299117,
+      "birth_ticks": 22819268,
+      "state": "R",
+      "affinity": [
+        0
+      ],
+      "cpu_seconds": 421.1,
+      "deck": ".agent-runtime/reference-model/wilson-landis/KGD-constraint-profile-range-mpi4-t0p31002-r1/flow.i",
+      "libraries": {
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/damaged-grain-compliance-cohort-r1/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "f79f04a964e664433c6c673316f7dcf7b783399ac11807743939f6bba34284a5"
+      }
+    },
+    {
+      "pid": 3299118,
+      "birth_ticks": 22819268,
+      "state": "R",
+      "affinity": [
+        1
+      ],
+      "cpu_seconds": 421.85,
+      "deck": ".agent-runtime/reference-model/wilson-landis/KGD-constraint-profile-range-mpi4-t0p31002-r1/flow.i",
+      "libraries": {
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/damaged-grain-compliance-cohort-r1/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "f79f04a964e664433c6c673316f7dcf7b783399ac11807743939f6bba34284a5"
+      }
+    },
+    {
+      "pid": 3299119,
+      "birth_ticks": 22819268,
+      "state": "R",
+      "affinity": [
+        4
+      ],
+      "cpu_seconds": 421.67,
+      "deck": ".agent-runtime/reference-model/wilson-landis/KGD-constraint-profile-range-mpi4-t0p31002-r1/flow.i",
+      "libraries": {
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/damaged-grain-compliance-cohort-r1/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "f79f04a964e664433c6c673316f7dcf7b783399ac11807743939f6bba34284a5"
+      }
+    },
+    {
+      "pid": 3299120,
+      "birth_ticks": 22819268,
+      "state": "R",
+      "affinity": [
+        7
+      ],
+      "cpu_seconds": 420.91,
+      "deck": ".agent-runtime/reference-model/wilson-landis/KGD-constraint-profile-range-mpi4-t0p31002-r1/flow.i",
+      "libraries": {
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/damaged-grain-compliance-cohort-r1/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "f79f04a964e664433c6c673316f7dcf7b783399ac11807743939f6bba34284a5"
+      }
+    },
+    {
+      "pid": 3304979,
+      "birth_ticks": 22838353,
+      "state": "R",
+      "affinity": [
+        2
+      ],
+      "cpu_seconds": 230.89,
+      "deck": ".agent-runtime/reference-model/wilson-landis/KGD-h0p5-monitored-large-start-r1/flow.i",
+      "libraries": {
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/damaged-grain-compliance-cohort-r1/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "f79f04a964e664433c6c673316f7dcf7b783399ac11807743939f6bba34284a5"
+      }
+    }
+  ],
+  "canonical_manuscript_manifest": "validation/evidence/reference-model/KGD-bound-event-time-r1-manuscript.json",
+  "canonical_manuscript_unchanged": true,
+  "full_KGD_agreement_verified": false,
+  "temporal_flux_gate_passed": false,
+  "goal_completed": false,
+  "item9": {
+    "verified_physical_opening_range": null,
+    "near_tip_resolution_limit": null,
+    "approximately_eight_and_finer_gate": "outstanding"
+  },
+  "item10": {
+    "matched_KGD_beta_s": 0,
+    "physical_opening_mineral_Ks_Pa": 30000000000.0,
+    "first_outstanding": "resolved physical-viscosity propagating water opening and capillary gas-water counterpart"
+  },
+  "bindings": {
+    "validation/evidence/reference-model/KGD-h0p5-monitored-large-start-r1-input.json": "0f81c83451bbf4c38703707e4bcad78fcfca4c3afb3b4baacaf0087b3e2bc1d7",
+    "validation/evidence/reference-model/KGD-h0p5-monitored-large-start-r1-syntax-r1.json": "677aa172116617b288937a75140182a7a8e17ea4049a4283875088d761b20c28",
+    "validation/evidence/reference-model/KGD-h0p2-monitored-large-start-r1-input.json": "49bfc31b360bbf8255ef431d1752ab86897de7d0de4c50d2bf1e06db8e25b78d",
+    "validation/evidence/reference-model/KGD-h0p2-monitored-large-start-r1-syntax-r1.json": "b9cbb97e4a2a6a2fdd475180adb32cf2b39339d7084460d04967c886ad30d47e",
+    "validation/evidence/reference-model/KGD-constraint-profile-range-mpi4-t0p15002-r1-constraint-audits-r1-execution.json": "12d5ae15759dd38b4117b4203ed9c212535a4990db7eb99577a39ec02ff3277a",
+    "validation/evidence/reference-model/KGD-constraint-profile-range-mpi4-t0p15002-r1-constraint-qualified-profiles-r1.json": "174f54942ab34aaa2ded63c78b0cb9d67a6e31a69e6cb57b493ec60d0f14f57f",
+    "validation/evidence/reference-model/KGD-constraint-profile-range-mpi4-t0p15002-r1-constraint-qualified-labeled-progress-r1.json": "f227a73bf76867b5fc0d3a6b9ea30902f01f4c1ce347a8c18882d4639d47d365",
+    "provenance/KGD-priority-equivalent-gauge-supersession-20261208-r1.json": "0dc78c6d19024ed2dcfac376a7f1d5ea05decbee9cd1d2857030e1ac618516c5",
+    "validation/evidence/reference-model/KGD-bound-event-time-r1-manuscript.json": "7c747482dd361673cccdfadd9a01ef4e27f6060356b9c54a5f27e97a3dc04cd5",
+    "validation/reference_model/wilson_landis/run_kgd_monitored_startup.py": "c95f88cfb12bc75b4018e4a4520c059b11f8e9d93a6276e0926a673a3fb0ce1f",
+    "validation/reference_model/wilson_landis/prepare_kgd_monitored_startup.py": "5b4fec506ab32c53f78af4b1f2755d74d45ad70015b034cc2c309b287cb1a3b0",
+    "agent_workflows/kgd-monitored-startup.md": "f170455bc6ffd7892b800da8ccb711bdcc2cdd23a0e36f42b5b6a7e68d8fab64",
+    ".agent-runtime/queue-KGD-monitored-startup-r2.py": "8a9e951e7230272b3c7600b097b743b9cf34523118041d084c5d14bc27154a28",
+    ".agent-runtime/KGD-fine-residual-readonly-types-r1.log": "369c82024db44c9a0020c3a22fb1dd33ddd0cb22886fcef6cce08d2d411a36a0"
+  }
+}

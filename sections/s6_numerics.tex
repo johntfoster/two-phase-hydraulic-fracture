@@ -1,0 +1,123 @@
+\section{Numerical method}
+\label{sec:numerics}
+
+We solve the equations of Section~\ref{sec:governing} on the skeleton
+reference configuration with a monolithic Newton method. This section
+summarizes the approximation spaces, the time discretization and the two
+ingredients specific to multiphase flow in a diffuse crack: a locally
+conservative enriched Galerkin discretization of the phase masses and an
+entropy-viscosity stabilization of the saturation. The complete discrete
+forms are given in Appendix~\ref{app:discretization}. The implementation is
+a MOOSE application~\cite{moose2020}, and every residual term traces to an
+equation of this paper.
+
+\paragraph{Unknowns and spaces.}
+The displacement $\mathbf u=\mathbf x_s-\mathbf X$ and the intrinsic fluid
+velocities $\mathbf v_g$ and $\mathbf v_w$ are continuous and piecewise
+quadratic. The crack field is continuous and piecewise linear. The water
+pressure $\bar p_w$ and gas saturation $S_g$ use enriched Galerkin
+spaces~\cite{leeWheeler2018TwoPhaseEG}: each is the sum of a continuous
+piecewise-linear field and a constant on each element. The enrichment makes
+the discrete phase masses conservative on every element, which is needed to
+transport saturation without spurious sources. A scalar multiplier fixes the
+mean of each enrichment. When only water is present, the saturation unknowns
+are absent and the gas mass is zero throughout. In those single-fluid
+calculations we use the relative volume flux
+$\mathbf q_w=\phi_w(\mathbf v_w-\mathbf v_s)$ as the quadratic unknown instead
+of $\mathbf v_w$; the rate potential is unchanged and is evaluated with
+$\nabla_{\mathbf x}\mathbf v_w$ recovered from $\mathbf q_w$, $\phi_w$ and
+$\mathbf v_s$.
+
+\paragraph{Time discretization.}
+We use backward Euler in time and neglect inertia. Storage is the difference
+of the reconstructed fluid contents~\eqref{eq:fluid-content} at successive
+steps, so every contribution of deformation, saturation, mineral volume and
+damage to storage is retained exactly. The skeleton velocity is the
+backward-Euler difference of the displacement and is eliminated from the
+unknowns. The crack bound $\alpha^{n-1}\leq\alpha^n\leq1$ is imposed as a
+bound constraint and solved with a variational-inequality Newton
+method~\cite{petsc-user-ref}. The semismooth variant is used in the
+toughness-dominated KGD calculation and the reduced-space variant
+everywhere else. Neither is uniformly better. In the KGD calculation, while
+the tip damaged slowly before breakdown, the reduced-space method reduced
+the residual by only about 10\% per iteration, and the semismooth method
+reduced it by six orders of magnitude in one. In the two-phase
+calculations of Section~\ref{sec:two-phase-fracture} the reverse held: the
+semismooth method needed more than 18 iterations per step where the
+reduced-space method needed a few.
+Near breakdown the residual of that calculation then levelled off at
+between $10^{-5}$ and $4\times10^{-5}$ of its value at the start of the
+step, rising with the step size, so it uses a relative tolerance of
+$10^{-4}$; Section~\ref{sec:benchmarks} reports the resulting
+volume balance;
+the other calculations use between $10^{-8}$ and $10^{-6}$. The Jacobian is computed exactly by automatic
+differentiation, and each Newton step is solved with a direct sparse
+factorization. In the application calculations we add a small crack viscosity
+$\eta_\alpha$ to Eq.~\eqref{eq:irreversibility}, which regularizes the onset
+of growth without changing the rate-independent limit.
+
+\paragraph{Conservative phase fluxes.}
+Each fluid mass balance is tested with both the continuous and the enriched
+pressure and saturation functions. On an interior face the two adjacent
+elements exchange one centered phase mass flux, augmented by a penalty on the
+jump of the phase pressure,
+\begin{equation}
+ \widehat{\mathbf W_f}\cdot\mathbf N
+ =\{\mathbf W_f\}\cdot\mathbf N
+   -\frac{\gamma_p}{h_e}\{\mathbf N\cdot\mathbf M_f\mathbf N\}[\bar p_f],
+ \label{eq:eg-flux}
+\end{equation}
+where $\{\cdot\}$ and $[\cdot]$ are the face average and jump, $h_e$ is a face
+length and $\gamma_p$ is a penalty parameter. The mobility $\mathbf M_f$ scales
+the penalty. In intact material it is the Darcy mobility. In a broken region
+the drag vanishes, and we take $\mathbf M_f$ from the principal part of the
+Brinkman operator at the element scale, so the penalty stays finite as
+$g_D\to0$ (Appendix~\ref{app:discretization}). The penalty vanishes for a
+continuous pressure and contributes nonnegative numerical work.
+
+\paragraph{Lumped storage.}
+When the matrix is tight and the gas makes it compressible, the pressure
+diffuses into the matrix over a layer $\sqrt{D\,\Delta t}$ far thinner than
+an element. A continuous pressure with consistent storage then undershoots
+beside a pressurized crack: in the application of
+Section~\ref{sec:two-phase-fracture}, by up to a third of the crack pressure,
+enough for the gas pressure of a Newton iterate to fall below vacuum. In
+those calculations we therefore lump the storage term of the continuous
+pressure and saturation equations at the element vertices, using a
+Gauss--Lobatto rule whose points include the vertices. The equations tested
+with the enriched, piecewise-constant functions keep the consistent
+storage, so each phase mass is still conserved element by element.
+
+\paragraph{Pressure forces across fraction jumps.}
+The enriched saturation makes the reconstructed fluid fractions discontinuous
+between elements, while the fluid velocities are continuous. We integrate the
+fluid pressure force element by element and add a face term with the average
+pressure times the jump in fraction. The resulting discrete pressure force on
+the fluid is the centered gradient of pressure weighted by the average
+fraction. In particular, a uniform pressure exerts no force across a fraction
+jump.
+
+\paragraph{Entropy viscosity.}
+Saturation fronts are sharp, and the centered flux alone produces
+oscillations. Following Guermond et al.~\cite{guermond2011entropy} and its
+enriched Galerkin implementation for multiphase flow~\cite{tirmiziFourPhaseEG2026},
+we add an artificial diffusion of saturation whose coefficient is large only
+where an entropy residual is large. For each phase we evaluate the residual of
+the mass balance on each element and the jump of the physical flux on its
+faces, multiply by the derivative of the entropy
+$E(S)=-\ln[S(1-S)+\varepsilon_E]$, and cap the result by a first-order
+viscosity proportional to a local transport speed. Both fluids use the
+larger of the two phase coefficients. The artificial volume fluxes of gas and
+water are equal and opposite, $\mp\nu_h\nabla_{\mathbf X}S_g$, so the total
+fluid volume is unaffected; each enters its mass balance weighted by its own
+intrinsic density. The coefficient is computed from the last accepted state
+and held fixed during the Newton solve of the next step. A single-fluid
+calculation has a uniform saturation and no artificial diffusion.
+
+\paragraph{Sources and boundaries.}
+Fluid is injected either at a point, with its mass rate shared equally among
+the elements whose closures contain the point, or through a smooth compact
+source. Impermeable outer boundaries prescribe zero normal relative flux for
+each fluid. For the hydraulic-fracture benchmarks we represent the infinite
+surrounding solid by an exact linear-elastic exterior on a circle enclosing
+the crack, expressed in Fourier modes (Appendix~\ref{app:exterior}).

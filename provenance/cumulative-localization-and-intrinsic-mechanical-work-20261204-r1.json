@@ -1,0 +1,416 @@
+{
+  "timestamp": "2026-12-05T04:03:00.342416+00:00",
+  "scope": "Continuous current-section localization and independent mechanical weak work in two one-solid six-step fracture implementation checks; neither spatial opening convergence nor total compressible free-energy audit.",
+  "parent_proof": "provenance/one-solid-intrinsic-fracture-port-and-profiles-20261204-r1.json",
+  "parent_proof_sha256": "9c5b6414882172d766a86ceae6354808cd9c1c324432048a3df5672a518f1f93",
+  "cumulative_analytic_controls_passed": true,
+  "cumulative_tolerance_positions_maximum_difference": 0.0,
+  "previous_weighted_node_width_failure_preserved": true,
+  "work_cases": [
+    {
+      "case": "one-solid-intrinsic-fracture-water-six-step-r1",
+      "maximum_relative_weak_work_defect": 1.1097294221741301e-07,
+      "fraction_gradient_step_defect": 1.998299963001937e-12,
+      "omitted_shear_heating_negative_control_maximum": 0.9563328622471925,
+      "pressure_integration_by_parts_quadrature_difference_maximum": 3.286945191051253e-13
+    },
+    {
+      "case": "one-solid-intrinsic-fracture-capillary-six-step-r1",
+      "maximum_relative_weak_work_defect": 9.214668613108963e-08,
+      "fraction_gradient_step_defect": 1.776516874417173e-12,
+      "omitted_shear_heating_negative_control_maximum": 0.9549320240533985,
+      "pressure_integration_by_parts_quadrature_difference_maximum": 2.0188052439296802e-13
+    }
+  ],
+  "relative_mechanical_work_gate": 2e-06,
+  "mechanical_pressure_volume_terms_use_solver_quadrature": true,
+  "pressure_fraction_gradient_independent_fourth_order_differences_steps": [
+    0.001,
+    0.0005
+  ],
+  "weak_pressure_form_derivation": "Mixture test vs plus each intrinsic momentum test (vf-vs), plus damage test d_dot. Mechanical envelope derivative holds current pE fixed. Pressure volume is -J sum p_f div_x[phi_f(v_f-vs)] plus the centered pressure-fraction face lift. The integration-by-parts volume/face representation is retained only as a quadrature-aliasing diagnostic.",
+  "compressible_fluid_free_energy_and_chemical_source_work_audited": false,
+  "physical_side_identification_accepted": false,
+  "excess_opening_strain_localization_complete": false,
+  "physical_viscosity_opening_range_established": false,
+  "opening_resolution_item9": "outstanding",
+  "objects": [
+    {
+      "path": "validation/reference_model/wilson_landis/section_profiles.py",
+      "sha256": "402b846b4f9e448af153962cff31aa22fc52b054a01bed3e694ead430e1229ea",
+      "archive": ".archive/20261204-cumulative-localization-and-intrinsic-mechanical-work/objects/402b846b4f9e448af153962cff31aa22fc52b054a01bed3e694ead430e1229ea"
+    },
+    {
+      "path": "validation/reference_model/wilson_landis/verify_cumulative_localization.py",
+      "sha256": "095d7e05bc35a6183d6cbf41d52d66f818b1ecbf612e0bb9b4286350965d054a",
+      "archive": ".archive/20261204-cumulative-localization-and-intrinsic-mechanical-work/objects/095d7e05bc35a6183d6cbf41d52d66f818b1ecbf612e0bb9b4286350965d054a"
+    },
+    {
+      "path": "validation/reference_model/measure_intrinsic_fracture_section.py",
+      "sha256": "47559a6b9a84c1c1a2888f68ab0d25a7a2a265d008c44d9d0647abda714c64d8",
+      "archive": ".archive/20261204-cumulative-localization-and-intrinsic-mechanical-work/objects/47559a6b9a84c1c1a2888f68ab0d25a7a2a265d008c44d9d0647abda714c64d8"
+    },
+    {
+      "path": "validation/reference_model/verify_intrinsic_fracture_mechanical_work.py",
+      "sha256": "ce56b6b0c8ffe88df2a40674770aff1250a40a2067d9cc7899da460801899c81",
+      "archive": ".archive/20261204-cumulative-localization-and-intrinsic-mechanical-work/objects/ce56b6b0c8ffe88df2a40674770aff1250a40a2067d9cc7899da460801899c81"
+    },
+    {
+      "path": "validation/evidence/reference-model/one-solid-capillary-current-section-cumulative-r1.json",
+      "sha256": "5a2c33420989508a692c2c2e6fbf29f50c904b7e7c87c396e3f70237d756c1ce",
+      "archive": ".archive/20261204-cumulative-localization-and-intrinsic-mechanical-work/objects/5a2c33420989508a692c2c2e6fbf29f50c904b7e7c87c396e3f70237d756c1ce"
+    },
+    {
+      "path": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/measure_intrinsic_fracture_section.py",
+      "sha256": "47559a6b9a84c1c1a2888f68ab0d25a7a2a265d008c44d9d0647abda714c64d8",
+      "archive": ".archive/20261204-cumulative-localization-and-intrinsic-mechanical-work/objects/47559a6b9a84c1c1a2888f68ab0d25a7a2a265d008c44d9d0647abda714c64d8"
+    },
+    {
+      "path": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/model.py",
+      "sha256": "800a8ab8b723017ef1f7bc79df5a0ec383c7756217aa466d593c714122ff2bc5",
+      "archive": ".archive/20261204-cumulative-localization-and-intrinsic-mechanical-work/objects/800a8ab8b723017ef1f7bc79df5a0ec383c7756217aa466d593c714122ff2bc5"
+    },
+    {
+      "path": "validation/evidence/reference-model/one-solid-intrinsic-fracture-capillary-six-step-r1.json",
+      "sha256": "6a108bd84c87546bfcfd6675954b0c3d1ea657642f35e5e5e91c22bb6bd7a803",
+      "archive": ".archive/20261204-cumulative-localization-and-intrinsic-mechanical-work/objects/6a108bd84c87546bfcfd6675954b0c3d1ea657642f35e5e5e91c22bb6bd7a803"
+    },
+    {
+      "path": "build/reference-model/one-solid-intrinsic-fracture-capillary-six-step-r1.e",
+      "sha256": "ed52b609b6c81f388228bb277acbebc3625636437cdd2f3e4f133a655f36d6ba",
+      "archive": ".archive/20261204-cumulative-localization-and-intrinsic-mechanical-work/objects/ed52b609b6c81f388228bb277acbebc3625636437cdd2f3e4f133a655f36d6ba"
+    },
+    {
+      "path": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/section_profiles.py",
+      "sha256": "402b846b4f9e448af153962cff31aa22fc52b054a01bed3e694ead430e1229ea",
+      "archive": ".archive/20261204-cumulative-localization-and-intrinsic-mechanical-work/objects/402b846b4f9e448af153962cff31aa22fc52b054a01bed3e694ead430e1229ea"
+    },
+    {
+      "path": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/opening_geometry.py",
+      "sha256": "4ad0d1f531b734f1603145da014ba225d06ad646b5a25e8ffdb515f8a06e70b7",
+      "archive": ".archive/20261204-cumulative-localization-and-intrinsic-mechanical-work/objects/4ad0d1f531b734f1603145da014ba225d06ad646b5a25e8ffdb515f8a06e70b7"
+    },
+    {
+      "path": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/circular_mesh.py",
+      "sha256": "b93ee25666c89977c9bf878dc921084b26c6c168be343f2b7f016c90ccda209f",
+      "archive": ".archive/20261204-cumulative-localization-and-intrinsic-mechanical-work/objects/b93ee25666c89977c9bf878dc921084b26c6c168be343f2b7f016c90ccda209f"
+    },
+    {
+      "path": "validation/evidence/reference-model/one-solid-capillary-current-section-cumulative-r2.json",
+      "sha256": "b0fdc573123d3cfb80257ebd58ddea73e24b859c355a6259de61c054eae90bd9",
+      "archive": ".archive/20261204-cumulative-localization-and-intrinsic-mechanical-work/objects/b0fdc573123d3cfb80257ebd58ddea73e24b859c355a6259de61c054eae90bd9"
+    },
+    {
+      "path": "validation/evidence/reference-model/one-solid-intrinsic-fracture-water-mechanical-work-r2.json",
+      "sha256": "9224a98d355bf8fef324a3b175e9abf2cd0e2d5cff10ea623082ae4237c8a91c",
+      "archive": ".archive/20261204-cumulative-localization-and-intrinsic-mechanical-work/objects/9224a98d355bf8fef324a3b175e9abf2cd0e2d5cff10ea623082ae4237c8a91c"
+    },
+    {
+      "path": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/verify_intrinsic_fracture_mechanical_work.py",
+      "sha256": "ce56b6b0c8ffe88df2a40674770aff1250a40a2067d9cc7899da460801899c81",
+      "archive": ".archive/20261204-cumulative-localization-and-intrinsic-mechanical-work/objects/ce56b6b0c8ffe88df2a40674770aff1250a40a2067d9cc7899da460801899c81"
+    },
+    {
+      "path": "validation/evidence/reference-model/one-solid-intrinsic-fracture-water-six-step-r1.json",
+      "sha256": "588937b6f9b4f9e7b6a58d2504b27b399003114dd88d4aa6ac62ab76a06018ef",
+      "archive": ".archive/20261204-cumulative-localization-and-intrinsic-mechanical-work/objects/588937b6f9b4f9e7b6a58d2504b27b399003114dd88d4aa6ac62ab76a06018ef"
+    },
+    {
+      "path": "build/reference-model/one-solid-intrinsic-fracture-water-six-step-r1.e",
+      "sha256": "2d8877be35e685cbdcc562d7b94644213f0b2e4c775fafe680ec756502307074",
+      "archive": ".archive/20261204-cumulative-localization-and-intrinsic-mechanical-work/objects/2d8877be35e685cbdcc562d7b94644213f0b2e4c775fafe680ec756502307074"
+    },
+    {
+      "path": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/verify_weighted_fracture_transport.py",
+      "sha256": "5820c5f446880c7557c2cfff5b52dd7aa92602c2484543cb23c6711d73041dc9",
+      "archive": ".archive/20261204-cumulative-localization-and-intrinsic-mechanical-work/objects/5820c5f446880c7557c2cfff5b52dd7aa92602c2484543cb23c6711d73041dc9"
+    },
+    {
+      "path": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/pressure_potential_direction.py",
+      "sha256": "11e719fbb6a1a5b3d0ee83713572d4ccc026ec8cfac6770d7008ffd6327e355f",
+      "archive": ".archive/20261204-cumulative-localization-and-intrinsic-mechanical-work/objects/11e719fbb6a1a5b3d0ee83713572d4ccc026ec8cfac6770d7008ffd6327e355f"
+    },
+    {
+      "path": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/batched_pressure_potential.py",
+      "sha256": "2baa47fcebd1e163fb37d81a18c929f89560c941bcdca8813921f5b8729d6cde",
+      "archive": ".archive/20261204-cumulative-localization-and-intrinsic-mechanical-work/objects/2baa47fcebd1e163fb37d81a18c929f89560c941bcdca8813921f5b8729d6cde"
+    },
+    {
+      "path": "validation/evidence/reference-model/one-solid-intrinsic-fracture-capillary-mechanical-work-r1.json",
+      "sha256": "d13869d244fc528c2ab33c1012af012462a7b11fae1bbc8905c133b879872a15",
+      "archive": ".archive/20261204-cumulative-localization-and-intrinsic-mechanical-work/objects/d13869d244fc528c2ab33c1012af012462a7b11fae1bbc8905c133b879872a15"
+    },
+    {
+      "path": "validation/evidence/reference-model/one-solid-cumulative-localization-tolerance-r1.json",
+      "sha256": "5f098eb5ab1ec55c4b1e86f2241e4d65f2b88f000d466f30abb143ead94a48d8",
+      "archive": ".archive/20261204-cumulative-localization-and-intrinsic-mechanical-work/objects/5f098eb5ab1ec55c4b1e86f2241e4d65f2b88f000d466f30abb143ead94a48d8"
+    },
+    {
+      "path": "validation/evidence/reference-model/cumulative-localization-controls-r1.json",
+      "sha256": "830ff2eee819ac63085aacefffec52509d45a2a09fdf72cf576e4974820abbc2",
+      "archive": ".archive/20261204-cumulative-localization-and-intrinsic-mechanical-work/objects/830ff2eee819ac63085aacefffec52509d45a2a09fdf72cf576e4974820abbc2"
+    },
+    {
+      "path": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/verify_cumulative_localization.py",
+      "sha256": "095d7e05bc35a6183d6cbf41d52d66f818b1ecbf612e0bb9b4286350965d054a",
+      "archive": ".archive/20261204-cumulative-localization-and-intrinsic-mechanical-work/objects/095d7e05bc35a6183d6cbf41d52d66f818b1ecbf612e0bb9b4286350965d054a"
+    },
+    {
+      "path": "validation/evidence/reference-model/one-solid-intrinsic-fracture-water-mechanical-work-r1.json",
+      "sha256": "78cc7c500884d63c72ec4a6d0175415fc55e3b40f4a6f9bbc3fc196f0979518b",
+      "archive": ".archive/20261204-cumulative-localization-and-intrinsic-mechanical-work/objects/78cc7c500884d63c72ec4a6d0175415fc55e3b40f4a6f9bbc3fc196f0979518b"
+    },
+    {
+      "path": ".archive/20261204-intrinsic-work-before-volume-quadrature-control/verify_intrinsic_fracture_mechanical_work.py",
+      "sha256": "ed2f3b33a62b12cbdb3ba16a1db11fb5f48b886d0e3211af36cce12ad484b899",
+      "archive": ".archive/20261204-cumulative-localization-and-intrinsic-mechanical-work/objects/ed2f3b33a62b12cbdb3ba16a1db11fb5f48b886d0e3211af36cce12ad484b899"
+    },
+    {
+      "path": "provenance/one-solid-intrinsic-fracture-port-and-profiles-20261204-r1.json",
+      "sha256": "9c5b6414882172d766a86ceae6354808cd9c1c324432048a3df5672a518f1f93",
+      "archive": ".archive/20261204-cumulative-localization-and-intrinsic-mechanical-work/objects/9c5b6414882172d766a86ceae6354808cd9c1c324432048a3df5672a518f1f93"
+    }
+  ],
+  "resolutions": [
+    {
+      "receipt": "validation/evidence/reference-model/one-solid-capillary-current-section-cumulative-r1.json",
+      "logical_path": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/measure_intrinsic_fracture_section.py",
+      "sha256": "47559a6b9a84c1c1a2888f68ab0d25a7a2a265d008c44d9d0647abda714c64d8",
+      "resolved_source": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/measure_intrinsic_fracture_section.py"
+    },
+    {
+      "receipt": "validation/evidence/reference-model/one-solid-capillary-current-section-cumulative-r1.json",
+      "logical_path": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/model.py",
+      "sha256": "800a8ab8b723017ef1f7bc79df5a0ec383c7756217aa466d593c714122ff2bc5",
+      "resolved_source": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/model.py"
+    },
+    {
+      "receipt": "validation/evidence/reference-model/one-solid-capillary-current-section-cumulative-r1.json",
+      "logical_path": "validation/evidence/reference-model/one-solid-intrinsic-fracture-capillary-six-step-r1.json",
+      "sha256": "6a108bd84c87546bfcfd6675954b0c3d1ea657642f35e5e5e91c22bb6bd7a803",
+      "resolved_source": "validation/evidence/reference-model/one-solid-intrinsic-fracture-capillary-six-step-r1.json"
+    },
+    {
+      "receipt": "validation/evidence/reference-model/one-solid-capillary-current-section-cumulative-r1.json",
+      "logical_path": "build/reference-model/one-solid-intrinsic-fracture-capillary-six-step-r1.e",
+      "sha256": "ed52b609b6c81f388228bb277acbebc3625636437cdd2f3e4f133a655f36d6ba",
+      "resolved_source": "build/reference-model/one-solid-intrinsic-fracture-capillary-six-step-r1.e"
+    },
+    {
+      "receipt": "validation/evidence/reference-model/one-solid-capillary-current-section-cumulative-r1.json",
+      "logical_path": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/section_profiles.py",
+      "sha256": "402b846b4f9e448af153962cff31aa22fc52b054a01bed3e694ead430e1229ea",
+      "resolved_source": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/section_profiles.py"
+    },
+    {
+      "receipt": "validation/evidence/reference-model/one-solid-capillary-current-section-cumulative-r1.json",
+      "logical_path": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/opening_geometry.py",
+      "sha256": "4ad0d1f531b734f1603145da014ba225d06ad646b5a25e8ffdb515f8a06e70b7",
+      "resolved_source": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/opening_geometry.py"
+    },
+    {
+      "receipt": "validation/evidence/reference-model/one-solid-capillary-current-section-cumulative-r1.json",
+      "logical_path": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/circular_mesh.py",
+      "sha256": "b93ee25666c89977c9bf878dc921084b26c6c168be343f2b7f016c90ccda209f",
+      "resolved_source": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/circular_mesh.py"
+    },
+    {
+      "receipt": "validation/evidence/reference-model/one-solid-capillary-current-section-cumulative-r2.json",
+      "logical_path": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/measure_intrinsic_fracture_section.py",
+      "sha256": "47559a6b9a84c1c1a2888f68ab0d25a7a2a265d008c44d9d0647abda714c64d8",
+      "resolved_source": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/measure_intrinsic_fracture_section.py"
+    },
+    {
+      "receipt": "validation/evidence/reference-model/one-solid-capillary-current-section-cumulative-r2.json",
+      "logical_path": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/model.py",
+      "sha256": "800a8ab8b723017ef1f7bc79df5a0ec383c7756217aa466d593c714122ff2bc5",
+      "resolved_source": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/model.py"
+    },
+    {
+      "receipt": "validation/evidence/reference-model/one-solid-capillary-current-section-cumulative-r2.json",
+      "logical_path": "validation/evidence/reference-model/one-solid-intrinsic-fracture-capillary-six-step-r1.json",
+      "sha256": "6a108bd84c87546bfcfd6675954b0c3d1ea657642f35e5e5e91c22bb6bd7a803",
+      "resolved_source": "validation/evidence/reference-model/one-solid-intrinsic-fracture-capillary-six-step-r1.json"
+    },
+    {
+      "receipt": "validation/evidence/reference-model/one-solid-capillary-current-section-cumulative-r2.json",
+      "logical_path": "build/reference-model/one-solid-intrinsic-fracture-capillary-six-step-r1.e",
+      "sha256": "ed52b609b6c81f388228bb277acbebc3625636437cdd2f3e4f133a655f36d6ba",
+      "resolved_source": "build/reference-model/one-solid-intrinsic-fracture-capillary-six-step-r1.e"
+    },
+    {
+      "receipt": "validation/evidence/reference-model/one-solid-capillary-current-section-cumulative-r2.json",
+      "logical_path": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/section_profiles.py",
+      "sha256": "402b846b4f9e448af153962cff31aa22fc52b054a01bed3e694ead430e1229ea",
+      "resolved_source": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/section_profiles.py"
+    },
+    {
+      "receipt": "validation/evidence/reference-model/one-solid-capillary-current-section-cumulative-r2.json",
+      "logical_path": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/opening_geometry.py",
+      "sha256": "4ad0d1f531b734f1603145da014ba225d06ad646b5a25e8ffdb515f8a06e70b7",
+      "resolved_source": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/opening_geometry.py"
+    },
+    {
+      "receipt": "validation/evidence/reference-model/one-solid-capillary-current-section-cumulative-r2.json",
+      "logical_path": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/circular_mesh.py",
+      "sha256": "b93ee25666c89977c9bf878dc921084b26c6c168be343f2b7f016c90ccda209f",
+      "resolved_source": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/circular_mesh.py"
+    },
+    {
+      "receipt": "validation/evidence/reference-model/one-solid-intrinsic-fracture-water-mechanical-work-r2.json",
+      "logical_path": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/verify_intrinsic_fracture_mechanical_work.py",
+      "sha256": "ce56b6b0c8ffe88df2a40674770aff1250a40a2067d9cc7899da460801899c81",
+      "resolved_source": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/verify_intrinsic_fracture_mechanical_work.py"
+    },
+    {
+      "receipt": "validation/evidence/reference-model/one-solid-intrinsic-fracture-water-mechanical-work-r2.json",
+      "logical_path": "validation/evidence/reference-model/one-solid-intrinsic-fracture-water-six-step-r1.json",
+      "sha256": "588937b6f9b4f9e7b6a58d2504b27b399003114dd88d4aa6ac62ab76a06018ef",
+      "resolved_source": "validation/evidence/reference-model/one-solid-intrinsic-fracture-water-six-step-r1.json"
+    },
+    {
+      "receipt": "validation/evidence/reference-model/one-solid-intrinsic-fracture-water-mechanical-work-r2.json",
+      "logical_path": "build/reference-model/one-solid-intrinsic-fracture-water-six-step-r1.e",
+      "sha256": "2d8877be35e685cbdcc562d7b94644213f0b2e4c775fafe680ec756502307074",
+      "resolved_source": "build/reference-model/one-solid-intrinsic-fracture-water-six-step-r1.e"
+    },
+    {
+      "receipt": "validation/evidence/reference-model/one-solid-intrinsic-fracture-water-mechanical-work-r2.json",
+      "logical_path": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/model.py",
+      "sha256": "800a8ab8b723017ef1f7bc79df5a0ec383c7756217aa466d593c714122ff2bc5",
+      "resolved_source": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/model.py"
+    },
+    {
+      "receipt": "validation/evidence/reference-model/one-solid-intrinsic-fracture-water-mechanical-work-r2.json",
+      "logical_path": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/verify_weighted_fracture_transport.py",
+      "sha256": "5820c5f446880c7557c2cfff5b52dd7aa92602c2484543cb23c6711d73041dc9",
+      "resolved_source": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/verify_weighted_fracture_transport.py"
+    },
+    {
+      "receipt": "validation/evidence/reference-model/one-solid-intrinsic-fracture-water-mechanical-work-r2.json",
+      "logical_path": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/pressure_potential_direction.py",
+      "sha256": "11e719fbb6a1a5b3d0ee83713572d4ccc026ec8cfac6770d7008ffd6327e355f",
+      "resolved_source": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/pressure_potential_direction.py"
+    },
+    {
+      "receipt": "validation/evidence/reference-model/one-solid-intrinsic-fracture-water-mechanical-work-r2.json",
+      "logical_path": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/batched_pressure_potential.py",
+      "sha256": "2baa47fcebd1e163fb37d81a18c929f89560c941bcdca8813921f5b8729d6cde",
+      "resolved_source": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/batched_pressure_potential.py"
+    },
+    {
+      "receipt": "validation/evidence/reference-model/one-solid-intrinsic-fracture-capillary-mechanical-work-r1.json",
+      "logical_path": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/verify_intrinsic_fracture_mechanical_work.py",
+      "sha256": "ce56b6b0c8ffe88df2a40674770aff1250a40a2067d9cc7899da460801899c81",
+      "resolved_source": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/verify_intrinsic_fracture_mechanical_work.py"
+    },
+    {
+      "receipt": "validation/evidence/reference-model/one-solid-intrinsic-fracture-capillary-mechanical-work-r1.json",
+      "logical_path": "validation/evidence/reference-model/one-solid-intrinsic-fracture-capillary-six-step-r1.json",
+      "sha256": "6a108bd84c87546bfcfd6675954b0c3d1ea657642f35e5e5e91c22bb6bd7a803",
+      "resolved_source": "validation/evidence/reference-model/one-solid-intrinsic-fracture-capillary-six-step-r1.json"
+    },
+    {
+      "receipt": "validation/evidence/reference-model/one-solid-intrinsic-fracture-capillary-mechanical-work-r1.json",
+      "logical_path": "build/reference-model/one-solid-intrinsic-fracture-capillary-six-step-r1.e",
+      "sha256": "ed52b609b6c81f388228bb277acbebc3625636437cdd2f3e4f133a655f36d6ba",
+      "resolved_source": "build/reference-model/one-solid-intrinsic-fracture-capillary-six-step-r1.e"
+    },
+    {
+      "receipt": "validation/evidence/reference-model/one-solid-intrinsic-fracture-capillary-mechanical-work-r1.json",
+      "logical_path": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/model.py",
+      "sha256": "800a8ab8b723017ef1f7bc79df5a0ec383c7756217aa466d593c714122ff2bc5",
+      "resolved_source": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/model.py"
+    },
+    {
+      "receipt": "validation/evidence/reference-model/one-solid-intrinsic-fracture-capillary-mechanical-work-r1.json",
+      "logical_path": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/verify_weighted_fracture_transport.py",
+      "sha256": "5820c5f446880c7557c2cfff5b52dd7aa92602c2484543cb23c6711d73041dc9",
+      "resolved_source": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/verify_weighted_fracture_transport.py"
+    },
+    {
+      "receipt": "validation/evidence/reference-model/one-solid-intrinsic-fracture-capillary-mechanical-work-r1.json",
+      "logical_path": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/pressure_potential_direction.py",
+      "sha256": "11e719fbb6a1a5b3d0ee83713572d4ccc026ec8cfac6770d7008ffd6327e355f",
+      "resolved_source": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/pressure_potential_direction.py"
+    },
+    {
+      "receipt": "validation/evidence/reference-model/one-solid-intrinsic-fracture-capillary-mechanical-work-r1.json",
+      "logical_path": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/batched_pressure_potential.py",
+      "sha256": "2baa47fcebd1e163fb37d81a18c929f89560c941bcdca8813921f5b8729d6cde",
+      "resolved_source": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/batched_pressure_potential.py"
+    },
+    {
+      "receipt": "validation/evidence/reference-model/one-solid-cumulative-localization-tolerance-r1.json",
+      "logical_path": "validation/evidence/reference-model/one-solid-capillary-current-section-cumulative-r1.json",
+      "sha256": "5a2c33420989508a692c2c2e6fbf29f50c904b7e7c87c396e3f70237d756c1ce",
+      "resolved_source": "validation/evidence/reference-model/one-solid-capillary-current-section-cumulative-r1.json"
+    },
+    {
+      "receipt": "validation/evidence/reference-model/one-solid-cumulative-localization-tolerance-r1.json",
+      "logical_path": "validation/evidence/reference-model/one-solid-capillary-current-section-cumulative-r2.json",
+      "sha256": "b0fdc573123d3cfb80257ebd58ddea73e24b859c355a6259de61c054eae90bd9",
+      "resolved_source": "validation/evidence/reference-model/one-solid-capillary-current-section-cumulative-r2.json"
+    },
+    {
+      "receipt": "validation/evidence/reference-model/cumulative-localization-controls-r1.json",
+      "logical_path": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/verify_cumulative_localization.py",
+      "sha256": "095d7e05bc35a6183d6cbf41d52d66f818b1ecbf612e0bb9b4286350965d054a",
+      "resolved_source": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/verify_cumulative_localization.py"
+    },
+    {
+      "receipt": "validation/evidence/reference-model/cumulative-localization-controls-r1.json",
+      "logical_path": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/section_profiles.py",
+      "sha256": "402b846b4f9e448af153962cff31aa22fc52b054a01bed3e694ead430e1229ea",
+      "resolved_source": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/section_profiles.py"
+    },
+    {
+      "receipt": "validation/evidence/reference-model/cumulative-localization-controls-r1.json",
+      "logical_path": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/opening_geometry.py",
+      "sha256": "4ad0d1f531b734f1603145da014ba225d06ad646b5a25e8ffdb515f8a06e70b7",
+      "resolved_source": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/opening_geometry.py"
+    },
+    {
+      "receipt": "validation/evidence/reference-model/one-solid-intrinsic-fracture-water-mechanical-work-r1.json",
+      "logical_path": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/verify_intrinsic_fracture_mechanical_work.py",
+      "sha256": "ed2f3b33a62b12cbdb3ba16a1db11fb5f48b886d0e3211af36cce12ad484b899",
+      "resolved_source": ".archive/20261204-intrinsic-work-before-volume-quadrature-control/verify_intrinsic_fracture_mechanical_work.py"
+    },
+    {
+      "receipt": "validation/evidence/reference-model/one-solid-intrinsic-fracture-water-mechanical-work-r1.json",
+      "logical_path": "validation/evidence/reference-model/one-solid-intrinsic-fracture-water-six-step-r1.json",
+      "sha256": "588937b6f9b4f9e7b6a58d2504b27b399003114dd88d4aa6ac62ab76a06018ef",
+      "resolved_source": "validation/evidence/reference-model/one-solid-intrinsic-fracture-water-six-step-r1.json"
+    },
+    {
+      "receipt": "validation/evidence/reference-model/one-solid-intrinsic-fracture-water-mechanical-work-r1.json",
+      "logical_path": "build/reference-model/one-solid-intrinsic-fracture-water-six-step-r1.e",
+      "sha256": "2d8877be35e685cbdcc562d7b94644213f0b2e4c775fafe680ec756502307074",
+      "resolved_source": "build/reference-model/one-solid-intrinsic-fracture-water-six-step-r1.e"
+    },
+    {
+      "receipt": "validation/evidence/reference-model/one-solid-intrinsic-fracture-water-mechanical-work-r1.json",
+      "logical_path": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/model.py",
+      "sha256": "800a8ab8b723017ef1f7bc79df5a0ec383c7756217aa466d593c714122ff2bc5",
+      "resolved_source": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/model.py"
+    },
+    {
+      "receipt": "validation/evidence/reference-model/one-solid-intrinsic-fracture-water-mechanical-work-r1.json",
+      "logical_path": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/verify_weighted_fracture_transport.py",
+      "sha256": "5820c5f446880c7557c2cfff5b52dd7aa92602c2484543cb23c6711d73041dc9",
+      "resolved_source": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/verify_weighted_fracture_transport.py"
+    },
+    {
+      "receipt": "validation/evidence/reference-model/one-solid-intrinsic-fracture-water-mechanical-work-r1.json",
+      "logical_path": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/pressure_potential_direction.py",
+      "sha256": "11e719fbb6a1a5b3d0ee83713572d4ccc026ec8cfac6770d7008ffd6327e355f",
+      "resolved_source": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/pressure_potential_direction.py"
+    },
+    {
+      "receipt": "validation/evidence/reference-model/one-solid-intrinsic-fracture-water-mechanical-work-r1.json",
+      "logical_path": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/batched_pressure_potential.py",
+      "sha256": "2baa47fcebd1e163fb37d81a18c929f89560c941bcdca8813921f5b8729d6cde",
+      "resolved_source": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/batched_pressure_potential.py"
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "invariant_config": "moving-water-normal14-traction-free-preparation-r3-input-r1",
+  "invariant_source": "moving-water-normal14-traction-free-preparation-r3-prepare",
+  "invariant_source_qualification": "moving-water-normal14-traction-free-preparation-r3-equilibrium-r1",
+  "invariant_steps": 1,
+  "coarse_config": "moving-water-normal106-traction-free-preparation-r1-input-r1",
+  "coarse_source": "moving-water-normal14-traction-free-preparation-r3-prepare",
+  "coarse_steps": 5,
+  "cpus": [
+    4
+  ],
+  "numerical_pseudo_dt": 0.001,
+  "numerical_rate_coefficient": 1.0,
+  "physical_rate_coefficient_changed": false,
+  "physical_time_advanced": false,
+  "full_original_static_polish_required": true,
+  "physical_opening_gate9_qualified": false,
+  "scope": "Fresh invariant and five-step coarse controls with a common merit/residual normalization derived from the unchanged physical component limits.",
+  "invariant_case": "static-energy-merit-scaled-invariant-r1",
+  "coarse_case": "static-energy-merit-scaled-coarse-r1",
+  "invariant_wall_seconds": 180,
+  "coarse_wall_seconds": 5400,
+  "polish_wall_seconds": 900,
+  "build_receipt": "validation/evidence/reference-model/static-energy-merit-source-r3-build-r1.json",
+  "dependency_handle": {
+    "pid": 3983562,
+    "birth_ticks": 43649375,
+    "script": ".agent-runtime/queue-static-energy-merit-build-r3.py",
+    "script_sha256": "c8bd2af8980ff8943ed4155029f6c2ccf1e9971d63ecdf201abb950a9a13ee72",
+    "command": [
+      "/home/jfoster/miniconda3/envs/moose/bin/python",
+      ".agent-runtime/queue-static-energy-merit-build-r3.py"
+    ],
+    "started_unix": 1796984209.0585759
+  },
+  "independent_directional_gradient_control_still_required": true,
+  "fine_attempt_queued": false,
+  "fine_attempt_authorized": false,
+  "created_unix": 1796987052.4453588,
+  "bindings": {
+    ".agent-runtime/queue-static-energy-merit-controls-r3-scaled-r1.py": "861ce6ecdc66635f01501226ae0e397ce88615c919a0f208658e9673a606b08e",
+    "validation/reference_model/prepare_static_energy_merit_initializer_r5.py": "fb8a4280737c43f181c13ffd85d55bebbc350130392bb3dde6399e7ce70b817d",
+    "validation/reference_model/verify_static_initialization_merit_r2.py": "63e07614ffa35a459421013e23c7c7f76bbeef35b999ebe488a7cc4b291a4ee5",
+    "validation/reference_model/audit_static_proximal_initializer_r1.py": "82cf9077109051bf8ac0d9b280e4bc91ec895afa5fb42c487a53b943f5abed2b",
+    "validation/evidence/reference-model/static-energy-uniform-scale-floor-r1-plan.json": "d5192ce0ece24c7c21ffcffcad76563fe9f399f945d8da506116ad5c4816cea6",
+    "validation/evidence/reference-model/static-energy-merit-coarse-r3-long-r1.json": "57ef826d0dc6d915e7de9e9c980bd3ab36f402f974b516d0b7b06fc5f37fde95",
+    "validation/evidence/reference-model/static-energy-merit-source-r3-build-r1.json": "19a0d8f0f684eedd3191322dce304c6dc7729019da5c85b82ef295d1b7650bd3"
+  },
+  "previous_control_failure": "R2 stopped before an accepted update because the fixed-vector bounds getter does not support callback-provided bounds. R3 retains and calls the supplied VI projection. No acceptance gate changes.",
+  "solver_norm_interpretation_changes": true,
+  "independent_physical_gates_unchanged": true,
+  "absolute_relative_solver_tolerances_unchanged": true,
+  "compiled_adapter_unchanged": true,
+  "uniform_scale": 0.0009999999999999998,
+  "uniform_unscaled_L2_goal": 1e-11,
+  "normalization_margin_below_physical_component_limits": 10
+}

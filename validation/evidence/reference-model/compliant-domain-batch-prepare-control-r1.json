@@ -1,0 +1,72 @@
+{
+  "case": "compliant-water-n24-two-step-physical-r1-prepare",
+  "passed": true,
+  "history": [
+    {
+      "time": 0.0,
+      "minimum_J": 1.0,
+      "minimum_pore_by_entity": {
+        "volume": 0.19999999999999996,
+        "facet": 0.19999999999999996,
+        "corner": 0.19999999999999996
+      },
+      "minimum_density_ratio": 1.0,
+      "raw_saturation_bounds": [
+        0.0,
+        0.0
+      ],
+      "raw_damage_bounds": [
+        2.1942684993054743e-16,
+        1.0
+      ],
+      "passed": true
+    },
+    {
+      "time": 1.0,
+      "minimum_J": 0.9999987822623169,
+      "minimum_pore_by_entity": {
+        "volume": 0.19999923325935942,
+        "facet": 0.19999917575139103,
+        "corner": 0.19999914758264858
+      },
+      "minimum_density_ratio": 1.0,
+      "raw_saturation_bounds": [
+        0.0,
+        0.0
+      ],
+      "raw_damage_bounds": [
+        0.0,
+        1.0
+      ],
+      "passed": true
+    }
+  ],
+  "every_saved_state": true,
+  "phase_field_storage": {
+    "pw": "nodal_CG1",
+    "sg": "nodal_CG1"
+  },
+  "polynomial_positivity_certificate": false,
+  "points_per_element": 36,
+  "samples_per_entity": {
+    "volume": 18432,
+    "facet": 18432,
+    "corner": 4608
+  },
+  "scope": "Batch every saved-state domain sample using the qualified mineral root.\n\nPreserve the scalar audit's quadrature, actual Q2/Q1 map, EG enrichments and\n32-epsilon bounds. Cache only reference geometry and omit unused energy.\nPositive samples remain distinct from a polynomial positivity certificate.\n",
+  "elapsed_seconds": 0.352331669000705,
+  "beta_s": 0.04,
+  "grain_compliance_choice": "physical",
+  "bound_tolerance": 7.105427357601002e-15,
+  "scalar_history_equivalence_qualified": false,
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/diagnose_compliant_admissibility_batched.py": "2702c0fe2530c976cf35cb30fdc01c36d4743261a0761a1a0dbb5fff69a26d47",
+    "validation/evidence/reference-model/compliant-water-n24-two-step-physical-r1-prepare.json": "64b239ec1c9afdfc94e9e52f865d4919b58aed334988c892716433d320696afc",
+    "validation/evidence/reference-model/finite-grain-compliance-field-reference-r1.json": "457c9acaa25a0a101643aa9d7b0ba248b092d1b4261945ee0cb1d6f7d73701f6",
+    "validation/evidence/reference-model/finite-grain-compliance-mass-reader-r1.json": "a46e0ec8e5197b01105298a7e48ffe3b447704b5d5e58ac19c7b87115e3f35bb",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/damaged_grain_field_reference.py": "aa25527946fc578eea6ad57527803521a32dfd19c3229f3e9dc69aebd104e95f",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/model.py": "800a8ab8b723017ef1f7bc79df5a0ec383c7756217aa466d593c714122ff2bc5",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/circular_mesh.py": "b93ee25666c89977c9bf878dc921084b26c6c168be343f2b7f016c90ccda209f",
+    "build/reference-model/compliant-water-n24-two-step-physical-r1-prepare.e": "ba1c29dfa9ee3582a3e903b29e3e7aae69dfbd56c7823bc9c8763c842e5cf537"
+  }
+}

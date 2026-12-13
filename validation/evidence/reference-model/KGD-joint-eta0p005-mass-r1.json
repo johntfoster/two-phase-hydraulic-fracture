@@ -1,0 +1,208 @@
+{
+  "passed": true,
+  "gates": {
+    "constitutive_average": true,
+    "global_mass": true,
+    "all_cell_mass_rows": true,
+    "all_continuous_mass_rows": true,
+    "prepared_fields": true,
+    "sampled_pore_admissibility": true
+  },
+  "case": "KGD-joint-eta0p005-pressure-rows-short-r1",
+  "accepted_steps": 2,
+  "final_time": 160.0,
+  "maximum_constitutive_average_defect": 2.221252848132573e-16,
+  "opening_scale": 0.005,
+  "comparison_final_time": 2e-05,
+  "comparison_normalized_defects": {
+    "constitutive_average": 4.4425056962651456e-14,
+    "global_mass": 7.950034190736129e-15,
+    "cell_mass_rate": 1.5607075328093003e-10,
+    "continuous_mass_rate": 1.3258630342298813e-10,
+    "initial_fields": 4.163336342344337e-17
+  },
+  "comparison_normalized_initial_field_defects": {
+    "ux": 3.2311742677852644e-24,
+    "uy": 1.0339757656912846e-23,
+    "damage_Q1_degrees_of_freedom": 4.163336342344337e-17,
+    "damage_all_bulk_Q2_locations_reconstructed_from_Q1": 4.163336342344337e-17
+  },
+  "maximum_global_mass_defect": 3.9750170953680645e-17,
+  "maximum_cell_mass_rate_defect": 9.754422080058126e-20,
+  "maximum_continuous_mass_rate_defect": 8.286643963936759e-20,
+  "maximum_initial_field_defect": 4.163336342344337e-17,
+  "initial_field_defects": {
+    "ux": 1.6155871338926322e-26,
+    "uy": 5.169878828456423e-26,
+    "damage_Q1_degrees_of_freedom": 4.163336342344337e-17,
+    "damage_all_bulk_Q2_locations_reconstructed_from_Q1": 4.163336342344337e-17
+  },
+  "initial_case": "KGD-joint-eta0p005-low-storage-preparation-r1-prepare",
+  "initialization": "mechanical_preparation_transfer",
+  "raw_exodus_interpolated_damage_difference": 4.163336342344337e-17,
+  "damage_comparison_scope": "Q1 degrees of freedom and their bulk interpolation; non-DOF midside output averaging on lower-dimensional boundary is recorded separately",
+  "minimum_volume_pore_fraction": 0.0007071067018545452,
+  "bulk_elements": 7872,
+  "lower_boundary_elements_excluded": true,
+  "reference_area": 20106.182233630476,
+  "expected_quarter_circle_area": 20106.192982974677,
+  "source_containing_bulk_elements": 1,
+  "cell_h_reconstruction_maximum_defect": 3.552713678800501e-15,
+  "power_components": {
+    "source_power": [
+      0.0,
+      8.001334739791744e-20,
+      1.587786853164378e-19
+    ],
+    "physical_heating": [
+      0.0,
+      1.1841734017002234e-21,
+      1.1844632998051735e-21
+    ],
+    "numerical_pressure_work": [
+      0.0,
+      8.741572499666122e-24,
+      8.741968172844961e-24
+    ],
+    "interior_energy": [
+      7.183692356243388e-11,
+      7.183692671328321e-11,
+      7.18369361575567e-11
+    ]
+  },
+  "combined_interior_exterior_weak_work_verified": false,
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/verify_circular_kgd_mass.py": "ecc0b9344a8b29943a77ee7d618a47143002b89011ad6ffdf941bdd2aec9b6ac",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/circular_kgd_fields.py": "119d62f335eec0be4f7ab3dd709559cb5eb7ee26a0bdd961b80c51c824cad520",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/batched_pressure_potential.py": "2baa47fcebd1e163fb37d81a18c929f89560c941bcdca8813921f5b8729d6cde",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/model.py": "800a8ab8b723017ef1f7bc79df5a0ec383c7756217aa466d593c714122ff2bc5",
+    "validation/evidence/reference-model/KGD-joint-eta0p005-pressure-rows-short-r1.json": "e044a33e3d5bc5fd168578fc2f1d14ae495137f7215660ba4e5ccc25263b38b3",
+    "build/reference-model/wilson-landis/KGD-joint-eta0p005-pressure-rows-short-r1.e": "518498cadbc702f3186109a7e450e625c44d4f656122cbc7a6b5f5c9f66ef8a1",
+    "build/reference-model/wilson-landis/KGD-joint-eta0p005-low-storage-preparation-r1-prepare.e": "f6782ebfecba15775d66e31ac1eca0eadf59f4b98bf932280d0c1618c4b78df8",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/audit_direct_circular_precision.py": "0c58d8741237e41a7ee08766fc072ab45997eec356473df5bfd552a1a8a3270f",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/verify_circular_kgd_work.py": "c78cd9f71d1b22b77db79743b440c99fe995bf04bfca5ac3c550216a323ae32b",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/verify_circular_control_mass_precision.py": "ae672a926e11f5623ab0afe34abd39f97ef2535d0fa5f2a3f5342013881f4d99",
+    "validation/evidence/reference-model/KGD-joint-eta0p005-common-damage-r1.json": "0068bb9fe35275a9a6ff8aba264996aff72ca39f810bf3a4a7d62f1575c4268e"
+  },
+  "scope": "Audit a completed matched loading history with qualified precise volumes.\n\nUse the existing 70-digit-qualified mineral-volume arithmetic and unchanged\nmass/work audit bytecode. Read direct run metadata rather than adapting a\nnative-control receipt. Require the independent common damage gate and exact\nsource/output bindings. No application or acceptance tolerance changes.\n",
+  "scalar_precision_qualification": {
+    "passed": true,
+    "decimal_digits": 70,
+    "longdouble_mantissa_bits": 63,
+    "absolute_root_volume_gate": 5e-18,
+    "maximum_extended_error": 5.899904227924847e-20,
+    "maximum_float64_error": 2.4784600642412473e-16,
+    "records": [
+      {
+        "displacement_gradient_scale": 1e-10,
+        "damage": 0.0,
+        "extended_absolute_error": 9.960966723594603e-21,
+        "float64_absolute_error": 1.4809324613167975e-17,
+        "extended_root_residual": 6.484436640916717e-28
+      },
+      {
+        "displacement_gradient_scale": 1e-10,
+        "damage": 0.025,
+        "extended_absolute_error": 2.636707288773845e-20,
+        "float64_absolute_error": 1.0056716669481972e-17,
+        "extended_root_residual": 1.1107161545511846e-27
+      },
+      {
+        "displacement_gradient_scale": 1e-10,
+        "damage": 0.5,
+        "extended_absolute_error": 1.7996564048044043e-20,
+        "float64_absolute_error": 1.6443227507195712e-18,
+        "extended_root_residual": 5.585135208964764e-28
+      },
+      {
+        "displacement_gradient_scale": 1e-10,
+        "damage": 0.999,
+        "extended_absolute_error": 3.523359448351034e-20,
+        "float64_absolute_error": 9.246346619880412e-17,
+        "extended_root_residual": 2.0703746902162785e-33
+      },
+      {
+        "displacement_gradient_scale": 1e-10,
+        "damage": 1.0,
+        "extended_absolute_error": 4.2326630169850117e-20,
+        "float64_absolute_error": 2.7581053128383074e-17,
+        "extended_root_residual": 0.0
+      },
+      {
+        "displacement_gradient_scale": 1e-07,
+        "damage": 0.0,
+        "extended_absolute_error": 5.22641876580079e-20,
+        "float64_absolute_error": 9.432364008746884e-17,
+        "extended_root_residual": 1.2924697071141057e-26
+      },
+      {
+        "displacement_gradient_scale": 1e-07,
+        "damage": 0.025,
+        "extended_absolute_error": 3.7082441585338433e-20,
+        "float64_absolute_error": 3.077421047306049e-17,
+        "extended_root_residual": 3.2311742677852644e-27
+      },
+      {
+        "displacement_gradient_scale": 1e-07,
+        "damage": 0.5,
+        "extended_absolute_error": 2.1889106999935288e-21,
+        "float64_absolute_error": 3.38835042168075e-17,
+        "extended_root_residual": 0.0
+      },
+      {
+        "displacement_gradient_scale": 1e-07,
+        "damage": 0.999,
+        "extended_absolute_error": 1.512248548831173e-20,
+        "float64_absolute_error": 7.184349453508485e-17,
+        "extended_root_residual": 1.232595164407831e-32
+      },
+      {
+        "displacement_gradient_scale": 1e-07,
+        "damage": 1.0,
+        "extended_absolute_error": 2.69177807251366e-20,
+        "float64_absolute_error": 1.0508610425939109e-16,
+        "extended_root_residual": 0.0
+      },
+      {
+        "displacement_gradient_scale": 0.001,
+        "damage": 0.0,
+        "extended_absolute_error": 5.1619976509412086e-20,
+        "float64_absolute_error": 2.4784600642412473e-16,
+        "extended_root_residual": 0.0
+      },
+      {
+        "displacement_gradient_scale": 0.001,
+        "damage": 0.025,
+        "extended_absolute_error": 6.274190069967237e-21,
+        "float64_absolute_error": 8.41820246370705e-17,
+        "extended_root_residual": 0.0
+      },
+      {
+        "displacement_gradient_scale": 0.001,
+        "damage": 0.5,
+        "extended_absolute_error": 3.8028568541780095e-20,
+        "float64_absolute_error": 9.094837704981121e-17,
+        "extended_root_residual": 0.0
+      },
+      {
+        "displacement_gradient_scale": 0.001,
+        "damage": 0.999,
+        "extended_absolute_error": 5.899904227924847e-20,
+        "float64_absolute_error": 7.204040091179882e-17,
+        "extended_root_residual": 0.0
+      },
+      {
+        "displacement_gradient_scale": 0.001,
+        "damage": 1.0,
+        "extended_absolute_error": 2.557921740813005e-20,
+        "float64_absolute_error": 4.95736315791578e-17,
+        "extended_root_residual": 0.0
+      }
+    ]
+  },
+  "original_mass_audit_bytecode_unchanged": true,
+  "audit_bytecode_unchanged": true,
+  "direct_completed_metadata": true,
+  "maximum_extended_mineral_root_residual": 6.310887241768095e-30,
+  "full_figure_agreement_established": false
+}

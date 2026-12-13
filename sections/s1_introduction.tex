@@ -1,0 +1,104 @@
+\section{Introduction}
+\label{sec:introduction}
+
+Fractures in porous rock rarely carry a single fluid. Gas injected for
+storage displaces brine; water injected for stimulation enters rock that
+already holds gas; produced gas flows to a well through fractures partly
+filled with water. In each case the fracture opens or closes as the fluid
+pressures change, the fluids move at different velocities, and the pressure
+difference between them depends on how much of the pore space each one
+occupies. A model of such problems must therefore follow the deformation
+of the solid, the growth of the fracture and the separate motion of each
+fluid, and it must do so in a way that conserves each fluid's mass and
+accounts for the work done by capillary pressure.
+
+Phase-field models describe a fracture by a continuous damage field that
+regularizes the crack over a length scale $\ell_0$
+\cite{bourdin2008,miehe2010}. Because the crack is a field rather than a
+surface, it can nucleate, branch and merge without remeshing, and the
+crack path follows from energy minimization. These features have made the
+phase-field approach attractive for hydraulic fracture
+\cite{bourdin2012hydraulic,miehe2015darcy,mikelic2015,wilson2016hydraulic}.
+Wilson and Landis~\cite{wilson2016hydraulic} derived a phase-field model of
+hydraulic fracture from a poro-enthalpy and a viscous rate potential within
+a thermodynamically consistent framework. In their model the damage field
+degrades the elastic energy, increases the Biot coefficient and fluid
+storage toward those of an open crack, and switches the fluid flow from
+Darcy flow in intact rock to Stokes-like flow in the crack. They verified
+the model against consolidation and against the plane-strain
+Khristianovic--Geertsma--de~Klerk (KGD) solutions in the toughness- and
+viscosity-dominated regimes \cite{detournay2004}. Their theory, however, is
+linear in strain and contains one fluid.
+
+Phase-field fracture has also been extended to two-phase and variably
+saturated flow \cite{leeMikelicWheelerWick2018TwoPhase,cajuhi2018}. These
+extensions rest on small-strain poroelasticity, and the damage field
+switches the flow properties between those of the matrix and those of the
+fracture. In this
+paper we extend the Wilson--Landis model in two
+directions at once: to finite deformation, so that the fluid volume in a
+crack follows from the deformation rather than from a linearized strain,
+and to two fluids, so that gas and water each obey their own mass balance
+and momentum balance in both the matrix and the crack.
+
+The extension combines three ingredients. The first is a multiphase
+mixture theory for a compressible solid and compressible pore fluids in
+which each fluid has its own velocity, pressure and volume fraction, the
+solid has a distinct intrinsic density, and capillary energy depends on
+saturation \cite{parent2026}. The second is a finite-deformation
+pressure coupling in which the solid's intrinsic density is an independent
+variable determined by pressure equilibrium; the Biot coefficient then
+follows from the stored energy rather than being specified
+\cite{foster2025,fosterBiotCoupling}. The third is the Wilson--Landis
+phase field, its degradation functions and its rate potential. We make the
+coupling of damage to the mineral pressure explicit in a single stored
+energy, from which the stress, fluid content, intrinsic pressure and damage
+driving force all follow by differentiation. We show that this energy
+reduces to the Wilson--Landis poro-enthalpy when strains, openings and
+pressures are small, so that the earlier model is recovered as a limit
+rather than assumed.
+
+The flow closure requires one further choice. Wilson and Landis measure
+viscous shear by the gradient of the relative volume flux. For one fluid
+filling the crack this is equivalent to measuring it by the fluid velocity.
+For two fluids it is not: the flux-gradient form gives each fluid the full
+parallel-plate conductance regardless of how much of the crack it occupies.
+We instead write the rate potential in terms of each fluid's own velocity,
+weighted by its volume fraction. Each fluid then obeys a cubic law
+weighted by its fraction, and a fluid that is absent cannot flow.
+
+Capillarity also changes from the matrix to the crack. In the two-phase
+phase-field models of Lee, Mikeli\'c, Wheeler and Wick
+\cite{leeMikelicWheelerWick2018TwoPhase,leeWheeler2021Natural}, two fluids
+share the crack while the reservoir holds one; the crack has its own
+capillary pressure and relative permeabilities, and an indicator function of
+the phase field selects them. Here both fluids occupy the matrix and the
+crack, so the two capillary laws must be joined continuously. We interpolate
+the interfacial energy, not the capillary pressure, with the same function of
+the phase field that moves the Biot coefficient. The capillary pressure then
+follows from the energy, the crack driving force gains the capillary energy
+released as the pore space becomes crack, and a capillary end effect appears
+at the crack wall. In the crack, two fluids flowing side by side obey the
+relative permeabilities of layered Poiseuille flow, which reduce to those of
+Lee et al.\ when the viscosities are equal.
+
+The numerical method uses quadratic displacement and fluid velocity,
+linear damage, and enriched Galerkin pressure and saturation, which
+conserve each phase mass element by element
+\cite{leeWheeler2018TwoPhaseEG,tirmiziFourPhaseEG2026}.
+An entropy viscosity \cite{guermond2011entropy} stabilizes saturation
+fronts. The implementation is in MOOSE \cite{moose2020}.
+
+The paper is organized as follows. Section~\ref{sec:mixture} defines the
+kinematics and mass balances of the mixture. Section~\ref{sec:energy}
+constructs the stored energy, from the fluids and the intact solid to the
+damaged solid. Section~\ref{sec:governing} derives pressure equilibrium,
+momentum balance, crack evolution and the flow closure.
+Section~\ref{sec:wl-limit} shows that the theory reduces to the
+Wilson--Landis model in the small-strain limit and introduces the hydraulic
+scaling used to approach that limit numerically. Section~\ref{sec:numerics}
+describes the discretization. Section~\ref{sec:verification} verifies the
+model, from the constitutive reduction through two-phase matrix flow and
+consolidation to the KGD solutions. Section~\ref{sec:two-phase-fracture}
+applies the model to a fracture driven by water injection into rock
+containing gas. Section~\ref{sec:conclusions} summarizes the results.

@@ -1,0 +1,32 @@
+schema: numerical_static_displacement_metric_v1
+scope: temporary_initializer_only
+physical_law_changed: false
+reference_equations: ["eq:ct-constituent-energy", "eq:active-constituent-piola", "eq:active-constituent-damage-force", "eq:ct-damage-weak"]
+prototype: validation/prototypes/static_energy_merit_r5
+objects:
+  ADStaticInitializationMerit:
+    family: AD_material_adapter
+    consumes: [fracture_reference_energy, ux, uy, d, old_ux, old_uy, old_d, numerical_dt]
+    configuration: reference_volume
+    FE: quadratic_displacement_linear_damage
+    numerical_addition: "[kappa_u |u-u_old|^2 + kappa_d (d-d_old)^2]/(2 tau)"
+    AD: retain_all_current_field_derivatives_at_fixed_previous_fields
+  CoefTimeDerivative:
+    family: existing_framework_time_kernel
+    consumes: [ux_or_uy, numerical_time_derivative, coefficient_kappa_u]
+    configuration: reference_volume
+    FE: quadratic_displacement_with_consistent_mass
+    numerical_addition: "test * kappa_u (u-u_old)/tau"
+    AD: exact_framework_diagonal_Jacobian_for_linear_numerical_term
+    source: .agent-runtime/moose/framework/src/kernels/CoefTimeDerivative.C
+  StaticEnergyLineSearch:
+    family: existing_fourth_numerical_user_object_unchanged
+    consumes: [extended_merit, uniformly_scaled_gradient, damage_bounds]
+verification:
+  prescribed_patch: unit_QUAD9_Q2_displacement_Q1_damage
+  checks: [compiled_metric_energy_exact_integrals, saved_metric_weak_rows_exact_mass_integrals, central_energy_derivatives]
+  displacement_bubble_mass: "64/225"
+  damage_corner_mass: "1/9"
+  required_followup: [invariant_equilibrium, nontrivial_coarse_steps, independent_numerical_rows_energy_domain, original_static_polish]
+  original_equilibrium_required_after_all_temporary_terms_removed: true
+  physical_flow_or_opening_verified_by_patch: false

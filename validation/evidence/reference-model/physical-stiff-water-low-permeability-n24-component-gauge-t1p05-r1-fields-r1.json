@@ -1,0 +1,31 @@
+{
+  "scope": "Compare native initial nodal and elemental fields with the source endpoint.\n\nUse the existing absolute native-transfer gate without interpolating the mesh.\nThis tests checkpoint initialization; subsequent mass and work audits are\nrequired separately. Global postprocessors and iteration counters are outside\nthis field-transfer comparison.\n",
+  "source": "physical-stiff-water-low-permeability-n24-component-gauge-r1",
+  "case": "physical-stiff-water-low-permeability-n24-component-gauge-t1p05-r1",
+  "source_final_time": 0.1,
+  "native_initial_time": 0.1,
+  "errors": {
+    "vals_elem_var1eb1": 0.0,
+    "vals_elem_var2eb1": 0.0,
+    "vals_elem_var3eb1": 0.0,
+    "vals_nod_var1": 0.0,
+    "vals_nod_var2": 0.0,
+    "vals_nod_var3": 0.0,
+    "vals_nod_var4": 0.0,
+    "vals_nod_var5": 0.0,
+    "vals_nod_var6": 0.0,
+    "vals_nod_var7": 0.0,
+    "vals_nod_var8": 0.0
+  },
+  "maximum_absolute_field_difference": 0.0,
+  "absolute_gate": 5e-11,
+  "passed": true,
+  "subsequent_history_verified": false,
+  "bindings": {
+    "validation/evidence/reference-model/physical-stiff-water-low-permeability-n24-component-gauge-r1.json": "b4d36871ad3c34bc5d7d298097667f592f1e7d2b01b563abef47781c22830d4f",
+    "validation/evidence/reference-model/physical-stiff-water-low-permeability-n24-component-gauge-t1p05-r1.json": "2b07528ea1755cfbfec851bbacb7688a1ef13469effdfbafa41f1f5212383169",
+    "build/reference-model/physical-stiff-water-low-permeability-n24-component-gauge-r1.e": "98ef9617a37eb030aea97642bee170d4dcabc9ec394cd0dd10c31e3883376732",
+    "build/reference-model/physical-stiff-water-low-permeability-n24-component-gauge-t1p05-r1.e": "542dfa11121099ab2f0dc856ff313159da80204848a113e35c2b26d308bde0a7",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/verify_native_initial_fields.py": "995d9f2a6d65ecf8118f102e0ba1e7929471090cbc65e3025122e75b53c0cad4"
+  }
+}

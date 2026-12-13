@@ -1,0 +1,165 @@
+{
+  "scope": "Matched-settings pressure and solver observations for item10 crack controls.\n\nThis reports execution and pressure differences. Separate phase/work and\nadmissibility audits must pass before accepting a coupled physical result.\n",
+  "matched_settings": true,
+  "records": [
+    {
+      "case": "enrichment-jump-gas-water-n24-two-step-zero-r1",
+      "beta_s": 0.0,
+      "grain_compliance_choice": "zero",
+      "pressure_units": "nondimensional, multiply by 1200000000.0 Pa",
+      "history": [
+        {
+          "time": 0.0,
+          "minimum_pressure": 0.0,
+          "maximum_pressure": 0.0,
+          "mean_pressure": 0.0,
+          "source_weighted_pressure": 0.0,
+          "nonlinear_iterations": 0,
+          "linear_iterations": 0
+        },
+        {
+          "time": 0.05,
+          "minimum_pressure": 0.0,
+          "maximum_pressure": 0.0,
+          "mean_pressure": 0.0,
+          "source_weighted_pressure": 0.0,
+          "nonlinear_iterations": 0,
+          "linear_iterations": 0
+        },
+        {
+          "time": 0.1,
+          "minimum_pressure": -3.315903648748184e-11,
+          "maximum_pressure": 1.0350687717123182e-06,
+          "mean_pressure": 3.485905475332576e-08,
+          "source_weighted_pressure": 7.35439193066447e-07,
+          "nonlinear_iterations": 7,
+          "linear_iterations": 7
+        }
+      ],
+      "line_search_monitor": [
+        "Line search: Using full step: fnorm 1.543386978717e-04 gnorm 2.581604257357e-07",
+        "Line search: Using full step: fnorm 2.581604257357e-07 gnorm 3.655849681502e-11",
+        "Line search: Using full step: fnorm 3.655849681502e-11 gnorm 6.233939690102e-13",
+        "Line search: gnorm after quadratic fit 5.421428149902e-13",
+        "Line search: Quadratically determined step, lambda=2.2994775749526514e-01",
+        "Line search: Using full step: fnorm 5.421428149902e-13 gnorm 2.502197608469e-13",
+        "Line search: gnorm after quadratic fit 6.695018717136e-13",
+        "Line search: Cubic step no good, shrinking lambda, current gnorm 1.020465525649e-12 lambda=2.5858998846097922e-02",
+        "Line search: Cubic step no good, shrinking lambda, current gnorm 3.575237389754e-13 lambda=2.5858998846097925e-03",
+        "Line search: Cubic step, current gnorm 2.266035142216e-13 lambda=2.5858998846097929e-04",
+        "Line search: gnorm after quadratic fit 1.850033054051e-12",
+        "Line search: Cubic step no good, shrinking lambda, current gnorm 1.132267837003e-12 lambda=1.0000000000000002e-02",
+        "Line search: Cubic step no good, shrinking lambda, current gnorm 1.443871093363e-12 lambda=1.0000000000000002e-03",
+        "Line search: Cubic step, current gnorm 1.818082193225e-14 lambda=1.0000000000000003e-04"
+      ],
+      "line_search_rejected_trials": null,
+      "explicit_cubic_trial_rejection_events": 4,
+      "quadratic_fit_events": 3,
+      "line_search_count_scope": "zero established only when every monitor line reports an accepted full step; otherwise raw monitor retained",
+      "timestep_attempt_lines": [
+        "Time Step 0, time = 0",
+        "Time Step 1, time = 0.05, dt = 0.05",
+        "Time Step 2, time = 0.1, dt = 0.05"
+      ],
+      "failure_lines": [],
+      "accepted_timestep_sizes": [
+        0.05,
+        0.05
+      ],
+      "bindings": {
+        "validation/evidence/reference-model/enrichment-jump-gas-water-n24-two-step-zero-r1.json": "b77f59d767df9932019d0ffe917bd6631a465a34eb4d32d0757af1844bbc7828",
+        ".agent-runtime/reference-model/enrichment-jump-gas-water-n24-two-step-zero-r1/flow.i": "e5809b25cffc3f4926b7ddf0c22643d6fe18167152b975d42b318d95a2c55927",
+        ".agent-runtime/reference-model/enrichment-jump-gas-water-n24-two-step-zero-r1/prepare.i": "1eec04c9656aca54866dfcf51158988f73d44c0a7a09bf2d8efb2002a09a6fa0",
+        "build/reference-model/enrichment-jump-gas-water-n24-two-step-zero-r1.e": "7f3516ff50bebcae5bf6ff2263a49b19620fd7e4599f5ebc0088cc4dd1e0ba0a",
+        ".agent-runtime/reference-model/enrichment-jump-gas-water-n24-two-step-zero-r1/enrichment-jump-gas-water-n24-two-step-zero-r1.log": "8a3c5bafd8ca21ce46edd13d763f89dbb0496517b920ab114e300da988132209"
+      }
+    },
+    {
+      "case": "enrichment-jump-gas-water-n24-two-step-physical-r1",
+      "beta_s": 0.04,
+      "grain_compliance_choice": "physical",
+      "pressure_units": "nondimensional, multiply by 1200000000.0 Pa",
+      "history": [
+        {
+          "time": 0.0,
+          "minimum_pressure": 0.0,
+          "maximum_pressure": 0.0,
+          "mean_pressure": 0.0,
+          "source_weighted_pressure": 0.0,
+          "nonlinear_iterations": 0,
+          "linear_iterations": 0
+        },
+        {
+          "time": 0.05,
+          "minimum_pressure": 0.0,
+          "maximum_pressure": 0.0,
+          "mean_pressure": 0.0,
+          "source_weighted_pressure": 0.0,
+          "nonlinear_iterations": 0,
+          "linear_iterations": 0
+        },
+        {
+          "time": 0.1,
+          "minimum_pressure": -3.3156107139820174e-11,
+          "maximum_pressure": 1.0350569937170094e-06,
+          "mean_pressure": 3.4858419557319514e-08,
+          "source_weighted_pressure": 7.354264278518511e-07,
+          "nonlinear_iterations": 4,
+          "linear_iterations": 4
+        }
+      ],
+      "line_search_monitor": [
+        "Line search: Using full step: fnorm 1.540820088178e-04 gnorm 3.707447002795e-07",
+        "Line search: Using full step: fnorm 3.707447002795e-07 gnorm 8.791358453675e-12",
+        "Line search: Using full step: fnorm 8.791358453675e-12 gnorm 3.523310239740e-12",
+        "Line search: gnorm after quadratic fit 5.684108928528e-14",
+        "Line search: Quadratically determined step, lambda=4.7623490383521772e-01"
+      ],
+      "line_search_rejected_trials": null,
+      "explicit_cubic_trial_rejection_events": 0,
+      "quadratic_fit_events": 1,
+      "line_search_count_scope": "zero established only when every monitor line reports an accepted full step; otherwise raw monitor retained",
+      "timestep_attempt_lines": [
+        "Time Step 0, time = 0",
+        "Time Step 1, time = 0.05, dt = 0.05",
+        "Time Step 2, time = 0.1, dt = 0.05"
+      ],
+      "failure_lines": [],
+      "accepted_timestep_sizes": [
+        0.05,
+        0.05
+      ],
+      "bindings": {
+        "validation/evidence/reference-model/enrichment-jump-gas-water-n24-two-step-physical-r1.json": "6416f6050239b2bbdea03e701341906818839e3a34b10f5933503934321d34d6",
+        ".agent-runtime/reference-model/enrichment-jump-gas-water-n24-two-step-physical-r1/flow.i": "f31f918591ea6a1f507f6e701c42035c67386e48f6c8afd5619ecf8858b975a4",
+        ".agent-runtime/reference-model/enrichment-jump-gas-water-n24-two-step-physical-r1/prepare.i": "5f75906361a3cef79a4bbb097a889911f8c0840437cbba21037ae04651dbaa47",
+        "build/reference-model/enrichment-jump-gas-water-n24-two-step-physical-r1.e": "f9bc438560aeda6f449740327a8ea3c2bfd9ed5f88581307476722307b26f32d",
+        ".agent-runtime/reference-model/enrichment-jump-gas-water-n24-two-step-physical-r1/enrichment-jump-gas-water-n24-two-step-physical-r1.log": "99b32f6988e0b7b6f6172e6afbb37532e3d300f4cb51f385b5701d898757bc36"
+      }
+    }
+  ],
+  "physical_minus_zero": [
+    {
+      "time": 0.0,
+      "source_pressure_change": 0.0,
+      "nonlinear_iteration_change": 0,
+      "linear_iteration_change": 0
+    },
+    {
+      "time": 0.05,
+      "source_pressure_change": 0.0,
+      "nonlinear_iteration_change": 0,
+      "linear_iteration_change": 0
+    },
+    {
+      "time": 0.1,
+      "source_pressure_change": -1.2765214595938849e-11,
+      "nonlinear_iteration_change": -3,
+      "linear_iteration_change": -3
+    }
+  ],
+  "mass_work_admissibility_or_opening_resolution_verified": false,
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/compare_compliant_solver.py": "c9101b8553b1d97156bf8006b073174afd094efcf3dc5b34231717b3e9a4ddfe"
+  }
+}

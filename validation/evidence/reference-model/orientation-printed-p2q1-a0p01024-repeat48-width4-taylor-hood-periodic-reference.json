@@ -1,0 +1,49 @@
+{
+  "scope": "Independent periodic prescribed-geometry Q2/Q1 flow reference; no production discretization or solid-law change",
+  "case": "orientation-printed-p2q1-a0p01024-repeat48-width4",
+  "pressure_space": "Continuous Q1 without constant enrichment or EG numerical flux; pressure multiplier of current divergence",
+  "boundary": "Periodic Q2 flux and Q1 pressure fluctuation, closed far walls; prescribed mean reference pressure gradient (-1,0), assembled as its exact Piola volume load. Constant pressure fluctuation fixed at one node.",
+  "parameters": {
+    "lattice_p": 2,
+    "lattice_q": 1,
+    "angle_degrees": 26.56505117707799,
+    "opening": 0.01024,
+    "spacing": 0.25,
+    "half_width": 4.0,
+    "repeat": 48,
+    "length": 26.832815729997474,
+    "fully_damaged_band": [
+      -0.2795084971874737,
+      0.2795084971874737
+    ],
+    "critical_stretch": 1.0001,
+    "damage_decay_length": 2.0,
+    "nominal_pressure_gradient": -1.0,
+    "mineral_bulk": 100000000000000.0,
+    "displacement": "Q1 step interpolated exactly into continuous Q2; full Q2 physical deformation",
+    "boundary": "Finite reservoirs p=-x, pressure-only fluid traction; closed far walls; no periodic identification",
+    "closure": "Named legacy comparison with corner aperture; sole active finite solid material",
+    "linear_solver": "MUMPS with ICNTL14=400 workspace allowance",
+    "pressure_penalty": 4.0,
+    "printed_trace": true
+  },
+  "reference_mean_flow": 6.475496735979336e-08,
+  "moose_EG_mean_flow": 6.507520645342145e-08,
+  "poiseuille": 8.947848533333335e-08,
+  "reference_relative_poiseuille_error": -0.27630684495203184,
+  "EG_relative_reference_difference": 0.004945398116699806,
+  "relative_algebraic_residual": 1.4596359577783594e-13,
+  "maximum_Q1_continuity_residual": 2.626540346341467e-14,
+  "physical_power": 1.7375582864647915e-06,
+  "reservoir_power": 1.7375581067673364e-06,
+  "relative_power_defect": 1.0341953710533949e-07,
+  "reference_has_elementwise_mass_ledger": false,
+  "periodic": true,
+  "bindings": {
+    "validation/evidence/reference-model/orientation-printed-p2q1-a0p01024-repeat48-width4.json": "e023c339d57db3041928bef9c7a1fd091f2d302a1795b1470d1c1db417d8ab2e",
+    "validation/evidence/reference-model/orientation-printed-p2q1-a0p01024-repeat48-width4-mass-work.json": "2720d0919782a6aa1842c4f64be3777f93306e44b5678fbd47d07134abeda77d",
+    "build/reference-model/wilson-landis/orientation/orientation-printed-p2q1-a0p01024-repeat48-width4.e": "9855745c0f055f190c40a871c9269e11931a55566fc09001203ddd861349c1d1"
+  },
+  "driver_sha256": "f33997fb5379e8c041354b7a6137d2af9725069d7c50a926c175d382e08ce7c8",
+  "periodic_pressure_constraint": "Continuity residuals sum the identified periodic pressure test rows, including the dependent gauge row"
+}

@@ -1,0 +1,53 @@
+{
+  "scope": "Retain finite-step damage-constraint work in the fluid-energy ledger.\n\nTrace ct-irreversibility, ct-damage-weak and ct-total-energy-integral.\nThe endpoint cone work is an algorithmic remainder, separate from heat.\nThis postprocessor requires independently accepted nodal and mechanical work.\n",
+  "case": "physical-water-scalar-last-n24-captured-native-replay-r1",
+  "passed": true,
+  "records": [
+    {
+      "time": 4.549999999999992,
+      "energy_rate": 9.026581136654054e-05,
+      "physical_dissipation": 1.3630473786556362e-07,
+      "chemical_source_power": 9.09048026670456e-05,
+      "EG_test_source_power": 9.090480266710225e-05,
+      "source_projection_work": -5.664956351236761e-17,
+      "physical_mass_facet_work": 5.812637558221372e-10,
+      "pressure_penalty_chemical_work": 1.1314243403043949e-10,
+      "entropy_volume_work": 0.0,
+      "entropy_flux_work": 0.0,
+      "entropy_adjoint_work": 0.0,
+      "gauge_work": -3.541174945566336e-32,
+      "combined_temporal_chain_remainder": -5.025734205140641e-07,
+      "chemical_EG_projection_work": -2.484778008015637e-18,
+      "pressure_transport_discrepancy": 5.81263963972276e-10,
+      "mechanical_weak_residual": 7.369186641112413e-20,
+      "essential_test_work": 0.0,
+      "chemical_mass_weak_residual": 4.58346468418247e-17,
+      "relative_chemical_mass_residual": 5.042048989388753e-13,
+      "energy_balance_before_remainders": -5.019921564496544e-07,
+      "energy_balance_reconstruction_defect": 3.6433004643775593e-19,
+      "passed": true,
+      "damage_constraint_endpoint_work": -6.681731355920787e-39,
+      "mechanical_residual_with_constraint": 7.369186641112413e-20,
+      "energy_balance_with_endpoint_constraint_work": -5.019921564496544e-07,
+      "reconstructed_balance_with_endpoint_constraint_work": -5.019921564500187e-07,
+      "constraint_accounted_reconstruction_defect": 3.6433004643775593e-19,
+      "relative_constraint_accounted_reconstruction_defect": 4.007819562319244e-15,
+      "relative_independent_mechanical_row_difference": 2.9118131083400494e-19
+    }
+  ],
+  "constraint_work_is_not_physical_heating": true,
+  "original_chemical_mass_gate": 2e-06,
+  "original_mechanical_work_gate": 2e-06,
+  "reconstruction_comparison_gate": 1e-11,
+  "nonzero_constraint_intervals": 1,
+  "newly_upper_damage_nodes": 0,
+  "time_step_convergence_verified": false,
+  "physical_opening_resolution_verified": false,
+  "bindings": {
+    "validation/evidence/reference-model/physical-water-scalar-last-n24-captured-native-replay-r1.json": "69b6bbbcf0cda2cfdeaa343b321e7c23c6f1da38ecd63a151c2c2301db57013f",
+    "validation/evidence/reference-model/physical-water-scalar-last-n24-captured-replay-fluid-work-r1.json": "0d718902d7e1ad3746278e74bb74fa32b12ce247bcffd2f57c9b1af26c90b4d5",
+    "validation/evidence/reference-model/physical-water-scalar-last-n24-captured-replay-constrained-work-r1.json": "3bc1ba3155816a3eee05b4f5056dce6c29d356d12f90728a46ac58352d4dd356",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/audit_fluid_damage_constraint_work.py": "cdfa60b7b0e4f5eff4935503771aebe04d281c673b368a156a6f378dbd1fafc0",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/damage_bound_ledger.py": "458ae5f18e5417deefbd8bfd8a8ad9c4ac685d5e0f3ddc394cdf8b2d1aa2c642"
+  }
+}

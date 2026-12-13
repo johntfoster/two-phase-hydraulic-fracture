@@ -1,0 +1,112 @@
+{
+  "scope": "Independent moving finite A/B gas/water EG ledgers and phase weak work.\n\nReconstruct reference phase fluxes, tensor pressure penalties and accepted-\nstate entropy coefficients. Numerical chemical work and finite-step energy\nerrors are measured separately from physical intrinsic/Darcy heating.\n",
+  "case": "circular-prescribed-exterior-n2-mpi2-r1",
+  "records": [
+    {
+      "time": 0.01,
+      "phases": {
+        "g": {
+          "maximum_cell_mass_residual": 3.332366612605062e-14,
+          "maximum_CG_mass_residual": 8.171664914187308e-15,
+          "maximum_normal_volume_flux_moment": 7.623296525288703e-19,
+          "heating": 2.4306595236374923e-06
+        },
+        "w": {
+          "maximum_cell_mass_residual": 3.863167517001789e-14,
+          "maximum_CG_mass_residual": 2.3402490340572457e-14,
+          "maximum_normal_volume_flux_moment": 1.378969638130001e-18,
+          "heating": 3.996412731025362e-05
+        }
+      },
+      "body_work": 0.0,
+      "pressure_volume_work": 8.337566911750131e-09,
+      "intrinsic_solid_cross_work": 4.473328568075742e-05,
+      "Darcy_drag_heating": 2.3288955528146918e-06,
+      "pressure_fraction_face_work": -9.388720582342252e-12,
+      "boundary_pressure_lift_work": 1.2751158848119792e-09,
+      "boundary_reaction_work": 3.8381180422460484e-22,
+      "relative_momentum_work_defect": 5.447239816103487e-13,
+      "energy_rate": 3.0364097214352626e-05,
+      "endpoint_mass_chemical_power": 9.578956314193262e-09,
+      "backward_Euler_energy_defect_not_closed": -3.034491496398682e-05,
+      "numerical_pressure_work": 2.4337630384003554e-11,
+      "entropy_diffusion_chemical_work": 0.0,
+      "discrete_chemical_power_defect": 1.0703559350135387e-16,
+      "current_instead_of_frozen_viscosity_cell_residual": 2.3566594959497902e-09,
+      "omitted_continuous_adjoint_residual": 8.171664914187308e-15,
+      "omitted_pressure_fraction_face_relative_work_defect": 2.0988274853403904e-07,
+      "omitted_boundary_pressure_lift_relative_work_defect": 2.850485585934039e-05
+    },
+    {
+      "time": 0.02,
+      "phases": {
+        "g": {
+          "maximum_cell_mass_residual": 2.2698663887931852e-14,
+          "maximum_CG_mass_residual": 7.526368651782595e-15,
+          "maximum_normal_volume_flux_moment": 1.4436660146412844e-15,
+          "heating": 5.5508809167546e-06
+        },
+        "w": {
+          "maximum_cell_mass_residual": 3.880199655505179e-14,
+          "maximum_CG_mass_residual": 2.717999978731067e-14,
+          "maximum_normal_volume_flux_moment": 1.8856613590457344e-15,
+          "heating": 9.091907163235875e-05
+        }
+      },
+      "body_work": 0.0,
+      "pressure_volume_work": 2.8317656314593204e-08,
+      "intrinsic_solid_cross_work": 0.00010118918904842311,
+      "Darcy_drag_heating": 4.687121662167309e-06,
+      "pressure_fraction_face_work": -2.8433691565858628e-11,
+      "boundary_pressure_lift_work": 3.825614499900135e-09,
+      "boundary_reaction_work": 2.9166926066017915e-19,
+      "relative_momentum_work_defect": 1.9012579125050378e-13,
+      "energy_rate": 0.00012299992241393554,
+      "endpoint_mass_chemical_power": 3.203726467800717e-08,
+      "backward_Euler_energy_defect_not_closed": -0.00012293577031211505,
+      "numerical_pressure_work": 7.754848598106998e-11,
+      "entropy_diffusion_chemical_work": 2.372458491520964e-14,
+      "discrete_chemical_power_defect": 2.538846708161003e-16,
+      "current_instead_of_frozen_viscosity_cell_residual": 3.2233289392935684e-09,
+      "omitted_continuous_adjoint_residual": 4.49346735267878e-10,
+      "omitted_pressure_fraction_face_relative_work_defect": 2.809951596071922e-07,
+      "omitted_boundary_pressure_lift_relative_work_defect": 3.7806553794082664e-05
+    }
+  ],
+  "minimum_saturation": 0.24999999999999994,
+  "maximum_saturation": 0.25000763385846514,
+  "minimum_intrinsic_density": 0.8044369009910307,
+  "independent_entropy_sensor_maximum_scaled_error": 1.9129879971768737e-14,
+  "maximum_prepared_entropy_viscosity": 0.0056466339484787945,
+  "viscosity_used": "previous accepted saved state",
+  "paired_physical_facet_maximum_defect": 0.0,
+  "global_phase_inventory_defects": {
+    "g": 0.0,
+    "w": 7.105427357601002e-15
+  },
+  "initial_scalar_integrals_requested": true,
+  "raw_corner_saturation_bounds": [
+    0.25,
+    0.25000768296802345
+  ],
+  "raw_corner_density_minimum": 0.8044366433195963,
+  "negative_controls": {
+    "current_instead_of_frozen_viscosity_cell_residual": 3.2233289392935684e-09,
+    "omitted_continuous_adjoint_residual": 4.49346735267878e-10,
+    "omitted_pressure_fraction_face_relative_work_defect": 2.809951596071922e-07,
+    "omitted_boundary_pressure_lift_relative_work_defect": 3.7806553794082664e-05
+  },
+  "negative_controls_required": true,
+  "physical_phase_and_weak_work_gates_passed": true,
+  "entropy_sensor_error_threshold": 2e-07,
+  "entropy_sensor_gate_passed": true,
+  "overall_audit_passed": true,
+  "limitation": "Momentum weak work and FE mass rows are asserted. The finite-step chemical energy defect is measured; it is not asserted zero or counted as physical heating.",
+  "bindings": {
+    "validation/evidence/reference-model/circular-prescribed-exterior-n2-mpi2-r1.json": "ba9097d1873bf8130a11ba2e1c99f50f9c0b832285e4dfa1eed89c30c1025493",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/verify_circular_moving_eg.py": "bade4702d2ff3cae8cc6ef6f4eeb18440cd97db9fc850fe95ad593991ff94616",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/circular_mesh.py": "b93ee25666c89977c9bf878dc921084b26c6c168be343f2b7f016c90ccda209f",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/model.py": "800a8ab8b723017ef1f7bc79df5a0ec383c7756217aa466d593c714122ff2bc5",
+    ".agent-runtime/reference-model/wilson-landis/circular-prescribed-exterior-n2-mpi2-balance-r1-phase/disk.msh": "f8d17fdd76693c0af2692941be53813c7805ec2abcbe7de177289b73989b41c4"
+  }
+}

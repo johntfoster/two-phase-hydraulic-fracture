@@ -1,0 +1,84 @@
+{
+  "scope": "Same-input evolving-damage two-solid/two-fluid replay, full saved-field comparison and actual-material independent phase/cell ledgers; no source-figure convergence claim",
+  "maximum_saved_field_difference": 0.0,
+  "differences": {
+    "nod:bounds_dummy": 0.0,
+    "nod:d": 0.0,
+    "nod:pw": 0.0,
+    "nod:sg": 0.0,
+    "nod:ux": 0.0,
+    "nod:uy": 0.0,
+    "nod:vgx": 0.0,
+    "nod:vgy": 0.0,
+    "nod:vwx": 0.0,
+    "nod:vwy": 0.0,
+    "elem:entropy_residual": 0.0,
+    "elem:entropy_viscosity": 0.0,
+    "elem:gas_fraction_cell": 0.0,
+    "elem:gas_mass_cell": 0.0,
+    "elem:linear_viscosity": 0.0,
+    "elem:pressure_cell": 0.0,
+    "elem:saturation_cell": 0.0,
+    "elem:transport_speed": 0.0,
+    "elem:water_fraction_cell": 0.0,
+    "elem:water_mass_cell": 0.0,
+    "glo:globals": 0.0
+  },
+  "ledger": {
+    "case": "active-property-transient-gas-water-r1",
+    "source_integral": 1.0000000000000004,
+    "nonzero_source_cells": 4,
+    "parameters": {
+      "cells": 4,
+      "gas": 0.1,
+      "matched": false,
+      "dt": 0.005,
+      "end": 0.03,
+      "rate": 1.0,
+      "freeze": false,
+      "water_bulk": 5.0,
+      "gas_source_fraction": 0.1,
+      "capillary_curvature": 0.02,
+      "condensed": true,
+      "limited_newton": false,
+      "well_half_width": 1.5,
+      "point_trace": "arithmetic",
+      "source_start_time": 0.005,
+      "solid_toughness": 2.5e-05,
+      "condense_solid_velocity": true,
+      "solid_reduction": "equivalent AB"
+    },
+    "steps": 6,
+    "final_time": 0.03,
+    "execution_exit_code": 0,
+    "raw_saturation_bounds": [
+      0.09836273538945878,
+      0.10002405279538992
+    ],
+    "global_phase_mass_defects": {
+      "g": 3.5413725337635205e-11,
+      "w": 6.560533366561927e-11
+    },
+    "maximum_element_phase_mass_rate_defects": {
+      "g": 4.562157189983965e-10,
+      "w": 1.1540682024381915e-09
+    },
+    "independent_constitutive_mass_defect": 1.1102230246251565e-16,
+    "maximum_numerical_pressure_work": 3.385729896830576e-10,
+    "time_integrated_numerical_pressure_work": 4.470978522163727e-12,
+    "library_sha256": "e1f8610c7c62ba565a6dcfdc9d613d666e52389e140c59ea8917c980d3d15fda",
+    "input_sha256": "33b575a56e2d482da46b23d5dba785c96d92a5256fee064cc3265ad7ed9b39b0",
+    "execution_receipt_sha256": "51ff508f38d6f335bbe11b0b12ce9a313a2d7a6bd0e328c8d6b75b0ba9416316",
+    "exodus_sha256": "3e1db8675f2ec7d5c2a17016fcca1238dcb4ae043e228f0d9f8539be59b81218"
+  },
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/verify_active_property_transient.py": "9d4e2d11821c4641c54afecee374649d78ef0c7c7daea0a81bd4110afc65e020",
+    "validation/evidence/reference-model/transient-growing-solid-reduction-r2-gas-water-AB.json": "b583934c43e9f7c41688b153b13e451b9bc626a7d4f40d9571d041ab5098d877",
+    ".agent-runtime/reference-model/transient-growing-solid-reduction-r2-gas-water-AB.i": "33b575a56e2d482da46b23d5dba785c96d92a5256fee064cc3265ad7ed9b39b0",
+    "build/reference-model/transient-growing-solid-reduction-r2-gas-water-AB.e": "bdce5bc8c723f44df8d326d6e8b4a5647a913e31b4b85e93fbb8261cebf5e7d4",
+    "build/reference-model/active-property-transient-gas-water-r1.e": "3e1db8675f2ec7d5c2a17016fcca1238dcb4ae043e228f0d9f8539be59b81218",
+    "validation/evidence/reference-model/active-property-transient-gas-water-r1.json": "51ff508f38d6f335bbe11b0b12ce9a313a2d7a6bd0e328c8d6b75b0ba9416316",
+    ".agent-runtime/active-property-transient-gas-water-r1.log": "c9b04debc67449e044321c7f5e71d7d77d0261b6279a83ed94909ce36e5422d7",
+    "validation/reference_model/verify_configured_finite_well_transport.py": "587b4487657ef88c45bf59ec41adc2ab3225fc247a61416bd4f24b5ba3943237"
+  }
+}

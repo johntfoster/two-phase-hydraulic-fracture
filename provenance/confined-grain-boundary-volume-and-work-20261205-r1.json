@@ -1,0 +1,381 @@
+{
+  "scope": "Solved local confined incompressible-water EG/Q2 pressure, phase mass, boundary volume and endpoint work for GOAL item10.",
+  "passed": true,
+  "unix": 1796507763.2232454,
+  "receipt": "validation/evidence/reference-model/finite-grain-compliance-confined-cell-audit-r1.json",
+  "maximum_absolute_errors": {
+    "pressure_max_error": 3.376639245988855e-15,
+    "phase_mass_error": 5.273559366969494e-16,
+    "numerical_mass_balance": 1.1639994523804376e-15,
+    "incoming_volume_error": 4.599294035900758e-15,
+    "cumulative_volume_error": 6.988699441205781e-16,
+    "velocity_max_error": 7.666393561645002e-15,
+    "energy_error": 2.871176993396061e-19,
+    "viscous_heating": 1.484205753454867e-36
+  },
+  "physical_pore_volume_at_pressure_0p002": 0.20005999325089974,
+  "same_solver": "serial direct LU/MUMPS",
+  "iterations_per_step": {
+    "zero": 1,
+    "physical": 2
+  },
+  "solver_improvement": false,
+  "line_search_rejections": "not separately instrumented",
+  "time_cuts_observed": 0,
+  "physical_viscosities_or_propagation_verified": false,
+  "BE_energy_remainder": "reported signed endpoint-work minus stored-energy secant, not physical heating",
+  "failures_preserved": [
+    "r1 saved-field name decoder",
+    "r2 HEX27 framework128-entry AD capacity"
+  ],
+  "HEX20_scope": "quadratic serendipity; exact affine solution retained; no framework rebuild",
+  "first_outstanding_test": "Adapt new finite-compliance prepared-crack generator/restart/readers; independently prepare matched water and capillary gas-water cracks for beta0 and1/Ks, instrument solver diagnostics and verify mass/work before item9.",
+  "old_libraries_unchanged": {
+    "moose_app/lib/libfour_phase_fracture-opt.so.0": "207202fcdf5585252d9ceb2256eec2545a47d1768ea69fd419ce086a98e06903",
+    ".agent-runtime/conforming-reference-face-cohort-r1/moose_app/lib/libfour_phase_fracture-opt.so.0": "ba4524ccaa019a63e8605dd67be225d6ac912ab6fbea426bcb403d9bfbb27112",
+    ".agent-runtime/shifted-elastic-spectrum-cohort-r1/moose_app/lib/libfour_phase_fracture-opt.so.0": "c23032c94e99bd4a5e6e97035f155068b681ff973b3c889793ac2fc3254c1870"
+  },
+  "background_job_observations": [
+    {
+      "case": "circular-kgd-full-toughness-h0p5-R160-eta0p01-mpi4-workspace-r3",
+      "wrapper_live": true,
+      "actual_app_processes": [
+        {
+          "pid": 3218642,
+          "birth_ticks": 56186960,
+          "state": "S",
+          "libraries": {}
+        },
+        {
+          "pid": 3218663,
+          "birth_ticks": 56186964,
+          "state": "R",
+          "libraries": {
+            "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/shifted-elastic-spectrum-cohort-r1/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "c23032c94e99bd4a5e6e97035f155068b681ff973b3c889793ac2fc3254c1870"
+          }
+        },
+        {
+          "pid": 3218664,
+          "birth_ticks": 56186964,
+          "state": "R",
+          "libraries": {
+            "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/shifted-elastic-spectrum-cohort-r1/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "c23032c94e99bd4a5e6e97035f155068b681ff973b3c889793ac2fc3254c1870"
+          }
+        },
+        {
+          "pid": 3218665,
+          "birth_ticks": 56186964,
+          "state": "R",
+          "libraries": {
+            "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/shifted-elastic-spectrum-cohort-r1/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "c23032c94e99bd4a5e6e97035f155068b681ff973b3c889793ac2fc3254c1870"
+          }
+        },
+        {
+          "pid": 3218666,
+          "birth_ticks": 56186964,
+          "state": "R",
+          "libraries": {
+            "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/shifted-elastic-spectrum-cohort-r1/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "c23032c94e99bd4a5e6e97035f155068b681ff973b3c889793ac2fc3254c1870"
+          }
+        },
+        {
+          "pid": 3349435,
+          "birth_ticks": 56488756,
+          "state": "S",
+          "libraries": {}
+        }
+      ],
+      "terminal_receipt": null,
+      "exit_code": null,
+      "old_zero_compliance_scope": true
+    },
+    {
+      "case": "circular-kgd-shifted-native-continuation-t0p1-mpi4-r1",
+      "wrapper_live": true,
+      "actual_app_processes": [
+        {
+          "pid": 3209284,
+          "birth_ticks": 56172027,
+          "state": "S",
+          "libraries": {}
+        },
+        {
+          "pid": 3209293,
+          "birth_ticks": 56172030,
+          "state": "R",
+          "libraries": {
+            "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/shifted-elastic-spectrum-cohort-r1/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "c23032c94e99bd4a5e6e97035f155068b681ff973b3c889793ac2fc3254c1870"
+          }
+        },
+        {
+          "pid": 3209294,
+          "birth_ticks": 56172030,
+          "state": "R",
+          "libraries": {
+            "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/shifted-elastic-spectrum-cohort-r1/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "c23032c94e99bd4a5e6e97035f155068b681ff973b3c889793ac2fc3254c1870"
+          }
+        },
+        {
+          "pid": 3209295,
+          "birth_ticks": 56172030,
+          "state": "R",
+          "libraries": {
+            "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/shifted-elastic-spectrum-cohort-r1/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "c23032c94e99bd4a5e6e97035f155068b681ff973b3c889793ac2fc3254c1870"
+          }
+        },
+        {
+          "pid": 3209296,
+          "birth_ticks": 56172030,
+          "state": "R",
+          "libraries": {
+            "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/shifted-elastic-spectrum-cohort-r1/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "c23032c94e99bd4a5e6e97035f155068b681ff973b3c889793ac2fc3254c1870"
+          }
+        },
+        {
+          "pid": 3349435,
+          "birth_ticks": 56488756,
+          "state": "S",
+          "libraries": {}
+        }
+      ],
+      "terminal_receipt": null,
+      "exit_code": null,
+      "old_zero_compliance_scope": true
+    },
+    {
+      "case": "shifted-physical-water-gauss3-debug-two-step-mpi4-r2",
+      "wrapper_live": true,
+      "actual_app_processes": [
+        {
+          "pid": 3199430,
+          "birth_ticks": 56158914,
+          "state": "S",
+          "libraries": {}
+        },
+        {
+          "pid": 3199444,
+          "birth_ticks": 56158917,
+          "state": "R",
+          "libraries": {
+            "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/shifted-elastic-spectrum-cohort-r1/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "c23032c94e99bd4a5e6e97035f155068b681ff973b3c889793ac2fc3254c1870"
+          }
+        },
+        {
+          "pid": 3199445,
+          "birth_ticks": 56158917,
+          "state": "R",
+          "libraries": {
+            "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/shifted-elastic-spectrum-cohort-r1/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "c23032c94e99bd4a5e6e97035f155068b681ff973b3c889793ac2fc3254c1870"
+          }
+        },
+        {
+          "pid": 3199446,
+          "birth_ticks": 56158917,
+          "state": "R",
+          "libraries": {
+            "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/shifted-elastic-spectrum-cohort-r1/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "c23032c94e99bd4a5e6e97035f155068b681ff973b3c889793ac2fc3254c1870"
+          }
+        },
+        {
+          "pid": 3199447,
+          "birth_ticks": 56158917,
+          "state": "R",
+          "libraries": {
+            "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/shifted-elastic-spectrum-cohort-r1/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "c23032c94e99bd4a5e6e97035f155068b681ff973b3c889793ac2fc3254c1870"
+          }
+        },
+        {
+          "pid": 3349435,
+          "birth_ticks": 56488756,
+          "state": "S",
+          "libraries": {}
+        }
+      ],
+      "terminal_receipt": null,
+      "exit_code": null,
+      "old_zero_compliance_scope": true
+    },
+    {
+      "case": "shifted-physical-water-gauss4-two-step-mpi4-r2",
+      "wrapper_live": false,
+      "actual_app_processes": [
+        {
+          "pid": 3349435,
+          "birth_ticks": 56488756,
+          "state": "S",
+          "libraries": {}
+        }
+      ],
+      "terminal_receipt": "validation/evidence/reference-model/shifted-physical-water-gauss4-two-step-mpi4-r2.json",
+      "exit_code": 0,
+      "old_zero_compliance_scope": true
+    }
+  ],
+  "objects": [
+    {
+      "path": ".agent-runtime/reference-model/finite-grain-compliance-confined-cell-r3/physical-n1-execution.json",
+      "sha256": "a8279467e0e94f2907b1ad56f43c2c6df4a8f45105339ded9e09b5f83c6b0e20",
+      "archive": ".archive/confined-grain-boundary-volume-and-work-20261205-r1/objects/a8279467e0e94f2907b1ad56f43c2c6df4a8f45105339ded9e09b5f83c6b0e20"
+    },
+    {
+      "path": ".agent-runtime/reference-model/finite-grain-compliance-confined-cell-r3/physical-n1.csv",
+      "sha256": "a6d2e729b6a582d827befe7071aa2740f286a119f5bfe726a8b9ae83e2a8fcf3",
+      "archive": ".archive/confined-grain-boundary-volume-and-work-20261205-r1/objects/a6d2e729b6a582d827befe7071aa2740f286a119f5bfe726a8b9ae83e2a8fcf3"
+    },
+    {
+      "path": ".agent-runtime/reference-model/finite-grain-compliance-confined-cell-r3/physical-n1.e",
+      "sha256": "eecdfd91c4d5059d3e0ce948ad4b0f8a211700204784e5071516541088cdfad3",
+      "archive": ".archive/confined-grain-boundary-volume-and-work-20261205-r1/objects/eecdfd91c4d5059d3e0ce948ad4b0f8a211700204784e5071516541088cdfad3"
+    },
+    {
+      "path": ".agent-runtime/reference-model/finite-grain-compliance-confined-cell-r3/physical-n1.i",
+      "sha256": "ba050b3ff02b7f5fb3fe694cd2bc2d2c66d54fc645628aa71a836ede061e3a85",
+      "archive": ".archive/confined-grain-boundary-volume-and-work-20261205-r1/objects/ba050b3ff02b7f5fb3fe694cd2bc2d2c66d54fc645628aa71a836ede061e3a85"
+    },
+    {
+      "path": ".agent-runtime/reference-model/finite-grain-compliance-confined-cell-r3/physical-n1.log",
+      "sha256": "bfbb2602cc086f7cc584df4c37fcad356b0e2a7542b73b6acbf6918ba6a6aabd",
+      "archive": ".archive/confined-grain-boundary-volume-and-work-20261205-r1/objects/bfbb2602cc086f7cc584df4c37fcad356b0e2a7542b73b6acbf6918ba6a6aabd"
+    },
+    {
+      "path": ".agent-runtime/reference-model/finite-grain-compliance-confined-cell-r3/physical-n2-execution.json",
+      "sha256": "5f7a190b22d1cefcbd5a2a1b8a19a4bf6d99dc3f7bf14799b89f02e8dbf801ef",
+      "archive": ".archive/confined-grain-boundary-volume-and-work-20261205-r1/objects/5f7a190b22d1cefcbd5a2a1b8a19a4bf6d99dc3f7bf14799b89f02e8dbf801ef"
+    },
+    {
+      "path": ".agent-runtime/reference-model/finite-grain-compliance-confined-cell-r3/physical-n2.csv",
+      "sha256": "bd693a447955311030142534ccf2b5e0bd0bb8ff7696a27776df446f53c8cc24",
+      "archive": ".archive/confined-grain-boundary-volume-and-work-20261205-r1/objects/bd693a447955311030142534ccf2b5e0bd0bb8ff7696a27776df446f53c8cc24"
+    },
+    {
+      "path": ".agent-runtime/reference-model/finite-grain-compliance-confined-cell-r3/physical-n2.e",
+      "sha256": "05b69b03053196e2ebca156f687d0e75976155497c4c2c583af9f5b583ee43c6",
+      "archive": ".archive/confined-grain-boundary-volume-and-work-20261205-r1/objects/05b69b03053196e2ebca156f687d0e75976155497c4c2c583af9f5b583ee43c6"
+    },
+    {
+      "path": ".agent-runtime/reference-model/finite-grain-compliance-confined-cell-r3/physical-n2.i",
+      "sha256": "5dba12ee4dfbe6cb18464b1ffafd32cc365a4008b492b3fab96f99559c487128",
+      "archive": ".archive/confined-grain-boundary-volume-and-work-20261205-r1/objects/5dba12ee4dfbe6cb18464b1ffafd32cc365a4008b492b3fab96f99559c487128"
+    },
+    {
+      "path": ".agent-runtime/reference-model/finite-grain-compliance-confined-cell-r3/physical-n2.log",
+      "sha256": "d03f39c929ed0a2b5f3022b5de7039b6feb78b52043df724ab4e0117d9db7d0c",
+      "archive": ".archive/confined-grain-boundary-volume-and-work-20261205-r1/objects/d03f39c929ed0a2b5f3022b5de7039b6feb78b52043df724ab4e0117d9db7d0c"
+    },
+    {
+      "path": ".agent-runtime/reference-model/finite-grain-compliance-confined-cell-r3/zero-n1-execution.json",
+      "sha256": "84b28650a04189d7fa0a0eea00870d131dbd6063361587c10d95cba5acd47f57",
+      "archive": ".archive/confined-grain-boundary-volume-and-work-20261205-r1/objects/84b28650a04189d7fa0a0eea00870d131dbd6063361587c10d95cba5acd47f57"
+    },
+    {
+      "path": ".agent-runtime/reference-model/finite-grain-compliance-confined-cell-r3/zero-n1.csv",
+      "sha256": "9cea60f40ee9f48bdebcd20d0664cec916c67f1457b9392bcfc08bc92e261c3d",
+      "archive": ".archive/confined-grain-boundary-volume-and-work-20261205-r1/objects/9cea60f40ee9f48bdebcd20d0664cec916c67f1457b9392bcfc08bc92e261c3d"
+    },
+    {
+      "path": ".agent-runtime/reference-model/finite-grain-compliance-confined-cell-r3/zero-n1.e",
+      "sha256": "119c9bc1695da364950009ffb21adf4fd397cb532a970281761c7f3208f332fe",
+      "archive": ".archive/confined-grain-boundary-volume-and-work-20261205-r1/objects/119c9bc1695da364950009ffb21adf4fd397cb532a970281761c7f3208f332fe"
+    },
+    {
+      "path": ".agent-runtime/reference-model/finite-grain-compliance-confined-cell-r3/zero-n1.i",
+      "sha256": "a6a3379d99222a596503fa81cc59a82239a5db069785b7964351fab9d2a06bb4",
+      "archive": ".archive/confined-grain-boundary-volume-and-work-20261205-r1/objects/a6a3379d99222a596503fa81cc59a82239a5db069785b7964351fab9d2a06bb4"
+    },
+    {
+      "path": ".agent-runtime/reference-model/finite-grain-compliance-confined-cell-r3/zero-n1.log",
+      "sha256": "5cfa102c7f9cc0bb240d2c301b5b56aeb7072f2c176cb148d7009fc31993c02d",
+      "archive": ".archive/confined-grain-boundary-volume-and-work-20261205-r1/objects/5cfa102c7f9cc0bb240d2c301b5b56aeb7072f2c176cb148d7009fc31993c02d"
+    },
+    {
+      "path": ".agent-runtime/reference-model/finite-grain-compliance-confined-cell-r3/zero-n2-execution.json",
+      "sha256": "a91c73495e54a9f2bacf50daafb745b5ad7581ff2a2de0a93e6b352aa1769e46",
+      "archive": ".archive/confined-grain-boundary-volume-and-work-20261205-r1/objects/a91c73495e54a9f2bacf50daafb745b5ad7581ff2a2de0a93e6b352aa1769e46"
+    },
+    {
+      "path": ".agent-runtime/reference-model/finite-grain-compliance-confined-cell-r3/zero-n2.csv",
+      "sha256": "eeb9f921b4384f878f16434ae537b02e9ee7b25ce6356076a53411a6ac646516",
+      "archive": ".archive/confined-grain-boundary-volume-and-work-20261205-r1/objects/eeb9f921b4384f878f16434ae537b02e9ee7b25ce6356076a53411a6ac646516"
+    },
+    {
+      "path": ".agent-runtime/reference-model/finite-grain-compliance-confined-cell-r3/zero-n2.e",
+      "sha256": "8931eb45e48dec0a02c808330afcd9ef5ecc0f42afdbd2ef17d55b8b2c096f8c",
+      "archive": ".archive/confined-grain-boundary-volume-and-work-20261205-r1/objects/8931eb45e48dec0a02c808330afcd9ef5ecc0f42afdbd2ef17d55b8b2c096f8c"
+    },
+    {
+      "path": ".agent-runtime/reference-model/finite-grain-compliance-confined-cell-r3/zero-n2.i",
+      "sha256": "e50960cf09db834a8db3a72582007c4e11b23cd97ced6486bcf891f987927073",
+      "archive": ".archive/confined-grain-boundary-volume-and-work-20261205-r1/objects/e50960cf09db834a8db3a72582007c4e11b23cd97ced6486bcf891f987927073"
+    },
+    {
+      "path": ".agent-runtime/reference-model/finite-grain-compliance-confined-cell-r3/zero-n2.log",
+      "sha256": "03e422fd7b782c29e94b4198b94acdfb9c80f82851085a9036c8e1ce91308dad",
+      "archive": ".archive/confined-grain-boundary-volume-and-work-20261205-r1/objects/03e422fd7b782c29e94b4198b94acdfb9c80f82851085a9036c8e1ce91308dad"
+    },
+    {
+      "path": ".archive/20261205-confined-cell-r3-executed-source/verify_confined_grain_cell.py",
+      "sha256": "bd1aaceb2533fe1dbd33458bb5d2dda464010ab994a5fd1e312c00b02acdedc0",
+      "archive": ".archive/confined-grain-boundary-volume-and-work-20261205-r1/objects/bd1aaceb2533fe1dbd33458bb5d2dda464010ab994a5fd1e312c00b02acdedc0"
+    },
+    {
+      "path": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/damaged-grain-compliance-cohort-r1/moose_app/four_phase_fracture-opt",
+      "sha256": "57e4f75b92a5bfb03969808d73a10c0b24f043e1af08ef3246019d127d5c375a",
+      "archive": ".archive/confined-grain-boundary-volume-and-work-20261205-r1/objects/57e4f75b92a5bfb03969808d73a10c0b24f043e1af08ef3246019d127d5c375a"
+    },
+    {
+      "path": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/damaged-grain-compliance-cohort-r1/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0",
+      "sha256": "f79f04a964e664433c6c673316f7dcf7b783399ac11807743939f6bba34284a5",
+      "archive": ".archive/confined-grain-boundary-volume-and-work-20261205-r1/objects/f79f04a964e664433c6c673316f7dcf7b783399ac11807743939f6bba34284a5"
+    },
+    {
+      "path": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/damaged_grain_reference.py",
+      "sha256": "801f602854ce7e51656d179aa31e6a507041de67dc73c48d70b2eef8123512f5",
+      "archive": ".archive/confined-grain-boundary-volume-and-work-20261205-r1/objects/801f602854ce7e51656d179aa31e6a507041de67dc73c48d70b2eef8123512f5"
+    },
+    {
+      "path": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/verify_confined_grain_cell.py",
+      "sha256": "65ca42332013932d35c456d098dceb2229438263432ba822fbccecb9181fb226",
+      "archive": ".archive/confined-grain-boundary-volume-and-work-20261205-r1/objects/65ca42332013932d35c456d098dceb2229438263432ba822fbccecb9181fb226"
+    },
+    {
+      "path": "agent_workflows/confined-grain-cell.md",
+      "sha256": "88f6efde26a5e7fe3a75f7eebdc77ecb7b83502ab8d14fc9a7d881d32012599f",
+      "archive": ".archive/confined-grain-boundary-volume-and-work-20261205-r1/objects/88f6efde26a5e7fe3a75f7eebdc77ecb7b83502ab8d14fc9a7d881d32012599f"
+    },
+    {
+      "path": "moose_app/EQUATION_MAP.md",
+      "sha256": "547cbd0cf8d73f56f3abd5f5f93b605a19fe3d9f96a35836ed9d9b3474de51a2",
+      "archive": ".archive/confined-grain-boundary-volume-and-work-20261205-r1/objects/547cbd0cf8d73f56f3abd5f5f93b605a19fe3d9f96a35836ed9d9b3474de51a2"
+    },
+    {
+      "path": "validation/evidence/reference-model/finite-grain-compliance-confined-cell-audit-r1.json",
+      "sha256": "3df0537638d943385d65a087d4e06f7ebbfd408efb7773fc99999f4b8adac7dc",
+      "archive": ".archive/confined-grain-boundary-volume-and-work-20261205-r1/objects/3df0537638d943385d65a087d4e06f7ebbfd408efb7773fc99999f4b8adac7dc"
+    },
+    {
+      "path": "validation/evidence/reference-model/finite-grain-compliance-confined-cell-r1-reader-failure.json",
+      "sha256": "32a2793d59dc5d72b1ef9491ba960759d8c556cc0ee62baed665f01885b1bc4d",
+      "archive": ".archive/confined-grain-boundary-volume-and-work-20261205-r1/objects/32a2793d59dc5d72b1ef9491ba960759d8c556cc0ee62baed665f01885b1bc4d"
+    },
+    {
+      "path": "validation/evidence/reference-model/finite-grain-compliance-confined-cell-r2-AD-capacity-failure.json",
+      "sha256": "c5adf3444d8ffe3afcff82e4c716be76deb01bd7cd8ab84616ab9bc60499a478",
+      "archive": ".archive/confined-grain-boundary-volume-and-work-20261205-r1/objects/c5adf3444d8ffe3afcff82e4c716be76deb01bd7cd8ab84616ab9bc60499a478"
+    },
+    {
+      "path": "validation/evidence/reference-model/finite-grain-compliance-confined-cell-r3.json",
+      "sha256": "a5f463d4bc3313eab5f03b50a6ff05c2024fe8870cf69435fa8a528bc5ca098c",
+      "archive": ".archive/confined-grain-boundary-volume-and-work-20261205-r1/objects/a5f463d4bc3313eab5f03b50a6ff05c2024fe8870cf69435fa8a528bc5ca098c"
+    },
+    {
+      "path": "validation/theory_traceability.yml",
+      "sha256": "4a57ba9af8f22d7e4e097ba24a161a4b986e01f81ff9c1a701b2e1d919924728",
+      "archive": ".archive/confined-grain-boundary-volume-and-work-20261205-r1/objects/4a57ba9af8f22d7e4e097ba24a161a4b986e01f81ff9c1a701b2e1d919924728"
+    },
+    {
+      "path": "validation/verification-matrix.md",
+      "sha256": "576896da894a879a05048cdb9ff26496de2fa6d11deece9a1f58298c3e93ece0",
+      "archive": ".archive/confined-grain-boundary-volume-and-work-20261205-r1/objects/576896da894a879a05048cdb9ff26496de2fa6d11deece9a1f58298c3e93ece0"
+    }
+  ]
+}

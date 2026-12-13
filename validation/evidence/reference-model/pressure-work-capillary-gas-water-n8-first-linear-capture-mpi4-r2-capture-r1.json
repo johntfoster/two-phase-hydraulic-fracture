@@ -1,0 +1,39 @@
+{
+  "passed": true,
+  "scope": "Capture the first loaded system before any full-matrix factorization.\n\nOne unpreconditioned Krylov iteration deliberately fails the linear tolerance.\nPETSc writes the actual matrix, RHS and trial correction. There is no accepted\nloaded state. Keep all physical assembly declarations and source equilibrium;\nonly linear diagnostic options, cutback prevention and checkpoint I/O change.\n",
+  "case": "pressure-work-capillary-gas-water-n8-first-linear-capture-mpi4-r2",
+  "diagnostic_export_completed": true,
+  "physical_execution_accepted": false,
+  "loaded_state_accepted": false,
+  "no_full_matrix_factorization_requested": true,
+  "exactly_one_first_state_Krylov_solve_verified": true,
+  "original_input_recovered_after_restoring_only_diagnostic_options": true,
+  "exported_files": {
+    "matrix": {
+      "path": "build/reference-model/pressure-work-capillary-gas-water-n8-first-linear-capture-mpi4-r2-linear-system/matrix.bin",
+      "size": 4700984,
+      "sha256": "7a204b9be29c9287865842af103caa87009db04fb9bf0ab111f2e596cc9371e8"
+    },
+    "rhs": {
+      "path": "build/reference-model/pressure-work-capillary-gas-water-n8-first-linear-capture-mpi4-r2-linear-system/rhs.bin",
+      "size": 16248,
+      "sha256": "6decec18d7ac6c511a3c05dcd34fb8353d375405541d2808040ba2a1178f06c1"
+    },
+    "solution": {
+      "path": "build/reference-model/pressure-work-capillary-gas-water-n8-first-linear-capture-mpi4-r2-linear-system/solution.bin",
+      "size": 16248,
+      "sha256": "b03f5633c90feb6001fcf8684b0a995968de2e2856288a3502b0148ddad7f114"
+    }
+  },
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/capture_first_intrinsic_linear_system_r2.py": "3f5c8aceef646ff414876f3d0f961df4be31995fe6b07b8b574ba5be826ab6d3",
+    "validation/evidence/reference-model/pressure-work-capillary-gas-water-n8-superlu-dist-mpi4-r1.json": "b08b4d2b65e4b3ef6594c153d3358ba9855f630db1c9a46f1762fa1e677355e8",
+    "validation/evidence/reference-model/small-MOOSE-linear-export-qualification-r1.json": "7391e67fdfc9089923e3c192d2d68fe874feb62a80ccf711cbb66a2a9e41924c",
+    ".agent-runtime/reference-model/pressure-work-capillary-gas-water-n8-superlu-dist-mpi4-r1/flow.i": "e921033a807a994bbc1a3d074c060a9ea20afc078600738e2972d533fdbd2074",
+    ".agent-runtime/reference-model/pressure-work-capillary-gas-water-n8-first-linear-capture-mpi4-r2/flow.i": "ab168079d383d2456f217cb145309e1798d521441fc3ffcf097b9003b817433d",
+    "build/reference-model/pressure-work-capillary-gas-water-n8-first-linear-capture-mpi4-r2-linear-system/matrix.bin": "7a204b9be29c9287865842af103caa87009db04fb9bf0ab111f2e596cc9371e8",
+    "build/reference-model/pressure-work-capillary-gas-water-n8-first-linear-capture-mpi4-r2-linear-system/rhs.bin": "6decec18d7ac6c511a3c05dcd34fb8353d375405541d2808040ba2a1178f06c1",
+    "build/reference-model/pressure-work-capillary-gas-water-n8-first-linear-capture-mpi4-r2-linear-system/solution.bin": "b03f5633c90feb6001fcf8684b0a995968de2e2856288a3502b0148ddad7f114",
+    "validation/evidence/reference-model/pressure-work-capillary-gas-water-n8-first-linear-capture-mpi4-r2.json": "684115a90324342a1036dc5933d45e974fbe8d91ffa165a71f18dd7d1ff44e02"
+  }
+}

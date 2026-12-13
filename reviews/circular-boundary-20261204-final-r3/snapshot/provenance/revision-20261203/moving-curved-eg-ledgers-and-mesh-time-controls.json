@@ -1,0 +1,163 @@
+{
+  "timestamp": "2026-12-04T21:24:15.755709+00:00",
+  "scope": "Six short moving finite A/B gas/water disk cases: separate local EG masses, independent detector/frozen coefficient, relative phase/normal work, combined finite-step energy, measured mesh/time changes. No hydraulic source-figure adoption.",
+  "verification_category": [
+    "implementation_local_conservation_and_phase_work",
+    "independent_stabilization_reconstruction",
+    "material_and_combined_energy_accounting",
+    "measured_mesh_time_sensitivity"
+  ],
+  "cases": [
+    "circular-moving-gas-water-n2-balance-r1",
+    "circular-moving-gas-water-n2-mpi2-balance-r1",
+    "circular-moving-gas-water-n2-halfstep-balance-r1",
+    "circular-moving-gas-water-n2-quarterstep-balance-r1",
+    "circular-moving-gas-water-n4-balance-r1",
+    "circular-moving-gas-water-n8-balance-paired-r2"
+  ],
+  "maximum_observed_positive_defects": {
+    "cell_mass": 6.602020786208558e-13,
+    "CG_mass": 2.2265725792654971e-13,
+    "entropy_sensor": 5.043258418708672e-09,
+    "relative_phase_work": 2.026210943198658e-13,
+    "combined_energy": 1.170880883569203e-13,
+    "relative_chemical_projection": 2.6230500224815666e-10,
+    "normal_moment": 2.576773751918884e-14
+  },
+  "unchanged_gates": {
+    "cell_CG_mass": 3e-11,
+    "entropy_sensor": 2e-07,
+    "relative_phase_work": 2e-08,
+    "combined_energy_absolute": 2e-08,
+    "relative_chemical_projection": 2e-08
+  },
+  "runner_cohort": ".agent-runtime/circular-moving-eg-cohort-r1",
+  "compiled_change": false,
+  "active_flow_closure": "phase-volume-weighted intrinsic Newtonian shear plus Darcy drag",
+  "fine_omission_scope": {
+    "original_required_witness_run": "circular-moving-gas-water-n8-balance-r1",
+    "status": "stopped_at_omitted_continuous_adjoint_witness_only",
+    "fine_signal": 2.692512366920916e-12,
+    "unchanged_threshold": 3e-11,
+    "passing_paired_coarse_witness": "circular-moving-gas-water-n2-balance-r1-phase",
+    "coarse_signal": 7.466830858442234e-11,
+    "positive_fine_gates_unchanged": true
+  },
+  "phase_only_unclosed_thermal_subtotal": "Preserved in first phase receipt but excluded from final energy ledger; complete material BE defect includes energetic solid power.",
+  "mesh_radial_mode_last_change_percent": 0.0072103075973938375,
+  "mesh_tangential_mode_last_change_percent": 0.10256775668315687,
+  "time_radial_mode_last_change_percent": -2.722025381140953,
+  "time_tangential_mode_last_change_percent": -4.0119021978670695,
+  "time_heating_last_change_percent": 3.5716658273596638,
+  "plot_visual_inspection": "r2 four panels inspected; r1 footer overlap corrected and pressure differences shown in ppm.",
+  "hydraulic_figure_adoption": false,
+  "independent_scientific_review_complete": false,
+  "remaining": [
+    "Temporal accuracy, radius/mode/source-loading controls and damage evolution.",
+    "Initial identity-state spectral-switch interpretation remains separate from smooth matrix FD.",
+    "All published Wilson-Landis full ranges, gas/fracture studies and final independent acceptance."
+  ],
+  "fine_R40_observed_processes": [
+    {
+      "pid": 3833540,
+      "birth": "46121727",
+      "state": "S",
+      "command": [
+        "/usr/bin/python3",
+        ".agent-runtime/recovered-r40-runner-cohort/validation/reference_model/wilson_landis/run_staged_r40_restart.py"
+      ]
+    },
+    {
+      "pid": 74467,
+      "birth": "46728458",
+      "state": "R",
+      "command": [
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/entropy-restart-cohort/moose_app/four_phase_fracture-opt",
+        "--n-threads=1",
+        "-i",
+        ".agent-runtime/reference-model/wilson-landis/kgd-printed-viscosity-R40-h0p2-L7-recovered-fields-storagewide-t0p001.i",
+        "Outputs/file_base=build/reference-model/wilson-landis/kgd-printed-viscosity-R40-h0p2-L7-recovered-fields-storagewide-t0p001"
+      ]
+    },
+    {
+      "pid": 74468,
+      "birth": "46728458",
+      "state": "R",
+      "command": [
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/entropy-restart-cohort/moose_app/four_phase_fracture-opt",
+        "--n-threads=1",
+        "-i",
+        ".agent-runtime/reference-model/wilson-landis/kgd-printed-viscosity-R40-h0p2-L7-recovered-fields-storagewide-t0p001.i",
+        "Outputs/file_base=build/reference-model/wilson-landis/kgd-printed-viscosity-R40-h0p2-L7-recovered-fields-storagewide-t0p001"
+      ]
+    },
+    {
+      "pid": 74469,
+      "birth": "46728458",
+      "state": "R",
+      "command": [
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/entropy-restart-cohort/moose_app/four_phase_fracture-opt",
+        "--n-threads=1",
+        "-i",
+        ".agent-runtime/reference-model/wilson-landis/kgd-printed-viscosity-R40-h0p2-L7-recovered-fields-storagewide-t0p001.i",
+        "Outputs/file_base=build/reference-model/wilson-landis/kgd-printed-viscosity-R40-h0p2-L7-recovered-fields-storagewide-t0p001"
+      ]
+    },
+    {
+      "pid": 74470,
+      "birth": "46728458",
+      "state": "R",
+      "command": [
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/entropy-restart-cohort/moose_app/four_phase_fracture-opt",
+        "--n-threads=1",
+        "-i",
+        ".agent-runtime/reference-model/wilson-landis/kgd-printed-viscosity-R40-h0p2-L7-recovered-fields-storagewide-t0p001.i",
+        "Outputs/file_base=build/reference-model/wilson-landis/kgd-printed-viscosity-R40-h0p2-L7-recovered-fields-storagewide-t0p001"
+      ]
+    }
+  ],
+  "fine_R40_last_saved_time": 0.00019140625,
+  "fine_R40_scope": "Still live; observed tail contains inadmissible-pore trial rejections. No inferred terminal failure and no duplicate/restart.",
+  "bindings": {
+    "validation/evidence/reference-model/circular-moving-gas-water-n2-balance-r1.json": "29c3736b199df40d53f9ca39256a79d125f7fc99aedcc8e2cbf5f25690778dfe",
+    "validation/evidence/reference-model/circular-moving-gas-water-n2-balance-r1-phase.json": "53c001cf77a8dfef5ca1b079207b2c7acb583be25aa8b1997ab051989ffb25e8",
+    "validation/evidence/reference-model/circular-moving-gas-water-n2-r1.json": "7422d2a94e44b519b4249fdeb7678fdcdbede5be6c622c09a09fe82170128737",
+    "validation/evidence/reference-model/circular-moving-gas-water-n2-mpi2-balance-r1.json": "8ad359d6a6f751864c88a64b86687fee5859e249c7163b69c3efbbfdb5308d9e",
+    "validation/evidence/reference-model/circular-moving-gas-water-n2-mpi2-balance-r1-phase.json": "d8c963ce9ceff79f7e6727d389c0a225afbf18e8eea2637511ca4ffaf7a42dd5",
+    "validation/evidence/reference-model/circular-moving-gas-water-n2-mpi2-r1.json": "bdb937ada18ef60bbc0725cd354ae2ebffeaf9e3d123d2f3697a1765e00d82bd",
+    "validation/evidence/reference-model/circular-moving-gas-water-n2-halfstep-balance-r1.json": "61cdec0b26e450f8ad0a72b93253f27389bae5784d68d03f7ac3462e89b4f5ca",
+    "validation/evidence/reference-model/circular-moving-gas-water-n2-halfstep-balance-r1-phase.json": "2ef96fa38a2afc1039d56efaac55d3bda15ca8d8dc5f7d86d50b738bdbf29d26",
+    "validation/evidence/reference-model/circular-moving-gas-water-n2-halfstep-r1.json": "203c90194367a8f0fdc4e1c3b125483c7c8d879beac2ff342ed7f6b9995bd3a9",
+    "validation/evidence/reference-model/circular-moving-gas-water-n2-quarterstep-balance-r1.json": "af43c27bf4c72ce8cc2c5e38c756257fdeb10b7f6d4a86c142497002b162914a",
+    "validation/evidence/reference-model/circular-moving-gas-water-n2-quarterstep-balance-r1-phase.json": "4b0854dd267459e589a509d1c4148fb5f8ae62820890a91f08cf47fd1914fe26",
+    "validation/evidence/reference-model/circular-moving-gas-water-n2-quarterstep-r1.json": "c5a4a5b7bc4d9595b9a908808280cd60a6c74a9fb895edd1cc5f2be560035d25",
+    "validation/evidence/reference-model/circular-moving-gas-water-n4-balance-r1.json": "958534003525b39921e99289701b4e1560aa81ed09ca6e2bf5b9e551220d4fac",
+    "validation/evidence/reference-model/circular-moving-gas-water-n4-balance-r1-phase.json": "67d16ed80e1664674c311df7034de87e9e615fd6e31ec54e5b5762ba787bc873",
+    "validation/evidence/reference-model/circular-moving-gas-water-n4-r1.json": "e1be6dd2ee3ec81704d785cf4a0df96a922036e17b1ddf9cbe91e76cb151c0e4",
+    "validation/evidence/reference-model/circular-moving-gas-water-n8-balance-paired-r2.json": "7be4014d458dc3296c537c9ae1e83081cac8b4d646f804ed02603ffceb67922f",
+    "validation/evidence/reference-model/circular-moving-gas-water-n8-balance-paired-r2-phase.json": "e3eaa6c703f076d6bb522e3c33b50b6769188bff525299bddf76c13c70c2124d",
+    "validation/evidence/reference-model/circular-moving-gas-water-n8-r1.json": "9591bf7c1c2ef33958cdf727677274763a7020147561f4941293c161b480e3a4",
+    "validation/evidence/reference-model/circular-moving-mesh-time-controls-r2.json": "e0d4bafa725325908ac9c18aff132ce3aff450b20051cdde05cb294297120f43",
+    "build/reference-model/wilson-landis/circular-moving-mesh-time-controls-r2.pdf": "893f916140685794fd57e097b31f03e1592fc16e2363f77c1625118e2daef945",
+    "build/reference-model/wilson-landis/circular-moving-mesh-time-controls-r2-inspection.png": "6138d93ea02d06282c81af86ef9ca70b40d48bb30a74cc9f9af085312fd31cfb",
+    ".agent-runtime/circular-moving-eg-cohort-r1/manifest.json": "2ef4352da353cc79e0aebf09362b9dac81f3a0a5e62e6f8e49a4c34aed56c796",
+    ".agent-runtime/moving-circular-final-observation-r1/fine-R40-log-tail.txt": "34d8a967741b7421ff18e5a13953ab227caf73484f265cb3dd9baa0ee4a0bcc6",
+    ".agent-runtime/moving-circular-final-observation-r1/fine-R40-last-saved-row.json": "9848dd1aa2d1923a4722feafb63c47679de33baa2d1825d21e26f00d0dcf9864",
+    ".agent-runtime/circular-moving-gas-water-n8-balance-r1.log": "e34895c113a269232b0b7b7d93a31e539a33c0de0c677ad76b967f0206fc3f7f",
+    ".agent-runtime/circular-moving-mesh-time-controls-r1.log": "99d370274f9ae35b084ba2f83b725702ee36a77431d6f89e6bee7429a0128aaf",
+    "validation/reference_model/wilson_landis/circular_moving_two_fluid.py": "16576f58d547c49a64988b7af1a6d7eb66d56ba69d9bb6bb6782e332f3dc2b4e",
+    "validation/reference_model/wilson_landis/verify_circular_moving_work.py": "2dd55e3162aa8b6e91efabae46b0c86d066018d34147ccbebc178d2c9d368949",
+    "validation/reference_model/wilson_landis/verify_circular_moving_eg.py": "bade4702d2ff3cae8cc6ef6f4eeb18440cd97db9fc850fe95ad593991ff94616",
+    "validation/reference_model/wilson_landis/verify_circular_moving_balance.py": "7e606bfb37daa323f88bd43a4e4660a6da797385c77eaaac314e543e3bd45c14",
+    "validation/reference_model/wilson_landis/verify_circular_moving_refined_balance.py": "87ae192626f82a716e346439c3f8ec4b5288ff3aabcf7e2911cb6161f926e6f4",
+    "validation/reference_model/wilson_landis/compare_circular_moving_refinements.py": "b8b8e77aee8d5f921d84cbb5b237ccfd6335ac13b924d41b60700ca20fe400ad",
+    "validation/reference_model/wilson_landis/circular_mesh.py": "b93ee25666c89977c9bf878dc921084b26c6c168be343f2b7f016c90ccda209f",
+    "validation/reference_model/model.py": "800a8ab8b723017ef1f7bc79df5a0ec383c7756217aa466d593c714122ff2bc5",
+    "validation/reference_model/input_file.py": "2a981b5a4d908f2407aaad0d946c6f1636154b8b693c18c7703875d210575fd9",
+    "references/notes/moving-circular-eg.md": "95e885f35c0e004e8adafc84c326fe31da4a65f01868dd4c037c9f0a02142cd4",
+    "validation/theory_traceability.yml": "8611e206297d5789b82eeb5b2c7fae857a791869c633fb5e187c6ac3be11dfb1",
+    "validation/verification-matrix.md": "5678ca603f6eb534bdf42a58e94324f422cef211e2ef70556c36cc3bbd60d244",
+    ".archive/20261203-previous-work/moving-refinement-before-caption-spacing-9543c4f0cae0ece6.py": "9543c4f0cae0ece66ba161ff7e61eb13a4f769d60432e61534bf309594c56ab4",
+    ".archive/20261203-previous-work/moving-refinement-first-plot-b04c24e28a6cf872.py": "b04c24e28a6cf8725ff6e88bdcaa803f34e22486958847777e3cd1fe2dd56639"
+  }
+}

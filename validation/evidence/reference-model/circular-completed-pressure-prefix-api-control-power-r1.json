@@ -1,0 +1,77 @@
+{
+  "scope": "Audit prescribed-pressure and exterior-source work on a prepared crack.\n\nFinite-step material remainders are measured and signed. Their use does not\nprove energy stability or replace a phase-mass transport equation.\n",
+  "case": "circular-prepared-pressure-a5-h0p5-R30-m4-smoke-r1",
+  "passed": true,
+  "execution": {
+    "execution_exit_code": 0,
+    "audit_scope": "completed_execution",
+    "requested_end": 1.02,
+    "accepted_end": 1.02,
+    "requested_time_reached": true
+  },
+  "records": [
+    {
+      "time": 1.01,
+      "material_reference_energy_rate": 3.4074022993369946e-07,
+      "water_pressure_work": 6.918729093854382e-07,
+      "prescribed_far_motion_power": 8.951543757174115e-09,
+      "prescribed_total_source_power": 6.829213656282641e-07,
+      "endpoint_pressure_transform_work": -9.728034043871071e-09,
+      "exterior_field_power": 9.728042174411526e-09,
+      "exterior_perturbation_energy_rate": 4.2631674701262753e-10,
+      "signed_material_backward_Euler_defect": 3.414046454078677e-07,
+      "positive_exterior_backward_Euler_defect": 3.5018167022479824e-10,
+      "combined_energy_defect": -8.13054049017935e-15,
+      "relative_weak_work_defect": 8.357838411539988e-07,
+      "normalized_without_water_pressure": 1.0000000117514942,
+      "normalized_without_far_motion": 0.012938121301186514
+    },
+    {
+      "time": 1.02,
+      "material_reference_energy_rate": 1.0239443138513975e-06,
+      "water_pressure_work": 1.384214429083386e-06,
+      "prescribed_far_motion_power": 1.7238869499577433e-08,
+      "prescribed_total_source_power": 1.3669755595838085e-06,
+      "endpoint_pressure_transform_work": -1.8714322947544846e-08,
+      "exterior_field_power": 1.8714322983395784e-08,
+      "exterior_perturbation_energy_rate": 1.1256363622000192e-09,
+      "signed_material_backward_Euler_defect": 3.415557922844436e-07,
+      "positive_exterior_backward_Euler_defect": 3.498171216183377e-10,
+      "combined_energy_defect": -3.5850907151868006e-17,
+      "relative_weak_work_defect": 1.915695135264329e-09,
+      "normalized_without_water_pressure": 1.0000000000258997,
+      "normalized_without_far_motion": 0.012453901000831168
+    }
+  ],
+  "reference_energy": [
+    2.8689252034136483e-06,
+    2.8723326057129853e-06,
+    2.8825720488514993e-06
+  ],
+  "current_water_volume": [
+    70.68580588030098,
+    70.68753556257444,
+    70.6892658306108
+  ],
+  "relative_work_gate": 2e-06,
+  "relative_exterior_identity_gate": 2e-08,
+  "interpretation": "Independent scalar-potential directional work plus the quadratic exterior identity. Signed material finite-step defects are measured, not a dissipation or stability theorem.",
+  "limitations": [
+    "Uniform incompressible-water pressure bath; no phase transport or viscous heating is solved.",
+    "Loaded phase KKT and larger-load/spatial/time/source-parameter controls remain separate."
+  ],
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/pressure-prefix-cohort-r1/validation/reference_model/wilson_landis/verify_prepared_pressure_power.py": "ffa797f955cf4d17d911e097f8043512dee18f740e2d35374480d32747026a4e",
+    "validation/evidence/reference-model/circular-prepared-pressure-a5-h0p5-R30-m4-smoke-r1.json": "ca8e3bc1f0f369d6a099578caa06a872d4d7ea65c1627ccdebeecd0721ba1f47",
+    ".agent-runtime/reference-model/wilson-landis/circular-completed-pressure-prefix-api-control-power-r1/disk.msh": "1791624a1d9855cfc75b9e1a3aabda737caeb1f392ff7bcb6a7fcfae61960c16",
+    "build/reference-model/wilson-landis/circular-prepared-pressure-a5-h0p5-R30-m4-smoke-r1.e": "e42204662cfb2d5cf5a8d6c22e22b73ec3c9b67020869b7ab7b5a74434957104",
+    "build/reference-model/wilson-landis/circular-prepared-pressure-a5-h0p5-R30-m4-smoke-r1.csv": "7cf765982186d456ecd82a1d13eedf191ae4939be79ece3261aa432cac88ae43",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/pressure-prefix-cohort-r1/validation/reference_model/model.py": "800a8ab8b723017ef1f7bc79df5a0ec383c7756217aa466d593c714122ff2bc5",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/pressure-prefix-cohort-r1/validation/reference_model/wilson_landis/circular_fixed_crack.py": "50f914f03829ce37f9add3304b0901d2afaf8455fa9eec90576760f656e25451",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/pressure-prefix-cohort-r1/validation/reference_model/wilson_landis/rectangular_circular_mesh.py": "533969016d687b60853dd6392728442f5eb85b0dc7e5f1580e115f7982f506b0",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/pressure-prefix-cohort-r1/validation/reference_model/wilson_landis/circular_mesh.py": "b93ee25666c89977c9bf878dc921084b26c6c168be343f2b7f016c90ccda209f",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/pressure-prefix-cohort-r1/validation/reference_model/wilson_landis/verify_exterior_loaded_reference.py": "de3dfeb1033985640439906224361de2a6954ad3b6645ac7b4cb4da0570145df",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/pressure-prefix-cohort-r1/validation/reference_model/wilson_landis/verify_prepared_pressure_history.py": "4df1e6d6d98c74f32085eb3a78bbd8133cc5958d9c7b34ddb5222632c8e9c057",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/pressure-prefix-cohort-r1/validation/reference_model/wilson_landis/pressure_run_record.py": "3b539b58ba6ce9f3dff4ecac15e2f06e8353159dad2c9d00e26cfd0f0484944d"
+  }
+}

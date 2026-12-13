@@ -1,0 +1,68 @@
+{
+  "scope": "Finite-reservoir orientation fixture; source comparison requires channel-length, width and mesh sensitivity",
+  "parameters": {
+    "lattice_p": 1,
+    "lattice_q": 0,
+    "angle_degrees": 0.0,
+    "opening": 0.01024,
+    "spacing": 0.25,
+    "half_width": 4.0,
+    "repeat": 96,
+    "length": 24.0,
+    "fully_damaged_band": [
+      -0.125,
+      0.125
+    ],
+    "critical_stretch": 1.0001,
+    "damage_decay_length": 2.0,
+    "nominal_pressure_gradient": -1.0,
+    "mineral_bulk": 100000000000000.0,
+    "displacement": "Verified static zero-pressure Q2 relaxation loaded as prescribed geometry; damage fixed. Separate steady flow solve.",
+    "boundary": "Finite reservoirs p=-x, pressure-only fluid traction; closed far walls; no periodic identification",
+    "closure": "Named legacy comparison with corner aperture; sole active finite solid material",
+    "linear_solver": "MUMPS with ICNTL14=400 workspace allowance",
+    "pressure_penalty": 4.0,
+    "relaxed_geometry_case": "orientation-relaxed-p1q0-a0p01024-repeat96-width4",
+    "displacement_x_variable": "ux",
+    "geometry_exodus_sha256": "85ac75b352f369f0e684935dbb4cafd0b543fa3500fea25afa9589ec4a2655d2",
+    "relaxation_verification_sha256": "2736b5477a3b1315b1875dfc35d9c3b3027ced406c9277f1aa3df10f3d508242",
+    "geometry_measure": {
+      "case": "orientation-relaxed-p1q0-a0p01024-repeat96-width4",
+      "nominal_far_opening": 0.01024,
+      "total_current_volume_change_per_period": 0.24575999999999923,
+      "volume_equivalent_band_opening": 0.010239999999999968,
+      "band_to_far_opening_ratio": 0.9999999999999967,
+      "fully_damaged_reference_area": 6.0000000000000036,
+      "minimum_sampled_J": 0.9999999999999999,
+      "definition": "Integral of J-1 over the fixed fully damaged reference band divided by the reference period. This is a volume-equivalent measure, not a uniform physical slit width.",
+      "bindings": {
+        "validation/evidence/reference-model/orientation-relaxed-p1q0-a0p01024-repeat96-width4.json": "d0cbb9db7520c8006ca7a9ef9e9c52ca7c9f338de390321d9deb59577d4dc773",
+        "build/reference-model/wilson-landis/orientation/orientation-relaxed-p1q0-a0p01024-repeat96-width4.e": "85ac75b352f369f0e684935dbb4cafd0b543fa3500fea25afa9589ec4a2655d2"
+      }
+    },
+    "printed_trace": true
+  },
+  "exit_code": 0,
+  "history": [
+    {
+      "time": "0",
+      "dissipation": "0",
+      "enrichment_mean": "0",
+      "flow": "0",
+      "pressure_gauge": "0"
+    },
+    {
+      "time": "1",
+      "dissipation": "2.0630206843807e-06",
+      "enrichment_mean": "-1.5130041317035e-16",
+      "flow": "2.147577093165e-06",
+      "pressure_gauge": "4.8872174724283e-23"
+    }
+  ],
+  "input_sha256": "bcca726bf899b9ea513cf50730b3c2936e64b239bbb98cc95cabb7727ca309f5",
+  "mesh_sha256": "dd863a34526bc2dd1eba3bebb7a5ae194b08e5aecc22ea98859b395886ba5c28",
+  "library_sha256": "6a230aaef6c774f084b74d08ed82241a8f04bb19b92055122f51b065a08c2b87",
+  "library_unchanged_during_run": true,
+  "driver_sha256": "2033ddd71eba2445b803797d11efce8c5b1514113a94cc0e3c8b991c7ca4a88a",
+  "mean_reference_flow": 8.9482378881875e-08
+}

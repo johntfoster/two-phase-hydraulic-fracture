@@ -1,0 +1,32 @@
+{
+  "passed": true,
+  "scope": "Hydrostatic-work control for sub-ulp deformation-gradient increments.",
+  "records": [
+    {
+      "increment": 1e-08,
+      "expected_work": -1.6096408928926296e-09,
+      "direct_FE_work": -1.6096408928926292e-09,
+      "formed_F_difference_work": -1.6096408831100833e-09
+    },
+    {
+      "increment": 1e-18,
+      "expected_work": -1.6096408928926297e-19,
+      "direct_FE_work": -1.6096408928926292e-19,
+      "formed_F_difference_work": 0.0
+    },
+    {
+      "increment": 1e-24,
+      "expected_work": -1.6096408928926294e-25,
+      "direct_FE_work": -1.609640892892629e-25,
+      "formed_F_difference_work": 0.0
+    }
+  ],
+  "previous_near_rest_field_work_failure_resolved": false,
+  "relative_work_gate_changed": false,
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/verify_mechanical_FE_increment_precision.py": "c6057ce29032b087de040c9fab5e43e5b81eb29e9049c2c0b9457763a7bcf1ae",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/verify_intrinsic_fracture_mechanical_work.py": "cdee5099c6bd068db404fca45d7385dd6894ea4a323b3a02b6d76079eba95fd4",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/model.py": "800a8ab8b723017ef1f7bc79df5a0ec383c7756217aa466d593c714122ff2bc5",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/pressure_potential_direction.py": "11e719fbb6a1a5b3d0ee83713572d4ccc026ec8cfac6770d7008ffd6327e355f"
+  }
+}

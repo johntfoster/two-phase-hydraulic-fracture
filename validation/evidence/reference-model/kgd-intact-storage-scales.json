@@ -1,0 +1,358 @@
+{
+  "scope": "Linear intact-medium storage and diffusivity diagnostic, using the verified small-strain Biot reduction and a separately checked compiled low-storage calibration; not an evolving-field inventory audit",
+  "assumptions": [
+    "Uniform pressure for the storage estimate; intact coefficients throughout the square; local damage and nonuniform pressure are excluded",
+    "Storage is at fixed strain; a globally clamped intact body has zero integral of linear volumetric strain",
+    "The diffusion length uses the intact linear consolidation coefficient; it is a scale estimate in the damaged coupled problem",
+    "Inviscid LEFM pressure is only a common scale in the viscosity regime"
+  ],
+  "compiled_calibration_receipt": "validation/evidence/reference-model/kgd-calibration-phi1em4-B2em4.json",
+  "compiled_calibration_sha256": "c1d18c790b4e6e1a4bf9ead4d43aedbb778f32aad7e39a4ac78c65e81f811412",
+  "cases": [
+    {
+      "regime": "viscosity",
+      "initial_porosity": 0.01,
+      "intact_B": 0.02,
+      "reference_storage": 0.01568,
+      "undrained_to_drained_plane_strain_modulus": 1.0110864745011088,
+      "quarter_square_radius": 40.0,
+      "intact_diffusivity": 8.050824583302555,
+      "scales": [
+        {
+          "full_injected_volume": 0.001,
+          "inviscid_reference_half_length": 5.0,
+          "inviscid_reference_pressure": 6.366197723675813e-06,
+          "uniform_pressure_intact_storage_quarter_volume": 0.00015971516849157881,
+          "storage_over_injected_quarter_volume": 0.6388606739663153,
+          "intact_diffusion_length": 0.08972638733005221
+        },
+        {
+          "full_injected_volume": 0.01,
+          "inviscid_reference_half_length": 5.0,
+          "inviscid_reference_pressure": 6.366197723675813e-05,
+          "uniform_pressure_intact_storage_quarter_volume": 0.0015971516849157881,
+          "storage_over_injected_quarter_volume": 0.6388606739663153,
+          "intact_diffusion_length": 0.28373975018143927
+        },
+        {
+          "full_injected_volume": 0.1,
+          "inviscid_reference_half_length": 9.468320564099923,
+          "inviscid_reference_pressure": 0.0001775310105768736,
+          "uniform_pressure_intact_storage_quarter_volume": 0.004453897993352605,
+          "storage_over_injected_quarter_volume": 0.1781559197341042,
+          "intact_diffusion_length": 0.8972638733005223
+        },
+        {
+          "full_injected_volume": 0.42904276540489167,
+          "inviscid_reference_half_length": 24.999999999999996,
+          "inviscid_reference_pressure": 0.00010925484305920793,
+          "uniform_pressure_intact_storage_quarter_volume": 0.0027409855026694087,
+          "storage_over_injected_quarter_volume": 0.02555442695865262,
+          "intact_diffusion_length": 1.8585338423095268
+        }
+      ]
+    },
+    {
+      "regime": "viscosity",
+      "initial_porosity": 0.01,
+      "intact_B": 0.02,
+      "reference_storage": 0.01568,
+      "undrained_to_drained_plane_strain_modulus": 1.0110864745011088,
+      "quarter_square_radius": 400.0,
+      "intact_diffusivity": 8.050824583302555,
+      "scales": [
+        {
+          "full_injected_volume": 0.001,
+          "inviscid_reference_half_length": 5.0,
+          "inviscid_reference_pressure": 6.366197723675813e-06,
+          "uniform_pressure_intact_storage_quarter_volume": 0.015971516849157878,
+          "storage_over_injected_quarter_volume": 63.88606739663151,
+          "intact_diffusion_length": 0.08972638733005221
+        },
+        {
+          "full_injected_volume": 0.01,
+          "inviscid_reference_half_length": 5.0,
+          "inviscid_reference_pressure": 6.366197723675813e-05,
+          "uniform_pressure_intact_storage_quarter_volume": 0.1597151684915788,
+          "storage_over_injected_quarter_volume": 63.88606739663152,
+          "intact_diffusion_length": 0.28373975018143927
+        },
+        {
+          "full_injected_volume": 0.1,
+          "inviscid_reference_half_length": 9.468320564099923,
+          "inviscid_reference_pressure": 0.0001775310105768736,
+          "uniform_pressure_intact_storage_quarter_volume": 0.44538979933526046,
+          "storage_over_injected_quarter_volume": 17.815591973410417,
+          "intact_diffusion_length": 0.8972638733005223
+        },
+        {
+          "full_injected_volume": 0.42904276540489167,
+          "inviscid_reference_half_length": 24.999999999999996,
+          "inviscid_reference_pressure": 0.00010925484305920793,
+          "uniform_pressure_intact_storage_quarter_volume": 0.2740985502669408,
+          "storage_over_injected_quarter_volume": 2.555442695865261,
+          "intact_diffusion_length": 1.8585338423095268
+        }
+      ]
+    },
+    {
+      "regime": "toughness",
+      "initial_porosity": 0.01,
+      "intact_B": 0.02,
+      "reference_storage": 0.01568,
+      "undrained_to_drained_plane_strain_modulus": 1.0110864745011088,
+      "quarter_square_radius": 40.0,
+      "intact_diffusivity": 80508245.83302556,
+      "scales": [
+        {
+          "full_injected_volume": 0.001,
+          "inviscid_reference_half_length": 5.0,
+          "inviscid_reference_pressure": 6.366197723675813e-06,
+          "uniform_pressure_intact_storage_quarter_volume": 0.00015971516849157881,
+          "storage_over_injected_quarter_volume": 0.6388606739663153,
+          "intact_diffusion_length": 283.73975018143926
+        },
+        {
+          "full_injected_volume": 0.01,
+          "inviscid_reference_half_length": 5.0,
+          "inviscid_reference_pressure": 6.366197723675813e-05,
+          "uniform_pressure_intact_storage_quarter_volume": 0.0015971516849157881,
+          "storage_over_injected_quarter_volume": 0.6388606739663153,
+          "intact_diffusion_length": 897.2638733005222
+        },
+        {
+          "full_injected_volume": 0.1,
+          "inviscid_reference_half_length": 9.468320564099923,
+          "inviscid_reference_pressure": 0.0001775310105768736,
+          "uniform_pressure_intact_storage_quarter_volume": 0.004453897993352605,
+          "storage_over_injected_quarter_volume": 0.1781559197341042,
+          "intact_diffusion_length": 2837.397501814393
+        },
+        {
+          "full_injected_volume": 0.42904276540489167,
+          "inviscid_reference_half_length": 24.999999999999996,
+          "inviscid_reference_pressure": 0.00010925484305920793,
+          "uniform_pressure_intact_storage_quarter_volume": 0.0027409855026694087,
+          "storage_over_injected_quarter_volume": 0.02555442695865262,
+          "intact_diffusion_length": 5877.200050202318
+        }
+      ]
+    },
+    {
+      "regime": "toughness",
+      "initial_porosity": 0.01,
+      "intact_B": 0.02,
+      "reference_storage": 0.01568,
+      "undrained_to_drained_plane_strain_modulus": 1.0110864745011088,
+      "quarter_square_radius": 400.0,
+      "intact_diffusivity": 80508245.83302556,
+      "scales": [
+        {
+          "full_injected_volume": 0.001,
+          "inviscid_reference_half_length": 5.0,
+          "inviscid_reference_pressure": 6.366197723675813e-06,
+          "uniform_pressure_intact_storage_quarter_volume": 0.015971516849157878,
+          "storage_over_injected_quarter_volume": 63.88606739663151,
+          "intact_diffusion_length": 283.73975018143926
+        },
+        {
+          "full_injected_volume": 0.01,
+          "inviscid_reference_half_length": 5.0,
+          "inviscid_reference_pressure": 6.366197723675813e-05,
+          "uniform_pressure_intact_storage_quarter_volume": 0.1597151684915788,
+          "storage_over_injected_quarter_volume": 63.88606739663152,
+          "intact_diffusion_length": 897.2638733005222
+        },
+        {
+          "full_injected_volume": 0.1,
+          "inviscid_reference_half_length": 9.468320564099923,
+          "inviscid_reference_pressure": 0.0001775310105768736,
+          "uniform_pressure_intact_storage_quarter_volume": 0.44538979933526046,
+          "storage_over_injected_quarter_volume": 17.815591973410417,
+          "intact_diffusion_length": 2837.397501814393
+        },
+        {
+          "full_injected_volume": 0.42904276540489167,
+          "inviscid_reference_half_length": 24.999999999999996,
+          "inviscid_reference_pressure": 0.00010925484305920793,
+          "uniform_pressure_intact_storage_quarter_volume": 0.2740985502669408,
+          "storage_over_injected_quarter_volume": 2.555442695865261,
+          "intact_diffusion_length": 5877.200050202318
+        }
+      ]
+    },
+    {
+      "regime": "viscosity",
+      "initial_porosity": 0.0001,
+      "intact_B": 0.000101,
+      "reference_storage": 1.5998383999999954e-06,
+      "undrained_to_drained_plane_strain_modulus": 1.0028179259092942,
+      "quarter_square_radius": 40.0,
+      "intact_diffusivity": 80240.5164999236,
+      "scales": [
+        {
+          "full_injected_volume": 0.001,
+          "inviscid_reference_half_length": 5.0,
+          "inviscid_reference_pressure": 6.366197723675813e-06,
+          "uniform_pressure_intact_storage_quarter_volume": 1.62958201285266e-08,
+          "storage_over_injected_quarter_volume": 6.51832805141064e-05,
+          "intact_diffusion_length": 8.95770710058794
+        },
+        {
+          "full_injected_volume": 0.01,
+          "inviscid_reference_half_length": 5.0,
+          "inviscid_reference_pressure": 6.366197723675813e-05,
+          "uniform_pressure_intact_storage_quarter_volume": 1.6295820128526602e-07,
+          "storage_over_injected_quarter_volume": 6.51832805141064e-05,
+          "intact_diffusion_length": 28.32675705052091
+        },
+        {
+          "full_injected_volume": 0.1,
+          "inviscid_reference_half_length": 9.468320564099923,
+          "inviscid_reference_pressure": 0.0001775310105768736,
+          "uniform_pressure_intact_storage_quarter_volume": 4.5443348465870037e-07,
+          "storage_over_injected_quarter_volume": 1.8177339386348014e-05,
+          "intact_diffusion_length": 89.5770710058794
+        },
+        {
+          "full_injected_volume": 0.42904276540489167,
+          "inviscid_reference_half_length": 24.999999999999996,
+          "inviscid_reference_pressure": 0.00010925484305920793,
+          "uniform_pressure_intact_storage_quarter_volume": 2.796641492993501e-07,
+          "storage_over_injected_quarter_volume": 2.607331220564257e-06,
+          "intact_diffusion_length": 185.54410013968123
+        }
+      ]
+    },
+    {
+      "regime": "viscosity",
+      "initial_porosity": 0.0001,
+      "intact_B": 0.000101,
+      "reference_storage": 1.5998383999999954e-06,
+      "undrained_to_drained_plane_strain_modulus": 1.0028179259092942,
+      "quarter_square_radius": 400.0,
+      "intact_diffusivity": 80240.5164999236,
+      "scales": [
+        {
+          "full_injected_volume": 0.001,
+          "inviscid_reference_half_length": 5.0,
+          "inviscid_reference_pressure": 6.366197723675813e-06,
+          "uniform_pressure_intact_storage_quarter_volume": 1.6295820128526604e-06,
+          "storage_over_injected_quarter_volume": 0.006518328051410642,
+          "intact_diffusion_length": 8.95770710058794
+        },
+        {
+          "full_injected_volume": 0.01,
+          "inviscid_reference_half_length": 5.0,
+          "inviscid_reference_pressure": 6.366197723675813e-05,
+          "uniform_pressure_intact_storage_quarter_volume": 1.6295820128526603e-05,
+          "storage_over_injected_quarter_volume": 0.006518328051410641,
+          "intact_diffusion_length": 28.32675705052091
+        },
+        {
+          "full_injected_volume": 0.1,
+          "inviscid_reference_half_length": 9.468320564099923,
+          "inviscid_reference_pressure": 0.0001775310105768736,
+          "uniform_pressure_intact_storage_quarter_volume": 4.544334846587004e-05,
+          "storage_over_injected_quarter_volume": 0.0018177339386348016,
+          "intact_diffusion_length": 89.5770710058794
+        },
+        {
+          "full_injected_volume": 0.42904276540489167,
+          "inviscid_reference_half_length": 24.999999999999996,
+          "inviscid_reference_pressure": 0.00010925484305920793,
+          "uniform_pressure_intact_storage_quarter_volume": 2.7966414929935015e-05,
+          "storage_over_injected_quarter_volume": 0.00026073312205642576,
+          "intact_diffusion_length": 185.54410013968123
+        }
+      ]
+    },
+    {
+      "regime": "toughness",
+      "initial_porosity": 0.0001,
+      "intact_B": 0.000101,
+      "reference_storage": 1.5998383999999954e-06,
+      "undrained_to_drained_plane_strain_modulus": 1.0028179259092942,
+      "quarter_square_radius": 40.0,
+      "intact_diffusivity": 802405164999.2362,
+      "scales": [
+        {
+          "full_injected_volume": 0.001,
+          "inviscid_reference_half_length": 5.0,
+          "inviscid_reference_pressure": 6.366197723675813e-06,
+          "uniform_pressure_intact_storage_quarter_volume": 1.62958201285266e-08,
+          "storage_over_injected_quarter_volume": 6.51832805141064e-05,
+          "intact_diffusion_length": 28326.75705052091
+        },
+        {
+          "full_injected_volume": 0.01,
+          "inviscid_reference_half_length": 5.0,
+          "inviscid_reference_pressure": 6.366197723675813e-05,
+          "uniform_pressure_intact_storage_quarter_volume": 1.6295820128526602e-07,
+          "storage_over_injected_quarter_volume": 6.51832805141064e-05,
+          "intact_diffusion_length": 89577.0710058794
+        },
+        {
+          "full_injected_volume": 0.1,
+          "inviscid_reference_half_length": 9.468320564099923,
+          "inviscid_reference_pressure": 0.0001775310105768736,
+          "uniform_pressure_intact_storage_quarter_volume": 4.5443348465870037e-07,
+          "storage_over_injected_quarter_volume": 1.8177339386348014e-05,
+          "intact_diffusion_length": 283267.57050520915
+        },
+        {
+          "full_injected_volume": 0.42904276540489167,
+          "inviscid_reference_half_length": 24.999999999999996,
+          "inviscid_reference_pressure": 0.00010925484305920793,
+          "uniform_pressure_intact_storage_quarter_volume": 2.796641492993501e-07,
+          "storage_over_injected_quarter_volume": 2.607331220564257e-06,
+          "intact_diffusion_length": 586741.9628477587
+        }
+      ]
+    },
+    {
+      "regime": "toughness",
+      "initial_porosity": 0.0001,
+      "intact_B": 0.000101,
+      "reference_storage": 1.5998383999999954e-06,
+      "undrained_to_drained_plane_strain_modulus": 1.0028179259092942,
+      "quarter_square_radius": 400.0,
+      "intact_diffusivity": 802405164999.2362,
+      "scales": [
+        {
+          "full_injected_volume": 0.001,
+          "inviscid_reference_half_length": 5.0,
+          "inviscid_reference_pressure": 6.366197723675813e-06,
+          "uniform_pressure_intact_storage_quarter_volume": 1.6295820128526604e-06,
+          "storage_over_injected_quarter_volume": 0.006518328051410642,
+          "intact_diffusion_length": 28326.75705052091
+        },
+        {
+          "full_injected_volume": 0.01,
+          "inviscid_reference_half_length": 5.0,
+          "inviscid_reference_pressure": 6.366197723675813e-05,
+          "uniform_pressure_intact_storage_quarter_volume": 1.6295820128526603e-05,
+          "storage_over_injected_quarter_volume": 0.006518328051410641,
+          "intact_diffusion_length": 89577.0710058794
+        },
+        {
+          "full_injected_volume": 0.1,
+          "inviscid_reference_half_length": 9.468320564099923,
+          "inviscid_reference_pressure": 0.0001775310105768736,
+          "uniform_pressure_intact_storage_quarter_volume": 4.544334846587004e-05,
+          "storage_over_injected_quarter_volume": 0.0018177339386348016,
+          "intact_diffusion_length": 283267.57050520915
+        },
+        {
+          "full_injected_volume": 0.42904276540489167,
+          "inviscid_reference_half_length": 24.999999999999996,
+          "inviscid_reference_pressure": 0.00010925484305920793,
+          "uniform_pressure_intact_storage_quarter_volume": 2.7966414929935015e-05,
+          "storage_over_injected_quarter_volume": 0.00026073312205642576,
+          "intact_diffusion_length": 586741.9628477587
+        }
+      ]
+    }
+  ],
+  "driver_sha256": "6b26e9c515c8b25b0a6972fde80f480aa6845640f236064bf6f434749ad6973e"
+}

@@ -1,0 +1,209 @@
+{
+  "scope": "Compare two audited KGD meshes at the same accepted loading history.\n\nAll material parameters and the loaded application library must match.\nEnergy per damage-contour extension is not an independently measured critical\nfracture energy. One early stage and two meshes establish no convergence rate\nor full KGD validation.\n",
+  "passed": true,
+  "analytical_integration_control": {
+    "passed": true,
+    "finite_affine_map": true,
+    "linear_Q1_damage": true,
+    "constant_prescribed_mineral_volume": 0.92,
+    "analytic_two_sided_energy_per_reference_length": 9.410522522522522,
+    "numerical": 9.410522522522522,
+    "relative_error": 0.0,
+    "mineral_equation_verified_by_this_control": false
+  },
+  "matched_normalized_volume": 0.09002,
+  "all_inherited_normalized_time_schedules_match": true,
+  "records": [
+    {
+      "case": "KGD-coarse-fine-history-through0p09002-r2",
+      "state": 14,
+      "matched_volume": 0.09001999999999999,
+      "normalized_time_history": [
+        0.0,
+        0.01002,
+        0.02002,
+        0.030019999999999995,
+        0.035019999999999996,
+        0.04002,
+        0.042519999999999995,
+        0.04502,
+        0.04627,
+        0.046895,
+        0.0472075,
+        0.047363749999999996,
+        0.05002,
+        0.07002,
+        0.09002
+      ],
+      "parameters": {
+        "G": 0.375,
+        "K": 0.625,
+        "K_s": 0.6256295397243476,
+        "reference_solid_fraction": 0.999,
+        "opening_scale": 0.01,
+        "Gc": 9.375e-11,
+        "sigma0": 9.682458365518543e-06,
+        "spacing": 0.5,
+        "radius": 160.0,
+        "ell0": 1.0,
+        "ell_s": 2.0,
+        "initial_half_length": 5.0,
+        "cutoff_stretch": 1.00002,
+        "darcy_exponent": 8,
+        "printed_trace": true,
+        "apparent_viscosity_geometry": "source_Q1_vertex_reconstruction",
+        "scaled_cutoff_gap": 0.001999999999990898,
+        "reference_Gc": 9.374999999999999e-07,
+        "B0_over_initial_porosity": 1.0062499999999854
+      },
+      "actual_bulk_cells": 7872,
+      "actual_maximum_reference_radius": 160.00000000000063,
+      "initial_tip": 5.516526273347409,
+      "tip": 9.584541667626441,
+      "inlet_pressure_over_sigma0": 0.2212315330515901,
+      "initial_energy": {
+        "order": 5,
+        "quarter_damage_energy": 2.873476955418743e-10,
+        "quarter_reference_metric_unit_mineral_energy": 2.8734769559576274e-10
+      },
+      "matched_energy": [
+        {
+          "order": 3,
+          "quarter_damage_energy": 5.015996222656322e-10,
+          "quarter_reference_metric_unit_mineral_energy": 5.016005704727683e-10
+        },
+        {
+          "order": 5,
+          "quarter_damage_energy": 5.01599624617102e-10,
+          "quarter_reference_metric_unit_mineral_energy": 5.016005728239923e-10
+        }
+      ],
+      "normalized_quarter_damage_energy": 5.350395995915755,
+      "damage_energy_per_contour_length_over_nominal_Gc": 1.1164636101458467,
+      "incremental_damage_energy_over_Gc_times_contour_extension": 1.1235719084788724,
+      "relative_quadrature_difference": 4.687941821087348e-09
+    },
+    {
+      "case": "KGD-fine-maintained-accepted-through0p09502-r1",
+      "state": 14,
+      "matched_volume": 0.09001999999999999,
+      "normalized_time_history": [
+        0.0,
+        0.01002,
+        0.02002,
+        0.030019999999999995,
+        0.035019999999999996,
+        0.04002,
+        0.042519999999999995,
+        0.04502,
+        0.04627,
+        0.046895,
+        0.0472075,
+        0.047363749999999996,
+        0.05002,
+        0.07002,
+        0.09002
+      ],
+      "parameters": {
+        "G": 0.375,
+        "K": 0.625,
+        "K_s": 0.6256295397243476,
+        "reference_solid_fraction": 0.999,
+        "opening_scale": 0.01,
+        "Gc": 9.375e-11,
+        "sigma0": 9.682458365518543e-06,
+        "spacing": 0.2,
+        "radius": 160.0,
+        "ell0": 1.0,
+        "ell_s": 2.0,
+        "initial_half_length": 5.0,
+        "cutoff_stretch": 1.00002,
+        "darcy_exponent": 8,
+        "printed_trace": true,
+        "apparent_viscosity_geometry": "source_Q1_vertex_reconstruction",
+        "scaled_cutoff_gap": 0.001999999999990898,
+        "reference_Gc": 9.374999999999999e-07,
+        "B0_over_initial_porosity": 1.0062499999999854
+      },
+      "actual_bulk_cells": 26880,
+      "actual_maximum_reference_radius": 160.00000000000063,
+      "initial_tip": 5.498376268337249,
+      "tip": 9.59197839538919,
+      "inlet_pressure_over_sigma0": 0.20458634313084523,
+      "initial_energy": {
+        "order": 5,
+        "quarter_damage_energy": 2.8376333460604415e-10,
+        "quarter_reference_metric_unit_mineral_energy": 2.8376333470562175e-10
+      },
+      "matched_energy": [
+        {
+          "order": 3,
+          "quarter_damage_energy": 4.781212592817939e-10,
+          "quarter_reference_metric_unit_mineral_energy": 4.781224052725417e-10
+        },
+        {
+          "order": 5,
+          "quarter_damage_energy": 4.781212606087866e-10,
+          "quarter_reference_metric_unit_mineral_energy": 4.781224065995189e-10
+        }
+      ],
+      "normalized_quarter_damage_energy": 5.09996011316039,
+      "damage_energy_per_contour_length_over_nominal_Gc": 1.0633802335526343,
+      "incremental_damage_energy_over_Gc_times_contour_extension": 1.0128738193659892,
+      "relative_quadrature_difference": 2.775431080553172e-09
+    }
+  ],
+  "mesh_comparison": {
+    "tip": {
+      "signed_difference": 0.00743672776274984,
+      "relative_difference": 0.0007759085432190003
+    },
+    "inlet_pressure_over_sigma0": {
+      "signed_difference": -0.016645189920744874,
+      "relative_difference": -0.07523877672927981
+    },
+    "normalized_quarter_damage_energy": {
+      "signed_difference": -0.2504358827553652,
+      "relative_difference": -0.0468069808190901
+    },
+    "damage_energy_per_contour_length_over_nominal_Gc": {
+      "signed_difference": -0.053083376593212384,
+      "relative_difference": -0.04754599801625237
+    },
+    "incremental_damage_energy_over_Gc_times_contour_extension": {
+      "signed_difference": -0.11069808911288326,
+      "relative_difference": -0.09852336844443706
+    }
+  },
+  "same_loaded_library": true,
+  "measured_critical_toughness": false,
+  "mesh_convergence_rate_verified": false,
+  "late_target_profiles_verified_by_this_check": false,
+  "physical_opening_resolution_verified": false,
+  "pressure_gap_cause_proven": false,
+  "nominal_Gc_recalibrated": false,
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/compare_mesh_kgd_damage_energy_r1.py": "b5b085ca44ae35bb9e2c545f9a52f54fba206fe8139e0ff856a7ff10fa5bcad4",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/measure_kgd_pressure_and_damage_energy.py": "f969df4ed027bc99ca3643e07cfce60cc5a7f6b8d458a2b384ed895345fa474f",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/circular_kgd_fields.py": "119d62f335eec0be4f7ab3dd709559cb5eb7ee26a0bdd961b80c51c824cad520",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/extract_graded_circular_kgd_profiles.py": "1c3b01324f6c0a21da7f1ccf1c6afd281786b55f384d9ef03d42a73234164ec0",
+    "validation/evidence/reference-model/KGD-coarse-fine-history-through0p09002-r2-original-audits-r2-common-damage.json": "ba5b3226947ce30ba86d3a49182bad42ca7180db3fe63b0babd3774a5b90ab80",
+    "validation/evidence/reference-model/KGD-coarse-fine-history-through0p09002-r2-original-audits-r2-damage-history.json": "239636491527f3cbe2b6359f91a77c08eb56841896ee719c6f1b744cc120fcd4",
+    "validation/evidence/reference-model/KGD-coarse-fine-history-through0p09002-r2-stable-enrichment-mass-r1.json": "54a200274e393eb4a59b2c787968587bf109b86ba642f10cc5ec8e1815193bb9",
+    "validation/evidence/reference-model/KGD-coarse-fine-history-through0p09002-r2-original-audits-r2-admissibility.json": "e7bf7a9959c375552200e0ab146b60896b2359b05a3da88616516c044f7c780a",
+    "validation/evidence/reference-model/KGD-coarse-fine-history-through0p09002-r2-stable-enrichment-constraint-work-r1.json": "422d8dc5deefec949b130524a4d4462bf8f94a1c50ff34066947b5e97a3eb58e",
+    "validation/evidence/reference-model/KGD-coarse-fine-history-through0p09002-r2-original-audits-r2-matrix-storage.json": "e8a6a84d2ae10b6b1e587b88d70c45f6b0b065b82ea7dd9cc671814b056b93fe",
+    "validation/evidence/reference-model/KGD-coarse-fine-history-through0p09002-r2-constraint-audits-r3-execution.json": "9e8ddccc3f9b5e15245c9c6879deadb11a846bac4149907c1b6be6653ee87ff4",
+    "validation/evidence/reference-model/KGD-coarse-fine-history-through0p09002-r2.json": "78e2b6c781870f2c97e3c1c22d1e276bba2b8567daf4d408d781b2fee441b50e",
+    "build/reference-model/wilson-landis/KGD-coarse-fine-history-through0p09002-r2.e": "b5b5c360c9c4ad6adfc8c506a39351277ff6673d5c7cd3f515d378a155882113",
+    "validation/evidence/reference-model/KGD-fine-maintained-accepted-through0p09502-r1-original-audits-r2-common-damage.json": "a52eee0316313783d6e6a02963434bdfdbfee0ec3ae4ce4aed4f9add3091f74a",
+    "validation/evidence/reference-model/KGD-fine-maintained-accepted-through0p09502-r1-original-audits-r2-damage-history.json": "31de094d2d357658d3b2e07f744a658007978176abe9ade9bc24659ef9d3d97a",
+    "validation/evidence/reference-model/KGD-fine-maintained-accepted-through0p09502-r1-stable-enrichment-mass-r1.json": "58f19707b5fb35c66d2d31ecc42ad278d700925cb94ddcd93de6da9d4b239303",
+    "validation/evidence/reference-model/KGD-fine-maintained-accepted-through0p09502-r1-original-audits-r2-admissibility.json": "3864461bf712c7d553e1e93e2d70499d017ab1155de70c042bf35177ffa48736",
+    "validation/evidence/reference-model/KGD-fine-maintained-accepted-through0p09502-r1-stable-enrichment-constraint-work-r1.json": "b45342707ca7ab2bd74be7d99517673cd953fec0d96bc2ad44354a36b9a0cc02",
+    "validation/evidence/reference-model/KGD-fine-maintained-accepted-through0p09502-r1-original-audits-r2-matrix-storage.json": "50ad4aab1613e64c639896223631859333a6cd23fa0146bfbbf9f4fd1a657f8b",
+    "validation/evidence/reference-model/KGD-fine-maintained-accepted-through0p09502-r1-constraint-audits-r3-execution.json": "f550c61dacc68626b7a4577e2f94c8b882f19c994d9b812b78a08627e1c9a681",
+    "validation/evidence/reference-model/KGD-fine-maintained-accepted-through0p09502-r1.json": "ed6f83816f4fb2b2e24433914670239176d5e99bcfd43859c373be77c49672b6",
+    "build/reference-model/wilson-landis/KGD-fine-maintained-accepted-through0p09502-r1.e": "cffdfe46a729781504add6063cf2ef77397aa04ad9fb91fb256921aeb17db215"
+  }
+}

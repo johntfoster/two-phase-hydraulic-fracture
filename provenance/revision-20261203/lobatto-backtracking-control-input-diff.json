@@ -1,0 +1,21 @@
+{
+  "scope": "Fresh solver control; only basic to bt line-search option changes in input decks",
+  "input_sha256": {
+    ".agent-runtime/reference-model/wilson-landis/kgd-printed-viscosity-corner-R40-h0p2-lobatto7-mpi4-preflight.i": "b51d986f15d9fd969e616bb1f4bf233a19fd7e6c9f3bb6bf9c8ee16c3609d8c3",
+    ".agent-runtime/reference-model/wilson-landis/kgd-printed-viscosity-corner-R40-h0p2-lobatto7-mpi4-bt-preflight.i": "457c9a1fdbfbfccf18410d0a7394f28ed253a62762b3b093bf905b78b21ff65a"
+  },
+  "unified_diff": [
+    "--- .agent-runtime/reference-model/wilson-landis/kgd-printed-viscosity-corner-R40-h0p2-lobatto7-mpi4-preflight.i\n",
+    "+++ .agent-runtime/reference-model/wilson-landis/kgd-printed-viscosity-corner-R40-h0p2-lobatto7-mpi4-bt-preflight.i\n",
+    "@@ -353,7 +353,7 @@\n",
+    "   nl_rel_tol = 1e-8",
+    "   nl_max_its = 40",
+    "   petsc_options_iname = '-snes_type -ksp_type -pc_type -pc_factor_mat_solver_type -mat_mumps_icntl_24 -mat_mumps_icntl_25 -mat_mumps_cntl_3 -mat_mumps_icntl_14 -snes_linesearch_type'",
+    "-  petsc_options_value = 'vinewtonrsls preonly lu mumps 1 0 1e-14 400 basic'",
+    "+  petsc_options_value = 'vinewtonrsls preonly lu mumps 1 0 1e-14 400 bt'",
+    "   [Quadrature]",
+    "     type = GAUSS_LOBATTO",
+    "     order = ELEVENTH"
+  ],
+  "passed": true
+}

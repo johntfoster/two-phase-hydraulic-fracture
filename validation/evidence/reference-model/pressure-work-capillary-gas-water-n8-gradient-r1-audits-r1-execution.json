@@ -1,0 +1,130 @@
+{
+  "case": "pressure-work-capillary-gas-water-n8-gradient-r1",
+  "started_unix": 1796698599.0732112,
+  "stage": "complete_short_loading_gates_passed",
+  "stages": [
+    {
+      "label": "transfer",
+      "command": [
+        "/home/jfoster/miniconda3/envs/moose/bin/python3",
+        "validation/reference_model/verify_prepared_intrinsic_transfer.py",
+        "pressure-work-capillary-gas-water-n8-gradient-r1",
+        "--require-exact-boundary",
+        "--require-exact-seed",
+        "--name",
+        "pressure-work-capillary-gas-water-n8-gradient-r1-transfer-r1"
+      ],
+      "exit_code": 0,
+      "receipt": "validation/evidence/reference-model/pressure-work-capillary-gas-water-n8-gradient-r1-transfer-r1.json"
+    },
+    {
+      "label": "domain",
+      "command": [
+        "/home/jfoster/miniconda3/envs/moose/bin/python3",
+        "validation/reference_model/audit_qualified_compliant_domain.py",
+        "pressure-work-capillary-gas-water-n8-gradient-r1",
+        "--name",
+        "pressure-work-capillary-gas-water-n8-gradient-r1-domain-r1"
+      ],
+      "exit_code": 0,
+      "receipt": "validation/evidence/reference-model/pressure-work-capillary-gas-water-n8-gradient-r1-domain-r1.json"
+    },
+    {
+      "label": "mass",
+      "command": [
+        "/home/jfoster/miniconda3/envs/moose/bin/python3",
+        "validation/reference_model/audit_both_phase_compliant_mass.py",
+        "pressure-work-capillary-gas-water-n8-gradient-r1",
+        "--name",
+        "pressure-work-capillary-gas-water-n8-gradient-r1-mass-r1"
+      ],
+      "exit_code": 0,
+      "receipt": "validation/evidence/reference-model/pressure-work-capillary-gas-water-n8-gradient-r1-mass-r1.json"
+    },
+    {
+      "label": "mechanical",
+      "command": [
+        "/home/jfoster/miniconda3/envs/moose/bin/python3",
+        "validation/reference_model/audit_scalar_root_batched_mechanical.py",
+        "pressure-work-capillary-gas-water-n8-gradient-r1",
+        "--name",
+        "pressure-work-capillary-gas-water-n8-gradient-r1-mechanical-r1"
+      ],
+      "exit_code": 0,
+      "receipt": "validation/evidence/reference-model/pressure-work-capillary-gas-water-n8-gradient-r1-mechanical-r1.json"
+    },
+    {
+      "label": "damage-ledger",
+      "command": [
+        "/home/jfoster/miniconda3/envs/moose/bin/python3",
+        "validation/reference_model/measure_damage_bound_work_r2.py",
+        "pressure-work-capillary-gas-water-n8-gradient-r1",
+        "--mechanical",
+        "pressure-work-capillary-gas-water-n8-gradient-r1-mechanical-r1",
+        "--states",
+        "1",
+        "2",
+        "3",
+        "4",
+        "--name",
+        "pressure-work-capillary-gas-water-n8-gradient-r1-damage-ledger-r1"
+      ],
+      "exit_code": 0,
+      "receipt": "validation/evidence/reference-model/pressure-work-capillary-gas-water-n8-gradient-r1-damage-ledger-r1.json"
+    },
+    {
+      "label": "constrained-work",
+      "command": [
+        "/home/jfoster/miniconda3/envs/moose/bin/python3",
+        "validation/reference_model/audit_intrinsic_pressure_gradient_mechanical.py",
+        "pressure-work-capillary-gas-water-n8-gradient-r1",
+        "--raw-mechanical",
+        "pressure-work-capillary-gas-water-n8-gradient-r1-mechanical-r1",
+        "--nodal-ledger",
+        "pressure-work-capillary-gas-water-n8-gradient-r1-damage-ledger-r1",
+        "--domain-gate",
+        "pressure-work-capillary-gas-water-n8-gradient-r1-domain-r1",
+        "--pressure-reader-qualification",
+        "intrinsic-pressure-compiled-work-pairing-r1",
+        "--name",
+        "pressure-work-capillary-gas-water-n8-gradient-r1-constrained-work-r1"
+      ],
+      "exit_code": 0,
+      "receipt": "validation/evidence/reference-model/pressure-work-capillary-gas-water-n8-gradient-r1-constrained-work-r1.json"
+    },
+    {
+      "label": "fluid-work",
+      "command": [
+        "/home/jfoster/miniconda3/envs/moose/bin/python3",
+        "validation/reference_model/audit_intrinsic_pressure_gradient_fluid.py",
+        "pressure-work-capillary-gas-water-n8-gradient-r1",
+        "--mechanical",
+        "pressure-work-capillary-gas-water-n8-gradient-r1-constrained-work-r1",
+        "--name",
+        "pressure-work-capillary-gas-water-n8-gradient-r1-fluid-work-r1"
+      ],
+      "exit_code": 0,
+      "receipt": "validation/evidence/reference-model/pressure-work-capillary-gas-water-n8-gradient-r1-fluid-work-r1.json"
+    },
+    {
+      "label": "fluid-constraint-work",
+      "command": [
+        "/home/jfoster/miniconda3/envs/moose/bin/python3",
+        "validation/reference_model/audit_fluid_damage_constraint_work.py",
+        "pressure-work-capillary-gas-water-n8-gradient-r1",
+        "--fluid",
+        "pressure-work-capillary-gas-water-n8-gradient-r1-fluid-work-r1",
+        "--mechanical",
+        "pressure-work-capillary-gas-water-n8-gradient-r1-constrained-work-r1",
+        "--name",
+        "pressure-work-capillary-gas-water-n8-gradient-r1-fluid-constraint-work-r1"
+      ],
+      "exit_code": 0,
+      "receipt": "validation/evidence/reference-model/pressure-work-capillary-gas-water-n8-gradient-r1-fluid-constraint-work-r1.json"
+    }
+  ],
+  "observed_unix": 1796698630.0563798,
+  "passed": true,
+  "propagation_verified": false,
+  "physical_opening_resolution_verified": false
+}

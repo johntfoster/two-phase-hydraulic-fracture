@@ -1,0 +1,54 @@
+{
+  "scope": "Capture and check native initial fields while the continued solve is live.\n\nUse the existing5e-11 absolute native-field gate. Bind an immutable snapshot\nof the initial slice rather than the growing Exodus file. Checkpoints and\nsubsequent history ledgers remain separate requirements.\n",
+  "source": "physical-stiff-water-low-permeability-n24-component-gauge-r1",
+  "case": "physical-stiff-water-low-permeability-n24-component-gauge-t1p05-r1",
+  "initial_snapshot": "build/reference-model/physical-stiff-water-low-permeability-n24-component-gauge-t1p05-r1-live-initial-r1-initial.npz",
+  "capture_source_path": "build/reference-model/physical-stiff-water-low-permeability-n24-component-gauge-t1p05-r1.e",
+  "source_final_time": 0.1,
+  "native_initial_time": 0.1,
+  "stable_double_capture": true,
+  "errors": {
+    "vals_nod_var1": 0.0,
+    "vals_nod_var2": 0.0,
+    "vals_nod_var3": 0.0,
+    "vals_nod_var4": 0.0,
+    "vals_nod_var5": 0.0,
+    "vals_nod_var6": 0.0,
+    "vals_nod_var7": 0.0,
+    "vals_nod_var8": 0.0,
+    "vals_elem_var1eb1": 0.0,
+    "vals_elem_var2eb1": 0.0,
+    "vals_elem_var3eb1": 0.0
+  },
+  "maximum_absolute_field_difference": 0.0,
+  "absolute_gate": 5e-11,
+  "passed": true,
+  "observed_rank_processes": [
+    {
+      "pid": 3537787,
+      "rank": 0,
+      "birth_ticks": 14222866,
+      "libraries": {
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/vi-field-split-cohort-r3/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "6163b11dd70814a69d2da37efe6e5456a51b6d0fbd1b778d15df848e58493da6"
+      }
+    },
+    {
+      "pid": 3537791,
+      "rank": 1,
+      "birth_ticks": 14222867,
+      "libraries": {
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/vi-field-split-cohort-r3/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "6163b11dd70814a69d2da37efe6e5456a51b6d0fbd1b778d15df848e58493da6"
+      }
+    }
+  ],
+  "material_history_or_subsequent_balances_verified": false,
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/verify_live_native_initial_fields.py": "917104a0899c509ac98cf2fa5d785939a92ca7afbc8d1479d67acd4eeedac456",
+    "validation/evidence/reference-model/physical-stiff-water-low-permeability-n24-component-gauge-r1.json": "b4d36871ad3c34bc5d7d298097667f592f1e7d2b01b563abef47781c22830d4f",
+    "build/reference-model/physical-stiff-water-low-permeability-n24-component-gauge-r1.e": "98ef9617a37eb030aea97642bee170d4dcabc9ec394cd0dd10c31e3883376732",
+    ".agent-runtime/reference-model/physical-stiff-water-low-permeability-n24-component-gauge-t1p05-r1/input-control.json": "5ff69197185c79b98688c2ac460efdef01013eae83b4b039579c8bb933a49744",
+    ".agent-runtime/reference-model/physical-stiff-water-low-permeability-n24-component-gauge-t1p05-r1/flow.i": "9d17424ddd6b57e8dc714b4bcf720d9d3a3b92c6a7239e6118f3c44db888a713",
+    ".agent-runtime/reference-model/physical-stiff-water-low-permeability-n24-component-gauge-t1p05-r1/physical-stiff-water-low-permeability-n24-component-gauge-t1p05-r1-handle.json": "5d4e9fcc64c54f164bb19a067b3555e2d131651262cf6545fa9fce3d8aa660b7",
+    "build/reference-model/physical-stiff-water-low-permeability-n24-component-gauge-t1p05-r1-live-initial-r1-initial.npz": "b6560bf301e998adaa7317a447c281ae88bc3660a61fa0dba64e1ed06bd7597a"
+  }
+}

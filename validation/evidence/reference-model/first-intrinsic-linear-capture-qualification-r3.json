@@ -1,0 +1,100 @@
+{
+  "passed": true,
+  "scope": "Capture the first loaded Jacobian without factorization; source-free states agree, independently evaluated residual matches the deliberately unconverged KSP, and the exported system solves independently.",
+  "case": "pressure-work-capillary-gas-water-n8-first-linear-capture-mpi4-r2",
+  "roundoff_evaluation": {
+    "rows": 2029,
+    "nonzeros": 292795,
+    "maximum_row_nonzeros": 299,
+    "rhs_norm": 8.905629531483752e-05,
+    "residual_norm": 6.992408199341595e-05,
+    "same_saved_system_residual_comparison_bound": 1.1041791628863516e-11,
+    "strict_solution_gate": 8.905629531483751e-16,
+    "all_entries_finite": true
+  },
+  "rejected_monitor_controls": [
+    "zero",
+    "one_percent_relative_error"
+  ],
+  "strict_solution_gate_unchanged": true,
+  "source_free_field_maximum_absolute_difference": 0.0,
+  "source_free_field_gate": 5e-11,
+  "monitored_true_residual": 6.992408199278e-05,
+  "records": [
+    {
+      "label": "check-known-unconverged",
+      "command": [
+        "mpiexec",
+        "-n",
+        "4",
+        "build/reference-model/saved-linear-system-probe-r2/saved-linear-system",
+        "-matrix_file",
+        "build/reference-model/pressure-work-capillary-gas-water-n8-first-linear-capture-mpi4-r2-linear-system/matrix.bin",
+        "-rhs_file",
+        "build/reference-model/pressure-work-capillary-gas-water-n8-first-linear-capture-mpi4-r2-linear-system/rhs.bin",
+        "-solution_file",
+        "build/reference-model/pressure-work-capillary-gas-water-n8-first-linear-capture-mpi4-r2-linear-system/solution.bin"
+      ],
+      "exit_code": 2,
+      "report": {
+        "rows": 2029,
+        "columns": 2029,
+        "nonzeros": 292795,
+        "rhs_norm": 8.905629531483752e-05,
+        "residual_norm": 6.992408199314707e-05,
+        "gate": 8.905629531483751e-16,
+        "solution_difference_norm": 0.0,
+        "iterations": 0,
+        "reason": 0,
+        "passed": false
+      },
+      "log": ".agent-runtime/pressure-work-capillary-gas-water-n8-first-linear-capture-mpi4-r2-checks-r3/check-known-unconverged.log"
+    },
+    {
+      "label": "solve-same-exported-system",
+      "command": [
+        "mpiexec",
+        "-n",
+        "4",
+        "build/reference-model/saved-linear-system-probe-r2/saved-linear-system",
+        "-matrix_file",
+        "build/reference-model/pressure-work-capillary-gas-water-n8-first-linear-capture-mpi4-r2-linear-system/matrix.bin",
+        "-rhs_file",
+        "build/reference-model/pressure-work-capillary-gas-water-n8-first-linear-capture-mpi4-r2-linear-system/rhs.bin",
+        "-solution_file",
+        "build/reference-model/pressure-work-capillary-gas-water-n8-first-linear-capture-mpi4-r2-linear-system/solution.bin",
+        "-solve",
+        "-pc_type",
+        "lu",
+        "-pc_factor_mat_solver_type",
+        "superlu_dist"
+      ],
+      "exit_code": 0,
+      "report": {
+        "rows": 2029,
+        "columns": 2029,
+        "nonzeros": 292795,
+        "rhs_norm": 8.905629531483752e-05,
+        "residual_norm": 2.4814542482388846e-16,
+        "gate": 8.905629531483751e-16,
+        "solution_difference_norm": 0.10412413236367232,
+        "iterations": 1,
+        "reason": 2,
+        "passed": true
+      },
+      "log": ".agent-runtime/pressure-work-capillary-gas-water-n8-first-linear-capture-mpi4-r2-checks-r3/solve-same-exported-system.log"
+    }
+  ],
+  "physical_loaded_execution_accepted": false,
+  "large_export_verified": false,
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/verify-first-linear-capture-r3.py": "7cf9fd67ba2613600539168924b25c3f9f85fc5f383dfa71d3f0c94bdfdcf495",
+    "validation/reference_model/saved_linear_roundoff.py": "26397673631872d26d3532632a6c6bad4aa4fefb10a4c80ed1d037db1c555fba",
+    "validation/evidence/reference-model/pressure-work-capillary-gas-water-n8-first-linear-capture-mpi4-r2-capture-r1.json": "bff891739c4e880965e4e63ea840c24e0549fb83829f6dc83c466828398ae95d",
+    "build/reference-model/pressure-work-capillary-gas-water-n8-superlu-dist-mpi4-r1.e": "9eef6aac057b02d7274c673283024f910004e90fa563e161a258d58ae9df0d6d",
+    "build/reference-model/pressure-work-capillary-gas-water-n8-first-linear-capture-mpi4-r2.e": "378cedb5dec0f87bfdaf8ee59301e9df088c1c4ed9e0b9baed1a9f6333e44be6",
+    "build/reference-model/saved-linear-system-probe-r2/saved-linear-system": "8e09caa0fa02c4483a72f72b84a6b6cec34289febba81cc5577f985936b0c5a8",
+    ".agent-runtime/pressure-work-capillary-gas-water-n8-first-linear-capture-mpi4-r2-checks-r3/check-known-unconverged.log": "eafc07afd04af94c7c4fa019ec5cc10af4cafa1b0be80ad54bf4d896e41fcba5",
+    ".agent-runtime/pressure-work-capillary-gas-water-n8-first-linear-capture-mpi4-r2-checks-r3/solve-same-exported-system.log": "970fcbf68fdeb3a1bd9bcc61f7be4e6fb7521e4759857fe7d994d43d23ceb3f7"
+  }
+}

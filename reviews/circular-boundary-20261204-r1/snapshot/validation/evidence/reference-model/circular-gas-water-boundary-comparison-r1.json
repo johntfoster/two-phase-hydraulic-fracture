@@ -1,0 +1,113 @@
+{
+  "scope": "Bind gas/water MPI, refinement and incompressible-limit comparisons.",
+  "cases": [
+    {
+      "case": "circular-gas-water-compressible-n2-r2",
+      "initial_scalar_integrals_requested": true,
+      "minimum_saturation": 0.24936641050071032,
+      "maximum_saturation": 0.27,
+      "minimum_intrinsic_density": 0.9985322920596138,
+      "maximum_cell_mass_residual": 5.073665012428341e-14,
+      "maximum_relative_weak_work_defect": 6.567310973118737e-16,
+      "final_body_power": 0.44644092915189826,
+      "final_energy_rate": 0.06438014420577788,
+      "final_discrete_chemical_power_defect": -6.705198906391708e-08
+    },
+    {
+      "case": "circular-gas-water-compressible-n4-r2",
+      "initial_scalar_integrals_requested": true,
+      "minimum_saturation": 0.24933057366765696,
+      "maximum_saturation": 0.27,
+      "minimum_intrinsic_density": 0.9984956512786564,
+      "maximum_cell_mass_residual": 1.589700593385146e-14,
+      "maximum_relative_weak_work_defect": 6.227800140530384e-16,
+      "final_body_power": 0.445672227581554,
+      "final_energy_rate": 0.06423353095758035,
+      "final_discrete_chemical_power_defect": -6.785359768923191e-09
+    },
+    {
+      "case": "circular-gas-water-compressible-n2-halfstep-r2",
+      "initial_scalar_integrals_requested": true,
+      "minimum_saturation": 0.2493641832769392,
+      "maximum_saturation": 0.27,
+      "minimum_intrinsic_density": 0.9985161051569348,
+      "maximum_cell_mass_residual": 1.4412440425132234e-13,
+      "maximum_relative_weak_work_defect": 8.766567319089987e-16,
+      "final_body_power": 0.4449258226699075,
+      "final_energy_rate": 0.07132819818644891,
+      "final_discrete_chemical_power_defect": -7.136691672156759e-08
+    }
+  ],
+  "MPI_maximum_scaled_field_errors": {
+    "vgx": 5.828670879282072e-16,
+    "vgy": 3.885780586188048e-16,
+    "vwx": 5.551115123125783e-17,
+    "vwy": 8.326672684688674e-17,
+    "pw": 9.324138683375338e-18,
+    "sg": 5.551115123125783e-17,
+    "pressure_cell": 6.091278621501691e-18,
+    "saturation_cell": 1.1590375333754219e-17,
+    "entropy_viscosity": 2.148008974885371e-13,
+    "entropy_residual": 2.671474153004283e-15,
+    "linear_viscosity": 3.3751225255345423e-16,
+    "transport_speed": 2.0561330479909774e-16,
+    "gas_mass_cell": 1.1102230246251565e-16,
+    "water_mass_cell": 0.0,
+    "reaction_g": 2.7755575615628914e-17,
+    "reaction_w": 2.7755575615628914e-17
+  },
+  "incompressible_physical_limit_maximum_errors": {
+    "vgx": 1.304512053934559e-15,
+    "vgy": 9.71445146547012e-16,
+    "vwx": 1.5265566588595902e-16,
+    "vwy": 1.491862189340054e-16,
+    "pw": 1.6306400674181987e-16,
+    "sg": 0.0,
+    "pressure_cell": 4.7027269231558755e-18,
+    "saturation_cell": 2.371471520645793e-18,
+    "reaction_g": 1.0972125985553305e-16,
+    "reaction_w": 1.5092094240998222e-16
+  },
+  "uniform_entropy_sensor_precision": {
+    "original_threshold": 2e-07,
+    "original_scaled_error": 4.092869844018261e-07,
+    "strict_gate_passed": false,
+    "unnormalized_residual_difference": 6.135614556521113e-16,
+    "viscosity_to_residual_amplification": 667067627.2629019,
+    "estimated_one_ulp_saturation_storage_viscosity_sensitivity": 9.869320879122408e-06,
+    "interpretation": "Constant-entropy floor amplifies residual roundoff. This diagnostic does not back-certify the failed strict scalar sensor gate. The independent physical reduction and nonuniform-saturation detector gates are separate."
+  },
+  "coupled_transient_Jacobian_defects": [
+    2.95054e-09,
+    5.53812e-09,
+    5.5475e-09,
+    5.48688e-09,
+    5.34987e-09,
+    5.3143e-09
+  ],
+  "negative_controls": {
+    "current_instead_of_frozen_viscosity_cell_residual": 0.061009736244736906,
+    "omitted_continuous_adjoint_residual": 0.00024522774782172126,
+    "omitted_pressure_fraction_face_relative_work_defect": 5.878846636400053e-07,
+    "omitted_boundary_pressure_lift_relative_work_defect": 0.0005131078764369868
+  },
+  "bindings": {
+    "validation/evidence/reference-model/circular-gas-water-compressible-n2-r2.json": "3203d8274941a26b9bf63f1176897555b00582f1a026838fa7d4bfc3787e517d",
+    "validation/evidence/reference-model/circular-gas-water-compressible-n2-audit-r2.json": "be9f623b7f488b6d684f563f5588722ad48f1ac1ad494a6009f9e0a8d5bc7331",
+    "validation/evidence/reference-model/circular-gas-water-compressible-n2-mpi2-r2.json": "6a4aa1f61b6b79b97c353e1f599abb21d1e89f174b88d1292e61c9230dc80723",
+    "validation/evidence/reference-model/circular-gas-water-compressible-n2-mpi2-audit-r2.json": "e337ee865d668be6bc0fb16b11bac4398ed6c302c4b449d2e423368461b1d8b1",
+    "validation/evidence/reference-model/circular-gas-water-compressible-n4-r2.json": "1c0c2104a8ee9f9f35e37c3d9200d512219e2d1e156ef255ded3de9b2f4ac2a2",
+    "validation/evidence/reference-model/circular-gas-water-compressible-n4-audit-r2.json": "0d2660866dc368acb63f5a253442df4e5f0e71b4b1b2463d110ecc315e21d099",
+    "validation/evidence/reference-model/circular-gas-water-compressible-n2-halfstep-r2.json": "3bb72d9aed904210852b071cc283807f75839efb5b76f9a8283693398550dfea",
+    "validation/evidence/reference-model/circular-gas-water-compressible-n2-halfstep-audit-r2.json": "eaf8f5a8382c4a521ec29036d19a7651ba62062553d458b41e72a2e9920c03f4",
+    "validation/evidence/reference-model/circular-gas-water-compressible-n2-jacobian-r2.json": "87920a7cc55aac983eb4c0a7b56549f92ed2d1e37fdd91f4526c9487bcafc3ae",
+    "validation/evidence/reference-model/circular-gas-water-compressible-n2-jacobian-audit-r2.json": "3e6af768cfda508f26d09f0586480935827cd36a08346cd0a51120c0e43da812",
+    "validation/evidence/reference-model/circular-gas-water-incompressible-uniform-n2-r2.json": "68a5bf8a0d96711abfaa171480b95cb4af5ef68bf095aebc2c0f24ddc9f3dd31",
+    "validation/evidence/reference-model/circular-gas-water-incompressible-uniform-n2-physical-report-r3.json": "fa3fa7e9c933619e82a31becccde35a1d2250b38392faa6c66d061a63a71f702",
+    "validation/evidence/reference-model/circular-water-flow-n2-r2.json": "cf1168aef0ecc10228ddea0b3980e7acc323db96af071c44b68081e95e31ef5d",
+    ".agent-runtime/circular-two-fluid-sensor-diagnostic/details.json": "c3e55d1484b49c6ad6b526bbe84c3ba68bd5c1c95eaafc7790b6c221b0515678",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/compare_circular_two_fluid.py": "0bb6b79489c0a9f78d14245c1726035218fffa981ac2a7084bb69238d1dce6e9"
+  },
+  "artifact": "build/reference-model/wilson-landis/circular-gas-water-boundary-comparison-r1.pdf",
+  "artifact_sha256": "fc025e3bb3053da42dc4aa918d93acd7bcc1c173a77df14d6705071bee4231d3"
+}

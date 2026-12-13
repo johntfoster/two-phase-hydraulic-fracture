@@ -1,0 +1,84 @@
+{
+  "scope": "Independent curved-mesh KGD phase storage and complete CG/P0 mass rows.\n\nAlso record physical heating and numerical pressure work for a subsequent\ncombined interior/exterior weak-work audit. Mass acceptance alone does not\nestablish that work identity, propagation or source-figure agreement.\n",
+  "passed": true,
+  "gates": {
+    "constitutive_average": true,
+    "global_mass": true,
+    "all_cell_mass_rows": true,
+    "all_continuous_mass_rows": true,
+    "prepared_fields": true,
+    "sampled_pore_admissibility": true
+  },
+  "case": "circular-kgd-hydraulic-eta0p125-two-step-r1",
+  "accepted_steps": 2,
+  "final_time": 0.01024,
+  "maximum_constitutive_average_defect": 2.5110122314764283e-16,
+  "opening_scale": 0.125,
+  "comparison_final_time": 2e-05,
+  "comparison_normalized_defects": {
+    "constitutive_average": 2.0088097851811426e-15,
+    "global_mass": 6.04907770365194e-14,
+    "cell_mass_rate": 9.059263691064541e-10,
+    "continuous_mass_rate": 5.548024454587048e-10,
+    "initial_fields": 5.551115123125783e-17
+  },
+  "comparison_normalized_initial_field_defects": {
+    "ux": 1.3234889800848443e-22,
+    "uy": 2.6469779601696886e-22,
+    "damage_Q1_degrees_of_freedom": 5.551115123125783e-17,
+    "damage_all_bulk_Q2_locations_reconstructed_from_Q1": 5.551115123125783e-17
+  },
+  "maximum_global_mass_defect": 7.561347129564924e-15,
+  "maximum_cell_mass_rate_defect": 2.211734299576304e-13,
+  "maximum_continuous_mass_rate_defect": 1.354498157858166e-13,
+  "maximum_initial_field_defect": 5.551115123125783e-17,
+  "initial_field_defects": {
+    "ux": 1.6543612251060553e-23,
+    "uy": 3.3087224502121107e-23,
+    "damage_Q1_degrees_of_freedom": 5.551115123125783e-17,
+    "damage_all_bulk_Q2_locations_reconstructed_from_Q1": 5.551115123125783e-17
+  },
+  "initial_case": "circular-kgd-hydraulic-eta0p125-two-step-r1-prepare",
+  "initialization": "mechanical_preparation_transfer",
+  "raw_exodus_interpolated_damage_difference": 3.146748371155873e-07,
+  "damage_comparison_scope": "Q1 degrees of freedom and their bulk interpolation; non-DOF midside output averaging on lower-dimensional boundary is recorded separately",
+  "minimum_volume_pore_fraction": 0.0009932161504392525,
+  "bulk_elements": 456,
+  "lower_boundary_elements_excluded": true,
+  "reference_area": 706.8579641779698,
+  "expected_quarter_circle_area": 706.8583470577034,
+  "source_containing_bulk_elements": 1,
+  "cell_h_reconstruction_maximum_defect": 8.881784197001252e-16,
+  "power_components": {
+    "source_power": [
+      0.0,
+      3.589079142365445e-10,
+      7.09642434158478e-10
+    ],
+    "physical_heating": [
+      0.0,
+      1.7339461109831984e-12,
+      6.762135850464803e-12
+    ],
+    "numerical_pressure_work": [
+      0.0,
+      9.208691995081246e-12,
+      3.103857829009173e-11
+    ],
+    "interior_energy": [
+      4.48347318163851e-08,
+      4.4835615937562444e-08,
+      4.4838202529119975e-08
+    ]
+  },
+  "combined_interior_exterior_weak_work_verified": false,
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/verify_circular_kgd_mass.py": "ecc0b9344a8b29943a77ee7d618a47143002b89011ad6ffdf941bdd2aec9b6ac",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/circular_kgd_fields.py": "8fb9f42a9f2e9be1e1a953d65358431fe63ecbbca5b88a20ec57d5867038fdcc",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/batched_pressure_potential.py": "2baa47fcebd1e163fb37d81a18c929f89560c941bcdca8813921f5b8729d6cde",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/model.py": "800a8ab8b723017ef1f7bc79df5a0ec383c7756217aa466d593c714122ff2bc5",
+    "validation/evidence/reference-model/circular-kgd-hydraulic-eta0p125-two-step-r1.json": "7326125ddb0cf88a39b68e49868600329631c5d5ad9e1dc5664aa68f35a06313",
+    "build/reference-model/wilson-landis/circular-kgd-hydraulic-eta0p125-two-step-r1.e": "4094d3b3e3f33a13bfe7eb7018c71c89f640dde2340b361bf6bbdaabfb8212a4",
+    "build/reference-model/wilson-landis/circular-kgd-hydraulic-eta0p125-two-step-r1-prepare.e": "adeb3eff44f142200515240dd9ec093ab605ca2c3a1323646a08dc75ec0792bd"
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "recorded_utc": "2026-12-08T15:33:06.237796+00:00",
+  "previous_goal_turn_classification": "progress: matched-volume storage result incorporated in the64-page manuscript; mobility diagnostic launched",
+  "current_goal_turn_classification": "progress: low-storage minimum-step failure confirmed, immutable accepted checkpoint captured, fixed-original-damage-gate auditor implemented and pinned-environment stopping/mobility controls launched",
+  "source_low_storage": {
+    "case": "WL-toughness-h0p5-R160-eta0p01-porosity1e-6-prefix-r1",
+    "exit_code": 1,
+    "last_accepted_time": 1289.106580831928,
+    "reason": "Nonlinear solve failed at minimum dt=.078125; observed residual plateau about4.921677e-12",
+    "roundoff_as_sole_cause_proven": false,
+    "original_run_not_restarted": true
+  },
+  "launch_failure_disposition": "System MPI4 launcher failed during MPI initialization for the two-rank control. Corrected launch uses the activated pinned OpenMPI5 environment. One-rank system-MPI mobility attempt retired by signaling only its verified owned launcher; all records preserved.",
+  "controls": [
+    {
+      "case": "KGD-low-storage-native-stopping1e-11-one-step-r3",
+      "kind": "stopping",
+      "actual_launcher": "/home/jfoster/miniconda3/envs/moose/bin/prte",
+      "live_witness": {
+        "mpi": {
+          "pid": 3731750,
+          "birth_ticks": 19599910
+        },
+        "workers": [
+          {
+            "pid": 3731767,
+            "birth_ticks": 19599921,
+            "rank": 0,
+            "library_sha256": "f79f04a964e664433c6c673316f7dcf7b783399ac11807743939f6bba34284a5"
+          },
+          {
+            "pid": 3731768,
+            "birth_ticks": 19599921,
+            "rank": 1,
+            "library_sha256": "f79f04a964e664433c6c673316f7dcf7b783399ac11807743939f6bba34284a5"
+          }
+        ]
+      },
+      "queue_launch": ".agent-runtime/detached-launches/KGD-low-storage-stopping-original-gates-r1-launch.json",
+      "queue_pid": 3737685,
+      "physical_acceptance": false,
+      "independent_damage_gate": 1e-12,
+      "session_id": 43638
+    },
+    {
+      "case": "KGD-toughness-permeability-factor1e-3-first-step-r2",
+      "kind": "permeability",
+      "actual_launcher": "/home/jfoster/miniconda3/envs/moose/bin/prte",
+      "live_witness": {
+        "mpi": {
+          "pid": 3735907,
+          "birth_ticks": 19602686
+        },
+        "workers": [
+          {
+            "pid": 3735921,
+            "birth_ticks": 19602694,
+            "rank": 0,
+            "library_sha256": "f79f04a964e664433c6c673316f7dcf7b783399ac11807743939f6bba34284a5"
+          }
+        ]
+      },
+      "queue_launch": ".agent-runtime/detached-launches/KGD-permeability-pinned-first-step-audits-r1-launch.json",
+      "queue_pid": 3737687,
+      "physical_acceptance": false,
+      "independent_damage_gate": 1e-12,
+      "session_id": 90007
+    }
+  ],
+  "physical_gates_weakened": false,
+  "solver_stopping_threshold_is_a_separate_sensitivity": true,
+  "KGD_recovered": false,
+  "physical_opening_range_verified": null,
+  "canonical_manifest": "validation/evidence/reference-model/KGD-matched-storage-diagnosis-r1-manuscript.json",
+  "canonical_build_changed_this_turn": false,
+  "bindings": {
+    "validation/evidence/reference-model/WL-toughness-h0p5-R160-eta0p01-porosity1e-6-prefix-r1.json": "7d0100ef3551e85dc70bec043e5135271c601f1212b0aff79672d9133e9d9c7d",
+    "validation/evidence/reference-model/KGD-low-storage-stopping-control-preflight-r1.json": "82b17315c7b1ce688caf86937cefa24f0cde61d96b2785f217a1bcdb641378ef",
+    "validation/evidence/reference-model/KGD-low-storage-native-stopping1e-11-one-step-r2.json": "8e5132e6d3e0578084d3d5a98cd8eed360257699650df2003e65079d2ea910e6",
+    "validation/evidence/reference-model/KGD-permeability-system-MPI-launcher-disposition-r1.json": "28a184751a5602149ccdd6889d41d9af43d32a931285fb557d7f289f7007f968",
+    "validation/evidence/reference-model/KGD-toughness-permeability-factor1e-3-first-step-r1.json": "d539c7024e81ae7d459c545207a5c4ee09149f4d323a768acd165695a07c6516",
+    "validation/reference_model/wilson_landis/audit_fixed_damage_gate.py": "c235f19ee4b98b74f8d6c6cfc03ff8a6ff769c32b489402ed37e77507c0522a3",
+    "validation/reference_model/wilson_landis/replay_low_storage_stopping_control.py": "595d64692c3c472949e31786a0d63f4f18af704f7bf246c0cbc416e06386c383",
+    ".agent-runtime/queue-KGD-control-audits-r2.py": "5cd943ab72a6fb954929bb8b429a03abcb3f7eff49508c50eb6760ae7a2d9dbf",
+    ".agent-runtime/reference-model/wilson-landis/KGD-low-storage-native-stopping1e-11-one-step-r3/flow.i": "12e67b039023b612a854bf40bfc59168f48156fe8dbccff5657c237059322ef1",
+    ".agent-runtime/reference-model/wilson-landis/KGD-low-storage-native-stopping1e-11-one-step-r3/input-control.json": "56b532aaf27a88cf9ca2e726f55f664123eb6f571a1c937e96d722108812d5e6",
+    ".agent-runtime/detached-launches/KGD-low-storage-stopping-original-gates-r1-launch.json": "443fa3933fc132a06d665bb51f437f8cd9e837b4d4c49af7d030ad3586c62429",
+    ".agent-runtime/reference-model/wilson-landis/KGD-toughness-permeability-factor1e-3-first-step-r2/flow.i": "976164990d11a40de066fd0d4283c71b8e224459607c88be602f5a874ff56625",
+    ".agent-runtime/reference-model/wilson-landis/KGD-toughness-permeability-factor1e-3-first-step-r2/input-control.json": "86f26b43350b8690a08474b12147d40b02051bbb3a50dd5f72576f31e873a4d4",
+    ".agent-runtime/detached-launches/KGD-permeability-pinned-first-step-audits-r1-launch.json": "f8e5f7927d0be18ce4688a4ca6d59c3d65727dd23b59f7801dc8c5e58ec72a1a"
+  }
+}

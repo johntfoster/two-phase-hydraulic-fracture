@@ -1,0 +1,580 @@
+{
+  "passed": true,
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/fixed_channel_compliance.py": "107ce23f28d352afa7a06eb2fe087acf12f4e514d99ba140c7fb196ff43965cd",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/model.py": "800a8ab8b723017ef1f7bc79df5a0ec383c7756217aa466d593c714122ff2bc5",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/input_file.py": "2a981b5a4d908f2407aaad0d946c6f1636154b8b693c18c7703875d210575fd9",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/damaged_grain_reference.py": "801f602854ce7e51656d179aa31e6a507041de67dc73c48d70b2eef8123512f5",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/damaged-grain-compliance-cohort-r1/moose_app/four_phase_fracture-opt": "57e4f75b92a5bfb03969808d73a10c0b24f043e1af08ef3246019d127d5c375a",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/damaged-grain-compliance-cohort-r1/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "f79f04a964e664433c6c673316f7dcf7b783399ac11807743939f6bba34284a5",
+    "validation/evidence/reference-model/explicit-physical-grain-intrinsic-channel-r1-water_fraction_1e-06.json": "4862077dea304757d537c90a450604c4db5c1c527c5bb8ec270f305bea7cf220",
+    "validation/evidence/reference-model/explicit-physical-grain-intrinsic-channel-r1-water_fraction_0p25.json": "5ee21e9a8242a8cb0cb40ecf5587b11e77a6e7cc2880f02e1f8d6294116bffc2",
+    "validation/evidence/reference-model/explicit-physical-grain-intrinsic-channel-r1-water_fraction_0p75.json": "0c3c8a4881ebda1581b538f4b8c18a39fc900c94fa3c034db88f2365e05c6217",
+    "validation/evidence/reference-model/explicit-physical-grain-intrinsic-channel-r1-water_fraction_1.json": "6ab2af476c935bc2498fced123d6745452112a91a5efbf770fd0b0061b01fde6",
+    "validation/evidence/reference-model/explicit-physical-grain-intrinsic-channel-r1-gas_fraction_1e-06.json": "eb0ae645926f256aba215fe602d78e49daa3828966029a6995a09bce3c4043b9",
+    "validation/evidence/reference-model/explicit-physical-grain-intrinsic-channel-r1-gas_fraction_0p25.json": "77197e01410288dd8265a38b523ed95fdca556456835bd505e5abe4086e78e6c",
+    "validation/evidence/reference-model/explicit-physical-grain-intrinsic-channel-r1-gas_fraction_0p75.json": "fa2892bf5a1fe2ad8345cfd7729d3b70d4b6ca26b80d5bdddd90fc13c9ee5df9",
+    "validation/evidence/reference-model/explicit-physical-grain-intrinsic-channel-r1-gas_fraction_1.json": "57eb071dda6003fff2e81a0bdf897c585851ca6bc921f92e0d5154df4182393b",
+    "validation/evidence/reference-model/explicit-physical-grain-intrinsic-channel-r1-pure_gas.json": "95aac3cddbad9c977366f087e1845e438836622c295242115e912ff4ec750cde",
+    "validation/evidence/reference-model/explicit-physical-grain-intrinsic-channel-r1-two_fluids.json": "462a05bd9149d348fccb8fe3891d4c9e2facf528d286e45427de30023f69aaf8",
+    "validation/evidence/reference-model/explicit-physical-grain-intrinsic-channel-r1-width_half.json": "e466f990b1ce534d9a07acac33383cf0792949a41962caa8a3b91dd56372d381",
+    "validation/evidence/reference-model/explicit-physical-grain-intrinsic-channel-r1-width_double.json": "97800b10e4f22bb031b6fc48b0295176e0ea0728082dd34c4caa9d09db045704",
+    "validation/evidence/reference-model/explicit-physical-grain-intrinsic-channel-r1-blend.json": "45b9a5b2aab68bb188d51eb2ddf64823a164229506907fbaa9a063ed71d948e7",
+    "validation/evidence/reference-model/explicit-physical-grain-intrinsic-channel-r1-variable_fraction_work.json": "780a747d8814996b7fbb962082b4959be4cc3bbc5726c7b511f669482c0a0566",
+    "validation/evidence/reference-model/explicit-physical-grain-intrinsic-channel-r1-zero_solid_limit_g_0p001.json": "fdc2e8d414bfc564257eab266e46bb86ba8c246e91de7353cde937ff8a23f3f2",
+    "validation/evidence/reference-model/explicit-physical-grain-intrinsic-channel-r1-zero_solid_limit_g_1e-06.json": "c2a594f844c39e883c6dc2e96890c41ff34b1bc86de62364c7e57c873ffd5312",
+    "validation/evidence/reference-model/explicit-physical-grain-intrinsic-channel-r1-zero_solid_limit_g_1e-09.json": "fc1cc6b3fbf2bfdf83ec8875067a6c927415877265aabc9c1095ed8a76b9c0fa",
+    "validation/evidence/reference-model/explicit-physical-grain-intrinsic-channel-r1-zero_solid_limit_w_0p001.json": "836551581144983d00bc02e7c93ec6558c419e4affc052e91b151952d8af48bf",
+    "validation/evidence/reference-model/explicit-physical-grain-intrinsic-channel-r1-zero_solid_limit_w_1e-06.json": "c554e78a4a7a6c6efd1cff4833d9854631c79c76debbfeef554c3309cbc33666",
+    "validation/evidence/reference-model/explicit-physical-grain-intrinsic-channel-r1-zero_solid_limit_w_1e-09.json": "06f354836480905c39547a3b7939c5cbe9c9c55834c6a99e2c533584faa0ddee",
+    ".agent-runtime/reference-model/explicit-physical-grain-intrinsic-channel-r1/two_fluids.i": "cde3fe7723c9f956092cc5bed05129224385510fd17de7f2d3d9e8a2c9a0379d",
+    ".agent-runtime/reference-model/explicit-physical-grain-intrinsic-channel-r1/width_double.i": "5e361e1c6368d350b28b4c4ba3df4d8cd2600222eabb97923754791400807352",
+    ".agent-runtime/reference-model/explicit-physical-grain-intrinsic-channel-r1/water_fraction_1.i": "cb2a91b1d02953576fe95c9b00527a7716cb4c1ff10fe15b0f41666e53fb9371",
+    ".agent-runtime/reference-model/explicit-physical-grain-intrinsic-channel-r1/zero_solid_limit_g_1e-06.i": "bf68946a611cbb46bfe836ec1dc93c314934164d1099cfab7818f48cee94fa6d",
+    ".agent-runtime/reference-model/explicit-physical-grain-intrinsic-channel-r1/variable_fraction_work.i": "95a823b90ffe1b25c3ac7178c32056ee90a7a0d8d49aeab52e5b047026d282da",
+    ".agent-runtime/reference-model/explicit-physical-grain-intrinsic-channel-r1/zero_solid_limit_w_1e-09.i": "3d99c650e8453af0ab2d07b83992d9a525f2a2b907b9116ecf2e7067ab5057ae",
+    ".agent-runtime/reference-model/explicit-physical-grain-intrinsic-channel-r1/water_fraction_1e-06.i": "4ac5ab2f2850e921c28a0f10527ba4de6c1ff9a7d448d13639786c006e17e98d",
+    ".agent-runtime/reference-model/explicit-physical-grain-intrinsic-channel-r1/gas_fraction_1.i": "7810683f03f25797e2ed081e2a1ed19240236fbf0abd7793b81523e96025ee0f",
+    ".agent-runtime/reference-model/explicit-physical-grain-intrinsic-channel-r1/gas_fraction_0p75.i": "5b383db196c963b30f4ee23473ad58ccdfb3af848b9f2f67fdb2f7b4b8ca3ce5",
+    ".agent-runtime/reference-model/explicit-physical-grain-intrinsic-channel-r1/gas_fraction_0p25.i": "e5e0aac490687fa78c613cfd975c7ca885f8932801add7f92b196f604808da71",
+    ".agent-runtime/reference-model/explicit-physical-grain-intrinsic-channel-r1/blend.i": "a0754f65c0f74f222334b4cd9f1b17a94d99ae5c0b786b9f62471424435a0af5",
+    ".agent-runtime/reference-model/explicit-physical-grain-intrinsic-channel-r1/water_fraction_0p25.i": "04a90487e220a462ed6540cde5aa309e9ef4ce9481b19c745a51eef4a008400d",
+    ".agent-runtime/reference-model/explicit-physical-grain-intrinsic-channel-r1/pure_gas.i": "7810683f03f25797e2ed081e2a1ed19240236fbf0abd7793b81523e96025ee0f",
+    ".agent-runtime/reference-model/explicit-physical-grain-intrinsic-channel-r1/water_fraction_0p75.i": "a98029d747a3b78086f519fb0d3dd527995b09b57ca776950318c9bb54aa1f52",
+    ".agent-runtime/reference-model/explicit-physical-grain-intrinsic-channel-r1/zero_solid_limit_g_1e-09.i": "8ac33109b548ace859d6227c9498300df6cfd60bdf06c152e7105ae601126f05",
+    ".agent-runtime/reference-model/explicit-physical-grain-intrinsic-channel-r1/width_half.i": "969faa9f1070cb2c006e6eda0726ec22c3a39a3d93d327a4b885983520dbf4a5",
+    ".agent-runtime/reference-model/explicit-physical-grain-intrinsic-channel-r1/gas_fraction_1e-06.i": "f436157c857b7264ad80405e24266c97d5e293227fdf8bad4f497ce1525899e0",
+    ".agent-runtime/reference-model/explicit-physical-grain-intrinsic-channel-r1/zero_solid_limit_w_1e-06.i": "26bdc0ff7251ca387e0ff2011ea2e3bc868e4dd8b8c8ff0b457da4342e107eac",
+    ".agent-runtime/reference-model/explicit-physical-grain-intrinsic-channel-r1/zero_solid_limit_g_0p001.i": "8551e6daaf8af77e1692b577cb3d7d62a53194b2fdbd43cec2ef7d33e687014c",
+    ".agent-runtime/reference-model/explicit-physical-grain-intrinsic-channel-r1/zero_solid_limit_w_0p001.i": "9b40da5610f8d97dcaca9946a49f5cbefaf6a18ab7e16da699fe6e445fcd41b2",
+    ".agent-runtime/reference-model/explicit-physical-grain-intrinsic-channel-r1/explicit-physical-grain-intrinsic-channel-r1-gas_fraction_0p75.log": "e84a62822686f0b8b8f01f564513666bd6f09d63a5172fcdc37499c29e97756a",
+    ".agent-runtime/reference-model/explicit-physical-grain-intrinsic-channel-r1/explicit-physical-grain-intrinsic-channel-r1-two_fluids.log": "27f98d4b2eecef172f18f211c5913e969d00e78d819286e6fc15de9b536eddfd",
+    ".agent-runtime/reference-model/explicit-physical-grain-intrinsic-channel-r1/explicit-physical-grain-intrinsic-channel-r1-zero_solid_limit_g_1e-09.log": "11427e9870f990ac99eba22e2640e9c53f5662b95f99bb76f6258d5b4679c00c",
+    ".agent-runtime/reference-model/explicit-physical-grain-intrinsic-channel-r1/explicit-physical-grain-intrinsic-channel-r1-width_double.log": "10a7b6175e11f5b5c70f9bd1c14f4ece609913e28429850df05e65ed3efb9235",
+    ".agent-runtime/reference-model/explicit-physical-grain-intrinsic-channel-r1/explicit-physical-grain-intrinsic-channel-r1-blend.log": "56d2ae38e559dc77882cd551ae78c0323c91b2c741bce24d122be69bc7a85002",
+    ".agent-runtime/reference-model/explicit-physical-grain-intrinsic-channel-r1/explicit-physical-grain-intrinsic-channel-r1-zero_solid_limit_w_1e-09.log": "5145f4edc76e36ab40bb80659c480e4bf31ae8bd77408a4ae1c0944b25f45327",
+    ".agent-runtime/reference-model/explicit-physical-grain-intrinsic-channel-r1/explicit-physical-grain-intrinsic-channel-r1-gas_fraction_1e-06.log": "aef7591033c92f2f45eaa3e5bc7e0661c8acd3d6de04d0c4aa97a352fc16a4e5",
+    ".agent-runtime/reference-model/explicit-physical-grain-intrinsic-channel-r1/explicit-physical-grain-intrinsic-channel-r1-variable_fraction_work.log": "5012af6b886e3f878e8ac503b23f2c8e3c1547c663f45825befdefee309193d0",
+    ".agent-runtime/reference-model/explicit-physical-grain-intrinsic-channel-r1/explicit-physical-grain-intrinsic-channel-r1-zero_solid_limit_w_0p001.log": "43b1beb87b0b2f0bb46fb9c56c0feee8e7ad570f4af181939b1cd0fd7231fe37",
+    ".agent-runtime/reference-model/explicit-physical-grain-intrinsic-channel-r1/explicit-physical-grain-intrinsic-channel-r1-water_fraction_1e-06.log": "ec85caaafff7ddd6e3ff3025a463b241b829bc460da8bab83e7db822116cfa48",
+    ".agent-runtime/reference-model/explicit-physical-grain-intrinsic-channel-r1/explicit-physical-grain-intrinsic-channel-r1-zero_solid_limit_g_0p001.log": "f1e3a43bb721ba3fc8de08e52f41edd35b2f96521c18b61393fa7fe0a4ec9792",
+    ".agent-runtime/reference-model/explicit-physical-grain-intrinsic-channel-r1/explicit-physical-grain-intrinsic-channel-r1-gas_fraction_1.log": "84e3147e4b2157a6b18689630dd2ceaca74432036cc591bdc38b3afc5deac75d",
+    ".agent-runtime/reference-model/explicit-physical-grain-intrinsic-channel-r1/explicit-physical-grain-intrinsic-channel-r1-pure_gas.log": "8afaedd7ec77d8bf447cf66f3061c80f6a97554a4a0bd60440d90f56261bffd0",
+    ".agent-runtime/reference-model/explicit-physical-grain-intrinsic-channel-r1/explicit-physical-grain-intrinsic-channel-r1-zero_solid_limit_g_1e-06.log": "22ba28415fe5a675124f8d15c664641ed94d68e4de92f0a8306080acc6d5ca68",
+    ".agent-runtime/reference-model/explicit-physical-grain-intrinsic-channel-r1/explicit-physical-grain-intrinsic-channel-r1-width_half.log": "cd5912a5c85a78933d6a986d1b9553c82996666810c27f5e598c11212800833a",
+    ".agent-runtime/reference-model/explicit-physical-grain-intrinsic-channel-r1/explicit-physical-grain-intrinsic-channel-r1-water_fraction_0p25.log": "aee364aea919c3f421b11a003c5de269c712a702b08b9f56b0fbb1ce8a234c1a",
+    ".agent-runtime/reference-model/explicit-physical-grain-intrinsic-channel-r1/explicit-physical-grain-intrinsic-channel-r1-water_fraction_0p75.log": "b64d4aeb48c29bec694416a23fb546b75a067d1593c578e599aeee1935b3d4ad",
+    ".agent-runtime/reference-model/explicit-physical-grain-intrinsic-channel-r1/explicit-physical-grain-intrinsic-channel-r1-gas_fraction_0p25.log": "295264b8039629b56f7d627f676bf85164d955d7a2b4090c101b23ba6b01393d",
+    ".agent-runtime/reference-model/explicit-physical-grain-intrinsic-channel-r1/explicit-physical-grain-intrinsic-channel-r1-water_fraction_1.log": "3d26b1ba72299a4304ddeecf438cc3cd680fd3ff271f68da716f539ab345f260",
+    ".agent-runtime/reference-model/explicit-physical-grain-intrinsic-channel-r1/explicit-physical-grain-intrinsic-channel-r1-zero_solid_limit_w_1e-06.log": "584245edcb521b621c009d98905525d0660b2a3d1f5fa2cdb86b26d48941b662",
+    "build/reference-model/explicit-physical-grain-intrinsic-channel-r1/zero_solid_limit_w_0p001.csv": "c16a8336ea129025171258a8e67478ae69971b3a2c6ff6147b7f4494373074be",
+    "build/reference-model/explicit-physical-grain-intrinsic-channel-r1/gas_fraction_1e-06.csv": "d7acf1d09dd59a258731c7adcc04fb8814c2d6abf69c6d415b3dc136c5cded55",
+    "build/reference-model/explicit-physical-grain-intrinsic-channel-r1/water_fraction_0p75.csv": "a2ba82303f64925c8ae0559ce8957a11e2bd79bc0fd8c17f9e9bb4b583f7705a",
+    "build/reference-model/explicit-physical-grain-intrinsic-channel-r1/water_fraction_1.csv": "6ae9dc4e0fc12faeaaa020d2f0da61b0385b40388ed99b40d645d15aa59d416d",
+    "build/reference-model/explicit-physical-grain-intrinsic-channel-r1/water_fraction_0p25.csv": "c9d33ceb1526d23d33fcb567961c6ccae8710daac550fc93bfb260cb7fb885a7",
+    "build/reference-model/explicit-physical-grain-intrinsic-channel-r1/width_double.csv": "5441ee04e4b9b3905cecbd91504cfe61cc384359684ac3e11db9c78db53560a4",
+    "build/reference-model/explicit-physical-grain-intrinsic-channel-r1/gas_fraction_1.csv": "52043773148cb23ae79d383b5fa5302b3c67dcd1e2d426259671f5e76beeb8f7",
+    "build/reference-model/explicit-physical-grain-intrinsic-channel-r1/zero_solid_limit_g_1e-09.csv": "e3101821adec80e615d9c377ed19d7410ae447c2cfed6843d1490caf1c9943c0",
+    "build/reference-model/explicit-physical-grain-intrinsic-channel-r1/zero_solid_limit_g_0p001.csv": "826b87d0e183ee5762afac2378842ac528c8858cb2b7c146181dc75ec2f7d920",
+    "build/reference-model/explicit-physical-grain-intrinsic-channel-r1/width_half.csv": "625e21c52a8e8af1a0f8b2594a94f62cc9e2854be6ab693212becf18285f5e9d",
+    "build/reference-model/explicit-physical-grain-intrinsic-channel-r1/gas_fraction_0p25.csv": "235847c8b789fc7e182972bed01e266afd879220e16e3991e7261dcb63fdcbc7",
+    "build/reference-model/explicit-physical-grain-intrinsic-channel-r1/gas_fraction_0p75.csv": "d0f0fa159a827dc58cf2c74dd265fc7325f2d8f32f1edf49700898f94c4e106d",
+    "build/reference-model/explicit-physical-grain-intrinsic-channel-r1/zero_solid_limit_w_1e-09.csv": "f79cfc4657c08b51a7e9cdde3509fda93e1214825ef3f6cdd6b0e9f4eafcfd2a",
+    "build/reference-model/explicit-physical-grain-intrinsic-channel-r1/zero_solid_limit_g_1e-06.csv": "1d7c8fef311c2284f6de6c3c9230a43f47858a8b5206db4b6437fbc799e92b80",
+    "build/reference-model/explicit-physical-grain-intrinsic-channel-r1/zero_solid_limit_w_1e-06.csv": "06d20e9bca18ba87d59f22dab5805f7869245fd37d7d13881c9d6b74bbeddcea",
+    "build/reference-model/explicit-physical-grain-intrinsic-channel-r1/two_fluids.csv": "6684353ca7c615090356f16f69193fbefe403b713fa339317b5ab812535f8761",
+    "build/reference-model/explicit-physical-grain-intrinsic-channel-r1/variable_fraction_work.csv": "0be95444461dcc6ae09ef81bee7c0c8073d7778738fe99428f37dee9e9141dc4",
+    "build/reference-model/explicit-physical-grain-intrinsic-channel-r1/water_fraction_1e-06.csv": "6ddd01bce8b17e90383a16facfb25e1078a49843520c1e2f3e345ad5513470fc",
+    "build/reference-model/explicit-physical-grain-intrinsic-channel-r1/blend.csv": "be9f0d21e495ec4b095438ad329aa89e90df09a3f29e3f50f57db42b992022d3",
+    "build/reference-model/explicit-physical-grain-intrinsic-channel-r1/pure_gas.csv": "52043773148cb23ae79d383b5fa5302b3c67dcd1e2d426259671f5e76beeb8f7",
+    "build/reference-model/explicit-physical-grain-intrinsic-channel-r1/zero_solid_limit_g_0p001.e": "014dba4753df5534778f71e1b9fe737e33dbd76a85727edd6248de8afb18cfa4",
+    "build/reference-model/explicit-physical-grain-intrinsic-channel-r1/gas_fraction_0p25.e": "b8885afa91bcb35e7dcef6050a41783a3e31951ce307fae844c582a237c9cd5c",
+    "build/reference-model/explicit-physical-grain-intrinsic-channel-r1/blend.e": "f26de57bcd45db9b1f25a53cfed0e6ad400f666bc44a56238b8864c086c2551c",
+    "build/reference-model/explicit-physical-grain-intrinsic-channel-r1/pure_gas.e": "f912e26e13e03fe4cd1af4eb7d09c82a8dfa5994dc65a1f553b92193cd02552e",
+    "build/reference-model/explicit-physical-grain-intrinsic-channel-r1/gas_fraction_0p75.e": "49a8dc012f6816ca119bb4fab75fb13a57fe1f9acc48972ee4767eaa4d083ed7",
+    "build/reference-model/explicit-physical-grain-intrinsic-channel-r1/water_fraction_1.e": "22c4508bdc46eb93decd07632dbe3e45a2b1c2ef3113b6813f1ab3c5c52b76dd",
+    "build/reference-model/explicit-physical-grain-intrinsic-channel-r1/water_fraction_1e-06.e": "8c9d0c17775d42eefc3515fe95f236979e7aa8a19cdfb331b8d339455b7713d0",
+    "build/reference-model/explicit-physical-grain-intrinsic-channel-r1/variable_fraction_work.e": "0e2e8b8bfae2312a84ad12665264727288e70365a92d9a4124790480844b1b9f",
+    "build/reference-model/explicit-physical-grain-intrinsic-channel-r1/gas_fraction_1.e": "873332a03a36843c2220d72199004cf378713ce904f4af32539be05e204b3cad",
+    "build/reference-model/explicit-physical-grain-intrinsic-channel-r1/water_fraction_0p25.e": "539784ded4de15e860698831ad8f903fa26e5ca0cd3a13a38b70916afd802bea",
+    "build/reference-model/explicit-physical-grain-intrinsic-channel-r1/zero_solid_limit_w_1e-09.e": "60ecca26d86a6530c423a92963855e17d851ca218344bdb3456a6c369c33489b",
+    "build/reference-model/explicit-physical-grain-intrinsic-channel-r1/water_fraction_0p75.e": "ae62473fa8fcc84af1070184c31af6cefc488dcc8fddfe2f7a11f278444b1ea7",
+    "build/reference-model/explicit-physical-grain-intrinsic-channel-r1/zero_solid_limit_g_1e-06.e": "c706c6d7b7f7776fa44bc48e11ae47ff9b59d372da778cf501a2e8a195fcaeed",
+    "build/reference-model/explicit-physical-grain-intrinsic-channel-r1/zero_solid_limit_w_1e-06.e": "2d5078ff8984d4701ccebaaa61889ac69b04edd9e3a8dd7dfb79289de970cd6e",
+    "build/reference-model/explicit-physical-grain-intrinsic-channel-r1/width_half.e": "7e3ff41368d0ab0e1defa0d18e95a5bd8f38a3a3807c2064b31de7cbb945ba33",
+    "build/reference-model/explicit-physical-grain-intrinsic-channel-r1/zero_solid_limit_g_1e-09.e": "cd230a358f39ec0173b64cbda94c8b970f8cff88edadbc8090635764ce4c1868",
+    "build/reference-model/explicit-physical-grain-intrinsic-channel-r1/width_double.e": "d6cbf11deb267f7cc8935b250c9b94738886601c1233396fa5b13e46c008bb6d",
+    "build/reference-model/explicit-physical-grain-intrinsic-channel-r1/two_fluids.e": "6d84ed7e8f15d48d55f1b77c737e11c7cb3643b6217b167a292ccfb7e91a5374",
+    "build/reference-model/explicit-physical-grain-intrinsic-channel-r1/gas_fraction_1e-06.e": "a61068a6812825a907cba308b1d13abeaa412ef5af4de4ba810e9a4122baa09c",
+    "build/reference-model/explicit-physical-grain-intrinsic-channel-r1/zero_solid_limit_w_0p001.e": "71431158484f9fb373ed88cf0e9f437d8b77b89940db0ada26a156a1d8769cb8"
+  },
+  "scope": "Fresh fixed-state intrinsic flow with explicit damaged-grain compliance.\n\nAdapt the historical twenty channel fixtures to the same current material.\nThe independent implicit mineral root sets every actual phase fraction used\nby the analytic flux, boundary data, manufactured force and heating checks.\nThese prescribed-state flow checks do not solve pressure or saturation.\n",
+  "cases": [
+    {
+      "case": "water_fraction_1e-06",
+      "phases": {
+        "w": {
+          "flux": 6.6721946085977e-08,
+          "exact_flux": 6.672194607989179e-08,
+          "relative_flux_defect": 9.120263121052496e-11,
+          "uniform_phase_fraction": 8.006633529587015e-07,
+          "heating": 6.6721946085977e-08,
+          "solid_viscous_work": 0.0,
+          "weak_work_defect": 0.0,
+          "fraction_absolute_error": 7.240850561691546e-17,
+          "beta_s": 0.1,
+          "pore_fraction": 0.8006633529587015,
+          "mineral_volume": 0.9966832352064927
+        }
+      },
+      "input_sha256": "4ac5ab2f2850e921c28a0f10527ba4de6c1ff9a7d448d13639786c006e17e98d",
+      "execution_receipt": "validation/evidence/reference-model/explicit-physical-grain-intrinsic-channel-r1-water_fraction_1e-06.json"
+    },
+    {
+      "case": "water_fraction_0p25",
+      "phases": {
+        "w": {
+          "flux": 0.016680486519973,
+          "exact_flux": 0.016680486519972948,
+          "relative_flux_defect": 3.1199152504928622e-15,
+          "uniform_phase_fraction": 0.20016583823967538,
+          "heating": 0.016680486519973,
+          "solid_viscous_work": 0.0,
+          "weak_work_defect": 0.0,
+          "fraction_absolute_error": 4.6351811278100286e-15,
+          "beta_s": 0.1,
+          "pore_fraction": 0.8006633529587015,
+          "mineral_volume": 0.9966832352064927
+        }
+      },
+      "input_sha256": "04a90487e220a462ed6540cde5aa309e9ef4ce9481b19c745a51eef4a008400d",
+      "execution_receipt": "validation/evidence/reference-model/explicit-physical-grain-intrinsic-channel-r1-water_fraction_0p25.json"
+    },
+    {
+      "case": "water_fraction_0p75",
+      "phases": {
+        "w": {
+          "flux": 0.050041459559919,
+          "exact_flux": 0.050041459559918844,
+          "relative_flux_defect": 3.1892467005038148e-15,
+          "uniform_phase_fraction": 0.6004975147190261,
+          "heating": 0.050041459559918,
+          "solid_viscous_work": 0.0,
+          "weak_work_defect": 1.0061396160665481e-15,
+          "fraction_absolute_error": 3.885780586188048e-15,
+          "beta_s": 0.1,
+          "pore_fraction": 0.8006633529587015,
+          "mineral_volume": 0.9966832352064927
+        }
+      },
+      "input_sha256": "a98029d747a3b78086f519fb0d3dd527995b09b57ca776950318c9bb54aa1f52",
+      "execution_receipt": "validation/evidence/reference-model/explicit-physical-grain-intrinsic-channel-r1-water_fraction_0p75.json"
+    },
+    {
+      "case": "water_fraction_1",
+      "phases": {
+        "w": {
+          "flux": 0.066721946079892,
+          "exact_flux": 0.06672194607989179,
+          "relative_flux_defect": 3.1199152504928622e-15,
+          "uniform_phase_fraction": 0.8006633529587015,
+          "heating": 0.066721946079892,
+          "solid_viscous_work": 0.0,
+          "weak_work_defect": 0.0,
+          "fraction_absolute_error": 1.5543122344752192e-15,
+          "beta_s": 0.1,
+          "pore_fraction": 0.8006633529587015,
+          "mineral_volume": 0.9966832352064927
+        }
+      },
+      "input_sha256": "cb2a91b1d02953576fe95c9b00527a7716cb4c1ff10fe15b0f41666e53fb9371",
+      "execution_receipt": "validation/evidence/reference-model/explicit-physical-grain-intrinsic-channel-r1-water_fraction_1.json"
+    },
+    {
+      "case": "gas_fraction_1e-06",
+      "phases": {
+        "g": {
+          "flux": 3.3360973040905e-07,
+          "exact_flux": 3.3360973040905207e-07,
+          "relative_flux_defect": 6.188796730841205e-15,
+          "uniform_phase_fraction": 8.006633529817251e-07,
+          "heating": 3.3360973040905e-07,
+          "solid_viscous_work": 0.0,
+          "weak_work_defect": 0.0,
+          "fraction_absolute_error": 4.870439446712227e-21,
+          "beta_s": 0.1,
+          "pore_fraction": 0.8006633529587015,
+          "mineral_volume": 0.9966832352064927
+        }
+      },
+      "input_sha256": "f436157c857b7264ad80405e24266c97d5e293227fdf8bad4f497ce1525899e0",
+      "execution_receipt": "validation/evidence/reference-model/explicit-physical-grain-intrinsic-channel-r1-gas_fraction_1e-06.json"
+    },
+    {
+      "case": "gas_fraction_0p25",
+      "phases": {
+        "g": {
+          "flux": 0.083402432599865,
+          "exact_flux": 0.08340243259986473,
+          "relative_flux_defect": 3.3279096005257203e-15,
+          "uniform_phase_fraction": 0.20016583823967538,
+          "heating": 0.083402432599864,
+          "solid_viscous_work": 0.0,
+          "weak_work_defect": 9.992007221626409e-16,
+          "fraction_absolute_error": 4.6351811278100286e-15,
+          "beta_s": 0.1,
+          "pore_fraction": 0.8006633529587015,
+          "mineral_volume": 0.9966832352064927
+        }
+      },
+      "input_sha256": "e5e0aac490687fa78c613cfd975c7ca885f8932801add7f92b196f604808da71",
+      "execution_receipt": "validation/evidence/reference-model/explicit-physical-grain-intrinsic-channel-r1-gas_fraction_0p25.json"
+    },
+    {
+      "case": "gas_fraction_0p75",
+      "phases": {
+        "g": {
+          "flux": 0.25020729779959,
+          "exact_flux": 0.25020729779959416,
+          "relative_flux_defect": 1.6639548002628603e-14,
+          "uniform_phase_fraction": 0.6004975147190261,
+          "heating": 0.25020729779959,
+          "solid_viscous_work": 0.0,
+          "weak_work_defect": 0.0,
+          "fraction_absolute_error": 3.885780586188048e-15,
+          "beta_s": 0.1,
+          "pore_fraction": 0.8006633529587015,
+          "mineral_volume": 0.9966832352064927
+        }
+      },
+      "input_sha256": "5b383db196c963b30f4ee23473ad58ccdfb3af848b9f2f67fdb2f7b4b8ca3ce5",
+      "execution_receipt": "validation/evidence/reference-model/explicit-physical-grain-intrinsic-channel-r1-gas_fraction_0p75.json"
+    },
+    {
+      "case": "gas_fraction_1",
+      "phases": {
+        "g": {
+          "flux": 0.33360973039946,
+          "exact_flux": 0.3336097303994589,
+          "relative_flux_defect": 3.3279096005257203e-15,
+          "uniform_phase_fraction": 0.8006633529587015,
+          "heating": 0.33360973039946,
+          "solid_viscous_work": 0.0,
+          "weak_work_defect": 0.0,
+          "fraction_absolute_error": 1.5543122344752192e-15,
+          "beta_s": 0.1,
+          "pore_fraction": 0.8006633529587015,
+          "mineral_volume": 0.9966832352064927
+        }
+      },
+      "input_sha256": "7810683f03f25797e2ed081e2a1ed19240236fbf0abd7793b81523e96025ee0f",
+      "execution_receipt": "validation/evidence/reference-model/explicit-physical-grain-intrinsic-channel-r1-gas_fraction_1.json"
+    },
+    {
+      "case": "pure_gas",
+      "phases": {
+        "g": {
+          "flux": 0.33360973039946,
+          "exact_flux": 0.3336097303994589,
+          "relative_flux_defect": 3.3279096005257203e-15,
+          "uniform_phase_fraction": 0.8006633529587015,
+          "heating": 0.33360973039946,
+          "solid_viscous_work": 0.0,
+          "weak_work_defect": 0.0,
+          "fraction_absolute_error": 1.5543122344752192e-15,
+          "beta_s": 0.1,
+          "pore_fraction": 0.8006633529587015,
+          "mineral_volume": 0.9966832352064927
+        }
+      },
+      "input_sha256": "7810683f03f25797e2ed081e2a1ed19240236fbf0abd7793b81523e96025ee0f",
+      "execution_receipt": "validation/evidence/reference-model/explicit-physical-grain-intrinsic-channel-r1-pure_gas.json"
+    },
+    {
+      "case": "two_fluids",
+      "phases": {
+        "g": {
+          "flux": 0.083402432599864,
+          "exact_flux": 0.08340243259986473,
+          "relative_flux_defect": 8.652564961366872e-15,
+          "uniform_phase_fraction": 0.20016583823967538,
+          "heating": 0.083402432599864,
+          "solid_viscous_work": 0.0,
+          "weak_work_defect": 0.0,
+          "fraction_absolute_error": 4.6351811278100286e-15,
+          "beta_s": 0.1,
+          "pore_fraction": 0.8006633529587015,
+          "mineral_volume": 0.9966832352064927
+        },
+        "w": {
+          "flux": 0.050041459559919,
+          "exact_flux": 0.050041459559918844,
+          "relative_flux_defect": 3.1892467005038148e-15,
+          "uniform_phase_fraction": 0.6004975147190261,
+          "heating": 0.050041459559918,
+          "solid_viscous_work": 0.0,
+          "weak_work_defect": 1.0061396160665481e-15,
+          "fraction_absolute_error": 3.885780586188048e-15,
+          "beta_s": 0.1,
+          "pore_fraction": 0.8006633529587015,
+          "mineral_volume": 0.9966832352064927
+        }
+      },
+      "input_sha256": "cde3fe7723c9f956092cc5bed05129224385510fd17de7f2d3d9e8a2c9a0379d",
+      "execution_receipt": "validation/evidence/reference-model/explicit-physical-grain-intrinsic-channel-r1-two_fluids.json"
+    },
+    {
+      "case": "width_half",
+      "phases": {
+        "w": {
+          "flux": 0.0062551824449898,
+          "exact_flux": 0.0062551824449898555,
+          "relative_flux_defect": 8.874425601401919e-15,
+          "uniform_phase_fraction": 0.6004975147190261,
+          "heating": 0.0062551824449898,
+          "solid_viscous_work": 0.0,
+          "weak_work_defect": 0.0,
+          "fraction_absolute_error": 6.106226635438361e-15,
+          "beta_s": 0.1,
+          "pore_fraction": 0.8006633529587015,
+          "mineral_volume": 0.9966832352064927
+        }
+      },
+      "input_sha256": "969faa9f1070cb2c006e6eda0726ec22c3a39a3d93d327a4b885983520dbf4a5",
+      "execution_receipt": "validation/evidence/reference-model/explicit-physical-grain-intrinsic-channel-r1-width_half.json"
+    },
+    {
+      "case": "width_double",
+      "phases": {
+        "w": {
+          "flux": 0.40033167647935,
+          "exact_flux": 0.40033167647935075,
+          "relative_flux_defect": 1.94128060030667e-15,
+          "uniform_phase_fraction": 0.6004975147190261,
+          "heating": 0.40033167647935,
+          "solid_viscous_work": 0.0,
+          "weak_work_defect": 0.0,
+          "fraction_absolute_error": 2.3869795029440866e-14,
+          "beta_s": 0.1,
+          "pore_fraction": 0.8006633529587015,
+          "mineral_volume": 0.9966832352064927
+        }
+      },
+      "input_sha256": "5e361e1c6368d350b28b4c4ba3df4d8cd2600222eabb97923754791400807352",
+      "execution_receipt": "validation/evidence/reference-model/explicit-physical-grain-intrinsic-channel-r1-width_double.json"
+    },
+    {
+      "case": "blend",
+      "phases": {
+        "w": {
+          "flux": 0.1149040893241,
+          "exact_flux": 0.11490409000503227,
+          "relative_flux_defect": 5.92609252528822e-09,
+          "uniform_phase_fraction": 0.400073506489967,
+          "heating": 0.072252843107178,
+          "solid_viscous_work": 0.0,
+          "weak_work_defect": 8.999745393367675e-15,
+          "fraction_absolute_error": 2.9976021664879227e-15,
+          "beta_s": 0.025,
+          "pore_fraction": 0.400073506489967,
+          "mineral_volume": 0.9998774891833885
+        }
+      },
+      "input_sha256": "a0754f65c0f74f222334b4cd9f1b17a94d99ae5c0b786b9f62471424435a0af5",
+      "execution_receipt": "validation/evidence/reference-model/explicit-physical-grain-intrinsic-channel-r1-blend.json"
+    },
+    {
+      "case": "variable_fraction_work",
+      "phases": {
+        "g": {
+          "flux": 0.2482056394172,
+          "exact_flux": 0.24820563941719745,
+          "relative_flux_defect": 1.028789258227037e-14,
+          "uniform_phase_fraction": null,
+          "heating": 0.00088072968825459,
+          "solid_viscous_work": -0.00176145937650916,
+          "weak_work_defect": 1.1697457238946107e-15,
+          "fraction_absolute_error": 4.107825191113079e-15,
+          "beta_s": 0.1,
+          "pore_fraction": 0.8006633529587015,
+          "mineral_volume": 0.9966832352064927
+        },
+        "w": {
+          "flux": 0.38031509265538,
+          "exact_flux": 0.3803150926553832,
+          "relative_flux_defect": 8.465734948705778e-15,
+          "uniform_phase_fraction": null,
+          "heating": 0.032426865794827,
+          "solid_viscous_work": 0.021617910529884002,
+          "weak_work_defect": 4.017619570362285e-15,
+          "fraction_absolute_error": 4.3298697960381105e-15,
+          "beta_s": 0.1,
+          "pore_fraction": 0.8006633529587015,
+          "mineral_volume": 0.9966832352064927
+        }
+      },
+      "input_sha256": "95a823b90ffe1b25c3ac7178c32056ee90a7a0d8d49aeab52e5b047026d282da",
+      "execution_receipt": "validation/evidence/reference-model/explicit-physical-grain-intrinsic-channel-r1-variable_fraction_work.json"
+    },
+    {
+      "case": "zero_solid_limit_g_0p001",
+      "phases": {
+        "g": {
+          "flux": 0.41625138198533,
+          "exact_flux": 0.41625138198533057,
+          "relative_flux_defect": 1.333596803126389e-15,
+          "uniform_phase_fraction": 0.9990033167647935,
+          "heating": 0.41625138198533,
+          "solid_viscous_work": 0.0,
+          "weak_work_defect": 0.0,
+          "fraction_absolute_error": 3.4416913763379853e-15,
+          "beta_s": 0.1,
+          "pore_fraction": 0.9990033167647935,
+          "mineral_volume": 0.9966832352064927
+        }
+      },
+      "input_sha256": "8551e6daaf8af77e1692b577cb3d7d62a53194b2fdbd43cec2ef7d33e687014c",
+      "execution_receipt": "validation/evidence/reference-model/explicit-physical-grain-intrinsic-channel-r1-zero_solid_limit_g_0p001.json",
+      "zero_solid_limit": {
+        "solid_fraction": 0.001,
+        "pure_fluid_flux": 0.41666666666666663,
+        "relative_pure_fluid_error": 0.0009966832352078737,
+        "actual_solid_fraction": 0.0009966832352065191
+      }
+    },
+    {
+      "case": "zero_solid_limit_g_1e-06",
+      "phases": {
+        "g": {
+          "flux": 0.41666625138199,
+          "exact_flux": 0.41666625138198526,
+          "relative_flux_defect": 1.1324286137902743e-14,
+          "uniform_phase_fraction": 0.9999990033167648,
+          "heating": 0.41666625138199,
+          "solid_viscous_work": 0.0,
+          "weak_work_defect": 0.0,
+          "fraction_absolute_error": 4.884981308350689e-15,
+          "beta_s": 0.1,
+          "pore_fraction": 0.9999990033167648,
+          "mineral_volume": 0.9966832352064927
+        }
+      },
+      "input_sha256": "bf68946a611cbb46bfe836ec1dc93c314934164d1099cfab7818f48cee94fa6d",
+      "execution_receipt": "validation/evidence/reference-model/explicit-physical-grain-intrinsic-channel-r1-zero_solid_limit_g_1e-06.json",
+      "zero_solid_limit": {
+        "solid_fraction": 1e-06,
+        "pure_fluid_flux": 0.41666666666666663,
+        "relative_pure_fluid_error": 9.966832239527434e-07,
+        "actual_solid_fraction": 9.96683235165996e-07
+      }
+    },
+    {
+      "case": "zero_solid_limit_g_1e-09",
+      "phases": {
+        "g": {
+          "flux": 0.41666666625138,
+          "exact_flux": 0.41666666625138193,
+          "relative_flux_defect": 4.662936708073129e-15,
+          "uniform_phase_fraction": 0.9999999990033168,
+          "heating": 0.41666666625138,
+          "solid_viscous_work": 0.0,
+          "weak_work_defect": 0.0,
+          "fraction_absolute_error": 3.219646771412954e-15,
+          "beta_s": 0.1,
+          "pore_fraction": 0.9999999990033168,
+          "mineral_volume": 0.9966832352064927
+        }
+      },
+      "input_sha256": "8ac33109b548ace859d6227c9498300df6cfd60bdf06c152e7105ae601126f05",
+      "execution_receipt": "validation/evidence/reference-model/explicit-physical-grain-intrinsic-channel-r1-zero_solid_limit_g_1e-09.json",
+      "zero_solid_limit": {
+        "solid_fraction": 1e-09,
+        "pure_fluid_flux": 0.41666666666666663,
+        "relative_pure_fluid_error": 9.966879321865464e-10,
+        "actual_solid_fraction": 9.966831804320009e-10
+      }
+    },
+    {
+      "case": "zero_solid_limit_w_0p001",
+      "phases": {
+        "w": {
+          "flux": 0.083250276397066,
+          "exact_flux": 0.08325027639706613,
+          "relative_flux_defect": 1.5002964035171874e-15,
+          "uniform_phase_fraction": 0.9990033167647935,
+          "heating": 0.083250276397066,
+          "solid_viscous_work": 0.0,
+          "weak_work_defect": 0.0,
+          "fraction_absolute_error": 3.4416913763379853e-15,
+          "beta_s": 0.1,
+          "pore_fraction": 0.9990033167647935,
+          "mineral_volume": 0.9966832352064927
+        }
+      },
+      "input_sha256": "9b40da5610f8d97dcaca9946a49f5cbefaf6a18ab7e16da699fe6e445fcd41b2",
+      "execution_receipt": "validation/evidence/reference-model/explicit-physical-grain-intrinsic-channel-r1-zero_solid_limit_w_0p001.json",
+      "zero_solid_limit": {
+        "solid_fraction": 0.001,
+        "pure_fluid_flux": 0.08333333333333333,
+        "relative_pure_fluid_error": 0.000996683235207907,
+        "actual_solid_fraction": 0.0009966832352065191
+      }
+    },
+    {
+      "case": "zero_solid_limit_w_1e-06",
+      "phases": {
+        "w": {
+          "flux": 0.083333250276398,
+          "exact_flux": 0.08333325027639707,
+          "relative_flux_defect": 1.11577525182277e-14,
+          "uniform_phase_fraction": 0.9999990033167648,
+          "heating": 0.083333250276398,
+          "solid_viscous_work": 0.0,
+          "weak_work_defect": 0.0,
+          "fraction_absolute_error": 4.884981308350689e-15,
+          "beta_s": 0.1,
+          "pore_fraction": 0.9999990033167648,
+          "mineral_volume": 0.9966832352064927
+        }
+      },
+      "input_sha256": "26bdc0ff7251ca387e0ff2011ea2e3bc868e4dd8b8c8ff0b457da4342e107eac",
+      "execution_receipt": "validation/evidence/reference-model/explicit-physical-grain-intrinsic-channel-r1-zero_solid_limit_w_1e-06.json",
+      "zero_solid_limit": {
+        "solid_fraction": 1e-06,
+        "pure_fluid_flux": 0.08333333333333333,
+        "relative_pure_fluid_error": 9.966832239527434e-07,
+        "actual_solid_fraction": 9.96683235165996e-07
+      }
+    },
+    {
+      "case": "zero_solid_limit_w_1e-09",
+      "phases": {
+        "w": {
+          "flux": 0.083333333250276,
+          "exact_flux": 0.0833333332502764,
+          "relative_flux_defect": 4.829470161932883e-15,
+          "uniform_phase_fraction": 0.9999999990033168,
+          "heating": 0.083333333250275,
+          "solid_viscous_work": 0.0,
+          "weak_work_defect": 9.992007221626409e-16,
+          "fraction_absolute_error": 3.219646771412954e-15,
+          "beta_s": 0.1,
+          "pore_fraction": 0.9999999990033168,
+          "mineral_volume": 0.9966832352064927
+        }
+      },
+      "input_sha256": "3d99c650e8453af0ab2d07b83992d9a525f2a2b907b9116ecf2e7067ab5057ae",
+      "execution_receipt": "validation/evidence/reference-model/explicit-physical-grain-intrinsic-channel-r1-zero_solid_limit_w_1e-09.json",
+      "zero_solid_limit": {
+        "solid_fraction": 1e-09,
+        "pure_fluid_flux": 0.08333333333333333,
+        "relative_pure_fluid_error": 9.966878988798555e-10,
+        "actual_solid_fraction": 9.966831804320009e-10
+      }
+    }
+  ],
+  "grain_compliance_choice": "physical",
+  "flow_closure": "phase-volume-weighted intrinsic Newtonian shear",
+  "library_sha256": "f79f04a964e664433c6c673316f7dcf7b783399ac11807743939f6bba34284a5",
+  "propagation_verified": false
+}

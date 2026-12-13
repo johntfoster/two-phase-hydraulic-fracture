@@ -1,0 +1,74 @@
+{
+  "scope": "Explicit nonzero-capillary gas-water closed-box verification on24x24 cells with physical viscosities, finite mineral compliance and permeability1e-18m2. Pressure4 and paired entropy4. No propagation or opening-resolution acceptance.",
+  "command": [
+    ".agent/shared/skills/setup-moose-conda/scripts/moose_conda_env.sh",
+    "run",
+    "--",
+    "python3",
+    "validation/reference_model/prepared_capillary_pressure_accuracy.py",
+    "--name",
+    "pressure-work-low-permeability-capillary-gas-water-n24-nonlinear1e14-r1",
+    "--cells",
+    "24",
+    "--gas",
+    ".25",
+    "--dt",
+    ".05",
+    "--end",
+    ".2",
+    "--rate",
+    ".01",
+    "--well-half-width",
+    ".75",
+    "--source-start-time",
+    ".05",
+    "--quadrature-order",
+    "SEVENTH",
+    "--grain-compliance",
+    "physical",
+    "--physical-data-json",
+    "validation/reference_model/cases/physical-stiff-capillary-low-permeability-r1.json",
+    "--mpi-ranks",
+    "1",
+    "--app",
+    ".agent-runtime/intrinsic-pressure-gradient-cohort-r1/moose_app/four_phase_fracture-opt",
+    "--prepared-from",
+    "pressure-work-low-permeability-capillary-gas-water-n24-r1-preparation-prepare"
+  ],
+  "process_address_space_limit_bytes": 4294967296,
+  "local_MUMPS_factor_caps_MB": {
+    "solid_damage": 2048,
+    "fluid": 2048
+  },
+  "global_memory_floor_bytes": 6442450944,
+  "global_disk_floor_bytes": 2147483648,
+  "worker_placements": [
+    {
+      "pid": 1145437,
+      "birth_ticks": 15647796,
+      "rank": 0,
+      "cpu": 14,
+      "limits": "Limit                     Soft Limit           Hard Limit           Units     \nMax cpu time              unlimited            unlimited            seconds   \nMax file size             unlimited            unlimited            bytes     \nMax data size             unlimited            unlimited            bytes     \nMax stack size            8388608              unlimited            bytes     \nMax core file size        0                    unlimited            bytes     \nMax resident set          unlimited            unlimited            bytes     \nMax processes             254756               254756               processes \nMax open files            1048576              1048576              files     \nMax locked memory         8414863360           8414863360           bytes     \nMax address space         4294967296           4294967296           bytes     \nMax file locks            unlimited            unlimited            locks     \nMax pending signals       254756               254756               signals   \nMax msgqueue size         819200               819200               bytes     \nMax nice priority         0                    0                    \nMax realtime priority     0                    0                    \nMax realtime timeout      unlimited            unlimited            us        \n"
+    }
+  ],
+  "started_unix": 1796704155.2479475,
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/run-pressure-work-low-permeability-capillary-gas-water-n24-nonlinear1e14-r1.py": "c4a8beaeb6bafc27a5dea04a6f2cbe87f81d79d450efbeb409d47a3d78fb4caf",
+    "validation/reference_model/prepared_capillary_pressure_accuracy.py": "f0ab9f38608625c392e6f7fd853281f581cd4b3fbdeee589683f21cb225cd762"
+  },
+  "child": {
+    "pid": 1142754,
+    "birth_ticks": 15643994
+  },
+  "observed_unix": 1796705281.634708,
+  "MemAvailable_bytes": 33134264320,
+  "disk_available_bytes": 5254504448,
+  "owned_mpi": {
+    "pid": 1145418,
+    "birth_ticks": 15647781
+  },
+  "stage": "diagnostic_terminal",
+  "wrapper_exit_code": 0,
+  "finished_unix": 1796705282.6356816,
+  "loaded_flow_accepted": false
+}

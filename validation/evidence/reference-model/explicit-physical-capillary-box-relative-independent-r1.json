@@ -1,0 +1,94 @@
+{
+  "scope": "fully coupled one-solid capillary gas-water compression box with prescribed fixed damage and parent EG/entropy viscosity",
+  "skeleton_velocity": "independent",
+  "fluid_primary": "relative_volume_flux",
+  "cases": [
+    {
+      "time": 0.0,
+      "pressure_error": 0.0,
+      "saturation_error": 0.0,
+      "phase_mass_defect": 1.0408340855860843e-16,
+      "reference_viscous_heating": 2.6521211084144e-06,
+      "mechanical_power": 0.004402567418872514,
+      "energy_power_defect": 6.063992268257523e-13
+    },
+    {
+      "time": 0.1,
+      "pressure_error": 2.886579864025407e-15,
+      "saturation_error": 4.829470157119431e-15,
+      "phase_mass_defect": 1.0408340855860843e-16,
+      "reference_viscous_heating": 2.6520828405577403e-06,
+      "mechanical_power": 0.004649948659688358,
+      "energy_power_defect": 4.023242725637575e-14
+    },
+    {
+      "time": 0.2,
+      "pressure_error": 4.884981308350689e-15,
+      "saturation_error": 8.326672684688674e-17,
+      "phase_mass_defect": 1.0408340855860843e-16,
+      "reference_viscous_heating": 2.65204174463418e-06,
+      "mechanical_power": 0.004898117442216234,
+      "energy_power_defect": 5.356156543917729e-13
+    },
+    {
+      "time": 0.3,
+      "pressure_error": 4.884981308350689e-15,
+      "saturation_error": 3.6914915568786455e-15,
+      "phase_mass_defect": 1.0408340855860843e-16,
+      "reference_viscous_heating": 2.6519978298254703e-06,
+      "mechanical_power": 0.005147076666857625,
+      "energy_power_defect": 6.48689846735167e-13
+    }
+  ],
+  "coupled_Jacobian_relative_defects": [
+    5.62896e-08,
+    5.67994e-08,
+    5.68232e-08,
+    5.67655e-08,
+    5.73184e-08,
+    5.7324e-08,
+    5.72926e-08,
+    5.78314e-08,
+    5.78471e-08
+  ],
+  "input_sha256": "48b746afcb818e4baba2d3e65e20ce3ab6930dc8f4f17fda0650cfcc5c00cc9d",
+  "library_sha256": "f79f04a964e664433c6c673316f7dcf7b783399ac11807743939f6bba34284a5",
+  "conforming_reference_faces": true,
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/closed_box.py": "adb46878fba08b084eb5af4eaaf8d5ca7e796026abd9eb003c4e65c516842954",
+    ".agent-runtime/reference-model/explicit-physical-capillary-box-relative-independent-r1.i": "48b746afcb818e4baba2d3e65e20ce3ab6930dc8f4f17fda0650cfcc5c00cc9d",
+    ".agent-runtime/reference-model/explicit-physical-capillary-box-relative-independent-r1.log": "67cf06742634ce2e32ceebc4b2de091e6fd13bd25a399e337c2df6b7d09c368d",
+    "build/reference-model/explicit-physical-capillary-box-relative-independent-r1.csv": "5c99d5e1b5cab5ae7b3b989a67b66ba160ae4fcafa42538ebbf6302343809f54",
+    "build/reference-model/explicit-physical-capillary-box-relative-independent-r1.e": "d94da4f8a6a9cab9c9df69e2e32ba4c8bb8ee5d0b1f9262295f3189c27f591ce",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/damaged-grain-compliance-cohort-r1/moose_app/lib/libfour_phase_fracture-opt.so.0": "f79f04a964e664433c6c673316f7dcf7b783399ac11807743939f6bba34284a5",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/damaged-grain-compliance-cohort-r1/moose_app/four_phase_fracture-opt": "57e4f75b92a5bfb03969808d73a10c0b24f043e1af08ef3246019d127d5c375a",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/model.py": "800a8ab8b723017ef1f7bc79df5a0ec383c7756217aa466d593c714122ff2bc5",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/generate_one_solid_probe.py": "11325fcf92332d7ec9aa57e6651c4a2b0678a3ee118e366109613cdecabe19ad",
+    "moose_app/src/materials/ADReferenceDamageEnergy.C": "a9f56d4e952264398c3ee19aac789422b365a72501b899a9cbbef323c0c9a581",
+    "moose_app/src/problems/FractureProblem.C": "58f847e2ae2df313b53ce34804e33c91b411091fc5ebe07c3b0f8fb2f96787e8",
+    "moose_app/include/problems/FractureProblem.h": "2b78277edb88881fdfa48d4ef01dc401661534294ab09079d96b6c3ffa0d8485",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/closed_box_compliance.py": "70d9d2a4762904a12583cc9d9ae276ad3fa6b71cc08a2dd27916a9fb6ae7ae86",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/damaged_grain_reference.py": "801f602854ce7e51656d179aa31e6a507041de67dc73c48d70b2eef8123512f5"
+  },
+  "solid_reference_mass_fixed": true,
+  "spatial_capillary_front_or_propagation_verified": false,
+  "passed": true,
+  "compliance_replay_scope": "Explicit-compliance replay of the parent-EG capillary compression box.\n\nRetain the original coupled equations, quadrature, loads and verification\ngates. Add only the grain-compliance input and its independent scalar energy.\nObserve the actual serial application mapping rather than infer it from the\nrequested executable or the preload setting.\n",
+  "beta_s": 0.0375,
+  "grain_compliance_choice": "physical",
+  "all_mapped_application_libraries_verified": true,
+  "observed_application_processes": [
+    {
+      "pid": 2550847,
+      "birth_ticks": 6413417,
+      "libraries": {
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/damaged-grain-compliance-cohort-r1/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "f79f04a964e664433c6c673316f7dcf7b783399ac11807743939f6bba34284a5"
+      },
+      "affinity": [
+        9
+      ]
+    }
+  ],
+  "pressure_saturation_discretization": "centered conservative EG with accepted-state entropy viscosity",
+  "physical_crack_propagation_verified": false
+}

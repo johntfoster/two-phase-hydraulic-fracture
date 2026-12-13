@@ -1,0 +1,19 @@
+{
+  "stage": "stopped_for_inspection",
+  "controls_owner": {
+    "pid": 1213826,
+    "birth_ticks": 11459446
+  },
+  "source_run_completion_verified": false,
+  "physical_opening_resolution_verified": false,
+  "full_physics_acceptance_verified": false,
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/audit-batched-water-growth-essential-r1.py": "ed7ae284fbf16ad925baee060fad280c3fe32caa1984bf6a44d75f342aa8aa44",
+    "validation/evidence/reference-model/batched-compliant-essential-work-controls-r1.json": "541a67096e7479b508d9c99e72e0fe34cb739176b89673638af3f7a96851059e",
+    "validation/evidence/reference-model/physical-water-n24-growth-snapshot-domain-r1.json": "8195db7889cd55d84b57ee5711ae6cdb9d1c0256b3961e48fb1f344605fb6811"
+  },
+  "observed_unix": 1796662465.153389,
+  "passed": false,
+  "error": "AssertionError()",
+  "traceback": "Traceback (most recent call last):\n  File \"/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/audit-batched-water-growth-essential-r1.py\", line 40, in <module>\n    assert len(raw['records']) == 200 and all(r['passed'] for r in raw['records'])\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+}

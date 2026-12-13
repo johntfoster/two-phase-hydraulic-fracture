@@ -1,0 +1,42 @@
+{
+  "passed": true,
+  "scope": "Check saved explicit-compliance EG box fields against homogeneous phase masses.\n\nUse each run's actual grain compliance and initial phase inventory. The\ndisplacement-derived solid rate is zero at INITIAL, before a time increment;\nintrinsic fluid initial rates in that representation are also initialized zero.\nAfter the first step all four representations have the same affine rate.\n",
+  "cases": [
+    {
+      "case": "explicit-physical-capillary-box-velocity-independent-r1",
+      "states": 4,
+      "beta_s": 0.0375,
+      "maximum_field_errors": {
+        "displacement": 6.938893903907228e-18,
+        "pressure": 1.9984014443252818e-15,
+        "saturation": 2.220446049250313e-16,
+        "fluid_velocity_or_relative_flux": 1.1206313654810174e-15,
+        "solid_velocity": 6.104810818432384e-17
+      }
+    },
+    {
+      "case": "explicit-physical-capillary-box-velocity-condensed-r1",
+      "states": 4,
+      "beta_s": 0.0375,
+      "maximum_field_errors": {
+        "displacement": 6.938893903907228e-18,
+        "pressure": 2.0539125955565396e-15,
+        "saturation": 1.3877787807814457e-16,
+        "fluid_velocity_or_relative_flux": 1.2967057982926633e-15,
+        "solid_velocity": 0.0
+      }
+    }
+  ],
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/verify_compliant_closed_fields.py": "49858935cb8485ad16fd28a2609744f2ce84c56f00e7328c24c3b6edddaf972d",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/model.py": "800a8ab8b723017ef1f7bc79df5a0ec383c7756217aa466d593c714122ff2bc5",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/damaged_grain_reference.py": "801f602854ce7e51656d179aa31e6a507041de67dc73c48d70b2eef8123512f5",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/generate_one_solid_probe.py": "11325fcf92332d7ec9aa57e6651c4a2b0678a3ee118e366109613cdecabe19ad",
+    "validation/evidence/reference-model/explicit-physical-capillary-box-velocity-independent-r1.json": "0922020bd01b7a523c4f783049bdb58a5f87c9ba71952a7fa0224ab0eb79fbec",
+    "build/reference-model/explicit-physical-capillary-box-velocity-independent-r1.e": "95b7434f56863ebedb79b08445177bba18e5fccccb4f418c02c5f1e2e75790f3",
+    "build/reference-model/explicit-physical-capillary-box-velocity-independent-r1.csv": "36f8db3b2d3d6c8cf5fa60317290b81213c1b2a96b231bf30419fe8271012e00",
+    "validation/evidence/reference-model/explicit-physical-capillary-box-velocity-condensed-r1.json": "bc433755dbc3aee8a474f77a86c9a247336c0045e1eb4ed135bc7e163205ab66",
+    "build/reference-model/explicit-physical-capillary-box-velocity-condensed-r1.e": "3254c6a7d3be61a08399121f7902407504bb8ca2b996b3de4107c6b73a0325eb",
+    "build/reference-model/explicit-physical-capillary-box-velocity-condensed-r1.csv": "19d5b477c516f1432c94c8179c31a854eed825ffbd88bdfece7b0fb8ea3332d1"
+  }
+}

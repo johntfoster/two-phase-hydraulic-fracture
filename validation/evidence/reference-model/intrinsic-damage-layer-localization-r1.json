@@ -1,0 +1,47 @@
+{
+  "scope": "Check active intrinsic momentum against a prescribed-damage ODE reference.\n\nOnly transverse flow momentum is solved. F=I, pressure and saturation are\nprescribed; toughness=0 freezes uniform porosity. This is a fixed-state flow\nfixture, not crack growth, physical aperture resolution or mechanical equilibrium.\n",
+  "passed": false,
+  "cases": [
+    {
+      "case": "k0p0001-r8",
+      "pid": 496118,
+      "birth_ticks": 46001735,
+      "exit_code": 1,
+      "observed_libraries": {
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "cb6505b0ff7d14ca2996518c4870e46be9d4275824941f7e224341fa62e19844"
+      }
+    }
+  ],
+  "references": [
+    {
+      "permeability": 0.0001,
+      "delta": 0.10176920830742378,
+      "excess_flux": 0.0010536909465888578,
+      "normalized_excess": 4.998435183467548,
+      "refined_relative_change": 6.1136387063953634e-09
+    }
+  ],
+  "physical_opening_gate9_verified": false,
+  "physical_pressure_coupling_verified": false,
+  "universal_integral_control": {
+    "numerical": 4.647476036559346,
+    "exact": 4.647476009400966,
+    "relative_error": 5.843683537065658e-09,
+    "cells": 65536,
+    "height": 32.0
+  },
+  "error": "AssertionError({'case': 'k0p0001-r8', 'pid': 496118, 'birth_ticks': 46001735, 'exit_code': 1, 'observed_libraries': {'/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0': 'cb6505b0ff7d14ca2996518c4870e46be9d4275824941f7e224341fa62e19844'}})",
+  "traceback": "Traceback (most recent call last):\n  File \"/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/verify_intrinsic_damage_layer_r1.py\", line 189, in main\n    assert child.returncode == 0 and observed and set(observed.values()) == {digest}, execution\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: {'case': 'k0p0001-r8', 'pid': 496118, 'birth_ticks': 46001735, 'exit_code': 1, 'observed_libraries': {'/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0': 'cb6505b0ff7d14ca2996518c4870e46be9d4275824941f7e224341fa62e19844'}}\n",
+  "library_unchanged": true,
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/verify_intrinsic_damage_layer_r1.py": "3057efdaefe509478e810d20f69d50844e09719a8187a8662f5a863035d80c1e",
+    "validation/evidence/reference-model/intrinsic-damage-layer-localization-r1-plan.json": "cacbec515e22d75ee995f148fb47619cd5c92cb6f89d3a8550914e474cd9e575",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/intrinsic_damage_layer_reference_r1.py": "e236191e0bf172986c72f64b88883e3b32a4fd75bab044e0700bf8af7e82e868",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/moose_app/four_phase_fracture-opt": "7ac436fb61aabde7950da0afb253c1204dbb400ac2e36f334ba610dfeaabf373",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "cb6505b0ff7d14ca2996518c4870e46be9d4275824941f7e224341fa62e19844",
+    "moose_app/src/materials/ADFractureFluidBalance.C": "d81656a26866638b1ff536abbc57ef0896e8f3a152caaad735fa46a46d39b6da",
+    "moose_app/src/materials/ADReferenceDamageEnergy.C": "06aa3d9ae7549f501717fc116466329da7c7614a7ac12faee040263acecc6e18",
+    ".agent-runtime/reference-model/intrinsic-damage-layer-localization-r1/k0p0001-r8.i": "d60c526e5644846a84e314f96f11e10256713c9d6f9d99bba4cfd1b0c243d898",
+    ".agent-runtime/reference-model/intrinsic-damage-layer-localization-r1/k0p0001-r8.log": "0879fbaa505ed0ee8418fb229ef4132db50be0d1d3b368a2e806bffe94b47045"
+  }
+}

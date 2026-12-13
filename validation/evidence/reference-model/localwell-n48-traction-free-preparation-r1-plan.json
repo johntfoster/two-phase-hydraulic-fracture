@@ -1,0 +1,34 @@
+{
+  "scope": "Physical exterior confinement counterfactual: fresh static preparation before any loading",
+  "created_unix": 1796892526.196919,
+  "hypotheses": [
+    "Clamped exterior suppresses bulk expansion and diverts injection to compressible storage",
+    "Propagation may remain absent because the load is insufficient or another mechanism controls growth"
+  ],
+  "static_decision": "Obtain independently qualified traction-free equilibrium; no growth-cause conclusion from preparation alone",
+  "next_discriminating_test": "Same source and physical material through t=1, impermeable relative to moving solid; measure domain expansion, storage partition and damage growth",
+  "mesh_cells": 2304,
+  "displacement_order": 2,
+  "beta_s": "1/K_s; K_s=30 GPa",
+  "wall_seconds": 600,
+  "ranks": 1,
+  "affinity": [
+    14
+  ],
+  "nice_increment": 10,
+  "stopping": "Application success or timeout; preserve terminal failure without loosening original force, KKT, energy or domain gates",
+  "static_gates": {
+    "normalized_free_force": 1e-10,
+    "normalized_damage_KKT": 0.0001,
+    "relative_energy": 1e-10
+  },
+  "all_free_exterior_displacement_rows_required": true,
+  "original_source_repositories_changed": false,
+  "production_adoption": false,
+  "bindings": {
+    "validation/reference_model/prepare_traction_free_localwell.py": "2ce24a81f9ae441b59190fe443fe162ad2b304d4492b18acea2646210be7e44f",
+    "validation/reference_model/verify_traction_free_preparation_equilibrium.py": "7024d415a537ee9022606fafe3fd208a8ca60096e77c02835b61e1ddc1357915",
+    "validation/evidence/reference-model/localwell-n48-traction-free-preparation-r1-input-r1.json": "f35e8b735b6098858a20b370c904622af8c6742cd914ca2f4d3778578bd8c0f6",
+    "validation/evidence/reference-model/localwell-n48-water-t1-closed-storage-partition-r1.json": "a1ca708492806bc110d8b37c4d59ce49be6cbd970ab6ea653b26ecfb1856e6aa"
+  }
+}

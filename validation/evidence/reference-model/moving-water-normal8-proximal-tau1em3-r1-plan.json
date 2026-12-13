@@ -1,0 +1,50 @@
+{
+  "scope": "Conditional fine physical-water static initialization, only after fresh stronger-stiffness controls pass.",
+  "dependency_owner": "moving-water-static-proximal-controls-tau1em3-r1",
+  "dependency_handle": {
+    "pid": 3766126,
+    "birth_ticks": 42767532,
+    "script": ".agent-runtime/queue-moving-water-static-proximal-controls-tau1em3-r1.py",
+    "script_sha256": "01d6cd7de5d83d760436606f048505a734bb6756f2c1a720175f09f1e61dbe7d",
+    "started_unix": 1796975390.629824
+  },
+  "invariant_case": "moving-water-proximal-tau1em3-mpi3-invariant-r1",
+  "invariant_config": "moving-water-normal14-traction-free-preparation-r3-input-r1",
+  "invariant_source": "moving-water-normal14-traction-free-preparation-r3-prepare",
+  "invariant_source_qualification": "moving-water-normal14-traction-free-preparation-r3-equilibrium-r1",
+  "invariant_wall_seconds": 180,
+  "fine_case": "moving-water-normal8-proximal-tau1em3-r1",
+  "fine_config": "moving-water-normal8-via-bridge-traction-free-preparation-r1-input-r1",
+  "fine_source": "moving-water-normal8-second-sweep-mechanics-r1",
+  "numerical_pseudo_dt": 0.001,
+  "numerical_steps": 5,
+  "numerical_rate_coefficient": 1.0,
+  "cpus": [
+    2,
+    3,
+    4
+  ],
+  "mpi_ranks": 3,
+  "fine_wall_seconds": 1800,
+  "polish_wall_seconds": 1800,
+  "minimum_available_memory_GiB": 12,
+  "source_beta_s": 3.3333333333333335e-05,
+  "physical_material_changed": false,
+  "physical_damage_viscosity_changed": false,
+  "physical_time_advanced": false,
+  "all_original_static_gates_required": true,
+  "stop_if_any_control_or_audit_fails": true,
+  "opening_gate9_qualified": false,
+  "propagation_started": false,
+  "created_unix": 1796975974.4397218,
+  "bindings": {
+    "validation/evidence/reference-model/moving-water-static-proximal-controls-tau1em3-r1-plan.json": "c9d4c0c8c93cf6a2a868ab7c8810b105b1d9f70671fa709c97f9383fc31bfd80",
+    "validation/evidence/reference-model/moving-water-static-proximal-stiffness-comparison-r1.json": "21b19a2556425dbf5267eac4c5d76794532908e955230d9fc6cf0c67d1b56835",
+    "validation/evidence/reference-model/moving-water-normal8-second-sweep-mechanics-r1.json": "ffc478a431668e80ac14817c5273b4136f26dd0cd557d39ca26ed2971803e5a2",
+    "validation/evidence/reference-model/moving-water-normal8-second-sweep-full-rows-r1.json": "c2cd565e7fc31b87330251285f4ed664d28282272fd7244cf5b25cd7e599de0e",
+    "validation/evidence/reference-model/moving-water-normal8-via-bridge-traction-free-preparation-r1-input-r1.json": "32043e77525ff4ed3c688efaa989d231f2d993eeb70413d59faffa134627fa9b",
+    "validation/reference_model/prepare_static_proximal_initializer_r1.py": "60fd156245b7d218759691d83c5bd8dac6b37544436a0be38c4fb2871330c878",
+    "validation/reference_model/audit_static_proximal_initializer_r1.py": "82cf9077109051bf8ac0d9b280e4bc91ec895afa5fb42c487a53b943f5abed2b",
+    ".agent-runtime/detached-launches/moving-water-static-proximal-controls-tau1em3-r1-handle.json": "5444683d0c6ce8f4f10930045489ef759bbb74b0b716ce6314db474259ce34d2"
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "scope": "completed coupled verification replay on one unchanged executable/library pair; excludes unfinished hydraulic propagation benchmarks",
+  "binaries_sha256": {
+    "moose_app/lib/libfour_phase_fracture-opt.so.0": "b191eed8928a70857972c2c958a419c31ccab6c1d2c3407025a47e37bdf45760",
+    "moose_app/four_phase_fracture-opt": "a815e4140d07af7416dd337c999b6f4a87221372373f153bedfc8c4b0c9b2c1c"
+  },
+  "commands": [
+    {
+      "command": [
+        "python3",
+        "validation/reference_model/verify_storage_history.py"
+      ],
+      "exit_code": 0,
+      "log_sha256": "9b040464d27d4254cb4db005b59d1c433bebc817925ec30e08e4dc2e46e1309a"
+    },
+    {
+      "command": [
+        "python3",
+        "validation/reference_model/verify_volume_jacobian.py"
+      ],
+      "exit_code": 0,
+      "log_sha256": "bb61b18080afc0613181a3feda4e83c43cef7d123822875c7125ac40279a54db"
+    },
+    {
+      "command": [
+        "python3",
+        "validation/reference_model/verify_core_flood.py"
+      ],
+      "exit_code": 0,
+      "log_sha256": "8b1f318f9f4c0092a8035910504361117a0d01f6365f8cae9b5d858ad1c6c362"
+    },
+    {
+      "command": [
+        "python3",
+        "validation/reference_model/fixed_channel.py"
+      ],
+      "exit_code": 0,
+      "log_sha256": "a6b559359ad19467f81c84d1b7c371e2910f43068b0117a50543b4bbf0800dbd"
+    },
+    {
+      "command": [
+        "python3",
+        "validation/reference_model/verify_pressure_fraction_face.py"
+      ],
+      "exit_code": 0,
+      "log_sha256": "7029a3488e31d91a4553ff4774276c286e5c80554855fc8a69e67d318c42cc6e"
+    },
+    {
+      "command": [
+        "python3",
+        "validation/reference_model/closed_box.py",
+        "--jacobian"
+      ],
+      "exit_code": 0,
+      "log_sha256": "9914f5bc4db5c6f811c7f7c30e623e6638e532a5f0c2ebbc2415e7b894c0441b"
+    },
+    {
+      "command": [
+        "python3",
+        "validation/reference_model/verify_damage_history.py"
+      ],
+      "exit_code": 0,
+      "log_sha256": "780516fae69490b40d17a6f38d1d98022184410ead38a241f771475ab03bc743"
+    },
+    {
+      "command": [
+        "python3",
+        "validation/reference_model/verify_oblique_channel.py"
+      ],
+      "exit_code": 0,
+      "log_sha256": "70032f0a5867379dbcba53254f7f898695f0ad8f5514e6f97c27bbaf196de357"
+    },
+    {
+      "command": [
+        "python3",
+        "validation/reference_model/verify_rejected_states.py"
+      ],
+      "exit_code": 0,
+      "log_sha256": "ff2d2c405ddff2c2b5071da42c1fc560730bd7ef87ee7d99302cbe80fb06d606"
+    }
+  ],
+  "evidence_sha256": {
+    "validation/evidence/reference-model/storage-history.json": "4f62e8606ebfda9afaf0124c9350367ebc11bdb57bf358755d50f9bdc74070f1",
+    "validation/evidence/reference-model/volume-jacobian.json": "d20b6172c2a68e03662930f297d6ef4e5dca69272749e92064feec5474ea8a2f",
+    "validation/evidence/reference-model/core-flood.json": "c638149fff65fe267d8550bae73b85cbb5f3f137059529fd3133a6c3260beb40",
+    "validation/evidence/reference-model/fixed-channels.json": "3b4df2d75c51539a41a3c38c021e984b638bc4b3cac54950b58ed794f15bef07",
+    "validation/evidence/reference-model/pressure-fraction-face.json": "655a680cc7f918f0e1b32b643ef46b89c50b86407b3794138dadb9de46df33f6",
+    "validation/evidence/reference-model/closed-box-velocity.json": "d3795f8af2b2af61daaad3c0334ac137028513b441033cac69b79990af77cff4",
+    "validation/evidence/reference-model/damage-history.json": "3d471b957cab3e105b70d2b3f061bba00874c215efdb7c9cea0f93353c3ac5ae",
+    "validation/evidence/reference-model/oblique-channels.json": "264b027e9f1d527ca2692bcf11e07dc9360f70e53f9c9867f147fcfd3cb2b740",
+    "validation/evidence/reference-model/rejected-states.json": "455b997db5b92d29c3dddbac4b9ec489913325b4c2a50e0f96dd4806aae7e7bb"
+  }
+}

@@ -1,0 +1,58 @@
+\section{Circular exterior for the KGD calculations}
+\label{app:exterior}
+
+The KGD solution assumes an unbounded elastic medium. We represent the
+material outside a circle of radius $R$ by an exact Dirichlet-to-Neumann
+map for a linear elastic exterior, so that the finite-element region need
+only enclose the crack. The interior retains the finite material; the
+exterior is intact, drained and stress-free at infinity, with the reference
+moduli $G$ and $K$ of the intact solid. Let $\lambda_{\rm e}=K-2G/3$ and
+$\kappa_{\rm e}=(\lambda_{\rm e}+3G)/(\lambda_{\rm e}+G)$.
+
+In a quarter-symmetric calculation with polar angle
+$\theta\in[0,\pi/2]$, the decaying exterior solutions of the Navier
+equations with radial factor $\cos n\theta$ and tangential factor
+$\sin n\theta$, $n=2,4,\ldots$, combine the radial powers $r^{1-n}$ and
+$r^{-1-n}$. Eliminating their coefficients at $r=R$ gives the restoring
+stiffness
+\begin{equation}
+ \mathbf D_n=\frac GR
+ \begin{bmatrix}
+  n+1+(n-1)/\kappa_{\rm e} & n+1-(n-1)/\kappa_{\rm e}\\
+  n+1-(n-1)/\kappa_{\rm e} & n+1+(n-1)/\kappa_{\rm e}
+ \end{bmatrix},
+ \label{eq:app-exterior-stiffness}
+\end{equation}
+whose eigenvalues $2G(n+1)/R$ and $2G(n-1)/(\kappa_{\rm e}R)$ are
+positive. The axisymmetric mode has $D_0=2G/R$. Quarter symmetry removes
+rigid motions.
+
+We retain $m$ nonzero modes. Let $\mathbf H(\theta)$ collect the
+boundary shapes $\mathbf e_r$ and, for each $n$, $\mathbf e_r\cos n\theta$
+and $\mathbf e_\theta\sin n\theta$; let $\mathbf D$ be block diagonal with
+$D_0$ and the $\mathbf D_n$, and let $\mathbf L$ be the diagonal modal norm
+with $L_0=\pi R/2$ and $L_n=\pi R/4$. For the interior displacement trace
+$\mathbf u_h$, the modal moments are
+$\mathbf b=\int_0^{\pi/2}\mathbf H^T\mathbf u_hR\,d\theta$. We introduce
+modal amplitudes $\mathbf c$ and the boundary functional
+\begin{equation}
+ \mathscr E_\Gamma(\mathbf u_h,\mathbf c)
+ =\mathbf c^T\mathbf D\mathbf b(\mathbf u_h)
+  -\tfrac12\mathbf c^T\mathbf L\mathbf D\mathbf c .
+ \label{eq:app-exterior-functional}
+\end{equation}
+Stationarity in $\mathbf c$ gives $\mathbf c=\mathbf L^{-1}\mathbf b$, and
+eliminating $\mathbf c$ leaves the positive exterior energy
+$E_\Gamma=\tfrac12\mathbf b^T\mathbf D\mathbf L^{-1}\mathbf b$. The
+traction exerted by the exterior on the interior is
+$-\mathbf H\mathbf D\mathbf c$. The amplitudes are solved together with the
+interior fields, and both off-diagonal Jacobian blocks follow from
+Eq.~\eqref{eq:app-exterior-functional}. On the quadratic boundary curve,
+the measure $R\,d\theta$ is evaluated as $(R/r)(\mathbf e_r\cdot\mathbf N)
+\,dA$ with the reference outward normal $\mathbf N$. The outer boundary is
+impermeable.
+
+The KGD calculations use $R=160\ell_0$ and four nonzero modes. The exterior
+is drained, consistent with the intact pore pressure, which equilibrates
+quickly at the matrix mobility of these calculations
+(Section~\ref{sec:benchmarks}).

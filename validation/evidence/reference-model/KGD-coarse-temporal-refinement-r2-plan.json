@@ -1,0 +1,59 @@
+{
+  "scope": "Separate temporal sensitivity from mesh and constitutive effects over one coarse KGD loading interval; no production promotion.",
+  "source_case": "KGD-coarse-fine-history-through0p272743-r1",
+  "matched_normalized_interval": [
+    0.2727430834960937,
+    0.29274308349609374
+  ],
+  "cpus": [
+    2,
+    3
+  ],
+  "cases": [
+    {
+      "name": "KGD-coarse-temporal-dt0p02-to0p292743-r1",
+      "plan": "validation/evidence/reference-model/KGD-coarse-temporal-dt0p02-to0p292743-r1-plan.json",
+      "normalized_dt": 0.02
+    },
+    {
+      "name": "KGD-coarse-temporal-dt0p01-to0p292743-r1",
+      "plan": "validation/evidence/reference-model/KGD-coarse-temporal-dt0p01-to0p292743-r1-plan.json",
+      "normalized_dt": 0.01
+    },
+    {
+      "name": "KGD-coarse-temporal-dt0p005-to0p292743-r1",
+      "plan": "validation/evidence/reference-model/KGD-coarse-temporal-dt0p005-to0p292743-r1-plan.json",
+      "normalized_dt": 0.005
+    }
+  ],
+  "dependency_handle": ".agent-runtime/detached-launches/KGD-fifth-four-rank-prefix-qualification-r1-handle.json",
+  "dependency_receipt": "validation/evidence/reference-model/KGD-fifth-four-rank-prefix-qualification-r1-completion.json",
+  "stop": "Stop on first failed nonlinear solve, physical audit or native readback; do not accept cutback histories.",
+  "hypotheses": [
+    "A systematic pressure, tip and displacement-profile change under halving dt identifies temporal sensitivity on this coarse mesh.",
+    "Small or nonmonotone changes do not establish a convergence rate; retain measured bounds and investigate spatial effects separately."
+  ],
+  "later_comparison": {
+    "quantities": [
+      "inlet pressure",
+      "half-damage tip",
+      "stored energy",
+      "reference-height displacement profiles"
+    ],
+    "same_physical_endpoint_required": true,
+    "three_level_trend_required_before_rate": true,
+    "coarse_results_do_not_qualify_fine_mesh": true
+  },
+  "full_KGD_agreement_verified": false,
+  "physical_opening_range_verified": false,
+  "bindings": {
+    "validation/reference_model/wilson_landis/continue_kgd_controlled_timestep_history_r1.py": "265f6c102ef8423c37fce1f5e0f36e00829f3802ff700afa1599c84b1f420045",
+    "validation/evidence/reference-model/KGD-coarse-temporal-dt0p02-to0p292743-r1-plan.json": "f836f155ab96bd009fb0d75304fe82fff988d836b42975cb60271821e7cb64d2",
+    "validation/evidence/reference-model/KGD-coarse-temporal-dt0p01-to0p292743-r1-plan.json": "d052555d13fa9b02cbf9a29238d0b046502860f08eeb4e0c3177404a0422f032",
+    "validation/evidence/reference-model/KGD-coarse-temporal-dt0p005-to0p292743-r1-plan.json": "a4f9c109cdc288649b9d59ad6104e54aafd503a062039e646da98ea2c528b66d",
+    ".agent-runtime/queue-KGD-coarse-temporal-refinement-r2.py": "d003180bdd36230c3a322c0a46a4805ef9e0dd9d81cf98e3936da30998f562d7",
+    "validation/evidence/reference-model/KGD-coarse-temporal-refinement-r1-owner-execution.json": "8293e8ac61e0d5b5c89c3c03928cb43f3b35032f9805a7e998d0331972cf717e",
+    "validation/evidence/reference-model/KGD-fifth-four-rank-prefix-qualification-r1-completion.json": "a9cfd7a0e3eaed2e0af816fe56c3feb98edd70be4130e2dd8566fdffd3319e42"
+  },
+  "bookkeeping_recovery": "The first controller stopped before executing any case after its dependency failed only at the analysis join. The completion receipt reuses all physical stages and fixes that join. No failed run is overwritten."
+}

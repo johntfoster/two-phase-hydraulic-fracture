@@ -1,0 +1,99 @@
+\section{Energy balance and the entropy inequality}
+\label{app:thermo}
+
+This appendix verifies that the reversible relations of
+Appendix~\ref{app:variation} and the dissipative closures of
+Section~\ref{sec:governing} satisfy the first law and the isothermal entropy
+inequality. Because the crack field follows the solid, $\dot\alpha=D_s\alpha/Dt$,
+and the spatial crack gradient evolves as
+\begin{equation}
+ \frac{D_s(\nabla_{\mathbf x}\alpha)}{Dt}
+ =\nabla_{\mathbf x}\dot\alpha
+  -(\nabla_{\mathbf x}\mathbf v_s)^T\nabla_{\mathbf x}\alpha .
+ \label{eq:app-gradient-rate}
+\end{equation}
+The last term, contracted with the microstress, supplies the crack-gradient
+part of the effective stress~\eqref{eq:app-effective-stress}.
+
+Denote the reversible solid partial stress, including its pressure and
+capillary contributions, by
+$\mathbf T_s=\boldsymbol\sigma_s'-(1-\phi)\bar p_E\mathbf I+\phi\gamma\mathbf I$.
+Using the phase mass balances, Eq.~\eqref{eq:app-gradient-rate} and pressure
+equilibrium, the rate of stored energy in a volume that follows the solid is
+\begin{equation}
+ \begin{split}
+ &\sum_\xi\rho_\xi\frac{D_\xi\psi_\xi}{Dt}
+       +\frac{D_s(\phi\gamma)}{Dt}+\phi\gamma\nabla_{\mathbf x}\cdot\mathbf v_s\\
+ &\qquad=\mathbf T_s:\nabla_{\mathbf x}\mathbf v_s
+       -\sum_f\phi_f\bar p_f\nabla_{\mathbf x}\cdot\mathbf v_f
+       -\sum_f\bar p_f(\mathbf v_f-\mathbf v_s)\cdot\nabla_{\mathbf x}\phi_f
+       +Y\dot\alpha+\boldsymbol\xi_\alpha\cdot\nabla_{\mathbf x}\dot\alpha .
+ \end{split}
+ \label{eq:app-free-rate}
+\end{equation}
+The intrinsic density rate of each fluid must follow that fluid,
+$D_f\bar\rho_f/Dt$; replacing it with the solid derivative would omit the
+power $\sum_f\phi_f\bar p_f(\mathbf v_f-\mathbf v_s)\cdot\nabla_{\mathbf x}
+\ln\bar\rho_f$. Independently, multiplying each momentum
+balance~\eqref{eq:app-momentum} by its phase velocity gives
+\begin{equation}
+ \begin{split}
+ \sum_\xi\rho_\xi\frac{D_\xi}{Dt}\left(\tfrac12|\mathbf v_\xi|^2\right)
+ ={}&\nabla_{\mathbf x}\cdot
+ \left(\mathbf T_s^T\mathbf v_s-\sum_f\phi_f\bar p_f\mathbf v_f\right)
+ -\mathbf T_s:\nabla_{\mathbf x}\mathbf v_s
+       +\sum_f\phi_f\bar p_f\nabla_{\mathbf x}\cdot\mathbf v_f\\
+ &+\sum_f\bar p_f(\mathbf v_f-\mathbf v_s)\cdot\nabla_{\mathbf x}\phi_f
+       +\sum_\xi\mathbf b_\xi\cdot\mathbf v_\xi
+       +\sum_\xi\rho_\xi\mathbf g\cdot\mathbf v_\xi .
+ \end{split}
+ \label{eq:app-kinetic-rate}
+\end{equation}
+The fraction-gradient power appears with opposite signs in the two
+identities. Adding them and using the microforce balance gives the
+mechanical energy balance
+\begin{equation}
+ \begin{split}
+ &\sum_\xi\rho_\xi\frac{D_\xi}{Dt}\left(\psi_\xi+\tfrac12|\mathbf v_\xi|^2\right)
+       +\frac{D_s(\phi\gamma)}{Dt}+\phi\gamma\nabla_{\mathbf x}\cdot\mathbf v_s\\
+ &\qquad=\nabla_{\mathbf x}\cdot
+ \left(\mathbf T_s^T\mathbf v_s-\sum_f\phi_f\bar p_f\mathbf v_f
+       +\boldsymbol\xi_\alpha\dot\alpha\right)
+ +\sum_\xi\rho_\xi\mathbf g\cdot\mathbf v_\xi
+ +\sum_\xi\mathbf b_\xi\cdot\mathbf v_\xi-R_\alpha\dot\alpha .
+ \end{split}
+ \label{eq:app-total-energy}
+\end{equation}
+Integrating over a closed material region with no external loads or gravity
+gives Eq.~\eqref{eq:energy-balance} for the drag-only closure. Adding the
+viscous stresses contributes the boundary power
+$\nabla_{\mathbf x}\cdot\sum_f(\boldsymbol\sigma_f^{\rm v})^T\mathbf v_f$ and
+removes mechanical energy at the rate
+$\sum_f\boldsymbol\sigma_f^{\rm v}:\nabla_{\mathbf x}\mathbf v_f$.
+
+For the entropy inequality we write the caloric energies
+$e_\xi=\psi_\xi+\theta\mathfrak s_\xi$ and a thermal first law for the whole
+mixture in which the reversible coefficients are, at first, unspecified.
+Subtracting the free-energy rate and applying the Coleman--Noll argument at
+uniform temperature $\theta$ fixes the intrinsic pressures, the effective
+stress~\eqref{eq:app-effective-stress} and the microstress, and leaves the
+residual inequality
+\begin{equation}
+ \theta\Gamma=R_\alpha\dot\alpha-\sum_\xi\mathbf b_\xi\cdot\mathbf v_\xi
+ +\sum_f\boldsymbol\sigma_f^{\rm v}:\nabla_{\mathbf x}\mathbf v_f\geq0,
+ \label{eq:app-coleman-noll}
+\end{equation}
+where $\Gamma$ is the entropy production. Because
+$\sum_\xi\mathbf b_\xi=\mathbf 0$, the drag term is
+$-\sum_f\mathbf b_f\cdot(\mathbf v_f-\mathbf v_s)$. The closures of
+Section~\ref{sec:governing} give
+\begin{equation}
+ \theta\Gamma=\sum_f\Big[g_D\phi_f^2\mu_f(\mathbf v_f-\mathbf v_s)\cdot
+ \boldsymbol\kappa_f^{-1}(\mathbf v_f-\mathbf v_s)
+ +2g_S\phi_f\mu_f\lVert\dev\operatorname{sym}\nabla_{\mathbf x}
+ \mathbf v_f\rVert^2\Big]+\eta_\alpha\dot\alpha^2\geq0,
+ \label{eq:app-dissipation}
+\end{equation}
+since the normal-cone forces in Eq.~\eqref{eq:irreversibility} do no work
+along an admissible evolution. Each term is nonnegative for nonnegative
+weights, positive viscosities and positive definite permeabilities.

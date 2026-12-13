@@ -1,0 +1,19 @@
+scope: Field-based MPI checkpoint conversion control for the single-water KGD limit
+object: KGDSavedStatePredictor
+kind: Numerical initial-guess helper; no residual or constitutive law added
+equations: [eq:ct-total-momentum, eq:ct-damage, eq:ct-reference-mass]
+source: validation/reference_model/diagnostics/kgd_saved_state_r2/KGDSavedStatePredictor.C
+source_states:
+  initial: Qualified earlier accepted fields initialize a fresh problem
+  guess: Qualified next accepted fields supply only the first Newton guess
+history: Assert that old and older solution vectors are unchanged by prediction
+subsequent_prediction: Unmodified SimplePredictor algorithm
+qualification:
+  - Check initial field copying exactly at the earlier state
+  - Require the actual nonzero timestep and original nonlinear tolerances
+  - Run all six original physical audits including constraint work
+  - Verify a newly written four-rank native checkpoint and canonical binary compatibility
+  - Establish no new physical predictions from the replay itself
+native_rank_count_guard_changed: false
+production_owners_changed: false
+reader: Reuse the MOOSE Exodus reader attached to the active mesh with system DOF metadata

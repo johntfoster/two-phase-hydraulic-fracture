@@ -1,0 +1,118 @@
+{
+  "recorded_utc": "2026-12-09T05:22:43.190041+00:00",
+  "previous_goal_turn_classification": "progress: corrected auditor controls, full six-stage qualification, first target overlay and continuation",
+  "current_goal_turn_classification": "progress: exact native checkpoint readback verified, first target comparison integrated in canonical manuscript and rendered pages inspected",
+  "canonical_manuscript_manifest": "validation/evidence/reference-model/KGD-first-target-profile-r1-manuscript.json",
+  "pages": 70,
+  "figure_count": 13,
+  "first_target_figure_number": 13,
+  "first_target_figure_page": 69,
+  "all_previous_figures_preserved": true,
+  "exact_native_replay_verified": true,
+  "zero_new_readback_advances": true,
+  "controllers": [
+    {
+      "name": "KGD-constraint-profile-range-MPI4-r3",
+      "handle": {
+        "pid": 3724337,
+        "birth_ticks": 24560826,
+        "script": ".agent-runtime/queue-KGD-constraint-profile-range-MPI4-r3.py",
+        "script_sha256": "f8ba58d55b082d21fb2724a15ac6863ea102ca9d900e396678fea85d43b953c0"
+      },
+      "verified_live": true,
+      "stage": "KGD-constraint-profile-range-mpi4-t1p31002-r3",
+      "log_tail": [
+        "      0 Linear |R| = 1.587786e-05",
+        "      1 Linear |R| = 1.343258e-10",
+        " 7 Nonlinear |R| = 1.453821e-05",
+        "    Computing Jacobian..                                                                 [ 16.21 s] [  891 MB]",
+        "      0 Linear |R| = 1.453821e-05",
+        "      1 Linear |R| = 1.914974e-11",
+        " 8 Nonlinear |R| = 1.329044e-05",
+        ""
+      ]
+    },
+    {
+      "name": "KGD-fine-profile-range-MPI2-r3",
+      "handle": {
+        "pid": 3572636,
+        "birth_ticks": 23899998,
+        "script": ".agent-runtime/queue-KGD-fine-profile-range-MPI2-r3.py",
+        "script_sha256": "3801147df43c8cba647788ef1a9a3af3a68c34d89188792cb47e3ab5040d6f1e"
+      },
+      "verified_live": true,
+      "stage": "KGD-fine-profile-range-mpi2-t0p05002-r3",
+      "log_tail": [
+        "          qy:                3.2663e-17",
+        "          d:                 8.96781e-08",
+        "          pw:                5.41615e-15",
+        "          pressure_cell:     1.32691e-13",
+        "          pressure_gauge:    1.76358e-23",
+        "          amplitudes:        7.97047e-20",
+        "          normal_reaction_w: 4.6069e-21",
+        "16 Nonlinear |R| = 5.130948e-09"
+      ]
+    },
+    {
+      "name": "KGD-onset-next-time-pair-serial-r1",
+      "handle": {
+        "pid": 3404819,
+        "birth_ticks": 23167792,
+        "script": ".agent-runtime/queue-KGD-onset-next-time-pair-serial-r1.py",
+        "script_sha256": "11dc81571a8c038192609a26189ddfb6deae44717c0da2e2bcb4091d441d6997"
+      },
+      "verified_live": true,
+      "stage": "KGD-onset-serial-next-dt0p0025-r1",
+      "log_tail": [
+        "|   2.502000e+04 |   5.231595e-13 |  -8.103325e-14 |  -2.030383e-13 |  -3.230374e-29 |",
+        "+----------------+----------------+----------------+----------------+----------------+",
+        "",
+        "",
+        "Time Step 10, time = 27520, dt = 2500",
+        "",
+        "    Computing Residual                                                                   [  9.68 s] [ 1784 MB]",
+        " 0 Nonlinear |R| = 9.417723e-03"
+      ]
+    },
+    {
+      "name": "KGD-low-storage-viscosity-profiles-r1",
+      "handle": {
+        "pid": 3448839,
+        "birth_ticks": 23348234,
+        "script": ".agent-runtime/queue-KGD-low-storage-viscosity-profiles-r1.py",
+        "script_sha256": "5c4eaf57fad654fad5939f03d7a4e1cb96944c0612066c017ddf9494b0440a53"
+      },
+      "verified_live": true,
+      "stage": "KGD-low-storage-viscosity-profile-t0p31002-r1",
+      "log_tail": [
+        "          qy:                3.71363e-10",
+        "          d:                 1.45459e-05",
+        "          pw:                1.4066e-10",
+        "          pressure_cell:     4.85107e-10",
+        "          pressure_gauge:    2.2764e-18",
+        "          amplitudes:        7.34989e-20",
+        "          normal_reaction_w: 1.69755e-22",
+        "10 Nonlinear |R| = 1.017896e-09"
+      ]
+    }
+  ],
+  "full_KGD_agreement_verified": false,
+  "temporal_flux_gate_passed": false,
+  "physical_opening_range_verified": false,
+  "item10": {
+    "matched_benchmark_beta_s": 0,
+    "physical_studies_beta_s": "1/K_s",
+    "physical_viscosity_eight_and_finer_gate": "outstanding"
+  },
+  "next_actions": [
+    "Collect refined serial timestep pair and its actual flux accuracy",
+    "Collect next growing coarse and fine endpoints; retain source-qualified mass arithmetic",
+    "Continue target50/75 and viscosity profiles; compare actual growing meshes",
+    "Physical water then capillary gas-water opening-resolution gate remains required"
+  ],
+  "bindings": {
+    "validation/evidence/reference-model/KGD-first-target-profile-r1-manuscript.json": "7852e0507a964a8000e2ef4648e20f4aa55720f79b6737b0e76f8ca64f3a85d9",
+    "validation/evidence/reference-model/KGD-target25-native-readback-r1.json": "e1caa1f5de38d249690a052be86736c1699e0cf81fec6fc588be3153a8e2d062",
+    "validation/reference_model/wilson_landis/bind_kgd_first_target_manuscript.py": "7368424b51564d1db022379bc979ff2f60f941499a8cb7e5a114c311d3d3531a"
+  }
+}

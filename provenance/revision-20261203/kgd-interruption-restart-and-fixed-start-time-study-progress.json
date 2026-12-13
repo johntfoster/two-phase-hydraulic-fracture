@@ -1,0 +1,230 @@
+{
+  "scope": "Audited interrupted KGD prefix and exact four-rank native restart; fixed-source time-refinement fixture verified and launched. Full objective remains active and incomplete.",
+  "updated_at": "2026-12-04T16:11:35.918196+00:00",
+  "kgd": {
+    "interrupted_case": "kgd-printed-viscosity-R400-h0p5-storage-adaptive-t0p1",
+    "original_execution_exit_code": null,
+    "last_original_saved_time": 0.022359375,
+    "minimum_sampled_pore_fraction": 0.005760960871910914,
+    "maximum_global_mass_defect": 8.289134569711143e-12,
+    "maximum_cell_mass_rate_defect": 1.244881488710248e-09,
+    "restart_case": "kgd-printed-viscosity-R400-h0p5-storage-adaptive-restart1-t0p1",
+    "restart_controller_pid": 3550153,
+    "restart_maximum_field_difference": 0.0,
+    "actual_advance_library_bindings": {
+      "3553153": {
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/stable-storage-cohort/moose_app/lib/libfour_phase_fracture-opt.so.0": "b385311a0e65a10232fee91d103e045fcf9009256fd953be882966d9dd10f221"
+      },
+      "3553154": {
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/stable-storage-cohort/moose_app/lib/libfour_phase_fracture-opt.so.0": "b385311a0e65a10232fee91d103e045fcf9009256fd953be882966d9dd10f221"
+      },
+      "3553155": {
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/stable-storage-cohort/moose_app/lib/libfour_phase_fracture-opt.so.0": "b385311a0e65a10232fee91d103e045fcf9009256fd953be882966d9dd10f221"
+      },
+      "3553156": {
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/stable-storage-cohort/moose_app/lib/libfour_phase_fracture-opt.so.0": "b385311a0e65a10232fee91d103e045fcf9009256fd953be882966d9dd10f221"
+      }
+    },
+    "last_restart_saved_time": 0.022359375,
+    "status": "live native continuation after interruption"
+  },
+  "time_refinement": {
+    "staging": "validation/evidence/reference-model/finite-well-fixed-start-time-refinement-staging.json",
+    "audit_verification": "validation/evidence/reference-model/finite-well-fixed-start-audit-verification.json",
+    "source_start_time": 0.01,
+    "time_steps": [
+      0.01,
+      0.005
+    ],
+    "same_total_reference_supply": 0.0319,
+    "coupled_smoke_steps": 4,
+    "negative_control": {
+      "old_auditor_rejected": true,
+      "correct_global_gas_mass_defect": 3.868472128596605e-13,
+      "incorrect_global_gas_mass_defect": 5.000000386847212e-06
+    },
+    "baseline_preservation": [
+      {
+        "case": "finite-well-water-n16-dt0p01-mpi4-t3p2",
+        "maximum_difference_from_completed_scalar_audit": 8.881784197001252e-16
+      },
+      {
+        "case": "finite-well-gas-water-n16-dt0p01-mpi4-t3p2",
+        "maximum_difference_from_completed_scalar_audit": 7.494005416219807e-16
+      }
+    ],
+    "controller_pid": 3561896,
+    "first_live_case": "finite-well-gas-water-n16-dt0p005-fixedstart-mpi2-t3p2",
+    "actual_phase_library_bindings": {
+      "3563240": [
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/finite-well-cohort/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0"
+      ],
+      "3563241": [
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/finite-well-cohort/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0"
+      ]
+    },
+    "water_case": "queued after gas-water full execution/audit/comparison",
+    "scope": "No completed full time-refinement comparison yet"
+  },
+  "processes": [
+    {
+      "pid": 3550153,
+      "state": "S",
+      "birth": "45755051",
+      "session": "3550153",
+      "command": "/usr/bin/python3 validation/reference_model/wilson_landis/restart_interrupted_kgd.py "
+    },
+    {
+      "pid": 3561896,
+      "state": "S",
+      "birth": "45774533",
+      "session": "3561896",
+      "command": "/usr/bin/python3 .agent-runtime/finite-well-time-study-cohort/run_finite_well_time_study.py "
+    },
+    {
+      "pid": 3561956,
+      "state": "S",
+      "birth": "45774577",
+      "session": "3561896",
+      "command": "/usr/bin/python3 .agent-runtime/finite-well-time-study-cohort/run_finite_well_fixed_start.py --gas 0.1 --name finite-well-gas-water-n16-dt0p005-fixedstart-mpi2-t3p2 --cells 16 --dt .005 --source-start-time .01 --ranks 2 "
+    },
+    {
+      "pid": 3443277,
+      "state": "R",
+      "birth": "45562837",
+      "session": "2141831",
+      "command": "python3 .agent-runtime/finite-well-cohort/validation/reference_model/verify_finite_well_transport.py finite-well-gas-water-n32-dt0p01-mpi4-t3p2 --evidence-name finite-well-gas-water-n32-dt0p01-mpi4-t3p2-mass "
+    },
+    {
+      "pid": 2771886,
+      "state": "S",
+      "birth": "44030373",
+      "session": "2141831",
+      "command": "python3 .agent-runtime/run-finite-well-n32-study.py --gas 0.1 "
+    },
+    {
+      "pid": 3100067,
+      "state": "S",
+      "birth": "44896100",
+      "session": "3100067",
+      "command": "python3 .agent-runtime/prioritize-storage-kgd.py "
+    },
+    {
+      "pid": 3100099,
+      "state": "S",
+      "birth": "44896109",
+      "session": "3100067",
+      "command": "python3 validation/reference_model/wilson_landis/run_storage_kgd_control.py "
+    },
+    {
+      "pid": 3405554,
+      "state": "R",
+      "birth": "45479611",
+      "session": "3100067",
+      "command": "python3 .agent-runtime/stable-storage-cohort/validation/reference_model/wilson_landis/verify_kgd_transport.py kgd-printed-viscosity-R400-h0p5-stable-storage-control-t0p01 --power --evidence-name kgd-printed-viscosity-R400-h0p5-stable-storage-control-t0p01-mass-power "
+    },
+    {
+      "pid": 2395897,
+      "state": "T",
+      "birth": "42958089",
+      "session": "2267034",
+      "command": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/toughness-workspace-cohort/moose_app/four_phase_fracture-opt --n-threads=1 -i .agent-runtime/reference-model/wilson-landis/kgd-printed-viscosity-corner-R400-x120-h0p5-mpi4-basic-t0p01.i Outputs/file_base=build/reference-model/wilson-landis/kgd-printed-viscosity-corner-R400-x120-h0p5-mpi4-basic-t0p01 "
+    },
+    {
+      "pid": 2395898,
+      "state": "T",
+      "birth": "42958089",
+      "session": "2267034",
+      "command": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/toughness-workspace-cohort/moose_app/four_phase_fracture-opt --n-threads=1 -i .agent-runtime/reference-model/wilson-landis/kgd-printed-viscosity-corner-R400-x120-h0p5-mpi4-basic-t0p01.i Outputs/file_base=build/reference-model/wilson-landis/kgd-printed-viscosity-corner-R400-x120-h0p5-mpi4-basic-t0p01 "
+    },
+    {
+      "pid": 2395899,
+      "state": "T",
+      "birth": "42958089",
+      "session": "2267034",
+      "command": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/toughness-workspace-cohort/moose_app/four_phase_fracture-opt --n-threads=1 -i .agent-runtime/reference-model/wilson-landis/kgd-printed-viscosity-corner-R400-x120-h0p5-mpi4-basic-t0p01.i Outputs/file_base=build/reference-model/wilson-landis/kgd-printed-viscosity-corner-R400-x120-h0p5-mpi4-basic-t0p01 "
+    },
+    {
+      "pid": 2395900,
+      "state": "T",
+      "birth": "42958089",
+      "session": "2267034",
+      "command": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/toughness-workspace-cohort/moose_app/four_phase_fracture-opt --n-threads=1 -i .agent-runtime/reference-model/wilson-landis/kgd-printed-viscosity-corner-R400-x120-h0p5-mpi4-basic-t0p01.i Outputs/file_base=build/reference-model/wilson-landis/kgd-printed-viscosity-corner-R400-x120-h0p5-mpi4-basic-t0p01 "
+    },
+    {
+      "pid": 2360163,
+      "state": "T",
+      "birth": "42882967",
+      "session": "2033293",
+      "command": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/toughness-workspace-cohort/moose_app/four_phase_fracture-opt --n-threads=1 -i .agent-runtime/reference-model/wilson-landis/kgd-printed-toughness-corner-R40-h0p5-mpi2-workspace400-t0p1.i Outputs/file_base=build/reference-model/wilson-landis/kgd-printed-toughness-corner-R40-h0p5-mpi2-workspace400-t0p1 "
+    },
+    {
+      "pid": 2360164,
+      "state": "T",
+      "birth": "42882968",
+      "session": "2033293",
+      "command": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/toughness-workspace-cohort/moose_app/four_phase_fracture-opt --n-threads=1 -i .agent-runtime/reference-model/wilson-landis/kgd-printed-toughness-corner-R40-h0p5-mpi2-workspace400-t0p1.i Outputs/file_base=build/reference-model/wilson-landis/kgd-printed-toughness-corner-R40-h0p5-mpi2-workspace400-t0p1 "
+    },
+    {
+      "pid": 3553153,
+      "state": "R",
+      "birth": "45761028",
+      "session": "3550153",
+      "command": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/stable-storage-cohort/moose_app/four_phase_fracture-opt --n-threads=1 -i .agent-runtime/reference-model/wilson-landis/kgd-printed-viscosity-R400-h0p5-storage-adaptive-restart1-t0p1.i Outputs/file_base=build/reference-model/wilson-landis/kgd-printed-viscosity-R400-h0p5-storage-adaptive-restart1-t0p1 "
+    },
+    {
+      "pid": 3553154,
+      "state": "R",
+      "birth": "45761028",
+      "session": "3550153",
+      "command": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/stable-storage-cohort/moose_app/four_phase_fracture-opt --n-threads=1 -i .agent-runtime/reference-model/wilson-landis/kgd-printed-viscosity-R400-h0p5-storage-adaptive-restart1-t0p1.i Outputs/file_base=build/reference-model/wilson-landis/kgd-printed-viscosity-R400-h0p5-storage-adaptive-restart1-t0p1 "
+    },
+    {
+      "pid": 3553155,
+      "state": "R",
+      "birth": "45761028",
+      "session": "3550153",
+      "command": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/stable-storage-cohort/moose_app/four_phase_fracture-opt --n-threads=1 -i .agent-runtime/reference-model/wilson-landis/kgd-printed-viscosity-R400-h0p5-storage-adaptive-restart1-t0p1.i Outputs/file_base=build/reference-model/wilson-landis/kgd-printed-viscosity-R400-h0p5-storage-adaptive-restart1-t0p1 "
+    },
+    {
+      "pid": 3553156,
+      "state": "R",
+      "birth": "45761028",
+      "session": "3550153",
+      "command": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/stable-storage-cohort/moose_app/four_phase_fracture-opt --n-threads=1 -i .agent-runtime/reference-model/wilson-landis/kgd-printed-viscosity-R400-h0p5-storage-adaptive-restart1-t0p1.i Outputs/file_base=build/reference-model/wilson-landis/kgd-printed-viscosity-R400-h0p5-storage-adaptive-restart1-t0p1 "
+    },
+    {
+      "pid": 3563240,
+      "state": "R",
+      "birth": "45776088",
+      "session": "3561896",
+      "command": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/finite-well-cohort/moose_app/four_phase_fracture-opt --n-threads=1 -i .agent-runtime/reference-model/finite-well-gas-water-n16-dt0p005-fixedstart-mpi2-t3p2.i Outputs/file_base=build/reference-model/finite-well-gas-water-n16-dt0p005-fixedstart-mpi2-t3p2 "
+    },
+    {
+      "pid": 3563241,
+      "state": "R",
+      "birth": "45776088",
+      "session": "3561896",
+      "command": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/finite-well-cohort/moose_app/four_phase_fracture-opt --n-threads=1 -i .agent-runtime/reference-model/finite-well-gas-water-n16-dt0p005-fixedstart-mpi2-t3p2.i Outputs/file_base=build/reference-model/finite-well-gas-water-n16-dt0p005-fixedstart-mpi2-t3p2 "
+    }
+  ],
+  "source_sha256": {
+    "validation/evidence/reference-model/kgd-printed-viscosity-R400-h0p5-storage-adaptive-t0p1-interrupted-prefix.json": "118dd674147970d3df0b05f5d7a5ae86a4225d34c713888ac7c78273226899f7",
+    "validation/evidence/reference-model/kgd-printed-viscosity-R400-h0p5-storage-adaptive-t0p1-verified-prefix-restart-gate.json": "c8af878eea81fa8c681a6d3e2d54f1904f9a3b816caefa62277fd5134e85cb3c",
+    "validation/evidence/reference-model/kgd-storage-adaptive-interrupted-prefix-mass-power.json": "9a9c2ca7ff0242872342130db7dc1cb4f542b071df348c17f607f8abe3163296",
+    "validation/evidence/reference-model/kgd-storage-adaptive-interrupted-prefix-domain-admissibility-all-states.json": "82266b026ac92de335573e736503fc15013d766e1a55b4320070737df4b411cb",
+    "validation/evidence/reference-model/kgd-printed-viscosity-R400-h0p5-storage-adaptive-restart1-t0p1-restart-probe.json": "92928cbcfd096a377c3440ba4426cbc58a504a83b782b1862ddb915dfbba317e",
+    ".agent-runtime/reference-model/wilson-landis/kgd-printed-viscosity-R400-h0p5-storage-adaptive-restart1-t0p1-loader-bindings.json": "af3873fa0e22ae1e03cd922940cb0005e5a7013ffda1c9dbb790ed5d65f07820",
+    ".agent-runtime/reference-model/finite-well-gas-water-n16-dt0p005-fixedstart-mpi2-t3p2-loader-bindings.json": "a1fb20b905e9a83c6ec2d9b02ce415694c7748ec6500d8bee29cfa083b3b9236",
+    "validation/evidence/reference-model/finite-well-fixed-start-audit-verification.json": "a864ec7fc3ef724ed21bd1dc5d233777656f8ff4c74022c5bb76b7eb0f0b70e5",
+    "validation/evidence/reference-model/finite-well-fixed-start-time-refinement-staging.json": "d1bd63a2bf548648813c5a709f4f961f4a047a0542434e606ff980562925338b",
+    ".agent-runtime/finite-well-time-study-cohort/manifest.json": "759f00716fd4141393f39b1528949d22e47c31cc5a370400baa90e4b3bb4a467",
+    ".agent-runtime/kgd-adaptive-restart1-detached-handle.json": "77629734ca348446edb4141f4b788ec8fbcfcbdd8522e871527376cd1932db80",
+    ".agent-runtime/finite-well-time-study-detached-handle.json": "d87b237a31edf084685b0bc419b47deeb04be18a63d31153514ea65d758b42f9",
+    "validation/reference_model/wilson_landis/restart_interrupted_kgd.py": "79db17e33482e76a20a643feb6bb1a707b2a7f39e3d4deb8b63487f568e5118e",
+    "validation/reference_model/run_finite_well_fixed_start.py": "82d3f33800b1fdfe605f79f19319c729c15849d380ad7fa2483e9364317ea8db",
+    "validation/reference_model/verify_fixed_start_finite_well_transport.py": "82a1fcef57f98f024c0a4d897f6266f57d973b9ec3d7617e1a5703d1936fe96e",
+    "validation/reference_model/verify_fixed_start_time_audit.py": "c54eac3315c7b0f89a2615a0a77bfc139c9976f4a58295519840f72401f3eb73",
+    "validation/reference_model/run_finite_well_time_study.py": "cf185148a5a1e50925dc10a02dfc2155b4fdd2cb64baf072fb5184fceb284e55"
+  }
+}

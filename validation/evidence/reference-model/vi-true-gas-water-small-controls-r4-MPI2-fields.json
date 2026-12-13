@@ -1,0 +1,81 @@
+{
+  "scope": "Compare all saved physical fields in same-material checkpoint controls.\n\nSolver iteration counters are reported separately. The unchanged absolute\nfield gate is the prior native-restart gate. Equivalence of fields does not\nreplace independent mass/work ledgers or establish propagating resolution.\n",
+  "passed": true,
+  "reference": "vi-true-rebuild-gas-water-n24-direct-r1",
+  "case": "vi-true-gas-water-n24-mpi2-r2",
+  "times": [
+    0.0,
+    0.05,
+    0.1
+  ],
+  "maximum_absolute_field_difference": 3.0558021391069445e-14,
+  "field_errors": {
+    "vals_nod_var1": 0.0,
+    "vals_nod_var2": 3.469446951953614e-18,
+    "vals_nod_var3": 6.974786925047129e-20,
+    "vals_nod_var4": 1.6653345369377348e-16,
+    "vals_nod_var5": 1.5881867761018131e-21,
+    "vals_nod_var6": 1.9058241313221758e-21,
+    "vals_nod_var7": 2.2523649612082863e-14,
+    "vals_nod_var8": 1.7864286997534573e-14,
+    "vals_nod_var9": 1.2004286453759505e-15,
+    "vals_nod_var10": 2.0366767780433054e-16,
+    "vals_elem_var1eb1": 3.0558021391069445e-14,
+    "vals_elem_var2eb1": 2.095545958979983e-14,
+    "vals_elem_var3eb1": 2.7755575615628914e-17,
+    "vals_elem_var4eb1": 5.421010862427522e-20,
+    "vals_elem_var5eb1": 2.796374243274613e-15,
+    "vals_elem_var6eb1": 3.156603935563609e-20,
+    "vals_elem_var7eb1": 9.1560132312572e-17,
+    "vals_elem_var8eb1": 4.489464355827977e-15,
+    "vals_elem_var9eb1": 5.551115123125783e-17,
+    "vals_elem_var10eb1": 5.551115123125783e-17,
+    "global_energy": 2.117582368135751e-22,
+    "global_entropy_spread": 2.220446049250313e-16,
+    "global_gas_fraction": 0.0,
+    "global_integral_pressure_cell": 3.1059662649085854e-24,
+    "global_integral_saturation_cell": 4.537085659853357e-22,
+    "global_mass_g": 0.0,
+    "global_mass_w": 0.0,
+    "global_opening_lip": 8.470329472543003e-22,
+    "global_pressure": 1.3234889800848443e-23,
+    "global_tip_damage": 0.0,
+    "global_pressure_gauge": 1.4918307080000472e-20,
+    "global_saturation_gauge": 7.750888462543303e-24
+  },
+  "absolute_gate": 5e-11,
+  "solver_counters": {
+    "linear_iterations": {
+      "reference": [
+        0.0,
+        0.0,
+        6.0
+      ],
+      "current": [
+        0.0,
+        0.0,
+        980.0
+      ]
+    },
+    "nonlinear_iterations": {
+      "reference": [
+        0.0,
+        0.0,
+        6.0
+      ],
+      "current": [
+        0.0,
+        0.0,
+        5.0
+      ]
+    }
+  },
+  "full_mass_work_and_opening_gates_established": false,
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/compare_compliant_checkpoint_fields.py": "32787da5ad15fb8050f224fa3ad1dbc0d33ac828710ca7e1f07d8b1690c166c2",
+    "validation/evidence/reference-model/vi-true-rebuild-gas-water-n24-direct-r1.json": "722b100e2ab710b7108974970a34b2ec21f23f5cfe07cb9b0d53da9a923b48ff",
+    "validation/evidence/reference-model/vi-true-gas-water-n24-mpi2-r2.json": "05132ced3fd1487cc7e07ba2eb74cbbe88f235bf02e5fb6d716c9a1256194f44",
+    "build/reference-model/vi-true-rebuild-gas-water-n24-direct-r1.e": "da60ad5091d5fc2a2c212424bc84b900bfe33f1f0caf82144ae7ef85b0462d67",
+    "build/reference-model/vi-true-gas-water-n24-mpi2-r2.e": "4c6dd9b63225829dd1f1a118880f0eb3da469b236e168d9f033e01a635c927a8"
+  }
+}

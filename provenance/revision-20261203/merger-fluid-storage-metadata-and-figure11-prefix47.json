@@ -1,0 +1,284 @@
+{
+  "updated_at": "2026-12-04T18:24:22.729726+00:00",
+  "scope": "Metadata-only undrained-modulus correction; compiled finite-law reference-state gates and incomplete Figure11 progress. No theory, residual, frozen cohort or historical receipt change.",
+  "bindings": {
+    "validation/evidence/reference-model/merger-fluid-storage-metadata-r1.json": "dfe25c487e099d877416bde6c1d558009bf5e3abb09a7c82c1fa52e3b90c8065",
+    "validation/evidence/reference-model/figure-11-fullrange-progress-v3-labeled.json": "a7cb28064dc244adfd3910a6219c5bebd221e0e613803d0da043888385f3c282",
+    "references/notes/merger-undrained-metadata.md": "ed654a43f32a0f0d62be62a29a25ff2acd7640aa57c27499324656a1d107cb49",
+    "references/notes/wheeler-numerical-methods.md": "17267cabd44f09140a394c18ace213d4d868d30de4d32435e1eb6fc1c8dc3f98",
+    "validation/reference_model/wilson_landis/merger.py": "6d89d358a4f5fe21b3297fea343bd3a9618854ec15e831c4b0735b120a874e91",
+    "validation/reference_model/wilson_landis/verify_merger_undrained_metadata.py": "15555d74173fac39d45e3d1108d38421b70d4364d7839a97149cae2aa5ee8b37",
+    ".archive/20261203-previous-work/merger-fluid-storage-metadata/baseline.json": "127f2b2e21e683fcecb164ee5aac8114807483cc2e1725b554e9971e47e3becd"
+  },
+  "maximum_relative_bulk_defect": 1.7071810631819062e-10,
+  "maximum_water_mass_defect": 9.71445146547012e-16,
+  "historical_receipts_unchanged_verified": 22,
+  "actual_controller_processes": [
+    {
+      "pid": 3793637,
+      "present": true,
+      "state": "R",
+      "birth": "46047599",
+      "command": "/usr/bin/python3 .agent-runtime/orientation-fullrange-cohort-v1/validation/reference_model/wilson_landis/run_orientation_fullrange.py "
+    },
+    {
+      "pid": 3620439,
+      "present": true,
+      "state": "S",
+      "birth": "45848506",
+      "command": "python3 validation/reference_model/wilson_landis/run_merger_h1_study.py "
+    },
+    {
+      "pid": 3833540,
+      "present": true,
+      "state": "S",
+      "birth": "46121727",
+      "command": "/usr/bin/python3 .agent-runtime/recovered-r40-runner-cohort/validation/reference_model/wilson_landis/run_staged_r40_restart.py "
+    },
+    {
+      "pid": 3550153,
+      "present": true,
+      "state": "S",
+      "birth": "45755051",
+      "command": "/usr/bin/python3 validation/reference_model/wilson_landis/restart_interrupted_kgd.py "
+    },
+    {
+      "pid": 3561896,
+      "present": true,
+      "state": "S",
+      "birth": "45774533",
+      "command": "/usr/bin/python3 .agent-runtime/finite-well-time-study-cohort/run_finite_well_time_study.py "
+    },
+    {
+      "pid": 2972454,
+      "present": true,
+      "state": "S",
+      "birth": "44539555",
+      "command": "python3 .agent-runtime/run-figure5-integration-study.py --name figure5-a5-h0p2-lobatto9-through-peak --order FIFTEENTH --end 1 --parent figure5-a5-h0p2-lobatto9-prefix-t0p25 --capacity 15 "
+    },
+    {
+      "pid": 3110899,
+      "present": true,
+      "state": "S",
+      "birth": "44929760",
+      "command": "python3 .agent-runtime/run-figure5-a10-integration-study.py --name figure5-a10-h0p2-lobatto7-stable-storage-through-peak --order ELEVENTH --end 1 --capacity 15 "
+    },
+    {
+      "pid": 2893306,
+      "present": true,
+      "state": "S",
+      "birth": "44337247",
+      "command": "python3 .agent-runtime/continue-spectral-corrected-merger.py "
+    }
+  ],
+  "study_states": {
+    "orientation-fullrange-v1-study-state": {
+      "status": "running_flow",
+      "pid": 3793637,
+      "completed": [
+        "orientation-fullrange-v1-k00-p1q0",
+        "orientation-fullrange-v1-k00-p2q1",
+        "orientation-fullrange-v1-k00-p1q1",
+        "orientation-fullrange-v1-k01-p1q0",
+        "orientation-fullrange-v1-k01-p2q1",
+        "orientation-fullrange-v1-k01-p1q1",
+        "orientation-fullrange-v1-k02-p1q0",
+        "orientation-fullrange-v1-k02-p2q1",
+        "orientation-fullrange-v1-k02-p1q1",
+        "orientation-fullrange-v1-k03-p1q0",
+        "orientation-fullrange-v1-k03-p2q1",
+        "orientation-fullrange-v1-k03-p1q1",
+        "orientation-fullrange-v1-k04-p1q0",
+        "orientation-fullrange-v1-k04-p2q1",
+        "orientation-fullrange-v1-k04-p1q1",
+        "orientation-fullrange-v1-k05-p1q0",
+        "orientation-fullrange-v1-k05-p2q1",
+        "orientation-fullrange-v1-k05-p1q1",
+        "orientation-fullrange-v1-k06-p1q0",
+        "orientation-fullrange-v1-k06-p2q1",
+        "orientation-fullrange-v1-k06-p1q1",
+        "orientation-fullrange-v1-k07-p1q0",
+        "orientation-fullrange-v1-k07-p2q1",
+        "orientation-fullrange-v1-k07-p1q1",
+        "orientation-fullrange-v1-k08-p1q0",
+        "orientation-fullrange-v1-k08-p2q1",
+        "orientation-fullrange-v1-k08-p1q1",
+        "orientation-fullrange-v1-k09-p1q0",
+        "orientation-fullrange-v1-k09-p2q1",
+        "orientation-fullrange-v1-k09-p1q1",
+        "orientation-fullrange-v1-k10-p1q0",
+        "orientation-fullrange-v1-k10-p2q1",
+        "orientation-fullrange-v1-k10-p1q1",
+        "orientation-fullrange-v1-k11-p1q0",
+        "orientation-fullrange-v1-k11-p2q1",
+        "orientation-fullrange-v1-k11-p1q1",
+        "orientation-fullrange-v1-k12-p1q0",
+        "orientation-fullrange-v1-k12-p2q1",
+        "orientation-fullrange-v1-k12-p1q1",
+        "orientation-fullrange-v1-k13-p1q0",
+        "orientation-fullrange-v1-k13-p2q1",
+        "orientation-fullrange-v1-k13-p1q1",
+        "orientation-fullrange-v1-k14-p1q0",
+        "orientation-fullrange-v1-k14-p2q1",
+        "orientation-fullrange-v1-k14-p1q1",
+        "orientation-fullrange-v1-k15-p1q0",
+        "orientation-fullrange-v1-k15-p2q1"
+      ],
+      "plan_sha256": "623de52b28e3efbce16d220038ac36682890424c3612f4541c5598a50d636325",
+      "updated_at": "2026-12-04T18:22:44.248840+00:00",
+      "case": "orientation-fullrange-v1-k15-p1q1",
+      "child_pid": 4166896,
+      "command": [
+        ".agent/shared/skills/setup-moose-conda/scripts/moose_conda_env.sh",
+        "run",
+        "--",
+        "python3",
+        ".agent-runtime/orientation-fullrange-cohort-v1/validation/reference_model/wilson_landis/orientation.py",
+        "--name",
+        "orientation-fullrange-v1-k15-p1q1",
+        "--p",
+        "1",
+        "--q",
+        "1",
+        "--opening",
+        "0.65536",
+        "--spacing",
+        ".25",
+        "--half-width",
+        "4",
+        "--repeat",
+        "68",
+        "--printed-trace",
+        "--app",
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/wide-storage-cohort/moose_app/four_phase_fracture-opt"
+      ],
+      "log": ".agent-runtime/orientation-fullrange-v1-k15-p1q1-flow.log"
+    },
+    "merger-h1-storagewide-study-state": {
+      "status": "running_simulation",
+      "pid": 3620439,
+      "controller_sha256": "88bc877c48ae3af9674e35dbdfc37c4a38bf86f79a8f0fa8c1ed7853e7731edb",
+      "updated_at": "2026-12-04T17:45:36.915981+00:00",
+      "completed": [
+        "merger-printed-storagewide-h1-Eprime-mpi2-preflight",
+        "merger-printed-storagewide-h1-sigma0-mpi2-preflight"
+      ],
+      "case": "merger-printed-storagewide-h1-Eprime-mpi2-t0p1",
+      "child_pid": 3998295,
+      "command": [
+        "python3",
+        ".agent-runtime/wide-storage-cohort/validation/reference_model/wilson_landis/merger.py",
+        "--name",
+        "merger-printed-storagewide-h1-Eprime-mpi2-t0p1",
+        "--spacing",
+        "1",
+        "--dt",
+        ".005",
+        "--end",
+        ".1",
+        "--compressibility-unit",
+        "Eprime",
+        "--ranks",
+        "2",
+        "--printed-trace",
+        "--nl-rel-tol",
+        "1e-10",
+        "--nl-abs-tol",
+        "1e-12",
+        "--app",
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/wide-storage-cohort/moose_app/four_phase_fracture-opt",
+        "--restart-from",
+        "merger-printed-storagewide-h1-Eprime-mpi2-preflight"
+      ],
+      "log": ".agent-runtime/merger-printed-storagewide-h1-Eprime-mpi2-t0p1-simulation-h1-queue.log"
+    },
+    "kgd-printed-viscosity-R40-h0p2-L7-recovered-fields-storagewide-t0p001-state": {
+      "status": "verified_wait_for_four_workers",
+      "pid": 3833540,
+      "case": "kgd-printed-viscosity-R40-h0p2-L7-recovered-fields-storagewide-t0p001",
+      "updated_at": "2026-12-04T18:24:16.131133+00:00",
+      "staging_sha256": "b6456cc81b48a1acf42567b776316ee228275d9d64d172f8e08dba1636a0e50d",
+      "actual_app_workers": [
+        {
+          "pid": 3407413,
+          "state": "R",
+          "birth": "45482444"
+        },
+        {
+          "pid": 3407414,
+          "state": "R",
+          "birth": "45482444"
+        },
+        {
+          "pid": 3407415,
+          "state": "R",
+          "birth": "45482444"
+        },
+        {
+          "pid": 3407416,
+          "state": "R",
+          "birth": "45482444"
+        },
+        {
+          "pid": 3540820,
+          "state": "R",
+          "birth": "45743207"
+        },
+        {
+          "pid": 3542261,
+          "state": "R",
+          "birth": "45744084"
+        },
+        {
+          "pid": 3553153,
+          "state": "R",
+          "birth": "45761028"
+        },
+        {
+          "pid": 3553154,
+          "state": "R",
+          "birth": "45761028"
+        },
+        {
+          "pid": 3553155,
+          "state": "R",
+          "birth": "45761028"
+        },
+        {
+          "pid": 3553156,
+          "state": "R",
+          "birth": "45761028"
+        },
+        {
+          "pid": 3563240,
+          "state": "R",
+          "birth": "45776088"
+        },
+        {
+          "pid": 3563241,
+          "state": "R",
+          "birth": "45776088"
+        },
+        {
+          "pid": 4000960,
+          "state": "R",
+          "birth": "46348089"
+        },
+        {
+          "pid": 4000961,
+          "state": "R",
+          "birth": "46348090"
+        },
+        {
+          "pid": 4172768,
+          "state": "R",
+          "birth": "46571091"
+        }
+      ],
+      "required_workers": 4,
+      "reserved_orientation_worker": 1
+    }
+  },
+  "figure11_prefix_visual_inspection": ".agent-runtime/figure11-progress-v3-inspection.png",
+  "remaining": "Complete running full-range studies, identify source boundary/geometry/material assumptions, demonstrate mesh/time convergence, finish all figures and final independent review gates."
+}

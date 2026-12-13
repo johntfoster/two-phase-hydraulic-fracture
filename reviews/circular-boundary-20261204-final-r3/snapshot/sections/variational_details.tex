@@ -1,0 +1,135 @@
+\section{Hamilton--d'Alembert variation}
+\label{sec:ct-action-details}
+In the variation, each phase carries its own reference mass, including the
+mass inserted by reaction. We use the parent's Hamilton--d'Alembert statement,
+in which the weight carried along with phase $\xi$ is
+$\rho_{\xi0}+\mathcal C_\xi$ on that phase's own reference region
+$\mathcal B_{\xi0}$:
+\begin{equation}
+ \delta\int_{t_1}^{t_2}(T-U)\,dt+
+ \int_{t_1}^{t_2}(\delta W+\delta C_1+\delta C_2+\delta C_4)\,dt=0.
+ \label{eq:ct-action}
+\end{equation}
+Here $J_\xi$ is the Jacobian of the motion of phase $\xi$, and
+$\dot c_\xi=\dot{\mathcal C}_\xi/J_\xi$. The solid motions have $J_s=J$.
+The kinetic energy is $T=\int_{\mathcal B}\sum_\xi\rho_\xi|\mathbf v_\xi|^2/2\,dv$
+and the stored energy is
+$U=\int_{\mathcal B}(\sum_\xi\rho_\xi\psi_\xi+\phi\gamma)\,dv$. The constraints
+$C_1$, $C_2$, and $C_4$ enforce, respectively, that the phase volumes fill the
+mixture, that each phase volume is consistent with its mass and density, and
+that reaction transfers mass between phases without creating or destroying it.
+The multiplier of the last constraint is the transfer potential $\tau$:
+\begin{equation}
+ \begin{split}
+ C_1&=\int_{\mathcal B}\lambda\left(\sum_\xi\phi_\xi-1\right)dv,\\
+ C_2&=\sum_\xi\int_{\mathcal B_{\xi0}}\pi_\xi
+ \left(J_\xi-\frac{\rho_{\xi0}+\mathcal C_\xi}
+                        {\phi_\xi\bar\rho_\xi}\right)dV_\xi,\qquad
+ C_4=\int_{\mathcal B}\tau\sum_\xi
+                  \frac{\dot{\mathcal C}_\xi}{J_\xi}\,dv.
+ \end{split}
+ \label{eq:ct-constraints}
+\end{equation}
+The within-phase normalization is redundant because each phase is pure. The
+virtual work combines the mechanical loading and interphase forces with the
+work of insertion and of the phase field:
+\begin{equation}
+ \begin{split}
+ \delta W={}&
+ \int_{\mathcal B}\sum_\xi
+       \left(\rho_\xi\mathbf g+\mathbf b_\xi\right)
+                      \cdot\delta\mathbf x_\xi\,dv
+ +\int_{\partial\mathcal B}\sum_\xi
+                \mathbf t_\xi\cdot\delta\mathbf x_\xi\,da\\
+ &+\int_{\mathcal B}\sum_\xi(\psi_\xi+L_\xi)
+                \frac{\delta\mathcal C_\xi}{J_\xi}\,dv\\
+ &+\int_{\mathcal B}(b_\alpha-R_\alpha)\delta\alpha\,dv
+ +\int_{\partial\mathcal B}t_\alpha\delta\alpha\,da .
+ \end{split}
+ \label{eq:ct-source-work}
+\end{equation}
+Here $\mathbf g$ is the body force per unit phase mass, and $\mathbf b_\xi$ is
+the interphase force per current mixture volume, with
+$\sum_\xi\mathbf b_\xi=0$. The prescribed outward traction $\mathbf t_\xi$
+is measured per unit current boundary area and acts on the free components
+of $\delta\mathbf x_\xi$, the variation of the motion of phase $\xi$.
+The solid variations coincide,
+$\delta\mathbf x_A=\delta\mathbf x_B=\delta\mathbf x_s$.
+At the impermeable boundary, the common normal variation pairs with the
+sum of the phase normal tractions in \eqref{eq:ct-tractions}.
+The phase-field variation $\delta\alpha$ is conjugate to the external body
+microforce $b_\alpha$ per unit current mixture volume and to the external
+microtraction $t_\alpha$ per unit current boundary area. We set these loads to
+zero when no external microforce is applied. The variation of the stored
+energy supplies the energetic microforce. The resistance $R_\alpha$ enters the
+variational statement as virtual work, and the phase-field evolution law
+specifies it.
+
+Wilson and Landis \cite[Eqs.~(2.20)--(2.22) and (2.36)--(2.38)]{wilson2016hydraulic}
+postulate a microforce balance and use the entropy inequality to split the
+internal scalar microforce into energetic and dissipative parts. Their
+field $\mu$ equals one in intact material, so $\alpha=1-\mu$ in our
+convention. Their hydraulic-fracture specialization sets the microforce
+viscosity to zero \cite[Eq.~(2.57)]{wilson2016hydraulic}. Here the
+Hamilton--d'Alembert variation supplies the analogous balance, and the
+inclusion \eqref{eq:ct-irreversibility} gives the resistance for irreversible
+growth with an upper bound and optional viscosity.
+The insertion term keeps the parent's sign, which counts inserted mass as
+energy stored in the receiving phase. Temperature is held fixed during the
+variation of the motion and enters through the first law.
+
+Next we vary the intrinsic density and volume fraction in the specific
+energies while holding the transported weights fixed. The primitive
+multiplier relations are
+\begin{equation}
+ \pi_\xi=\bar\rho_\xi\sum_\zeta\rho_\zeta
+                   \frac{\partial\psi_\zeta}{\partial\bar\rho_\xi},
+ \qquad
+ \lambda=\sum_\zeta\rho_\zeta
+                   \frac{\partial\psi_\zeta}{\partial\phi_\xi}
+                -\frac{\pi_\xi}{\phi_\xi}+\gamma_\xi,
+ \qquad\gamma_s=0.
+ \label{eq:ct-primitive-variation}
+\end{equation}
+Here $\zeta$ is only a phase summation index, as in the parent. Differentiating
+$\sum_\zeta\rho_\zeta\psi_\zeta$ in these relations, instead of the specific
+energies, would differentiate the transported mass weight twice.
+For energies that depend on the deformation through
+$a_s^{1/3}\bar{\mathbf F}_s$, the scalar-distension restriction is
+\begin{equation}
+ \frac13\frac{\partial\psi_s}{\partial\bar{\mathbf F}_s}:\bar{\mathbf F}_s
+ =a_s\frac{\partial\psi_s}{\partial a_s},\qquad
+ \frac13\operatorname{tr}\boldsymbol\sigma_s'
+ =\rho_sa_s\frac{\partial\psi_s}{\partial a_s}.
+ \label{eq:ct-scalar-compatibility}
+\end{equation}
+Both derivatives carry the crack gradient with them. The identity ties the
+spherical part of the effective stress to the derivative with respect to
+distension.
+\subsection{Capillary work on the moving boundary}
+The capillary energy is integrated over the region that moves with the
+skeleton, so its variation includes a boundary term. The complete variation is
+\begin{equation}
+ \begin{split}
+ \delta\int_{\mathcal B(t)}\phi\gamma\,dv
+ ={}&\int_{\mathcal B}\sum_f\gamma_f
+  \left(\delta_f\phi_f-\delta\mathbf x_f\cdot\nabla_{\mathbf x}\phi_f\right)dv\\
+ &+\int_{\partial\mathcal B}\phi\gamma\,
+                         \delta\mathbf x_s\cdot\mathbf n\,da.
+ \end{split}
+ \label{eq:ct-domain-variation}
+\end{equation}
+The fluid-displacement term converts the variation of fraction carried with the
+phase into a variation at a fixed point in space. The final term accounts for
+the motion of the domain and adds $\phi\gamma\mathbf n$ to the aggregate
+skeleton traction. It leaves the bulk phase-pressure forces unchanged.
+For an open skeleton boundary the outward advective energy flux is
+$\sum_\xi\rho_\xi(e_\xi+|\mathbf v_\xi|^2/2)
+(\mathbf v_\xi-\mathbf v_{\mathcal S})\cdot\mathbf n$.
+The mechanical boundary power is
+$\sum_s\mathbf t_s\cdot\mathbf v_{\mathcal S}
++\sum_f\mathbf t_f\cdot\mathbf v_f$, plus the microtraction power.
+An open-reservoir action must additionally specify the normal work of the
+material map and the work of the reservoir sources. Phase disappearance,
+anisotropic distension, plasticity, and thermal gradients require further
+constitutive work.

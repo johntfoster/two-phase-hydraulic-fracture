@@ -1,0 +1,144 @@
+\subsubsection{One-solid Buckley--Leverett displacement}
+\label{sec:verification-one-solid-core-flood}
+
+The nondimensional core has unit length, initial porosity $\phi=0.25$,
+total imposed volume flux $Q=0.25$, initial gas saturation $S_g=0.1$ and
+inlet fractional flow corresponding to $S_g=0.9$. Both fluids are
+incompressible, with unit intrinsic densities, viscosities and absolute
+permeability. Capillary pressure is zero and the outlet pressure is zero.
+The solid is fixed at $\mathbf F=\mathbf I$ and $\alpha=0$, with
+$G=0.75$, $K=1.5$, $K_s=10^{14}$ and $\phi_{s0}=0.75$ in the finite
+material, with intrinsic grain compliance $\beta_s=1/K_s=10^{-14}$
+through full damage. Here damage is fixed at zero; this test checks the
+intact flow reduction. Mineral compression changes porosity only at roundoff accuracy
+for this pressure range. The phase relative permeabilities are
+$k_{{\rm rel},g}=S_g^2+10^{-4}$ and
+$k_{{\rm rel},w}=(1-S_g)^2+10^{-4}$.
+
+The independent reference is the entropy solution of
+\begin{equation}
+ \phi\partial_t S_g+Q\partial_x f_g(S_g)=0,\qquad
+ f_g(S)=\frac{S^2+10^{-4}}{S^2+(1-S)^2+2\times10^{-4}}.
+ \label{eq:verification-core-flood-reference}
+\end{equation}
+A rarefaction connects the inlet state to a shock. The shock saturation
+$S_*$ satisfies
+\begin{equation}
+ f_g'(S_*)=\frac{f_g(S_*)-f_g(0.1)}{S_*-0.1},\qquad
+ c_*=(Q/\phi)f_g'(S_*),\qquad t_*=1/c_*=0.719308.
+ \label{eq:verification-core-flood-shock}
+\end{equation}
+The reference pressure is obtained by integrating the reciprocal total
+mobility from each point to the zero-pressure outlet. This construction
+uses neither the numerical saturation nor its fluxes.
+
+For this homogeneous, unit-density core we use a core-specific constrained
+variant of the parent EG formulation. We impose continuity of the computed
+saturation at each interior face. The physical mass flux and the two accepted-state
+entropy viscosities follow Appendix~\ref{sec:active-eg-entropy}.
+Lee and Wheeler penalize the saturation jump in their entropy diffusion
+operator and use a saturation penalty of 100 in their homogeneous channel
+\cite[Eq.~(50) and Example~3]{leeWheeler2018TwoPhaseEG}. A finite penalty
+permits a nonzero trace difference. With the pressure penalty held at four,
+raising the saturation penalty from four to 100 reduced the maximum
+16-cell trace difference at $t=0.5$ from $2.25\times10^{-2}$ to
+$1.06\times10^{-3}$. A penalty of 1000 gave $1.14\times10^{-4}$.
+The initial saturation and interior flux are uniform, so the first solve
+uses zero accepted-state entropy viscosity. All three penalties gave the
+same peak jump of $9.05\times10^{-2}$ over the history.
+We retain the parent penalty coefficients of four and impose the
+additional constraint in the core solve.
+
+Write $S_h=S_c+s_0$, where $S_c$ is continuous and $s_0$ is cellwise
+constant with zero mean. Let $z_h$ be a second zero-mean cellwise constant.
+For interior faces $e$ oriented from the left cell to the right, define
+$[u]_e=u_{\rm left}-u_{\rm right}$ and let $h_e$ be the smaller adjacent
+cell length. With $R_g(v)$ the unit-density gas mass residual including
+entropy diffusion, the constrained equations are
+\begin{equation}
+ \begin{aligned}
+ B(u,v)&=\sum_{e\ {\rm interior}} h_e^{-1}[u]_e[v]_e,\\
+ R_g(v)+B(z_h,v)&=0,\qquad B(S_h,w_0)=0 .
+ \end{aligned}
+ \label{eq:core-trace-constraint}
+\end{equation}
+Here $v$ ranges over the enriched tests and $w_0$ over the zero-mean
+cellwise constants. Taking $w_0=s_0$ gives a sum of squared jumps equal
+to zero. On this connected mesh the zero-mean condition then gives
+$s_0=0$. The original cell mass equations determine the gas flux correction
+$[z_h]_e/h_e$. The water flux has the opposite correction, so their sum in
+the total mass row vanishes. This construction retains independent cell
+balances with a continuous linear saturation field. The displacement and
+phase-flux fields are quadratic; the displacement is fixed. The fracture
+and capillary-matrix calculations retain the unconstrained parent
+formulation, so this core test does not establish fracture trace continuity.
+Calculations on $N=16$, $32$ and $64$ cells use nominal time steps
+$\Delta t=0.2/N$ and reach $t=1$. Figure~\ref{fig:verification-core-flood}
+compares their saturation, pressure and outlet gas flux with the entropy
+solution. Table~\ref{tab:verification-core-flood} reports decreasing errors
+under joint mesh and time refinement. These results do not isolate a
+spatial convergence order.
+
+\begin{table}[tbp]
+ \centering
+ \caption{One-solid gas--water displacement. Saturation and pressure errors
+ are measured at $t=0.5$; breakthrough is compared with $t_*=0.719308$.}
+ \label{tab:verification-core-flood}
+ \setlength{\tabcolsep}{8pt}
+ \begin{tabular}{rrrr}
+ \toprule
+ Cells & Saturation $L^1$ error & Pressure maximum error & Breakthrough time\\
+ \midrule
+ 16 & $6.8086\times10^{-2}$ & $3.9427\times10^{-2}$ & $0.690170$\\
+ 32 & $3.7787\times10^{-2}$ & $2.1855\times10^{-2}$ & $0.701649$\\
+ 64 & $2.0697\times10^{-2}$ & $1.1894\times10^{-2}$ & $0.709055$\\
+ \bottomrule
+ \end{tabular}
+\end{table}
+
+We also transport a smooth saturation pulse using the same mobilities, inlet
+flux and penalties. Set $S_g(X,0)=0.9-0.15\sin^4(\pi(X-0.2)/0.6)$ for
+$0.2<X<0.8$ and $S_g=0.9$ elsewhere. Before the characteristics cross,
+a point initially at $X_0$ moves to
+$X_0+t(Q/\phi)f'_g(S_g(X_0,0))$. At $t=1/16$ with $\Delta t=4/N^2$,
+the reconstructed saturation has $L^2$ errors of $8.86\times10^{-3}$,
+$2.12\times10^{-3}$ and $3.42\times10^{-4}$ on the three meshes.
+The successive rates are $2.06$ and $2.63$. The flood includes a shock
+and uses a different time-step sequence.
+
+In a separate control using the unconstrained parent EG method on the
+32-cell pulse mesh, changing the constant gas and water densities
+to $0.75$ and $1.25$ while preserving the phase volume supplies gives a
+maximum total artificial face mass flux of $7.62\times10^{-4}$.
+Dividing each mass balance by its constant density recovers the unit-density
+volume balance. The reconstructed saturation differs from the unit-density
+history by at most $3.36\times10^{-14}$. This comparison exercises the
+density difference in the total row.
+
+Independent gas and water ledgers include the centered flux, pressure
+penalty, phase-specific entropy flux, continuity multiplier flux and outlet
+reservoir penalty. Across
+the three floods, the largest global phase-mass defect is
+$9.47\times10^{-14}$ and the largest elemental mass-rate defect is
+$1.28\times10^{-11}$. The two reconstructed saturation traces agree
+at every interior face at every saved time on all three meshes.
+At $t=0.5$, the largest upward change within a cell along the
+decreasing flood profile is $5.48\times10^{-4}$. Over the full histories
+gas saturation ranges from $0.0636$ to $0.9001$.
+The early transient undershoots the initial saturation of $0.1$.
+
+\begin{figure}[tbp]
+ \centering
+ \includegraphics[width=\textwidth]{build/reference-model/continuous-core-flood-r1-cell-traces.pdf}
+ \caption{One-solid gas--water core flood with centered EG transport and
+ shared gas--water entropy viscosity and the saturation constraint of
+ Eq.~\eqref{eq:core-trace-constraint}. (a) Gas saturation and
+ (b) water pressure at $t=0.5$. Each segment shows the continuous linear
+ field plus its cellwise constant enrichment. The gas saturation traces
+ agree at every interior face; water pressure retains its EG enrichment. (c) Numerical outlet gas mass flux and
+ (d) saturation errors for the flood ($L^1$) and the smooth pulse ($L^2$).
+ Dashed curves in (a)--(c) show the independent entropy solution. Panel (d)
+ includes first- and second-order guides. The gas and water reference densities are one, so mass
+ and volume fluxes have the same numerical values.}
+ \label{fig:verification-core-flood}
+\end{figure}

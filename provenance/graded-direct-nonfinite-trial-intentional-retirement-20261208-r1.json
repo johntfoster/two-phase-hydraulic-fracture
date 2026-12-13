@@ -1,0 +1,64 @@
+{
+  "scope": "Intentionally retire a nonfinite linear-update diagnostic after three rejected loaded attempts; preserve all source and accepted output records, and permit the already small-qualified solver-only trial.",
+  "case": "pressure-work-stiff-water-low-permeability-target8-verified-static-four-step-mpi4-r2",
+  "decision": "Prefer the independently qualified alternative over further cutbacks after repeated infinite first Newton directions.",
+  "observed_failed_attempt_dt_nd": [
+    0.05,
+    0.025,
+    0.0125
+  ],
+  "uncompleted_next_attempt_dt_nd": 0.00625,
+  "inevitable_failure_of_uncompleted_attempt_claimed": false,
+  "source_free_step_accepted": true,
+  "loaded_state_accepted": false,
+  "signal": "SIGINT",
+  "target": {
+    "pid": 2245286,
+    "birth_ticks": 17507326
+  },
+  "workers": [
+    {
+      "pid": 2245294,
+      "birth_ticks": 17507331,
+      "rank": 0,
+      "cpu": 4,
+      "library": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/intrinsic-pressure-gradient-cohort-r1/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0",
+      "library_sha256": "47a1935953292f7330f20eb6d1237ceb8739600a6343a0f740ff537a8b158e24"
+    },
+    {
+      "pid": 2245295,
+      "birth_ticks": 17507331,
+      "rank": 1,
+      "cpu": 9,
+      "library": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/intrinsic-pressure-gradient-cohort-r1/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0",
+      "library_sha256": "47a1935953292f7330f20eb6d1237ceb8739600a6343a0f740ff537a8b158e24"
+    },
+    {
+      "pid": 2245296,
+      "birth_ticks": 17507331,
+      "rank": 2,
+      "cpu": 14,
+      "library": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/intrinsic-pressure-gradient-cohort-r1/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0",
+      "library_sha256": "47a1935953292f7330f20eb6d1237ceb8739600a6343a0f740ff537a8b158e24"
+    },
+    {
+      "pid": 2245297,
+      "birth_ticks": 17507331,
+      "rank": 3,
+      "cpu": 15,
+      "library": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/intrinsic-pressure-gradient-cohort-r1/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0",
+      "library_sha256": "47a1935953292f7330f20eb6d1237ceb8739600a6343a0f740ff537a8b158e24"
+    }
+  ],
+  "numerical_equations_or_tolerances_changed": false,
+  "source_outputs_deleted": false,
+  "source_preparation_changed": false,
+  "qualification": "validation/evidence/reference-model/pressure-work-capillary-gas-water-n8-superlu-dist-mpi4-r1-qualification-r1.json",
+  "qualification_sha256": "f4474ddd6fca47df047cebdaf70f17068d2ee17ae4c30c4ce08427c9e47f8695",
+  "recorded_unix": 1796724908.2537367,
+  "frozen_pre_signal_files": {
+    ".archive/pressure-work-stiff-water-low-permeability-target8-verified-static-four-step-mpi4-r2-intentional-retirement-r1/flow.i": "a57a10e4d5dbb1a8159ae7019c5ce8b6db6d7586e7def8164da74e749006964c",
+    ".archive/pressure-work-stiff-water-low-permeability-target8-verified-static-four-step-mpi4-r2-intentional-retirement-r1/pressure-work-stiff-water-low-permeability-target8-verified-static-four-step-mpi4-r2.log": "f761d5edc5175a80645a0184cedd29973a0bfc156cf8875fd5c69eb4beb37d77",
+    ".archive/pressure-work-stiff-water-low-permeability-target8-verified-static-four-step-mpi4-r2-intentional-retirement-r1/pressure-work-stiff-water-low-permeability-target8-verified-static-four-step-mpi4-r2.csv": "0fba76aaf83194cba3b9597540f4e67eb70d861a98b6b9bc4ceec81fdc3d8792"
+  }
+}

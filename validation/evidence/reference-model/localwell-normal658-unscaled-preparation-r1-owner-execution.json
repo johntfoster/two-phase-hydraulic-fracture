@@ -1,0 +1,89 @@
+{
+  "stage": "stopped_for_inspection",
+  "passed": false,
+  "physical_opening_resolution_verified": false,
+  "started_unix": 1796888455.814978,
+  "worker_placements": [
+    {
+      "pid": 235737,
+      "birth_ticks": 34074818,
+      "rank": 0,
+      "affinity": [
+        8
+      ],
+      "libraries": {
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/intrinsic-pressure-gradient-cohort-r1/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "47a1935953292f7330f20eb6d1237ceb8739600a6343a0f740ff537a8b158e24"
+      }
+    },
+    {
+      "pid": 235738,
+      "birth_ticks": 34074819,
+      "rank": 1,
+      "affinity": [
+        9
+      ],
+      "libraries": {
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/intrinsic-pressure-gradient-cohort-r1/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "47a1935953292f7330f20eb6d1237ceb8739600a6343a0f740ff537a8b158e24"
+      }
+    },
+    {
+      "pid": 235739,
+      "birth_ticks": 34074819,
+      "rank": 2,
+      "affinity": [
+        10
+      ],
+      "libraries": {
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/intrinsic-pressure-gradient-cohort-r1/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "47a1935953292f7330f20eb6d1237ceb8739600a6343a0f740ff537a8b158e24"
+      }
+    },
+    {
+      "pid": 235740,
+      "birth_ticks": 34074819,
+      "rank": 3,
+      "affinity": [
+        11
+      ],
+      "libraries": {
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/intrinsic-pressure-gradient-cohort-r1/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "47a1935953292f7330f20eb6d1237ceb8739600a6343a0f740ff537a8b158e24"
+      }
+    }
+  ],
+  "stages": [
+    {
+      "label": "preparation",
+      "command": [
+        "/home/jfoster/miniconda3/envs/moose/bin/python3",
+        "validation/reference_model/prepare_localwell_static_unscaled.py",
+        "--level",
+        "658",
+        "--guess",
+        "localwell-normal-level106-preparation-r1-prepare",
+        "--guess-equilibrium",
+        "localwell-normal-level106-preparation-r1-equilibrium-r1",
+        "--guess-domain",
+        "localwell-normal-level106-preparation-r1-domain-r1",
+        "--mpi-ranks",
+        "4",
+        "--name",
+        "localwell-normal658-unscaled-preparation-r1",
+        "--preflight",
+        "localwell-normal658-unscaled-preparation-input-r1-input-only"
+      ],
+      "exit_code": 1,
+      "elapsed_seconds": 901.3631610870361
+    }
+  ],
+  "resource_guard": "declared wall/RSS/memory/disk limit",
+  "observed_unix": 1796889357.1808963,
+  "aggregate_RSS_bytes": 162242560,
+  "MemAvailable_bytes": 36040220672,
+  "error": "AssertionError()",
+  "traceback": "Traceback (most recent call last):\n  File \"/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/queue-localwell-normal658-unscaled-preparation-r1.py\", line 107, in <module>\n    execute('preparation', [sys.executable, 'validation/reference_model/prepare_localwell_static_unscaled.py',\n    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n        '--level', '658', '--guess', 'localwell-normal-level106-preparation-r1-prepare',\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    ...<2 lines>...\n        '--mpi-ranks', '4', '--name', name,\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n        '--preflight', 'localwell-normal658-unscaled-preparation-input-r1-input-only'], application=True)\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/queue-localwell-normal658-unscaled-preparation-r1.py\", line 104, in execute\n    assert child.returncode == 0 and s['resource_guard'] is None\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n",
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/queue-localwell-normal658-unscaled-preparation-r1.py": "b97cfe28b0aff7be766d97f1682806a38b4e8ff62cb56462e2293f5d33cc89e4",
+    "validation/evidence/reference-model/localwell-normal658-unscaled-preparation-r1-plan.json": "0bd31996a387aa091ad333692a3a907468e17caf4f7b5a6465b017420ee54016",
+    ".agent-runtime/detached-launches/localwell-normal658-unscaled-preparation-r1-state.json": "aff49bcb0ccb62f83e15570484c104bc04079bd328b3e5b9bf7f063a3de39334",
+    "validation/evidence/reference-model/localwell-normal658-unscaled-preparation-r1-prepare.json": "02982b42355d928456553ba372007a822b8d095fe4ca8d97079defec7891d4a5"
+  }
+}

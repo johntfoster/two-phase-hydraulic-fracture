@@ -1,0 +1,45 @@
+{
+  "observed_utc": "2026-12-09T08:42:11.240246+00:00",
+  "goal_turn_classification": "progress",
+  "terminal_comparison": "validation/evidence/reference-model/KGD-onset-next-time-pair-serial-r1-execution.json",
+  "terminal_comparison_sha256": "ad7644ccb51f6b0fa6867aff695f3c4ae6cf7fd926d1c3cf060c6a5e97e7e1a9",
+  "all_six_physical_checks_passed_on_both_histories": true,
+  "endpoint_flux_relative_L2_difference": 0.04680811192831471,
+  "endpoint_flux_relative_target": 0.005,
+  "endpoint_flux_accuracy_gate_passed": false,
+  "integrated_flux_relative_L2_difference": 0.009310902637725925,
+  "integrated_flux_observed_successive_difference_slopes": [
+    0.9819340170294825,
+    0.990113500340644
+  ],
+  "rank_bridge": "validation/evidence/reference-model/KGD-onset-dt0p005-serial-MPI4-parity-r1.json",
+  "new_pressure_and_displacement_targets_passed": true,
+  "new_damage_maximum_absolute_difference": 5.7191274035570117e-05,
+  "quantitative_summary": "validation/evidence/reference-model/KGD-onset-four-step-refinement-summary-r1.json",
+  "quantitative_summary_sha256": "5f6cfb1b5e4285d2550a67b56628eba828484e8c99f4208a1574bde7105f2c58",
+  "canonical_manuscript_manifest": "validation/evidence/reference-model/KGD-onset-four-step-r1-manuscript.json",
+  "canonical_manuscript_manifest_sha256": "1c18a6937d4bc0f711953534c355c44e77eabab5b9a486a9dfac8019b2a3b40e",
+  "canonical_pdf_sha256": "586c97e2e7668149a8ab5831058bbe0a54ac8e64e8994939b447c3dd7aba5005",
+  "pages": 70,
+  "table_number": 17,
+  "table_page": 66,
+  "all_13_previous_figure_bytes_unchanged": true,
+  "all_previous_figure_pages_unchanged": true,
+  "rendered_pages_inspected": [
+    "build/KGD-onset-four-step-paper-r1/page-66.png",
+    "build/KGD-onset-four-step-paper-r1/page-67.png",
+    "build/KGD-onset-four-step-paper-r1/page-69.png"
+  ],
+  "predecessor_source_and_pdf_preserved": true,
+  "complete_current_snapshot": ".archive/KGD-onset-four-step-paper-snapshot-20261209-r1",
+  "snapshot_manifest_sha256": "8bf5dbf36c2c4b55db7466c7eaa0faa72f7732529f805138b669bee389240939",
+  "compliance_choice": "beta_s=0 explicit Wilson-Landis endpoint; published apparent-viscosity correction retained",
+  "full_KGD_agreement_verified": false,
+  "physical_opening_range_verified": false,
+  "loaded_crack_solver_comparison": "CPU5 released; actual coupled baseline is now advancing, split follows under existing queue",
+  "next_actions": [
+    "Audit the loaded direct and split growth histories, compare their fields and measured costs.",
+    "Continue coarse and fine full-profile runs and the queued smaller-opening limit study.",
+    "Keep the failed endpoint-flux gate visible; the integrated-flux trend does not verify later-growth accuracy."
+  ]
+}

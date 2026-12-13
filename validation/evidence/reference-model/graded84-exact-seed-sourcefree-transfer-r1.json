@@ -1,0 +1,46 @@
+{
+  "passed": true,
+  "scope": "Check preparation transfer and source-free stationarity before fluid injection.",
+  "case": "one-solid-prepared-intrinsic-water-graded84-exact-seed-sourcefree-r1",
+  "prepared_from": "one-solid-intrinsic-mesh-guess-normal84-via64-r1-prepare",
+  "source_free_first_step": 0.01,
+  "source_free_last_step": 0.01,
+  "source_free_states_checked": 2,
+  "exact_seed_required": true,
+  "maximum_fixed_seed_damage_error": 0.0,
+  "exact_seed_passed": true,
+  "exact_boundary_required": true,
+  "initial_and_first_step_boundary_displacement_maximum": 0.0,
+  "exact_boundary_passed": true,
+  "errors": {
+    "initial_ux": 3.122502256758253e-17,
+    "source_free_ux": 0.0,
+    "initial_uy": 2.4099710050439047e-16,
+    "source_free_uy": 0.0,
+    "initial_d": 1.4432899320127035e-15,
+    "source_free_d": 0.0,
+    "source_free_pressure": 0.0,
+    "source_free_saturation": 0.0,
+    "source_free_fluid_velocity": 0.0
+  },
+  "gates": {
+    "initial_ux": 1e-10,
+    "source_free_ux": 1e-10,
+    "initial_uy": 1e-10,
+    "source_free_uy": 1e-10,
+    "initial_d": 1e-10,
+    "source_free_d": 1e-10,
+    "source_free_pressure": 1e-09,
+    "source_free_saturation": 1e-09,
+    "source_free_fluid_velocity": 1e-10
+  },
+  "raw_non_DOF_damage_output_is_not_the_test": true,
+  "physical_opening_or_propagation_agreement_established": false,
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/verify_prepared_intrinsic_transfer.py": "d127f1edfedc8113d1b8d2d6bb34408767cbb681408643ee5ef290439c296064",
+    "validation/evidence/reference-model/one-solid-prepared-intrinsic-water-graded84-exact-seed-sourcefree-r1.json": "887b6a204a326b51180d482266740e9287509274293b38eac4d66999561cb493",
+    "validation/evidence/reference-model/one-solid-intrinsic-mesh-guess-normal84-via64-r1-prepare.json": "f468c9223c60779af272617a06a6f64d0f22d336f6c93e44db0eff2f1e953de4",
+    "build/reference-model/one-solid-prepared-intrinsic-water-graded84-exact-seed-sourcefree-r1.e": "c10138cbc0051b853555400390a630577c8019dcd78bb1848836dd9d2af076fb",
+    "build/reference-model/one-solid-intrinsic-mesh-guess-normal84-via64-r1-prepare.e": "e749625484d566d10bc6ef4e496c8a2bcf547cf9de7256fcc75e74bd6ea9de8d"
+  }
+}

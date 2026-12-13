@@ -1,0 +1,270 @@
+{
+  "recorded_utc": "2026-12-09T21:11:20.677091+00:00",
+  "reason": "Observer and numerical controller both attempt final-case initial-transfer output after audits. Reserve that file for the numerical controller; collect final all-state comparison separately after its terminal receipt.",
+  "stopped_process": {
+    "pid": 1589648,
+    "birth_ticks": 28721707,
+    "script": "validation/reference_model/wilson_landis/observe_kgd_core_extent.py",
+    "script_sha256": "d6fa34c40c5bc9fe6f5c18ad3a66475ca5940d040053f7395e9c134ba7c82fd4"
+  },
+  "before_stop": {
+    "scope": "Compare completed compact-core segments without starting another solve.\n\nEach source must retain all six physical audits, its independently prepared\ninitial state and its complete prescribed time prefix. This records differences;\nit does not promote the compact mesh or establish spatial/time convergence.\nThe compact core is a target25 cost control only.\n",
+    "passed": false,
+    "completed": {
+      "KGD-target25-core40-h0p5-sequence-step26-r1": {
+        "comparison": "validation/evidence/reference-model/KGD-target25-core40-h0p5-sequence-step26-r1-core120-vs40-all-saved-stages-r1.json",
+        "complete_inherited_prefix": {
+          "variables": 47,
+          "time_dependent_variables": 13,
+          "static_variables": 34,
+          "prefix_frames": 22,
+          "complete_frames": 27
+        },
+        "every_saved_stage_compared": true,
+        "normalized_end_time": 0.26502,
+        "endpoint_metrics": {
+          "displacement": {
+            "absolute_reference_core_L2_difference": 1.5825178847937382e-11,
+            "fine_reference_core_L2_norm": 0.000324213629029749,
+            "relative_L2_difference": 4.8810961140949773e-08,
+            "maximum_sampled_absolute_difference": 7.294145979764872e-12
+          },
+          "displacement_increment": {
+            "absolute_reference_core_L2_difference": 1.5825164176887535e-11,
+            "fine_reference_core_L2_norm": 0.0003242129432040739,
+            "relative_L2_difference": 4.881101914221382e-08,
+            "maximum_sampled_absolute_difference": 7.294123032795298e-12
+          },
+          "pressure": {
+            "absolute_reference_core_L2_difference": 1.8745113910723486e-14,
+            "fine_reference_core_L2_norm": 1.886216203943704e-05,
+            "relative_L2_difference": 9.937945539610554e-10,
+            "maximum_sampled_absolute_difference": 1.547701565838373e-15
+          },
+          "relative_volume_flux": {
+            "absolute_reference_core_L2_difference": 1.0810721350259011e-15,
+            "fine_reference_core_L2_norm": 9.437668485256e-09,
+            "relative_L2_difference": 1.1454864479662601e-07,
+            "maximum_sampled_absolute_difference": 1.1421487230327253e-15
+          },
+          "damage": {
+            "absolute_reference_core_L2_difference": 3.136579272632985e-07,
+            "fine_reference_core_L2_norm": 4.911307057449402,
+            "relative_L2_difference": 6.386445066340265e-08,
+            "maximum_sampled_absolute_difference": 2.4048492153151604e-07
+          }
+        },
+        "bindings": {
+          "validation/evidence/reference-model/KGD-target25-core40-h0p5-sequence-step26-r1-constraint-audits-r3-execution.json": "160bd53354886fca952f9aad5da784b67f4720cecbbd7e40ec58771a59f2caf1",
+          "validation/evidence/reference-model/KGD-target25-core40-h0p5-sequence-step26-r1-initial-transfer-r1.json": "acac0b7fba76467e110694918d72cdfc76db1524b3fdecd07be5ac34ce5a6bc6",
+          "validation/evidence/reference-model/KGD-target25-core40-h0p5-sequence-step26-r1-core120-vs40-all-saved-stages-r1.json": "ff77782aea6f76a8d2804e7d8f242d51ded167d3792d1cd506ab04bbd9f19e0b"
+        }
+      },
+      "KGD-target25-core40-h0p5-sequence-step31-r1": {
+        "comparison": "validation/evidence/reference-model/KGD-target25-core40-h0p5-sequence-step31-r1-core120-vs40-all-saved-stages-r1.json",
+        "complete_inherited_prefix": {
+          "variables": 47,
+          "time_dependent_variables": 13,
+          "static_variables": 34,
+          "prefix_frames": 27,
+          "complete_frames": 32
+        },
+        "every_saved_stage_compared": true,
+        "normalized_end_time": 0.32002,
+        "endpoint_metrics": {
+          "displacement": {
+            "absolute_reference_core_L2_difference": 2.5221328080380842e-11,
+            "fine_reference_core_L2_norm": 0.0003693816177742089,
+            "relative_L2_difference": 6.827986793808951e-08,
+            "maximum_sampled_absolute_difference": 1.1103329317452165e-11
+          },
+          "displacement_increment": {
+            "absolute_reference_core_L2_difference": 2.522131618731242e-11,
+            "fine_reference_core_L2_norm": 0.0003693809655284551,
+            "relative_L2_difference": 6.827995630806133e-08,
+            "maximum_sampled_absolute_difference": 1.1103325570390165e-11
+          },
+          "pressure": {
+            "absolute_reference_core_L2_difference": 3.827110116493003e-14,
+            "fine_reference_core_L2_norm": 1.7694707188735157e-05,
+            "relative_L2_difference": 2.1628558617400723e-09,
+            "maximum_sampled_absolute_difference": 3.117484645336955e-15
+          },
+          "relative_volume_flux": {
+            "absolute_reference_core_L2_difference": 1.5454276735104557e-15,
+            "fine_reference_core_L2_norm": 1.020221329654399e-08,
+            "relative_L2_difference": 1.5147964746374897e-07,
+            "maximum_sampled_absolute_difference": 1.642194867553437e-15
+          },
+          "damage": {
+            "absolute_reference_core_L2_difference": 1.1187418511161562e-06,
+            "fine_reference_core_L2_norm": 5.238272190347903,
+            "relative_L2_difference": 2.1357077495468107e-07,
+            "maximum_sampled_absolute_difference": 8.047878281845268e-07
+          }
+        },
+        "bindings": {
+          "validation/evidence/reference-model/KGD-target25-core40-h0p5-sequence-step31-r1-constraint-audits-r3-execution.json": "f69461bd8aec5c8186a762eee145d3638b936aa08787b9b2f03a6db2e971479b",
+          "validation/evidence/reference-model/KGD-target25-core40-h0p5-sequence-step31-r1-initial-transfer-r1.json": "b0af4e52dc40080dbbb24e764b462ae52b885c4beab463ae9a9ff55492cc0816",
+          "validation/evidence/reference-model/KGD-target25-core40-h0p5-sequence-step31-r1-core120-vs40-all-saved-stages-r1.json": "6ed7f858c0be5a7d2019b6ff5cf5afb99c30ea40d2f18a3a2da0c370927421d2"
+        }
+      },
+      "KGD-target25-core40-h0p5-sequence-step36-r1": {
+        "comparison": "validation/evidence/reference-model/KGD-target25-core40-h0p5-sequence-step36-r1-core120-vs40-all-saved-stages-r1.json",
+        "complete_inherited_prefix": {
+          "variables": 47,
+          "time_dependent_variables": 13,
+          "static_variables": 34,
+          "prefix_frames": 32,
+          "complete_frames": 37
+        },
+        "every_saved_stage_compared": true,
+        "normalized_end_time": 0.40017625000000007,
+        "endpoint_metrics": {
+          "displacement": {
+            "absolute_reference_core_L2_difference": 5.1857851351251697e-11,
+            "fine_reference_core_L2_norm": 0.0004308673541348398,
+            "relative_L2_difference": 1.2035688212066955e-07,
+            "maximum_sampled_absolute_difference": 2.2725786289204953e-11
+          },
+          "displacement_increment": {
+            "absolute_reference_core_L2_difference": 5.185784404061121e-11,
+            "fine_reference_core_L2_norm": 0.00043086674094415647,
+            "relative_L2_difference": 1.203570364400263e-07,
+            "maximum_sampled_absolute_difference": 2.2725782542142953e-11
+          },
+          "pressure": {
+            "absolute_reference_core_L2_difference": 1.430807073590369e-13,
+            "fine_reference_core_L2_norm": 1.642988326887773e-05,
+            "relative_L2_difference": 8.708565059014583e-09,
+            "maximum_sampled_absolute_difference": 1.1448624158272975e-14
+          },
+          "relative_volume_flux": {
+            "absolute_reference_core_L2_difference": 2.13482043558409e-15,
+            "fine_reference_core_L2_norm": 1.1209192618101211e-08,
+            "relative_L2_difference": 1.9045264974184373e-07,
+            "maximum_sampled_absolute_difference": 2.2249008963065408e-15
+          },
+          "damage": {
+            "absolute_reference_core_L2_difference": 5.286544158886425e-06,
+            "fine_reference_core_L2_norm": 5.6512634341360295,
+            "relative_L2_difference": 9.354623475793845e-07,
+            "maximum_sampled_absolute_difference": 3.7877996211046507e-06
+          }
+        },
+        "bindings": {
+          "validation/evidence/reference-model/KGD-target25-core40-h0p5-sequence-step36-r1-constraint-audits-r3-execution.json": "0a5d77b7cddd58f9171551992e511ab0ad9eb01b04074168a844ab6d503634c0",
+          "validation/evidence/reference-model/KGD-target25-core40-h0p5-sequence-step36-r1-initial-transfer-r1.json": "312a4e6167c3b36375532ca746689b99be73e8711d6b084d2bd1349c9a162a4a",
+          "validation/evidence/reference-model/KGD-target25-core40-h0p5-sequence-step36-r1-core120-vs40-all-saved-stages-r1.json": "91d2c946d84fed04ea21d99e4b1d4a04cc1b4cba2ec86b5ec2133e98c35a9228"
+        }
+      },
+      "KGD-target25-core40-h0p5-sequence-step41-r1": {
+        "comparison": "validation/evidence/reference-model/KGD-target25-core40-h0p5-sequence-step41-r1-core120-vs40-all-saved-stages-r1.json",
+        "complete_inherited_prefix": {
+          "variables": 47,
+          "time_dependent_variables": 13,
+          "static_variables": 34,
+          "prefix_frames": 37,
+          "complete_frames": 42
+        },
+        "every_saved_stage_compared": true,
+        "normalized_end_time": 0.5001762500000001,
+        "endpoint_metrics": {
+          "displacement": {
+            "absolute_reference_core_L2_difference": 1.5003744786845658e-10,
+            "fine_reference_core_L2_norm": 0.0005018268171333892,
+            "relative_L2_difference": 2.9898252294591016e-07,
+            "maximum_sampled_absolute_difference": 5.4623790623350583e-11
+          },
+          "displacement_increment": {
+            "absolute_reference_core_L2_difference": 1.5003744495367788e-10,
+            "fine_reference_core_L2_norm": 0.0005018262420433884,
+            "relative_L2_difference": 2.989828597698274e-07,
+            "maximum_sampled_absolute_difference": 5.4623786876076825e-11
+          },
+          "pressure": {
+            "absolute_reference_core_L2_difference": 3.694119203941438e-12,
+            "fine_reference_core_L2_norm": 1.52541624565198e-05,
+            "relative_L2_difference": 2.421712247048038e-07,
+            "maximum_sampled_absolute_difference": 2.9236698020120846e-13
+          },
+          "relative_volume_flux": {
+            "absolute_reference_core_L2_difference": 1.1299966059067345e-14,
+            "fine_reference_core_L2_norm": 1.2242321153460926e-08,
+            "relative_L2_difference": 9.230248020305223e-07,
+            "maximum_sampled_absolute_difference": 5.086007997546118e-15
+          },
+          "damage": {
+            "absolute_reference_core_L2_difference": 3.673410435156231e-05,
+            "fine_reference_core_L2_norm": 6.0953525052707604,
+            "relative_L2_difference": 6.026575873962609e-06,
+            "maximum_sampled_absolute_difference": 3.445829179057089e-05
+          }
+        },
+        "bindings": {
+          "validation/evidence/reference-model/KGD-target25-core40-h0p5-sequence-step41-r1-constraint-audits-r3-execution.json": "cd61a01184986c81472fe63cbaff5674e3b607b32403da15d78cc3a2f200102a",
+          "validation/evidence/reference-model/KGD-target25-core40-h0p5-sequence-step41-r1-initial-transfer-r1.json": "d706cb2641cdb6f867950da02b8c217fa219788a5a3f42433e7a617fe273e23b",
+          "validation/evidence/reference-model/KGD-target25-core40-h0p5-sequence-step41-r1-core120-vs40-all-saved-stages-r1.json": "b964c51b703ce16665b87a6cb77d3c913302a640322fe79bd6eba5a2d7ab7e40"
+        }
+      }
+    },
+    "stages": [
+      {
+        "label": "KGD-target25-core40-h0p5-sequence-step26-r1-initial",
+        "exit_code": 0,
+        "receipt": "validation/evidence/reference-model/KGD-target25-core40-h0p5-sequence-step26-r1-initial-transfer-r1.json"
+      },
+      {
+        "label": "KGD-target25-core40-h0p5-sequence-step26-r1-comparison",
+        "exit_code": 0,
+        "receipt": "validation/evidence/reference-model/KGD-target25-core40-h0p5-sequence-step26-r1-core120-vs40-all-saved-stages-r1.json"
+      },
+      {
+        "label": "KGD-target25-core40-h0p5-sequence-step31-r1-initial",
+        "exit_code": 0,
+        "receipt": "validation/evidence/reference-model/KGD-target25-core40-h0p5-sequence-step31-r1-initial-transfer-r1.json"
+      },
+      {
+        "label": "KGD-target25-core40-h0p5-sequence-step31-r1-comparison",
+        "exit_code": 0,
+        "receipt": "validation/evidence/reference-model/KGD-target25-core40-h0p5-sequence-step31-r1-core120-vs40-all-saved-stages-r1.json"
+      },
+      {
+        "label": "KGD-target25-core40-h0p5-sequence-step36-r1-initial",
+        "exit_code": 0,
+        "receipt": "validation/evidence/reference-model/KGD-target25-core40-h0p5-sequence-step36-r1-initial-transfer-r1.json"
+      },
+      {
+        "label": "KGD-target25-core40-h0p5-sequence-step36-r1-comparison",
+        "exit_code": 0,
+        "receipt": "validation/evidence/reference-model/KGD-target25-core40-h0p5-sequence-step36-r1-core120-vs40-all-saved-stages-r1.json"
+      },
+      {
+        "label": "KGD-target25-core40-h0p5-sequence-step41-r1-initial",
+        "exit_code": 0,
+        "receipt": "validation/evidence/reference-model/KGD-target25-core40-h0p5-sequence-step41-r1-initial-transfer-r1.json"
+      },
+      {
+        "label": "KGD-target25-core40-h0p5-sequence-step41-r1-comparison",
+        "exit_code": 0,
+        "receipt": "validation/evidence/reference-model/KGD-target25-core40-h0p5-sequence-step41-r1-core120-vs40-all-saved-stages-r1.json"
+      }
+    ],
+    "stage": "waiting_for_completed_physical_audits",
+    "no_additional_solver": true,
+    "candidate_mesh_promoted": false,
+    "full_KGD_agreement_verified": false,
+    "physical_opening_resolution_verified": false,
+    "observed_unix": 1796850653.900394,
+    "producer_verified_live": true
+  },
+  "idle_no_child_verified": true,
+  "final_audit_receipt_absent_before_stop": true,
+  "numerical_producer_or_worker_signalled": false,
+  "earlier_comparison_records_preserved": true,
+  "observer_confirmed_stopped": true,
+  "bindings": {
+    ".archive/KGD-final-extent-observer-single-writer-20261209-r1/KGD-core40-extent-comparisons-r1-state.json": "8e9198143ef0a1eef2cba5e455a208a5bf1c95993f758b18c3e1d309e3a2f212",
+    ".archive/KGD-final-extent-observer-single-writer-20261209-r1/observe_kgd_core_extent.py": "d6fa34c40c5bc9fe6f5c18ad3a66475ca5940d040053f7395e9c134ba7c82fd4"
+  }
+}

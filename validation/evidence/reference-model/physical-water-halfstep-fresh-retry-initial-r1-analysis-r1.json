@@ -1,0 +1,39 @@
+{
+  "scope": "Compare a fresh Newton-zero diagnostic with a recorded live cutback.\n\nRequire terminal execution, exact source-library identity, copied checkpoint\nintegrity and the original field-transfer gate. Residuals are MOOSE's scaled\nnorms. A difference establishes dependence on the computational path; it does\nnot identify which internal state or scaling factor caused that difference.\n",
+  "passed": true,
+  "case": "physical-water-halfstep-fresh-retry-initial-r1",
+  "diagnostic_expected_failed_exit_preserved": true,
+  "source_initial_field_maximum_error": 0.0,
+  "initial_field_gate": 5e-11,
+  "field_errors": {
+    "vals_nod_var1": 0.0,
+    "vals_nod_var2": 0.0,
+    "vals_nod_var3": 0.0,
+    "vals_nod_var4": 0.0,
+    "vals_nod_var5": 0.0,
+    "vals_nod_var6": 0.0,
+    "vals_nod_var7": 0.0,
+    "vals_nod_var8": 0.0,
+    "vals_elem_var1eb1": 0.0,
+    "vals_elem_var2eb1": 0.0,
+    "vals_elem_var3eb1": 0.0
+  },
+  "retry_time": 0.15625,
+  "dt": 0.00625,
+  "recorded_in_process_retry_scaled_residual": 1.080406e+40,
+  "fresh_process_scaled_residual": 6.340377e-05,
+  "residual_ratio": 1.7040090833715407e+44,
+  "fresh_scaling_output": "ux: 0.00338099\n  uy: 0.000910799\n  vwx: 0.112107\n  vwy: 0.113295\n  pw: 0.0030743\n  pressure_cell: 0.00526308\n  d: 0.0277778\n  pressure_gauge: 209.999",
+  "Newton_updates_performed": 0,
+  "subsequent_history_or_propagation_verified": false,
+  "cause_identified": false,
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/analyze_halfstep_retry_initial.py": "ef0004d9cac37432fbc04732644255e54ead9115813a8dd1ac05f09bb7654982",
+    "validation/evidence/reference-model/physical-water-halfstep-fresh-retry-initial-r1.json": "b9778b1e035ea476d8e824e247e0eed71a59ac2ff70121fb635a49cf55e76d72",
+    ".agent-runtime/reference-model/physical-water-halfstep-fresh-retry-initial-r1/diagnostic-control.json": "8bf06f09311ab57867504025b0d07a97953d7d0994ed71793e07908797eb33d5",
+    ".agent-runtime/reference-model/physical-water-halfstep-fresh-retry-initial-r1/accepted-endpoint.npz": "218cdf40b4e79807dab5517252005c58f23a5263e8794bf0a42d8408fd39fae0",
+    ".agent-runtime/reference-model/physical-water-halfstep-fresh-retry-initial-r1/physical-water-halfstep-fresh-retry-initial-r1.log": "a61894fcc7e8106724e541f7840c02bdb74212eed4986ccc474c61e77f162517",
+    "build/reference-model/physical-grain-tight-water-n96-halfstep-workspace-r1-retry-log-snapshot-r1.txt": "fa5c0538b04e6ca8ac46f1ac89042bbeda6002aaa762bfa600dbe297d2f69bc8",
+    "build/reference-model/physical-water-halfstep-fresh-retry-initial-r1.e": "fd8bf0473c404cb0cdc64a4f7e5b2af9c168032a4bb87b9f4d24e18ed4a2b891"
+  }
+}

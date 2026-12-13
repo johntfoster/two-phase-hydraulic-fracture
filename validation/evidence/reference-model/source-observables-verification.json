@@ -1,0 +1,74 @@
+{
+  "scope": "Source-weighted pressure and actual injected volume postprocessing; fixed-size biquartic source with known affine fields, independent 1D quadrature and preserved legacy point-source observables",
+  "quadrature_tests": [
+    {
+      "quadrature_order": 3,
+      "source_weight_sum": 1.0000000000000002,
+      "pressure_means": [
+        0.20000000000000004,
+        0.2300000000000001
+      ],
+      "inverse_density_means": [
+        0.9115084668297273,
+        0.8202307848503255
+      ],
+      "independent_1d_adaptive_integrals": [
+        0.9115209459618248,
+        0.8202757861341384
+      ],
+      "maximum_inverse_density_error": 4.500128381290658e-05
+    },
+    {
+      "quadrature_order": 7,
+      "source_weight_sum": 1.0,
+      "pressure_means": [
+        0.2,
+        0.23000000000000004
+      ],
+      "inverse_density_means": [
+        0.9115209459618246,
+        0.820275786134112
+      ],
+      "independent_1d_adaptive_integrals": [
+        0.9115209459618248,
+        0.8202757861341384
+      ],
+      "maximum_inverse_density_error": 2.6423307986078726e-14
+    },
+    {
+      "quadrature_order": 9,
+      "source_weight_sum": 1.0000000000000004,
+      "pressure_means": [
+        0.20000000000000004,
+        0.2300000000000001
+      ],
+      "inverse_density_means": [
+        0.911520945961825,
+        0.8202757861341385
+      ],
+      "independent_1d_adaptive_integrals": [
+        0.9115209459618248,
+        0.8202757861341384
+      ],
+      "maximum_inverse_density_error": 2.220446049250313e-16
+    }
+  ],
+  "inverse_density_averaging_negative_control": {
+    "correct": 0.733305909776498,
+    "inverse_of_mean": 0.7142857142857142,
+    "difference": 0.01902019549078382
+  },
+  "legacy_preservation": [
+    {
+      "case": "fracture-eg-ev-gas-water-coinjection-t8-v2",
+      "maximum_legacy_observable_difference": 1.0842021724855044e-19
+    },
+    {
+      "case": "fracture-eg-ev-water-only-t8",
+      "maximum_legacy_observable_difference": 0.0
+    }
+  ],
+  "prior_receipt_sha256": "6e54e1ab4267f25e225f1058784d59bcd7e286b7142682b50dc91baeed360912",
+  "driver_sha256": "540aae3e86a7dfc214dfbe6998734b72eed5b2db81965b570801fb72e92231b8",
+  "observer_sha256": "595bda2ecf799bc03b2cf623a63d0a41bb037e7546e34952121928c7362b838b"
+}

@@ -1,0 +1,13 @@
+{
+  "scope": "Correct the checkpoint output path for the print-only KGD observer",
+  "old_output_observed_unix": 1796945408.2544243,
+  "fresh_output_observed_unix": 1796946980.4260726,
+  "cause": "The r41 observer prints current observations but does not update the historical current-KGD-workers-r41.json file.",
+  "correction": "Capture and read each fresh stdout report at KGD-turn-runtime-r41-latest.json; independently check live PIDs as before.",
+  "scientific_results_or_acceptance_gates_changed": false,
+  "bindings": {
+    ".archive/KGD-runtime-observer-output-path-correction-20261210-r1/.agent-runtime/current-KGD-workers-r41.json": "8509e9e613eff76f2c43c9513978870076f0b05fe3709fdef70033c75bb5fad6",
+    ".archive/KGD-runtime-observer-output-path-correction-20261210-r1/.agent-runtime/KGD-turn-runtime-r41-latest.json": "d5c8deae2b04b924f490f047cd6d8104b1bf351bfcc729dbd5f3612782e646b0",
+    ".archive/KGD-runtime-observer-output-path-correction-20261210-r1/.agent-runtime/poll-goal-workers-r41.py": "9e190fd3446804241bc5accdcea0243f7cc3198d09644d220360d7353300a5e5"
+  }
+}

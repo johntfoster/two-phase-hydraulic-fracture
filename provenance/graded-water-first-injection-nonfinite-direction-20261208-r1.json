@@ -1,0 +1,64 @@
+{
+  "scope": "Preserve the first rejected loaded attempt without treating automatic cutback as completed execution or changing gates.",
+  "case": "pressure-work-stiff-water-low-permeability-target8-verified-static-four-step-mpi4-r2",
+  "first_source_free_step_accepted": true,
+  "failed_loaded_attempt": {
+    "time_nd": 0.1,
+    "dt_nd": 0.05,
+    "nonlinear_iterations_before_rejection": 0,
+    "logged_step_norm": "inf",
+    "logged_trial_J": "nan",
+    "line_search_backtracks": 39,
+    "petsc_reason": "DIVERGED_FUNCTION_DOMAIN"
+  },
+  "active_retry": {
+    "time_nd": 0.075,
+    "dt_nd": 0.025,
+    "workers": [
+      {
+        "pid": 2245294,
+        "birth_ticks": 17507331,
+        "state": "R",
+        "cpu_affinity": [
+          4
+        ]
+      },
+      {
+        "pid": 2245295,
+        "birth_ticks": 17507331,
+        "state": "R",
+        "cpu_affinity": [
+          9
+        ]
+      },
+      {
+        "pid": 2245296,
+        "birth_ticks": 17507331,
+        "state": "R",
+        "cpu_affinity": [
+          14
+        ]
+      },
+      {
+        "pid": 2245297,
+        "birth_ticks": 17507331,
+        "state": "R",
+        "cpu_affinity": [
+          15
+        ]
+      }
+    ]
+  },
+  "finite_accepted_state_negative_pore_fraction_demonstrated": false,
+  "nonfinite_Newton_direction_cause_established": false,
+  "original_domain_tolerance_changed": false,
+  "physical_equations_changed": false,
+  "original_eight_loading_gates_passed": false,
+  "physical_opening_range_verified": null,
+  "first_outstanding": "Observe the existing retry and terminal state; if nonfinite updates persist, qualify a solver-only control with true linear residuals before refined adoption.",
+  "bindings": {
+    ".agent-runtime/pressure-work-stiff-water-low-permeability-target8-verified-static-four-step-mpi4-r2-first-injection-rejection-prefix-r1.log": "1732bd312f240d607fde7325a8cb5015b9cdb107464380fd9abea0faadf75ea8",
+    ".agent-runtime/reference-model/pressure-work-stiff-water-low-permeability-target8-verified-static-four-step-mpi4-r2/flow.i": "a57a10e4d5dbb1a8159ae7019c5ce8b6db6d7586e7def8164da74e749006964c",
+    "validation/evidence/reference-model/pressure-work-stiff-water-low-permeability-target8-fine-static-guess-preparation-r1-equilibrium-r1.json": "2b637e286f3db059a85d72397ccbb192bdb8fe3f1f25723f1219fe6e838a40d0"
+  }
+}

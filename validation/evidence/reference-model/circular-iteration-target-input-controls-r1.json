@@ -1,0 +1,32 @@
+{
+  "scope": "Input-only iteration-target control against the executing current finite-material matched WL input. No nonlinear solve or temporal-convergence result.",
+  "passed": true,
+  "target8_matches_executing_input_after_runtime_path_normalization": true,
+  "target12_sole_parameter_change": "TimeStepper/optimal_iterations8 to12",
+  "unchanged": [
+    "constitutive energy and beta_s0",
+    "printed benchmark shear and published correction",
+    "mesh",
+    "initial preparation",
+    "source and boundaries",
+    "time-step cap and growth/cutback factors",
+    "nonlinear tolerances and maximum iterations",
+    "EG pressure flux and Q2 displacement"
+  ],
+  "moose_input_check_exit_code": 0,
+  "application_nonlinear_solve_executed": false,
+  "time_refinement_verified": false,
+  "figure_agreement_verified": false,
+  "bindings": {
+    "validation/reference_model/wilson_landis/circular_iteration_target_control.py": "e4bdc15e61859bf8b2548f5fe7a072acfab892ce74c650e5e29b8162c85a53ce",
+    "validation/reference_model/wilson_landis/circular_explicit_grain_mpi.py": "99bdc82fcc92608a4e74dff2ec54860aab61ff4ff9696804b74685e0ee55abc9",
+    "validation/reference_model/wilson_landis/circular_kgd.py": "bf8263e348a0812206cfbfeeaa49de6cdcce76d7d7e4385cc6f351dc8b96351f",
+    ".agent-runtime/moose/framework/src/timesteppers/IterationAdaptiveDT.C": "27bf4c381d951d83caa2caff37a6c77c52f272aaf8a65caea221eb5dd15a4ef3",
+    ".agent-runtime/reference-model/wilson-landis/circular-explicit-grain-full-toughness-h0p5-R160-eta0p01-r1/flow.i": "c36385523c5940ad82a2813df3721ce34e1178d87293aa8c305293a14d892743",
+    ".agent-runtime/reference-model/wilson-landis/circular-explicit-grain-h0p5-target8-input-r1/flow.i": "dc3609554d90d7714b560950e5917bac1728fd25b11db89fec5b4406238fa83b",
+    ".agent-runtime/reference-model/wilson-landis/circular-explicit-grain-h0p5-target12-input-r1/flow.i": "77a576c311c7a283a485996dfba4a03155d4ded79f4e9e1d5ca49f35755efe43",
+    ".agent-runtime/reference-model/wilson-landis/circular-explicit-grain-h0p5-target8-input-r1/input-only.json": "b2a2c8cd51c5c20e6ecdd97bbb2b369624db6ba96db7655f9c39436094089d07",
+    ".agent-runtime/reference-model/wilson-landis/circular-explicit-grain-h0p5-target12-input-r1/input-only.json": "fd2820da297d171e1141293fa16a91c5bf312302eb14bef1419c2bc33674fae4",
+    ".agent-runtime/reference-model/wilson-landis/circular-explicit-grain-h0p5-target12-input-r1/check-input.log": "b19ee56547eae6dac6b4b6952bfb0d79dd306c3e2bd95404923222362aff7140"
+  }
+}

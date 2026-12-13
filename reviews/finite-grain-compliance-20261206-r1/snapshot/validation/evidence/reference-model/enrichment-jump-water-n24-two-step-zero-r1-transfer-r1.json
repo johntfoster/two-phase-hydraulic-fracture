@@ -1,0 +1,46 @@
+{
+  "passed": true,
+  "scope": "Check preparation transfer and source-free stationarity before fluid injection.",
+  "case": "enrichment-jump-water-n24-two-step-zero-r1",
+  "prepared_from": "compliant-water-n24-two-step-zero-r1-prepare",
+  "source_free_first_step": 0.05,
+  "source_free_last_step": 0.05,
+  "source_free_states_checked": 2,
+  "exact_seed_required": true,
+  "maximum_fixed_seed_damage_error": 0.0,
+  "exact_seed_passed": true,
+  "exact_boundary_required": true,
+  "initial_and_first_step_boundary_displacement_maximum": 0.0,
+  "exact_boundary_passed": true,
+  "errors": {
+    "initial_ux": 1.6940658945086007e-21,
+    "source_free_ux": 0.0,
+    "initial_uy": 2.3226749283843375e-21,
+    "source_free_uy": 0.0,
+    "initial_d": 0.0,
+    "source_free_d": 0.0,
+    "source_free_pressure": 0.0,
+    "source_free_saturation": 0.0,
+    "source_free_fluid_velocity": 0.0
+  },
+  "gates": {
+    "initial_ux": 1e-10,
+    "source_free_ux": 1e-10,
+    "initial_uy": 1e-10,
+    "source_free_uy": 1e-10,
+    "initial_d": 1e-10,
+    "source_free_d": 1e-10,
+    "source_free_pressure": 1e-09,
+    "source_free_saturation": 1e-09,
+    "source_free_fluid_velocity": 1e-10
+  },
+  "raw_non_DOF_damage_output_is_not_the_test": true,
+  "physical_opening_or_propagation_agreement_established": false,
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/verify_prepared_intrinsic_transfer.py": "d127f1edfedc8113d1b8d2d6bb34408767cbb681408643ee5ef290439c296064",
+    "validation/evidence/reference-model/enrichment-jump-water-n24-two-step-zero-r1.json": "b9283cb0546d98727b20cdae70a6a008131f99f3f0d6cb90f9b041777ec73d2c",
+    "validation/evidence/reference-model/compliant-water-n24-two-step-zero-r1-prepare.json": "d89b4d2cf5b9752802d2a140605d430b584dfc1c9399e42703c8f78d5da87b02",
+    "build/reference-model/enrichment-jump-water-n24-two-step-zero-r1.e": "cc1a75772c944a404d39500f9d6e00346314c6c3ca16940259e52e9725e45100",
+    "build/reference-model/compliant-water-n24-two-step-zero-r1-prepare.e": "f3db8da6954d004172a7afeff009b2aab4207fc5268fca0ffd1e00b347baff2c"
+  }
+}

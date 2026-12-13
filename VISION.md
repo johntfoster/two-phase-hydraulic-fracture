@@ -1,21 +1,36 @@
-# Research objective
+# Capillary two-phase flow and phase-field fracture at finite deformation
 
-Derive and implement phase-field fracture for four compressible reacting phases
-by specializing the author's multicomponent reactive-flow formulation. The
-reactant and product share a load-bearing skeleton; gas and water retain their
-own compressible storage and transport. Damage is an internal variable.
+The sole active constitutive model is the revised finite-deformation
+pressure-coupling damage extension of the reference logarithmic mineral law.
+It preserves the intact reference model exactly. In the 5 December amendment,
+fully damaged grains retain their mineral compliance in the physical studies.
+Zero fully damaged compliance recovers the Wilson–Landis constitutive
+small-opening limit. The original single-solid construction is preserved
+in the accepted 3 December 2026 reference-model review snapshot.
 
-The active formulation resolves solid A and B degradation and fracture
-energies separately, with distinct toughnesses G_cA and G_cB contributing to
-one shared damage field. The constituent fracture parameters are fixed;
-reaction changes their phase-volume weights. Variational, thermodynamic,
-and finite-element derivations retain conservation, reference-density
-conventions, reaction powers, irreversibility, and limiting cases.
-The previous common-solid composition-dependent alternative is historical
-and is outside the current manuscript scope (Telegram 7685, 2026-10-26).
+The active paper has one solid constituent, gas and water. The two pore fluids
+retain separate compressible mass balances, capillary pressure work and flow
+resistance. The solid carries one motion and one damage field. The user's
+4 December 2026 amendment removes chemical production and conversion from
+the active paper and replaces the earlier separate A/B scientific scope.
+Establish this specialization in the manuscript before adapting implementation
+interfaces; keep archived source and review records unchanged.
 
-The immediate track is source preservation and theory. Implementation, verification
-and independent review follow the equation-level specialization contract. The
-repository keeps authoritative sources, historical code, references, results and
-agent workflow assets separate. No inherited verification or scientific acceptance
-is claimed for the new work.
+The verification sequence begins with constitutive, conservation, capillary
+and matrix-flow checks, including Buckley--Leverett displacement. Computational
+recovery of the complete Wilson--Landis figures in the stated small-opening
+limit is required, with KGD opening profiles and pressure/injection curves a
+priority. Gas--water fracture studies follow the single-fluid verification.
+Include the relevant validation figures, assumptions and quantitative results
+in the paper. Use EG pressure and saturation with the pinned entropy-viscosity
+method, quadratic displacement and the active intrinsic Newtonian flow closure.
+Both mobile phase mass equations use a common frozen entropy viscosity and
+opposite artificial volume fluxes with their own density weights.
+
+Older logarithmic degradation, separable examples and direct Wilson–Landis
+small-strain materials are archived history. They are not selectable active
+models or evidence for the new implementation. The pinned parent mixture
+source remains the source of balance laws and transfer conventions, not an
+alternative constitutive closure. No source repository is modified.
+
+See GOAL.md for verification, benchmark and acceptance requirements.

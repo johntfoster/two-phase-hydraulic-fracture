@@ -1,0 +1,52 @@
+{
+  "recorded_utc": "2026-12-09T01:24:16.545323+00:00",
+  "previous_goal_turn_classification": "progress: qualified adaptive-history spatial stage reader",
+  "current_goal_turn_classification": "progress: next serial timestep pair source/input preflight passed; original native source frozen; actual application and correct library/CPU verified",
+  "controller": {
+    "pid": 3404819,
+    "birth_ticks": 23167792,
+    "script": ".agent-runtime/queue-KGD-onset-next-time-pair-serial-r1.py",
+    "script_sha256": "11dc81571a8c038192609a26189ddfb6deae44717c0da2e2bcb4091d441d6997"
+  },
+  "stage": "KGD-onset-serial-next-dt0p005-r1",
+  "verified_live_workers": [
+    {
+      "pid": 3404892,
+      "birth_ticks": 23167985,
+      "affinity": [
+        5
+      ],
+      "library_sha256": {
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/damaged-grain-compliance-cohort-r1/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "f79f04a964e664433c6c673316f7dcf7b783399ac11807743939f6bba34284a5"
+      }
+    }
+  ],
+  "source": "KGD-startup-fixed-dt1e-2-one-step-r1",
+  "source_audits": "KGD-startup-fixed-dt1e-2-original-audits-r1-execution",
+  "comparison_steps": [
+    0.005,
+    0.0025
+  ],
+  "comparison_interval": [
+    0.01002,
+    0.05002
+  ],
+  "working_relative_field_target": 0.005,
+  "working_absolute_damage_target": 0.001,
+  "physical_equations_nonlinear_tolerances_and_acceptance_targets_unchanged": true,
+  "original_six_physical_audits_required_on_both_histories": true,
+  "scientific_comparison_completed": false,
+  "further_time_refinement_required_until_proved_otherwise": true,
+  "propagation_and_fine_mesh_workers_not_reassigned": true,
+  "canonical_manuscript_manifest": "validation/evidence/reference-model/KGD-first-increment-control-r1-manuscript.json",
+  "full_KGD_agreement_verified": false,
+  "physical_opening_range_verified": false,
+  "bindings": {
+    ".agent-runtime/detached-launches/KGD-onset-next-time-pair-serial-r1-launch.json": "a9df51ac65787402cc8c00292a09fd8fcbf5e6082e34585f202c4ef4472c6927",
+    ".agent-runtime/queue-KGD-onset-next-time-pair-serial-r1.py": "11dc81571a8c038192609a26189ddfb6deae44717c0da2e2bcb4091d441d6997",
+    ".agent-runtime/reference-model/wilson-landis/KGD-onset-serial-next-input-preflight-r1/input-only.json": "e9e157f93167f82bf24e44afad609782b42f7133b3fe1eb3e04eb4602f8c020d",
+    ".agent-runtime/reference-model/wilson-landis/KGD-onset-serial-next-dt0p005-r1/flow.i": "35b40de664d1480313556e2402f74a64ae3fc6dd1c302f0db5995a3d11c408ac",
+    ".agent-runtime/reference-model/wilson-landis/KGD-onset-serial-next-dt0p005-r1/input-control.json": "4d4764cd36b442331e237ace7084fc56df44a55833e5aa2eef483807bfdea164",
+    "validation/reference_model/wilson_landis/continue_verified_mpi_kgd_r2.py": "9123df488576a2aa2bc7f821a290312c17d142476f855d94e7ea99a729df0c6c"
+  }
+}

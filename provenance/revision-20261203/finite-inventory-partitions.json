@@ -1,0 +1,40 @@
+{
+  "scope": "Actual finite total/mineral/water volume increments in three completed viscosity cases; no convergence or pressure-only storage interpretation",
+  "updated_at": "2026-12-04T06:18:43.914679+00:00",
+  "evidence": [
+    {
+      "path": "validation/evidence/reference-model/kgd-printed-viscosity-corner-R40-h0p5-mpi2-t0p01-inventory-partition.json",
+      "sha256": "15490aedaff6a9210981c2aa6644cd161736079dbbb73689d6363edea08918c2"
+    },
+    {
+      "path": "validation/evidence/reference-model/kgd-viscosity-corner-aperture-R40-preflight-inventory-partition.json",
+      "sha256": "67c0ea74bd60c0bc9e6639ab93e175f75fdfe54c23f0276f7aa184acb4c7e692"
+    },
+    {
+      "path": "validation/evidence/reference-model/kgd-viscosity-corner-R400-x120-h0p5-mpi4-preflight-inventory-partition.json",
+      "sha256": "2af310600cd984dc6128b9541645fb970992d57dfb84c1464b6c947395bd5dd9"
+    }
+  ],
+  "diagnostic": {
+    "path": "validation/reference_model/wilson_landis/diagnose_kgd_inventory.py",
+    "sha256": "64c89f23971daa1220458949f25485c60a7489d0aaea53915a834d47c929a7e3"
+  },
+  "note": {
+    "path": "references/notes/kgd-fluid-inventory.md",
+    "sha256": "c98228cbc636a0846663a4b853ce85af14606cdf53dbb8cb9489c1e8866d1577"
+  },
+  "controlled_solver_stop": {
+    "path": ".agent-runtime/toughness-default-controlled-stop.json",
+    "sha256": "89b37cf2bc79ec672af5a21b5eacb4333777db243d0c1ce07d74bf8e89ec55e0"
+  },
+  "limitations": [
+    "Different library revisions and refined-axis extents preclude attribution of inter-case differences solely to domain size",
+    "Fixed initial-damage masks are reference neighborhoods, not crack-tip definitions",
+    "Toughness-regime actual partition remains open"
+  ],
+  "controlled_prefix_audit": {
+    "path": "validation/evidence/reference-model/kgd-printed-toughness-default-controlled-prefix-mass-power.json",
+    "sha256": "bcff331970a5b4b10a861a66a68e5ea9d22d5fce8cbced3b0e6aa5e1ce6e8b7d",
+    "completion_status": "Four accepted steps from intentionally stopped diagnostic, not target trajectory completion"
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "scope": "Bounded one-factor backtracking control after main-profile owner releases cores; no numerical improvement claimed in advance",
+  "source": "KGD-fine-iteration80-accepted-through0p10002-r1",
+  "baseline": "KGD-fine-predictor-hash-reuse-long-r1",
+  "driver": "validation/reference_model/wilson_landis/continue_kgd_predictor_linear_backtracking_r1.py",
+  "prepared_deck": ".agent-runtime/reference-model/wilson-landis/KGD-fine-linear-backtracking-one-step-r1-input/flow.i",
+  "resource_dependency": {
+    "pid": 935414,
+    "birth_ticks": 36896235,
+    "owner": ".agent-runtime/queue-KGD-predictor-profiles-r1.py",
+    "owner_sha256": "bdbb282c20c9eea9e9bbc692493959606b248cd91aeafbaba7e286be5043174f",
+    "launched_unix": 1796916677.662333
+  },
+  "competing_hypotheses": [
+    "Cubic polynomial interpolation selects unnecessarily small steps; simple halving reduces costly Newton/Jacobian updates.",
+    "The Newton direction or changing active set limits progress; order1 does not improve convergence."
+  ],
+  "only_numerical_change": "PETSc existing backtracking polynomial order3 to1",
+  "baseline_newton_updates": 31,
+  "baseline_wall_seconds_approximately": 5843,
+  "baseline_timing_perturbed_by_debugger_and_shared_hardware": true,
+  "source_normalized_time": 0.10002,
+  "target_normalized_time": 0.10502,
+  "nonlinear_budget": 80,
+  "nonlinear_wall_limit_seconds": 7200,
+  "cpus": [
+    12,
+    13
+  ],
+  "mpi_ranks": 2,
+  "stop_on_first_nonlinear_failure": true,
+  "automatic_retry": false,
+  "physical_or_stopping_tolerances_changed": false,
+  "all_six_original_physical_gates_required": true,
+  "exact_native_readback_required": true,
+  "strict_solution_comparison_gate": 5e-11,
+  "syntax_checked": true,
+  "prepared_input_diff_verified_only_order_option_and_value": true,
+  "decision": "Compare Newton/Jacobian updates, residual evaluations and actual strict field parity after physical/native qualification; no automatic production promotion or isolated speedup claim.",
+  "production_solver_promoted": false,
+  "bindings": {
+    ".agent-runtime/queue-KGD-fine-linear-backtracking-one-step-r1.py": "85e490f14a45b23be97b9c9a86e937ae0b79ba97a4c1d06f1cea480d8865fdb9",
+    ".agent-runtime/detached-launches/KGD-predictor-profiles-r1-handle.json": "029caf4c593864ab3f869676f2e9d120a4a7fa6e7840d301ac11cd3ad5fc1081",
+    ".agent-runtime/queue-KGD-predictor-profiles-r1.py": "bdbb282c20c9eea9e9bbc692493959606b248cd91aeafbaba7e286be5043174f",
+    ".agent-runtime/detached-launches/KGD-fine-linear-backtracking-one-step-r1-syntax.log": "cb70648047f00e6fd6e8da0b2654d96906069445049e97bf237b25fd259fd755",
+    ".agent-runtime/reference-model/wilson-landis/KGD-fine-linear-backtracking-one-step-r1-input/flow.i": "2a218a0cf5538a1ef728f0c1d2e5906ae1e6e8c216d983a77dddd24a9f0d0045",
+    ".agent-runtime/reference-model/wilson-landis/KGD-fine-linear-backtracking-one-step-r1-input/input-only.json": "a3a3f77b121a3a1a75b82d23dc427eff1972c2d34b7f2e81d2e45e1c648274d8",
+    "validation/reference_model/wilson_landis/continue_kgd_predictor_linear_backtracking_r1.py": "29e31e065dba0c82616a86859f08ca5545e458bdfc8d51074e9e0ddf5e3ee271",
+    "validation/reference_model/wilson_landis/continue_kgd_predictor_hash_reuse_r1.py": "892286c464d1623af15c43a0924e99b220975bd7040463927d8918388b323e17",
+    "validation/reference_model/wilson_landis/compare_kgd_linear_backtracking_solution_r1.py": "1058ec5c62268d1d8f3485472934165617d754b6fd3362e5e59dd764dc8acf18",
+    "validation/reference_model/wilson_landis/verify_unused_gradient_coupled_parity.py": "48e393ab88afdd2a1a98c25885f1b6fad777212315cc60a7b6fc21a435710db2",
+    "validation/evidence/reference-model/KGD-fine-trial-norm-disposition-r1.json": "02ba5629ecfbb55820886892ee2b58cfb9d0e4e67862a201892f1e9eebccdb77",
+    "validation/evidence/reference-model/KGD-fine-predictor-hash-reuse-long-r1-owner-execution.json": "601ac9e3749ce5d80701b36342d3578df81dd4b66f2c7b4c5862a04c3f117abe",
+    "validation/evidence/reference-model/KGD-fine-predictor-hash-reuse-long-r1.json": "8b064dc3414463a01c8b07b642090f8f2d873423b3df5570ba7e9d3f69c59703",
+    ".agent-runtime/reference-model/wilson-landis/KGD-fine-live-trial-norms-r1/petsc-linesearchbt-v3.24.4.c": "2cc3525b09f9746e0dbb5c5fc3c08ab79708d94bd2df50f37cdf63ffa6be05d9"
+  }
+}

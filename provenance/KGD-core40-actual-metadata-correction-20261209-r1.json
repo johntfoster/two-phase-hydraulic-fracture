@@ -1,0 +1,76 @@
+{
+  "recorded_utc": "2026-12-09T11:23:44.930568+00:00",
+  "goal_turn_classification": "progress",
+  "metadata_control": "validation/evidence/reference-model/KGD-core40-actual-mesh-metadata-controls-r1.json",
+  "metadata_control_passed": true,
+  "actual_candidate_bulk_cells": [
+    2752,
+    9280
+  ],
+  "actual_fine_baseline_bulk_cells": 26880,
+  "inherited_bulk_cell_value": 7872,
+  "inherited_count_errors_explicitly_preserved": true,
+  "corrected_loading_control_deck_byte_identical": true,
+  "physical_equations_inputs_and_tolerances_changed": false,
+  "preparations_count_from_actual_QUAD9": true,
+  "loading_prepared_field_size_and_core_edge_checks": true,
+  "idle_predecessors_retired_without_active_children": true,
+  "no_MOOSE_solve_interrupted": true,
+  "new_owners": [
+    {
+      "name": "KGD-core40-own-preparations-r2",
+      "handle": {
+        "pid": 30205,
+        "birth_ticks": 26759483,
+        "script": ".agent-runtime/queue-KGD-core40-own-preparations-r2.py",
+        "script_sha256": "e676b9a3c49893edf7bd39cfb18a5b3c41abe40e2d3653bb3ee16066e4ba4de6"
+      },
+      "verified_stage": "waiting_for_smaller_opening_control_core"
+    },
+    {
+      "name": "KGD-core40-matched-loading-r2",
+      "handle": {
+        "pid": 30206,
+        "birth_ticks": 26759483,
+        "script": ".agent-runtime/queue-KGD-core40-matched-loading-r2.py",
+        "script_sha256": "cdb414fbf4c58730aeb4de02ae754028688bc25739365dc3a99b695bd9b9749b"
+      },
+      "verified_stage": "waiting_for_own_audited_preparations"
+    }
+  ],
+  "source_plans_and_decks_unchanged": true,
+  "current_preparation_run_receipts_will_override_inherited_count_metadata": true,
+  "prior_materialized_input_controls_remain_historical_plan_metadata": true,
+  "original_source_proof_historical": "provenance/KGD-common-region-and-loading-controls-20261209-r1.json",
+  "original_source_snapshot": ".archive/KGD-common-region-and-loading-controls-20261209-r1",
+  "new_snapshot": ".archive/KGD-core40-actual-metadata-20261209-r1",
+  "new_snapshot_files": 19,
+  "candidate_hydraulic_accuracy_verified": false,
+  "physical_opening_resolution_verified": false,
+  "canonical_manuscript_unchanged": true,
+  "matched_compliance_beta_s": 0,
+  "published_viscosity_correction_retained": true,
+  "bindings": {
+    "validation/reference_model/wilson_landis/kgd_actual_mesh_metadata.py": "1f1dc0428e8465fd7f14f57b75c73bf50bb0da2976b1b4c409127bc2d954fe3a",
+    "validation/reference_model/wilson_landis/run_kgd_spatial_preparation_r2.py": "b3af7167677e952e26e44ae7c986e322e89b0cd2b662e7bed8a2fd65dfb0fb79",
+    "validation/reference_model/wilson_landis/prepare_kgd_extent_loading_r2.py": "e8b0670429e1803e423bac2e1ce52511304d71bf663e98c902ef3a1727c3f966",
+    "validation/reference_model/wilson_landis/run_kgd_spatial_loading_r2.py": "93d5ecfc8e21d18f77473ec57c24e4d5775ab213ef7c06b45d535ae74489af2b",
+    "validation/evidence/reference-model/KGD-core40-actual-mesh-metadata-controls-r1.json": "b206dab1cf3c357ca2661ff9bab1e26dadd6a56816f96c6f9c6ddf5c6bdac81c",
+    "validation/evidence/reference-model/KGD-extent-loading-actual-mesh-metadata-control-r1-input.json": "be86554d6f36d73f0b8e45638cca5621d6e99e8c14f9844c6b31a8e69c7e55a1",
+    "agent_workflows/kgd-mesh-core-cost-control.md": "c60bfe97b0d5b26554608366eff4c022311c38cc473f35953cf9ceeada77a551",
+    ".agent-runtime/reference-model/wilson-landis/KGD-extent-loading-actual-mesh-metadata-control-r1/flow.i": "531fa0fa4760f1bbfeb9297354948e00ec6e849e7b3a7a97a94eb94543660bdd",
+    ".archive/KGD-idle-core40-controllers-metadata-revision-20261209-r1/retirement.json": "e7aa955ae2f81fccee4b02f0a08d905d2f348034b589b1d723da2d03b249d09b",
+    "validation/evidence/reference-model/KGD-target25-core40-h0p5-preparation-r1-input.json": "e1ad56aa9841b6be4c49ab37c34a45978b03a398e0be2f86c2a8f16adef05ee1",
+    ".agent-runtime/reference-model/wilson-landis/KGD-target25-core40-h0p5-preparation-r1/prepare.i": "ac88ee32219f8478cbf87a001ca5262c924a4c06d318ea4e2f5e57f6435629fe",
+    ".agent-runtime/reference-model/wilson-landis/KGD-target25-core40-h0p5-geometry-plan-r1/disk.msh": "c7177442bc91d6c2dff56010481cc5d3d435cc9ffdd089b3cfea841447fc102c",
+    "validation/evidence/reference-model/KGD-target25-core40-h0p2-preparation-r1-input.json": "79bc672d672a734a8087065a430a596fa5bc3fd41e0a059e38e0028e80028709",
+    ".agent-runtime/reference-model/wilson-landis/KGD-target25-core40-h0p2-preparation-r1/prepare.i": "fb7d06d86d5ab7ff162874893f9ac9d6b6b24cc39b8d21b1880254b231aee0f2",
+    ".agent-runtime/reference-model/wilson-landis/KGD-target25-core40-h0p2-geometry-plan-r1/disk.msh": "12307e488708e5b22ce48c5adba5dcc549fea84555bf2c046b93707bbceeda28",
+    ".agent-runtime/detached-launches/KGD-core40-own-preparations-r2-launch.json": "73afcf7496f1b34fee73546cf057f97e17e5aaff564b9b6fa1259947d1a11925",
+    ".agent-runtime/queue-KGD-core40-own-preparations-r2.py": "e676b9a3c49893edf7bd39cfb18a5b3c41abe40e2d3653bb3ee16066e4ba4de6",
+    ".agent-runtime/detached-launches/KGD-core40-matched-loading-r2-launch.json": "5f591708642a85230f434dbda2ae96f28695985d5f3cec5f9f5d4eb4f506f341",
+    ".agent-runtime/queue-KGD-core40-matched-loading-r2.py": "cdb414fbf4c58730aeb4de02ae754028688bc25739365dc3a99b695bd9b9749b",
+    ".archive/KGD-core40-actual-metadata-20261209-r1/snapshot-manifest.json": "8bc149c03c5d3b86521e4a2b0502df3dcd244ddaa7e6402324ccc1075303a64c",
+    ".archive/KGD-idle-core40-controllers-metadata-revision-20261209-r1/snapshot-manifest.json": "f2d3cf8b95adf634aea92d10f45ab6bbd2f88d3dfc5639c2aa274a54f2cde40d"
+  }
+}

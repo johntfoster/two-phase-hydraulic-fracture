@@ -1,0 +1,64 @@
+{
+  "passed": true,
+  "scope": "Matched prescribed-pressure and opening-controlled two-step mechanical histories: strict field parity, native continuity, raw bounds, pores, equilibrium and work pass. Full pressure peak and mesh/time convergence are not established.",
+  "prepared_case": "circular-energy-normalized-preparation-r2",
+  "damage_residual_scale": 10666666666.666666,
+  "field_gate": 5e-11,
+  "maximum_parity_difference": 1.2399890142456016e-13,
+  "nonlinear_cost": [
+    {
+      "case": "circular-energy-normalized-pressure-r1",
+      "steps": [
+        {
+          "step": 0,
+          "time": 1.0,
+          "maximum_Newton_index": 0
+        },
+        {
+          "step": 1,
+          "time": 1.01,
+          "maximum_Newton_index": 43
+        },
+        {
+          "step": 2,
+          "time": 1.02,
+          "maximum_Newton_index": 36
+        }
+      ]
+    },
+    {
+      "case": "circular-energy-normalized-opening-replay-r1",
+      "steps": [
+        {
+          "step": 0,
+          "time": 1.0,
+          "maximum_Newton_index": 0
+        },
+        {
+          "step": 1,
+          "time": 1.01,
+          "maximum_Newton_index": 27
+        },
+        {
+          "step": 2,
+          "time": 1.02,
+          "maximum_Newton_index": 18
+        }
+      ]
+    }
+  ],
+  "full_pressure_peak_verified": false,
+  "bindings": {
+    "validation/evidence/reference-model/circular-energy-normalized-preparation-equilibrium-r1.json": "a4986697cf71895fb46be3e9ec08d86e3fef4a08621838cd9627ff7e9190c8d3",
+    "validation/evidence/reference-model/circular-energy-normalized-preparation-domain-r1.json": "57b397559fbd417d32bca30121b6a4b1eb26ab205b099387e32085c1efbdf569",
+    "validation/evidence/reference-model/circular-energy-normalized-pressure-history-r1.json": "20125ccaae56d7d5a0729bab441e2f0ae61b1a86819e1ed4e29b70100ee2832e",
+    "validation/evidence/reference-model/circular-energy-normalized-pressure-domain-r1.json": "2b00dd1df5ba6e8f9c996977c1c2f3ab7355c43fabbb4695311acac4acec7ccc",
+    "validation/evidence/reference-model/circular-energy-normalized-pressure-work-r1.json": "28c850d069800838d1bbb807c77e30c5cc221edc08e295a34ae3008ed9181a81",
+    "validation/evidence/reference-model/circular-energy-normalized-opening-history-r1.json": "52532b740b8e736074873350fd6ab58ee6a7d39dc250717345cef4b402a5ae73",
+    "validation/evidence/reference-model/circular-energy-normalized-opening-domain-r1.json": "de52b53f193a7f0921eb0742e06f3f7b3b64e8c34eacdcbdcea5bfeef3bebb5a",
+    "validation/evidence/reference-model/circular-energy-normalized-opening-work-r1.json": "5d2d74c1b57ffa92fb6f47c30449a21da38e5766a843b5621b955feaa4a3a10e",
+    ".agent-runtime/reference-model/circular-energy-normalized-pressure-r1/circular-energy-normalized-pressure-r1.log": "54c6656d9ba59890bf018a17e7a60994c106fcfe88f9a2539a515b53add57637",
+    ".agent-runtime/reference-model/circular-energy-normalized-opening-replay-r1/circular-energy-normalized-opening-replay-r1.log": "caf1b09148e312d8c2f6e0ae9763db1ba6d8468be994fbff50908f3b3a22e696",
+    "validation/evidence/reference-model/circular-energy-normalized-preparation-r2.json": "77ba1dbeca4ed328a6d30412c37f4fd738085544bc02f0274ef5b88d7447bbfe"
+  }
+}

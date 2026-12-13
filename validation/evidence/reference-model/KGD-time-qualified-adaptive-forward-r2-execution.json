@@ -1,0 +1,56 @@
+{
+  "stage": "stopped_for_inspection",
+  "passed": false,
+  "started_unix": 1796754122.2895167,
+  "stages": [
+    {
+      "label": "adaptive_prefix",
+      "exit_code": 0,
+      "receipt": "validation/evidence/reference-model/KGD-time-qualified-adaptive-prefix-r2.json"
+    },
+    {
+      "label": "KGD-time-qualified-adaptive-prefix-original-audits-r2-common-damage",
+      "exit_code": 0,
+      "receipt": "validation/evidence/reference-model/KGD-time-qualified-adaptive-prefix-original-audits-r2-common-damage.json"
+    },
+    {
+      "label": "KGD-time-qualified-adaptive-prefix-original-audits-r2-damage-history",
+      "exit_code": 0,
+      "receipt": "validation/evidence/reference-model/KGD-time-qualified-adaptive-prefix-original-audits-r2-damage-history.json"
+    },
+    {
+      "label": "KGD-time-qualified-adaptive-prefix-original-audits-r2-mass",
+      "exit_code": 0,
+      "receipt": "validation/evidence/reference-model/KGD-time-qualified-adaptive-prefix-original-audits-r2-mass.json"
+    },
+    {
+      "label": "KGD-time-qualified-adaptive-prefix-original-audits-r2-admissibility",
+      "exit_code": 0,
+      "receipt": "validation/evidence/reference-model/KGD-time-qualified-adaptive-prefix-original-audits-r2-admissibility.json"
+    },
+    {
+      "label": "KGD-time-qualified-adaptive-prefix-original-audits-r2-work",
+      "exit_code": 0,
+      "receipt": "validation/evidence/reference-model/KGD-time-qualified-adaptive-prefix-original-audits-r2-work.json"
+    },
+    {
+      "label": "KGD-time-qualified-adaptive-prefix-original-audits-r2-matrix-storage",
+      "exit_code": 0,
+      "receipt": "validation/evidence/reference-model/KGD-time-qualified-adaptive-prefix-original-audits-r2-matrix-storage.json"
+    },
+    {
+      "label": "full_forward",
+      "exit_code": 0,
+      "receipt": "validation/evidence/reference-model/KGD-time-qualified-full-toughness-r2.json"
+    }
+  ],
+  "prefix_case": "KGD-time-qualified-adaptive-prefix-r2",
+  "full_case": "KGD-time-qualified-full-toughness-r2",
+  "full_KGD_agreement_verified": false,
+  "observed_unix": 1796761005.5934684,
+  "source_temporal_comparison": "validation/evidence/reference-model/KGD-startup-fixed-step-comparison-r3.json",
+  "source_temporal_comparison_sha256": "714d07beb9e39b49213d556c6980c2cdeba3433e486b18d878fa9f7c049d081d",
+  "prefix_original_physical_gates_passed": true,
+  "error": "AssertionError()",
+  "traceback": "Traceback (most recent call last):\n  File \"/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/queue-KGD-time-qualified-adaptive-forward-r2.py\", line 32, in <module>\n    run('full_forward',cmd,E/(full+'.json'))\n    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/queue-KGD-time-qualified-adaptive-forward-r2.py\", line 13, in run\n    if 'exit_code' in r:assert r['exit_code']==0 and r['all_ranks_library_verified'] and r['library_unchanged']\n                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+}

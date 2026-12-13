@@ -1,0 +1,59 @@
+{
+  "case": "physical-grain-water-n24-native-t20-r1",
+  "scope": "Read-only post-terminal single-water history audits; no propagation or opening-resolution acceptance.",
+  "stage": "all_required_water_history_gates_passed",
+  "stages": [
+    {
+      "name": "physical-grain-water-n24-t20-mass-r1",
+      "exit_code": 0,
+      "receipt": "validation/evidence/reference-model/physical-grain-water-n24-t20-mass-r1.json",
+      "log": ".agent-runtime/detached-launches/physical-grain-water-n24-t20-mass-r1-pipeline.log",
+      "completed_unix": 1796576554.1247134
+    },
+    {
+      "name": "physical-grain-water-n24-t20-admissibility-r1",
+      "exit_code": 0,
+      "receipt": "validation/evidence/reference-model/physical-grain-water-n24-t20-admissibility-r1.json",
+      "log": ".agent-runtime/detached-launches/physical-grain-water-n24-t20-admissibility-r1-pipeline.log",
+      "completed_unix": 1796578318.351809
+    },
+    {
+      "name": "physical-grain-water-n24-t20-mechanical-r1",
+      "exit_code": 1,
+      "receipt": "validation/evidence/reference-model/physical-grain-water-n24-t20-mechanical-r1.json",
+      "log": ".agent-runtime/detached-launches/physical-grain-water-n24-t20-mechanical-r1-pipeline.log",
+      "completed_unix": 1796582130.784612,
+      "raw_passed": false,
+      "acceptance": "Requires qualified essential-test work audit."
+    },
+    {
+      "name": "physical-grain-water-n24-t20-essential-work-r1",
+      "exit_code": 0,
+      "receipt": "validation/evidence/reference-model/physical-grain-water-n24-t20-essential-work-r1.json",
+      "log": ".agent-runtime/detached-launches/physical-grain-water-n24-t20-essential-work-r1-pipeline.log",
+      "completed_unix": 1796582158.73327
+    },
+    {
+      "name": "physical-grain-water-n24-t20-fluid-work-r1",
+      "exit_code": 0,
+      "receipt": "validation/evidence/reference-model/physical-grain-water-n24-t20-fluid-work-r1.json",
+      "log": ".agent-runtime/detached-launches/physical-grain-water-n24-t20-fluid-work-r1-pipeline.log",
+      "completed_unix": 1796586724.962062
+    }
+  ],
+  "started_unix": 1796571432.5412219,
+  "source_hashes": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/queue-water200ms-audits-r1.py": "693ed4c5721b8c30ed9b2adbf96052bb3a4b471570575929c1ecc0c5c3dc96d0",
+    "validation/reference_model/audit_compliant_fracture.py": "0c8d1531abfd2fe05a43031a2e7b1a7f21872d3e2cd57f2b06bba9d4992116e1",
+    "validation/reference_model/verify_prepared_intrinsic_transfer.py": "d127f1edfedc8113d1b8d2d6bb34408767cbb681408643ee5ef290439c296064",
+    "validation/reference_model/audit_compliant_essential_work.py": "6d8cd2e4952812f0e83385457a7b7d9813352027aa7977fe3505120ff2e93380",
+    ".agent-runtime/detached-launches/physical-grain-water-n24-native-t20-r1.json": "fb8dd3f3fc5a28d2489e0e256036cdf512db6b43e4d28008d989c86777efe0b9"
+  },
+  "observed_unix": 1796586724.9677157,
+  "loading_wrapper_live": true,
+  "field_sha256": "b190d9606514e6f5785cc2618a868e3979ee02200116bf9c2131be4da678e77d",
+  "passed": true,
+  "completed_unix": 1796586724.9680316,
+  "propagation_verified": false,
+  "physical_opening_resolution_verified": false
+}

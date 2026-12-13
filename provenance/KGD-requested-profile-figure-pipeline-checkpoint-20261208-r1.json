@@ -1,0 +1,224 @@
+{
+  "recorded_utc": "2026-12-09T00:43:55.452444+00:00",
+  "previous_goal_turn_classification": "progress: audited next propagation milestone, native-initialized monitored matched-mesh controls and priority resource reassignment with original records preserved",
+  "current_goal_turn_classification": "progress: source-grounded dedicated25/50/75profile comparison renderer, independent discrepancy arithmetic controls, all six source curve inputs checked, correct missing-stage rejection and live milestone observer",
+  "renderer": "validation/reference_model/wilson_landis/render_kgd_target_profiles.py",
+  "target_profile_rendered": false,
+  "missing_targets": [
+    25.0,
+    50.0,
+    75.0
+  ],
+  "source_physical_pdf_page": 21,
+  "source_sampling_height_specified_in_caption_or_adjacent_text": false,
+  "comparison_heights": "first reference row h, plus fixed reference heights1and2; total/increment difference recorded",
+  "discrepancies_are_plotted_trace_differences_not_physical_surface_agreement": true,
+  "canonical_manuscript_manifest": "validation/evidence/reference-model/KGD-bound-event-time-r1-manuscript.json",
+  "canonical_manuscript_unchanged": true,
+  "live_jobs": [
+    {
+      "controller": "KGD-target-profile-renders-r1",
+      "stage": "waiting_for_attained_audited_target_profiles",
+      "error": null,
+      "controller_handle": {
+        "pid": 3327715,
+        "birth_ticks": 22906994,
+        "script": ".agent-runtime/observe-KGD-target-profile-renders-r1.py",
+        "script_sha256": "1a4abadaaabc28838f12d68811b19c0960e9ab71c4b0f7304326aaee8b82bc4d"
+      },
+      "controller_confirmed_live": true,
+      "active_child": null
+    },
+    {
+      "controller": "KGD-constraint-profile-range-MPI4-r1",
+      "stage": "KGD-constraint-profile-range-mpi4-t0p31002-r1",
+      "error": null,
+      "controller_handle": {
+        "pid": 3220959,
+        "birth_ticks": 22597900,
+        "script": ".agent-runtime/queue-KGD-constraint-profile-range-MPI4-r1.py",
+        "script_sha256": "287001dcaa0f19663b42836c6653d8b00897ecc6c349851d506b12095c18b9a2"
+      },
+      "controller_confirmed_live": true,
+      "active_child": {
+        "pid": 3298964,
+        "birth_ticks": 22819015,
+        "command": [
+          "/home/jfoster/miniconda3/envs/moose/bin/python3",
+          "validation/reference_model/wilson_landis/continue_kgd_constraint_profile_range.py",
+          "KGD-constraint-profile-range-mpi4-t0p15002-r1",
+          "--audit-summary",
+          "KGD-constraint-profile-range-mpi4-t0p15002-r1-constraint-audits-r1-execution",
+          "--name",
+          "KGD-constraint-profile-range-mpi4-t0p31002-r1",
+          "--comparison-end",
+          ".31002",
+          "--comparison-step",
+          ".02",
+          "--comparison-step-cap",
+          ".02",
+          "--keep-adaptive-dt",
+          "--cpus",
+          "0",
+          "1",
+          "4",
+          "7"
+        ]
+      }
+    },
+    {
+      "controller": "KGD-monitored-startup-r2",
+      "stage": "KGD-h0p5-monitored-large-start-r1",
+      "error": null,
+      "controller_handle": {
+        "pid": 3304936,
+        "birth_ticks": 22838332,
+        "script": ".agent-runtime/queue-KGD-monitored-startup-r2.py",
+        "script_sha256": "8a9e951e7230272b3c7600b097b743b9cf34523118041d084c5d14bc27154a28"
+      },
+      "controller_confirmed_live": true,
+      "active_child": {
+        "pid": 3304949,
+        "birth_ticks": 22838340,
+        "command": [
+          "/home/jfoster/miniconda3/envs/moose/bin/python3",
+          "validation/reference_model/wilson_landis/run_kgd_monitored_startup.py",
+          "validation/evidence/reference-model/KGD-h0p5-monitored-large-start-r1-input.json",
+          "--cpus",
+          "2"
+        ]
+      }
+    },
+    {
+      "controller": "KGD-spatial-cold-r1",
+      "stage": "short-refined-hydraulic-control",
+      "error": null,
+      "controller_handle": {
+        "pid": 3105447,
+        "birth_ticks": 22257317,
+        "script": ".agent-runtime/queue-KGD-spatial-cold-r1.py",
+        "script_sha256": "89354f1886bd2ae1d614e16d87b5255faccb6949f7da9d1b8ce4ea858108a6aa"
+      },
+      "controller_confirmed_live": true,
+      "active_child": {
+        "pid": 3107938,
+        "birth_ticks": 22264137,
+        "command": [
+          "/home/jfoster/miniconda3/envs/moose/bin/python3",
+          "validation/reference_model/wilson_landis/run_kgd_spatial_loading.py",
+          "validation/evidence/reference-model/KGD-source-resolution-h0p2-cold-r1-input.json",
+          "--cpu",
+          "5"
+        ]
+      }
+    }
+  ],
+  "verified_live_workers": [
+    {
+      "pid": 3107964,
+      "birth_ticks": 22264153,
+      "state": "R",
+      "cpu_seconds": 6573.34,
+      "affinity": [
+        5
+      ],
+      "deck": ".agent-runtime/reference-model/wilson-landis/KGD-source-resolution-h0p2-cold-r1/flow.i",
+      "libraries": {
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/damaged-grain-compliance-cohort-r1/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "f79f04a964e664433c6c673316f7dcf7b783399ac11807743939f6bba34284a5"
+      }
+    },
+    {
+      "pid": 3299117,
+      "birth_ticks": 22819268,
+      "state": "R",
+      "cpu_seconds": 1122.39,
+      "affinity": [
+        0
+      ],
+      "deck": ".agent-runtime/reference-model/wilson-landis/KGD-constraint-profile-range-mpi4-t0p31002-r1/flow.i",
+      "libraries": {
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/damaged-grain-compliance-cohort-r1/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "f79f04a964e664433c6c673316f7dcf7b783399ac11807743939f6bba34284a5"
+      }
+    },
+    {
+      "pid": 3299118,
+      "birth_ticks": 22819268,
+      "state": "R",
+      "cpu_seconds": 1124.89,
+      "affinity": [
+        1
+      ],
+      "deck": ".agent-runtime/reference-model/wilson-landis/KGD-constraint-profile-range-mpi4-t0p31002-r1/flow.i",
+      "libraries": {
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/damaged-grain-compliance-cohort-r1/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "f79f04a964e664433c6c673316f7dcf7b783399ac11807743939f6bba34284a5"
+      }
+    },
+    {
+      "pid": 3299119,
+      "birth_ticks": 22819268,
+      "state": "R",
+      "cpu_seconds": 1124.92,
+      "affinity": [
+        4
+      ],
+      "deck": ".agent-runtime/reference-model/wilson-landis/KGD-constraint-profile-range-mpi4-t0p31002-r1/flow.i",
+      "libraries": {
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/damaged-grain-compliance-cohort-r1/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "f79f04a964e664433c6c673316f7dcf7b783399ac11807743939f6bba34284a5"
+      }
+    },
+    {
+      "pid": 3299120,
+      "birth_ticks": 22819268,
+      "state": "R",
+      "cpu_seconds": 1123.79,
+      "affinity": [
+        7
+      ],
+      "deck": ".agent-runtime/reference-model/wilson-landis/KGD-constraint-profile-range-mpi4-t0p31002-r1/flow.i",
+      "libraries": {
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/damaged-grain-compliance-cohort-r1/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "f79f04a964e664433c6c673316f7dcf7b783399ac11807743939f6bba34284a5"
+      }
+    },
+    {
+      "pid": 3304979,
+      "birth_ticks": 22838353,
+      "state": "R",
+      "cpu_seconds": 932.8,
+      "affinity": [
+        2
+      ],
+      "deck": ".agent-runtime/reference-model/wilson-landis/KGD-h0p5-monitored-large-start-r1/flow.i",
+      "libraries": {
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/damaged-grain-compliance-cohort-r1/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "f79f04a964e664433c6c673316f7dcf7b783399ac11807743939f6bba34284a5"
+      }
+    }
+  ],
+  "next_actions": [
+    "Complete and inspect the monitored startup controls; compare the coarse large-first-increment endpoint against the existing audited startup path before interpreting the finer mesh study.",
+    "Inspect the first attained requested target profile when the observer renders it; retain missing targets and time/mesh/scale/boundary limitations.",
+    "Continue the physical-viscosity opening and capillary gas-water gates after the prioritized single-fluid KGD study."
+  ],
+  "full_KGD_agreement_verified": false,
+  "temporal_flux_gate_passed": false,
+  "goal_completed": false,
+  "item9": {
+    "verified_physical_opening_range": null,
+    "near_tip_resolution_limit": null,
+    "approximately_eight_and_finer_gate": "outstanding"
+  },
+  "item10": {
+    "matched_KGD_beta_s": 0,
+    "physical_opening_mineral_Ks_Pa": 30000000000.0,
+    "first_outstanding": "resolved physical-viscosity propagating water opening and capillary gas-water counterpart"
+  },
+  "bindings": {
+    "validation/evidence/reference-model/KGD-target-profile-render-eligibility-r1.json": "7f8eaff066e428a88085712a3089e8c928f5a1c58d2e7c36a96d0d5b56def03d",
+    "validation/evidence/reference-model/KGD-target-profile-discrepancy-arithmetic-control-r1.json": "9e6a17f77de243ff5bf8d2bb964a05110c9337c87bb13c4cd89c0c84f711434b",
+    "validation/evidence/reference-model/KGD-target-profile-source-input-check-r1.json": "6bffb700f40c897773b31275883d8e7b205324f0db0c5d2cae5079941191bded",
+    "validation/evidence/reference-model/KGD-bound-event-time-r1-manuscript.json": "7c747482dd361673cccdfadd9a01ef4e27f6060356b9c54a5f27e97a3dc04cd5",
+    "validation/reference_model/wilson_landis/render_kgd_target_profiles.py": "a88ee3e53fe8dbc58467253789495640526b3b84123948a3dbab31a93dbe2b71",
+    "agent_workflows/kgd-target-profile-renders.md": "28a5a171dd806d061ea9dacd5353f830660d688b41e9171f882bd50163f775ce",
+    ".agent-runtime/observe-KGD-target-profile-renders-r1.py": "1a4abadaaabc28838f12d68811b19c0960e9ab71c4b0f7304326aaee8b82bc4d",
+    ".agent-runtime/WL-figure7-target-profile-source-page21.txt": "8fefde99faf95fecc20e96d7a3d59581d99cb128d5a50e9c0ae20125a6d77fa2"
+  }
+}

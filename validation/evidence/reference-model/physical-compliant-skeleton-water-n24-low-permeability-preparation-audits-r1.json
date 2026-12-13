@@ -1,0 +1,35 @@
+{
+  "scope": "Verify the additional physical-compliance equilibrium before any flow run.",
+  "case": "physical-compliant-skeleton-water-n24-low-permeability-preparation-r1-prepare",
+  "stage": "own_equilibrium_and_sampled_domain_passed",
+  "passed": true,
+  "stages": [
+    {
+      "stage": "equilibrium",
+      "command": [
+        "/home/jfoster/miniconda3/envs/moose/bin/python",
+        "validation/reference_model/verify_compliant_preparation_equilibrium.py",
+        "physical-compliant-skeleton-water-n24-low-permeability-preparation-r1-prepare",
+        "--name",
+        "physical-compliant-skeleton-water-n24-low-permeability-equilibrium-r1"
+      ],
+      "exit_code": 0,
+      "receipt": "validation/evidence/reference-model/physical-compliant-skeleton-water-n24-low-permeability-equilibrium-r1.json"
+    },
+    {
+      "stage": "sampled-domain",
+      "command": [
+        "/home/jfoster/miniconda3/envs/moose/bin/python",
+        "validation/reference_model/audit_qualified_compliant_domain.py",
+        "physical-compliant-skeleton-water-n24-low-permeability-preparation-r1-prepare",
+        "--name",
+        "physical-compliant-skeleton-water-n24-low-permeability-preparation-domain-r1"
+      ],
+      "exit_code": 0,
+      "receipt": "validation/evidence/reference-model/physical-compliant-skeleton-water-n24-low-permeability-preparation-domain-r1.json"
+    }
+  ],
+  "started_unix": 1796681304.9830804,
+  "flow_verified": false,
+  "physical_opening_resolution_verified": false
+}

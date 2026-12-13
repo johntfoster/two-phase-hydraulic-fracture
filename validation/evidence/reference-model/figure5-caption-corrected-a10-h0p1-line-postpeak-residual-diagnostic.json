@@ -1,0 +1,30 @@
+{
+  "scope": "Two-iteration Newton diagnostic from the same immutable accepted h.1 parent fields, target time.578125; deliberately aborts on solve failure. Raw variable residuals include active VI bound rows and must not be interpreted as free-variable convergence norms.",
+  "exit_code": 1,
+  "history": [
+    {
+      "time": "0.575",
+      "opening_at_half_crack": "0.0030666177351052",
+      "opening_at_length": "0.00345",
+      "pressure": "0.00017444982506148",
+      "propagation_damage": "0.73753732288984",
+      "tip_damage": "1",
+      "pressure_load": "0.00017444982506148"
+    }
+  ],
+  "command": [
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/volume-source-roundoff-cohort/moose_app/four_phase_fracture-opt",
+    "--n-threads=1",
+    "-i",
+    ".agent-runtime/reference-model/wilson-landis/figure5-caption-corrected-a10-h0p1-line-postpeak-residual-diagnostic.i",
+    "Outputs/file_base=build/reference-model/wilson-landis/figure5-caption-corrected-a10-h0p1-line-postpeak-residual-diagnostic",
+    "-snes_vi_monitor",
+    "-snes_linesearch_monitor"
+  ],
+  "physical_input_source": ".agent-runtime/reference-model/wilson-landis/figure5-caption-corrected-a10-h0p1-line-postpeak.i",
+  "physical_input_source_sha256": "a7d5f42d9c31985e7ecda6927d6ed1278472f53449c133f4607d462941df0cc1",
+  "input_sha256": "e172edd75d762ce3d51c85d80a8bcb204598852714f14a395069ecf77244fb75",
+  "library_sha256": "4c4c58d33ad2a2972de04ef9ff8bbf321652f5e34bc1af739082597858d9b736",
+  "library_unchanged": true,
+  "log_sha256": "f573677389e2536e6f58e6c5fdcc6fd22527fc1482e8fcc36dfb13a42fdbcc70"
+}

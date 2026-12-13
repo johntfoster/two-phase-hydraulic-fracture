@@ -1,0 +1,329 @@
+{
+  "scope": "Independently audit numerical proximal steps before original static polish.\n\nThe original finite energy/force assembly is retained from the qualified\nsnapshot reader. Only the explicit reference Q1 mass increment is added to\nthe damage test. No proximal state qualifies the physical preparation.\n",
+  "case": "static-energy-merit-r4-reverse-control-r1",
+  "passed": true,
+  "steps": [
+    {
+      "numerical_step": 0,
+      "numerical_time": 0.0,
+      "independent_state": {
+        "free_displacement_residual_divided_by_G": 0.009987540534148652,
+        "damage_KKT_divided_by_reference_effective_Gc": 0.009156082006692979,
+        "original_damage_KKT_divided_by_reference_effective_Gc": 0.009156082006692979,
+        "proximal_penalty": 0.0,
+        "energy": 0.015868079886203895,
+        "omission_controls": {
+          "without_gradient": 0.021722102856294678,
+          "without_local": 0.016231138084031056
+        },
+        "damage_bounds_passed": true,
+        "fixed_seed_error": 0.0,
+        "maximum_pin_displacement_error": 0.0,
+        "sampled_domain": {
+          "volume": {
+            "minimum_J": 0.9889411212312162,
+            "minimum_reference_pore_volume": 0.18894743794992674,
+            "passed": true
+          },
+          "facet": {
+            "minimum_J": 0.9230087546329375,
+            "minimum_reference_pore_volume": 0.12301631418129377,
+            "passed": true
+          },
+          "corner": {
+            "minimum_J": 0.9315624189229516,
+            "minimum_reference_pore_volume": 0.13156982965852893,
+            "passed": true
+          }
+        },
+        "force_gate": 1e-10,
+        "damage_KKT_gate": 0.0001,
+        "force_gate_passed": false,
+        "damage_KKT_gate_passed": false
+      },
+      "compiled_energy": 0.015868079886204,
+      "relative_energy_error": 6.5503158452884236e-15,
+      "gates": {
+        "energy_reader": true,
+        "bounds": true,
+        "seed": true,
+        "rigid_pins": true,
+        "domain": true
+      },
+      "passed": true
+    },
+    {
+      "numerical_step": 1,
+      "numerical_time": 0.001,
+      "independent_state": {
+        "free_displacement_residual_divided_by_G": 1.150267142481314e-14,
+        "damage_KKT_divided_by_reference_effective_Gc": 2.0959565582011645e-14,
+        "original_damage_KKT_divided_by_reference_effective_Gc": 0.004784369100717235,
+        "proximal_penalty": 2.8960944855391692e-08,
+        "energy": 0.015826597555760047,
+        "omission_controls": {
+          "without_gradient": 0.022763763432872758,
+          "without_local": 0.01797939433223953
+        },
+        "damage_bounds_passed": true,
+        "fixed_seed_error": 0.0,
+        "maximum_pin_displacement_error": 0.0,
+        "sampled_domain": {
+          "volume": {
+            "minimum_J": 0.9951470787812471,
+            "minimum_reference_pore_volume": 0.19514752963789728,
+            "passed": true
+          },
+          "facet": {
+            "minimum_J": 0.9948873656963545,
+            "minimum_reference_pore_volume": 0.19488783749469463,
+            "passed": true
+          },
+          "corner": {
+            "minimum_J": 0.9948577258895208,
+            "minimum_reference_pore_volume": 0.1948581998925314,
+            "passed": true
+          }
+        },
+        "force_gate": 1e-10,
+        "damage_KKT_gate": 0.0001,
+        "force_gate_passed": true,
+        "damage_KKT_gate_passed": true
+      },
+      "compiled_energy": 0.01582659755576,
+      "relative_energy_error": 3.1086244689504383e-15,
+      "gates": {
+        "energy_reader": true,
+        "bounds": true,
+        "seed": true,
+        "rigid_pins": true,
+        "domain": true,
+        "force": true,
+        "proximal_damage": true,
+        "energy_descent": true
+      },
+      "passed": true
+    },
+    {
+      "numerical_step": 2,
+      "numerical_time": 0.002,
+      "independent_state": {
+        "free_displacement_residual_divided_by_G": 2.6178332505205626e-15,
+        "damage_KKT_divided_by_reference_effective_Gc": 2.1148030412775727e-14,
+        "original_damage_KKT_divided_by_reference_effective_Gc": 0.004700043910756683,
+        "proximal_penalty": 2.7709706682847777e-08,
+        "energy": 0.015826541523318305,
+        "omission_controls": {
+          "without_gradient": 0.022754804504652726,
+          "without_local": 0.01805476059397664
+        },
+        "damage_bounds_passed": true,
+        "fixed_seed_error": 0.0,
+        "maximum_pin_displacement_error": 0.0,
+        "sampled_domain": {
+          "volume": {
+            "minimum_J": 0.9951471594462936,
+            "minimum_reference_pore_volume": 0.19514761029711603,
+            "passed": true
+          },
+          "facet": {
+            "minimum_J": 0.9948874472768774,
+            "minimum_reference_pore_volume": 0.19488791906941727,
+            "passed": true
+          },
+          "corner": {
+            "minimum_J": 0.9948578060972918,
+            "minimum_reference_pore_volume": 0.19485828009460315,
+            "passed": true
+          }
+        },
+        "force_gate": 1e-10,
+        "damage_KKT_gate": 0.0001,
+        "force_gate_passed": true,
+        "damage_KKT_gate_passed": true
+      },
+      "compiled_energy": 0.015826541523319,
+      "relative_energy_error": 4.3853809472693683e-14,
+      "gates": {
+        "energy_reader": true,
+        "bounds": true,
+        "seed": true,
+        "rigid_pins": true,
+        "domain": true,
+        "force": true,
+        "proximal_damage": true,
+        "energy_descent": true
+      },
+      "passed": true
+    },
+    {
+      "numerical_step": 3,
+      "numerical_time": 0.003,
+      "independent_state": {
+        "free_displacement_residual_divided_by_G": 2.495372615138325e-15,
+        "damage_KKT_divided_by_reference_effective_Gc": 2.16249629016391e-14,
+        "original_damage_KKT_divided_by_reference_effective_Gc": 0.0046184781032123125,
+        "proximal_penalty": 2.655405264789258e-08,
+        "energy": 0.015826487848662155,
+        "omission_controls": {
+          "without_gradient": 0.022746006737000182,
+          "without_local": 0.018127528633865384
+        },
+        "damage_bounds_passed": true,
+        "fixed_seed_error": 0.0,
+        "maximum_pin_displacement_error": 0.0,
+        "sampled_domain": {
+          "volume": {
+            "minimum_J": 0.9951472396308249,
+            "minimum_reference_pore_volume": 0.19514769047585412,
+            "passed": true
+          },
+          "facet": {
+            "minimum_J": 0.9948875284762186,
+            "minimum_reference_pore_volume": 0.19488800026298536,
+            "passed": true
+          },
+          "corner": {
+            "minimum_J": 0.9948578860491273,
+            "minimum_reference_pore_volume": 0.1948583600407574,
+            "passed": true
+          }
+        },
+        "force_gate": 1e-10,
+        "damage_KKT_gate": 0.0001,
+        "force_gate_passed": true,
+        "damage_KKT_gate_passed": true
+      },
+      "compiled_energy": 0.015826487848662,
+      "relative_energy_error": 9.769962616701378e-15,
+      "gates": {
+        "energy_reader": true,
+        "bounds": true,
+        "seed": true,
+        "rigid_pins": true,
+        "domain": true,
+        "force": true,
+        "proximal_damage": true,
+        "energy_descent": true
+      },
+      "passed": true
+    },
+    {
+      "numerical_step": 4,
+      "numerical_time": 0.004,
+      "independent_state": {
+        "free_displacement_residual_divided_by_G": 2.5899963597419973e-15,
+        "damage_KKT_divided_by_reference_effective_Gc": 1.989595689805626e-14,
+        "original_damage_KKT_divided_by_reference_effective_Gc": 0.004539543571751993,
+        "proximal_penalty": 2.548411161817466e-08,
+        "energy": 0.015826436355593144,
+        "omission_controls": {
+          "without_gradient": 0.022737364495627584,
+          "without_local": 0.018197820923950028
+        },
+        "damage_bounds_passed": true,
+        "fixed_seed_error": 0.0,
+        "maximum_pin_displacement_error": 0.0,
+        "sampled_domain": {
+          "volume": {
+            "minimum_J": 0.9951473193313461,
+            "minimum_reference_pore_volume": 0.19514777017061713,
+            "passed": true
+          },
+          "facet": {
+            "minimum_J": 0.9948876092817576,
+            "minimum_reference_pore_volume": 0.19488808106277877,
+            "passed": true
+          },
+          "corner": {
+            "minimum_J": 0.9948579657261319,
+            "minimum_reference_pore_volume": 0.19485843971210015,
+            "passed": true
+          }
+        },
+        "force_gate": 1e-10,
+        "damage_KKT_gate": 0.0001,
+        "force_gate_passed": true,
+        "damage_KKT_gate_passed": true
+      },
+      "compiled_energy": 0.015826436355593,
+      "relative_energy_error": 9.103828801926284e-15,
+      "gates": {
+        "energy_reader": true,
+        "bounds": true,
+        "seed": true,
+        "rigid_pins": true,
+        "domain": true,
+        "force": true,
+        "proximal_damage": true,
+        "energy_descent": true
+      },
+      "passed": true
+    },
+    {
+      "numerical_step": 5,
+      "numerical_time": 0.005,
+      "independent_state": {
+        "free_displacement_residual_divided_by_G": 2.46525889979754e-15,
+        "damage_KKT_divided_by_reference_effective_Gc": 1.9009642797873042e-14,
+        "original_damage_KKT_divided_by_reference_effective_Gc": 0.004463119551606768,
+        "proximal_penalty": 2.4491227431043758e-08,
+        "energy": 0.015826386885810076,
+        "omission_controls": {
+          "without_gradient": 0.022728872436341925,
+          "without_local": 0.018265752884806752
+        },
+        "damage_bounds_passed": true,
+        "fixed_seed_error": 0.0,
+        "maximum_pin_displacement_error": 0.0,
+        "sampled_domain": {
+          "volume": {
+            "minimum_J": 0.9951473985455219,
+            "minimum_reference_pore_volume": 0.1951478493790696,
+            "passed": true
+          },
+          "facet": {
+            "minimum_J": 0.9948876896828998,
+            "minimum_reference_pore_volume": 0.19488816145820442,
+            "passed": true
+          },
+          "corner": {
+            "minimum_J": 0.994858045111769,
+            "minimum_reference_pore_volume": 0.19485851909209617,
+            "passed": true
+          }
+        },
+        "force_gate": 1e-10,
+        "damage_KKT_gate": 0.0001,
+        "force_gate_passed": true,
+        "damage_KKT_gate_passed": true
+      },
+      "compiled_energy": 0.01582638688581,
+      "relative_energy_error": 4.884981308350689e-15,
+      "gates": {
+        "energy_reader": true,
+        "bounds": true,
+        "seed": true,
+        "rigid_pins": true,
+        "domain": true,
+        "force": true,
+        "proximal_damage": true,
+        "energy_descent": true
+      },
+      "passed": true
+    }
+  ],
+  "invariant_equilibrium": null,
+  "numerical_term_must_be_removed_before_static_qualification": true,
+  "physical_initialization_qualified": false,
+  "physical_opening_gate9_qualified": false,
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/audit_static_proximal_initializer_r1.py": "82cf9077109051bf8ac0d9b280e4bc91ec895afa5fb42c487a53b943f5abed2b",
+    "validation/evidence/reference-model/static-energy-merit-r4-reverse-control-r1.json": "72d82c0119ed6b312dbf3043b71e32e5be6fa56658b8edb6be03d39b2ceeda46",
+    "build/reference-model/static-energy-merit-r4-reverse-control-r1.e": "11c755ff8b4955c5074ffece9b9d0ae964f3658fbac662bb72b9143e69c6f2cf",
+    "validation/reference_model/evaluate_preparation_snapshot_r1.py": "105a5109432c8a16c3a49c829d12d699fdbbd25e264e9596c2d60310e7203ca8",
+    "validation/reference_model/damaged_grain_field_reference.py": "aa25527946fc578eea6ad57527803521a32dfd19c3229f3e9dc69aebd104e95f",
+    "validation/reference_model/verify_traction_free_preparation_equilibrium_r2.py": "187f581fe08ce0485f2db2993ddefa899cd12d586b5e565cb36075c8e5df7b30",
+    "validation/evidence/reference-model/moving-water-static-snapshot-reader-control-r1.json": "da75180ed7bc21b8a8d8d6c8199fed0491d8f53b395c55252bc3d1400e1646e6"
+  }
+}

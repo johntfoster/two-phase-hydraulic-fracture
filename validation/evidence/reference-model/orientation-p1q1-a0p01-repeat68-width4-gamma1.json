@@ -1,0 +1,49 @@
+{
+  "scope": "Finite-reservoir orientation fixture; source comparison requires channel-length, width and mesh sensitivity",
+  "parameters": {
+    "lattice_p": 1,
+    "lattice_q": 1,
+    "angle_degrees": 45.0,
+    "opening": 0.01,
+    "spacing": 0.25,
+    "half_width": 4.0,
+    "repeat": 68,
+    "length": 24.041630560342615,
+    "fully_damaged_band": [
+      -0.2651650429449553,
+      0.2651650429449553
+    ],
+    "critical_stretch": 1.0001,
+    "damage_decay_length": 2.0,
+    "nominal_pressure_gradient": -1.0,
+    "mineral_bulk": 100000000000000.0,
+    "displacement": "Q1 step interpolated exactly into continuous Q2; full Q2 physical deformation",
+    "boundary": "Finite reservoirs p=-x, pressure-only fluid traction; closed far walls; no periodic identification",
+    "closure": "Named legacy comparison with corner aperture; sole active finite solid material",
+    "linear_solver": "MUMPS with ICNTL14=400 workspace allowance",
+    "pressure_penalty": 1.0
+  },
+  "exit_code": 0,
+  "history": [
+    {
+      "time": "0",
+      "dissipation": "0",
+      "enrichment_mean": "0",
+      "flow": "0",
+      "pressure_gauge": "0"
+    },
+    {
+      "time": "1",
+      "dissipation": "2.1889716152728e-06",
+      "enrichment_mean": "1.028205298681e-13",
+      "flow": "2.3157545272538e-06",
+      "pressure_gauge": "4.6248390457082e-22"
+    }
+  ],
+  "input_sha256": "418cf67b5325a74520a6ebcc20bb48254ac39d34c36eac251c5e5955c120d9f4",
+  "mesh_sha256": "1d6ce6097222ec7187d8ef10f05b1a1229440c5edfca25509822448ef3a536e6",
+  "library_sha256": "a1e0b47fa8bf1ccbfc8a506eb88ecdf01bfd56d28e7d7c9767297b40a19ba46e",
+  "library_unchanged_during_run": true,
+  "driver_sha256": "6bb1c564060ab790632ebada003cb22ab53a8f42aacdcdb4f4d06fb77c047c00",
+  "mean_reference_flow": 9.632268998732998e-08
+}

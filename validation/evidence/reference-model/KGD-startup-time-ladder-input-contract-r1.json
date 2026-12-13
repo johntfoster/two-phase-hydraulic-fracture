@@ -1,0 +1,47 @@
+{
+  "recorded_utc": "2026-12-08T18:40:39.379260+00:00",
+  "passed": true,
+  "scope": "Input identity, original timestep cap and queued resource ownership; no completed numerical qualification.",
+  "inputs": [
+    {
+      "input_control": "KGD-startup-dt1e-2-input-control-r1",
+      "step": 9999.999999999998,
+      "endpoint": 10019.999999999998,
+      "new_advances": 1,
+      "original_dtmax": 9999.999999999998
+    },
+    {
+      "input_control": "KGD-startup-dt5e-3-input-control-r1",
+      "step": 4999.999999999999,
+      "endpoint": 10019.999999999998,
+      "new_advances": 2,
+      "original_dtmax": 9999.999999999998
+    }
+  ],
+  "only_paired_input_difference": "ConstantDT step",
+  "source_case": "KGD-preserved-porosity-pressure-rows-short-r1",
+  "primary_relative_time_target": 0.005,
+  "absolute_damage_time_target": 0.001,
+  "all_six_original_physical_gates_required": true,
+  "production_solver_changed": false,
+  "execution_status": "queued after actual CPU4 cost-controller release",
+  "controller": {
+    "pid": 1258084,
+    "birth_ticks": 20743136,
+    "state": "S",
+    "affinity": [
+      4
+    ]
+  },
+  "bindings": {
+    ".agent-runtime/reference-model/wilson-landis/KGD-startup-dt1e-2-input-control-r1/input-only.json": "8268ecf78bd74c5978675ff63d120d3cca7d7dad0063b2d4572ed1b0532fe538",
+    ".agent-runtime/reference-model/wilson-landis/KGD-startup-dt1e-2-input-control-r1/flow.i": "d124bbc7ab4d3cb4ea79d7282e557adfab8b1475e4ce8a52c61e7f6679541bc1",
+    ".agent-runtime/reference-model/wilson-landis/KGD-startup-dt5e-3-input-control-r1/input-only.json": "02c5df60a1b7e0ac5023360e63f37b632689b03f2398390e2f76cdb44b0d81ab",
+    ".agent-runtime/reference-model/wilson-landis/KGD-startup-dt5e-3-input-control-r1/flow.i": "c8c5f6bdbb02e39189152a4db6f61f65d85a5c1793fc1884ce447e02d9a580c6",
+    "validation/reference_model/wilson_landis/replay_verified_startup_timestep_r2.py": "904b537f0f011cb91725afc13bc39b972635a29d0e756fd842b2539a31ac6a4e",
+    "validation/reference_model/wilson_landis/compare_startup_timesteps_from_decks.py": "329804b1a54b5ccced0d0590a8466279fd288abae98979802be1f6b7101c6fa1",
+    ".agent-runtime/queue-KGD-startup-time-ladder-r1.py": "245716d7c06ee76e20d0d1d89e7463cef1ab7b924306f2cde51792fa46d47829",
+    "agent_workflows/kgd-startup-time-ladder.md": "74aea03ae35ffb836bdce1d74b8692f684d922f47fbdd39da744bd1a2a65a86c",
+    ".agent-runtime/detached-launches/KGD-startup-time-ladder-r1-launch.json": "c9a6af4704ed410f6a5466a74a114bde65cd50fe0f31c8c0f4951c939000755a"
+  }
+}

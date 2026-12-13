@@ -1,0 +1,77 @@
+{
+  "recorded_utc": "2026-12-08T15:46:26.612231+00:00",
+  "previous_goal_turn_classification": "progress: original minimum-step failure established and isolated fixed-gate replay launched",
+  "current_goal_turn_classification": "progress: replay advanced the stalled step; original endpoint damage, full saved phase masses, work and sampled domain passed; inherited first-state damage failure traced to relative versus absolute stopping; pressure-row control launched; failed inactive checkpoints losslessly archived",
+  "new_step": {
+    "time": 1289.184705831928,
+    "original_damage_abs_gate": 1e-12,
+    "damage_l2": 6.633005843965891e-13,
+    "passed": true
+  },
+  "mass_defects": {
+    "constitutive_average": 2.8443828225094424e-14,
+    "global_mass": 4.188726154938285e-15,
+    "cell_mass_rate": 7.179023828008787e-09,
+    "continuous_mass_rate": 3.282848725054738e-09,
+    "initial_fields": 4.163336342344337e-17
+  },
+  "maximum_relative_work_defect": 1.3970435607084127e-07,
+  "work_gate": 2e-06,
+  "minimum_sampled_corner_porosity": null,
+  "full_saved_history_damage_acceptance": false,
+  "inherited_first_state": {
+    "time": 10,
+    "compiled_initial_residual_printed": 0.3535534,
+    "compiled_accepted_residual_printed": 2.890327e-12,
+    "relative_tolerance": 1e-11,
+    "relative_threshold_from_printed_initial": 3.535534e-12,
+    "independent_damage_l2": 2.5978262915029676e-12,
+    "required_absolute_gate": 1e-12,
+    "relative_stopping_explains_acceptance": true
+  },
+  "new_pressure_row_control": {
+    "case": "KGD-low-storage-pressure-rows0p1-first-step-r2",
+    "session_id": 94287,
+    "pressure_row_factor": 0.1,
+    "absolute_and_relative_solver_tolerances_unchanged": true,
+    "damage_row_scaling_unchanged": true,
+    "physics_changed": false,
+    "pressure_rows_as_cause_of_late_plateau_proven": false,
+    "live_witness": {
+      "mpi": {
+        "pid": 3852688,
+        "birth_ticks": 19683545
+      },
+      "workers": [
+        {
+          "pid": 3852701,
+          "birth_ticks": 19683550,
+          "rank": 0,
+          "library_sha256": "f79f04a964e664433c6c673316f7dcf7b783399ac11807743939f6bba34284a5"
+        }
+      ]
+    },
+    "actual_launcher": "/home/jfoster/miniconda3/envs/moose/bin/prte",
+    "audit_queue": ".agent-runtime/detached-launches/KGD-low-storage-pressure-rows-original-audits-r1-launch.json"
+  },
+  "reclaimed_allocated_bytes": 2515247104,
+  "canonical_build_changed": false,
+  "KGD_recovered": false,
+  "physical_opening_range_verified": null,
+  "physical_gates_weakened": false,
+  "bindings": {
+    "validation/evidence/reference-model/KGD-low-storage-native-stopping1e-11-one-step-r3.json": "42f3bed4a433a09b618ee60b0b0d0034bd38a9ad9e3c739f334f8d260d684f87",
+    "validation/evidence/reference-model/KGD-low-storage-stopping-original-endpoint-damage-r1.json": "443fea12b4b8529b7d832a9bb59c42f6938c085362a66eec08b675cba162efc5",
+    "validation/evidence/reference-model/KGD-low-storage-stopping-original-gates-r1-original-damage-all-states.json": "614d3a486126da1dbf683e4c60d325f7bc53b9533dfca0e18a4436832b37629a",
+    "validation/evidence/reference-model/KGD-low-storage-stopping-independent-mass-r1.json": "cec04b5e9b2948076c06d586da0637c583114e4097b179ee9302617eed0dbcf4",
+    "validation/evidence/reference-model/KGD-low-storage-stopping-independent-work-r1.json": "45ce0d6c8fd92735e463917056d3fda2e86d142565be07f568449ea817b0ed8b",
+    "validation/evidence/reference-model/KGD-low-storage-stopping-independent-domain-r1.json": "1ea1db1faef54e6220982c2bada1e0218cb923b56a3e124e06d2fbad12e490a9",
+    "provenance/retired-generated-checkpoint-lossless-archive-20261208-r6.json": "33a60562e426a1691c90b9556f3d730dcc847e96673d2659d250a4a2dfcded07",
+    ".agent-runtime/reference-model/wilson-landis/WL-toughness-h0p5-R160-eta0p01-porosity1e-6-prefix-r1/WL-toughness-h0p5-R160-eta0p01-porosity1e-6-prefix-r1.log": "923e6dd2ec854621ea67f422cde738ec923503b275f8e15dc30444cf7b019dea",
+    ".agent-runtime/moose/framework/src/convergence/DefaultNonlinearConvergence.C": "86641c0ec7af65d57bcdcdba5b1e1e64356d19c0f2499d85614560e213263728",
+    ".agent-runtime/reference-model/wilson-landis/KGD-low-storage-pressure-rows0p1-first-step-r2/flow.i": "d22923dc408aebb0fce08c8688c07fe961b9ba8804af8983b74590d1e5365d70",
+    ".agent-runtime/reference-model/wilson-landis/KGD-low-storage-pressure-rows0p1-first-step-r2/input-control.json": "72f8234ccbd8b4b8643a54e06261d71ea9930a0f752bc3963d88958e0696e7b0",
+    "validation/reference_model/wilson_landis/run_kgd_pressure_row_control.py": "cd29ddc6f63d02c3fd16914feda8b3b600ddd4614edd0939c1b4cd52467d7487",
+    ".agent-runtime/detached-launches/KGD-low-storage-pressure-rows-original-audits-r1-launch.json": "1b111903480f578fc768f44e72f08d0417424caa207d6b713cfdb039eca5be28"
+  }
+}

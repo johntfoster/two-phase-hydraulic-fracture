@@ -1,0 +1,37 @@
+{
+  "scope": "Discriminate a line-search obstruction from failure of full projected Newton updates at unchanged static physical equations.",
+  "hypothesis": "Full projected steps may cross the tensile split branches that cause the observed damped plateau.",
+  "prediction": "A successful result must reach the original residual tolerance and pass independent equilibrium, KKT, energy and domain checks; nonconvergence within the budget supplies no solution qualification.",
+  "sole_input_change": "Add -snes_linesearch_type basic to the original vinewtonrsls solver",
+  "source_initialization_material_bounds_and_tolerances_unchanged": true,
+  "mpi_ranks": 4,
+  "cpu_placements": [
+    8,
+    9,
+    10,
+    11
+  ],
+  "application_wall_seconds": 900,
+  "nonlinear_update_budget": 12,
+  "residual_growth_stop_factor": 100,
+  "address_space_GiB_per_process": 8,
+  "aggregate_RSS_GiB": 16,
+  "available_memory_reserve_GiB": 12,
+  "physical_opening_resolution_verified": false,
+  "petsc_version": "3.24.4",
+  "projection_authority": [
+    "https://raw.githubusercontent.com/petsc/petsc/v3.24.4/src/snes/impls/vi/rs/virs.c",
+    "https://raw.githubusercontent.com/petsc/petsc/v3.24.4/src/snes/linesearch/impls/basic/linesearchbasic.c"
+  ],
+  "bindings": {
+    ".agent-runtime/queue-localwell-normal658-basic-preparation-r1.py": "573a281246c9bb93df9e960b8318243b8685ef8ae17e5c316edaffb5b5589a6b",
+    "validation/reference_model/prepare_localwell_static_basic.py": "3e6f10f939060ed26911dbdb756fbf7bcec4e5db3142fcad139ee840e318d802",
+    "validation/evidence/reference-model/localwell-normal658-basic-preparation-input-r1-input-only.json": "eb17a1d38bcb180c8c17aef1f33cc1e00a0269f6ffefe8a69e1ae879052faf45",
+    "validation/evidence/reference-model/localwell-normal658-basic-preparation-input-r1-vi-control-r1.json": "9a59cfb484f6c22153804632b46f7e2a082bac452bfdbfe73c0e2d43b1f9a834",
+    "validation/evidence/reference-model/localwell-normal658-ssls-preparation-r1-owner-execution.json": "4a79ec6129cb4be12d5076eff7000a4cde74a49aa94e1edca988c20b7c4ba278",
+    "validation/evidence/reference-model/localwell-normal658-late-tangent-r1-diagnostic-r1.json": "b2647b3d4108e12cf3aa29c703bacfd6ae5bbce29cd995b2d7da50e577cf4e2f",
+    "validation/evidence/reference-model/localwell-normal658-late-tangent-r1-branch-crossings-r1.json": "e6d7ee8f76e4f39450d54c4a370589e16ed9f2034a0f3d1be28a4f1dfe960f61",
+    ".agent-runtime/petsc-3.24.4-linesearchbasic.c": "4b59164916212ab05a8d111e83e875ba1c5833e679b38b432a6f270a9d817976",
+    ".agent-runtime/petsc-3.24.4-virs.c": "57afddd77d2b18c1cce446ed662139f0c910a5effc3804fc10316374ff47ff39"
+  }
+}

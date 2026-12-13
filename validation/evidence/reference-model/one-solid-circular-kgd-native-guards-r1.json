@@ -1,0 +1,92 @@
+{
+  "scope": "Native restart rejects changed mesh, material, modes or timestepper before any application launch",
+  "passed": true,
+  "records": [
+    {
+      "case": "radius",
+      "passed": true,
+      "exit_code": 1,
+      "command": [
+        "/usr/bin/python3",
+        "validation/reference_model/wilson_landis/circular_kgd.py",
+        "--name",
+        "one-solid-circular-native-guard-radius-r1",
+        "--restart-from",
+        "one-solid-circular-kgd-R30-h0p5-m4-r6",
+        "--end",
+        "3e-5",
+        "--radius",
+        "31"
+      ],
+      "expected_rejection": "AssertionError: radius",
+      "application_launched": false
+    },
+    {
+      "case": "material",
+      "passed": true,
+      "exit_code": 1,
+      "command": [
+        "/usr/bin/python3",
+        "validation/reference_model/wilson_landis/circular_kgd.py",
+        "--name",
+        "one-solid-circular-native-guard-material-r1",
+        "--restart-from",
+        "one-solid-circular-kgd-R30-h0p5-m4-r6",
+        "--end",
+        "3e-5",
+        "--biot",
+        ".02"
+      ],
+      "expected_rejection": "AssertionError: K_s",
+      "application_launched": false
+    },
+    {
+      "case": "modes",
+      "passed": true,
+      "exit_code": 1,
+      "command": [
+        "/usr/bin/python3",
+        "validation/reference_model/wilson_landis/circular_kgd.py",
+        "--name",
+        "one-solid-circular-native-guard-modes-r1",
+        "--restart-from",
+        "one-solid-circular-kgd-R30-h0p5-m4-r6",
+        "--end",
+        "3e-5",
+        "--modes",
+        "2"
+      ],
+      "expected_rejection": "AssertionError: modes",
+      "application_launched": false
+    },
+    {
+      "case": "controller",
+      "passed": true,
+      "exit_code": 1,
+      "command": [
+        "/usr/bin/python3",
+        "validation/reference_model/wilson_landis/circular_kgd.py",
+        "--name",
+        "one-solid-circular-native-guard-controller-r1",
+        "--restart-from",
+        "one-solid-circular-kgd-R30-h0p5-m4-r6",
+        "--end",
+        "3e-5",
+        "--time-stepper",
+        "adaptive",
+        "--dtmax",
+        ".001"
+      ],
+      "expected_rejection": "Retain the native timestepper type",
+      "application_launched": false
+    }
+  ],
+  "bindings": {
+    "validation/reference_model/wilson_landis/circular_kgd.py": "c7a7397fe5353d8ab89c3a2b511548a5c365e5dbd767b2532d4fdaa5035f3fba",
+    "validation/evidence/reference-model/one-solid-circular-kgd-R30-h0p5-m4-r6.json": "c49707f1065f4e62868fe2b7cdd8b8cf9b70daf7098807b88f604890062425b7",
+    ".agent-runtime/circular-native-guards-r1/radius.log": "158aae335c3f56a5b5a964d1acfaa15e780a578f78f9c1ea44841f02ae1091a9",
+    ".agent-runtime/circular-native-guards-r1/material.log": "06ef32a770dd33f785df156f571186a1ca048c649a2a0be5a8106c7942044c86",
+    ".agent-runtime/circular-native-guards-r1/modes.log": "07c11f6c55562bdd8e266d732da60f01926d91adc2504bf8d2d79c8e1876ec4a",
+    ".agent-runtime/circular-native-guards-r1/controller.log": "ac79e344013cb4b535b8a5261c57924e372220857b0ed5f1ec8d618c793fb4f1"
+  }
+}

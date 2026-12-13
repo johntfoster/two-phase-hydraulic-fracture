@@ -1,0 +1,52 @@
+{
+  "recorded_utc": "2026-12-09T22:35:37.963136+00:00",
+  "scope": "Continue the fully qualified fine trajectory toward its original requested endpoint, preserving physical equations, mesh and residual tolerances.",
+  "name": "KGD-fine-controller-growth-t0p05002-r1",
+  "source": "KGD-fine-iteration-budget80-r1",
+  "normalized_interval": [
+    0.04736375,
+    0.05002
+  ],
+  "expected_new_advances": 1,
+  "source_all_six_and47_variable_prefix_checks_passed": true,
+  "source_qualification": "provenance/KGD-fine-iteration-budget80-qualified-20261209-r1.json",
+  "actual_workers": [
+    {
+      "pid": 3180495,
+      "birth_ticks": 30799769,
+      "state": "R",
+      "affinity": [
+        2
+      ],
+      "mapped_library": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/damaged-grain-compliance-cohort-r1/moose_app/lib/libfour_phase_fracture-opt.so.0",
+      "library_sha256": "f79f04a964e664433c6c673316f7dcf7b783399ac11807743939f6bba34284a5"
+    },
+    {
+      "pid": 3180496,
+      "birth_ticks": 30799770,
+      "state": "R",
+      "affinity": [
+        3
+      ],
+      "mapped_library": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/damaged-grain-compliance-cohort-r1/moose_app/lib/libfour_phase_fracture-opt.so.0",
+      "library_sha256": "f79f04a964e664433c6c673316f7dcf7b783399ac11807743939f6bba34284a5"
+    }
+  ],
+  "resource_budget_seconds": 21600,
+  "nonlinear_iteration_limit": 80,
+  "absolute_and_relative_tolerances": [
+    1e-12,
+    1e-13
+  ],
+  "stop_on_first_nonlinear_failure": true,
+  "time_accuracy_verified": false,
+  "full_KGD_or_physical_opening_agreement_verified": false,
+  "bindings": {
+    "validation/evidence/reference-model/KGD-fine-controller-growth-t0p05002-plan-r1.json": "64ea1247b14e0bd1654ad0a1bc9910d2dff48c76467f60b07b5b85bd611ab860",
+    "validation/evidence/reference-model/KGD-fine-controller-growth-t0p05002-input-qualification-r1.json": "33c19a783f274ef96d06d9e0bd42e7d076e3b301c5702241649f7b3f64d810e0",
+    ".agent-runtime/queue-KGD-fine-controller-growth-t0p05002-r1.py": "48edc469caa096d8c3febd115dc07f30a1088eb5ddefa214fd11296e2e3c0cd7",
+    ".agent-runtime/detached-launches/KGD-fine-controller-growth-t0p05002-r1-launch.json": "f3b9eb57bc0ff415f042563a153917acb382944719f2f04c38591d6a8f92a6d5",
+    ".agent-runtime/reference-model/wilson-landis/KGD-fine-controller-growth-t0p05002-r1/input-control.json": "edd229d18048978a7e0c828dbb6cb33629335763931e5f7f81e3f4b0dfe9dfb1",
+    ".agent-runtime/reference-model/wilson-landis/KGD-fine-controller-growth-t0p05002-r1/flow.i": "8849d6b79dcc7ae70a857bc1687026b6b72fdecd44c9e8fd8f31a36cd2c9f6ea"
+  }
+}

@@ -1,0 +1,646 @@
+{
+ "scope": "Opening distributed inside the crack elements (eq:apparent-viscosity, element-mean fractions).\n\nThe strip of slit_aperture_check.py, with the opening w split over two elements of width h\non either side of the crack plane, as in the quarter-domain KGD mesh. Inside each element the\nprescribed displacement is either linear (uniform opening density) or quadratic, with 81% of\nthe element's opening in the half next to the crack plane, as measured in the viscosity-dominated\nKGD calculation. The element stretch lambda = 1 + (w/2)/h is element-constant, as the Q1 corner\nestimate is. Matrix permeability 1e-20, so only the opening conducts. Each case is run with the\npointwise fractions and with element-mean fractions (element_mean_fraction), in both the\nrelative-volume-flux and the fluid-velocity forms, and the flow is compared with w^3/12.\n",
+ "app": ".agent-runtime/claude-closure-src-r10/moose_app/four_phase_fracture-opt",
+ "cases": [
+  {
+   "h": 0.5,
+   "w": 0.0001,
+   "profile": "linear",
+   "element_mean_fraction": false,
+   "form": "relative volume flux",
+   "exit": 0,
+   "flow": 9.6080223470749e-14,
+   "ratio": 1.152962681648988
+  },
+  {
+   "h": 0.5,
+   "w": 0.0003,
+   "profile": "linear",
+   "element_mean_fraction": false,
+   "form": "relative volume flux",
+   "exit": 0,
+   "flow": 2.26274958864e-12,
+   "ratio": 1.0056664838400002
+  },
+  {
+   "h": 0.5,
+   "w": 0.001,
+   "profile": "linear",
+   "element_mean_fraction": false,
+   "form": "relative volume flux",
+   "exit": 0,
+   "flow": 8.3346092369095e-11,
+   "ratio": 1.00015310842914
+  },
+  {
+   "h": 0.5,
+   "w": 0.01,
+   "profile": "linear",
+   "element_mean_fraction": false,
+   "form": "relative volume flux",
+   "exit": 0,
+   "flow": 8.3333346214156e-08,
+   "ratio": 1.0000001545698718
+  },
+  {
+   "h": 0.25,
+   "w": 0.0001,
+   "profile": "linear",
+   "element_mean_fraction": false,
+   "form": "relative volume flux",
+   "exit": 0,
+   "flow": 9.018821810004e-14,
+   "ratio": 1.0822586172004798
+  },
+  {
+   "h": 0.25,
+   "w": 0.0003,
+   "profile": "linear",
+   "element_mean_fraction": false,
+   "form": "relative volume flux",
+   "exit": 0,
+   "flow": 2.2568568105032e-12,
+   "ratio": 1.0030474713347557
+  },
+  {
+   "h": 0.25,
+   "w": 0.001,
+   "profile": "linear",
+   "element_mean_fraction": false,
+   "form": "relative volume flux",
+   "exit": 0,
+   "flow": 8.33401968863e-11,
+   "ratio": 1.0000823626356
+  },
+  {
+   "h": 0.25,
+   "w": 0.01,
+   "profile": "linear",
+   "element_mean_fraction": false,
+   "form": "relative volume flux",
+   "exit": 0,
+   "flow": 8.3333340283905e-08,
+   "ratio": 1.0000000834068596
+  },
+  {
+   "h": 0.5,
+   "w": 0.0001,
+   "profile": "quadratic",
+   "element_mean_fraction": false,
+   "form": "relative volume flux",
+   "exit": 0,
+   "flow": 1.137163177164e-13,
+   "ratio": 1.3645958125967999
+  },
+  {
+   "h": 0.5,
+   "w": 0.0003,
+   "profile": "quadratic",
+   "element_mean_fraction": false,
+   "form": "relative volume flux",
+   "exit": 0,
+   "flow": 3.6209370320174e-12,
+   "ratio": 1.6093053475632892
+  },
+  {
+   "h": 0.5,
+   "w": 0.001,
+   "profile": "quadratic",
+   "element_mean_fraction": false,
+   "form": "relative volume flux",
+   "exit": 0,
+   "flow": 2.938402538624e-10,
+   "ratio": 3.5260830463487998
+  },
+  {
+   "h": 0.5,
+   "w": 0.01,
+   "profile": "quadratic",
+   "element_mean_fraction": false,
+   "form": "relative volume flux",
+   "exit": 0,
+   "flow": 3.5760364537141e-07,
+   "ratio": 4.291243744456919
+  },
+  {
+   "h": 0.25,
+   "w": 0.0001,
+   "profile": "quadratic",
+   "element_mean_fraction": false,
+   "form": "relative volume flux",
+   "exit": 0,
+   "flow": 1.2403250459952e-13,
+   "ratio": 1.4883900551942397
+  },
+  {
+   "h": 0.25,
+   "w": 0.0003,
+   "profile": "quadratic",
+   "element_mean_fraction": false,
+   "form": "relative volume flux",
+   "exit": 0,
+   "flow": 5.2128762136872e-12,
+   "ratio": 2.3168338727498674
+  },
+  {
+   "h": 0.25,
+   "w": 0.001,
+   "profile": "quadratic",
+   "element_mean_fraction": false,
+   "form": "relative volume flux",
+   "exit": 0,
+   "flow": 8.2202381848984e-10,
+   "ratio": 9.86428582187808
+  },
+  {
+   "h": 0.25,
+   "w": 0.01,
+   "profile": "quadratic",
+   "element_mean_fraction": false,
+   "form": "relative volume flux",
+   "exit": 0,
+   "flow": 1.448311535353e-07,
+   "ratio": 1.7379738424235995
+  },
+  {
+   "h": 0.5,
+   "w": 0.0001,
+   "profile": "linear",
+   "element_mean_fraction": true,
+   "form": "relative volume flux",
+   "exit": 0,
+   "flow": 9.6080223470749e-14,
+   "ratio": 1.152962681648988
+  },
+  {
+   "h": 0.5,
+   "w": 0.0003,
+   "profile": "linear",
+   "element_mean_fraction": true,
+   "form": "relative volume flux",
+   "exit": 0,
+   "flow": 2.26274958864e-12,
+   "ratio": 1.0056664838400002
+  },
+  {
+   "h": 0.5,
+   "w": 0.001,
+   "profile": "linear",
+   "element_mean_fraction": true,
+   "form": "relative volume flux",
+   "exit": 0,
+   "flow": 8.3346092369095e-11,
+   "ratio": 1.00015310842914
+  },
+  {
+   "h": 0.5,
+   "w": 0.01,
+   "profile": "linear",
+   "element_mean_fraction": true,
+   "form": "relative volume flux",
+   "exit": 0,
+   "flow": 8.3333346214163e-08,
+   "ratio": 1.0000001545699557
+  },
+  {
+   "h": 0.25,
+   "w": 0.0001,
+   "profile": "linear",
+   "element_mean_fraction": true,
+   "form": "relative volume flux",
+   "exit": 0,
+   "flow": 9.018821810004e-14,
+   "ratio": 1.0822586172004798
+  },
+  {
+   "h": 0.25,
+   "w": 0.0003,
+   "profile": "linear",
+   "element_mean_fraction": true,
+   "form": "relative volume flux",
+   "exit": 0,
+   "flow": 2.2568568105032e-12,
+   "ratio": 1.0030474713347557
+  },
+  {
+   "h": 0.25,
+   "w": 0.001,
+   "profile": "linear",
+   "element_mean_fraction": true,
+   "form": "relative volume flux",
+   "exit": 0,
+   "flow": 8.3340196886301e-11,
+   "ratio": 1.000082362635612
+  },
+  {
+   "h": 0.25,
+   "w": 0.01,
+   "profile": "linear",
+   "element_mean_fraction": true,
+   "form": "relative volume flux",
+   "exit": 0,
+   "flow": 8.3333340283905e-08,
+   "ratio": 1.0000000834068596
+  },
+  {
+   "h": 0.5,
+   "w": 0.0001,
+   "profile": "quadratic",
+   "element_mean_fraction": true,
+   "form": "relative volume flux",
+   "exit": 0,
+   "flow": 9.6080223278587e-14,
+   "ratio": 1.1529626793430436
+  },
+  {
+   "h": 0.5,
+   "w": 0.0003,
+   "profile": "quadratic",
+   "element_mean_fraction": true,
+   "form": "relative volume flux",
+   "exit": 0,
+   "flow": 2.2627495419634e-12,
+   "ratio": 1.0056664630948446
+  },
+  {
+   "h": 0.5,
+   "w": 0.001,
+   "profile": "quadratic",
+   "element_mean_fraction": true,
+   "form": "relative volume flux",
+   "exit": 0,
+   "flow": 8.3346073187478e-11,
+   "ratio": 1.0001528782497358
+  },
+  {
+   "h": 0.5,
+   "w": 0.01,
+   "profile": "quadratic",
+   "element_mean_fraction": true,
+   "form": "relative volume flux",
+   "exit": 0,
+   "flow": 8.3331462085157e-08,
+   "ratio": 0.9999775450218839
+  },
+  {
+   "h": 0.25,
+   "w": 0.0001,
+   "profile": "quadratic",
+   "element_mean_fraction": true,
+   "form": "relative volume flux",
+   "exit": 0,
+   "flow": 9.0188217331547e-14,
+   "ratio": 1.0822586079785637
+  },
+  {
+   "h": 0.25,
+   "w": 0.0003,
+   "profile": "quadratic",
+   "element_mean_fraction": true,
+   "form": "relative volume flux",
+   "exit": 0,
+   "flow": 2.2568566239087e-12,
+   "ratio": 1.0030473884038669
+  },
+  {
+   "h": 0.25,
+   "w": 0.001,
+   "profile": "quadratic",
+   "element_mean_fraction": true,
+   "form": "relative volume flux",
+   "exit": 0,
+   "flow": 8.3340120312901e-11,
+   "ratio": 1.0000814437548118
+  },
+  {
+   "h": 0.25,
+   "w": 0.01,
+   "profile": "quadratic",
+   "element_mean_fraction": true,
+   "form": "relative volume flux",
+   "exit": 0,
+   "flow": 8.3325950818315e-08,
+   "ratio": 0.9999114098197798
+  },
+  {
+   "h": 0.5,
+   "w": 0.0001,
+   "profile": "linear",
+   "element_mean_fraction": false,
+   "form": "fluid velocity",
+   "exit": 0,
+   "flow": 9.7465856025711e-14,
+   "ratio": 1.1695902723085319
+  },
+  {
+   "h": 0.5,
+   "w": 0.0003,
+   "profile": "linear",
+   "element_mean_fraction": false,
+   "form": "fluid velocity",
+   "exit": 0,
+   "flow": 2.2671338620239e-12,
+   "ratio": 1.0076150497884002
+  },
+  {
+   "h": 0.5,
+   "w": 0.001,
+   "profile": "linear",
+   "element_mean_fraction": false,
+   "form": "fluid velocity",
+   "exit": 0,
+   "flow": 8.3363359104204e-11,
+   "ratio": 1.0003603092504478
+  },
+  {
+   "h": 0.5,
+   "w": 0.01,
+   "profile": "linear",
+   "element_mean_fraction": false,
+   "form": "fluid velocity",
+   "exit": 0,
+   "flow": 8.3333859912864e-08,
+   "ratio": 1.0000063189543678
+  },
+  {
+   "h": 0.25,
+   "w": 0.0001,
+   "profile": "linear",
+   "element_mean_fraction": false,
+   "form": "fluid velocity",
+   "exit": 0,
+   "flow": 9.1187801712362e-14,
+   "ratio": 1.0942536205483437
+  },
+  {
+   "h": 0.25,
+   "w": 0.0003,
+   "profile": "linear",
+   "element_mean_fraction": false,
+   "form": "fluid velocity",
+   "exit": 0,
+   "flow": 2.2600826223994e-12,
+   "ratio": 1.0044811655108448
+  },
+  {
+   "h": 0.25,
+   "w": 0.001,
+   "profile": "linear",
+   "element_mean_fraction": false,
+   "form": "fluid velocity",
+   "exit": 0,
+   "flow": 8.3353598411463e-11,
+   "ratio": 1.0002431809375558
+  },
+  {
+   "h": 0.25,
+   "w": 0.01,
+   "profile": "linear",
+   "element_mean_fraction": false,
+   "form": "fluid velocity",
+   "exit": 0,
+   "flow": 8.3333814858437e-08,
+   "ratio": 1.0000057783012437
+  },
+  {
+   "h": 0.5,
+   "w": 0.0001,
+   "profile": "quadratic",
+   "element_mean_fraction": false,
+   "form": "fluid velocity",
+   "exit": 0,
+   "flow": 1.1308105505779e-13,
+   "ratio": 1.3569726606934798
+  },
+  {
+   "h": 0.5,
+   "w": 0.0003,
+   "profile": "quadratic",
+   "element_mean_fraction": false,
+   "form": "fluid velocity",
+   "exit": 0,
+   "flow": 3.5332110685284e-12,
+   "ratio": 1.5703160304570671
+  },
+  {
+   "h": 0.5,
+   "w": 0.001,
+   "profile": "quadratic",
+   "element_mean_fraction": false,
+   "form": "fluid velocity",
+   "exit": 0,
+   "flow": 2.25657330817e-10,
+   "ratio": 2.7078879698039997
+  },
+  {
+   "h": 0.5,
+   "w": 0.01,
+   "profile": "quadratic",
+   "element_mean_fraction": false,
+   "form": "fluid velocity",
+   "exit": 0,
+   "flow": 4.5070449896898e-07,
+   "ratio": 5.408453987627759
+  },
+  {
+   "h": 0.25,
+   "w": 0.0001,
+   "profile": "quadratic",
+   "element_mean_fraction": false,
+   "form": "fluid velocity",
+   "exit": 0,
+   "flow": 1.2250778254009e-13,
+   "ratio": 1.4700933904810798
+  },
+  {
+   "h": 0.25,
+   "w": 0.0003,
+   "profile": "quadratic",
+   "element_mean_fraction": false,
+   "form": "fluid velocity",
+   "exit": 0,
+   "flow": 4.7245834975024e-12,
+   "ratio": 2.099814887778845
+  },
+  {
+   "h": 0.25,
+   "w": 0.001,
+   "profile": "quadratic",
+   "element_mean_fraction": false,
+   "form": "fluid velocity",
+   "exit": 0,
+   "flow": 3.1276950029217e-10,
+   "ratio": 3.75323400350604
+  },
+  {
+   "h": 0.25,
+   "w": 0.01,
+   "profile": "quadratic",
+   "element_mean_fraction": false,
+   "form": "fluid velocity",
+   "exit": 0,
+   "flow": 4.7007342063389e-07,
+   "ratio": 5.640881047606679
+  },
+  {
+   "h": 0.5,
+   "w": 0.0001,
+   "profile": "linear",
+   "element_mean_fraction": true,
+   "form": "fluid velocity",
+   "exit": 0,
+   "flow": 9.7465856025711e-14,
+   "ratio": 1.1695902723085319
+  },
+  {
+   "h": 0.5,
+   "w": 0.0003,
+   "profile": "linear",
+   "element_mean_fraction": true,
+   "form": "fluid velocity",
+   "exit": 0,
+   "flow": 2.2671338620239e-12,
+   "ratio": 1.0076150497884002
+  },
+  {
+   "h": 0.5,
+   "w": 0.001,
+   "profile": "linear",
+   "element_mean_fraction": true,
+   "form": "fluid velocity",
+   "exit": 0,
+   "flow": 8.3363359104206e-11,
+   "ratio": 1.0003603092504718
+  },
+  {
+   "h": 0.5,
+   "w": 0.01,
+   "profile": "linear",
+   "element_mean_fraction": true,
+   "form": "fluid velocity",
+   "exit": 0,
+   "flow": 8.3333859912872e-08,
+   "ratio": 1.0000063189544637
+  },
+  {
+   "h": 0.25,
+   "w": 0.0001,
+   "profile": "linear",
+   "element_mean_fraction": true,
+   "form": "fluid velocity",
+   "exit": 0,
+   "flow": 9.1187801712362e-14,
+   "ratio": 1.0942536205483437
+  },
+  {
+   "h": 0.25,
+   "w": 0.0003,
+   "profile": "linear",
+   "element_mean_fraction": true,
+   "form": "fluid velocity",
+   "exit": 0,
+   "flow": 2.2600826223992e-12,
+   "ratio": 1.0044811655107557
+  },
+  {
+   "h": 0.25,
+   "w": 0.001,
+   "profile": "linear",
+   "element_mean_fraction": true,
+   "form": "fluid velocity",
+   "exit": 0,
+   "flow": 8.3353598411469e-11,
+   "ratio": 1.000243180937628
+  },
+  {
+   "h": 0.25,
+   "w": 0.01,
+   "profile": "linear",
+   "element_mean_fraction": true,
+   "form": "fluid velocity",
+   "exit": 0,
+   "flow": 8.3333814858437e-08,
+   "ratio": 1.0000057783012437
+  },
+  {
+   "h": 0.5,
+   "w": 0.0001,
+   "profile": "quadratic",
+   "element_mean_fraction": true,
+   "form": "fluid velocity",
+   "exit": 0,
+   "flow": 9.7465782891168e-14,
+   "ratio": 1.169589394694016
+  },
+  {
+   "h": 0.5,
+   "w": 0.0003,
+   "profile": "quadratic",
+   "element_mean_fraction": true,
+   "form": "fluid velocity",
+   "exit": 0,
+   "flow": 2.2671330893312e-12,
+   "ratio": 1.0076147063694225
+  },
+  {
+   "h": 0.5,
+   "w": 0.001,
+   "profile": "quadratic",
+   "element_mean_fraction": true,
+   "form": "fluid velocity",
+   "exit": 0,
+   "flow": 8.3363329157099e-11,
+   "ratio": 1.0003599498851878
+  },
+  {
+   "h": 0.5,
+   "w": 0.01,
+   "profile": "quadratic",
+   "element_mean_fraction": true,
+   "form": "fluid velocity",
+   "exit": 0,
+   "flow": 8.333197131197e-08,
+   "ratio": 0.9999836557436398
+  },
+  {
+   "h": 0.25,
+   "w": 0.0001,
+   "profile": "quadratic",
+   "element_mean_fraction": true,
+   "form": "fluid velocity",
+   "exit": 0,
+   "flow": 9.1187694650599e-14,
+   "ratio": 1.0942523358071878
+  },
+  {
+   "h": 0.25,
+   "w": 0.0003,
+   "profile": "quadratic",
+   "element_mean_fraction": true,
+   "form": "fluid velocity",
+   "exit": 0,
+   "flow": 2.2600813406267e-12,
+   "ratio": 1.0044805958340892
+  },
+  {
+   "h": 0.25,
+   "w": 0.001,
+   "profile": "quadratic",
+   "element_mean_fraction": true,
+   "form": "fluid velocity",
+   "exit": 0,
+   "flow": 8.3353504303604e-11,
+   "ratio": 1.000242051643248
+  },
+  {
+   "h": 0.25,
+   "w": 0.01,
+   "profile": "quadratic",
+   "element_mean_fraction": true,
+   "form": "fluid velocity",
+   "exit": 0,
+   "flow": 8.3326417029976e-08,
+   "ratio": 0.9999170043597118
+  }
+ ]
+}

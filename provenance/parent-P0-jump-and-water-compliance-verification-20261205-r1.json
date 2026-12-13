@@ -1,0 +1,1025 @@
+{
+  "scope": "Parent direct-P0 pressure jump restored by input properties; compiled cancellation negative controls; complete short water compliance mass/work/admissibility and matched solver comparison; manuscript evidence.",
+  "unix": 1796509821.082199,
+  "same_material_library_sha256": "f79f04a964e664433c6c673316f7dcf7b783399ac11807743939f6bba34284a5",
+  "app_or_framework_rebuilt": false,
+  "parent_source": "references/sources/four-phase-eg-entropy-viscosity-20261203/output/continuous-tau-2026-11-04/implementation-source/src/dgkernel/EGSharedLiquidFluxDG.C",
+  "pressure_jump_identity": "For conforming CG and constant capillary curvature, jumps are p_cell for water and p_cell+gamma_second*S_cell for gas.",
+  "compiled_P0_maximum_relative_error": 3.509430122413729e-16,
+  "compiled_full_trace_common_offset_relative_errors": [
+    2.678378946319572e-05,
+    0.00017650411787759542
+  ],
+  "water_cases": [
+    {
+      "case": "enrichment-jump-water-n24-two-step-zero-r1",
+      "beta_s": 0.0,
+      "exit_code": 0,
+      "all_ranks_verified": true,
+      "independent_mass_defect": 9.992007221626409e-16,
+      "global_mass_defects": {
+        "w": 6.110563444128303e-16
+      },
+      "element_mass_rate_defects": {
+        "w": 7.048301721892291e-15
+      },
+      "minimum_sampled_pore": 0.1999991464351938,
+      "mechanical_relative_work": 1.0534140429144096e-13,
+      "essential_lift_relative_absolute_sum_bound": 2.873003704576716e-29,
+      "raw_exact_zero_essential_failure_preserved": true,
+      "chemical_relative_mass_work": 3.500669299342993e-13,
+      "all_required_short_case_gates_pass": true
+    },
+    {
+      "case": "enrichment-jump-water-n24-two-step-physical-r1",
+      "beta_s": 0.04,
+      "exit_code": 0,
+      "all_ranks_verified": true,
+      "independent_mass_defect": 9.71445146547012e-16,
+      "global_mass_defects": {
+        "w": 2.7712207528729493e-16
+      },
+      "element_mass_rate_defects": {
+        "w": 1.9938413210401075e-16
+      },
+      "minimum_sampled_pore": 0.19999914758264858,
+      "mechanical_relative_work": 4.9424860873510636e-14,
+      "essential_lift_relative_absolute_sum_bound": 6.525411391131784e-26,
+      "raw_exact_zero_essential_failure_preserved": true,
+      "chemical_relative_mass_work": 1.0469605867791758e-13,
+      "all_required_short_case_gates_pass": true
+    }
+  ],
+  "source_pressure_kPa_zero": 137.92331553094303,
+  "source_pressure_kPa_physical": 137.37927437864127,
+  "source_pressure_percent_change": -0.39445190989460743,
+  "Newton_iterations": {
+    "zero": 6,
+    "physical": 4
+  },
+  "solver": "VI Newton, serial-per-rank direct LU/MUMPS, two MPI ranks; same controls",
+  "general_conditioning_improvement_claim": false,
+  "raw_exact_zero_mechanical_failure": "Preserved; nonzero solid essential increments about1e-29 explicitly lifted. Same2e-6 gates apply to corrected residual and absolute lift-work sum; phase boundary velocities remain exactly zero; fields unmodified.",
+  "capillary_gas_water": [
+    {
+      "case": "enrichment-jump-gas-water-n24-two-step-zero-r1",
+      "beta_s": 0.0,
+      "exit_code": 0,
+      "all_ranks_verified": true,
+      "nonlinear_iterations": [
+        "0",
+        "0",
+        "7"
+      ],
+      "full_saved_field_verification": "pending"
+    },
+    {
+      "case": "enrichment-jump-gas-water-n24-two-step-physical-r1",
+      "beta_s": 0.04,
+      "exit_code": 0,
+      "all_ranks_verified": true,
+      "nonlinear_iterations": [
+        "0",
+        "0",
+        "4"
+      ],
+      "full_saved_field_verification": "pending"
+    }
+  ],
+  "gas_water_audit_handles": [
+    {
+      "name": "enrichment-jump-gas-water-n24-two-step-zero-r1-mass-r1",
+      "pid": 3405888,
+      "birth_ticks": 56683902,
+      "live": false,
+      "receipt": "validation/evidence/reference-model/enrichment-jump-gas-water-n24-two-step-zero-r1-mass-r1.json",
+      "launch": ".agent-runtime/detached-launches/enrichment-jump-gas-water-n24-two-step-zero-r1-mass-r1.json"
+    },
+    {
+      "name": "enrichment-jump-gas-water-n24-two-step-zero-r1-mechanical-r1",
+      "pid": 3405889,
+      "birth_ticks": 56683902,
+      "live": false,
+      "receipt": "validation/evidence/reference-model/enrichment-jump-gas-water-n24-two-step-zero-r1-mechanical-r1.json",
+      "launch": ".agent-runtime/detached-launches/enrichment-jump-gas-water-n24-two-step-zero-r1-mechanical-r1.json"
+    },
+    {
+      "name": "enrichment-jump-gas-water-n24-two-step-zero-r1-admissibility-r1",
+      "pid": 3405890,
+      "birth_ticks": 56683902,
+      "live": false,
+      "receipt": "validation/evidence/reference-model/enrichment-jump-gas-water-n24-two-step-zero-r1-admissibility-r1.json",
+      "launch": ".agent-runtime/detached-launches/enrichment-jump-gas-water-n24-two-step-zero-r1-admissibility-r1.json"
+    },
+    {
+      "name": "enrichment-jump-gas-water-n24-two-step-zero-r1-transfer-r1",
+      "pid": 3405892,
+      "birth_ticks": 56683902,
+      "live": false,
+      "receipt": "validation/evidence/reference-model/enrichment-jump-gas-water-n24-two-step-zero-r1-transfer-r1.json",
+      "launch": ".agent-runtime/detached-launches/enrichment-jump-gas-water-n24-two-step-zero-r1-transfer-r1.json"
+    },
+    {
+      "name": "enrichment-jump-gas-water-n24-two-step-physical-r1-mass-r1",
+      "pid": 3405895,
+      "birth_ticks": 56683902,
+      "live": false,
+      "receipt": "validation/evidence/reference-model/enrichment-jump-gas-water-n24-two-step-physical-r1-mass-r1.json",
+      "launch": ".agent-runtime/detached-launches/enrichment-jump-gas-water-n24-two-step-physical-r1-mass-r1.json"
+    },
+    {
+      "name": "enrichment-jump-gas-water-n24-two-step-physical-r1-mechanical-r1",
+      "pid": 3405898,
+      "birth_ticks": 56683902,
+      "live": false,
+      "receipt": "validation/evidence/reference-model/enrichment-jump-gas-water-n24-two-step-physical-r1-mechanical-r1.json",
+      "launch": ".agent-runtime/detached-launches/enrichment-jump-gas-water-n24-two-step-physical-r1-mechanical-r1.json"
+    },
+    {
+      "name": "enrichment-jump-gas-water-n24-two-step-physical-r1-admissibility-r1",
+      "pid": 3405901,
+      "birth_ticks": 56683902,
+      "live": false,
+      "receipt": "validation/evidence/reference-model/enrichment-jump-gas-water-n24-two-step-physical-r1-admissibility-r1.json",
+      "launch": ".agent-runtime/detached-launches/enrichment-jump-gas-water-n24-two-step-physical-r1-admissibility-r1.json"
+    },
+    {
+      "name": "enrichment-jump-gas-water-n24-two-step-physical-r1-transfer-r1",
+      "pid": 3405914,
+      "birth_ticks": 56683903,
+      "live": false,
+      "receipt": "validation/evidence/reference-model/enrichment-jump-gas-water-n24-two-step-physical-r1-transfer-r1.json",
+      "launch": ".agent-runtime/detached-launches/enrichment-jump-gas-water-n24-two-step-physical-r1-transfer-r1.json"
+    }
+  ],
+  "intentional_control_retirement": "Four total-trace controls stopped by verified MPI-launcher SIGINT; terminal exit1 and rank termination verified, all inputs/logs/accepted fields preserved. Not solver convergence or inevitable failure.",
+  "paper": {
+    "pdf": "build/main.pdf",
+    "pages": 47,
+    "water_section": "7.1",
+    "table": 1,
+    "pressure_jump_equation": 119,
+    "rendered_pages_inspected": [
+      15,
+      16,
+      37
+    ],
+    "build": "latexmk -lualatex -outdir=build main.tex",
+    "final_log_has_undefined_or_overfull": false
+  },
+  "item9": "outstanding; no propagating-opening or physical-viscosity resolution claim",
+  "item10": "short water comparison verified; capillary saved-field audits and physical propagation/resolution remain outstanding",
+  "first_outstanding_test": "Finish capillary gas-water mass/mechanical/admissibility/transfer audits; account explicit essential-test lift if raw exact-zero test fails, then run fluid-work audit and retain matched pressure/solver comparison. Continue physical-compliance item9 mesh/preparation sequence and full WL figures.",
+  "objects": [
+    {
+      "path": ".agent-runtime/detached-launches/enrichment-jump-gas-water-n24-two-step-physical-r1-admissibility-r1.json",
+      "sha256": "ad80daa9f44ef2c5d1ad94f8b946a50fd7bb3bf15943d4a688c6ad4ed7ad2155",
+      "archive": ".archive/parent-P0-jump-and-water-compliance-verification-20261205-r1/objects/ad80daa9f44ef2c5d1ad94f8b946a50fd7bb3bf15943d4a688c6ad4ed7ad2155"
+    },
+    {
+      "path": ".agent-runtime/detached-launches/enrichment-jump-gas-water-n24-two-step-physical-r1-mass-r1.json",
+      "sha256": "eb78cad815321309c5ff876e662bdc37209c206e71ecdcccdb26e2802e7fe28b",
+      "archive": ".archive/parent-P0-jump-and-water-compliance-verification-20261205-r1/objects/eb78cad815321309c5ff876e662bdc37209c206e71ecdcccdb26e2802e7fe28b"
+    },
+    {
+      "path": ".agent-runtime/detached-launches/enrichment-jump-gas-water-n24-two-step-physical-r1-mechanical-r1.json",
+      "sha256": "b128b5d0410d8933255c77381d017506db5a6768e7ce370aa21975fefb4a8251",
+      "archive": ".archive/parent-P0-jump-and-water-compliance-verification-20261205-r1/objects/b128b5d0410d8933255c77381d017506db5a6768e7ce370aa21975fefb4a8251"
+    },
+    {
+      "path": ".agent-runtime/detached-launches/enrichment-jump-gas-water-n24-two-step-physical-r1-transfer-r1.json",
+      "sha256": "d476d98a1a5fc1c2d478395ffe6e2b8ed82170029aa424650b4a35786a0eaeab",
+      "archive": ".archive/parent-P0-jump-and-water-compliance-verification-20261205-r1/objects/d476d98a1a5fc1c2d478395ffe6e2b8ed82170029aa424650b4a35786a0eaeab"
+    },
+    {
+      "path": ".agent-runtime/detached-launches/enrichment-jump-gas-water-n24-two-step-zero-r1-admissibility-r1.json",
+      "sha256": "d1745a078063107ce8eb39814af79cf153c21599115d7e57326b0dc4db27dfec",
+      "archive": ".archive/parent-P0-jump-and-water-compliance-verification-20261205-r1/objects/d1745a078063107ce8eb39814af79cf153c21599115d7e57326b0dc4db27dfec"
+    },
+    {
+      "path": ".agent-runtime/detached-launches/enrichment-jump-gas-water-n24-two-step-zero-r1-mass-r1.json",
+      "sha256": "c45a902a067637c678ed73c13c63fcfa83e25a4b278a31b2574dda41c07fb3fa",
+      "archive": ".archive/parent-P0-jump-and-water-compliance-verification-20261205-r1/objects/c45a902a067637c678ed73c13c63fcfa83e25a4b278a31b2574dda41c07fb3fa"
+    },
+    {
+      "path": ".agent-runtime/detached-launches/enrichment-jump-gas-water-n24-two-step-zero-r1-mechanical-r1.json",
+      "sha256": "a060c15b14418125048e94a41e38bb079f4228b1e3200604a50f3b3dc032c09f",
+      "archive": ".archive/parent-P0-jump-and-water-compliance-verification-20261205-r1/objects/a060c15b14418125048e94a41e38bb079f4228b1e3200604a50f3b3dc032c09f"
+    },
+    {
+      "path": ".agent-runtime/detached-launches/enrichment-jump-gas-water-n24-two-step-zero-r1-transfer-r1.json",
+      "sha256": "3d4577f895a23ab6526bdade39b1758f174df4e35bad690b2c398178c37bb198",
+      "archive": ".archive/parent-P0-jump-and-water-compliance-verification-20261205-r1/objects/3d4577f895a23ab6526bdade39b1758f174df4e35bad690b2c398178c37bb198"
+    },
+    {
+      "path": ".agent-runtime/reference-model/EG-enrichment-pressure-jump-compiled-r2/gas-cg0-P0.csv",
+      "sha256": "a21c028b931cbbcedd82767daf203cb050993b6be5694ddf0c0b49b3fa02cd92",
+      "archive": ".archive/parent-P0-jump-and-water-compliance-verification-20261205-r1/objects/a21c028b931cbbcedd82767daf203cb050993b6be5694ddf0c0b49b3fa02cd92"
+    },
+    {
+      "path": ".agent-runtime/reference-model/EG-enrichment-pressure-jump-compiled-r2/gas-cg0-P0.i",
+      "sha256": "6c8ed543258708029810e922fdc10e6ab00a412705984cf9ef70cd3d9d35b46e",
+      "archive": ".archive/parent-P0-jump-and-water-compliance-verification-20261205-r1/objects/6c8ed543258708029810e922fdc10e6ab00a412705984cf9ef70cd3d9d35b46e"
+    },
+    {
+      "path": ".agent-runtime/reference-model/EG-enrichment-pressure-jump-compiled-r2/gas-cg0-P0.log",
+      "sha256": "8648792b0334ebca86965ed9aaf43453573346c9960552f50c1c1f44ade9d04e",
+      "archive": ".archive/parent-P0-jump-and-water-compliance-verification-20261205-r1/objects/8648792b0334ebca86965ed9aaf43453573346c9960552f50c1c1f44ade9d04e"
+    },
+    {
+      "path": ".agent-runtime/reference-model/EG-enrichment-pressure-jump-compiled-r2/gas-cg0-full.csv",
+      "sha256": "c6fd9a52252d57b3eac1c6135c5b1b394c74c6b84d1a8a5c9d295dd690c82e45",
+      "archive": ".archive/parent-P0-jump-and-water-compliance-verification-20261205-r1/objects/c6fd9a52252d57b3eac1c6135c5b1b394c74c6b84d1a8a5c9d295dd690c82e45"
+    },
+    {
+      "path": ".agent-runtime/reference-model/EG-enrichment-pressure-jump-compiled-r2/gas-cg0-full.i",
+      "sha256": "c5b1bb97973a5356f0d24756da8f5cbc6c014ff6e5c209636040819bed87aa6a",
+      "archive": ".archive/parent-P0-jump-and-water-compliance-verification-20261205-r1/objects/c5b1bb97973a5356f0d24756da8f5cbc6c014ff6e5c209636040819bed87aa6a"
+    },
+    {
+      "path": ".agent-runtime/reference-model/EG-enrichment-pressure-jump-compiled-r2/gas-cg0-full.log",
+      "sha256": "2f9866d9f5a129e40c82a50aec05b9010407b8f033ea52c238ff75f2ee86bd24",
+      "archive": ".archive/parent-P0-jump-and-water-compliance-verification-20261205-r1/objects/2f9866d9f5a129e40c82a50aec05b9010407b8f033ea52c238ff75f2ee86bd24"
+    },
+    {
+      "path": ".agent-runtime/reference-model/EG-enrichment-pressure-jump-compiled-r2/gas-cg0.0001-P0.csv",
+      "sha256": "a21c028b931cbbcedd82767daf203cb050993b6be5694ddf0c0b49b3fa02cd92",
+      "archive": ".archive/parent-P0-jump-and-water-compliance-verification-20261205-r1/objects/a21c028b931cbbcedd82767daf203cb050993b6be5694ddf0c0b49b3fa02cd92"
+    },
+    {
+      "path": ".agent-runtime/reference-model/EG-enrichment-pressure-jump-compiled-r2/gas-cg0.0001-P0.i",
+      "sha256": "ddbddddf774eb2b467b79cad16e041fe812a609dc6f7fcb9d7f296dd5594bf09",
+      "archive": ".archive/parent-P0-jump-and-water-compliance-verification-20261205-r1/objects/ddbddddf774eb2b467b79cad16e041fe812a609dc6f7fcb9d7f296dd5594bf09"
+    },
+    {
+      "path": ".agent-runtime/reference-model/EG-enrichment-pressure-jump-compiled-r2/gas-cg0.0001-P0.log",
+      "sha256": "5a521dab246c27572e8b7f243d484d92fe85284df66a263060cdec2fd50af4b3",
+      "archive": ".archive/parent-P0-jump-and-water-compliance-verification-20261205-r1/objects/5a521dab246c27572e8b7f243d484d92fe85284df66a263060cdec2fd50af4b3"
+    },
+    {
+      "path": ".agent-runtime/reference-model/EG-enrichment-pressure-jump-compiled-r2/gas-cg0.0001-full.csv",
+      "sha256": "c6fd9a52252d57b3eac1c6135c5b1b394c74c6b84d1a8a5c9d295dd690c82e45",
+      "archive": ".archive/parent-P0-jump-and-water-compliance-verification-20261205-r1/objects/c6fd9a52252d57b3eac1c6135c5b1b394c74c6b84d1a8a5c9d295dd690c82e45"
+    },
+    {
+      "path": ".agent-runtime/reference-model/EG-enrichment-pressure-jump-compiled-r2/gas-cg0.0001-full.i",
+      "sha256": "d1f71302699c5d052aff84944c48a3c8b18ffdb5a8f0c1ce87547e9ef55683ea",
+      "archive": ".archive/parent-P0-jump-and-water-compliance-verification-20261205-r1/objects/d1f71302699c5d052aff84944c48a3c8b18ffdb5a8f0c1ce87547e9ef55683ea"
+    },
+    {
+      "path": ".agent-runtime/reference-model/EG-enrichment-pressure-jump-compiled-r2/gas-cg0.0001-full.log",
+      "sha256": "18a885594e5681d0aa5c225f7d2f0a8b092064f6f030fd752107dbce298e5aad",
+      "archive": ".archive/parent-P0-jump-and-water-compliance-verification-20261205-r1/objects/18a885594e5681d0aa5c225f7d2f0a8b092064f6f030fd752107dbce298e5aad"
+    },
+    {
+      "path": ".agent-runtime/reference-model/EG-enrichment-pressure-jump-compiled-r2/water-cg0-P0.csv",
+      "sha256": "7f139154c1b6939bca9f8968377aef01d7157999ed0535d0f3f270b6bd2c7f5f",
+      "archive": ".archive/parent-P0-jump-and-water-compliance-verification-20261205-r1/objects/7f139154c1b6939bca9f8968377aef01d7157999ed0535d0f3f270b6bd2c7f5f"
+    },
+    {
+      "path": ".agent-runtime/reference-model/EG-enrichment-pressure-jump-compiled-r2/water-cg0-P0.i",
+      "sha256": "8eccaada5b04f0751e410605d715f95f27a726ddbdb4d692cb7a28f30fea0b59",
+      "archive": ".archive/parent-P0-jump-and-water-compliance-verification-20261205-r1/objects/8eccaada5b04f0751e410605d715f95f27a726ddbdb4d692cb7a28f30fea0b59"
+    },
+    {
+      "path": ".agent-runtime/reference-model/EG-enrichment-pressure-jump-compiled-r2/water-cg0-P0.log",
+      "sha256": "33a16cd4cc3e0efd926a662e905c28a9f8fd244dc450174b4b376403e9f8e5a6",
+      "archive": ".archive/parent-P0-jump-and-water-compliance-verification-20261205-r1/objects/33a16cd4cc3e0efd926a662e905c28a9f8fd244dc450174b4b376403e9f8e5a6"
+    },
+    {
+      "path": ".agent-runtime/reference-model/EG-enrichment-pressure-jump-compiled-r2/water-cg0-full.csv",
+      "sha256": "7f139154c1b6939bca9f8968377aef01d7157999ed0535d0f3f270b6bd2c7f5f",
+      "archive": ".archive/parent-P0-jump-and-water-compliance-verification-20261205-r1/objects/7f139154c1b6939bca9f8968377aef01d7157999ed0535d0f3f270b6bd2c7f5f"
+    },
+    {
+      "path": ".agent-runtime/reference-model/EG-enrichment-pressure-jump-compiled-r2/water-cg0-full.i",
+      "sha256": "ceb2b019254606512d4ca09034f2e36d748766deecd5ae9f83efcc30c268186f",
+      "archive": ".archive/parent-P0-jump-and-water-compliance-verification-20261205-r1/objects/ceb2b019254606512d4ca09034f2e36d748766deecd5ae9f83efcc30c268186f"
+    },
+    {
+      "path": ".agent-runtime/reference-model/EG-enrichment-pressure-jump-compiled-r2/water-cg0-full.log",
+      "sha256": "7e00669805d4cbd13d4991dd038e0b534c3d94071515e8714f596a18edf65234",
+      "archive": ".archive/parent-P0-jump-and-water-compliance-verification-20261205-r1/objects/7e00669805d4cbd13d4991dd038e0b534c3d94071515e8714f596a18edf65234"
+    },
+    {
+      "path": ".agent-runtime/reference-model/EG-enrichment-pressure-jump-compiled-r2/water-cg0.0001-P0.csv",
+      "sha256": "7f139154c1b6939bca9f8968377aef01d7157999ed0535d0f3f270b6bd2c7f5f",
+      "archive": ".archive/parent-P0-jump-and-water-compliance-verification-20261205-r1/objects/7f139154c1b6939bca9f8968377aef01d7157999ed0535d0f3f270b6bd2c7f5f"
+    },
+    {
+      "path": ".agent-runtime/reference-model/EG-enrichment-pressure-jump-compiled-r2/water-cg0.0001-P0.i",
+      "sha256": "aa7e71433685f982830c8991c3bdbb2813ea5607ec663916ca558a4b75384da9",
+      "archive": ".archive/parent-P0-jump-and-water-compliance-verification-20261205-r1/objects/aa7e71433685f982830c8991c3bdbb2813ea5607ec663916ca558a4b75384da9"
+    },
+    {
+      "path": ".agent-runtime/reference-model/EG-enrichment-pressure-jump-compiled-r2/water-cg0.0001-P0.log",
+      "sha256": "f62f91c1aab9f01a86c9dd0461eaa9f93cd3c0c62640f2b283df575afa2e36dd",
+      "archive": ".archive/parent-P0-jump-and-water-compliance-verification-20261205-r1/objects/f62f91c1aab9f01a86c9dd0461eaa9f93cd3c0c62640f2b283df575afa2e36dd"
+    },
+    {
+      "path": ".agent-runtime/reference-model/EG-enrichment-pressure-jump-compiled-r2/water-cg0.0001-full.csv",
+      "sha256": "3e27525e94fd841ed1c753ac82db215f878b49cddecee2403e20995fbd0f3d0a",
+      "archive": ".archive/parent-P0-jump-and-water-compliance-verification-20261205-r1/objects/3e27525e94fd841ed1c753ac82db215f878b49cddecee2403e20995fbd0f3d0a"
+    },
+    {
+      "path": ".agent-runtime/reference-model/EG-enrichment-pressure-jump-compiled-r2/water-cg0.0001-full.i",
+      "sha256": "069b358e26bf4ead649d1b0a56471f7373ac1d29755339ade619a57c2ac0a639",
+      "archive": ".archive/parent-P0-jump-and-water-compliance-verification-20261205-r1/objects/069b358e26bf4ead649d1b0a56471f7373ac1d29755339ade619a57c2ac0a639"
+    },
+    {
+      "path": ".agent-runtime/reference-model/EG-enrichment-pressure-jump-compiled-r2/water-cg0.0001-full.log",
+      "sha256": "7ca706ac67f3320ecd957e4d6ae6d97a7a7d2859cb1d0a186e1f409e27145a8d",
+      "archive": ".archive/parent-P0-jump-and-water-compliance-verification-20261205-r1/objects/7ca706ac67f3320ecd957e4d6ae6d97a7a7d2859cb1d0a186e1f409e27145a8d"
+    },
+    {
+      "path": ".agent-runtime/reference-model/compliant-gas-water-n24-two-step-physical-r1/compliant-gas-water-n24-two-step-physical-r1.log",
+      "sha256": "a49065139d6975876d596ffd35e6c5367d5b98be1ebb60c829a3a9acd96acc13",
+      "archive": ".archive/parent-P0-jump-and-water-compliance-verification-20261205-r1/objects/a49065139d6975876d596ffd35e6c5367d5b98be1ebb60c829a3a9acd96acc13"
+    },
+    {
+      "path": ".agent-runtime/reference-model/compliant-gas-water-n24-two-step-physical-r1/flow.i",
+      "sha256": "3ebd08e54e19470945bfa715f269b6c72d2d25818664fa49e30427574d04f93a",
+      "archive": ".archive/parent-P0-jump-and-water-compliance-verification-20261205-r1/objects/3ebd08e54e19470945bfa715f269b6c72d2d25818664fa49e30427574d04f93a"
+    },
+    {
+      "path": ".agent-runtime/reference-model/compliant-gas-water-n24-two-step-physical-r1/physical-case-manifest.json",
+      "sha256": "94141e93e2844b89f7cd76ae84a60165a2fef0eec17c74e4fcf041ac4ce99c15",
+      "archive": ".archive/parent-P0-jump-and-water-compliance-verification-20261205-r1/objects/94141e93e2844b89f7cd76ae84a60165a2fef0eec17c74e4fcf041ac4ce99c15"
+    },
+    {
+      "path": ".agent-runtime/reference-model/compliant-gas-water-n24-two-step-zero-r1/compliant-gas-water-n24-two-step-zero-r1.log",
+      "sha256": "5a87590b12af6d5997b76a2711034bfdf7ebd1c4ae89ee34b0873ff1b579c4be",
+      "archive": ".archive/parent-P0-jump-and-water-compliance-verification-20261205-r1/objects/5a87590b12af6d5997b76a2711034bfdf7ebd1c4ae89ee34b0873ff1b579c4be"
+    },
+    {
+      "path": ".agent-runtime/reference-model/compliant-gas-water-n24-two-step-zero-r1/flow.i",
+      "sha256": "8c464fbd6694c726c532a64411fb8db7d194c7e20d17819fcab5576a1cdc03e2",
+      "archive": ".archive/parent-P0-jump-and-water-compliance-verification-20261205-r1/objects/8c464fbd6694c726c532a64411fb8db7d194c7e20d17819fcab5576a1cdc03e2"
+    },
+    {
+      "path": ".agent-runtime/reference-model/compliant-gas-water-n24-two-step-zero-r1/physical-case-manifest.json",
+      "sha256": "94141e93e2844b89f7cd76ae84a60165a2fef0eec17c74e4fcf041ac4ce99c15",
+      "archive": ".archive/parent-P0-jump-and-water-compliance-verification-20261205-r1/objects/94141e93e2844b89f7cd76ae84a60165a2fef0eec17c74e4fcf041ac4ce99c15"
+    },
+    {
+      "path": ".agent-runtime/reference-model/compliant-water-n24-two-step-physical-r1/compliant-water-n24-two-step-physical-r1.log",
+      "sha256": "f090bd49686881776e3b7c46480b9e22364b61a64c94da3dcb7e7af979cc604f",
+      "archive": ".archive/parent-P0-jump-and-water-compliance-verification-20261205-r1/objects/f090bd49686881776e3b7c46480b9e22364b61a64c94da3dcb7e7af979cc604f"
+    },
+    {
+      "path": ".agent-runtime/reference-model/compliant-water-n24-two-step-physical-r1/flow.i",
+      "sha256": "119e5d173dcea82168a4f7218ae46ed7f860f38a36da00fe0be99eb7248f0759",
+      "archive": ".archive/parent-P0-jump-and-water-compliance-verification-20261205-r1/objects/119e5d173dcea82168a4f7218ae46ed7f860f38a36da00fe0be99eb7248f0759"
+    },
+    {
+      "path": ".agent-runtime/reference-model/compliant-water-n24-two-step-physical-r1/physical-case-manifest.json",
+      "sha256": "21d7bbb1f5f33ccc9f59bae187310a19d75eb1a1af635590ea765cb117a1a215",
+      "archive": ".archive/parent-P0-jump-and-water-compliance-verification-20261205-r1/objects/21d7bbb1f5f33ccc9f59bae187310a19d75eb1a1af635590ea765cb117a1a215"
+    },
+    {
+      "path": ".agent-runtime/reference-model/compliant-water-n24-two-step-zero-r1/compliant-water-n24-two-step-zero-r1.log",
+      "sha256": "2072f69c8b70edcfcfbe75259f0447f2ae1a0d934b6d21ced77d306a146ae9d0",
+      "archive": ".archive/parent-P0-jump-and-water-compliance-verification-20261205-r1/objects/2072f69c8b70edcfcfbe75259f0447f2ae1a0d934b6d21ced77d306a146ae9d0"
+    },
+    {
+      "path": ".agent-runtime/reference-model/compliant-water-n24-two-step-zero-r1/flow.i",
+      "sha256": "f4f78da5c350d2714d00f149f47305c3ac44377b1b2b5eb3a504c5f416706acf",
+      "archive": ".archive/parent-P0-jump-and-water-compliance-verification-20261205-r1/objects/f4f78da5c350d2714d00f149f47305c3ac44377b1b2b5eb3a504c5f416706acf"
+    },
+    {
+      "path": ".agent-runtime/reference-model/compliant-water-n24-two-step-zero-r1/physical-case-manifest.json",
+      "sha256": "21d7bbb1f5f33ccc9f59bae187310a19d75eb1a1af635590ea765cb117a1a215",
+      "archive": ".archive/parent-P0-jump-and-water-compliance-verification-20261205-r1/objects/21d7bbb1f5f33ccc9f59bae187310a19d75eb1a1af635590ea765cb117a1a215"
+    },
+    {
+      "path": ".agent-runtime/reference-model/enrichment-jump-gas-water-n24-two-step-physical-r1/enrichment-jump-gas-water-n24-two-step-physical-r1.log",
+      "sha256": "99b32f6988e0b7b6f6172e6afbb37532e3d300f4cb51f385b5701d898757bc36",
+      "archive": ".archive/parent-P0-jump-and-water-compliance-verification-20261205-r1/objects/99b32f6988e0b7b6f6172e6afbb37532e3d300f4cb51f385b5701d898757bc36"
+    },
+    {
+      "path": ".agent-runtime/reference-model/enrichment-jump-gas-water-n24-two-step-physical-r1/flow.i",
+      "sha256": "f31f918591ea6a1f507f6e701c42035c67386e48f6c8afd5619ecf8858b975a4",
+      "archive": ".archive/parent-P0-jump-and-water-compliance-verification-20261205-r1/objects/f31f918591ea6a1f507f6e701c42035c67386e48f6c8afd5619ecf8858b975a4"
+    },
+    {
+      "path": ".agent-runtime/reference-model/enrichment-jump-gas-water-n24-two-step-physical-r1/physical-case-manifest.json",
+      "sha256": "94141e93e2844b89f7cd76ae84a60165a2fef0eec17c74e4fcf041ac4ce99c15",
+      "archive": ".archive/parent-P0-jump-and-water-compliance-verification-20261205-r1/objects/94141e93e2844b89f7cd76ae84a60165a2fef0eec17c74e4fcf041ac4ce99c15"
+    },
+    {
+      "path": ".agent-runtime/reference-model/enrichment-jump-gas-water-n24-two-step-zero-r1/enrichment-jump-gas-water-n24-two-step-zero-r1.log",
+      "sha256": "8a3c5bafd8ca21ce46edd13d763f89dbb0496517b920ab114e300da988132209",
+      "archive": ".archive/parent-P0-jump-and-water-compliance-verification-20261205-r1/objects/8a3c5bafd8ca21ce46edd13d763f89dbb0496517b920ab114e300da988132209"
+    },
+    {
+      "path": ".agent-runtime/reference-model/enrichment-jump-gas-water-n24-two-step-zero-r1/flow.i",
+      "sha256": "e5809b25cffc3f4926b7ddf0c22643d6fe18167152b975d42b318d95a2c55927",
+      "archive": ".archive/parent-P0-jump-and-water-compliance-verification-20261205-r1/objects/e5809b25cffc3f4926b7ddf0c22643d6fe18167152b975d42b318d95a2c55927"
+    },
+    {
+      "path": ".agent-runtime/reference-model/enrichment-jump-gas-water-n24-two-step-zero-r1/physical-case-manifest.json",
+      "sha256": "94141e93e2844b89f7cd76ae84a60165a2fef0eec17c74e4fcf041ac4ce99c15",
+      "archive": ".archive/parent-P0-jump-and-water-compliance-verification-20261205-r1/objects/94141e93e2844b89f7cd76ae84a60165a2fef0eec17c74e4fcf041ac4ce99c15"
+    },
+    {
+      "path": ".agent-runtime/reference-model/enrichment-jump-water-n24-two-step-physical-r1/enrichment-jump-water-n24-two-step-physical-r1.log",
+      "sha256": "8d92ccd16677984e568da7eae75468aea8bc42b9cee7a1167dad8fe5b2bd3194",
+      "archive": ".archive/parent-P0-jump-and-water-compliance-verification-20261205-r1/objects/8d92ccd16677984e568da7eae75468aea8bc42b9cee7a1167dad8fe5b2bd3194"
+    },
+    {
+      "path": ".agent-runtime/reference-model/enrichment-jump-water-n24-two-step-physical-r1/flow.i",
+      "sha256": "29edeada692e2d94a7b25e567a46920cc3d03aa508849d0319456efa631957ad",
+      "archive": ".archive/parent-P0-jump-and-water-compliance-verification-20261205-r1/objects/29edeada692e2d94a7b25e567a46920cc3d03aa508849d0319456efa631957ad"
+    },
+    {
+      "path": ".agent-runtime/reference-model/enrichment-jump-water-n24-two-step-physical-r1/grain-compliance-manifest.json",
+      "sha256": "c93f13545bb10d1ad649e57b7a39f096f0d960f230b1d7953843b8b64411d2bb",
+      "archive": ".archive/parent-P0-jump-and-water-compliance-verification-20261205-r1/objects/c93f13545bb10d1ad649e57b7a39f096f0d960f230b1d7953843b8b64411d2bb"
+    },
+    {
+      "path": ".agent-runtime/reference-model/enrichment-jump-water-n24-two-step-physical-r1/physical-case-manifest.json",
+      "sha256": "21d7bbb1f5f33ccc9f59bae187310a19d75eb1a1af635590ea765cb117a1a215",
+      "archive": ".archive/parent-P0-jump-and-water-compliance-verification-20261205-r1/objects/21d7bbb1f5f33ccc9f59bae187310a19d75eb1a1af635590ea765cb117a1a215"
+    },
+    {
+      "path": ".agent-runtime/reference-model/enrichment-jump-water-n24-two-step-zero-r1/enrichment-jump-water-n24-two-step-zero-r1.log",
+      "sha256": "6c561298c359da475cdce559195bc35b38d4c86018387582643e634214428430",
+      "archive": ".archive/parent-P0-jump-and-water-compliance-verification-20261205-r1/objects/6c561298c359da475cdce559195bc35b38d4c86018387582643e634214428430"
+    },
+    {
+      "path": ".agent-runtime/reference-model/enrichment-jump-water-n24-two-step-zero-r1/flow.i",
+      "sha256": "1df743494e062fe7b4be753045621d49eeb66c8f2d1faae8c9fa4d48f0c1e2fe",
+      "archive": ".archive/parent-P0-jump-and-water-compliance-verification-20261205-r1/objects/1df743494e062fe7b4be753045621d49eeb66c8f2d1faae8c9fa4d48f0c1e2fe"
+    },
+    {
+      "path": ".agent-runtime/reference-model/enrichment-jump-water-n24-two-step-zero-r1/grain-compliance-manifest.json",
+      "sha256": "3701860c1ebf2615d7cf810b0b340886dc90419289b9b07adcf19a1b1a3d8cde",
+      "archive": ".archive/parent-P0-jump-and-water-compliance-verification-20261205-r1/objects/3701860c1ebf2615d7cf810b0b340886dc90419289b9b07adcf19a1b1a3d8cde"
+    },
+    {
+      "path": ".agent-runtime/reference-model/enrichment-jump-water-n24-two-step-zero-r1/physical-case-manifest.json",
+      "sha256": "21d7bbb1f5f33ccc9f59bae187310a19d75eb1a1af635590ea765cb117a1a215",
+      "archive": ".archive/parent-P0-jump-and-water-compliance-verification-20261205-r1/objects/21d7bbb1f5f33ccc9f59bae187310a19d75eb1a1af635590ea765cb117a1a215"
+    },
+    {
+      "path": ".archive/20261205-EG-enrichment-jump-JIT-environment-r1/verify_eg_enrichment_jump_precision.py",
+      "sha256": "0bae1d2e19335f2ae274a60ea2e0361d276c12ea5e1c94bed08c14a1f749a7c7",
+      "archive": ".archive/parent-P0-jump-and-water-compliance-verification-20261205-r1/objects/0bae1d2e19335f2ae274a60ea2e0361d276c12ea5e1c94bed08c14a1f749a7c7"
+    },
+    {
+      "path": ".archive/20261205-compliant-solver-coordinate-array-r1/compare_compliant_solver.py",
+      "sha256": "de1dd2d206005eb1a4b6bbd45464ce94cf77ed7684fc14172f66ec53c7ec0d6b",
+      "archive": ".archive/parent-P0-jump-and-water-compliance-verification-20261205-r1/objects/de1dd2d206005eb1a4b6bbd45464ce94cf77ed7684fc14172f66ec53c7ec0d6b"
+    },
+    {
+      "path": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/damaged-grain-compliance-cohort-r1/moose_app/four_phase_fracture-opt",
+      "sha256": "57e4f75b92a5bfb03969808d73a10c0b24f043e1af08ef3246019d127d5c375a",
+      "archive": ".archive/parent-P0-jump-and-water-compliance-verification-20261205-r1/objects/57e4f75b92a5bfb03969808d73a10c0b24f043e1af08ef3246019d127d5c375a"
+    },
+    {
+      "path": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/damaged-grain-compliance-cohort-r1/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0",
+      "sha256": "f79f04a964e664433c6c673316f7dcf7b783399ac11807743939f6bba34284a5",
+      "archive": ".archive/parent-P0-jump-and-water-compliance-verification-20261205-r1/objects/f79f04a964e664433c6c673316f7dcf7b783399ac11807743939f6bba34284a5"
+    },
+    {
+      "path": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/audit_compliant_essential_work.py",
+      "sha256": "6d8cd2e4952812f0e83385457a7b7d9813352027aa7977fe3505120ff2e93380",
+      "archive": ".archive/parent-P0-jump-and-water-compliance-verification-20261205-r1/objects/6d8cd2e4952812f0e83385457a7b7d9813352027aa7977fe3505120ff2e93380"
+    },
+    {
+      "path": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/audit_compliant_fracture.py",
+      "sha256": "0c8d1531abfd2fe05a43031a2e7b1a7f21872d3e2cd57f2b06bba9d4992116e1",
+      "archive": ".archive/parent-P0-jump-and-water-compliance-verification-20261205-r1/objects/0c8d1531abfd2fe05a43031a2e7b1a7f21872d3e2cd57f2b06bba9d4992116e1"
+    },
+    {
+      "path": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/damaged_grain_field_reference.py",
+      "sha256": "aa25527946fc578eea6ad57527803521a32dfd19c3229f3e9dc69aebd104e95f",
+      "archive": ".archive/parent-P0-jump-and-water-compliance-verification-20261205-r1/objects/aa25527946fc578eea6ad57527803521a32dfd19c3229f3e9dc69aebd104e95f"
+    },
+    {
+      "path": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/damaged_grain_reference.py",
+      "sha256": "801f602854ce7e51656d179aa31e6a507041de67dc73c48d70b2eef8123512f5",
+      "archive": ".archive/parent-P0-jump-and-water-compliance-verification-20261205-r1/objects/801f602854ce7e51656d179aa31e6a507041de67dc73c48d70b2eef8123512f5"
+    },
+    {
+      "path": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/diagnose_compliant_admissibility.py",
+      "sha256": "49f2e48dd657491600e18348bf7a050d43af42122cd8231dcf409f9591500f9b",
+      "archive": ".archive/parent-P0-jump-and-water-compliance-verification-20261205-r1/objects/49f2e48dd657491600e18348bf7a050d43af42122cd8231dcf409f9591500f9b"
+    },
+    {
+      "path": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/essential_boundary_work.py",
+      "sha256": "9cf763049b7128980e4661be1f69186a8822fa19c30ba6ca604d318db4abae75",
+      "archive": ".archive/parent-P0-jump-and-water-compliance-verification-20261205-r1/objects/9cf763049b7128980e4661be1f69186a8822fa19c30ba6ca604d318db4abae75"
+    },
+    {
+      "path": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/intrinsic_fraction_gradient.py",
+      "sha256": "bdf39ac44ee8f6b9f9625473ff2b31b08575bbe0fd237bed8d0c7e44d8ea9b94",
+      "archive": ".archive/parent-P0-jump-and-water-compliance-verification-20261205-r1/objects/bdf39ac44ee8f6b9f9625473ff2b31b08575bbe0fd237bed8d0c7e44d8ea9b94"
+    },
+    {
+      "path": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/model.py",
+      "sha256": "800a8ab8b723017ef1f7bc79df5a0ec383c7756217aa466d593c714122ff2bc5",
+      "archive": ".archive/parent-P0-jump-and-water-compliance-verification-20261205-r1/objects/800a8ab8b723017ef1f7bc79df5a0ec383c7756217aa466d593c714122ff2bc5"
+    },
+    {
+      "path": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/mpi_case_runner.py",
+      "sha256": "19fb17064d7a7439c5c1cec4bcd59c17c4d58b99b39d60573f80da21ad286d49",
+      "archive": ".archive/parent-P0-jump-and-water-compliance-verification-20261205-r1/objects/19fb17064d7a7439c5c1cec4bcd59c17c4d58b99b39d60573f80da21ad286d49"
+    },
+    {
+      "path": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/prepared_compliant_fracture.py",
+      "sha256": "5c549bb4860ca0ccd8bfebbe0680010ef8154be8a5802b0e3285d7bf448e2155",
+      "archive": ".archive/parent-P0-jump-and-water-compliance-verification-20261205-r1/objects/5c549bb4860ca0ccd8bfebbe0680010ef8154be8a5802b0e3285d7bf448e2155"
+    },
+    {
+      "path": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/prepared_enrichment_jump_fracture.py",
+      "sha256": "9fffd5c7ad439380e2285fb8ec91395d416584c4a2e79a6346f814ba24e62b3c",
+      "archive": ".archive/parent-P0-jump-and-water-compliance-verification-20261205-r1/objects/9fffd5c7ad439380e2285fb8ec91395d416584c4a2e79a6346f814ba24e62b3c"
+    },
+    {
+      "path": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/transverse_mesh.py",
+      "sha256": "d440872463d02f556df91c0045d0a16d53552f768c5dbd7f19a0a9271114bc85",
+      "archive": ".archive/parent-P0-jump-and-water-compliance-verification-20261205-r1/objects/d440872463d02f556df91c0045d0a16d53552f768c5dbd7f19a0a9271114bc85"
+    },
+    {
+      "path": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/verify_eg_enrichment_jump_precision.py",
+      "sha256": "41cebd2848fb124d5dc22f303cd97201b80d0b4c7f043a37b3c401bd4e16f55e",
+      "archive": ".archive/parent-P0-jump-and-water-compliance-verification-20261205-r1/objects/41cebd2848fb124d5dc22f303cd97201b80d0b4c7f043a37b3c401bd4e16f55e"
+    },
+    {
+      "path": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/verify_intrinsic_essential_work.py",
+      "sha256": "4a80778d2183aa75ae306f308727a73d5960c9cca44a05c5c1ae5f07cd1e2938",
+      "archive": ".archive/parent-P0-jump-and-water-compliance-verification-20261205-r1/objects/4a80778d2183aa75ae306f308727a73d5960c9cca44a05c5c1ae5f07cd1e2938"
+    },
+    {
+      "path": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/verify_intrinsic_fluid_energy_ledger.py",
+      "sha256": "a0185ff6b74415fe2c231c79a7c5c822aca481f3688ee90dd08c95024823f1dc",
+      "archive": ".archive/parent-P0-jump-and-water-compliance-verification-20261205-r1/objects/a0185ff6b74415fe2c231c79a7c5c822aca481f3688ee90dd08c95024823f1dc"
+    },
+    {
+      "path": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/verify_intrinsic_fracture_mechanical_work.py",
+      "sha256": "3d6e4d9542efa13f9e603ce3cfdb7a6d97b3de16b2cca6980743f26b3b2daf68",
+      "archive": ".archive/parent-P0-jump-and-water-compliance-verification-20261205-r1/objects/3d6e4d9542efa13f9e603ce3cfdb7a6d97b3de16b2cca6980743f26b3b2daf68"
+    },
+    {
+      "path": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/verify_prepared_intrinsic_transfer.py",
+      "sha256": "d127f1edfedc8113d1b8d2d6bb34408767cbb681408643ee5ef290439c296064",
+      "archive": ".archive/parent-P0-jump-and-water-compliance-verification-20261205-r1/objects/d127f1edfedc8113d1b8d2d6bb34408767cbb681408643ee5ef290439c296064"
+    },
+    {
+      "path": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/verify_weighted_fracture_transport.py",
+      "sha256": "f7e26e0f71e5e29ca6a61cd352bbd33a8ef732efeb07dd758962da9e30916ba4",
+      "archive": ".archive/parent-P0-jump-and-water-compliance-verification-20261205-r1/objects/f7e26e0f71e5e29ca6a61cd352bbd33a8ef732efeb07dd758962da9e30916ba4"
+    },
+    {
+      "path": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/batched_pressure_potential.py",
+      "sha256": "2baa47fcebd1e163fb37d81a18c929f89560c941bcdca8813921f5b8729d6cde",
+      "archive": ".archive/parent-P0-jump-and-water-compliance-verification-20261205-r1/objects/2baa47fcebd1e163fb37d81a18c929f89560c941bcdca8813921f5b8729d6cde"
+    },
+    {
+      "path": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/circular_mesh.py",
+      "sha256": "b93ee25666c89977c9bf878dc921084b26c6c168be343f2b7f016c90ccda209f",
+      "archive": ".archive/parent-P0-jump-and-water-compliance-verification-20261205-r1/objects/b93ee25666c89977c9bf878dc921084b26c6c168be343f2b7f016c90ccda209f"
+    },
+    {
+      "path": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/pressure_potential_direction.py",
+      "sha256": "11e719fbb6a1a5b3d0ee83713572d4ccc026ec8cfac6770d7008ffd6327e355f",
+      "archive": ".archive/parent-P0-jump-and-water-compliance-verification-20261205-r1/objects/11e719fbb6a1a5b3d0ee83713572d4ccc026ec8cfac6770d7008ffd6327e355f"
+    },
+    {
+      "path": "agent_workflows/compliant-crack-comparisons.md",
+      "sha256": "490912c09e284f4b9df05f8bc6feb5148bafa7cd743ef47dbe6beff8f22bc2e0",
+      "archive": ".archive/parent-P0-jump-and-water-compliance-verification-20261205-r1/objects/490912c09e284f4b9df05f8bc6feb5148bafa7cd743ef47dbe6beff8f22bc2e0"
+    },
+    {
+      "path": "build/eg-enrichment-pressure-jumps-page37.png",
+      "sha256": "6edbd53d2ed12c0d66883007cba320989a217e2f115b5ff5fab73b930b20621d",
+      "archive": ".archive/parent-P0-jump-and-water-compliance-verification-20261205-r1/objects/6edbd53d2ed12c0d66883007cba320989a217e2f115b5ff5fab73b930b20621d"
+    },
+    {
+      "path": "build/grain-compliance-checks-15.png",
+      "sha256": "edd9b2dafb3c65d3faa18bdb059251dece7b3df02ca11584efb1bb6c685f47b4",
+      "archive": ".archive/parent-P0-jump-and-water-compliance-verification-20261205-r1/objects/edd9b2dafb3c65d3faa18bdb059251dece7b3df02ca11584efb1bb6c685f47b4"
+    },
+    {
+      "path": "build/grain-compliance-checks-16.png",
+      "sha256": "7fa2e5cbb2f5a05ac325c75778064ce486afe90c5fe483ab9d895440f885a362",
+      "archive": ".archive/parent-P0-jump-and-water-compliance-verification-20261205-r1/objects/7fa2e5cbb2f5a05ac325c75778064ce486afe90c5fe483ab9d895440f885a362"
+    },
+    {
+      "path": "build/main.aux",
+      "sha256": "b196aa6ab1500c142727a05f0dc2e0d237ae48bd58928a155eaba9bbae6a7b35",
+      "archive": ".archive/parent-P0-jump-and-water-compliance-verification-20261205-r1/objects/b196aa6ab1500c142727a05f0dc2e0d237ae48bd58928a155eaba9bbae6a7b35"
+    },
+    {
+      "path": "build/main.log",
+      "sha256": "f9c5f088c0989f53e2f1ac268e51bfbc715988feb2ce173f861ee577acf40043",
+      "archive": ".archive/parent-P0-jump-and-water-compliance-verification-20261205-r1/objects/f9c5f088c0989f53e2f1ac268e51bfbc715988feb2ce173f861ee577acf40043"
+    },
+    {
+      "path": "build/main.pdf",
+      "sha256": "75aeb34fee031a18c03937f4d1858a64e969acd7c9a5fe517409fe157c830c01",
+      "archive": ".archive/parent-P0-jump-and-water-compliance-verification-20261205-r1/objects/75aeb34fee031a18c03937f4d1858a64e969acd7c9a5fe517409fe157c830c01"
+    },
+    {
+      "path": "build/reference-model/compliant-gas-water-n24-two-step-physical-r1-prepare.e",
+      "sha256": "ee971ba8921f74885d7ed847850bfd123bdce2afbcf5d3b731851e7c3ac29f2b",
+      "archive": ".archive/parent-P0-jump-and-water-compliance-verification-20261205-r1/objects/ee971ba8921f74885d7ed847850bfd123bdce2afbcf5d3b731851e7c3ac29f2b"
+    },
+    {
+      "path": "build/reference-model/compliant-gas-water-n24-two-step-physical-r1.csv",
+      "sha256": "9fd8ae44d57209c0a9ec61b2c8b221145a90dfc7bef3b276a299b76c8a5ed68e",
+      "archive": ".archive/parent-P0-jump-and-water-compliance-verification-20261205-r1/objects/9fd8ae44d57209c0a9ec61b2c8b221145a90dfc7bef3b276a299b76c8a5ed68e"
+    },
+    {
+      "path": "build/reference-model/compliant-gas-water-n24-two-step-physical-r1.e",
+      "sha256": "269ed5365524173a7dac6679956bc06f8ebc4701a373c7230cd48dc6f962e8f2",
+      "archive": ".archive/parent-P0-jump-and-water-compliance-verification-20261205-r1/objects/269ed5365524173a7dac6679956bc06f8ebc4701a373c7230cd48dc6f962e8f2"
+    },
+    {
+      "path": "build/reference-model/compliant-gas-water-n24-two-step-zero-r1-prepare.e",
+      "sha256": "723763c33bf4bd83a01e13c478f795158e54d5831f75d3891d12885caabbfbe4",
+      "archive": ".archive/parent-P0-jump-and-water-compliance-verification-20261205-r1/objects/723763c33bf4bd83a01e13c478f795158e54d5831f75d3891d12885caabbfbe4"
+    },
+    {
+      "path": "build/reference-model/compliant-gas-water-n24-two-step-zero-r1.csv",
+      "sha256": "e9a1214e99f52358014632dda4d39234ae84f201dfc9e1587839ae14e78b1e80",
+      "archive": ".archive/parent-P0-jump-and-water-compliance-verification-20261205-r1/objects/e9a1214e99f52358014632dda4d39234ae84f201dfc9e1587839ae14e78b1e80"
+    },
+    {
+      "path": "build/reference-model/compliant-gas-water-n24-two-step-zero-r1.e",
+      "sha256": "de5c5127e65a715afe409c8e4ab789b2565c8fae1a02668e25bfeffd4c5639bd",
+      "archive": ".archive/parent-P0-jump-and-water-compliance-verification-20261205-r1/objects/de5c5127e65a715afe409c8e4ab789b2565c8fae1a02668e25bfeffd4c5639bd"
+    },
+    {
+      "path": "build/reference-model/compliant-water-n24-two-step-physical-r1-prepare.e",
+      "sha256": "ba1c29dfa9ee3582a3e903b29e3e7aae69dfbd56c7823bc9c8763c842e5cf537",
+      "archive": ".archive/parent-P0-jump-and-water-compliance-verification-20261205-r1/objects/ba1c29dfa9ee3582a3e903b29e3e7aae69dfbd56c7823bc9c8763c842e5cf537"
+    },
+    {
+      "path": "build/reference-model/compliant-water-n24-two-step-physical-r1.csv",
+      "sha256": "2635821e7ca0ae1d77e5d110d65c0c9e63ef5c13dbbfad63606820e92d59f324",
+      "archive": ".archive/parent-P0-jump-and-water-compliance-verification-20261205-r1/objects/2635821e7ca0ae1d77e5d110d65c0c9e63ef5c13dbbfad63606820e92d59f324"
+    },
+    {
+      "path": "build/reference-model/compliant-water-n24-two-step-physical-r1.e",
+      "sha256": "0193264e075b21a138955bb7da262cbaefc57b1c7af4ab61d00d6fbf151d3070",
+      "archive": ".archive/parent-P0-jump-and-water-compliance-verification-20261205-r1/objects/0193264e075b21a138955bb7da262cbaefc57b1c7af4ab61d00d6fbf151d3070"
+    },
+    {
+      "path": "build/reference-model/compliant-water-n24-two-step-zero-r1-prepare.e",
+      "sha256": "f3db8da6954d004172a7afeff009b2aab4207fc5268fca0ffd1e00b347baff2c",
+      "archive": ".archive/parent-P0-jump-and-water-compliance-verification-20261205-r1/objects/f3db8da6954d004172a7afeff009b2aab4207fc5268fca0ffd1e00b347baff2c"
+    },
+    {
+      "path": "build/reference-model/compliant-water-n24-two-step-zero-r1.csv",
+      "sha256": "dc525756e7503d81fd55d643865372f6b6296aa2ff63caa44792f0d26d60da10",
+      "archive": ".archive/parent-P0-jump-and-water-compliance-verification-20261205-r1/objects/dc525756e7503d81fd55d643865372f6b6296aa2ff63caa44792f0d26d60da10"
+    },
+    {
+      "path": "build/reference-model/compliant-water-n24-two-step-zero-r1.e",
+      "sha256": "3298068c430546dc69abddaf785a472c6d61a12891b4948f08f26d757ff80a38",
+      "archive": ".archive/parent-P0-jump-and-water-compliance-verification-20261205-r1/objects/3298068c430546dc69abddaf785a472c6d61a12891b4948f08f26d757ff80a38"
+    },
+    {
+      "path": "build/reference-model/enrichment-jump-gas-water-n24-two-step-physical-r1.csv",
+      "sha256": "5abfd095c5fb5d5deeed2b7e68c2b16b59fc9bf1380649f79186f08fd4bef89b",
+      "archive": ".archive/parent-P0-jump-and-water-compliance-verification-20261205-r1/objects/5abfd095c5fb5d5deeed2b7e68c2b16b59fc9bf1380649f79186f08fd4bef89b"
+    },
+    {
+      "path": "build/reference-model/enrichment-jump-gas-water-n24-two-step-physical-r1.e",
+      "sha256": "f9bc438560aeda6f449740327a8ea3c2bfd9ed5f88581307476722307b26f32d",
+      "archive": ".archive/parent-P0-jump-and-water-compliance-verification-20261205-r1/objects/f9bc438560aeda6f449740327a8ea3c2bfd9ed5f88581307476722307b26f32d"
+    },
+    {
+      "path": "build/reference-model/enrichment-jump-gas-water-n24-two-step-zero-r1.csv",
+      "sha256": "aacb40f209040a0b938ea007dc64bd7b1b70a26f694f3f04a28ff107067a2a64",
+      "archive": ".archive/parent-P0-jump-and-water-compliance-verification-20261205-r1/objects/aacb40f209040a0b938ea007dc64bd7b1b70a26f694f3f04a28ff107067a2a64"
+    },
+    {
+      "path": "build/reference-model/enrichment-jump-gas-water-n24-two-step-zero-r1.e",
+      "sha256": "7f3516ff50bebcae5bf6ff2263a49b19620fd7e4599f5ebc0088cc4dd1e0ba0a",
+      "archive": ".archive/parent-P0-jump-and-water-compliance-verification-20261205-r1/objects/7f3516ff50bebcae5bf6ff2263a49b19620fd7e4599f5ebc0088cc4dd1e0ba0a"
+    },
+    {
+      "path": "build/reference-model/enrichment-jump-water-n24-two-step-physical-r1.csv",
+      "sha256": "de6d5e232facd02c524d436b276e6eff5e51fcaae3dbbc8c94af0fe3c00b54bd",
+      "archive": ".archive/parent-P0-jump-and-water-compliance-verification-20261205-r1/objects/de6d5e232facd02c524d436b276e6eff5e51fcaae3dbbc8c94af0fe3c00b54bd"
+    },
+    {
+      "path": "build/reference-model/enrichment-jump-water-n24-two-step-physical-r1.e",
+      "sha256": "c2550667f5b3128d281039b8e21a7bad52c4b50eb01298999eb901f7ec8239b2",
+      "archive": ".archive/parent-P0-jump-and-water-compliance-verification-20261205-r1/objects/c2550667f5b3128d281039b8e21a7bad52c4b50eb01298999eb901f7ec8239b2"
+    },
+    {
+      "path": "build/reference-model/enrichment-jump-water-n24-two-step-zero-r1.csv",
+      "sha256": "c7f5529487ab1f5f296b794511d3a371546a6ed7a626de0ad008fe8462412408",
+      "archive": ".archive/parent-P0-jump-and-water-compliance-verification-20261205-r1/objects/c7f5529487ab1f5f296b794511d3a371546a6ed7a626de0ad008fe8462412408"
+    },
+    {
+      "path": "build/reference-model/enrichment-jump-water-n24-two-step-zero-r1.e",
+      "sha256": "cc1a75772c944a404d39500f9d6e00346314c6c3ca16940259e52e9725e45100",
+      "archive": ".archive/parent-P0-jump-and-water-compliance-verification-20261205-r1/objects/cc1a75772c944a404d39500f9d6e00346314c6c3ca16940259e52e9725e45100"
+    },
+    {
+      "path": "moose_app/EQUATION_MAP.md",
+      "sha256": "7a3bb9898bee5f9d85523197cf852583009c2f8668045cc188bc4c70c79b745f",
+      "archive": ".archive/parent-P0-jump-and-water-compliance-verification-20261205-r1/objects/7a3bb9898bee5f9d85523197cf852583009c2f8668045cc188bc4c70c79b745f"
+    },
+    {
+      "path": "references/sources/four-phase-eg-entropy-viscosity-20261203/output/continuous-tau-2026-11-04/implementation-source/src/dgkernel/EGSharedLiquidFluxDG.C",
+      "sha256": "66e6c302a14795205176ffb6989bed9fca281cb89a1038233789d19a962a2648",
+      "archive": ".archive/parent-P0-jump-and-water-compliance-verification-20261205-r1/objects/66e6c302a14795205176ffb6989bed9fca281cb89a1038233789d19a962a2648"
+    },
+    {
+      "path": "sections/coupled_theory.tex",
+      "sha256": "6b459e30d0aa23b8761c6bdf97599e170c4b103664e93089385843b5397ae785",
+      "archive": ".archive/parent-P0-jump-and-water-compliance-verification-20261205-r1/objects/6b459e30d0aa23b8761c6bdf97599e170c4b103664e93089385843b5397ae785"
+    },
+    {
+      "path": "sections/eg_discretization.tex",
+      "sha256": "70cdd18e75991f9bf0f92e8f7e477e07867ed6db4b3f3d271c85718e5eed2787",
+      "archive": ".archive/parent-P0-jump-and-water-compliance-verification-20261205-r1/objects/70cdd18e75991f9bf0f92e8f7e477e07867ed6db4b3f3d271c85718e5eed2787"
+    },
+    {
+      "path": "sections/two_phase_grain_compliance_checks.tex",
+      "sha256": "e012e06d4b373bc11e8c5dcb01009976519b892c5047429ca3789aa9e2b4c2bb",
+      "archive": ".archive/parent-P0-jump-and-water-compliance-verification-20261205-r1/objects/e012e06d4b373bc11e8c5dcb01009976519b892c5047429ca3789aa9e2b4c2bb"
+    },
+    {
+      "path": "sections/verification.tex",
+      "sha256": "047003edf3abdffefbc90935f5ff63c073dcca47000473f8d409cfb3cbc5c1b2",
+      "archive": ".archive/parent-P0-jump-and-water-compliance-verification-20261205-r1/objects/047003edf3abdffefbc90935f5ff63c073dcca47000473f8d409cfb3cbc5c1b2"
+    },
+    {
+      "path": "validation/evidence/reference-model/EG-enrichment-pressure-jump-compiled-r1-JIT-failure.json",
+      "sha256": "c914baa2c006fca090731d8ad77923c4b5f9dd13dc0360fb4c90fd7ecbcec49b",
+      "archive": ".archive/parent-P0-jump-and-water-compliance-verification-20261205-r1/objects/c914baa2c006fca090731d8ad77923c4b5f9dd13dc0360fb4c90fd7ecbcec49b"
+    },
+    {
+      "path": "validation/evidence/reference-model/EG-enrichment-pressure-jump-compiled-r2.json",
+      "sha256": "6e481eebd20ae2bc891546f972b9095973951a33deee7c22f82bf9fb34d47772",
+      "archive": ".archive/parent-P0-jump-and-water-compliance-verification-20261205-r1/objects/6e481eebd20ae2bc891546f972b9095973951a33deee7c22f82bf9fb34d47772"
+    },
+    {
+      "path": "validation/evidence/reference-model/EG-pressure-jump-roundoff-negative-control-r1.json",
+      "sha256": "d16699b3079665034af5ee053aeabe7f999c5bf975f7b580dcd41190fdf86c1a",
+      "archive": ".archive/parent-P0-jump-and-water-compliance-verification-20261205-r1/objects/d16699b3079665034af5ee053aeabe7f999c5bf975f7b580dcd41190fdf86c1a"
+    },
+    {
+      "path": "validation/evidence/reference-model/compliant-gas-water-n24-two-step-physical-r1-prepare.json",
+      "sha256": "6e0a579fa27ab7d64ccdf5946d49d3d685ab373f593bcbb9422d0b5d48dc174d",
+      "archive": ".archive/parent-P0-jump-and-water-compliance-verification-20261205-r1/objects/6e0a579fa27ab7d64ccdf5946d49d3d685ab373f593bcbb9422d0b5d48dc174d"
+    },
+    {
+      "path": "validation/evidence/reference-model/compliant-gas-water-n24-two-step-physical-r1.json",
+      "sha256": "a5413d6b57e869101aef9cb08e5dccb0f68df4552e39d715ec685861e714e547",
+      "archive": ".archive/parent-P0-jump-and-water-compliance-verification-20261205-r1/objects/a5413d6b57e869101aef9cb08e5dccb0f68df4552e39d715ec685861e714e547"
+    },
+    {
+      "path": "validation/evidence/reference-model/compliant-gas-water-n24-two-step-zero-r1-prepare.json",
+      "sha256": "02c45db4024335a16a76413f3e1dac787c6c04fa56f25fc55403731b65f2d939",
+      "archive": ".archive/parent-P0-jump-and-water-compliance-verification-20261205-r1/objects/02c45db4024335a16a76413f3e1dac787c6c04fa56f25fc55403731b65f2d939"
+    },
+    {
+      "path": "validation/evidence/reference-model/compliant-gas-water-n24-two-step-zero-r1.json",
+      "sha256": "d94d5e3b88baa7539f09a106d723aa640b13f72f96ef9107cbea429d3201c966",
+      "archive": ".archive/parent-P0-jump-and-water-compliance-verification-20261205-r1/objects/d94d5e3b88baa7539f09a106d723aa640b13f72f96ef9107cbea429d3201c966"
+    },
+    {
+      "path": "validation/evidence/reference-model/compliant-water-n24-two-step-physical-r1-prepare.json",
+      "sha256": "64b239ec1c9afdfc94e9e52f865d4919b58aed334988c892716433d320696afc",
+      "archive": ".archive/parent-P0-jump-and-water-compliance-verification-20261205-r1/objects/64b239ec1c9afdfc94e9e52f865d4919b58aed334988c892716433d320696afc"
+    },
+    {
+      "path": "validation/evidence/reference-model/compliant-water-n24-two-step-physical-r1.json",
+      "sha256": "39dd923d4c878cb245ab24f751e627eb48a9ad90f8704ea5cd6d901ace1e2d41",
+      "archive": ".archive/parent-P0-jump-and-water-compliance-verification-20261205-r1/objects/39dd923d4c878cb245ab24f751e627eb48a9ad90f8704ea5cd6d901ace1e2d41"
+    },
+    {
+      "path": "validation/evidence/reference-model/compliant-water-n24-two-step-zero-r1-prepare.json",
+      "sha256": "d89b4d2cf5b9752802d2a140605d430b584dfc1c9399e42703c8f78d5da87b02",
+      "archive": ".archive/parent-P0-jump-and-water-compliance-verification-20261205-r1/objects/d89b4d2cf5b9752802d2a140605d430b584dfc1c9399e42703c8f78d5da87b02"
+    },
+    {
+      "path": "validation/evidence/reference-model/compliant-water-n24-two-step-zero-r1.json",
+      "sha256": "fdbd7be55548fbc7c5dfd9e4d0befee3371639bdf0c3f5f342abeff696849d28",
+      "archive": ".archive/parent-P0-jump-and-water-compliance-verification-20261205-r1/objects/fdbd7be55548fbc7c5dfd9e4d0befee3371639bdf0c3f5f342abeff696849d28"
+    },
+    {
+      "path": "validation/evidence/reference-model/enrichment-jump-gas-water-n24-two-step-physical-r1-admissibility-r1.json",
+      "sha256": "ba1de79fd8e28d72f4b6abe49a3752e5d08ca2c62d33bfef7250aeeb1477b1e9",
+      "archive": ".archive/parent-P0-jump-and-water-compliance-verification-20261205-r1/objects/ba1de79fd8e28d72f4b6abe49a3752e5d08ca2c62d33bfef7250aeeb1477b1e9"
+    },
+    {
+      "path": "validation/evidence/reference-model/enrichment-jump-gas-water-n24-two-step-physical-r1-mass-r1.json",
+      "sha256": "9aaa9c7e6660842414ddb4552cd0cb202caacddab6a9d8902342e894ae09e05c",
+      "archive": ".archive/parent-P0-jump-and-water-compliance-verification-20261205-r1/objects/9aaa9c7e6660842414ddb4552cd0cb202caacddab6a9d8902342e894ae09e05c"
+    },
+    {
+      "path": "validation/evidence/reference-model/enrichment-jump-gas-water-n24-two-step-physical-r1-mechanical-r1.json",
+      "sha256": "9a2a6e1e90a203ab436344f88cc87100e359b3d56bd11c20802414e30d985768",
+      "archive": ".archive/parent-P0-jump-and-water-compliance-verification-20261205-r1/objects/9a2a6e1e90a203ab436344f88cc87100e359b3d56bd11c20802414e30d985768"
+    },
+    {
+      "path": "validation/evidence/reference-model/enrichment-jump-gas-water-n24-two-step-physical-r1-transfer-r1.json",
+      "sha256": "a5b0c3a592c20c0aa6b3c6182c03b89d121a61e5ab30d3cfe706832bcd69d410",
+      "archive": ".archive/parent-P0-jump-and-water-compliance-verification-20261205-r1/objects/a5b0c3a592c20c0aa6b3c6182c03b89d121a61e5ab30d3cfe706832bcd69d410"
+    },
+    {
+      "path": "validation/evidence/reference-model/enrichment-jump-gas-water-n24-two-step-physical-r1.json",
+      "sha256": "6416f6050239b2bbdea03e701341906818839e3a34b10f5933503934321d34d6",
+      "archive": ".archive/parent-P0-jump-and-water-compliance-verification-20261205-r1/objects/6416f6050239b2bbdea03e701341906818839e3a34b10f5933503934321d34d6"
+    },
+    {
+      "path": "validation/evidence/reference-model/enrichment-jump-gas-water-n24-two-step-zero-r1-admissibility-r1.json",
+      "sha256": "7c54d920c2aa7196cc072edf2decb43e7150854be3a24279bef578332c6bf9cc",
+      "archive": ".archive/parent-P0-jump-and-water-compliance-verification-20261205-r1/objects/7c54d920c2aa7196cc072edf2decb43e7150854be3a24279bef578332c6bf9cc"
+    },
+    {
+      "path": "validation/evidence/reference-model/enrichment-jump-gas-water-n24-two-step-zero-r1-mass-r1.json",
+      "sha256": "e4e43901aa702671d8c2219754037ca7678bcc9872ffede72292b9842bd265c2",
+      "archive": ".archive/parent-P0-jump-and-water-compliance-verification-20261205-r1/objects/e4e43901aa702671d8c2219754037ca7678bcc9872ffede72292b9842bd265c2"
+    },
+    {
+      "path": "validation/evidence/reference-model/enrichment-jump-gas-water-n24-two-step-zero-r1-mechanical-r1.json",
+      "sha256": "57bbbf426ea8fe7b7790b03a431d6734fd9c8af97e52b5a6a5ab90fd47f95c0a",
+      "archive": ".archive/parent-P0-jump-and-water-compliance-verification-20261205-r1/objects/57bbbf426ea8fe7b7790b03a431d6734fd9c8af97e52b5a6a5ab90fd47f95c0a"
+    },
+    {
+      "path": "validation/evidence/reference-model/enrichment-jump-gas-water-n24-two-step-zero-r1-transfer-r1.json",
+      "sha256": "c2171de7442a94cf3eff10982ea5bc7c23d31ed63f41dd873cd2e1d3b786f51f",
+      "archive": ".archive/parent-P0-jump-and-water-compliance-verification-20261205-r1/objects/c2171de7442a94cf3eff10982ea5bc7c23d31ed63f41dd873cd2e1d3b786f51f"
+    },
+    {
+      "path": "validation/evidence/reference-model/enrichment-jump-gas-water-n24-two-step-zero-r1.json",
+      "sha256": "b77f59d767df9932019d0ffe917bd6631a465a34eb4d32d0757af1844bbc7828",
+      "archive": ".archive/parent-P0-jump-and-water-compliance-verification-20261205-r1/objects/b77f59d767df9932019d0ffe917bd6631a465a34eb4d32d0757af1844bbc7828"
+    },
+    {
+      "path": "validation/evidence/reference-model/enrichment-jump-water-n24-compliance-solver-comparison-r1.json",
+      "sha256": "d4fca1a602b3b706638c37229790ce6dffe01e387c6cee8f730597c7bfc4eacf",
+      "archive": ".archive/parent-P0-jump-and-water-compliance-verification-20261205-r1/objects/d4fca1a602b3b706638c37229790ce6dffe01e387c6cee8f730597c7bfc4eacf"
+    },
+    {
+      "path": "validation/evidence/reference-model/enrichment-jump-water-n24-physical-solver-observation-r1-reader-failure.json",
+      "sha256": "570641a0cbbe7acdbd63b347f0c89557da473ada423cacb1f508e4247e2e7580",
+      "archive": ".archive/parent-P0-jump-and-water-compliance-verification-20261205-r1/objects/570641a0cbbe7acdbd63b347f0c89557da473ada423cacb1f508e4247e2e7580"
+    },
+    {
+      "path": "validation/evidence/reference-model/enrichment-jump-water-n24-two-step-physical-r1-admissibility-r1.json",
+      "sha256": "643943972845b49478564bd1f3ffb96946959df17471a1f661759ff6af9aa392",
+      "archive": ".archive/parent-P0-jump-and-water-compliance-verification-20261205-r1/objects/643943972845b49478564bd1f3ffb96946959df17471a1f661759ff6af9aa392"
+    },
+    {
+      "path": "validation/evidence/reference-model/enrichment-jump-water-n24-two-step-physical-r1-essential-work-r1-bound-lift.json",
+      "sha256": "b71e074fb515b91f423cc11a50cbc6e1cee2409393fb4bcdd89f73f489f03002",
+      "archive": ".archive/parent-P0-jump-and-water-compliance-verification-20261205-r1/objects/b71e074fb515b91f423cc11a50cbc6e1cee2409393fb4bcdd89f73f489f03002"
+    },
+    {
+      "path": "validation/evidence/reference-model/enrichment-jump-water-n24-two-step-physical-r1-essential-work-r1.json",
+      "sha256": "d98cf6bf6849867729a43cd203a29b7b8e3a8268897879bca04b6222f3b0f19f",
+      "archive": ".archive/parent-P0-jump-and-water-compliance-verification-20261205-r1/objects/d98cf6bf6849867729a43cd203a29b7b8e3a8268897879bca04b6222f3b0f19f"
+    },
+    {
+      "path": "validation/evidence/reference-model/enrichment-jump-water-n24-two-step-physical-r1-fluid-work-r1.json",
+      "sha256": "4f5687710b37a283340755aee9de282d02729ced730a90157092aea9a8de6b06",
+      "archive": ".archive/parent-P0-jump-and-water-compliance-verification-20261205-r1/objects/4f5687710b37a283340755aee9de282d02729ced730a90157092aea9a8de6b06"
+    },
+    {
+      "path": "validation/evidence/reference-model/enrichment-jump-water-n24-two-step-physical-r1-mass-r1.json",
+      "sha256": "f919c72d8a08e5579faaa04b831767fea0d44821c835232a0fdf9e798d2ab705",
+      "archive": ".archive/parent-P0-jump-and-water-compliance-verification-20261205-r1/objects/f919c72d8a08e5579faaa04b831767fea0d44821c835232a0fdf9e798d2ab705"
+    },
+    {
+      "path": "validation/evidence/reference-model/enrichment-jump-water-n24-two-step-physical-r1-mechanical-r1.json",
+      "sha256": "1272073a9450ba637dd380c860fa68f813cb9a3f4fdbb496679746010a860de0",
+      "archive": ".archive/parent-P0-jump-and-water-compliance-verification-20261205-r1/objects/1272073a9450ba637dd380c860fa68f813cb9a3f4fdbb496679746010a860de0"
+    },
+    {
+      "path": "validation/evidence/reference-model/enrichment-jump-water-n24-two-step-physical-r1-solver-observation-r2.json",
+      "sha256": "b69d390c2c6bfdcb14b1df9127c1322bb2cbeabf0d603fc3954cdcac4e6fbbb3",
+      "archive": ".archive/parent-P0-jump-and-water-compliance-verification-20261205-r1/objects/b69d390c2c6bfdcb14b1df9127c1322bb2cbeabf0d603fc3954cdcac4e6fbbb3"
+    },
+    {
+      "path": "validation/evidence/reference-model/enrichment-jump-water-n24-two-step-physical-r1-transfer-r1.json",
+      "sha256": "ad2998ba81e53f6ceec6fe854c6fb869fcced8cc4d99501f2901336be27b6e64",
+      "archive": ".archive/parent-P0-jump-and-water-compliance-verification-20261205-r1/objects/ad2998ba81e53f6ceec6fe854c6fb869fcced8cc4d99501f2901336be27b6e64"
+    },
+    {
+      "path": "validation/evidence/reference-model/enrichment-jump-water-n24-two-step-physical-r1.json",
+      "sha256": "60d37986f1d5debf3906ccec93c7c748810d07a739d67b9107bc7ac3b508512b",
+      "archive": ".archive/parent-P0-jump-and-water-compliance-verification-20261205-r1/objects/60d37986f1d5debf3906ccec93c7c748810d07a739d67b9107bc7ac3b508512b"
+    },
+    {
+      "path": "validation/evidence/reference-model/enrichment-jump-water-n24-two-step-zero-r1-admissibility-r1.json",
+      "sha256": "c4fd76d7e59780b508567e1617fd2401919d6d3dad2e9e91dd4b690d058558a0",
+      "archive": ".archive/parent-P0-jump-and-water-compliance-verification-20261205-r1/objects/c4fd76d7e59780b508567e1617fd2401919d6d3dad2e9e91dd4b690d058558a0"
+    },
+    {
+      "path": "validation/evidence/reference-model/enrichment-jump-water-n24-two-step-zero-r1-essential-work-r1-bound-lift.json",
+      "sha256": "72831c9385f6aa633678c97a833f1b987e61ed288dd32ee370522e0c50643c44",
+      "archive": ".archive/parent-P0-jump-and-water-compliance-verification-20261205-r1/objects/72831c9385f6aa633678c97a833f1b987e61ed288dd32ee370522e0c50643c44"
+    },
+    {
+      "path": "validation/evidence/reference-model/enrichment-jump-water-n24-two-step-zero-r1-essential-work-r1.json",
+      "sha256": "0a85c2c7d38fc32f59985c059dfe773c71d982e33e1cf7bf1aebec6431c9a0a8",
+      "archive": ".archive/parent-P0-jump-and-water-compliance-verification-20261205-r1/objects/0a85c2c7d38fc32f59985c059dfe773c71d982e33e1cf7bf1aebec6431c9a0a8"
+    },
+    {
+      "path": "validation/evidence/reference-model/enrichment-jump-water-n24-two-step-zero-r1-fluid-work-r1.json",
+      "sha256": "8b4cb0d031ef8a00791c6a8c94818417f61201e3464e5989a9984275ebef72de",
+      "archive": ".archive/parent-P0-jump-and-water-compliance-verification-20261205-r1/objects/8b4cb0d031ef8a00791c6a8c94818417f61201e3464e5989a9984275ebef72de"
+    },
+    {
+      "path": "validation/evidence/reference-model/enrichment-jump-water-n24-two-step-zero-r1-mass-r1.json",
+      "sha256": "a330372b8b3b5de31e765a4dbd6f08c5d6dc1945904a1c9fb87cf26ac6b24547",
+      "archive": ".archive/parent-P0-jump-and-water-compliance-verification-20261205-r1/objects/a330372b8b3b5de31e765a4dbd6f08c5d6dc1945904a1c9fb87cf26ac6b24547"
+    },
+    {
+      "path": "validation/evidence/reference-model/enrichment-jump-water-n24-two-step-zero-r1-mechanical-r1.json",
+      "sha256": "b95b9db85c73c1da36f1cd0d6a0a6356cad7332c13da1cb160a5ee6774edc1fd",
+      "archive": ".archive/parent-P0-jump-and-water-compliance-verification-20261205-r1/objects/b95b9db85c73c1da36f1cd0d6a0a6356cad7332c13da1cb160a5ee6774edc1fd"
+    },
+    {
+      "path": "validation/evidence/reference-model/enrichment-jump-water-n24-two-step-zero-r1-transfer-r1.json",
+      "sha256": "28c3748f0605ca2cc8afae4323f5a93957da7032a47cbe2ebf709f511dc8c97c",
+      "archive": ".archive/parent-P0-jump-and-water-compliance-verification-20261205-r1/objects/28c3748f0605ca2cc8afae4323f5a93957da7032a47cbe2ebf709f511dc8c97c"
+    },
+    {
+      "path": "validation/evidence/reference-model/enrichment-jump-water-n24-two-step-zero-r1.json",
+      "sha256": "b9283cb0546d98727b20cdae70a6a008131f99f3f0d6cb90f9b041777ec73d2c",
+      "archive": ".archive/parent-P0-jump-and-water-compliance-verification-20261205-r1/objects/b9283cb0546d98727b20cdae70a6a008131f99f3f0d6cb90f9b041777ec73d2c"
+    },
+    {
+      "path": "validation/evidence/reference-model/essential-boundary-work-controls-r3.json",
+      "sha256": "1b0bb0470cd91d65de428868d473c4acd942bf0dd794431394e84c4fc95d6a65",
+      "archive": ".archive/parent-P0-jump-and-water-compliance-verification-20261205-r1/objects/1b0bb0470cd91d65de428868d473c4acd942bf0dd794431394e84c4fc95d6a65"
+    },
+    {
+      "path": "validation/evidence/reference-model/finite-grain-compliance-field-reference-r1.json",
+      "sha256": "457c9acaa25a0a101643aa9d7b0ba248b092d1b4261945ee0cb1d6f7d73701f6",
+      "archive": ".archive/parent-P0-jump-and-water-compliance-verification-20261205-r1/objects/457c9acaa25a0a101643aa9d7b0ba248b092d1b4261945ee0cb1d6f7d73701f6"
+    },
+    {
+      "path": "validation/evidence/reference-model/full-trace-controls-intentional-stop-r1.json",
+      "sha256": "d16244f2c9538eed3e35e4ebb9f7014dada7dda5ffc4653daea0ba1afdd12012",
+      "archive": ".archive/parent-P0-jump-and-water-compliance-verification-20261205-r1/objects/d16244f2c9538eed3e35e4ebb9f7014dada7dda5ffc4653daea0ba1afdd12012"
+    },
+    {
+      "path": "validation/evidence/reference-model/full-trace-controls-intentional-stop-terminal-r1.json",
+      "sha256": "f1eae5d617f3dfc53e7994beb2040b2544818fa469b597857f846bb922a99e81",
+      "archive": ".archive/parent-P0-jump-and-water-compliance-verification-20261205-r1/objects/f1eae5d617f3dfc53e7994beb2040b2544818fa469b597857f846bb922a99e81"
+    },
+    {
+      "path": "validation/evidence/reference-model/intrinsic-analytic-fraction-gradient-controls-r2.json",
+      "sha256": "aeae7fc402505bd1a55027c72e418871ff14000a9744fd205d556fff675f8817",
+      "archive": ".archive/parent-P0-jump-and-water-compliance-verification-20261205-r1/objects/aeae7fc402505bd1a55027c72e418871ff14000a9744fd205d556fff675f8817"
+    },
+    {
+      "path": "validation/reference_model/audit_compliant_essential_work.py",
+      "sha256": "6d8cd2e4952812f0e83385457a7b7d9813352027aa7977fe3505120ff2e93380",
+      "archive": ".archive/parent-P0-jump-and-water-compliance-verification-20261205-r1/objects/6d8cd2e4952812f0e83385457a7b7d9813352027aa7977fe3505120ff2e93380"
+    },
+    {
+      "path": "validation/reference_model/audit_compliant_fracture.py",
+      "sha256": "0c8d1531abfd2fe05a43031a2e7b1a7f21872d3e2cd57f2b06bba9d4992116e1",
+      "archive": ".archive/parent-P0-jump-and-water-compliance-verification-20261205-r1/objects/0c8d1531abfd2fe05a43031a2e7b1a7f21872d3e2cd57f2b06bba9d4992116e1"
+    },
+    {
+      "path": "validation/reference_model/compare_compliant_solver.py",
+      "sha256": "c9101b8553b1d97156bf8006b073174afd094efcf3dc5b34231717b3e9a4ddfe",
+      "archive": ".archive/parent-P0-jump-and-water-compliance-verification-20261205-r1/objects/c9101b8553b1d97156bf8006b073174afd094efcf3dc5b34231717b3e9a4ddfe"
+    },
+    {
+      "path": "validation/reference_model/damaged_grain_field_reference.py",
+      "sha256": "aa25527946fc578eea6ad57527803521a32dfd19c3229f3e9dc69aebd104e95f",
+      "archive": ".archive/parent-P0-jump-and-water-compliance-verification-20261205-r1/objects/aa25527946fc578eea6ad57527803521a32dfd19c3229f3e9dc69aebd104e95f"
+    },
+    {
+      "path": "validation/reference_model/damaged_grain_reference.py",
+      "sha256": "801f602854ce7e51656d179aa31e6a507041de67dc73c48d70b2eef8123512f5",
+      "archive": ".archive/parent-P0-jump-and-water-compliance-verification-20261205-r1/objects/801f602854ce7e51656d179aa31e6a507041de67dc73c48d70b2eef8123512f5"
+    },
+    {
+      "path": "validation/reference_model/prepared_enrichment_jump_fracture.py",
+      "sha256": "9fffd5c7ad439380e2285fb8ec91395d416584c4a2e79a6346f814ba24e62b3c",
+      "archive": ".archive/parent-P0-jump-and-water-compliance-verification-20261205-r1/objects/9fffd5c7ad439380e2285fb8ec91395d416584c4a2e79a6346f814ba24e62b3c"
+    },
+    {
+      "path": "validation/reference_model/verify_eg_enrichment_jump_precision.py",
+      "sha256": "41cebd2848fb124d5dc22f303cd97201b80d0b4c7f043a37b3c401bd4e16f55e",
+      "archive": ".archive/parent-P0-jump-and-water-compliance-verification-20261205-r1/objects/41cebd2848fb124d5dc22f303cd97201b80d0b4c7f043a37b3c401bd4e16f55e"
+    },
+    {
+      "path": "validation/theory_traceability.yml",
+      "sha256": "4ce09c911be5f6d10e262d5bc6c04457704a88f0f39308e8e37b649600b53cf7",
+      "archive": ".archive/parent-P0-jump-and-water-compliance-verification-20261205-r1/objects/4ce09c911be5f6d10e262d5bc6c04457704a88f0f39308e8e37b649600b53cf7"
+    },
+    {
+      "path": "validation/verification-matrix.md",
+      "sha256": "f5a188784224dd7d2e0b13de7dd733af2df1165204a3f6cdf4f733e9a2d5463d",
+      "archive": ".archive/parent-P0-jump-and-water-compliance-verification-20261205-r1/objects/f5a188784224dd7d2e0b13de7dd733af2df1165204a3f6cdf4f733e9a2d5463d"
+    }
+  ]
+}

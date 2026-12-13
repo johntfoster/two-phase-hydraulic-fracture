@@ -1,0 +1,36 @@
+{
+  "case": "WL-unused-gradient-disabled-r1",
+  "stage": "all_independent_small_control_gates_passed",
+  "passed": true,
+  "stages": [
+    {
+      "stage": "endpoint-damage",
+      "exit_code": 0,
+      "receipt": "validation/evidence/reference-model/WL-unused-gradient-disabled-r1-common-damage-r1.json"
+    },
+    {
+      "stage": "all-state-damage",
+      "exit_code": 0,
+      "receipt": "validation/evidence/reference-model/WL-unused-gradient-disabled-r1-damage-history-r1.json"
+    },
+    {
+      "stage": "sampled-domain",
+      "exit_code": 0,
+      "receipt": "validation/evidence/reference-model/WL-unused-gradient-disabled-r1-domain-r1.json"
+    },
+    {
+      "stage": "mass",
+      "exit_code": 0,
+      "receipt": "validation/evidence/reference-model/WL-unused-gradient-disabled-r1-mass-standard-r2.json"
+    },
+    {
+      "stage": "work",
+      "exit_code": 0,
+      "receipt": "validation/evidence/reference-model/WL-unused-gradient-disabled-r1-work-standard-r2.json"
+    }
+  ],
+  "scope": "Use the standard circular mass/work readers at their unchanged gates on the small eta1 control. Preserve the inapplicable precision-only wrapper failure.",
+  "started_unix": 1796692756.7485354,
+  "full_figure_agreement_verified": false,
+  "physical_opening_resolution_verified": false
+}

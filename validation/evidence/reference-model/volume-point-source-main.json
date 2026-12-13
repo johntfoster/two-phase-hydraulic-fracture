@@ -1,0 +1,54 @@
+{
+  "scope": "Point-source AD mass conversion, constant-density equivalence and compressible rigid-box inventory; no fracture or multiphase entropy-detector verification",
+  "cases": [
+    {
+      "case": "operator-mass",
+      "physical_material": false,
+      "prescribed_volume": false,
+      "final_inventory": 1.03,
+      "independent_inventory_defect": 2.42861286636753e-17,
+      "independent_backward_euler_reference_defect": 0.0,
+      "maximum_Jacobian_defect": 1.72034e-09,
+      "input_sha256": "1a20d143ab9cf27e42d1175a35c27fd146fad1486e0a7748202b23d65ff82aa4",
+      "log_sha256": "669014501f027f266ebaaf3327b341dce974ce02641188f32409ef93c4a2fbe6"
+    },
+    {
+      "case": "operator-volume",
+      "physical_material": false,
+      "prescribed_volume": true,
+      "final_inventory": 1.03,
+      "independent_inventory_defect": 2.42861286636753e-17,
+      "independent_backward_euler_reference_defect": 0.0,
+      "maximum_Jacobian_defect": 1.72034e-09,
+      "input_sha256": "de16d2a06928d8c5c2bf27784e3fb59a3ada1320d2d270252890b104de2435a0",
+      "log_sha256": "470420edc736af0029f3544376386c2cd0ec861253ad2474a1848530e1c33773"
+    },
+    {
+      "case": "physical-mass",
+      "physical_material": true,
+      "prescribed_volume": false,
+      "final_inventory": 0.53,
+      "independent_inventory_defect": 2.42861286636753e-17,
+      "independent_backward_euler_reference_defect": 0.0,
+      "maximum_Jacobian_defect": 2.5179e-08,
+      "input_sha256": "ec3af2f04df5c7d44465829fc491e916cf26a3db26c1dd3e5ad994353370ea09",
+      "log_sha256": "5959b4e15953218485ae1def862ce7c64efcbe44de4b2e4f2aa5e5f84a489ad9"
+    },
+    {
+      "case": "physical-volume",
+      "physical_material": true,
+      "prescribed_volume": true,
+      "final_inventory": 0.53124123451963,
+      "independent_inventory_defect": 3.0375008064353892e-15,
+      "independent_backward_euler_reference_defect": 3.1086244689504383e-15,
+      "maximum_Jacobian_defect": 3.32062e-08,
+      "input_sha256": "6626c327a52278e983e4402e25697bde9cc5874452776f17621957d0be50203b",
+      "log_sha256": "2f18b73fd1c2365bc74d5b0a4ac610de505b52901885cb84a2442ae8dc931de4"
+    }
+  ],
+  "constant_density_equivalence_defect": 0.0,
+  "library_sha256": "a1e0b47fa8bf1ccbfc8a506eb88ecdf01bfd56d28e7d7c9767297b40a19ba46e",
+  "library_unchanged": true,
+  "app_sha256": "7ac436fb61aabde7950da0afb253c1204dbb400ac2e36f334ba610dfeaabf373",
+  "driver_sha256": "d0c92e26a70e93047b14c8ae986392078f2a8e1749739fb3948d614735176067"
+}

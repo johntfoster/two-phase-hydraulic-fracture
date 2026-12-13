@@ -1,0 +1,23 @@
+{
+  "scope": "Verify that preservation refuses the actual live matched producer before creating any archive or report.",
+  "passed": true,
+  "negative_control_expected_failure": true,
+  "command": [
+    "/home/jfoster/miniconda3/envs/moose/bin/python",
+    "validation/reference_model/wilson_landis/snapshot_capped_matched_prefix_r2.py",
+    "--case",
+    "KGD-coarse-fine-history-through0p471434-r1",
+    "--name",
+    "KGD-capped-prefix-live-refusal-control-r2-forbidden-snapshot",
+    "--archive",
+    ".archive/KGD-capped-prefix-live-refusal-control-r2"
+  ],
+  "exit_code": 1,
+  "stdout": "",
+  "stderr": "Traceback (most recent call last):\n  File \"/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/snapshot_capped_matched_prefix_r2.py\", line 133, in <module>\n    main()\n    ~~~~^^\n  File \"/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/snapshot_capped_matched_prefix_r2.py\", line 40, in main\n    raise RuntimeError('Raw launcher is still live; no snapshot or restart is permitted.')\nRuntimeError: Raw launcher is still live; no snapshot or restart is permitted.\n",
+  "no_snapshot_or_restart_created": true,
+  "production_not_interrupted": true,
+  "bindings": {
+    "validation/reference_model/wilson_landis/snapshot_capped_matched_prefix_r2.py": "5bebc5eea4a23988b553997950b2cc9b3dda6ec63909560bdeee2467e6cc518a"
+  }
+}

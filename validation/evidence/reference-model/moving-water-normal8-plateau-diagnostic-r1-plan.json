@@ -1,0 +1,67 @@
+{
+  "scope": "Diagnose the moving-exterior fine static preparation without relaxing its physical or solver gates",
+  "observation": {
+    "case": "moving-water-normal8-candidate-traction-free-preparation-r1-prepare",
+    "accepted_nonlinear_residuals": [
+      [
+        0,
+        2.043829e-05
+      ],
+      [
+        1,
+        1.696155e-06
+      ],
+      [
+        2,
+        2.692675e-08
+      ],
+      [
+        3,
+        1.252229e-08
+      ],
+      [
+        4,
+        1.251363e-08
+      ],
+      [
+        5,
+        1.250812e-08
+      ],
+      [
+        6,
+        1.250557e-08
+      ],
+      [
+        7,
+        1.250456e-08
+      ]
+    ],
+    "observed_unix": 1796948306.7013505
+  },
+  "hypotheses": {
+    "tangent_error": "Directional finite-difference discrepancies persist above arithmetic noise as probe steps vary.",
+    "initialization_or_globalization": "Local actions are accurate, while accepted steps remain tiny; compare raw physical row residuals and preserve ambiguity.",
+    "strict_algebraic_target": "Independent original physical force/domain gates pass at the captured state despite the solver target not being met."
+  },
+  "next_experiment": "After the bounded static attempt terminates, replay the same input with the already qualified delayed Jacobian probe and PETSc solution monitor, then evaluate the captured state independently.",
+  "same_material_mesh_seed_boundary_and_solver_tolerances": true,
+  "changes": [
+    "Diagnostic Problem subclass",
+    "Accepted-vector monitor",
+    "Variable residual diagnostics"
+  ],
+  "jacobian_trigger": 6,
+  "probe_steps": [
+    1e-07,
+    1e-09,
+    1e-11,
+    1e-13
+  ],
+  "wall_seconds": 1800,
+  "expected_intentional_nonzero_exit": true,
+  "no_current_application_interrupted": true,
+  "independent_acceptance_gates_unchanged": true,
+  "bindings": {
+    ".agent-runtime/maintained-pressure-work-source-r1/moose_app/src/problems/FractureBoundedLateJacobianProbeProblem.C": "ffb51a3c88dd7d4a96eb6f918ef0b3ea15bc1bba8d0c7c3c3ac7ce5500971f85"
+  }
+}

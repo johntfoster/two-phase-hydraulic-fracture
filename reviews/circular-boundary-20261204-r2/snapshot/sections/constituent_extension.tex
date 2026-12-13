@@ -1,0 +1,63 @@
+\subsection{Constituent extension of the reference damage energy}
+\label{sec:active-constituent-extension}
+
+Each solid uses the finite-deformation pressure-coupling damage law developed
+in Section~\ref{sec:ct-native-wl-limit}. We select its material data separately
+for $s=A,B$: $G$ and $K$ are drained reference-mixture moduli, $K_s$ is the
+mineral bulk modulus, and $\phi_{s0}$ is the calibration reference solid
+fraction. Material selection is implicit within each constituent expression;
+the single-solid notation is exactly that of \cite{fosterBiotCoupling}.
+These calibration data stay fixed when the current constituent masses change.
+The admissible data satisfy
+\begin{equation}
+ G>0,\qquad K\geq 2G/3,\qquad 0<K<\phi_{s0}K_s,\qquad
+ \bar J_s=\bar\rho_{s0}/\bar\rho_s>0.
+ \label{eq:ct-reference-material-moduli}
+\end{equation}
+The functions $W''{}^\pm(\mathbf F,0)$ are the nonnegative tensile and
+compressive parts of the intact reference drained energy, defined by
+Eqs.~\eqref{eq:ct-reference-drained-energy}--\eqref{eq:ct-reference-finite-split}
+with the indicated constituent data. They sum to the exact intact reference
+energy and recover the Wilson--Landis spectral split to quadratic order.
+We take $g_m(1-\alpha)=\alpha^2(3-2\alpha)$ and the degradation
+$g_{d,s}(1-\alpha)$ of Eq.~\eqref{eq:ct-wl-degradation}, with a separately
+selected shape parameter for each solid. The sole bulk constituent law is
+\begin{equation}
+\begin{split}
+ \phi_{s0}\bar\rho_{s0}\psi_s^{\rm pf}
+ ={}&g_{d,s}(1-\alpha)W''{}^++W''{}^-\\
+ &+\frac{K_s}{2(\phi_{s0}-K/K_s)[1-g_m(1-\alpha)]}
+ \left[\frac K{K_s}[1-g_m(1-\alpha)]\ln J
+       -\phi_{s0}\ln\bar J_s\right]^2 .
+\end{split}
+ \label{eq:ct-constituent-energy}
+\end{equation}
+The current phase mass, rather than the calibration fraction, weights this
+specific energy in Eq.~\eqref{eq:ct-energy-partition}. In particular its
+reference contribution is $J\rho_s\psi_s^{\rm pf}$. Calibration volume and
+current mass therefore retain distinct roles. This is an additive
+constituent energy choice, not an inferred modulus averaging rule.
+The crack energies remain separate:
+\begin{equation}
+ h_s=G_{cs}\left(\frac{\alpha^2}{2\ell_s}
+                +\frac{\ell_s}{2}|\nabla_{\mathbf x}\alpha|^2\right),
+ \qquad \sum_s\phi_s h_s=\phi_A h_A+\phi_B h_B.
+ \label{eq:ct-two-fracture-terms}
+\end{equation}
+Both constituents use the same crack field. Their energetic force and
+microstress are
+\begin{equation}
+ \begin{split}
+ Y&=\sum_s\left(\rho_s\frac{\partial\psi_s^{\rm pf}}{\partial\alpha}
+                   +\phi_s\frac{G_{cs}}{\ell_s}\alpha\right),\\
+ \boldsymbol\xi_\alpha&=\sum_s\phi_sG_{cs}\ell_s
+                   \nabla_{\mathbf x}\alpha.
+ \end{split}
+ \label{eq:ct-damage-force}
+\end{equation}
+The spatial gradient of the microstress differentiates the current solid
+fractions. Its reference coefficient is $J\mathbf F^{-1}\boldsymbol\xi_\alpha$.
+The intrinsic-volume penalty is defined for $\alpha<1$; at full damage its
+pressure formulation has the constrained limit $\bar J_s=1$.
+No residual-stiffness modification or separate small-strain solid law is
+part of this constitutive choice.

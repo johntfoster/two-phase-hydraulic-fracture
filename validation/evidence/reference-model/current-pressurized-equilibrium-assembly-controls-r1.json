@@ -1,0 +1,62 @@
+{
+  "passed": true,
+  "scope": "Qualify assembled virtual work against scalar-energy finite differences.",
+  "records": [
+    {
+      "geometry": "affine",
+      "order": "FIFTH",
+      "kind": "GAUSS",
+      "work": -0.003531651911847428,
+      "scalar_difference_errors": [
+        1.5257633221091305e-10,
+        1.4895073022214156e-12,
+        2.1833962589312694e-12
+      ]
+    },
+    {
+      "geometry": "affine",
+      "order": "ELEVENTH",
+      "kind": "GAUSS_LOBATTO",
+      "work": -0.003531651753566696,
+      "scalar_difference_errors": [
+        1.5425770426638619e-10,
+        1.59987040976306e-12,
+        5.685343688888178e-13
+      ]
+    },
+    {
+      "geometry": "curved",
+      "order": "FIFTH",
+      "kind": "GAUSS",
+      "work": 0.00697473045186621,
+      "scalar_difference_errors": [
+        1.400416488502032e-09,
+        1.3947424812310594e-11,
+        1.1013022091499458e-12
+      ]
+    },
+    {
+      "geometry": "curved",
+      "order": "ELEVENTH",
+      "kind": "GAUSS_LOBATTO",
+      "work": 0.006975335245377256,
+      "scalar_difference_errors": [
+        1.246942016655539e-09,
+        1.2338235468034586e-11,
+        1.0733740285484572e-12
+      ]
+    }
+  ],
+  "scalar_difference_gate": 2e-06,
+  "lower_upper_wrong_sign_and_fixed_controls_passed": true,
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/verify_pressurized_equilibrium_assembly.py": "20f1a6e0b6b07f1763cfbd01d9265b1b625c1945a53ee59316fcec7854b58bea",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/audit_explicit_pressurized_equilibrium.py": "997af81f9497f8c4d933342f5dcd4f3580bc7566013f9d0b6d77c3ad5b64237f",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/model.py": "800a8ab8b723017ef1f7bc79df5a0ec383c7756217aa466d593c714122ff2bc5",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/damaged_grain_field_reference.py": "aa25527946fc578eea6ad57527803521a32dfd19c3229f3e9dc69aebd104e95f",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/integration_rule.py": "4b9ea4e1782762858c0b516ff9ad84d96c143a73c25077e7f613f7fd3062a57b",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/circular_kgd_fields.py": "119d62f335eec0be4f7ab3dd709559cb5eb7ee26a0bdd961b80c51c824cad520",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/pressure_potential_direction.py": "11e719fbb6a1a5b3d0ee83713572d4ccc026ec8cfac6770d7008ffd6327e355f",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/batched_pressure_potential.py": "2baa47fcebd1e163fb37d81a18c929f89560c941bcdca8813921f5b8729d6cde"
+  }
+}

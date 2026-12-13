@@ -1,0 +1,32 @@
+{
+  "scope": "One-factor static VI globalization comparison after measured directional checks.",
+  "sole_input_change": "vinewtonrsls to vinewtonssls",
+  "physical_model_material_initialization_bounds_and_tolerances_unchanged": true,
+  "mpi_ranks": 4,
+  "cpu_placements": [
+    8,
+    9,
+    10,
+    11
+  ],
+  "application_wall_seconds": 1800,
+  "address_space_GiB_per_process": 8,
+  "aggregate_RSS_GiB": 16,
+  "available_memory_reserve_GiB": 12,
+  "MUMPS_factor_cap_MB_per_rank": 2048,
+  "stagnation_budget": "After300s, stop if six accepted updates reduce the residual by less than1% and each reported accepted step is at most1e-3. Recognize quadratic and cubic line-search messages. Unknown step lengths do not establish this condition.",
+  "required_own_audits": [
+    "independent static equilibrium/KKT/energy",
+    "all-saved-state domain"
+  ],
+  "physical_opening_resolution_verified": false,
+  "bindings": {
+    ".agent-runtime/queue-localwell-normal658-ssls-preparation-r1.py": "d52120a338543f087b1e2088692f2e4893fe2273a19043fa28b3873aa33b7526",
+    "validation/reference_model/prepare_localwell_static_ssls.py": "5e76c4237c218f9eff4f2fea12baeb6a4ae850b2e9f69bb274f9aea69ac30660",
+    "validation/evidence/reference-model/localwell-normal658-ssls-preparation-input-r1-input-only.json": "8562371d194c0de6d804620065b790259e784e3d4b1f775317daebebca8df831",
+    "validation/evidence/reference-model/localwell-normal658-ssls-preparation-input-r1-vi-control-r1.json": "da7ecae208ce97a3ba1ba8a60a5b0476e6a62abfb23c133b8cf5af58ce056425",
+    "validation/evidence/reference-model/localwell-normal658-ssls-preparation-input-r1-syntax-r1.json": "fdd056d01d07307de74a40e73bb95c9c6c803f778bb3e92b5191ace787dcc3d4",
+    "validation/evidence/reference-model/localwell-normal658-late-tangent-r1-diagnostic-r1.json": "b2647b3d4108e12cf3aa29c703bacfd6ae5bbce29cd995b2d7da50e577cf4e2f",
+    "validation/evidence/reference-model/localwell-normal658-late-tangent-r1-branch-crossings-r1.json": "e6d7ee8f76e4f39450d54c4a370589e16ed9f2034a0f3d1be28a4f1dfe960f61"
+  }
+}

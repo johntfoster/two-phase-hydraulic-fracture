@@ -1,0 +1,83 @@
+{
+  "observed_utc": "2026-12-04T08:21:03.733612+00:00",
+  "scope": "Same-mesh negative-X pressure/damage reservoir and independent conservative EG solid-cell ledger",
+  "goal_complete": false,
+  "new_constitutive_law": false,
+  "new_cpp_objects": false,
+  "protected_user_Tex_files_edited": false,
+  "source_sha256": {
+    "validation/evidence/reference-model/consolidation-reservoir-coarse-controls.json": "b785c0b522efa29c3ebc60d8706873e75d9db290c60d8fce97b02ed6e3293940",
+    "validation/evidence/reference-model/consolidation-reservoir-n80-t12-R10-Gc1em08-printed-rigid1-mass-reservoir.json": "9ab8c25933d4c5258f499d98e4462ade232b20ebbf56e40fcb8f4bf47e33177e",
+    "validation/evidence/reference-model/consolidation-reservoir-n80-t12-R20-Gc1em08-printed-rigid1-mass-reservoir.json": "f6a0bf0b47098e9c4a9bd6c9786996143732c1e7a416a1b53f63049efbba7c46",
+    "validation/evidence/reference-model/consolidation-reservoir-n80-t12-R10-Gc1em08-printed-rigid10-mass-reservoir.json": "ea4362b8846e2c8ddd67a0cc4f2546186268c5bfa87e12cc8523a4fb6f989b73",
+    "validation/evidence/reference-model/consolidation-reservoir-n400-t80-R10-Gc1em08-printed-rigid1-mass-reservoir.json": "fd86963298345d79bb40f6480000e5b1dc78dcbc77d0be0d42a3f4be81270884",
+    "validation/evidence/reference-model/consolidation-reservoir-n400-t80-R10-Gc1em08-deviatoric-rigid1-mass-reservoir.json": "ab63fabde1c93bb3e2a11085bfb02adab53012d348fd477d643ed1bdada8afe4",
+    "validation/evidence/reference-model/figure-04-same-mesh-reservoir-labeled.json": "6cece6e6102be5829d61a9eba6f2940b4ce3491e9528d38db27146bd5d0f50f3",
+    "validation/evidence/reference-model/kgd-source-spacing-failed-prefix-mass-power.json": "2c2e697fcee1b590a18a6175bddc6b03697266d284eef07cd9df32b7633d2cd4",
+    "validation/evidence/reference-model/kgd-legacy-large-controlled-prefix-mass-power.json": "2fc397df706dda6977854ed74be4d90235c98b1f3f7c9b660f924a2380b7bd88",
+    "validation/evidence/reference-model/current-benchmark-comparison-bundle.json": "7e48a62205b14d00942ae8915c99b7fead5835b2823f1b9d834028362db1cf61",
+    "provenance/revision-20261203/reservoir-constraint-jacobian.json": "ad336e9fa3405d0c7492d70d27236e268a16524fcac909e024190a4ec5745260",
+    ".agent-runtime/reservoir-consolidation-cohort/manifest.json": "e3a9e6cc0683b711196a572c66345021ba5c09df9b782d6eec9f5eb9859f44c7",
+    "moose_app/EQUATION_MAP.md": "6284aaff62473a15771fbd33d20e6e59494b04d5e9af407a067685b55bee7128",
+    "validation/verification-matrix.md": "96df6547dce4052dad7c51dbb7a5ce9c11a2ab81580f1d16d346e02acfb4f30b",
+    "validation/reference_model/wilson_landis/STATUS.md": "106aae10d12d195c563c4776cf01b97a4e8f6e9a552583154b76040711da048e",
+    "validation/evidence/reference-model/consolidation-reservoir-n400-t80-R10-Gc1em08-printed-rigid1.json": "c74859533eca71bfd9b371255827a5a7743b75b6dfa88cebb24c9f5669663f37",
+    "validation/evidence/reference-model/consolidation-reservoir-n400-t80-R10-Gc1em08-deviatoric-rigid1.json": "651795943a5efa2f5cb0ce12337f583374c30469a2e881b9e0b8209c62362d32"
+  },
+  "coarse_controls_passed": true,
+  "coarse_global_mass_defect": 1.3624171235626648e-13,
+  "coarse_cell_mass_rate_defect": 1.5073283015668243e-14,
+  "omitted_pressure_penalty_negative_control_defect": 1.5912841959230257e-05,
+  "coarse_width_and_motion_penalty_observable_differences_below": 2e-13,
+  "motion_extension_assumption": "Constant reservoir displacement and solid velocity equal to unknown X=0 traces; tested equality penalties, not a new material modulus",
+  "reservoir_balance_scope": "Positive-X unconstrained mass rows are audited. Reservoir reaction diagnostic is reconstructed mass change plus centered X=0 numerical flux minus physical exterior mass flux, not the raw constrained residual vector. No closed-reservoir assertion.",
+  "fine_400_80_printed_and_deviatoric_completed_and_audited": true,
+  "matched_trace_maximum_normalized_observable_change": {
+    "settlement": 0.00020835858152423725,
+    "pressure": 2.0458601479589333e-09
+  },
+  "published_400_80_printed_maximum_absolute_normalized_differences": {
+    "settlement": 0.005711899075317106,
+    "pressure": 0.0059949241776304785
+  },
+  "assumptions_remaining": [
+    "Source incompressibility caption conflicts with listed storage calibration",
+    "Source-unspecified constituent toughness and reservoir geometry/motion",
+    "Independent temporal/spatial studies in progress",
+    "Full original Figures1-11 and final review gates remain incomplete"
+  ],
+  "failed_kinematic_attempt": "controlled stop with exit-15 and no accepted step; exact source/input/log archive and held-damage Jacobian control recorded separately",
+  "analysis_correction": "First mass-verifier serialization failed on numpy bool; corrected to Python bool and reran analysis without repeating the simulation",
+  "new_cohort": ".agent-runtime/reservoir-consolidation-cohort",
+  "cohort_manifest_unchanged_verified": true,
+  "refinement_queue": {
+    "status": "running_simulation",
+    "pid": 2353507,
+    "updated_at": "2026-12-04T08:17:55.998664+00:00",
+    "completed": [
+      "consolidation-reservoir-n400-t80-R10-Gc1em08-printed-rigid1",
+      "consolidation-reservoir-n400-t80-R10-Gc1em08-deviatoric-rigid1",
+      "consolidation-reservoir-n400-t160-R10-Gc1em08-printed-rigid1"
+    ],
+    "case": "consolidation-reservoir-n800-t160-R10-Gc1em08-printed-rigid1",
+    "child_pid": 2385762,
+    "command": [
+      "python3",
+      ".agent-runtime/reservoir-consolidation-cohort/validation/reference_model/wilson_landis/reservoir_consolidation.py",
+      "--cells",
+      "800",
+      "--steps",
+      "160",
+      "--app",
+      ".agent-runtime/reservoir-consolidation-cohort/moose_app/four_phase_fracture-opt"
+    ],
+    "log": ".agent-runtime/consolidation-reservoir-n800-t160-R10-Gc1em08-printed-rigid1-simulation-queue.log"
+  },
+  "current_pdf_pages": 27,
+  "rendered_inspections": [
+    "new same-mesh Figure4 comparison",
+    "updated dossier cover"
+  ],
+  "kgd_failed_h0p2_prefix_audit_completed": true,
+  "no_unchanged_retry": true
+}

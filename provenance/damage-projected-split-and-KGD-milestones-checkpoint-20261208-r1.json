@@ -1,0 +1,174 @@
+{
+  "scope": "Audited finite KGD milestone sequence and explicit frozen-damage projection for the numerical split.",
+  "recorded_unix": 1796761481.176355,
+  "classification": "progress",
+  "goal_active": true,
+  "new_numerical_object": "DamageProjectedAcceleratedSplitConvergence",
+  "physical_theory_changed": false,
+  "post_subsolve_SNES_type_runtime_confirmed_unset": true,
+  "old_SNES_based_outer_projection_is_not_reliable": true,
+  "actual_mesh_plateau_attribution_to_damage_reactions_verified": false,
+  "small_control": {
+    "passed": true,
+    "all_original_six_audits_both_histories_passed": true,
+    "largest_saved_field_absolute_difference": 1.6653345369377348e-16,
+    "observed_costs": [
+      {
+        "case": "damage-projected-split-small-direct-r1",
+        "elapsed_seconds": 6.45,
+        "original_coupled_residual_checks": 0,
+        "final_original_coupled_residual": null,
+        "nonlinear_iterations": 7
+      },
+      {
+        "case": "damage-projected-split-small-Aitken-r1",
+        "elapsed_seconds": 16.31,
+        "original_coupled_residual_checks": 11,
+        "final_original_coupled_residual": 1.01159e-15,
+        "nonlinear_iterations": 58
+      }
+    ],
+    "coupled_original_target": 1e-12
+  },
+  "full_mesh_qualification_completed": false,
+  "production_solver_promoted": false,
+  "milestone_pair": {
+    "initial_normalized_time": 0.01002,
+    "target_normalized_time": 0.05002,
+    "steps": [
+      0.02,
+      0.01
+    ],
+    "same_dtmax": 0.02,
+    "only_pair_input_difference": "ConstantDT step",
+    "common_source_fully_audited": true,
+    "onset_prediction_is_not_a_growth_verdict": true
+  },
+  "full_KGD_agreement_verified": false,
+  "item9": {
+    "approximately8_finer": "outstanding",
+    "verified_physical_opening_range": null,
+    "near_tip_resolution_limit": null
+  },
+  "item10": {
+    "physical_mineral_Ks_Pa": 30000000000.0,
+    "matched_WL_beta_s": 0
+  },
+  "canonical_manuscript_manifest": "validation/evidence/reference-model/coupled-porosity-path-startup-r1-manuscript.json",
+  "source_and_review_repositories_unchanged": true,
+  "user_core_flood_files_untouched": true,
+  "observed_live_processes": [
+    {
+      "case": "damage-projected-split-full-mesh-direct-r1",
+      "MPI_pid": 2094776,
+      "ranks": [
+        {
+          "pid": 2094789,
+          "birth_ticks": 21361176,
+          "cpu_seconds": 150.56,
+          "cpu": 0,
+          "libraries": {
+            "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/damage-projected-split-cohort-r1/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "bd6fa1ecec72a368395786b06fc2a861a6737653d2de71892490dfa489e078ba"
+          }
+        }
+      ]
+    },
+    {
+      "case": "damage-projected-split-full-mesh-Aitken-r1",
+      "MPI_pid": 2094796,
+      "ranks": [
+        {
+          "pid": 2094821,
+          "birth_ticks": 21361180,
+          "cpu_seconds": 150.54,
+          "cpu": 7,
+          "libraries": {
+            "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/damage-projected-split-cohort-r1/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "bd6fa1ecec72a368395786b06fc2a861a6737653d2de71892490dfa489e078ba"
+          }
+        }
+      ]
+    },
+    {
+      "case": "KGD-onset-window-dt0p01-r1",
+      "MPI_pid": 1997200,
+      "ranks": [
+        {
+          "pid": 1997207,
+          "birth_ticks": 21291225,
+          "cpu_seconds": 849.5,
+          "cpu": 4,
+          "libraries": {
+            "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/damaged-grain-compliance-cohort-r1/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "f79f04a964e664433c6c673316f7dcf7b783399ac11807743939f6bba34284a5"
+          }
+        }
+      ]
+    },
+    {
+      "case": "KGD-onset-window-dt0p02-r1",
+      "MPI_pid": 2007216,
+      "ranks": [
+        {
+          "pid": 2007235,
+          "birth_ticks": 21299843,
+          "cpu_seconds": 763.91,
+          "cpu": 1,
+          "libraries": {
+            "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/damaged-grain-compliance-cohort-r1/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "f79f04a964e664433c6c673316f7dcf7b783399ac11807743939f6bba34284a5"
+          }
+        }
+      ]
+    }
+  ],
+  "bindings": {
+    "validation/evidence/reference-model/damage-projected-split-small-r1-execution.json": "3269f39712db06a8ffc624af73c1c9d5d5a72caa829a8ec6ee9f703696297001",
+    "validation/evidence/reference-model/damage-projected-split-small-field-comparison-r1.json": "12e62b30af34e4a4dec2261a831e6376a7872f05d9df29982c8a04de9c5c6c53",
+    "validation/evidence/reference-model/damage-projected-split-small-direct-r1-original-audits-r2-execution.json": "c5a9b2cb1e33cace5e2df8d61f6078b930f677df02658a6fdc1495f814737dff",
+    "validation/evidence/reference-model/damage-projected-split-small-direct-r1.json": "6a6f9a8c2c60ba287c9bd94d7bdfd73be6930546efb1a7a87c98788b18c9fc4d",
+    "validation/evidence/reference-model/damage-projected-split-small-direct-r1-original-audits-r2-common-damage.json": "729464d762464cd468092fca5d6af1e9859363a516d8f294202b55be0bea83d2",
+    "validation/evidence/reference-model/damage-projected-split-small-direct-r1-original-audits-r2-damage-history.json": "8fd60b49c3f5f379fe9edf6cd9f8f5c2c6af27ab0e9d28eecf598b2750d0d11e",
+    "validation/evidence/reference-model/damage-projected-split-small-direct-r1-original-audits-r2-mass.json": "412d98e21f8256ce5707630f3ced453b658f2e603c152fa5c6fc818152478005",
+    "validation/evidence/reference-model/damage-projected-split-small-direct-r1-original-audits-r2-admissibility.json": "a50e6f5ea2393e0c9006623f05de74712988f9da6be963df67617aa4355c2369",
+    "validation/evidence/reference-model/damage-projected-split-small-direct-r1-original-audits-r2-work.json": "3587f568d4b55204106e789a9134b11cad9b26110525356183876988255209cb",
+    "validation/evidence/reference-model/damage-projected-split-small-direct-r1-original-audits-r2-matrix-storage.json": "b7b95dc613650d3e45517cb5b423832545bed553ecd939baa8a360926d2bc04c",
+    "validation/evidence/reference-model/damage-projected-split-small-Aitken-r1-original-audits-r2-execution.json": "20840783c37c0d9747e665a5c98d756689902f494256fd7ddad3c3774babfb85",
+    "validation/evidence/reference-model/damage-projected-split-small-Aitken-r1.json": "1a4b581454934796e4b842d87de756be7b4be521fad3ed0bb7137d3dc972837b",
+    "validation/evidence/reference-model/damage-projected-split-small-Aitken-r1-original-audits-r2-common-damage.json": "16b67058e0e7d444fbc259f3049d1b1b836e6f23fb878f298f1f4e9ee7f80adc",
+    "validation/evidence/reference-model/damage-projected-split-small-Aitken-r1-original-audits-r2-damage-history.json": "9879c844d693db60ca3cc0b5937bc4e07843d3230005b9d5e2fd03c8353c952b",
+    "validation/evidence/reference-model/damage-projected-split-small-Aitken-r1-original-audits-r2-mass.json": "2d3de30519ceb29a19330f1ad2f0d82268b483b50ce0510745ab95ed0978d379",
+    "validation/evidence/reference-model/damage-projected-split-small-Aitken-r1-original-audits-r2-admissibility.json": "2608ddc60a966b75ee9d869070b71e889165770e6fcda55c738190d577187805",
+    "validation/evidence/reference-model/damage-projected-split-small-Aitken-r1-original-audits-r2-work.json": "5610ff5ce8e41f55511723afa5ce5c1675baa053fed1d23efd23d940628e893f",
+    "validation/evidence/reference-model/damage-projected-split-small-Aitken-r1-original-audits-r2-matrix-storage.json": "bf0436ffac9efd49634f6084f3ab4f690c4609632a13256a4e065a5785ca4cab",
+    ".agent-runtime/reference-model/wilson-landis/damage-projected-split-small-Aitken-r1/damage-projected-split-small-Aitken-r1.log": "64a8ba1421d7c83b415105f7acb63b8843feb43a368ed4ff609154332335311f",
+    ".agent-runtime/damage-projected-split-cohort-r1/source-manifest-r1.json": "6826b9cc8f9ffc28c9b09ead151e13a470b6f72ab10ffbc40a5eb4a9363373e5",
+    ".agent-runtime/damage-projected-split-cohort-r1/build-execution-r1.json": "00a38283146db8a49207c4db0d97a7d56eed4c6e4afe7925a1eecb6ac5343283",
+    ".agent-runtime/damage-projected-split-cohort-r1/qualified-source-manifest-r1.json": "a9a5e19a5aa3483ffd2ed6f2c6663225ef4d01c700ee741e71d354b0dff7db70",
+    ".agent-runtime/damage-projected-split-cohort-r1/moose_app/include/convergence/DamageProjectedAcceleratedSplitConvergence.h": "e76866304bbcc212e6637eebfb4851c5ef8457aa0297f0210812ef2aa3141990",
+    ".agent-runtime/damage-projected-split-cohort-r1/moose_app/src/convergence/DamageProjectedAcceleratedSplitConvergence.C": "93b0f8daba5f9339ed38440d9956b7191050877db44096274b77f332380ddca4",
+    "validation/damage_projected_split_traceability.yml": "43cd0005ab69b06b4784c8d8108adf1561e0c61f47ebb7858d74643876b685fe",
+    "validation/reference_model/run_damage_projected_split_control.py": "9d6fe74e79be95c2e2c73be62b979deac392c867577599e40b31eeac341442c2",
+    "validation/reference_model/wilson_landis/continue_verified_milestone_kgd.py": "5e6fb2e13bc8635c61248cd9682e43d7a1215978f5a8eac1a879fdd47eb8f5e9",
+    "validation/reference_model/wilson_landis/compare_milestone_timesteps.py": "ccbc82e0dc16a1c94209213f0c298ef05d6a5c186dc9e80f40ffa56087d06421",
+    "agent_workflows/kgd-audited-milestones.md": "b1c032348516df1608906aad52b130f978e0927bdf7fa6e861adc56f5801cc2a",
+    "agent_workflows/damage-projected-split-convergence.md": "94475d9fdb946368676746db11477b7634a36ace35db26adb2edbed81abe7746",
+    ".agent-runtime/moose/framework/src/problems/FEProblemBase.C": "76adb87f800462cfcdd73bb87fbb2491aaaa50aeb4ee0d1ca77f3b116150cd69",
+    "/home/jfoster/miniconda3/envs/moose/libmesh/include/libmesh/petsc_nonlinear_solver.h": "42a174a951ec8ceb9b46a0149464b0a0bbf133e77084eef603b1b3b8d73929c1",
+    "provenance/KGD-milestone-forward-supersession-request-20261208-r1.json": "9b944ce7fe6c82f5e9b49dc0c5160f60684fd87d5dbf92b5fcdf49a34e0f3084",
+    "provenance/KGD-milestone-forward-supersession-20261208-r1.json": "4c448d17560d231cdcb0a6a591fa6a0c609354442cf5afaa08d14668d89f83e3",
+    "provenance/KGD-adaptive-full-milestone-supersession-request-20261208-r1.json": "672c49454f883fd7ba0124166fc4895af5bd65f73300988b98a66fd3c788b5e6",
+    "provenance/KGD-adaptive-full-milestone-supersession-20261208-r1.json": "10e9a5b8f20eb90082d695711531f5c210d67ae773e0ec6fb3f5cabef078c16f",
+    "validation/evidence/reference-model/flow-mechanics-split-full-mesh-L2p8-inexact-r1-convergence-investigation-retirement-r1.json": "267fa4952865444886699177692fad1728aada1457e48e210abfbe30d601edd5",
+    "validation/evidence/reference-model/flow-mechanics-split-full-mesh-L2p8-inexact-r1.json": "b34a7bdc52eaf814d039b91c1a286be2f8f13d8926f26f70e7a2557286661c57",
+    ".agent-runtime/reference-model/wilson-landis/damage-projected-split-full-mesh-direct-r1/damage-projected-split-full-mesh-direct-r1-handle.json": "66238a405bedb0660e1456fb9cee382f4b191182cfb2215705ec4dea00c5aa05",
+    ".agent-runtime/reference-model/wilson-landis/damage-projected-split-full-mesh-direct-r1/flow.i": "2bfad4d89f9a556a6c0ccb0d1da50485a388aeeca72d99e3d142037a889ca00b",
+    ".agent-runtime/reference-model/wilson-landis/damage-projected-split-full-mesh-direct-r1/input-control.json": "38427c4cfce2f208077cba7e99636d796a4cdd833a9f45de2391dc91ed896ad6",
+    ".agent-runtime/reference-model/wilson-landis/damage-projected-split-full-mesh-Aitken-r1/damage-projected-split-full-mesh-Aitken-r1-handle.json": "0c4b68712e9d5e592787360968612b41c952ad59c1559cc0c28686758f498ff9",
+    ".agent-runtime/reference-model/wilson-landis/damage-projected-split-full-mesh-Aitken-r1/flow.i": "dad805f33c165c315bdfcba95faf5046d7d35b4aefe4c1f282a6831793c04900",
+    ".agent-runtime/reference-model/wilson-landis/damage-projected-split-full-mesh-Aitken-r1/input-control.json": "e7f8df7cbe849d6f3f6b395a1dff6ed9050ca284e4f0bebfec0b7f874dc9a89b",
+    ".agent-runtime/reference-model/wilson-landis/KGD-onset-window-dt0p01-r1/handle.json": "6bad0a0dda4268f25b81b84b74e22c0b8a3fed295a01a5afea5502965df50afc",
+    ".agent-runtime/reference-model/wilson-landis/KGD-onset-window-dt0p01-r1/flow.i": "160dc36393114c7db9c06fcb759670b179c7e4e7fd5149a53ad7d5e34d8b44dd",
+    ".agent-runtime/reference-model/wilson-landis/KGD-onset-window-dt0p01-r1/input-control.json": "f1b40cbfd19db8315412b803b8eb53fcf53074a72a0a0cd6a8aa571519e5666c",
+    ".agent-runtime/reference-model/wilson-landis/KGD-onset-window-dt0p02-r1/handle.json": "1fd090ca3ccbe40361e8f3219dc0b35dc515e51f0e0c7808eee87c227d324b7d",
+    ".agent-runtime/reference-model/wilson-landis/KGD-onset-window-dt0p02-r1/flow.i": "2c54f4420c32a75ac5d5ad26b7c9f35873e8eb9a9f6096c1b069951ea45eaf45",
+    ".agent-runtime/reference-model/wilson-landis/KGD-onset-window-dt0p02-r1/input-control.json": "bb36502daaa20f6c254560cb4c3c6fed5dbf0d0e7aeaabf58037857e4a789bbb"
+  }
+}

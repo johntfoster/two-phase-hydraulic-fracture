@@ -1,0 +1,121 @@
+{
+  "scope": "Test normal-cone signs, complementarity, bounds and finite-step work.",
+  "passed": true,
+  "negative_controls": [
+    {
+      "defect": "wrong_upper_sign",
+      "result": {
+        "passed": false,
+        "primal_tolerance": 1e-12,
+        "relative_force_gate": 2e-06,
+        "maximum_primal_violation": 0.0,
+        "force_scale": 3.0,
+        "relative_normal_cone_equation_defect": 0.6666666666666666,
+        "relative_complementarity_defect": 0.0,
+        "upper_nodes": 1,
+        "lower_nodes": 1,
+        "free_nodes": 1,
+        "newly_upper_unique_nodes": 1,
+        "upper_endpoint_constraint_work": 0.0,
+        "lower_endpoint_constraint_work": 0.0,
+        "endpoint_normal_cone_work": 0.0,
+        "nodal_damage_row_power": 3.999999999999999,
+        "damage_row_power_plus_constraint_work": 3.999999999999999
+      }
+    },
+    {
+      "defect": "wrong_lower_sign",
+      "result": {
+        "passed": false,
+        "primal_tolerance": 1e-12,
+        "relative_force_gate": 2e-06,
+        "maximum_primal_violation": 0.0,
+        "force_scale": 3.0,
+        "relative_normal_cone_equation_defect": 1.0,
+        "relative_complementarity_defect": 0.0,
+        "upper_nodes": 1,
+        "lower_nodes": 1,
+        "free_nodes": 1,
+        "newly_upper_unique_nodes": 1,
+        "upper_endpoint_constraint_work": 3.999999999999999,
+        "lower_endpoint_constraint_work": 0.0,
+        "endpoint_normal_cone_work": 3.999999999999999,
+        "nodal_damage_row_power": -3.999999999999999,
+        "damage_row_power_plus_constraint_work": 0.0
+      }
+    },
+    {
+      "defect": "nonzero_free_force",
+      "result": {
+        "passed": false,
+        "primal_tolerance": 1e-12,
+        "relative_force_gate": 2e-06,
+        "maximum_primal_violation": 0.0,
+        "force_scale": 3.0,
+        "relative_normal_cone_equation_defect": 0.3333333333333333,
+        "relative_complementarity_defect": 0.0,
+        "upper_nodes": 1,
+        "lower_nodes": 1,
+        "free_nodes": 1,
+        "newly_upper_unique_nodes": 1,
+        "upper_endpoint_constraint_work": 3.999999999999999,
+        "lower_endpoint_constraint_work": 0.0,
+        "endpoint_normal_cone_work": 3.999999999999999,
+        "nodal_damage_row_power": -1.9999999999999991,
+        "damage_row_power_plus_constraint_work": 2.0
+      }
+    },
+    {
+      "defect": "healing",
+      "result": {
+        "passed": false,
+        "primal_tolerance": 1e-12,
+        "relative_force_gate": 2e-06,
+        "maximum_primal_violation": 0.010000000000000009,
+        "force_scale": 3.0,
+        "relative_normal_cone_equation_defect": 0.0,
+        "relative_complementarity_defect": 0.0,
+        "upper_nodes": 1,
+        "lower_nodes": 2,
+        "free_nodes": 0,
+        "newly_upper_unique_nodes": 1,
+        "upper_endpoint_constraint_work": 3.999999999999999,
+        "lower_endpoint_constraint_work": 0.0,
+        "endpoint_normal_cone_work": 3.999999999999999,
+        "nodal_damage_row_power": -3.999999999999999,
+        "damage_row_power_plus_constraint_work": 0.0
+      }
+    },
+    {
+      "defect": "above_upper",
+      "result": {
+        "passed": false,
+        "primal_tolerance": 1e-12,
+        "relative_force_gate": 2e-06,
+        "maximum_primal_violation": 0.010000000000000009,
+        "force_scale": 3.0,
+        "relative_normal_cone_equation_defect": 0.0,
+        "relative_complementarity_defect": 0.006666666666666672,
+        "upper_nodes": 1,
+        "lower_nodes": 1,
+        "free_nodes": 1,
+        "newly_upper_unique_nodes": 1,
+        "upper_endpoint_constraint_work": 4.199999999999999,
+        "lower_endpoint_constraint_work": 0.0,
+        "endpoint_normal_cone_work": 4.199999999999999,
+        "nodal_damage_row_power": -4.199999999999999,
+        "damage_row_power_plus_constraint_work": 0.0
+      }
+    }
+  ],
+  "first_hit_work": 3.999999999999999,
+  "settled_upper_work": 0.0,
+  "prescribed_nodes_excluded": true,
+  "force_gate": 2e-06,
+  "primal_tolerance": 1e-12,
+  "physical_propagation_acceptance_established": false,
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/verify_damage_bound_ledger.py": "9231ff178719f447b5059890500d490b4d926e05a0c60d89ab518afe7b1a27ed",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/damage_bound_ledger.py": "458ae5f18e5417deefbd8bfd8a8ad9c4ac685d5e0f3ddc394cdf8b2d1aa2c642"
+  }
+}

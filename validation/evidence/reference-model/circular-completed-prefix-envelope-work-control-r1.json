@@ -1,0 +1,134 @@
+{
+  "scope": "Diagnose complete pressure work with analytic and step-refined directions.\n\nThis independent one-solid pressure-bath audit preserves failed states and the\nunchanged work gates. It supplies no propagation or fluid-transport evidence.\n",
+  "case": "circular-prepared-pressure-a5-h0p5-R30-m4-smoke-r1",
+  "passed": true,
+  "execution": {
+    "execution_exit_code": 0,
+    "audit_scope": "completed_execution",
+    "requested_end": 1.02,
+    "accepted_end": 1.02,
+    "requested_time_reached": true
+  },
+  "records": [
+    {
+      "time": 1.01,
+      "passed": true,
+      "finite_difference_work": [
+        {
+          "step": 0.05,
+          "power": -9.72803403326251e-09,
+          "relative_weak_defect": 8.368743546804919e-07,
+          "relative_difference_from_analytic": 8.368437981336718e-07
+        },
+        {
+          "step": 0.025,
+          "power": -9.728042670662646e-09,
+          "relative_weak_defect": 5.101243249194957e-08,
+          "relative_difference_from_analytic": 5.1042989062782005e-08
+        },
+        {
+          "step": 0.0125,
+          "power": -9.728042486947872e-09,
+          "relative_weak_defect": 3.212736233570902e-08,
+          "relative_difference_from_analytic": 3.2157918907118516e-08
+        },
+        {
+          "step": 0.00625,
+          "power": -9.728042175639688e-09,
+          "relative_weak_defect": 1.262495942551794e-10,
+          "relative_difference_from_analytic": 1.56806166642522e-10
+        }
+      ],
+      "material_reference_energy_rate": 3.40740229931116e-07,
+      "water_pressure_work": 6.918729094593346e-07,
+      "prescribed_far_motion_power": 8.951543757174115e-09,
+      "prescribed_total_source_power": 6.829213657021605e-07,
+      "endpoint_pressure_transform_work": -9.728042174114271e-09,
+      "exterior_field_power": 9.728042174411526e-09,
+      "exterior_perturbation_energy_rate": 4.2631674701262753e-10,
+      "signed_material_backward_Euler_defect": 3.4140463735410436e-07,
+      "positive_exterior_backward_Euler_defect": 3.5018167022479824e-10,
+      "combined_energy_defect": -2.9728705779033304e-19,
+      "relative_weak_work_defect": 3.0556572391200363e-11,
+      "normalized_without_water_pressure": 1.0000000000004297,
+      "normalized_without_far_motion": 0.012938133050869167
+    },
+    {
+      "time": 1.02,
+      "passed": true,
+      "finite_difference_work": [
+        {
+          "step": 0.05,
+          "power": -1.8714322954064442e-08,
+          "relative_weak_defect": 1.5673204675198114e-09,
+          "relative_difference_from_analytic": 1.5819175620951612e-09
+        },
+        {
+          "step": 0.025,
+          "power": -1.8714322952959865e-08,
+          "relative_weak_defect": 1.6263435636966777e-09,
+          "relative_difference_from_analytic": 1.640940658271166e-09
+        },
+        {
+          "step": 0.0125,
+          "power": -1.871432295328509e-08,
+          "relative_weak_defect": 1.608965202957299e-09,
+          "relative_difference_from_analytic": 1.623562297532041e-09
+        },
+        {
+          "step": 0.00625,
+          "power": -1.8714323017459687e-08,
+          "relative_weak_defect": 1.8202049355117927e-09,
+          "relative_difference_from_analytic": 1.8056078409399212e-09
+        }
+      ],
+      "material_reference_energy_rate": 1.0239443138522869e-06,
+      "water_pressure_work": 1.3842144289014868e-06,
+      "prescribed_far_motion_power": 1.7238869499577433e-08,
+      "prescribed_total_source_power": 1.3669755594019095e-06,
+      "endpoint_pressure_transform_work": -1.871432298366896e-08,
+      "exterior_field_power": 1.8714322983395784e-08,
+      "exterior_perturbation_energy_rate": 1.1256363622000192e-09,
+      "signed_material_backward_Euler_defect": 3.415557920655311e-07,
+      "positive_exterior_backward_Euler_defect": 3.498171216183377e-10,
+      "combined_energy_defect": 2.731422243965813e-19,
+      "relative_weak_work_defect": 1.4597094598228214e-11,
+      "normalized_without_water_pressure": 0.9999999999998026,
+      "normalized_without_far_motion": 0.01245390102856488
+    }
+  ],
+  "reference_energy": [
+    2.8689252034136687e-06,
+    2.87233260571298e-06,
+    2.8825720488515027e-06
+  ],
+  "current_water_volume": [
+    70.68580588030105,
+    70.6875355625747,
+    70.68926583061082
+  ],
+  "relative_work_gate": 2e-06,
+  "relative_exterior_identity_gate": 2e-08,
+  "interpretation": "Analytic envelope-directional work with step-refined scalar-potential diagnostics plus the quadratic exterior identity. Signed material finite-step defects are measured, not a dissipation or stability theorem.",
+  "limitations": [
+    "Uniform incompressible-water pressure bath; no phase transport or viscous heating is solved.",
+    "Loaded phase KKT and larger-load/spatial/time/source-parameter controls remain separate."
+  ],
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/diagnose_prepared_pressure_power.py": "ba0df6c279ef6ceae555be5a91f5ad8df8f4889d87225069ca1d52f95b498caf",
+    "validation/evidence/reference-model/circular-prepared-pressure-a5-h0p5-R30-m4-smoke-r1.json": "ca8e3bc1f0f369d6a099578caa06a872d4d7ea65c1627ccdebeecd0721ba1f47",
+    ".agent-runtime/reference-model/wilson-landis/circular-completed-prefix-envelope-work-control-r1/disk.msh": "1791624a1d9855cfc75b9e1a3aabda737caeb1f392ff7bcb6a7fcfae61960c16",
+    "build/reference-model/wilson-landis/circular-prepared-pressure-a5-h0p5-R30-m4-smoke-r1.e": "e42204662cfb2d5cf5a8d6c22e22b73ec3c9b67020869b7ab7b5a74434957104",
+    "build/reference-model/wilson-landis/circular-prepared-pressure-a5-h0p5-R30-m4-smoke-r1.csv": "7cf765982186d456ecd82a1d13eedf191ae4939be79ece3261aa432cac88ae43",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/model.py": "800a8ab8b723017ef1f7bc79df5a0ec383c7756217aa466d593c714122ff2bc5",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/circular_fixed_crack.py": "50f914f03829ce37f9add3304b0901d2afaf8455fa9eec90576760f656e25451",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/rectangular_circular_mesh.py": "533969016d687b60853dd6392728442f5eb85b0dc7e5f1580e115f7982f506b0",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/circular_mesh.py": "b93ee25666c89977c9bf878dc921084b26c6c168be343f2b7f016c90ccda209f",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/verify_exterior_loaded_reference.py": "de3dfeb1033985640439906224361de2a6954ad3b6645ac7b4cb4da0570145df",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/verify_prepared_pressure_history.py": "8c6dbff2cdb7963e7ba2f2ad77cacd2c1c0f173d71516713b3091e9f4acb868c",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/pressure_run_record.py": "870f252af712be58257014710c7f958c9d53ca7e0203ae219772b95851d81837",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/pressure_case_data.py": "65e6eeb1d846ab14dc41c7e0b8130dc8d5fb1a1b6c29d30cc6aa19602c408563",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/batched_pressure_potential.py": "2baa47fcebd1e163fb37d81a18c929f89560c941bcdca8813921f5b8729d6cde",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/pressure_potential_direction.py": "11e719fbb6a1a5b3d0ee83713572d4ccc026ec8cfac6770d7008ffd6327e355f"
+  }
+}

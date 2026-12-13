@@ -1,0 +1,44 @@
+{
+  "scope": "Visual inspection of canonical Eq118 and run-bound labeled benchmark diagnostics",
+  "checks": [
+    "Eq118 numbered and bracketed expressions remain on one line",
+    "Figure4 schematic and all four panel labels readable; boundaries, held damage and storage assumptions explicit",
+    "Figure5 source markers distinguished from new finite-domain sampled peaks",
+    "Figure6 local-time axes show the actual initial transient; crack extent thresholds are explicit",
+    "Pressure profile retains source-point pressure separately from interior values"
+  ],
+  "artifacts": {
+    "build/main.pdf": {
+      "pdf_sha256": "63ddfb4508670610cc772ba4468a0163859c8c15533d7847ab66f74b9056091c",
+      "render": ".agent-runtime/eg-corner-page30.png",
+      "render_sha256": "c177b9e27ed11f47b29bd81e27a5af411d6bc759a483d4453849db88249a30d3"
+    },
+    "build/reference-model/wilson-landis/figure-04-eg-explicit-diffuse-refined-labeled.pdf": {
+      "pdf_sha256": "b1c85fd3c9520ace0c01f674503416b79f1e41981cdb4cafc18f9a226c3ca688",
+      "render": ".agent-runtime/figure4-diffuse-refined-render.png",
+      "render_sha256": "ede954c1455d6f89b515570a9a84f2640dd6d26db8d48424d985809cd4517b0c"
+    },
+    "build/reference-model/wilson-landis/figure-05-caption-corrected-a5-a10-coarse-onset.pdf": {
+      "pdf_sha256": "e522867edb6516a480ba504071e02e6837a51d5a1ebeb68d3339006999373789",
+      "render": ".agent-runtime/figure5-a5-a10-render.png",
+      "render_sha256": "f2249ce08aa6266f0f242cf981fa6e0df709c57f52915cccc539e6765bca3875",
+      "rerender_identical_after_source_comparison_metadata": true
+    },
+    "build/reference-model/wilson-landis/figure-06-viscosity-initial-transient-labeled.pdf": {
+      "pdf_sha256": "7172112908782d23dce3411e84b768dae64a4304427757302755a4b8df730e4a",
+      "render": ".agent-runtime/figure6-transient-render.png",
+      "render_sha256": "8b2d91ae02c88f31d138d38c1fd586e72a5ab79798f2657d3bc0f326eb161708"
+    },
+    "build/reference-model/wilson-landis/figure-06-viscosity-initial-transient-labeled-pressure-profile.pdf": {
+      "pdf_sha256": "558c88ccc3ade07807509e55a60890edf11c0d229e34feeda5a305e889882d28",
+      "render": ".agent-runtime/kgd-axis-pressure-render.png",
+      "render_sha256": "3b85d6b506b42efbbc46d724229e5c2c124216a82cda6b8b309d56c2e1097e83"
+    },
+    "build/reference-model/water-only-t8-observables.pdf": {
+      "pdf_sha256": "e73c4a28afd88c9f48f2fe9640ae71f4a4893d9e582393b6f734986972af1326",
+      "render": ".agent-runtime/water-only-t8-observables-render.png",
+      "render_sha256": "f77bad75b95c23af0dfd63b6dc241cebcce2b14387da42ada4234852fe248b7a",
+      "inspection": "Inlet and mean pressure distinguished, gas absence explicit, damage growth shown; phase mass audit pending"
+    }
+  }
+}

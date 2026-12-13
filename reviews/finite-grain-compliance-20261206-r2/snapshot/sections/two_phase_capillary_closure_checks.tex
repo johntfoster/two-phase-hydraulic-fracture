@@ -1,0 +1,70 @@
+\subsubsection{Capillary compression with separate fluid masses}
+\label{sec:verification-capillary-compression}
+
+A closed compression box tests the finite solid and both compressible fluids
+with capillary work. The nondimensional data are $G=3$, $K=8$,
+$K_s=8/0.3$, $\phi_{s0}=0.8$, $G_{cs}=0.04$ and $\ell_s=0.6$.
+The solid, gas and water intrinsic reference densities are $2$, $0.8$ and
+$1.2$, respectively, and the fluid bulk moduli are
+$\grainmod{g}=4$ and $\grainmod{w}=8$. Damage is held at $\alpha=0.35$.
+The capillary energy and corresponding pressure difference are
+\begin{equation}
+ \gamma(S_g)=0.05+0.1S_g^2,\qquad \bar p_g-\bar p_w=0.2S_g.
+ \label{eq:verification-capillary-box-law}
+\end{equation}
+Starting from $\bar p_w=0.3$ and $S_g=0.25$, the prescribed motion is
+$\mathbf F=\operatorname{diag}(0.99-0.01t,0.98,1)$ for $0\leq t\leq0.3$.
+Both fluid masses and the solid reference mass remain fixed. An independent
+homogeneous calculation solves the two fluid-mass constraints for pressure
+and saturation at each deformation.
+
+The coupled calculation uses four quadratic elements, EG pressure and
+saturation, and three backward-Euler steps of size $0.1$. We test both
+intrinsic fluid velocities with independent solid velocity and relative
+volume fluxes with solid velocity recovered from displacement increments.
+All saved pressure, saturation, displacement and fluid-rate fields agree
+with the homogeneous reference to absolute errors below
+$2.8\times10^{-15}$. The largest phase-mass defect is
+$3.53\times10^{-15}$. The aggregate mechanical power, independently
+differentiated stored energy along the fixed-mass path, and intrinsic
+viscous heating agree within $7.29\times10^{-13}$. The coupled Jacobian's
+largest relative Frobenius difference from finite differences is
+$5.89\times10^{-8}$. These tests verify capillary storage and work during
+homogeneous compression; spatial capillary transport requires a separate
+reference problem.
+
+\subsubsection{Intrinsic flow through prescribed openings}
+\label{sec:verification-intrinsic-openings}
+
+The fixed-opening checks use the active intrinsic shear potential, with
+prescribed nondimensional viscosities $\mu_g^{\rm visc}=0.2$ and
+$\mu_w^{\rm visc}=1$. Fully damaged stationary slits have total fluid
+fraction $0.8$. For each fluid we test uniform phase fractions approximately
+$8\times10^{-7}$, $0.2$, $0.6$ and $0.8$, and compare the volume flux
+with Eq.~\eqref{eq:ct-flow-plate-limit}. Widths $0.5$, $1$ and $2$
+check the cubic aperture dependence. Separate gas and water sequences with
+solid reference fractions $10^{-3}$, $10^{-6}$ and $10^{-9}$ approach
+the pure-fluid Poiseuille limits. The material remains the same finite
+solid law with positive admissible reference data, and the actual fluid
+fraction enters each analytical flux. An intermediate-damage channel also
+checks the combined Darcy--Brinkman solution. Across the twenty cases,
+the largest relative flux error is $5.93\times10^{-9}$.
+
+A variable-fraction test checks both the reciprocal-fraction test gradient
+and aggregate viscous work. On $0\leq x\leq1$, set
+\begin{equation}
+ \phi_w=0.8(0.3+0.3x),\qquad \phi_g=0.8(0.7-0.3x),\qquad
+ \mathbf v_s=0.2x\mathbf e_y.
+ \label{eq:verification-variable-fraction-state}
+\end{equation}
+Manufactured body forces give the intrinsic velocities
+$\mathbf v_w=(1+0.3x)\mathbf e_y$ and
+$\mathbf v_g=(0.7-0.1x)\mathbf e_y$. Their relative fluxes are quadratic,
+so the quadratic flow fields represent them exactly. The integrated relative
+volume fluxes are $Q_w=0.38$ and $Q_g=0.248$. Viscous heating is $0.0324$
+for water and $0.00088$ for gas. The signed aggregate viscous work on the
+prescribed solid rate is $0.0216$ and $-0.00176$, respectively. Together
+with body and boundary work, the fluid and solid test terms recover the
+nonnegative heating. The largest absolute weak-work defect across the
+opening checks is $5.01\times10^{-15}$. The separate propagating-opening
+study must still establish its measured aperture range and near-tip limit.

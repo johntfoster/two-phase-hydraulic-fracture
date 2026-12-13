@@ -1,0 +1,130 @@
+{
+  "case": "both-phase-ev-gas-water-n24-entropy1000-r1",
+  "passed": true,
+  "history": [
+    {
+      "time": 0.0,
+      "minimum_J": 0.9999987726734058,
+      "minimum_pore_by_entity": {
+        "volume": 0.199999299708848,
+        "facet": 0.1999992419547777,
+        "corner": 0.19999921378711927
+      },
+      "minimum_density_ratio": 1.0,
+      "raw_saturation_bounds": [
+        0.24999999999999994,
+        0.25
+      ],
+      "raw_damage_bounds": [
+        0.0,
+        1.0
+      ],
+      "passed": true
+    },
+    {
+      "time": 0.05,
+      "minimum_J": 0.9999987726734058,
+      "minimum_pore_by_entity": {
+        "volume": 0.199999299708848,
+        "facet": 0.1999992419547777,
+        "corner": 0.19999921378711927
+      },
+      "minimum_density_ratio": 1.0,
+      "raw_saturation_bounds": [
+        0.24999999999999994,
+        0.25
+      ],
+      "raw_damage_bounds": [
+        0.0,
+        1.0
+      ],
+      "passed": true
+    },
+    {
+      "time": 0.1,
+      "minimum_J": 0.9999987887615361,
+      "minimum_pore_by_entity": {
+        "volume": 0.1999993214544188,
+        "facet": 0.19999926491814712,
+        "corner": 0.19999923357122296
+      },
+      "minimum_density_ratio": 0.9999999999819148,
+      "raw_saturation_bounds": [
+        0.24646868158096297,
+        0.2500510864189926
+      ],
+      "raw_damage_bounds": [
+        0.0,
+        1.0
+      ],
+      "passed": true
+    },
+    {
+      "time": 0.15000000000000002,
+      "minimum_J": 0.9999987615212133,
+      "minimum_pore_by_entity": {
+        "volume": 0.19999935482988018,
+        "facet": 0.19999929945326733,
+        "corner": 0.19999926614050012
+      },
+      "minimum_density_ratio": 1.0000000000025202,
+      "raw_saturation_bounds": [
+        0.24345076080378242,
+        0.24999998021364334
+      ],
+      "raw_damage_bounds": [
+        0.0,
+        1.0
+      ],
+      "passed": true
+    },
+    {
+      "time": 0.2,
+      "minimum_J": 0.9999987430609538,
+      "minimum_pore_by_entity": {
+        "volume": 0.1999993887849777,
+        "facet": 0.199999334273384,
+        "corner": 0.1999992996560509
+      },
+      "minimum_density_ratio": 1.0000000000216145,
+      "raw_saturation_bounds": [
+        0.2408084684730266,
+        0.24999996839174138
+      ],
+      "raw_damage_bounds": [
+        0.0,
+        1.0
+      ],
+      "passed": true
+    }
+  ],
+  "every_saved_state": true,
+  "phase_field_storage": {
+    "pw": "nodal_CG1",
+    "sg": "nodal_CG1"
+  },
+  "polynomial_positivity_certificate": false,
+  "points_per_element": 36,
+  "samples_per_entity": {
+    "volume": 46080,
+    "facet": 46080,
+    "corner": 11520
+  },
+  "scope": "Run the complete batched domain audit after source-bound qualification.\n\nThe scalar comparison covers every saved state and each entity class in five\ncompleted histories. Preserve its original physical bounds and every current\nsample. This reader does not replace mass, work or opening-resolution gates.\n",
+  "beta_s": 0.04,
+  "grain_compliance_choice": "physical",
+  "elapsed_seconds": 1.3413617250043899,
+  "bound_tolerance": 7.105427357601002e-15,
+  "scalar_history_equivalence_qualified": true,
+  "qualification": "validation/evidence/reference-model/compliant-domain-batch-full-history-qualification-r1.json",
+  "original_scalar_audits_unchanged": true,
+  "opening_resolution_item9": "outstanding",
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/audit_qualified_compliant_domain.py": "80d96b5efa10c22bd05e94752ffff458b4dbc368306259e6dc0a7198b474ef61",
+    "validation/evidence/reference-model/both-phase-ev-gas-water-n24-entropy1000-r1.json": "96096fd5f06e65b310269e875d543bb5d3b0b2b17343afc05e5eda2a3a7da8b6",
+    "validation/evidence/reference-model/compliant-domain-batch-full-history-qualification-r1.json": "909ae31228badc8f29ccbffa090fca496bc51396a1e6cce0a45b18ee626e0e87",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/diagnose_compliant_admissibility_batched.py": "2702c0fe2530c976cf35cb30fdc01c36d4743261a0761a1a0dbb5fff69a26d47",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/damaged_grain_field_reference.py": "aa25527946fc578eea6ad57527803521a32dfd19c3229f3e9dc69aebd104e95f",
+    "build/reference-model/both-phase-ev-gas-water-n24-entropy1000-r1.e": "43e4b5dbcb1ffb85fe27f983227e9084c99bf6afc8fdd88f6b729f2e180026d8"
+  }
+}

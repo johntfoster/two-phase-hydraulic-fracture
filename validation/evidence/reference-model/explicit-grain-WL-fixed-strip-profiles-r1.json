@@ -1,0 +1,100 @@
+{
+  "scope": "Fresh fixed-strip Figures2/3 with one solid and explicit beta_s=0.\n\nPreserve the archived fixed-strip geometry, flow, cutoff and solver choices.\nAdapt only the material input interface to the current one-solid energy.\nThe named legacy flux-gradient closure and published viscosity correction\nremain benchmark specializations. Prescribed fields do not verify propagation.\n",
+  "mode": "profiles",
+  "records": [
+    {
+      "h": 0.25,
+      "opening": 0.01,
+      "scaled": true,
+      "permeability": 0.001,
+      "critical_stretch": 1.002,
+      "output_base": "build/reference-model/wilson-landis/explicit-grain-WL-fixed-strip-profiles-r1/case000",
+      "input_sha256": "24170e575cc5ad3c89b60569867dcba30965e7cd03a1a9329da46e2d573facff",
+      "command": [
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/damaged-grain-compliance-cohort-r1/moose_app/four_phase_fracture-opt",
+        "--n-threads=1",
+        "-i",
+        ".agent-runtime/reference-model/wilson-landis/explicit-grain-WL-fixed-strip-profiles-r1/case000.i",
+        "Outputs/file_base=build/reference-model/wilson-landis/explicit-grain-WL-fixed-strip-profiles-r1/case000"
+      ],
+      "exit_code": 0,
+      "library_verified": true,
+      "observed_process": {
+        "pid": 1758751,
+        "birth_ticks": 4877975,
+        "libraries": {
+          "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/damaged-grain-compliance-cohort-r1/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "f79f04a964e664433c6c673316f7dcf7b783399ac11807743939f6bba34284a5"
+        }
+      },
+      "elapsed_seconds": 1.6351697444915771,
+      "material_interface": "one_solid_s_g_w",
+      "beta_s": 0.0,
+      "grain_compliance_choice": "explicit_zero",
+      "original_generator_sha256": "d42a543cf33bf5bed6a68b0f6754d44f3411e5348e32157594c25525696c0b3b",
+      "only_changes": "one-solid input vectors and required explicit zero compliance",
+      "volume_flow": 0.21391755780799,
+      "discrete_slit_reference": 8.333333333333335e-08,
+      "darcy_matrix_reference": 0.2,
+      "relative_difference_from_slit": 2567009.693695879
+    },
+    {
+      "h": 0.25,
+      "opening": 2.0,
+      "scaled": true,
+      "permeability": 0.001,
+      "critical_stretch": 1.002,
+      "output_base": "build/reference-model/wilson-landis/explicit-grain-WL-fixed-strip-profiles-r1/case001",
+      "input_sha256": "cbe6625c130c23cfdf4595e0c65b7a2718cf2d1984bd4f5255065ff4adb7fdb9",
+      "command": [
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/damaged-grain-compliance-cohort-r1/moose_app/four_phase_fracture-opt",
+        "--n-threads=1",
+        "-i",
+        ".agent-runtime/reference-model/wilson-landis/explicit-grain-WL-fixed-strip-profiles-r1/case001.i",
+        "Outputs/file_base=build/reference-model/wilson-landis/explicit-grain-WL-fixed-strip-profiles-r1/case001"
+      ],
+      "exit_code": 0,
+      "library_verified": true,
+      "observed_process": {
+        "pid": 1758833,
+        "birth_ticks": 4878140,
+        "libraries": {
+          "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/damaged-grain-compliance-cohort-r1/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "f79f04a964e664433c6c673316f7dcf7b783399ac11807743939f6bba34284a5"
+        }
+      },
+      "elapsed_seconds": 1.6435632705688477,
+      "material_interface": "one_solid_s_g_w",
+      "beta_s": 0.0,
+      "grain_compliance_choice": "explicit_zero",
+      "original_generator_sha256": "d42a543cf33bf5bed6a68b0f6754d44f3411e5348e32157594c25525696c0b3b",
+      "only_changes": "one-solid input vectors and required explicit zero compliance",
+      "volume_flow": 0.88725830201674,
+      "discrete_slit_reference": 0.6666666666666666,
+      "darcy_matrix_reference": 0.2,
+      "relative_difference_from_slit": 0.33088745302511025
+    }
+  ],
+  "completed_cases": 2,
+  "requested_cases": 2,
+  "passed": true,
+  "execution_and_interface_only": true,
+  "figure_agreement_established": false,
+  "physical_intrinsic_flow_or_propagation_verified": false,
+  "library_sha256": "f79f04a964e664433c6c673316f7dcf7b783399ac11807743939f6bba34284a5",
+  "library_unchanged": true,
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/fixed_strip_explicit_grain.py": "310d95964022909380e878379826935198ccaf60bb2dbb2b6d5b70e04b3cb38e",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/fixed_strip.py": "d42a543cf33bf5bed6a68b0f6754d44f3411e5348e32157594c25525696c0b3b",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/damaged-grain-compliance-cohort-r1/moose_app/four_phase_fracture-opt": "57e4f75b92a5bfb03969808d73a10c0b24f043e1af08ef3246019d127d5c375a",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/damaged-grain-compliance-cohort-r1/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "f79f04a964e664433c6c673316f7dcf7b783399ac11807743939f6bba34284a5",
+    "build/reference-model/wilson-landis/explicit-grain-WL-fixed-strip-profiles-r1/case000.csv": "454b3b919a759ef7db495adc61e94c1639c71683c9d0899196b4dff05fb33e0d",
+    "build/reference-model/wilson-landis/explicit-grain-WL-fixed-strip-profiles-r1/case000_profile_0001.csv": "8f56a1790dd0272bf290a5d7e68a8fca70b76424f91872124f625dd806dc53ea",
+    "build/reference-model/wilson-landis/explicit-grain-WL-fixed-strip-profiles-r1/case000_profile_0000.csv": "b04f33e1ac0868f15999bd153427f2f4500ab8d5c4f8face654c2df5a1cd8fce",
+    ".agent-runtime/reference-model/wilson-landis/explicit-grain-WL-fixed-strip-profiles-r1/case000.i": "24170e575cc5ad3c89b60569867dcba30965e7cd03a1a9329da46e2d573facff",
+    ".agent-runtime/reference-model/wilson-landis/explicit-grain-WL-fixed-strip-profiles-r1/case000.log": "9e708fc2a31abe33dcc5b4e26f5ffa50bf653914f8d873e132dedc1ccb399162",
+    "build/reference-model/wilson-landis/explicit-grain-WL-fixed-strip-profiles-r1/case001.csv": "abbbabf077f9afba302da7c1d1424280bd87900001c9169e83d7f1f492ee0ff1",
+    "build/reference-model/wilson-landis/explicit-grain-WL-fixed-strip-profiles-r1/case001_profile_0000.csv": "b04f33e1ac0868f15999bd153427f2f4500ab8d5c4f8face654c2df5a1cd8fce",
+    "build/reference-model/wilson-landis/explicit-grain-WL-fixed-strip-profiles-r1/case001_profile_0001.csv": "ae96567eeb86d3def2bf067805b92c08f29fa5dcf203b2224fe4e91487569505",
+    ".agent-runtime/reference-model/wilson-landis/explicit-grain-WL-fixed-strip-profiles-r1/case001.i": "cbe6625c130c23cfdf4595e0c65b7a2718cf2d1984bd4f5255065ff4adb7fdb9",
+    ".agent-runtime/reference-model/wilson-landis/explicit-grain-WL-fixed-strip-profiles-r1/case001.log": "b84947f2e4bd410ddd7ed927f7d78f4c8c2d4ab8d176476ec54a40aeb86f2798"
+  }
+}

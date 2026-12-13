@@ -1,0 +1,37 @@
+{
+  "stage": "stopped_for_inspection",
+  "passed": false,
+  "started_unix": 1796766594.5603802,
+  "stages": [
+    {
+      "label": "KGD-first-profile-mpi4-t0p15002-dt0p005-r1",
+      "exit_code": 0,
+      "receipt": "validation/evidence/reference-model/KGD-first-profile-mpi4-t0p15002-dt0p005-r1.json"
+    }
+  ],
+  "full_KGD_agreement_verified": false,
+  "temporal_convergence_established": false,
+  "physical_opening_resolution_verified": false,
+  "observed_unix": 1796772478.7463195,
+  "verified_live_prerequisite": {
+    "pid": 2682623,
+    "birth_ticks": 21834920
+  },
+  "source_time_comparison": "validation/evidence/reference-model/KGD-onset-mpi4-refined-time-comparison-r1.json",
+  "source_time_working_target_checks": {
+    "pressure": true,
+    "displacement_increment": true,
+    "relative_volume_flux": false,
+    "maximum_absolute_damage_difference": true,
+    "inlet_pressure": true,
+    "upper_offset_displacement_increment": true
+  },
+  "provisional_profiles_pending_time_refinement": true,
+  "fixed_normalized_step": 0.005,
+  "error": "AssertionError()",
+  "traceback": "Traceback (most recent call last):\n  File \"/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/queue-KGD-first-profile-MPI4-r1.py\", line 42, in <module>\n    run(case,[py,'validation/reference_model/wilson_landis/continue_verified_mpi_kgd_r3.py',source,\n  File \"/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/queue-KGD-first-profile-MPI4-r1.py\", line 23, in run\n    assert code==0 and receipt.exists();r=json.loads(receipt.read_text());assert r.get('exit_code',0)==0 and r.get('passed',True)\nAssertionError\n",
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/queue-KGD-first-profile-MPI4-r1.py": "128b6308a3cff975e4a4795509ec4a3398479bf111169eb770725d2b8db66b4d",
+    "validation/evidence/reference-model/KGD-first-profile-mpi4-t0p15002-dt0p005-r1.json": "12d7a7a4bd5d1b6fba613835b5848ae82292ffb162a8e1c9e97cc9de11ca0d51"
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "scope": "Replay the existing damage inequality at each accepted loading frame.\n\nTrace: eq:ct-damage and eq:ct-irreversibility. The assembled damage audit and\nits gates are unchanged. Read the selected current frame and its actual previous\nframe from one closed, successfully executed, zero-compliance benchmark.\nInitial equilibrium, phase balances and work require their separate checks.\n",
+  "case": "KGD-main-iteration80-accepted-step-r1",
+  "passed": true,
+  "selected_states": [
+    144
+  ],
+  "all_requested_states_audited": true,
+  "all_noninitial_saved_states_selected": false,
+  "original_damage_audit_bytecode_unchanged": true,
+  "previous_accepted_state_used_without_interpolation": true,
+  "initial_equilibrium_audited": false,
+  "full_coupled_acceptance_established": false,
+  "records": [
+    {
+      "scope": "Independent nodal damage inequality for rate-free circular benchmark states.\n\nAssemble the reference weak damage derivative of the explicit-compliance\npressure potential. Retain the previous accepted nodal damage as lower bound.\nReport the common inactive-set norm independently of the nonlinear algorithm.\nSaved-state selection preserves the recorded execution status. A deliberately\nstopped history can supply its last accepted state only with its actual stop\nrecord. This damage-only check does not replace mass, mechanics or fluid work.\n",
+      "case": "KGD-main-iteration80-accepted-step-r1",
+      "old_case": "KGD-main-iteration80-accepted-step-r1",
+      "old_state": 143,
+      "passed": true,
+      "time": 2034609.8437499998,
+      "old_time": 2033083.9648437498,
+      "execution_exit_code": 0,
+      "accepted_saved_prefix_only": false,
+      "damage_KKT_divided_by_Gc": 1.8002724385745237e-12,
+      "common_scaled_inactive_damage_l2": 4.8136045610601774e-17,
+      "common_bound_classification_tolerance": 1e-08,
+      "damage_row_scaling": 106666.66666666667,
+      "maximum_bound_violation": 0.0,
+      "fixed_seed_error": 0.0,
+      "omission_controls": {
+        "without_gradient": 0.4301794572426222,
+        "without_local": 0.4301794572424972
+      },
+      "gates": {
+        "damage_KKT_divided_by_Gc": 0.0001,
+        "common_scaled_inactive_damage_l2": 1e-12,
+        "maximum_bound_violation": 7.105427357601002e-15
+      },
+      "full_coupled_acceptance_established": false,
+      "state": 144,
+      "previous_state": 143
+    }
+  ],
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/close_accepted_mpi_prefix.py": "25893560637ce6cc4979ebf2c9852a5aef10d360541aa95c278609aa4c32327a",
+    "validation/evidence/reference-model/KGD-main-iteration80-one-step-r1.json": "12650aaec6a1b807007f795277eca3d774e00cb70e5d16b61e62b2a157e29b67",
+    "provenance/KGD-main-iteration80-microstep-stop-20261210-r1.json": "652a9a2cdc9a03489c39206212d087f533c06fef9efe177bf47aa71cddfc7eee",
+    "provenance/KGD-main-iteration80-microstep-stop-request-20261210-r1.json": "d2ed0c94b7ccdc8d005db7e6b3999012b7ad7e4f7bfdcc675f4e4d3639186014",
+    ".agent-runtime/reference-model/wilson-landis/KGD-main-iteration80-one-step-r1/flow.i": "bf6427bcea203e409793c1e2f91e502bcbcb2a692e0cc8ee5280d5397c58325c",
+    ".agent-runtime/reference-model/wilson-landis/KGD-main-iteration80-accepted-step-r1/flow.i": "8314db6ca34301f34ef1a254e4cab525b4e9b85a29d3743d95150ba8fc623685",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/damaged-grain-compliance-cohort-r1/moose_app/four_phase_fracture-opt": "57e4f75b92a5bfb03969808d73a10c0b24f043e1af08ef3246019d127d5c375a",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/damaged-grain-compliance-cohort-r1/moose_app/lib/libfour_phase_fracture-opt.so.0": "f79f04a964e664433c6c673316f7dcf7b783399ac11807743939f6bba34284a5",
+    "build/reference-model/wilson-landis/KGD-main-iteration80-one-step-r1.e": "806b2b382d49f960c54ac2b94e50af7f401c3c147ffd6ae244c818e811ba4630",
+    "build/reference-model/wilson-landis/KGD-main-iteration80-one-step-r1.csv": "8dffd4d4f219128ac373fa5c4d6bcb6507ea547c183aa4a34a0ce926c6040f90",
+    "build/reference-model/wilson-landis/KGD-main-iteration80-accepted-step-r1.e": "806b2b382d49f960c54ac2b94e50af7f401c3c147ffd6ae244c818e811ba4630",
+    "build/reference-model/wilson-landis/KGD-main-iteration80-accepted-step-r1.csv": "8dffd4d4f219128ac373fa5c4d6bcb6507ea547c183aa4a34a0ce926c6040f90",
+    ".agent-runtime/reference-model/wilson-landis/KGD-main-iteration80-accepted-step-r1/KGD-main-iteration80-accepted-step-r1.log": "2270c0f2b002e896346a8684e5f52c9b6dfc81c8acb117d68b099c9b338de37a",
+    ".archive/KGD-main-iteration80-accepted-step-r1-native-source/0144-mesh.cpa.gz/1/split-1-0.gz": "6c38fab193b10df559955639804da5315eff93a27fc816d988a212cba60bcc4c",
+    ".archive/KGD-main-iteration80-accepted-step-r1-native-source/0144-mesh.cpa.gz/1/header.gz": "2af46d1e78dc69163785c104be5661a20456ec91eb59f15fbe9fb73254d81c0b",
+    ".archive/KGD-main-iteration80-accepted-step-r1-native-source/0144-mesh.cpa.gz/meta_data_mesh.rd/data": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    ".archive/KGD-main-iteration80-accepted-step-r1-native-source/0144-mesh.cpa.gz/meta_data_mesh.rd/header": "cd4949de555a87fbb1b71eb4560e7188af2cc180f6e560eae71ffe486e62f2ee",
+    ".archive/KGD-main-iteration80-accepted-step-r1-native-source/0144-restart-3.rd/data": "5893fe83a92f116539165faf7373ff1a8661d929fdd48c10d12fdf194dd2d769",
+    ".archive/KGD-main-iteration80-accepted-step-r1-native-source/0144-restart-3.rd/header": "0bd48375a17bf4f7dcff3cbc48b2c48c7f7ce016477227869954fe412a5dbf77",
+    ".archive/KGD-main-iteration80-accepted-step-r1-native-source/0144-restart-0.rd/data": "5dfe1c57fca2dc49cbbe06ff5fdf251714e29b686be1508b7ecefdac09f742dd",
+    ".archive/KGD-main-iteration80-accepted-step-r1-native-source/0144-restart-0.rd/header": "557087916be212bb6beee58b5b29c1e08ae6701581b2be0c40118aa9ba57d9db",
+    ".archive/KGD-main-iteration80-accepted-step-r1-native-source/0144-restart-1.rd/data": "cc818e7c9977107a851abec93bb9a7781c5d08323da138857ebf6be844290aca",
+    ".archive/KGD-main-iteration80-accepted-step-r1-native-source/0144-restart-1.rd/header": "4613b7c188b11523b15b0bcd203f4f79787d0535d33a71ebefbc6089f4e0365f",
+    ".archive/KGD-main-iteration80-accepted-step-r1-native-source/0144-restart-2.rd/data": "cd1de86769d5f9d113ec1d8d40b38f23050cd119a4435100212f8ae2aa76a041",
+    ".archive/KGD-main-iteration80-accepted-step-r1-native-source/0144-restart-2.rd/header": "92e6843c5598b91176f6ce02a842a7b4f7605c548de14ba9c2e7682da0afa485",
+    "validation/evidence/reference-model/KGD-main-iteration80-accepted-step-r1.json": "442fb1ac0682ded484dc11e76d216a8b23a355aff710fa9d6d57a7636f0f2449",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/verify_saved_damage_kkt.py": "714c4e1f2e7e3a40b3c3d2cec4ddc95f4289e3d82178909c84d933f8fa6b1a35",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/damaged_grain_field_reference.py": "aa25527946fc578eea6ad57527803521a32dfd19c3229f3e9dc69aebd104e95f",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/model.py": "800a8ab8b723017ef1f7bc79df5a0ec383c7756217aa466d593c714122ff2bc5",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/circular_kgd_fields.py": "119d62f335eec0be4f7ab3dd709559cb5eb7ee26a0bdd961b80c51c824cad520",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/pressure_potential_direction.py": "11e719fbb6a1a5b3d0ee83713572d4ccc026ec8cfac6770d7008ffd6327e355f",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/batched_pressure_potential.py": "2baa47fcebd1e163fb37d81a18c929f89560c941bcdca8813921f5b8729d6cde",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/verify_saved_damage_history.py": "58089ecb8ae2d35852a5112802fc5964e91f8415b4f6eb17729fa65080acf184"
+  }
+}

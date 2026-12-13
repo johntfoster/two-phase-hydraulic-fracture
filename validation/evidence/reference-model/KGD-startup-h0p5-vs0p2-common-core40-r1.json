@@ -1,0 +1,212 @@
+{
+  "scope": "Compare audited KGD fields on an explicit common Cartesian region.\n\nKeep different adaptive histories intact. Select actual saved states without\ninterpolation, compare independently prepared initial fields separately, and\nintegrate total EG pressure and Q2 fields on the common core partition.\nThis diagnostic does not establish temporal or whole-domain mesh convergence.\n",
+  "diagnostic_completed": true,
+  "same_field_control": false,
+  "coarse_case": "KGD-h0p5-monitored-large-start-r1",
+  "fine_case": "KGD-h0p2-prescribed-seed-start-r1",
+  "matched_physical_parameters": [
+    "regime",
+    "G",
+    "K",
+    "K_s",
+    "Gc",
+    "ell_s",
+    "reference_solid_fraction",
+    "water_bulk",
+    "beta_s",
+    "viscosity",
+    "permeability",
+    "Q_full_per_unit_height",
+    "opening_scale",
+    "darcy_exponent",
+    "cutoff_stretch",
+    "Eprime",
+    "nu",
+    "ell0",
+    "time_scale",
+    "radius",
+    "modes",
+    "exterior_G",
+    "exterior_K",
+    "initial_half_length",
+    "nl_abs_tol",
+    "nl_rel_tol",
+    "residual_row_scaling",
+    "pressure_row_scaling_factor",
+    "apparent_viscosity_geometry",
+    "flow_specialization",
+    "core_height"
+  ],
+  "spacings": [
+    0.5,
+    0.2
+  ],
+  "same_spacing_extent_control": false,
+  "actual_mesh_core_widths": [
+    120.0,
+    120.0
+  ],
+  "identical_complete_saved_time_histories_required": false,
+  "integration_domain": {
+    "reference_x": [
+      0,
+      40.0
+    ],
+    "reference_y": [
+      0,
+      4.0
+    ],
+    "area": 160.0
+  },
+  "integration": "Three-point tensor Gaussian quadrature on every cell of the union of actual core edge grids; edge coordinates rounded to12decimal places",
+  "independently_prepared_initial_states": true,
+  "compared_equation_sections": [
+    "Kernels",
+    "DGKernels",
+    "ScalarKernels",
+    "BCs",
+    "Bounds",
+    "Materials",
+    "Variables"
+  ],
+  "prescribed_seed_bound_equivalence": {
+    "explicit_prescribed_seed_lower_bound": [
+      false,
+      true
+    ],
+    "only_normalization": "Exact ConstantBounds lower d=1 on prescribed starter; original old-value lower and unit upper retained",
+    "exact_seed_and_all_physical_audits_required": true
+  },
+  "saved_states_selected_without_interpolation": true,
+  "initial_state_included_separately": true,
+  "matching_stage_kind": "physical time; not equal crack length",
+  "temporal_accuracy_verified": false,
+  "solution_transferred_between_meshes": false,
+  "records": [
+    {
+      "requested_normalized_time": 0.0,
+      "indices": [
+        0,
+        0
+      ],
+      "actual_normalized_times": [
+        0.0,
+        0.0
+      ],
+      "absolute_time_difference": 0.0,
+      "normalized_time_matching_tolerance": 1e-12,
+      "metrics": {
+        "displacement": {
+          "absolute_reference_core_L2_difference": 4.641814756894208e-10,
+          "fine_reference_core_L2_norm": 1.4027921730288041e-09,
+          "relative_L2_difference": 0.3308982503710402,
+          "maximum_sampled_absolute_difference": 2.1394215375895205e-10
+        },
+        "displacement_increment": {
+          "absolute_reference_core_L2_difference": 0.0,
+          "fine_reference_core_L2_norm": 0.0,
+          "relative_L2_difference": null,
+          "maximum_sampled_absolute_difference": 0.0
+        },
+        "pressure": {
+          "absolute_reference_core_L2_difference": 0.0,
+          "fine_reference_core_L2_norm": 0.0,
+          "relative_L2_difference": null,
+          "maximum_sampled_absolute_difference": 0.0
+        },
+        "relative_volume_flux": {
+          "absolute_reference_core_L2_difference": 0.0,
+          "fine_reference_core_L2_norm": 0.0,
+          "relative_L2_difference": null,
+          "maximum_sampled_absolute_difference": 0.0
+        },
+        "damage": {
+          "absolute_reference_core_L2_difference": 0.03953748256806168,
+          "fine_reference_core_L2_norm": 2.223648186299938,
+          "relative_L2_difference": 0.017780457723328293,
+          "maximum_sampled_absolute_difference": 0.11081730748692109
+        }
+      }
+    },
+    {
+      "requested_normalized_time": 0.01002,
+      "indices": [
+        1,
+        1
+      ],
+      "actual_normalized_times": [
+        0.01002,
+        0.01002
+      ],
+      "absolute_time_difference": 0.0,
+      "normalized_time_matching_tolerance": 1e-12,
+      "metrics": {
+        "displacement": {
+          "absolute_reference_core_L2_difference": 2.114894058577016e-06,
+          "fine_reference_core_L2_norm": 2.1552430392791024e-05,
+          "relative_L2_difference": 0.09812786864558985,
+          "maximum_sampled_absolute_difference": 2.3272363167463635e-06
+        },
+        "displacement_increment": {
+          "absolute_reference_core_L2_difference": 2.114688435959592e-06,
+          "fine_reference_core_L2_norm": 2.1551082751661115e-05,
+          "relative_L2_difference": 0.0981244636442499,
+          "maximum_sampled_absolute_difference": 2.3270352587935425e-06
+        },
+        "pressure": {
+          "absolute_reference_core_L2_difference": 2.0462839259868347e-06,
+          "fine_reference_core_L2_norm": 1.0009813568382055e-05,
+          "relative_L2_difference": 0.204427776002784,
+          "maximum_sampled_absolute_difference": 1.617877434164036e-07
+        },
+        "relative_volume_flux": {
+          "absolute_reference_core_L2_difference": 2.8435123133547555e-09,
+          "fine_reference_core_L2_norm": 4.541913961420441e-09,
+          "relative_L2_difference": 0.6260603651913903,
+          "maximum_sampled_absolute_difference": 1.622899992444887e-08
+        },
+        "damage": {
+          "absolute_reference_core_L2_difference": 0.05130119898484967,
+          "fine_reference_core_L2_norm": 2.243042510657839,
+          "relative_L2_difference": 0.022871255779188988,
+          "maximum_sampled_absolute_difference": 0.10736971001641493
+        }
+      }
+    }
+  ],
+  "whole_domain_spatial_convergence_verified": false,
+  "full_KGD_agreement_verified": false,
+  "physical_opening_resolution_verified": false,
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/compare_kgd_common_region.py": "a9b5ec8ff53099ec7d2bcd17867eb6a95877e7b2e11e416a17deb4c170c5bfcf",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/common_core_quadrature.py": "24ba339e4dd26546de5feb7897648227ee22ddc4ce58d4df43b736fdf8de5748",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/rectangular_core_lookup.py": "73afa79a68e4753c1ac3704dd57df696ee717b8457ab66bb760f9d7e45fe656c",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/circular_kgd_fields.py": "119d62f335eec0be4f7ab3dd709559cb5eb7ee26a0bdd961b80c51c824cad520",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/compare_joint_startup_scales.py": "0acf5866817061d553b07de663337fa4733fb140a0e8f2f8afb6ba98fd9e33c2",
+    "validation/evidence/reference-model/KGD-h0p5-monitored-large-start-r1-original-audits-r2-common-damage.json": "d99272167465a322a9b976412045cb2175fa861af1216d768ed27807b8733e70",
+    "validation/evidence/reference-model/KGD-h0p5-monitored-large-start-r1-original-audits-r2-damage-history.json": "f7b7257ac3eb033e80c9f5d9eb276b41586773e0e61986b402ec6f53152ad277",
+    "validation/evidence/reference-model/KGD-h0p5-monitored-large-start-r1-original-audits-r2-mass.json": "09590b216328e1d44817de9c2833d215b0fd3b4d9372035698c0398e36618184",
+    "validation/evidence/reference-model/KGD-h0p5-monitored-large-start-r1-original-audits-r2-admissibility.json": "017c02feb6a35e1a595155d3bc8c7861f3e45288e0f60ab49a1619c56d80e888",
+    "validation/evidence/reference-model/KGD-h0p5-monitored-large-start-r1-constraint-work-history-r1.json": "f6bdc2a9fd48a062bf4a960d15e85cf6a7533db1d2ef46252fa491dd96de13af",
+    "validation/evidence/reference-model/KGD-h0p5-monitored-large-start-r1-original-audits-r2-matrix-storage.json": "06051f4547f42e2e6ff4a6646203c7287fd9a8105f09c17c8eb3737f1de13dc5",
+    "validation/evidence/reference-model/KGD-h0p5-monitored-large-start-r1-constraint-audits-r1-execution.json": "bf79ce9d7633980c5312bb8722d23ca97a8b3f6cfb8b5416c55713dc511d7db8",
+    "validation/evidence/reference-model/KGD-h0p5-monitored-large-start-r1.json": "01f485009f7ad7c362b8fa0602a4b14d11c121b13c6e4998491b1f8a2c206b3c",
+    "build/reference-model/wilson-landis/KGD-h0p5-monitored-large-start-r1.e": "d75f93ba6ef97bb63a3a4f1fc834a0b8a1f314131796310c1d16535a06702261",
+    "validation/evidence/reference-model/KGD-h0p2-prescribed-seed-start-r1-original-audits-r2-common-damage.json": "cfcdd2e70638c1ec33bcbac1d0bd26cc0873f08eab49b6fb770b3c54475c6eda",
+    "validation/evidence/reference-model/KGD-h0p2-prescribed-seed-start-r1-original-audits-r2-damage-history.json": "4219705898cac4721785da3ca1c569b905cc5dbd2b3ba33cea17d5196aff0e10",
+    "validation/evidence/reference-model/KGD-h0p2-prescribed-seed-start-r1-original-audits-r2-mass.json": "5316030f10a278b5289a04198fd22b42eee6bf1c964e89c9ff1539541d0e8fa0",
+    "validation/evidence/reference-model/KGD-h0p2-prescribed-seed-start-r1-original-audits-r2-admissibility.json": "ebeb80e31335e5ee5e354a025003a4f3c02b48ea4f8a45201c062ba2c683828b",
+    "validation/evidence/reference-model/KGD-h0p2-prescribed-seed-start-r1-constraint-work-history-r2.json": "c7e5107f9060c150bc381787985e639aa7ce9f227e2442aba775ce9258c5d779",
+    "validation/evidence/reference-model/KGD-h0p2-prescribed-seed-start-r1-original-audits-r2-matrix-storage.json": "d152b703f973b22085eca115aebb30e7d2cec999829036e0d1adf9d574b54b7f",
+    "validation/evidence/reference-model/KGD-h0p2-prescribed-seed-start-r1-constraint-audits-r2-execution.json": "4fffb974f10c5eb801ed94c68911987e3e5076927653917041dd9d6be68e68aa",
+    "validation/evidence/reference-model/KGD-h0p2-prescribed-seed-start-r1.json": "f148e8cc0e8a189342aed66ebb171181ef04b65fd4e4e3fc33c85cbee54baff4",
+    "build/reference-model/wilson-landis/KGD-h0p2-prescribed-seed-start-r1.e": "2deecdea32b87e2f5fbaf23eb43391369535c04ad55717a5e977931a487c8198",
+    "validation/evidence/reference-model/KGD-h0p5-monitored-large-start-r1-initial-transfer-r1.json": "636186365ec08d8c9701afbecc2ac2fd7d4583a5c0ec5ea93c01dd0597cb0f8c",
+    "validation/evidence/reference-model/KGD-h0p2-prescribed-seed-start-r1-initial-transfer-r1.json": "c57ba95cbdf1ce056ed8f759db80c459a883db3202ada56811dd650f52f5a672",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/kgd_prescribed_seed_equivalence.py": "328e5e9cd92b6b5f1af20635e840828c030aadff8915caee39c1b96600745bc7",
+    ".agent-runtime/reference-model/wilson-landis/KGD-h0p5-monitored-large-start-r1/flow.i": "8a8c4b17d9f96a295370e0b783468e1557b1a68f1571784d6cd19b2dfe0475b0",
+    ".agent-runtime/reference-model/wilson-landis/KGD-h0p2-prescribed-seed-start-r1/flow.i": "531fa0fa4760f1bbfeb9297354948e00ec6e849e7b3a7a97a94eb94543660bdd",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/kgd_saved_stage_selection.py": "ceb8401ccac97fa335b5d3bd75a3589e2796f5160f6f038d872cf859b6af29d0",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/transverse_mesh.py": "d440872463d02f556df91c0045d0a16d53552f768c5dbd7f19a0a9271114bc85"
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "diagnostic_completed": true,
+  "scope": "Compare solved matrix-storage prefixes at a matched injected volume.\n\nThe baseline fields are linearly interpolated between documented saved states.\nThis diagnostic does not provide a time-convergence estimate or KGD acceptance.\n",
+  "time": 1289.106580831928,
+  "comparison_injected_volume": 0.001289106580831928,
+  "baseline_source_state_indices": [
+    18,
+    19
+  ],
+  "baseline_source_times": [
+    1281.1666640442618,
+    1547.399996853114
+  ],
+  "baseline_interpolation_weight": 0.029823150632182337,
+  "interpolation_error_estimated": false,
+  "baseline_exodus_sha256_at_comparison": "88c598cc6f8103422331116141793ec5fadec0d0ff91939143349b81470e377f",
+  "baseline_worker_witnesses": {
+    "mpi": {
+      "pid": 753342,
+      "birth_ticks": 2488460
+    },
+    "workers": [
+      {
+        "pid": 753351,
+        "birth_ticks": 2488463,
+        "rank": 0,
+        "library_sha256": "f79f04a964e664433c6c673316f7dcf7b783399ac11807743939f6bba34284a5"
+      },
+      {
+        "pid": 753352,
+        "birth_ticks": 2488463,
+        "rank": 1,
+        "library_sha256": "f79f04a964e664433c6c673316f7dcf7b783399ac11807743939f6bba34284a5"
+      },
+      {
+        "pid": 753353,
+        "birth_ticks": 2488463,
+        "rank": 2,
+        "library_sha256": "f79f04a964e664433c6c673316f7dcf7b783399ac11807743939f6bba34284a5"
+      },
+      {
+        "pid": 753354,
+        "birth_ticks": 2488463,
+        "rank": 3,
+        "library_sha256": "f79f04a964e664433c6c673316f7dcf7b783399ac11807743939f6bba34284a5"
+      }
+    ]
+  },
+  "records": [
+    {
+      "label": "baseline",
+      "reference_storage": 0.014256000000000003,
+      "reference_porosity": 0.0010000000000000009,
+      "intact_B": 0.01,
+      "pressure_over_sigma0": 0.0013260469722878574,
+      "initially_intact_fraction_of_injection": 0.899861131846526,
+      "global_volume_defect": 1.5137769815052552e-13
+    },
+    {
+      "label": "low_storage",
+      "reference_storage": 1.4399855999703544e-05,
+      "reference_porosity": 1.0000000000287557e-06,
+      "intact_B": 9.999999999843467e-06,
+      "pressure_over_sigma0": 0.013315196138979832,
+      "initially_intact_fraction_of_injection": 0.011916173057753837,
+      "global_volume_defect": -2.216574752927523e-13
+    }
+  ],
+  "KGD_agreement_verified": false,
+  "complete_work_audits": false,
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/compare_kgd_storage_prefixes.py": "ce285bfd1b5a0a6e3638ac128624d3b1df8d1d061e71cb7d8368fff1b22bc6a8",
+    "validation/evidence/reference-model/KGD-priority-toughness-diagnostic-states-r1.json": "b549bea89988d871d2904a1d0665a16cf8ccbb605d69d6d7b4ea6ecf1821a046",
+    "validation/evidence/reference-model/KGD-priority-low-storage-diagnostic-states-r1.json": "5a6c111e63059522a4d43e32163421df1d47ee9ca4c1318582cb670d0626f669",
+    "build/reference-model/wilson-landis/KGD-priority-low-storage-diagnostic-states-r1/states.npz": "7df150b7d01908e0fefaef9af310aac2ec3ba1615563ecc35ef772a0e37affe8",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/circular_kgd_fields.py": "119d62f335eec0be4f7ab3dd709559cb5eb7ee26a0bdd961b80c51c824cad520",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/capture_wl_diagnostic_states.py": "52d2d4d25c5d4a455b84919b4108789eb3329cdfdcdd82bbb7cee38cc1ed706d"
+  }
+}

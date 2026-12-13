@@ -1,0 +1,40 @@
+{
+  "scope": "Fresh two-rank invariant and nontrivial coarse sign-reversal control, then restore the original static equations.",
+  "config": "moving-water-normal14-traction-free-preparation-r3-input-r1",
+  "invariant_case": "static-energy-merit-r4-invariant-r1",
+  "invariant_source": "moving-water-normal14-traction-free-preparation-r3-prepare",
+  "invariant_equilibrium": "moving-water-normal14-traction-free-preparation-r3-equilibrium-r1",
+  "invariant_domain": "moving-water-normal14-traction-free-preparation-r3-domain-r1",
+  "coarse_case": "static-energy-merit-r4-reverse-control-r1",
+  "coarse_source": "static-energy-merit-scaled-coarse-r1-static-polish-r1",
+  "coarse_source_is_finer_qualified_mesh": true,
+  "build_receipt": "validation/evidence/reference-model/static-energy-merit-source-r4-build-r1.json",
+  "build_handle": {
+    "pid": 178144,
+    "birth_ticks": 45256385,
+    "script": ".agent-runtime/queue-static-energy-merit-build-r4.py",
+    "script_sha256": "984923978fd03a3ba53f26fcdd0ab0b993941f5ea3c399ee8c966392bdae46e6",
+    "started_unix": 1797000279.1595018
+  },
+  "cpus": [
+    12,
+    14
+  ],
+  "shared_physical_cores": true,
+  "nice_increment": 10,
+  "no_runtime_speedup_claim": true,
+  "numerical_steps": 5,
+  "numerical_pseudo_dt": 0.001,
+  "physical_time_advanced": false,
+  "physical_and_nonlinear_tolerances_unchanged": true,
+  "maximum_coarse_wall_seconds": 2400,
+  "forced_direction_flip_is_control_only": true,
+  "fine_trial_requires_terminal_prior_owner_and_fresh_three_rank_invariant": true,
+  "bindings": {
+    ".agent-runtime/queue-static-energy-merit-controls-r4-r1.py": "c6b4d688b61d5b071a1015b99300aab1d28e4370767d45bed3eab7f6328dda53",
+    ".agent-runtime/detached-launches/static-energy-merit-build-r4-handle.json": "a057e84a9003d92006db787e353268ef2e619f62b8dac3883f4f86777503013f",
+    "validation/reference_model/prepare_static_energy_merit_initializer_r7.py": "69991cf3c383022222991998ac07ac38b179e57cd04a2377055d229950b54d53",
+    "validation/reference_model/verify_reversed_static_search_r1.py": "d7c02a93112d098f04a679dc7d0416918ed35184b51a33e1b28296b7679909e9",
+    "validation/evidence/reference-model/static-energy-merit-prototype-r4-plan.json": "2f6219c72345b95ce5e12c24100c85834a4977850490976e936286f672e8eed6"
+  }
+}

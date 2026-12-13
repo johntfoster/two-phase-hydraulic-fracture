@@ -1,0 +1,100 @@
+{
+  "recorded_utc": "2026-12-10T04:26:58.687644+00:00",
+  "scope": "Bounded own equilibrium on first measured-opening candidate mesh; retain exact qualified material/library and leave KGD production untouched.",
+  "handle": {
+    "pid": 3845764,
+    "birth_ticks": 32902872,
+    "script": ".agent-runtime/queue-localwell-normal8-preparation-r1.py",
+    "script_sha256": "a38390408d6f83e436e8c69f09092b5eb7c8a37dc2a9bfda6c6ab4a59dd1c9c3",
+    "command": [
+      "/home/jfoster/miniconda3/envs/moose/bin/python3",
+      "-u",
+      ".agent-runtime/queue-localwell-normal8-preparation-r1.py"
+    ],
+    "started_unix": 1796876744.0310717
+  },
+  "actual_workers": [
+    {
+      "pid": 3846363,
+      "birth_ticks": 32903543,
+      "rank": 0,
+      "affinity": [
+        8
+      ],
+      "libraries": {
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/intrinsic-pressure-gradient-cohort-r1/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "47a1935953292f7330f20eb6d1237ceb8739600a6343a0f740ff537a8b158e24"
+      },
+      "cpu_seconds": 55.49
+    },
+    {
+      "pid": 3846364,
+      "birth_ticks": 32903543,
+      "rank": 1,
+      "affinity": [
+        9
+      ],
+      "libraries": {
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/intrinsic-pressure-gradient-cohort-r1/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "47a1935953292f7330f20eb6d1237ceb8739600a6343a0f740ff537a8b158e24"
+      },
+      "cpu_seconds": 55.7
+    },
+    {
+      "pid": 3846365,
+      "birth_ticks": 32903543,
+      "rank": 2,
+      "affinity": [
+        10
+      ],
+      "libraries": {
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/intrinsic-pressure-gradient-cohort-r1/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "47a1935953292f7330f20eb6d1237ceb8739600a6343a0f740ff537a8b158e24"
+      },
+      "cpu_seconds": 55.36
+    },
+    {
+      "pid": 3846366,
+      "birth_ticks": 32903543,
+      "rank": 3,
+      "affinity": [
+        11
+      ],
+      "libraries": {
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/intrinsic-pressure-gradient-cohort-r1/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "47a1935953292f7330f20eb6d1237ceb8739600a6343a0f740ff537a8b158e24"
+      },
+      "cpu_seconds": 56.04
+    }
+  ],
+  "mesh_elements": 65376,
+  "physical_grain_compliance": true,
+  "physical_beta_s_per_Pa": 3.3333333333333335e-11,
+  "independent_equilibrium_and_domain_pending": true,
+  "source_material_equations_solver_tolerances_unchanged": true,
+  "only_input_changes": [
+    "Mesh",
+    "ICs",
+    "UserObjects"
+  ],
+  "resource_limits": {
+    "wall_seconds": 14400,
+    "per_process_address_space_GiB": 8,
+    "aggregate_RSS_GiB": 16,
+    "available_memory_reserve_GiB": 12,
+    "free_disk_reserve_GiB": 8,
+    "MUMPS_factor_cap_MB_per_rank": 2048
+  },
+  "fluid_loading_verified": false,
+  "physical_opening_resolution_verified": false,
+  "canonical_manuscript_changed": false,
+  "bindings": {
+    "validation/evidence/reference-model/localwell-normal8-preparation-plan-r1.json": "b69a902aa086693f4942a1197320214ba3e0593dc470fd9abca03640ce40d343",
+    "validation/evidence/reference-model/localwell-normal8-preparation-input-qualification-r1.json": "c8ca222be5dd3342cf8c849776054f4c44b964fe5da4401eda66b3d47047ae05",
+    "validation/evidence/reference-model/localwell-normal8-preparation-input-r1-input-only.json": "31b979d49d50e1a5342b90ea270d06882fab4bd0d8b49f6fef04c403d8eff5cf",
+    ".agent-runtime/queue-localwell-normal8-preparation-r1.py": "a38390408d6f83e436e8c69f09092b5eb7c8a37dc2a9bfda6c6ab4a59dd1c9c3",
+    ".agent-runtime/detached-launches/localwell-normal8-preparation-r1-launch.json": "a29e9b290ec2fabb718a804d4ecd2527c8520b016a92484aaa7e173bdae3492b",
+    "validation/localwell_opening_preparation_traceability.yml": "17d2a55ab71fa55207dd55126054f7a626f0902b4423d57a60f34aa38c8f9486",
+    "validation/reference_model/prepare_localwell_opening_refinement.py": "ef0dd0a434ed3af124fbdca66ab535228916c16a16c2dec42d71e721a5a0545e",
+    ".archive/localwell-normal8-own-preparation-start-20261209-r1/verification-matrix-predecessor.md": "2175eb18cd29a8632d4dbe770902af7c4311c6655ef7f9cefd66437b06f95e61",
+    ".archive/localwell-normal8-own-preparation-start-20261209-r1/verification-matrix-current.md": "6caeb1ac5acc089eb3fc9b17e500e02659ba4c272f9e26fb6ffa9106ca67201d",
+    ".archive/localwell-normal8-own-preparation-start-20261209-r1/owner-ack-predecessor.md": "df5c433afe97e08b6788ef8e5ee1fdc93531a143212b963ec7b5fdeccaaec45f",
+    ".archive/localwell-normal8-own-preparation-start-20261209-r1/owner-ack-current.md": "0472356a6751f069a65cdaf4cdabaae01d35c900ef24ddd4d92663a24eeaabd2"
+  }
+}

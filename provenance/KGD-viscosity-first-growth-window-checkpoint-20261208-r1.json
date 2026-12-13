@@ -1,0 +1,69 @@
+{
+  "recorded_utc": "2026-12-09T03:31:50.981009+00:00",
+  "case": "KGD-low-storage-viscosity-profile-t0p05002-r1",
+  "all_six_physical_gates_passed": true,
+  "execution_exit_code": 0,
+  "application_elapsed_seconds": 4743.97673368454,
+  "audited_normalized_volume": 0.05002,
+  "inlet_pressure_over_sigma0": 0.9134280857588464,
+  "target_profiles": [
+    {
+      "target": 25.0,
+      "available": false
+    },
+    {
+      "target": 50.0,
+      "available": false
+    },
+    {
+      "target": 75.0,
+      "available": false
+    }
+  ],
+  "progress_render_visually_inspected": true,
+  "early_source_strokes_clipped": true,
+  "published_startup_pressure_point_error_qualified": false,
+  "full_KGD_agreement_verified": false,
+  "temporal_flux_gate_passed": false,
+  "physical_opening_range_verified": false,
+  "canonical_manuscript_manifest": "validation/evidence/reference-model/KGD-first-mesh-comparison-r1-manuscript.json",
+  "canonical_build_unchanged": true,
+  "bindings": {
+    "validation/evidence/reference-model/KGD-low-storage-viscosity-profile-t0p05002-r1.json": "29817629d3312da942a03902103a080c990e5e5d5c1dc3fcd68d4f31335c3bb9",
+    "validation/evidence/reference-model/KGD-low-storage-viscosity-profile-t0p05002-r1-constraint-audits-r1-execution.json": "246f4fe6f445e74ed669fdead772ee0ffcb80a78742998811de30ab18bdd1862",
+    "validation/evidence/reference-model/KGD-low-storage-viscosity-profile-t0p05002-r1-regime-observables-r1.json": "2d9cedff5a2e6475dd2f6791b518440745b9df0acc18a342f2fa34d8e1b206f0",
+    "validation/evidence/reference-model/KGD-low-storage-viscosity-profile-t0p05002-r1-regime-qualified-profiles-r1.json": "46e32ff688afc460e43e27fad5e4505c38d4e9117aed691233f59a8390cb0b08",
+    "validation/evidence/reference-model/KGD-low-storage-viscosity-profile-t0p05002-r1-regime-labeled-progress-r1.json": "34a0db54fc27697c5a7176b03c736bbb497f279ce2195fb8222152a52767c7cd"
+  },
+  "next_verified_live_controller": {
+    "handle": {
+      "pid": 3448839,
+      "birth_ticks": 23348234,
+      "script": ".agent-runtime/queue-KGD-low-storage-viscosity-profiles-r1.py",
+      "script_sha256": "5c4eaf57fad654fad5939f03d7a4e1cb96944c0612066c017ddf9494b0440a53"
+    },
+    "stage": "KGD-low-storage-viscosity-profile-t0p15002-r1",
+    "child": {
+      "pid": 3567124,
+      "birth_ticks": 23874796,
+      "command": [
+        "/home/jfoster/miniconda3/envs/moose/bin/python3",
+        "validation/reference_model/wilson_landis/continue_kgd_regime_profile_range.py",
+        "KGD-low-storage-viscosity-profile-t0p05002-r1",
+        "--audit-summary",
+        "KGD-low-storage-viscosity-profile-t0p05002-r1-constraint-audits-r1-execution",
+        "--name",
+        "KGD-low-storage-viscosity-profile-t0p15002-r1",
+        "--comparison-end",
+        ".15002",
+        "--comparison-step",
+        ".01",
+        "--comparison-step-cap",
+        ".02",
+        "--cpus",
+        "6",
+        "--keep-adaptive-dt"
+      ]
+    }
+  }
+}

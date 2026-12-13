@@ -1,0 +1,166 @@
+{
+  "scope": "Locate temporal flux differences without changing the global acceptance gate.\n\nIntegrate the same reference-volume Q2 flux norm as the timestep comparison.\nSection fluxes use the Piola transform on fixed reference cuts in the actual\nrectangular core. These cuts are not identified physical crack surfaces.\n",
+  "diagnostic_completed": true,
+  "comparison_passed": false,
+  "original_flux_gate_unchanged": true,
+  "global_relative_flux_L2_difference": 0.046808111928314716,
+  "partition_by_final_maximum_vertex_damage": [
+    {
+      "maximum_vertex_damage_range": [
+        0,
+        0.001
+      ],
+      "cells": 7498,
+      "fraction_of_squared_flux_error": 3.8380858681595746e-05,
+      "fraction_of_fine_squared_flux_norm": 3.4180987070302905e-07
+    },
+    {
+      "maximum_vertex_damage_range": [
+        0.001,
+        0.1
+      ],
+      "cells": 217,
+      "fraction_of_squared_flux_error": 2.105454290225189e-05,
+      "fraction_of_fine_squared_flux_norm": 6.448249108717058e-07
+    },
+    {
+      "maximum_vertex_damage_range": [
+        0.1,
+        0.5
+      ],
+      "cells": 106,
+      "fraction_of_squared_flux_error": 0.001108429131756679,
+      "fraction_of_fine_squared_flux_norm": 0.0001080863814370824
+    },
+    {
+      "maximum_vertex_damage_range": [
+        0.5,
+        0.9
+      ],
+      "cells": 32,
+      "fraction_of_squared_flux_error": 0.1963972758917042,
+      "fraction_of_fine_squared_flux_norm": 0.04879355336713149
+    },
+    {
+      "maximum_vertex_damage_range": [
+        0.9,
+        1.0000001
+      ],
+      "cells": 19,
+      "fraction_of_squared_flux_error": 0.8024348595749554,
+      "fraction_of_fine_squared_flux_norm": 0.95109737361665
+    }
+  ],
+  "sections": [
+    {
+      "reference_x": 1.0,
+      "reference_y_range": [
+        0.0,
+        4.0
+      ],
+      "upper_core_integrated_Piola_flux": [
+        2.10635322338865e-09,
+        2.1427688642992046e-09
+      ],
+      "absolute_integrated_flux_difference": 3.64156409105544e-11,
+      "relative_integrated_flux_difference": 0.016994665881737172,
+      "relative_section_L2_difference": 0.015608882619104083
+    },
+    {
+      "reference_x": 3.0,
+      "reference_y_range": [
+        0.0,
+        4.0
+      ],
+      "upper_core_integrated_Piola_flux": [
+        1.6880355018449353e-09,
+        1.7856242104904125e-09
+      ],
+      "absolute_integrated_flux_difference": 9.758870864547718e-11,
+      "relative_integrated_flux_difference": 0.054652433626375924,
+      "relative_section_L2_difference": 0.054880669317086364
+    },
+    {
+      "reference_x": 5.0,
+      "reference_y_range": [
+        0.0,
+        4.0
+      ],
+      "upper_core_integrated_Piola_flux": [
+        1.0805152847972687e-09,
+        1.238950572948774e-09
+      ],
+      "absolute_integrated_flux_difference": 1.584352881515053e-10,
+      "relative_integrated_flux_difference": 0.12787861889794375,
+      "relative_section_L2_difference": 0.138023743545387
+    },
+    {
+      "reference_x": 6.0,
+      "reference_y_range": [
+        0.0,
+        4.0
+      ],
+      "upper_core_integrated_Piola_flux": [
+        3.9301022090784987e-10,
+        4.708983921479204e-10
+      ],
+      "absolute_integrated_flux_difference": 7.788817124007055e-11,
+      "relative_integrated_flux_difference": 0.16540334929749348,
+      "relative_section_L2_difference": 0.1704174776949816
+    },
+    {
+      "reference_x": 7.0,
+      "reference_y_range": [
+        0.0,
+        4.0
+      ],
+      "upper_core_integrated_Piola_flux": [
+        8.602684722437919e-11,
+        1.0207456076786893e-10
+      ],
+      "absolute_integrated_flux_difference": 1.6047713543489745e-11,
+      "relative_integrated_flux_difference": 0.15721560223006367,
+      "relative_section_L2_difference": 0.1614319623623207
+    },
+    {
+      "reference_x": 8.0,
+      "reference_y_range": [
+        0.0,
+        4.0
+      ],
+      "upper_core_integrated_Piola_flux": [
+        1.921636839979699e-11,
+        2.2278747234198897e-11
+      ],
+      "absolute_integrated_flux_difference": 3.0623788344019088e-12,
+      "relative_integrated_flux_difference": 0.13745740737616596,
+      "relative_section_L2_difference": 0.13952651386551168
+    },
+    {
+      "reference_x": 10.0,
+      "reference_y_range": [
+        0.0,
+        4.0
+      ],
+      "upper_core_integrated_Piola_flux": [
+        -1.5777564398604992e-13,
+        -6.138517021684045e-13
+      ],
+      "absolute_integrated_flux_difference": 4.560760581823547e-13,
+      "relative_integrated_flux_difference": 0.7429743317014285,
+      "relative_section_L2_difference": 0.553551767473573
+    }
+  ],
+  "physical_crack_surfaces_identified": false,
+  "KGD_validation_established": false,
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/diagnose_onset_flux_time_error.py": "2f19648f7145d7b163ea58dafa94639d433f50e7cb37a737f110fd79a4711122",
+    "validation/evidence/reference-model/KGD-onset-serial-next-time-comparison-r1.json": "792b61eb3d4aaf2740169f3f6d883c8ec07ce1ba382eb276c2c2b618eec550db",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/circular_kgd_fields.py": "119d62f335eec0be4f7ab3dd709559cb5eb7ee26a0bdd961b80c51c824cad520",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/rectangular_core_lookup.py": "73afa79a68e4753c1ac3704dd57df696ee717b8457ab66bb760f9d7e45fe656c",
+    "validation/evidence/reference-model/KGD-onset-serial-next-dt0p005-r1.json": "9e92c761a944f701c0857a9cc32481522341df54560f693721c8149849c00ac2",
+    "build/reference-model/wilson-landis/KGD-onset-serial-next-dt0p005-r1.e": "f1627cc48c4efe1422dc12d38105914d9dc2a59210d271dde1393dcb73866896",
+    "validation/evidence/reference-model/KGD-onset-serial-next-dt0p0025-r1.json": "5e351a0b4da7a87c8866e8638cf49f09fd1fafa0ae4cc3406fed629a2b2ffb74",
+    "build/reference-model/wilson-landis/KGD-onset-serial-next-dt0p0025-r1.e": "78d4e061f5606cc1cd5223366d6d6ce61d088b90a26b5b1b4b6a6071e9a086cb"
+  }
+}

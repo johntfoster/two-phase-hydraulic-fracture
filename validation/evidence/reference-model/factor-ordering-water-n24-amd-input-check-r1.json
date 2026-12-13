@@ -1,0 +1,18 @@
+{
+  "passed": true,
+  "physical_and_nonlinear_decks_identical_after_factor_option_removal": true,
+  "reference_factor_lines": [
+    "  petsc_options_iname = '-snes_type -ksp_type -pc_type -pc_factor_mat_solver_type'",
+    "  petsc_options_value = 'vinewtonrsls preonly lu mumps'"
+  ],
+  "current_factor_lines": [
+    "  petsc_options_iname = '-snes_type -ksp_type -pc_type -pc_factor_mat_solver_type -mat_mumps_icntl_22 -mat_mumps_icntl_23 -mat_mumps_icntl_4 -mat_mumps_ooc_tmpdir -mat_mumps_icntl_7 -mat_mumps_icntl_28'",
+    "  petsc_options_value = 'vinewtonrsls preonly lu mumps 0 2048 2 /home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/mumps-factor-scratch/factor-ordering-water-n24-amd-r1 0 1'"
+  ],
+  "ordering_observed_in_log": "AMD",
+  "bindings": {
+    ".agent-runtime/reference-model/factor-storage-water-n24-in_core-r1/flow.i": "6af1cbe7a87de29ade5522c99c60a2ada55d6f04ded87f3243a57e5bd0e89e9d",
+    ".agent-runtime/reference-model/factor-ordering-water-n24-amd-r1/flow.i": "31e1d84ae4baf7b9bcb21c4e4a36a747631cfd736a50db0b9ebab772a128ec80",
+    "validation/evidence/reference-model/factor-ordering-water-n24-amd-r1.json": "1591c22989228b7263162d0b7712e927d646db1f4ea3a6fbf78a1bf28e1b3420"
+  }
+}

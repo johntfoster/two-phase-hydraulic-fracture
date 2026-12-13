@@ -1,0 +1,90 @@
+{
+  "scope": "Fresh low-storage same-finite-material toughness equilibrium: porosity1e-6/Biot1e-5 at eta0.01. Same published flow correction and beta_s0. Positive porosity, no phase appearance; loading and no-leakoff limit unverified.",
+  "command": [
+    ".agent/shared/skills/setup-moose-conda/scripts/moose_conda_env.sh",
+    "run",
+    "--",
+    "python3",
+    "validation/reference_model/wilson_landis/circular_low_storage_control.py",
+    "--name",
+    "WL-toughness-h0p5-R160-eta0p01-porosity1e-6-prefix-r1",
+    "--mpi-ranks",
+    "2",
+    "--prepared-from",
+    "WL-toughness-h0p5-R160-eta0p01-porosity1e-6-preparation-r1-prepare",
+    "--iteration-target",
+    "12",
+    "--equilibrium-gate",
+    "WL-toughness-low-storage-preparation-equilibrium-r1",
+    "--admissibility-gate",
+    "WL-toughness-low-storage-preparation-admissibility-r1",
+    "--regime",
+    "toughness",
+    "--spacing",
+    ".5",
+    "--radius",
+    "160",
+    "--half-width",
+    "120",
+    "--core-height",
+    "4",
+    "--radial-cells",
+    "24",
+    "--opening-scale",
+    ".01",
+    "--porosity",
+    "1e-6",
+    "--biot",
+    "1e-5",
+    "--dt",
+    "1e-5",
+    "--end",
+    ".0039248423601695395",
+    "--time-stepper",
+    "adaptive",
+    "--dtmax",
+    ".01",
+    "--nl-abs-tol",
+    "1e-12",
+    "--nl-rel-tol",
+    "1e-11"
+  ],
+  "process_address_space_limit_bytes": 12884901888,
+  "local_MUMPS_factor_cap_MB": null,
+  "global_memory_floor_bytes": 6442450944,
+  "worker_placements": [
+    {
+      "pid": 4155808,
+      "birth_ticks": 8984388,
+      "rank": 0,
+      "cpu": 9,
+      "limits": "Limit                     Soft Limit           Hard Limit           Units     \nMax cpu time              unlimited            unlimited            seconds   \nMax file size             unlimited            unlimited            bytes     \nMax data size             unlimited            unlimited            bytes     \nMax stack size            8388608              unlimited            bytes     \nMax core file size        0                    unlimited            bytes     \nMax resident set          unlimited            unlimited            bytes     \nMax processes             254756               254756               processes \nMax open files            1048576              1048576              files     \nMax locked memory         8414863360           8414863360           bytes     \nMax address space         12884901888          12884901888          bytes     \nMax file locks            unlimited            unlimited            locks     \nMax pending signals       254756               254756               signals   \nMax msgqueue size         819200               819200               bytes     \nMax nice priority         0                    0                    \nMax realtime priority     0                    0                    \nMax realtime timeout      unlimited            unlimited            us        \n"
+    },
+    {
+      "pid": 4155809,
+      "birth_ticks": 8984388,
+      "rank": 1,
+      "cpu": 13,
+      "limits": "Limit                     Soft Limit           Hard Limit           Units     \nMax cpu time              unlimited            unlimited            seconds   \nMax file size             unlimited            unlimited            bytes     \nMax data size             unlimited            unlimited            bytes     \nMax stack size            8388608              unlimited            bytes     \nMax core file size        0                    unlimited            bytes     \nMax resident set          unlimited            unlimited            bytes     \nMax processes             254756               254756               processes \nMax open files            1048576              1048576              files     \nMax locked memory         8414863360           8414863360           bytes     \nMax address space         12884901888          12884901888          bytes     \nMax file locks            unlimited            unlimited            locks     \nMax pending signals       254756               254756               signals   \nMax msgqueue size         819200               819200               bytes     \nMax nice priority         0                    0                    \nMax realtime priority     0                    0                    \nMax realtime timeout      unlimited            unlimited            us        \n"
+    }
+  ],
+  "started_unix": 1796637525.819255,
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/run-WL-toughness-low-storage-prefix-r1.py": "045c22dd4dcd2002ed375eaa248fba554a0200b015f0350c2f9665990c27ea66",
+    "validation/reference_model/wilson_landis/circular_low_storage_control.py": "eede63dbf0cdaac0c0755eadff7d81b0c8d8aedd1a507a68186374fd90061bfa"
+  },
+  "child": {
+    "pid": 4154174,
+    "birth_ticks": 8981052
+  },
+  "observed_unix": 1796743464.7727563,
+  "MemAvailable_bytes": 43565699072,
+  "owned_mpi": {
+    "pid": 4155799,
+    "birth_ticks": 8984382
+  },
+  "stage": "diagnostic_terminal",
+  "wrapper_exit_code": 1,
+  "finished_unix": 1796743465.775404,
+  "loaded_flow_accepted": false
+}

@@ -1,0 +1,102 @@
+{
+  "recorded_utc": "2026-12-10T00:13:56.649043+00:00",
+  "scope": "Complete the retained fine prefix and same-spacing extent diagnostic; preserve the independent longer fine continuation and paired coarse study.",
+  "case": "KGD-fine-core40-matched-step08-r2",
+  "qualified_saved_states": 9,
+  "normalized_endpoint": 0.04627,
+  "all_six_physical_checks_passed": true,
+  "all_bound_source_hashes_verified": true,
+  "complete_inherited_prefix": {
+    "variables": 47,
+    "time_dependent_variables": 13,
+    "static_variables": 34,
+    "prefix_frames": 8,
+    "complete_frames": 9
+  },
+  "independent_initial_transfer_passed": true,
+  "profile_lookup_maximum_error": 6.505213034913027e-19,
+  "Wilson_Landis_profile_targets_reached": [],
+  "maximum_relative_L2": {
+    "displacement_increment": 1.1527067317696806e-08,
+    "pressure": 9.192867978808805e-11,
+    "relative_volume_flux": 7.930653519882703e-07,
+    "damage": 2.6227059811613316e-09
+  },
+  "endpoint_metrics": {
+    "displacement": {
+      "absolute_reference_core_L2_difference": 1.0897833242451286e-12,
+      "fine_reference_core_L2_norm": 9.45412465100451e-05,
+      "relative_L2_difference": 1.1527067438542161e-08,
+      "maximum_sampled_absolute_difference": 5.031818319521967e-13
+    },
+    "displacement_increment": {
+      "absolute_reference_core_L2_difference": 1.0897676748639389e-12,
+      "fine_reference_core_L2_norm": 9.453988988082727e-05,
+      "relative_L2_difference": 1.1527067317696806e-08,
+      "maximum_sampled_absolute_difference": 5.031758617463471e-13
+    },
+    "pressure": {
+      "absolute_reference_core_L2_difference": 5.0647793209908765e-16,
+      "fine_reference_core_L2_norm": 3.1513446909528876e-05,
+      "relative_L2_difference": 1.6071803682825362e-11,
+      "maximum_sampled_absolute_difference": 9.326383320685562e-17
+    },
+    "relative_volume_flux": {
+      "absolute_reference_core_L2_difference": 4.3630363488248077e-16,
+      "fine_reference_core_L2_norm": 6.783276410537738e-09,
+      "relative_L2_difference": 6.432048592398333e-08,
+      "maximum_sampled_absolute_difference": 9.352250536933514e-16
+    },
+    "damage": {
+      "absolute_reference_core_L2_difference": 6.635377229279341e-09,
+      "fine_reference_core_L2_norm": 2.5299737282564942,
+      "relative_L2_difference": 2.6227059811613316e-09,
+      "maximum_sampled_absolute_difference": 6.017716561597796e-09
+    }
+  },
+  "retired_completed_poll_owners": [
+    {
+      "name": "KGD-fine-core40-matched-prefix-r2",
+      "handle": {
+        "pid": 1435199,
+        "birth_ticks": 28581921,
+        "script": ".agent-runtime/queue-KGD-fine-core40-matched-prefix-r2.py",
+        "script_sha256": "9da884f00bc9e79d1151c905d61739a00817efcbff519ee47d1d49eeb6ab1865",
+        "started_unix": 1796833534.5140722
+      },
+      "terminal_execution": "validation/evidence/reference-model/KGD-fine-core40-matched-prefix-r2-execution.json"
+    },
+    {
+      "name": "KGD-fine-core40-extent-comparisons-r1",
+      "handle": {
+        "pid": 2208345,
+        "birth_ticks": 29860062,
+        "script": "validation/reference_model/wilson_landis/observe_kgd_fine_core_extent.py",
+        "script_sha256": "79b6e1d1dc846477154868e555b9160732caa02eb569ca6f8b0fdb3e8ded433f",
+        "command": [
+          "/home/jfoster/miniconda3/envs/moose/bin/python3",
+          "validation/reference_model/wilson_landis/observe_kgd_fine_core_extent.py",
+          "--name",
+          "KGD-fine-core40-extent-comparisons-r1"
+        ],
+        "started_unix": 1796846315.9283261
+      },
+      "terminal_execution": "validation/evidence/reference-model/KGD-fine-core40-extent-comparisons-r1-execution.json"
+    }
+  ],
+  "no_owned_final_case_MPI_worker_remaining": true,
+  "canonical_manuscript_unchanged": true,
+  "spacing_or_time_convergence_verified": false,
+  "physical_opening_range_verified": false,
+  "full_KGD_agreement_verified": false,
+  "bindings": {
+    "validation/evidence/reference-model/KGD-fine-core40-matched-prefix-r2-execution.json": "adcbede6162052fbcc5c43d0df2da454a2d78fc2c26a80f5c63b709bdccd0566",
+    "validation/evidence/reference-model/KGD-fine-core40-matched-step08-r2-constraint-audits-r3-execution.json": "b8178a2fa61865807589b37f225d8eba8ffe1a439a98824cd51094261ac998ad",
+    "validation/evidence/reference-model/KGD-fine-core40-matched-step08-r2-initial-transfer-r1.json": "5b5667424e2435f3df1a076815691aaf9a101c1bef700ea60ba7970894e24331",
+    "validation/evidence/reference-model/KGD-fine-core40-matched-step08-r2-extended-qualified-profiles-r1.json": "a079d0a2fb4267712ade3a2c13a7d0aa5e311fb7cdceaf792d256f852e3da61f",
+    "validation/evidence/reference-model/KGD-fine-core40-matched-step08-r2-fine-core120-vs40-all-saved-stages-r1.json": "92cc66835ee397787e32d55e5a71973ef5a209ca5fbb94e11e85bf29e4d5e254",
+    "validation/evidence/reference-model/KGD-fine-core40-extent-comparisons-r1-execution.json": "45b964f4244f3fd8a641aae43860792596fca84d8fdb99c4186772d7f8b581b6",
+    ".archive/KGD-fine-retained-prefix-and-extent-complete-20261209-r1/verification-matrix-predecessor.md": "9c163bf7260f0209b3e7da18b9cb1e95c89da913e81ad60e0cc5e15f69966972",
+    ".archive/KGD-fine-retained-prefix-and-extent-complete-20261209-r1/verification-matrix-current.md": "75c4409245ccdc8ba592b2a60909d960fedea73b908139a4382f8741a05a1fde"
+  }
+}

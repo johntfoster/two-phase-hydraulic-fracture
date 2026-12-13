@@ -1,0 +1,193 @@
+{
+  "scope": "Rigid 1D unit-density core, zero capillarity; both penalties 4. Pulse t=1/16, flood t=1/2. Raw nodal plus elemental fields.",
+  "definitions": {
+    "water": "water-only residual detector and mass flux, physical labels exchanged throughout symmetric core problem",
+    "paired": "opposite artificial phase volume fluxes with max of accepted gas and water coefficients",
+    "pairedgas": "opposite fluxes using gas detector alone",
+    "mirrored": "paired with all physical phase labels exchanged"
+  },
+  "gas_baseline": "core-flood-saturation-penalty-refinement-r1.json",
+  "lib_sha256": "f79f04a964e664433c6c673316f7dcf7b783399ac11807743939f6bba34284a5",
+  "mirrored_max_physical_S_difference": 1.0436096431476471e-14,
+  "cases": {
+    "mirrored-pulse-32": {
+      "steps": 16,
+      "gas_saturation_extrema": [
+        0.7493578479902314,
+        0.9001857341535482
+      ],
+      "L1": 0.0012726631745524392,
+      "L2": 0.0021658312403655443,
+      "max_jump": 0.0031643709245856577,
+      "frozen_coefficient_reconstruction_max_error": 4.032961031102955e-16,
+      "water_cell_rate_defect": 6.658562590189376e-14,
+      "water_global_defect": 8.46185914307046e-18,
+      "gas_cell_rate_defect": 2.1035950759085154e-13,
+      "gas_global_defect": 8.847089727481716e-17,
+      "input_sha256": "e4cb9a74119578eabed59e8fb0f68aca0b344a41bfc8f0aad3715a35aab5a616"
+    },
+    "paired-flood-32": {
+      "steps": 82,
+      "gas_saturation_extrema": [
+        0.029191725879511257,
+        0.9002824366568188
+      ],
+      "L1": 0.03770270422452998,
+      "L2": 0.07553065419178472,
+      "max_jump": 0.024699535057145616,
+      "smooth_fan_jump": 0.0025065994735985475,
+      "frozen_coefficient_reconstruction_max_error": 1.1207560859164083e-15,
+      "gas_cell_rate_defect": 7.392364498315374e-12,
+      "gas_global_defect": 2.0816681711721685e-16,
+      "water_cell_rate_defect": 1.0401651762137476e-11,
+      "water_global_defect": 1.6653345369377348e-16,
+      "input_sha256": "46c437aa8de8bba011b7c0d37f14dae26dad4af915fca48134b4e28684bf86ce"
+    },
+    "paired-pulse-16": {
+      "steps": 4,
+      "gas_saturation_extrema": [
+        0.7485620553003137,
+        0.9011957077653024
+      ],
+      "L1": 0.005582202314117245,
+      "L2": 0.008927124916576462,
+      "max_jump": 0.004670067222026564,
+      "frozen_coefficient_reconstruction_max_error": 2.723515857283587e-16,
+      "gas_cell_rate_defect": 3.0253577421035516e-15,
+      "gas_global_defect": 3.903127820947816e-17,
+      "water_cell_rate_defect": 2.255140518769849e-16,
+      "water_global_defect": 1.4277587358918487e-17,
+      "input_sha256": "35ceba9912ff9d17ff20a48d7005d7271bb680479eadfaa51fd3ec40d2cda8e0"
+    },
+    "paired-pulse-32": {
+      "steps": 16,
+      "gas_saturation_extrema": [
+        0.749357847990233,
+        0.9001857341535479
+      ],
+      "L1": 0.0012726631745523626,
+      "L2": 0.002165831240365099,
+      "max_jump": 0.0031643709245846585,
+      "frozen_coefficient_reconstruction_max_error": 3.389328355404096e-16,
+      "gas_cell_rate_defect": 2.0944357359553578e-13,
+      "gas_global_defect": 7.188260403578894e-17,
+      "water_cell_rate_defect": 6.668623986350042e-14,
+      "water_global_defect": 1.846362418424924e-17,
+      "input_sha256": "259d29388fd33c3db4ce466412da93896f9a33c6cdc6ebce4f0643bacd398b48"
+    },
+    "paired-pulse-64": {
+      "steps": 64,
+      "gas_saturation_extrema": [
+        0.7495465436143237,
+        0.9000738854277819
+      ],
+      "L1": 0.00030117668378980663,
+      "L2": 0.0005399376729655651,
+      "max_jump": 0.0016700139380295687,
+      "frozen_coefficient_reconstruction_max_error": 4.1958200558715394e-16,
+      "gas_cell_rate_defect": 1.9984014443252818e-14,
+      "gas_global_defect": 1.4755991567527715e-16,
+      "water_cell_rate_defect": 1.5334955527634975e-15,
+      "water_global_defect": 2.966097623047746e-17,
+      "input_sha256": "f5879722e373c632fe3f602a8df78d36d92eb8080ec293ec4795d06fa846a46a"
+    },
+    "pairedgas-flood-32": {
+      "steps": 82,
+      "gas_saturation_extrema": [
+        0.029191725879511257,
+        0.9002853782315315
+      ],
+      "L1": 0.037385045465340445,
+      "L2": 0.07586307117434794,
+      "max_jump": 0.02501267050977496,
+      "smooth_fan_jump": 0.0024259816508476195,
+      "frozen_coefficient_reconstruction_max_error": 3.295026445246669e-16,
+      "gas_cell_rate_defect": 2.4623914018917503e-12,
+      "gas_global_defect": 2.0816681711721685e-16,
+      "water_cell_rate_defect": 1.2354797740421475e-11,
+      "water_global_defect": 1.6653345369377348e-16,
+      "input_sha256": "77599be25d883c025c72ec38d4e2f25bafd30b586c610bd9e6023cea8af2c073"
+    },
+    "pairedgas-pulse-32": {
+      "steps": 16,
+      "gas_saturation_extrema": [
+        0.749357847990233,
+        0.9001857341535477
+      ],
+      "L1": 0.0012727904126939675,
+      "L2": 0.0021671410362096143,
+      "max_jump": 0.003164658037903112,
+      "frozen_coefficient_reconstruction_max_error": 4.644722106927901e-16,
+      "gas_cell_rate_defect": 2.0944357359553578e-13,
+      "gas_global_defect": 8.988036009904832e-17,
+      "water_cell_rate_defect": 6.668623986350042e-14,
+      "water_global_defect": 2.0852257095506366e-17,
+      "input_sha256": "785c36a422289fab84bfacf7985d18c94f116e28c9d6306b94af380cae484817"
+    },
+    "water-flood-32": {
+      "steps": 82,
+      "gas_saturation_extrema": [
+        0.029191725879511576,
+        0.9016975517445412
+      ],
+      "L1": 0.037177098591698175,
+      "L2": 0.07605004654785309,
+      "max_jump": 0.04211260032580577,
+      "smooth_fan_jump": 0.005364020146259474,
+      "frozen_coefficient_reconstruction_max_error": 1.6672677675902536e-15,
+      "water_cell_rate_defect": 3.825931238488067e-11,
+      "water_global_defect": 1.249000902703301e-16,
+      "gas_cell_rate_defect": 9.75480113352134e-12,
+      "gas_global_defect": 1.8041124150158794e-16,
+      "input_sha256": "527b071b2daca827c4df42405240323702bc607331935826e6850ca56d30e0a8"
+    },
+    "water-pulse-16": {
+      "steps": 4,
+      "gas_saturation_extrema": [
+        0.7485620553003147,
+        0.9020341056721639
+      ],
+      "L1": 0.0036435947542120765,
+      "L2": 0.0058764896463832554,
+      "max_jump": 0.006752177002988913,
+      "frozen_coefficient_reconstruction_max_error": 4.868067754459915e-17,
+      "water_cell_rate_defect": 4.510281037539698e-16,
+      "water_global_defect": 4.723055713889979e-18,
+      "gas_cell_rate_defect": 4.6351811278100286e-15,
+      "gas_global_defect": 5.767955557622884e-17,
+      "input_sha256": "0e10c008d308bc00899d76071218ef61afd31653e8960b415cdff8204e18416c"
+    },
+    "water-pulse-32": {
+      "steps": 16,
+      "gas_saturation_extrema": [
+        0.7492029640927838,
+        0.9006058855384773
+      ],
+      "L1": 0.0009422429180608465,
+      "L2": 0.001618086549129078,
+      "max_jump": 0.00458716884462651,
+      "frozen_coefficient_reconstruction_max_error": 6.098637220230962e-17,
+      "water_cell_rate_defect": 6.672440377997191e-14,
+      "water_global_defect": 1.429622208375808e-17,
+      "gas_cell_rate_defect": 2.0969337377607644e-13,
+      "gas_global_defect": 5.854691731421724e-17,
+      "input_sha256": "e514acb648b58df0ade5df84eef9e8e9191fa01b444e701b53f7a4bbd58cade8"
+    },
+    "water-pulse-64": {
+      "steps": 64,
+      "gas_saturation_extrema": [
+        0.7491693616966966,
+        0.9003119369793441
+      ],
+      "L1": 0.00025767142295896956,
+      "L2": 0.00044615425821870915,
+      "max_jump": 0.002318201484920457,
+      "frozen_coefficient_reconstruction_max_error": 6.337161698177773e-17,
+      "water_cell_rate_defect": 1.1622647289044608e-15,
+      "water_global_defect": 2.2037256188715132e-17,
+      "gas_cell_rate_defect": 2.095545958979983e-14,
+      "gas_global_defect": 1.0020738579197275e-16,
+      "input_sha256": "aebb5bc3377e64e2a8ee171d6921109e90fb21dea6451789c5c22a8f3795f06f"
+    }
+  }
+}

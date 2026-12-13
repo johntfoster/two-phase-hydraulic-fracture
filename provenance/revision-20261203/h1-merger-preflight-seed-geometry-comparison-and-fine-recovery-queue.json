@@ -1,0 +1,299 @@
+{
+  "created_at": "2026-12-04T17:12:21.061677+00:00",
+  "previous_goal_turn_classification": "progress: recovered and audited interrupted fine prefix; staged same-theory restart and first-aperture comparison",
+  "current_goal_turn_classification": "progress",
+  "completed": [
+    "h1 Eprime preflight completes0.01 with full mass/work and all-saved physical-margin audits",
+    "common-first-step seed/grid comparison quantifies inlet+61.176% and common-position2uy+10.856%, with changed actual grids/support/probe locations/MPI explicit",
+    "new four-panel comparison and45-page dossier cover visually inspected",
+    "frozen four-rank fine-prefix restart controller launched and verified queued; no probe or new coupled advance yet"
+  ],
+  "bindings": {
+    "validation/evidence/reference-model/merger-printed-storagewide-h1-Eprime-mpi2-preflight.json": "1287d558e9bca17d0267a19b148f78c03697780a25d73611f0562d2934dadd71",
+    "validation/evidence/reference-model/merger-printed-storagewide-h1-Eprime-mpi2-preflight-mass-power.json": "b29b1dc338a8f3ad2c302424ae157a1ced261847942c88905a06414e5bf2c6c7",
+    "validation/evidence/reference-model/merger-printed-storagewide-h1-Eprime-mpi2-preflight-admissibility-all-states.json": "421e93167b7377fb341e6f052e6406c0fe50b2c58fb095999b9c24ff8c927b60",
+    "validation/evidence/reference-model/figure-09-h1-seed-geometry-startup-labeled.json": "6d42667b0e7336b46cdba6f296e72f97f78237739acfe7758ec26724179b6e09",
+    "validation/evidence/reference-model/current-benchmark-comparison-bundle.json": "bbf6bc46b2299befff787dfce38560ad9fc1dd05a57b8259c16f6748bb513933",
+    ".agent-runtime/recovered-r40-runner-detached-handle.json": "b33bf22ca8913943b5ef05e2fb9459453c5d5745ddd9109eb693a770763d2fb5",
+    ".agent-runtime/recovered-r40-runner-cohort/manifest.json": "38889345b9374e2e4c12c9ffe9de5970db6981bf48db1535a29e852af69762cb",
+    ".agent-runtime/figure09-h1-seed-geometry-inspection.png": "163fc491c57c0ce2a83a75383b949e6e293b5eb92b72ce2e1793fd4a88f36c04",
+    ".agent-runtime/h1-seed-cover-45-inspection.png": "69da7db3fca60206d292b6da8d424f862a44aaeb414a4ed8343505e863a94e34",
+    "validation/reference_model/wilson_landis/run_staged_r40_restart.py": "9d4fc0590bb0b1ce720bc8e2455ac65f7fdbaaefc188d5113d782728737d011f",
+    "validation/reference_model/wilson_landis/compare_merger_seed_width.py": "cf2072b143bab64ce4a40b0dc8da46e437afac47d96a2985c80aab6a7f0b3d9f",
+    "validation/reference_model/wilson_landis/bundle_current_comparisons.py": "89806e970ce4a6678be3d4f5118886ca057dadd205e4d68532d4b2d2ef4c3803",
+    "validation/reference_model/wilson_landis/STATUS.md": "9040cb3bccf2b44b74ebc6c347eb5bee924a24e00609c7f4832b6ba5d429a66a",
+    "validation/verification-matrix.md": "1bb91e02b753c0739536b577e5124ba59562931e78535f25e0331a284977f1b2",
+    "references/notes/merger-inventory.md": "2fdc432936866421d385b8c27fd4f12044369ceeec394b7f7c9e650b58b2baa4",
+    "references/notes/kgd-interrupted-prefix-recovery.md": "941890d7f1302b802370bc5aa9435571c27f2cf537345f62d2af7c6cd76bcefd"
+  },
+  "h1_preflight": {
+    "case": "merger-printed-storagewide-h1-Eprime-mpi2-preflight",
+    "exit_code": 0,
+    "end": 0.01,
+    "minimum_sampled_pore_fraction": 0.09985066068666881,
+    "global_mass_defect": 6.908059194121741e-14,
+    "cell_mass_rate_defect": 2.272855760719385e-13,
+    "energy_defect_fraction": 0.05461451178413073
+  },
+  "startup_comparison": {
+    "relative_inlet_pressure": 0.611764674955732,
+    "relative_full_opening_at_common_position_0_1": 0.10856036095642607
+  },
+  "dossier_pages": 45,
+  "controller_states": {
+    "merger-h1-storagewide-study-state.json": {
+      "state": {
+        "status": "running_simulation",
+        "pid": 3620439,
+        "controller_sha256": "88bc877c48ae3af9674e35dbdfc37c4a38bf86f79a8f0fa8c1ed7853e7731edb",
+        "updated_at": "2026-12-04T17:08:28.523867+00:00",
+        "completed": [
+          "merger-printed-storagewide-h1-Eprime-mpi2-preflight"
+        ],
+        "case": "merger-printed-storagewide-h1-sigma0-mpi2-preflight",
+        "child_pid": 3834379,
+        "command": [
+          "python3",
+          ".agent-runtime/wide-storage-cohort/validation/reference_model/wilson_landis/merger.py",
+          "--name",
+          "merger-printed-storagewide-h1-sigma0-mpi2-preflight",
+          "--spacing",
+          "1",
+          "--dt",
+          ".001",
+          "--end",
+          ".01",
+          "--compressibility-unit",
+          "sigma0",
+          "--ranks",
+          "2",
+          "--printed-trace",
+          "--nl-rel-tol",
+          "1e-10",
+          "--nl-abs-tol",
+          "1e-12",
+          "--app",
+          "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/wide-storage-cohort/moose_app/four_phase_fracture-opt"
+        ],
+        "log": ".agent-runtime/merger-printed-storagewide-h1-sigma0-mpi2-preflight-simulation-h1-queue.log"
+      },
+      "actual_pid": 3620439,
+      "birth": "45848506",
+      "actual_process_state": "S"
+    },
+    "orientation-fullrange-v1-study-state.json": {
+      "state": {
+        "status": "running_flow",
+        "pid": 3793637,
+        "completed": [
+          "orientation-fullrange-v1-k00-p1q0",
+          "orientation-fullrange-v1-k00-p2q1",
+          "orientation-fullrange-v1-k00-p1q1",
+          "orientation-fullrange-v1-k01-p1q0",
+          "orientation-fullrange-v1-k01-p2q1",
+          "orientation-fullrange-v1-k01-p1q1",
+          "orientation-fullrange-v1-k02-p1q0",
+          "orientation-fullrange-v1-k02-p2q1"
+        ],
+        "plan_sha256": "623de52b28e3efbce16d220038ac36682890424c3612f4541c5598a50d636325",
+        "updated_at": "2026-12-04T17:12:07.218812+00:00",
+        "case": "orientation-fullrange-v1-k02-p1q1",
+        "child_pid": 3845066,
+        "command": [
+          ".agent/shared/skills/setup-moose-conda/scripts/moose_conda_env.sh",
+          "run",
+          "--",
+          "python3",
+          ".agent-runtime/orientation-fullrange-cohort-v1/validation/reference_model/wilson_landis/orientation.py",
+          "--name",
+          "orientation-fullrange-v1-k02-p1q1",
+          "--p",
+          "1",
+          "--q",
+          "1",
+          "--opening",
+          "8e-05",
+          "--spacing",
+          ".25",
+          "--half-width",
+          "4",
+          "--repeat",
+          "68",
+          "--printed-trace",
+          "--app",
+          "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/wide-storage-cohort/moose_app/four_phase_fracture-opt"
+        ],
+        "log": ".agent-runtime/orientation-fullrange-v1-k02-p1q1-flow.log"
+      },
+      "actual_pid": 3793637,
+      "birth": "46047599",
+      "actual_process_state": "S"
+    },
+    "finite-well-time-study-state.json": {
+      "state": {
+        "status": "running_simulation",
+        "pid": 3561896,
+        "completed": [],
+        "updated_at": "2026-12-04T16:10:21.222652+00:00",
+        "case": "finite-well-gas-water-n16-dt0p005-fixedstart-mpi2-t3p2",
+        "child_pid": 3561956,
+        "command": [
+          "/usr/bin/python3",
+          ".agent-runtime/finite-well-time-study-cohort/run_finite_well_fixed_start.py",
+          "--gas",
+          "0.1",
+          "--name",
+          "finite-well-gas-water-n16-dt0p005-fixedstart-mpi2-t3p2",
+          "--cells",
+          "16",
+          "--dt",
+          ".005",
+          "--source-start-time",
+          ".01",
+          "--ranks",
+          "2"
+        ],
+        "log": ".agent-runtime/finite-well-gas-water-n16-dt0p005-fixedstart-mpi2-t3p2-simulation.log"
+      },
+      "actual_pid": 3561896,
+      "birth": "45774533",
+      "actual_process_state": "S"
+    }
+  },
+  "fine_recovery_queue": {
+    "handle": {
+      "pid": 3833540,
+      "birth": "46121727",
+      "command": [
+        "/usr/bin/python3",
+        ".agent-runtime/recovered-r40-runner-cohort/validation/reference_model/wilson_landis/run_staged_r40_restart.py"
+      ],
+      "script_sha256": "9d4fc0590bb0b1ce720bc8e2455ac65f7fdbaaefc188d5113d782728737d011f",
+      "cohort_manifest_sha256": "38889345b9374e2e4c12c9ffe9de5970db6981bf48db1535a29e852af69762cb",
+      "log": ".agent-runtime/recovered-r40-runner-controller.log",
+      "created_at": "2026-12-04T17:08:12.723417+00:00"
+    },
+    "actual_process_state": "S",
+    "state": {
+      "status": "verified_wait_for_four_workers",
+      "pid": 3833540,
+      "case": "kgd-printed-viscosity-R40-h0p2-L7-recovered-fields-storagewide-t0p001",
+      "updated_at": "2026-12-04T17:12:16.693502+00:00",
+      "staging_sha256": "b6456cc81b48a1acf42567b776316ee228275d9d64d172f8e08dba1636a0e50d",
+      "actual_app_workers": [
+        {
+          "pid": 2360163,
+          "state": "R",
+          "birth": "42882967"
+        },
+        {
+          "pid": 2360164,
+          "state": "R",
+          "birth": "42882968"
+        },
+        {
+          "pid": 3407413,
+          "state": "R",
+          "birth": "45482444"
+        },
+        {
+          "pid": 3407414,
+          "state": "R",
+          "birth": "45482444"
+        },
+        {
+          "pid": 3407415,
+          "state": "R",
+          "birth": "45482444"
+        },
+        {
+          "pid": 3407416,
+          "state": "R",
+          "birth": "45482444"
+        },
+        {
+          "pid": 3540820,
+          "state": "R",
+          "birth": "45743207"
+        },
+        {
+          "pid": 3542261,
+          "state": "R",
+          "birth": "45744084"
+        },
+        {
+          "pid": 3553153,
+          "state": "R",
+          "birth": "45761028"
+        },
+        {
+          "pid": 3553154,
+          "state": "R",
+          "birth": "45761028"
+        },
+        {
+          "pid": 3553155,
+          "state": "R",
+          "birth": "45761028"
+        },
+        {
+          "pid": 3553156,
+          "state": "R",
+          "birth": "45761028"
+        },
+        {
+          "pid": 3563240,
+          "state": "R",
+          "birth": "45776088"
+        },
+        {
+          "pid": 3563241,
+          "state": "R",
+          "birth": "45776088"
+        },
+        {
+          "pid": 3836580,
+          "state": "R",
+          "birth": "46125317"
+        },
+        {
+          "pid": 3836581,
+          "state": "R",
+          "birth": "46125317"
+        }
+      ],
+      "required_workers": 4,
+      "reserved_orientation_worker": 1
+    },
+    "probe_executed": false,
+    "coupled_advance_executed": false
+  },
+  "latest_saved_states": {
+    "kgd-printed-viscosity-R400-h0p5-storage-adaptive-restart1-t0p1": {
+      "path": "build/reference-model/wilson-landis/kgd-printed-viscosity-R400-h0p5-storage-adaptive-restart1-t0p1.csv",
+      "saved_states": 15,
+      "last_time": 0.050359375
+    },
+    "finite-well-gas-water-n16-dt0p005-fixedstart-mpi2-t3p2": {
+      "path": "build/reference-model/finite-well-gas-water-n16-dt0p005-fixedstart-mpi2-t3p2.csv",
+      "saved_states": 149,
+      "last_time": 0.74
+    },
+    "merger-printed-storagewide-h1-sigma0-mpi2-preflight": {
+      "path": "build/reference-model/wilson-landis/merger-printed-storagewide-h1-sigma0-mpi2-preflight.csv",
+      "saved_states": 1,
+      "last_time": 0.0
+    },
+    "figure5-a5-h0p2-lobatto9-through-peak": {
+      "path": "build/reference-model/wilson-landis/figure5-a5-h0p2-lobatto9-through-peak.csv",
+      "saved_states": 30,
+      "last_time": 0.43125
+    },
+    "figure5-a10-h0p2-lobatto7-stable-storage-through-peak": {
+      "path": "build/reference-model/wilson-landis/figure5-a10-h0p2-lobatto7-stable-storage-through-peak.csv",
+      "saved_states": 16,
+      "last_time": 0.09375
+    }
+  },
+  "limitations": "Same finite law and numerical app; seed/grid control is not an isolated seed effect or convergence. Full source ranges/geometry, gas time refinement and final scientific/editorial acceptance remain open."
+}

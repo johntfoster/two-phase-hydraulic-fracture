@@ -1,0 +1,796 @@
+{
+  "scope": "Observed MPI execution and exact-input replay of a completed MOOSE case.\n\nRank processes, loaded application libraries, inputs and outputs are recorded.\nA successful replay is an execution control, not propagation convergence.\n",
+  "parameters": {
+    "G": 1.0,
+    "K": 1.452380952380952,
+    "Ku": 1.75,
+    "Ks": 2.64069264069264,
+    "storage": 0.6803999999999994,
+    "Kfluid": 0.18252871086853764,
+    "B": 0.45,
+    "porosity": 0.1,
+    "Cd": 2.7857142857142856,
+    "diffusivity": 1.3278584707156145,
+    "L": 200.0,
+    "pressure_load": 0.0001,
+    "initial_stretch": 0.9999675691047641,
+    "initial_pressure": 2.1451054541057517e-05,
+    "initial_displacement": 0.006486179047171525,
+    "cells": 200,
+    "steps": 80,
+    "beta_s": 0.0,
+    "material_interface": "one_solid_s_g_w",
+    "grain_compliance_choice": "explicit_zero",
+    "source_generator_sha256": "31af7bc4749cf2a0ec6ce8362f60bd046f7bfe99222d64d7ba7c60c4a31984e0",
+    "input_port_changes": "one-solid material interface and explicit beta_s only",
+    "name": "explicit-grain-WL-consolidation-n200-t80-r1",
+    "app": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/damaged-grain-compliance-cohort-r1/moose_app/four_phase_fracture-opt",
+    "mpi_entrypoint_source": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/consolidation_explicit_grain.py",
+    "mpi_ranks": 1
+  },
+  "exit_code": 0,
+  "history": [
+    {
+      "time": "0",
+      "integral_pressure_cell": "0",
+      "pressure_right": "2.1451054541058e-05",
+      "surface_displacement": "0.0064861790471715",
+      "water_mass": "20",
+      "water_outflow": "-0.00031424289778528",
+      "pressure_gauge": "0"
+    },
+    {
+      "time": "1.2049476923077",
+      "integral_pressure_cell": "1.0257039595658e-21",
+      "pressure_right": "2.1451054811284e-05",
+      "surface_displacement": "0.0064700406679821",
+      "water_mass": "20.000075242286",
+      "water_outflow": "-6.2444441907194e-05",
+      "pressure_gauge": "-1.2098991825602e-23"
+    },
+    {
+      "time": "1.3939889575043",
+      "integral_pressure_cell": "-6.3858343289094e-22",
+      "pressure_right": "2.1451054811284e-05",
+      "surface_displacement": "0.0064682675343956",
+      "water_mass": "20.000083509322",
+      "water_outflow": "-4.3731382292415e-05",
+      "pressure_gauge": "2.1996995854735e-23"
+    },
+    {
+      "time": "1.6126884395473",
+      "integral_pressure_cell": "7.2047431353369e-22",
+      "pressure_right": "2.1451054811284e-05",
+      "surface_displacement": "0.00646652564351",
+      "water_mass": "20.000091630652",
+      "water_outflow": "-3.7134655288604e-05",
+      "pressure_gauge": "1.485458969412e-23"
+    },
+    {
+      "time": "1.8656991427721",
+      "integral_pressure_cell": "-3.3418096747142e-22",
+      "pressure_right": "2.1451054811284e-05",
+      "surface_displacement": "0.0064647412597815",
+      "water_mass": "20.00009995008",
+      "water_outflow": "-3.2881724147243e-05",
+      "pressure_gauge": "3.2057117743746e-24"
+    },
+    {
+      "time": "2.1584040698634",
+      "integral_pressure_cell": "-1.0091603473147e-22",
+      "pressure_right": "2.1451054811284e-05",
+      "surface_displacement": "0.00646288409896",
+      "water_mass": "20.000108608808",
+      "water_outflow": "-2.9581762385885e-05",
+      "pressure_gauge": "-8.3612650517954e-24"
+    },
+    {
+      "time": "2.4970307494921",
+      "integral_pressure_cell": "-3.5237894094759e-22",
+      "pressure_right": "2.1451054811284e-05",
+      "surface_displacement": "0.0064609331498046",
+      "water_mass": "20.000117704799",
+      "water_outflow": "-2.6861413483908e-05",
+      "pressure_gauge": "1.148426450793e-23"
+    },
+    {
+      "time": "2.8887837319097",
+      "integral_pressure_cell": "-1.5054687148465e-22",
+      "pressure_right": "2.1451054811284e-05",
+      "surface_displacement": "0.0064588708168806",
+      "water_mass": "20.000127320091",
+      "water_outflow": "-2.4544273786392e-05",
+      "pressure_gauge": "3.7427882519732e-23"
+    },
+    {
+      "time": "3.3419978714493",
+      "integral_pressure_cell": "5.9391567981307e-22",
+      "pressure_right": "2.1451054811284e-05",
+      "surface_displacement": "0.0064566811145773",
+      "water_mass": "20.000137529217",
+      "water_outflow": "-2.2526051597511e-05",
+      "pressure_gauge": "-3.0905014672091e-23"
+    },
+    {
+      "time": "3.8663156571392",
+      "integral_pressure_cell": "2.8372295010569e-22",
+      "pressure_right": "2.1451054811284e-05",
+      "surface_displacement": "0.0064543487604235",
+      "water_mass": "20.000148403427",
+      "water_outflow": "-2.0739732328271e-05",
+      "pressure_gauge": "-1.2776731471132e-23"
+    },
+    {
+      "time": "4.4728923642783",
+      "integral_pressure_cell": "-1.2945376586455e-22",
+      "pressure_right": "2.1451054811284e-05",
+      "surface_displacement": "0.0064518586244916",
+      "water_mass": "20.000160013264",
+      "water_outflow": "-1.9139932649477e-05",
+      "pressure_gauge": "-4.4885203175382e-24"
+    },
+    {
+      "time": "5.1746333917347",
+      "integral_pressure_cell": "-5.45939204285e-22",
+      "pressure_right": "2.1451054811284e-05",
+      "surface_displacement": "0.006449195364887",
+      "water_mass": "20.000172430258",
+      "water_outflow": "-1.7694552654457e-05",
+      "pressure_gauge": "-9.4745807750993e-24"
+    },
+    {
+      "time": "5.9864688345069",
+      "integral_pressure_cell": "2.5435803836006e-22",
+      "pressure_right": "2.1451054811284e-05",
+      "surface_displacement": "0.0064463431675243",
+      "water_mass": "20.000185728139",
+      "water_outflow": "-1.6380019813223e-05",
+      "pressure_gauge": "1.5215431283733e-23"
+    },
+    {
+      "time": "6.9256711332951",
+      "integral_pressure_cell": "1.8156614445539e-22",
+      "pressure_right": "2.1451054811284e-05",
+      "surface_displacement": "0.0064432855454655",
+      "water_mass": "20.000199983774",
+      "water_outflow": "-1.5178450420413e-05",
+      "pressure_gauge": "2.372301119457e-24"
+    },
+    {
+      "time": "8.0122225593292",
+      "integral_pressure_cell": "2.9075398531239e-22",
+      "pressure_right": "2.1451054811284e-05",
+      "surface_displacement": "0.0064400051723815",
+      "water_mass": "20.000215277946",
+      "water_outflow": "-1.4075883857778e-05",
+      "pressure_gauge": "2.7729222524248e-25"
+    },
+    {
+      "time": "9.2692403529824",
+      "integral_pressure_cell": "-1.8735640874326e-22",
+      "pressure_right": "2.1451054811284e-05",
+      "surface_displacement": "0.0064364837351754",
+      "water_mass": "20.000231696035",
+      "water_outflow": "-1.3061143411699e-05",
+      "pressure_gauge": "-4.2789849072333e-24"
+    },
+    {
+      "time": "10.723468561331",
+      "integral_pressure_cell": "1.4020711382774e-22",
+      "pressure_right": "2.1451054811284e-05",
+      "surface_displacement": "0.0064327017966226",
+      "water_mass": "20.000249328666",
+      "water_outflow": "-1.2125078045714e-05",
+      "pressure_gauge": "5.6755260803783e-24"
+    },
+    {
+      "time": "12.405847038896",
+      "integral_pressure_cell": "1.9686898578762e-22",
+      "pressure_right": "2.1451054811284e-05",
+      "surface_displacement": "0.0064286386621905",
+      "water_mass": "20.000268272322",
+      "water_outflow": "-1.1260044290111e-05",
+      "pressure_gauge": "-1.8730442526274e-23"
+    },
+    {
+      "time": "14.352169717498",
+      "integral_pressure_cell": "8.2718061255303e-23",
+      "pressure_right": "2.1451054811284e-05",
+      "surface_displacement": "0.0064242722471324",
+      "water_mass": "20.00028862997",
+      "water_outflow": "-1.0459544269893e-05",
+      "pressure_gauge": "7.6086648273145e-25"
+    },
+    {
+      "time": "16.603846150452",
+      "integral_pressure_cell": "-3.7326525141455e-22",
+      "pressure_right": "2.1451054811284e-05",
+      "surface_displacement": "0.0064195789411008",
+      "water_mass": "20.00031051169",
+      "water_outflow": "-9.7179679882648e-06",
+      "pressure_gauge": "5.0361493302425e-24"
+    },
+    {
+      "time": "19.208782533541",
+      "integral_pressure_cell": "4.9630836753182e-24",
+      "pressure_right": "2.1451054811284e-05",
+      "surface_displacement": "0.0064145334682237",
+      "water_mass": "20.000334035325",
+      "water_outflow": "-9.0304067873585e-06",
+      "pressure_gauge": "-1.5158808974018e-23"
+    },
+    {
+      "time": "22.222400947193",
+      "integral_pressure_cell": "2.6883369907973e-23",
+      "pressure_right": "2.1451054811284e-05",
+      "surface_displacement": "0.0064091087410033",
+      "water_mass": "20.000359327167",
+      "water_outflow": "-8.3925163096329e-06",
+      "pressure_gauge": "-1.6254002454452e-23"
+    },
+    {
+      "time": "25.708818505051",
+      "integral_pressure_cell": "3.5775561492918e-23",
+      "pressure_right": "2.1451054811284e-05",
+      "surface_displacement": "0.0064032757066533",
+      "water_mass": "20.000386522669",
+      "water_outflow": "-7.8004144152636e-06",
+      "pressure_gauge": "7.0818033382026e-24"
+    },
+    {
+      "time": "29.742211496241",
+      "integral_pressure_cell": "1.6667689342944e-22",
+      "pressure_right": "2.1451054811284e-05",
+      "surface_displacement": "0.0063970031846271",
+      "water_mass": "20.000415767204",
+      "water_outflow": "-7.2506040992963e-06",
+      "pressure_gauge": "-7.6814812530176e-24"
+    },
+    {
+      "time": "34.408393544546",
+      "integral_pressure_cell": "2.2933582483033e-22",
+      "pressure_right": "2.1451054811284e-05",
+      "surface_displacement": "0.0063902576941669",
+      "water_mass": "20.000447216872",
+      "water_outflow": "-6.7399144793335e-06",
+      "pressure_gauge": "-1.3866579506812e-24"
+    },
+    {
+      "time": "39.806641361084",
+      "integral_pressure_cell": "7.8582158192538e-24",
+      "pressure_right": "2.1451054811284e-05",
+      "surface_displacement": "0.0063830032707241",
+      "water_mass": "20.000481039351",
+      "water_outflow": "-6.2654549659764e-06",
+      "pressure_gauge": "9.0728935657762e-24"
+    },
+    {
+      "time": "46.051806934797",
+      "integral_pressure_cell": "-5.1491993131426e-23",
+      "pressure_right": "2.1451054811284e-05",
+      "surface_displacement": "0.0063752012700988",
+      "water_mass": "20.000517414812",
+      "water_outflow": "-5.8245791311857e-06",
+      "pressure_gauge": "-5.8638067924261e-24"
+    },
+    {
+      "time": "53.276761099296",
+      "integral_pressure_cell": "-3.1226068123877e-23",
+      "pressure_right": "2.1451054811284e-05",
+      "surface_displacement": "0.006366810159114",
+      "water_mass": "20.000556536897",
+      "water_outflow": "-5.4148557691511e-06",
+      "pressure_gauge": "1.3442269110076e-23"
+    },
+    {
+      "time": "61.635220464861",
+      "integral_pressure_cell": "2.0679515313826e-24",
+      "pressure_right": "2.1451054811284e-05",
+      "surface_displacement": "0.0063577852915958",
+      "water_mass": "20.00059861376",
+      "water_outflow": "-5.0340453366839e-06",
+      "pressure_gauge": "1.5020428061149e-24"
+    },
+    {
+      "time": "71.305017860822",
+      "integral_pressure_cell": "-4.4460957924725e-24",
+      "pressure_right": "2.1451054811284e-05",
+      "surface_displacement": "0.0063480786683713",
+      "water_mass": "20.00064386919",
+      "water_outflow": "-4.6800804544597e-06",
+      "pressure_gauge": "1.2671016313518e-23"
+    },
+    {
+      "time": "82.491885869555",
+      "integral_pressure_cell": "8.3235049138148e-23",
+      "pressure_right": "2.1451054811284e-05",
+      "surface_displacement": "0.0063376386799265",
+      "water_mass": "20.000692543806",
+      "water_outflow": "-4.3510495058584e-06",
+      "pressure_gauge": "-1.6475666577424e-23"
+    },
+    {
+      "time": "95.433833949779",
+      "integral_pressure_cell": "4.7769680374937e-23",
+      "pressure_right": "2.1451054811284e-05",
+      "surface_displacement": "0.0063264098302834",
+      "water_mass": "20.00074489635",
+      "water_outflow": "-4.0451826270075e-06",
+      "pressure_gauge": "5.3625644041065e-24"
+    },
+    {
+      "time": "110.40621227591",
+      "integral_pressure_cell": "-1.5716431638508e-23",
+      "pressure_right": "2.1451054811284e-05",
+      "surface_displacement": "0.0063143324405706",
+      "water_mass": "20.000801205063",
+      "water_outflow": "-3.760839567866e-06",
+      "pressure_gauge": "-2.7651477187381e-24"
+    },
+    {
+      "time": "127.72757003064",
+      "integral_pressure_cell": "-1.4165467989971e-23",
+      "pressure_right": "2.1451054811285e-05",
+      "surface_displacement": "0.0063013423306576",
+      "water_mass": "20.000861769173",
+      "water_outflow": "-3.4964990395071e-06",
+      "pressure_gauge": "-7.3559922076015e-24"
+    },
+    {
+      "time": "147.76643279059",
+      "integral_pressure_cell": "2.9985297205047e-23",
+      "pressure_right": "2.1451054811303e-05",
+      "surface_displacement": "0.0062873704771164",
+      "water_mass": "20.000926910492",
+      "water_outflow": "-3.2507492612102e-06",
+      "pressure_gauge": "2.2821329077381e-24"
+    },
+    {
+      "time": "170.94914319922",
+      "integral_pressure_cell": "-5.1388595554857e-23",
+      "pressure_right": "2.1451054811555e-05",
+      "surface_displacement": "0.0062723426456551",
+      "water_mass": "20.000996975122",
+      "water_outflow": "-3.0222794926662e-06",
+      "pressure_gauge": "-1.8695218508404e-24"
+    },
+    {
+      "time": "197.76893174353",
+      "integral_pressure_cell": "2.7503755367388e-23",
+      "pressure_right": "2.1451054814374e-05",
+      "surface_displacement": "0.0062561789960371",
+      "water_mass": "20.001072335305",
+      "water_outflow": "-2.8098723888631e-06",
+      "pressure_gauge": "7.7285281355653e-24"
+    },
+    {
+      "time": "228.79641062252",
+      "integral_pressure_cell": "-4.3220187005896e-23",
+      "pressure_right": "2.1451054840407e-05",
+      "surface_displacement": "0.0062387936573593",
+      "water_mass": "20.0011533914",
+      "water_outflow": "-2.6123970533737e-06",
+      "pressure_gauge": "3.7233370904831e-24"
+    },
+    {
+      "time": "264.69171397273",
+      "integral_pressure_cell": "4.8286668257783e-23",
+      "pressure_right": "2.14510550407e-05",
+      "surface_displacement": "0.0062200942714097",
+      "water_mass": "20.001240574009",
+      "water_outflow": "-2.4288026936834e-06",
+      "pressure_gauge": "-5.5937305402671e-24"
+    },
+    {
+      "time": "306.21854274371",
+      "integral_pressure_cell": "7.7031194544001e-24",
+      "pressure_right": "2.1451056339245e-05",
+      "surface_displacement": "0.0061999815016574",
+      "water_mass": "20.001334346273",
+      "water_outflow": "-2.2581128026926e-06",
+      "pressure_gauge": "-6.263642712767e-24"
+    },
+    {
+      "time": "354.26041303938",
+      "integral_pressure_cell": "2.2747466845208e-24",
+      "pressure_right": "2.1451063509475e-05",
+      "surface_displacement": "0.0061783485052531",
+      "water_mass": "20.001435206327",
+      "water_outflow": "-2.0994198056527e-06",
+      "pressure_gauge": "-9.8842320807366e-24"
+    },
+    {
+      "time": "409.83945362143",
+      "integral_pressure_cell": "-6.1469859270347e-23",
+      "pressure_right": "2.1451097572688e-05",
+      "surface_displacement": "0.0061550803652176",
+      "water_mass": "20.001543689951",
+      "water_outflow": "-1.9518801230352e-06",
+      "pressure_gauge": "9.3866550321864e-24"
+    },
+    {
+      "time": "474.1381525066",
+      "integral_pressure_cell": "4.6011921573262e-24",
+      "pressure_right": "2.1451238145866e-05",
+      "surface_displacement": "0.0061300534797947",
+      "water_mass": "20.001660373418",
+      "water_outflow": "-1.81470960826e-06",
+      "pressure_gauge": "7.6842286100584e-24"
+    },
+    {
+      "time": "548.5245153338",
+      "integral_pressure_cell": "3.1019272970739e-23",
+      "pressure_right": "2.1451746754495e-05",
+      "surface_displacement": "0.0061031349057119",
+      "water_mass": "20.001785876552",
+      "water_outflow": "-1.6871793255989e-06",
+      "pressure_gauge": "-2.637816985279e-24"
+    },
+    {
+      "time": "634.58117076541",
+      "integral_pressure_cell": "-6.8242400535625e-24",
+      "pressure_right": "2.1453374392771e-05",
+      "surface_displacement": "0.0060741816518549",
+      "water_mass": "20.001920866023",
+      "water_outflow": "-1.5686116384837e-06",
+      "pressure_gauge": "-1.3557030025437e-24"
+    },
+    {
+      "time": "734.13904216285",
+      "integral_pressure_cell": "1.3389986165702e-23",
+      "pressure_right": "2.1458020552418e-05",
+      "surface_displacement": "0.0060430399195986",
+      "water_mass": "20.002066058891",
+      "water_outflow": "-1.4583765822488e-06",
+      "pressure_gauge": "1.5905863647078e-24"
+    },
+    {
+      "time": "849.31630192826",
+      "integral_pressure_cell": "-6.8326669560529e-20",
+      "pressure_right": "2.1469947004402e-05",
+      "surface_displacement": "0.0060095442119315",
+      "water_mass": "20.002222226888",
+      "water_outflow": "-1.3558886535345e-06",
+      "pressure_gauge": "-8.6260218889044e-24"
+    },
+    {
+      "time": "982.56343729651",
+      "integral_pressure_cell": "5.6692503491941e-20",
+      "pressure_right": "2.1497691974996e-05",
+      "surface_displacement": "0.0059735166483769",
+      "water_mass": "20.002390199098",
+      "water_outflow": "-1.2606028477248e-06",
+      "pressure_gauge": "6.2249536311886e-25"
+    },
+    {
+      "time": "1136.7153863879",
+      "integral_pressure_cell": "-1.0863052791929e-19",
+      "pressure_right": "2.155662348836e-05",
+      "surface_displacement": "0.0059347658824283",
+      "water_mass": "20.002570867763",
+      "water_outflow": "-1.1720133085025e-06",
+      "pressure_gauge": "-2.2643086664867e-24"
+    },
+    {
+      "time": "1315.0518537574",
+      "integral_pressure_cell": "-1.90049398625e-20",
+      "pressure_right": "2.167172914032e-05",
+      "surface_displacement": "0.0058930860798791",
+      "water_mass": "20.00276519255",
+      "water_outflow": "-1.08964935769e-06",
+      "pressure_gauge": "1.3709971626313e-23"
+    },
+    {
+      "time": "1521.3670887011",
+      "integral_pressure_cell": "2.2894679144849e-20",
+      "pressure_right": "2.1879884461054e-05",
+      "surface_displacement": "0.0058482558730383",
+      "water_mass": "20.002974205549",
+      "water_outflow": "-1.0130729579333e-06",
+      "pressure_gauge": "5.6177716623359e-24"
+    },
+    {
+      "time": "1760.0506109092",
+      "integral_pressure_cell": "-4.7369195711491e-20",
+      "pressure_right": "2.2230664925898e-05",
+      "surface_displacement": "0.0058000372703944",
+      "water_mass": "20.003199016363",
+      "water_outflow": "-9.4187544911421e-07",
+      "pressure_gauge": "-4.6720202515536e-24"
+    },
+    {
+      "time": "2036.1806009663",
+      "integral_pressure_cell": "-3.7081757228322e-20",
+      "pressure_right": "2.2784923330184e-05",
+      "surface_displacement": "0.0057481746967039",
+      "water_mass": "20.003440816584",
+      "water_outflow": "-8.7567272240008e-07",
+      "pressure_gauge": "6.1051026142131e-24"
+    },
+    {
+      "time": "2355.6319426575",
+      "integral_pressure_cell": "4.2110214021426e-21",
+      "pressure_right": "2.3610855386203e-05",
+      "surface_displacement": "0.0056923945734372",
+      "water_mass": "20.003700881768",
+      "water_outflow": "-8.1409704394062e-07",
+      "pressure_gauge": "1.8773815871929e-23"
+    },
+    {
+      "time": "2725.2012157639",
+      "integral_pressure_cell": "3.8192919284922e-20",
+      "pressure_right": "2.4777958622805e-05",
+      "surface_displacement": "0.0056324063820701",
+      "water_mass": "20.003980566492",
+      "water_outflow": "-7.5678327142475e-07",
+      "pressure_gauge": "2.2637203421814e-25"
+    },
+    {
+      "time": "3152.7512986696",
+      "integral_pressure_cell": "1.8279835276241e-20",
+      "pressure_right": "2.6349892757564e-05",
+      "surface_displacement": "0.0055679070297615",
+      "water_mass": "20.004281284023",
+      "water_outflow": "-7.0334809364753e-07",
+      "pressure_gauge": "3.5156016693347e-24"
+    },
+    {
+      "time": "3647.3786573139",
+      "integral_pressure_cell": "-2.8454956526274e-20",
+      "pressure_right": "2.8377548217578e-05",
+      "surface_displacement": "0.0054985914473736",
+      "water_mass": "20.004604456935",
+      "water_outflow": "-6.5336411874839e-07",
+      "pressure_gauge": "1.9965953901513e-23"
+    },
+    {
+      "time": "4219.6068796934",
+      "integral_pressure_cell": "-2.3402038128376e-20",
+      "pressure_right": "3.0893533380678e-05",
+      "surface_displacement": "0.0054241732612512",
+      "water_mass": "20.004951420748",
+      "water_outflow": "-6.0633584843979e-07",
+      "pressure_gauge": "1.8770192426946e-24"
+    },
+    {
+      "time": "4881.6105735149",
+      "integral_pressure_cell": "9.4068336352723e-20",
+      "pressure_right": "3.3908863745434e-05",
+      "surface_displacement": "0.0053444193651614",
+      "water_mass": "20.005323262755",
+      "water_outflow": "-5.6168939721559e-07",
+      "pressure_gauge": "-1.743720810939e-23"
+    },
+    {
+      "time": "5647.4743905962",
+      "integral_pressure_cell": "-8.6892841806858e-20",
+      "pressure_right": "3.7412040623013e-05",
+      "surface_displacement": "0.0052592005612273",
+      "water_mass": "20.005720585904",
+      "water_outflow": "-5.1878850096689e-07",
+      "pressure_gauge": "1.5870167246756e-23"
+    },
+    {
+      "time": "6533.4926889664",
+      "integral_pressure_cell": "2.0884329757138e-19",
+      "pressure_right": "4.13701311435e-05",
+      "surface_displacement": "0.0051685569286669",
+      "water_mass": "20.006143203992",
+      "water_outflow": "-4.7698337951916e-07",
+      "pressure_gauge": "-1.7051006259708e-24"
+    },
+    {
+      "time": "7558.5162082108",
+      "integral_pressure_cell": "-3.8967690250852e-20",
+      "pressure_right": "4.5731066274636e-05",
+      "surface_displacement": "0.005072771865779",
+      "water_mass": "20.006589796393",
+      "water_outflow": "-4.3568759767988e-07",
+      "pressure_gauge": "-2.1741546817151e-23"
+    },
+    {
+      "time": "8744.3531338556",
+      "integral_pressure_cell": "1.3068123727009e-19",
+      "pressure_right": "5.0426268140891e-05",
+      "surface_displacement": "0.0049724442125095",
+      "water_mass": "20.00705757172",
+      "water_outflow": "-3.9446629602473e-07",
+      "pressure_gauge": "-5.2093170355214e-24"
+    },
+    {
+      "time": "10116.233083751",
+      "integral_pressure_cell": "-3.2905626045923e-20",
+      "pressure_right": "5.537293919718e-05",
+      "surface_displacement": "0.0048685449712658",
+      "water_mass": "20.007542003275",
+      "water_outflow": "-3.5311305154063e-07",
+      "pressure_gauge": "-2.0522859354805e-23"
+    },
+    {
+      "time": "11703.343888132",
+      "integral_pressure_cell": "-2.74083840277e-20",
+      "pressure_right": "6.0475831540622e-05",
+      "surface_displacement": "0.0047624447303361",
+      "water_mass": "20.008036701096",
+      "water_outflow": "-3.1169521639569e-07",
+      "pressure_gauge": "1.0196943115881e-23"
+    },
+    {
+      "time": "13539.452583776",
+      "integral_pressure_cell": "-1.2288443314897e-19",
+      "pressure_right": "6.5628893346922e-05",
+      "surface_displacement": "0.0046558998502086",
+      "water_mass": "20.008533476273",
+      "water_outflow": "-2.7055705900865e-07",
+      "pressure_gauge": "3.6888154591025e-23"
+    },
+    {
+      "time": "15663.623834401",
+      "integral_pressure_cell": "-6.397688861063e-20",
+      "pressure_right": "7.0717624533346e-05",
+      "surface_displacement": "0.0045509891606841",
+      "water_mass": "20.009022636032",
+      "water_outflow": "-2.3028126244736e-07",
+      "pressure_gauge": "1.3317597605631e-23"
+    },
+    {
+      "time": "18121.051062256",
+      "integral_pressure_cell": "-4.8325048145736e-20",
+      "pressure_right": "7.5623061029489e-05",
+      "surface_displacement": "0.0044499979345181",
+      "water_mass": "20.009493524676",
+      "water_outflow": "-1.916174485157e-07",
+      "pressure_gauge": "9.6322493309148e-24"
+    },
+    {
+      "time": "20964.017973906",
+      "integral_pressure_cell": "-1.7680059861893e-19",
+      "pressure_right": "8.0227969832766e-05",
+      "surface_displacement": "0.0043552525170546",
+      "water_mass": "20.009935294658",
+      "water_outflow": "-1.5538963749009e-07",
+      "pressure_gauge": "-1.5115644963052e-23"
+    },
+    {
+      "time": "24253.010937411",
+      "integral_pressure_cell": "-6.9072453662102e-20",
+      "pressure_right": "8.4425157469298e-05",
+      "surface_displacement": "0.0042689177248173",
+      "water_mass": "20.010337851304",
+      "water_outflow": "-1.2239450471091e-07",
+      "pressure_gauge": "-6.0223889777252e-24"
+    },
+    {
+      "time": "28058.005877609",
+      "integral_pressure_cell": "1.9292409843846e-19",
+      "pressure_right": "8.8126971824417e-05",
+      "surface_displacement": "0.00419277966588",
+      "water_mass": "20.010692865559",
+      "water_outflow": "-9.3301757409968e-08",
+      "pressure_gauge": "-4.9900573309411e-24"
+    },
+    {
+      "time": "32459.95706923",
+      "integral_pressure_cell": "1.1564695175595e-19",
+      "pressure_right": "9.1274359030741e-05",
+      "surface_displacement": "0.0041280468124767",
+      "water_mass": "20.010994701678",
+      "water_outflow": "-6.8568458019272e-08",
+      "pressure_gauge": "-2.6333956410174e-23"
+    },
+    {
+      "time": "37552.519503075",
+      "integral_pressure_cell": "-2.8655694843248e-20",
+      "pressure_right": "9.3843465045514e-05",
+      "surface_displacement": "0.0040752078876087",
+      "water_mass": "20.01124108",
+      "water_outflow": "-4.8379884128503e-08",
+      "pressure_gauge": "-1.1027347415605e-23"
+    },
+    {
+      "time": "43444.041469961",
+      "integral_pressure_cell": "6.1909145489988e-21",
+      "pressure_right": "9.584793778771e-05",
+      "surface_displacement": "0.0040339817611206",
+      "water_mass": "20.011433310685",
+      "water_outflow": "-3.2628280853611e-08",
+      "pressure_gauge": "3.3228361604952e-24"
+    },
+    {
+      "time": "50259.869756253",
+      "integral_pressure_cell": "-2.6120158467987e-20",
+      "pressure_right": "9.7335867055326e-05",
+      "surface_displacement": "0.0040033793446874",
+      "water_mass": "20.011576005168",
+      "water_outflow": "-2.093571435797e-08",
+      "pressure_gauge": "1.5730762371828e-23"
+    },
+    {
+      "time": "58145.01649581",
+      "integral_pressure_cell": "3.4926966474854e-20",
+      "pressure_right": "9.8381573066735e-05",
+      "surface_displacement": "0.0039818721395675",
+      "water_mass": "20.011676290261",
+      "water_outflow": "-1.2718212213004e-08",
+      "pressure_gauge": "-1.8962859163654e-24"
+    },
+    {
+      "time": "67267.244417747",
+      "integral_pressure_cell": "-8.7719132432849e-21",
+      "pressure_right": "9.9073857551997e-05",
+      "surface_displacement": "0.0039676337907545",
+      "water_mass": "20.011742681792",
+      "water_outflow": "-7.2779893703487e-09",
+      "pressure_gauge": "5.3835419468919e-25"
+    },
+    {
+      "time": "77820.636131095",
+      "integral_pressure_cell": "1.3982369461119e-21",
+      "pressure_right": "9.9503345881404e-05",
+      "surface_displacement": "0.0039588004131631",
+      "water_mass": "20.011783870702",
+      "water_outflow": "-3.902905313632e-09",
+      "pressure_gauge": "1.2790850121265e-24"
+    },
+    {
+      "time": "90029.723385703",
+      "integral_pressure_cell": "-2.3489914708863e-21",
+      "pressure_right": "9.9751726699789e-05",
+      "surface_displacement": "0.0039536919096971",
+      "water_mass": "20.011807691015",
+      "water_outflow": "-1.9510308633426e-09",
+      "pressure_gauge": "3.7658656296951e-25"
+    },
+    {
+      "time": "104154.26416268",
+      "integral_pressure_cell": "2.8170304714541e-21",
+      "pressure_right": "9.9884919484733e-05",
+      "surface_displacement": "0.0039509525035185",
+      "water_mass": "20.011820464528",
+      "water_outflow": "-9.0434878623205e-10",
+      "pressure_gauge": "3.0385024369659e-25"
+    },
+    {
+      "time": "120494.76923077",
+      "integral_pressure_cell": "1.190122767053e-22",
+      "pressure_right": "9.9950798572901e-05",
+      "surface_displacement": "0.0039495975532999",
+      "water_mass": "20.011826782495",
+      "water_outflow": "-3.8664451553809e-10",
+      "pressure_gauge": "4.3988827854126e-25"
+    }
+  ],
+  "input_sha256": "8460ad963522101c778479cb7b9f1bd427114baf9c62452ce8d6635035ba7b3a",
+  "library_sha256": "f79f04a964e664433c6c673316f7dcf7b783399ac11807743939f6bba34284a5",
+  "library_unchanged": true,
+  "observed_rank_processes": {
+    "1998902": {
+      "birth_ticks": 5242969,
+      "rank": 0,
+      "libraries": {
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/damaged-grain-compliance-cohort-r1/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "f79f04a964e664433c6c673316f7dcf7b783399ac11807743939f6bba34284a5"
+      }
+    }
+  },
+  "all_ranks_library_verified": true,
+  "command": [
+    "mpiexec",
+    "-n",
+    "1",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/damaged-grain-compliance-cohort-r1/moose_app/four_phase_fracture-opt",
+    "--n-threads=1",
+    "-i",
+    ".agent-runtime/reference-model/explicit-grain-WL-consolidation-n200-t80-r1/flow.i",
+    "Outputs/file_base=build/reference-model/explicit-grain-WL-consolidation-n200-t80-r1"
+  ],
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/mpi_case_runner.py": "19fb17064d7a7439c5c1cec4bcd59c17c4d58b99b39d60573f80da21ad286d49",
+    ".agent-runtime/reference-model/explicit-grain-WL-consolidation-n200-t80-r1/flow.i": "8460ad963522101c778479cb7b9f1bd427114baf9c62452ce8d6635035ba7b3a",
+    ".agent-runtime/reference-model/explicit-grain-WL-consolidation-n200-t80-r1/explicit-grain-WL-consolidation-n200-t80-r1.log": "3642aa5820264df92dae53e40b395ef62c83a51065c2e7e8531db39b072d86e7",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/damaged-grain-compliance-cohort-r1/moose_app/four_phase_fracture-opt": "57e4f75b92a5bfb03969808d73a10c0b24f043e1af08ef3246019d127d5c375a",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/damaged-grain-compliance-cohort-r1/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "f79f04a964e664433c6c673316f7dcf7b783399ac11807743939f6bba34284a5",
+    "build/reference-model/explicit-grain-WL-consolidation-n200-t80-r1.e": "a7f57a9e930c7a5671d8287907fd2c6dcf6362f3cfa5b70521af52e0b99d26ab",
+    "build/reference-model/explicit-grain-WL-consolidation-n200-t80-r1.csv": "20e06e1391f389c8d29f3378f1b9b6d2aec4a8d26c8ca9643f76bdb4016fc1fc",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/consolidation_explicit_grain.py": "d8f09c10edaa90c5dc59cf150cca0f01b672f72cf0710e2dd197574d40bd0c2a"
+  }
+}

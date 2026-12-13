@@ -1,0 +1,117 @@
+\section{A porous solid containing gas and water}
+\label{sec:mixture}
+
+We consider a porous solid skeleton $s$ whose pores are filled by two
+immiscible fluids, gas $g$ and water $w$. Each of the three phases carries
+its own mass and moves with its own velocity. The solid also carries a
+crack phase field $\alpha$, which is zero in intact material and one in
+fully broken material. This section collects the kinematics, the volume
+and mass measures and the mass balances that the constitutive theory of
+Section~\ref{sec:energy} must respect. Throughout, $\xi\in\{s,g,w\}$
+indexes a phase and $f\in\{g,w\}$ indexes a fluid. We restrict attention
+to a single fixed temperature, electrically neutral phases and no chemical
+reactions or phase changes; the parent theory~\cite{parent2026} removes
+these restrictions.
+
+\subsection{Motion, volume fractions and densities}
+
+The skeleton occupies the reference region $\mathcal B_0$. Its motion
+$\mathbf x=\mathbf x_s(\mathbf X,t)$ takes a reference point $\mathbf X$
+to its current position and has deformation gradient and volume ratio
+\begin{equation}
+ \mathbf F=\nabla_{\mathbf X}\mathbf x_s,\qquad J=\det\mathbf F>0 .
+ \label{eq:kinematics}
+\end{equation}
+The solid velocity is $\mathbf v_s$ and the velocity of fluid $f$ is
+$\mathbf v_f$. Each phase occupies a volume fraction $\phi_\xi$ of the
+current mixture volume. Its intrinsic density $\bar\rho_\xi$ is mass per
+unit phase volume, and its partial density $\rho_\xi$ is mass per unit
+mixture volume:
+\begin{equation}
+ \rho_\xi=\phi_\xi\bar\rho_\xi,\qquad
+ \phi_s+\phi_g+\phi_w=1 .
+ \label{eq:fractions}
+\end{equation}
+The porosity $\phi=\phi_g+\phi_w$ is the pore volume per unit mixture
+volume, and $S_f=\phi_f/\phi$ is the saturation of fluid $f$, with
+$S_g+S_w=1$.
+
+A change of mixture volume has two sources. The mineral grains can compress
+or expand, and the pore space around a fixed volume of mineral can open or
+close. Following the pressure-coupling theory of
+Foster~\cite{fosterBiotCoupling,foster2025}, we separate these effects by
+the intrinsic volume ratio of the solid and its distension,
+\begin{equation}
+ \bar J=\frac{\bar\rho_{s0}}{\bar\rho_s},\qquad
+ a=\frac{J}{\bar J}.
+ \label{eq:distension}
+\end{equation}
+Here $\bar\rho_{s0}$ is the intrinsic density of the unstressed mineral.
+The intrinsic ratio $\bar J$ measures compression of the mineral itself,
+while the distension $a$ measures the space occupied per unit mineral
+volume. Because the skeleton conserves its mass, the current solid volume
+per unit reference volume is fixed by $\bar J$:
+\begin{equation}
+ J\phi_s=\phi_{s0}\bar J,\qquad
+ J\phi=J-\phi_{s0}\bar J,\qquad
+ J\phi_f=S_f\left(J-\phi_{s0}\bar J\right),
+ \label{eq:pore-volume}
+\end{equation}
+where $\phi_{s0}$ is the solid fraction in the reference configuration.
+The pore volume $J\phi$ per unit reference volume is therefore a
+consequence of $J$ and $\bar J$. When the mineral is incompressible,
+$\bar J=1$ and the pore volume changes only through the bulk deformation.
+A compressible mineral adds a second route, and the constitutive law for
+$\bar J$ in Section~\ref{sec:solid-energy} determines how pressure and
+deformation divide between them.
+
+\subsection{Mass balances}
+
+Without reactions each phase conserves its mass. In the current
+configuration,
+\begin{equation}
+ \partial_t\rho_\xi+\nabla_{\mathbf x}\cdot(\rho_\xi\mathbf v_\xi)=0,
+ \qquad \xi\in\{s,g,w\}.
+ \label{eq:mass-current}
+\end{equation}
+The computations use the skeleton reference configuration. Writing
+$\mathbf w_f=\rho_f(\mathbf v_f-\mathbf v_s)$ for the mass flux of fluid $f$
+relative to the solid, the balances become
+\begin{equation}
+ \left.\partial_t(J\rho_s)\right|_{\mathbf X}=0,\qquad
+ \left.\partial_t(J\rho_f)\right|_{\mathbf X}
+ +\nabla_{\mathbf X}\cdot\mathbf W_f=0,\qquad
+ \mathbf W_f=J\mathbf F^{-1}\mathbf w_f .
+ \label{eq:mass-reference}
+\end{equation}
+The first equation gives $J\rho_s=\phi_{s0}\bar\rho_{s0}$, which is the
+origin of Eq.~\eqref{eq:pore-volume}. The fluid mass per unit reference
+volume is
+\begin{equation}
+ J\rho_f=\bar\rho_f\,S_f\left(J-\phi_{s0}\bar J\right).
+ \label{eq:fluid-content}
+\end{equation}
+Fluid content therefore changes through the fluid density, the saturation,
+the bulk deformation and the mineral volume. All four contributions appear
+in the storage term of the discrete mass balance
+(Section~\ref{sec:numerics}). Replacing them by a frozen compressibility
+multiplying a pressure rate would omit the deformation, saturation and
+damage contributions to storage.
+
+\subsection{The crack field on a deforming solid}
+
+The crack field is a property of the solid and is transported with it.
+Its rate is therefore the solid material derivative
+$\dot\alpha=\partial_t\alpha|_{\mathbf X}$. Its spatial gradient depends on
+the deformation:
+\begin{equation}
+ \nabla_{\mathbf x}\alpha=\mathbf F^{-T}\nabla_{\mathbf X}\alpha .
+ \label{eq:crack-gradient}
+\end{equation}
+We take the reference gradient $\nabla_{\mathbf X}\alpha$ as the
+independent variable. Stretching the solid at fixed reference gradient
+then changes the spatial gradient, and the gradient part of the crack
+energy contributes to the solid stress
+(Section~\ref{sec:governing}). This is the same geometric effect
+identified by Borden et al.~\cite{borden2016} for finite-deformation
+phase-field fracture.

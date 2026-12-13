@@ -1,0 +1,122 @@
+{
+  "scope": "Numerical normalization diagnostic; no physical gate or compiled law change.",
+  "created_unix": 1796986852.7902498,
+  "case": "static-energy-merit-coarse-r3-long-r1",
+  "last_eight_raw_residuals": [
+    [
+      12,
+      1.089778e-13
+    ],
+    [
+      13,
+      1.07927e-13
+    ],
+    [
+      14,
+      1.04354e-13
+    ],
+    [
+      15,
+      1.106312e-13
+    ],
+    [
+      16,
+      1.084294e-13
+    ],
+    [
+      17,
+      1.078589e-13
+    ],
+    [
+      18,
+      1.026971e-13
+    ],
+    [
+      19,
+      1.05089e-13
+    ]
+  ],
+  "last_eight_merit_changes": [
+    {
+      "old": 0.01578398778670174,
+      "new": 0.015783987786701734,
+      "work": -6.228735758462032e-30
+    },
+    {
+      "old": 0.015783987786701734,
+      "new": 0.015783987786701738,
+      "work": -6.142844025209477e-30
+    },
+    {
+      "old": 0.015783987786701738,
+      "new": 0.015783987786701734,
+      "work": -5.93147174391308e-30
+    },
+    {
+      "old": 0.015783987786701734,
+      "new": 0.015783987786701738,
+      "work": -6.088292827316641e-30
+    },
+    {
+      "old": 0.015783987786701738,
+      "new": 0.015783987786701738,
+      "work": -6.160223894805858e-30
+    },
+    {
+      "old": 0.015783987786701738,
+      "new": 0.01578398778670174,
+      "work": -6.183557296952294e-30
+    },
+    {
+      "old": 0.01578398778670174,
+      "new": 0.015783987786701734,
+      "work": -6.037313004920921e-30
+    },
+    {
+      "old": 0.015783987786701734,
+      "new": 0.01578398778670174,
+      "work": -6.009645083454671e-30
+    }
+  ],
+  "observed_stagnation": true,
+  "physical_force_gate": 1e-10,
+  "physical_damage_KKT_gate": 0.0001,
+  "uniform_raw_L2_goal": 1.0000000000000001e-11,
+  "proposed_uniform_scale": 0.0009999999999999998,
+  "absolute_solver_tolerance": 1e-14,
+  "raw_L2_goal_is_ten_times_stricter_than_each_physical_component_bound": true,
+  "solver_norm_scale_changes": true,
+  "independent_physical_gates_unchanged": true,
+  "competing_outcomes": [
+    "A common scaled merit and residual should permit termination below the unchanged physical force/KKT limits while avoiding the observed raw floating-point floor.",
+    "If the independent physical/domain/energy gates fail, the normalization does not qualify the initializer and no fine trial follows."
+  ],
+  "stop_target": {
+    "pid": 4019025,
+    "birth_ticks": 43769296,
+    "process_group": 4019025,
+    "command": [
+      "/usr/bin/timeout",
+      "--signal=TERM",
+      "--kill-after=10s",
+      "5400",
+      "/home/jfoster/miniconda3/envs/moose/bin/mpiexec",
+      "--bind-to",
+      "none",
+      "-n",
+      "1",
+      "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/static-energy-merit-source-r3/moose_app/four_phase_fracture-opt",
+      "--n-threads=1",
+      "-i",
+      ".agent-runtime/reference-model/static-energy-merit-coarse-r3-long-r1/prepare.i",
+      "Outputs/file_base=build/reference-model/static-energy-merit-coarse-r3-long-r1"
+    ]
+  },
+  "other_forward_workers_untouched": true,
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/stop-static-energy-scale-floor-r1.py": "95771af9a955a2eab2ddb4911286d8d298de4ef250a99e4e61b521180fbfbd54",
+    "validation/evidence/reference-model/static-energy-merit-coarse-r3-long-r1-input-r1.json": "0b433cc85f46a02430757ef98ab256e146f5719f7e224ec2315372948f83de71",
+    ".agent-runtime/reference-model/static-energy-merit-coarse-r3-long-r1/prepare.i": "2ccb898e534b967e672e939c810ac1d48248cea7c01dbec2140c515733193a2a",
+    ".archive/static-energy-uniform-scale-floor-20261211-r1/plateau.log": "dcda5c0f654577c964e5c868de851f4acb67438910c5416da819cb3af298c228"
+  }
+}

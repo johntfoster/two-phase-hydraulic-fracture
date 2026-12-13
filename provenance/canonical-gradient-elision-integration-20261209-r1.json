@@ -1,0 +1,90 @@
+{
+  "recorded_utc": "2026-12-09T19:13:12.859500+00:00",
+  "scope": "Integrate the qualified guarded unused-fraction-gradient calculation option into the maintained MOOSE app; retain the default full calculation and all existing frozen runs.",
+  "object": "ADReferenceDamageEnergy",
+  "default_compute_fraction_gradients": true,
+  "exact_source_match_to_qualified_C9_material": true,
+  "build": {
+    "command": "taskset -c 13 moose_app/build.sh -j1",
+    "external_libraries_during_build": {
+      ".agent-runtime/moose/framework/libmoose-opt.so.0": "021cd9c02b78c489bd2611bad14e52dad09bbd034c458fd6be73d8f89500f11a",
+      ".agent-runtime/moose/framework/contrib/pcre/libpcre-opt.so.0": "2974f7c3959fa9c27eeae76f764897a6e9509b6633c6c7e0dad05b10ea21f635",
+      ".agent-runtime/moose/framework/contrib/hit/libhit-opt.so.0": "3de11302f6bf8b271dbbe664f6c597ee7fe9b3fbcb17d3b0d121c70e40f651b4",
+      ".agent-runtime/moose/modules/module_loader/lib/libmodule_loader_with-opt.so.0": "610ae4835d653b4e44cda761cd98b53952bdbdb8098cc69c0d96b0251b19d77d"
+    },
+    "external_make_targets_frozen_by_build_script": true,
+    "previous_canonical_application_not_mapped": true,
+    "build_exit_code": 0,
+    "external_libraries_unchanged": true,
+    "qualified_material_source_bytes_exact": true,
+    "canonical_library_sha256": "cb6505b0ff7d14ca2996518c4870e46be9d4275824941f7e224341fa62e19844"
+  },
+  "material_states": 16,
+  "compliance_endpoints": [
+    "beta_s=0",
+    "beta_s=1/K_s"
+  ],
+  "maximum_material_scaled_defect": 4.897388466984509e-10,
+  "maximum_default_disabled_retained_output_difference": 0.0,
+  "requested_gradient_rejections": [
+    {
+      "requested_phase": "gas",
+      "exit_code": 1,
+      "rejected": true
+    },
+    {
+      "requested_phase": "water",
+      "exit_code": 1,
+      "rejected": true
+    }
+  ],
+  "invalid_compliance_rejections": [
+    {
+      "case": "missing",
+      "exit_code": 1,
+      "rejected": true
+    },
+    {
+      "case": "negative",
+      "exit_code": 1,
+      "rejected": true
+    },
+    {
+      "case": "nonfinite",
+      "exit_code": 1,
+      "rejected": true
+    }
+  ],
+  "canonical_library_sha256": "cb6505b0ff7d14ca2996518c4870e46be9d4275824941f7e224341fa62e19844",
+  "frozen_production_libraries_or_inputs_changed": false,
+  "canonical_KGD_trajectory_verified": false,
+  "general_speedup_verified": false,
+  "physical_opening_resolution_verified": false,
+  "manuscript_or_figures_changed": false,
+  "app_documentation_corrected": [
+    "both-phase density-weighted entropy diffusion",
+    "unit-density constrained core variant separate from fracture trace continuity"
+  ],
+  "item9_first_outstanding": "Resolved physical-viscosity single-fluid propagation with measured current opening and deformed normal spacing, approximately eight/finer comparison; capillary gas\u2013water follows.",
+  "item10_scope": "Material endpoint checks cover physical and zero grain compliance; matched KGD families retain explicit zero. Physical-opening studies require physical compliance.",
+  "bindings": {
+    "validation/evidence/reference-model/canonical-gradient-elision-material-r1.json": "adc871d16a3c557e8ed5436e74df116ce7303379e00065f6c161f67063c8ea65",
+    "validation/evidence/reference-model/canonical-gradient-elision-dependencies-r1.json": "56faf2a00777c8294799dc790f0e4b2aa05e5a23917e71fe002c089e2efa7ad6",
+    "moose_app/src/materials/ADReferenceDamageEnergy.C": "06aa3d9ae7549f501717fc116466329da7c7614a7ac12faee040263acecc6e18",
+    "moose_app/include/materials/ADReferenceDamageEnergy.h": "c366cec8eb2fb0d48b50ca0beb3081d927003b1b86947c24addf69484c76a6ff",
+    "moose_app/four_phase_fracture-opt": "7ac436fb61aabde7950da0afb253c1204dbb400ac2e36f334ba610dfeaabf373",
+    "moose_app/lib/libfour_phase_fracture-opt.so.0": "cb6505b0ff7d14ca2996518c4870e46be9d4275824941f7e224341fa62e19844",
+    "moose_app/EQUATION_MAP.md": "4a8f97219919efbd578fa992eb3d34160015ea73beed3b45fe8eab3717a48d5b",
+    "moose_app/README.md": "b7784598f4b1b5e9202cdce022e3dbc2cdf7d6822bab08aaffba6e5692849a44",
+    "validation/canonical_fraction_gradient_elision_traceability.yml": "1b3f460c256e8d40a2814b00c13b324924b9306eebcf6c6361fe0bc9ea6949f2",
+    ".agent-runtime/canonical-gradient-elision-build-r1.json": "5be48d54fecbef71deebdaccf91f7de8ef05847185b80d44c15c703396cffa17",
+    "provenance/KGD-fine-gradient-elision-qualified-20261209-r3.json": "fcfa652db8f11ee2ec9983d99d24b8a509dd682ab353da0f7a39e329c7d53d5c",
+    ".archive/canonical-gradient-elision-predecessor-20261209-r1/manifest.json": "59afc9dc96701bad59732c89b67102d4eeb1557c9b93db15f2b7410398cc02be",
+    ".archive/canonical-gradient-elision-predecessor-20261209-r1/four_phase_fracture-opt": "7ac436fb61aabde7950da0afb253c1204dbb400ac2e36f334ba610dfeaabf373",
+    ".archive/canonical-gradient-elision-predecessor-20261209-r1/lib/libfour_phase_fracture-opt.so.0": "408407bfbc8c7418a47549e6bae7287f000c549ab13a405c85c10a8e5adccb16",
+    ".archive/canonical-gradient-elision-predecessor-20261209-r1/include/materials/ADReferenceDamageEnergy.h": "ba3ee088a40659d8c15c6becc8cac9165cf848f7904aaddf07f7ac64f55efabc",
+    ".archive/canonical-gradient-elision-predecessor-20261209-r1/src/materials/ADReferenceDamageEnergy.C": "a9f56d4e952264398c3ee19aac789422b365a72501b899a9cbbef323c0c9a581",
+    ".archive/canonical-gradient-elision-predecessor-20261209-r1/moose_app/EQUATION_MAP.md": "700b74ac477b454c78d505cb2ca620c5c7b6fd8fb9b58b7565274743890b965a",
+    ".archive/canonical-gradient-elision-predecessor-20261209-r1/moose_app/README.md": "87dc24210e35a9c7e4b187fc31d0e7d9436b58bc2c3d2f165f941d0ad667f833"
+  }
+}

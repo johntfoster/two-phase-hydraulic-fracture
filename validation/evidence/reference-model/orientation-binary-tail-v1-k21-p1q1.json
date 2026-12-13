@@ -1,0 +1,52 @@
+{
+  "scope": "Finite-reservoir orientation fixture; source comparison requires channel-length, width and mesh sensitivity",
+  "parameters": {
+    "lattice_p": 1,
+    "lattice_q": 1,
+    "angle_degrees": 45.0,
+    "opening": 41.94304,
+    "spacing": 0.25,
+    "half_width": 4.0,
+    "repeat": 68,
+    "length": 24.041630560342615,
+    "fully_damaged_band": [
+      -0.2651650429449553,
+      0.2651650429449553
+    ],
+    "critical_stretch": 1.0001,
+    "damage_decay_length": 2.0,
+    "nominal_pressure_gradient": -9.5367431640625e-07,
+    "mineral_bulk": 100000000000000.0,
+    "displacement": "Q1 step interpolated exactly into continuous Q2; full Q2 physical deformation",
+    "boundary": "Finite reservoirs p=nominal_pressure_gradient*x, pressure-only fluid traction; closed far walls; no periodic identification",
+    "closure": "Named legacy comparison with corner aperture; sole active finite solid material",
+    "linear_solver": "MUMPS with ICNTL14=400 workspace allowance",
+    "pressure_penalty": 4.0,
+    "conductance_normalization": "mean_reference_flow / abs(nominal_pressure_gradient)",
+    "scaled_nonlinear_absolute_tolerance": 9.5367431640625e-18,
+    "printed_trace": true
+  },
+  "exit_code": 0,
+  "history": [
+    {
+      "time": "0",
+      "dissipation": "0",
+      "enrichment_mean": "0",
+      "flow": "0",
+      "pressure_gauge": "0"
+    },
+    {
+      "time": "1",
+      "dissipation": "1.0245987918631e-09",
+      "enrichment_mean": "1.5924219408381e-18",
+      "flow": "0.10005719071709",
+      "pressure_gauge": "8.3584226179157e-21"
+    }
+  ],
+  "input_sha256": "447f8a8bcd8fb24a60e732bcfa796d1c465f5968d26f5991c2f20a60635ca0f3",
+  "mesh_sha256": "1d6ce6097222ec7187d8ef10f05b1a1229440c5edfca25509822448ef3a536e6",
+  "library_sha256": "df539b2694599d2e9e86768cb66706a312788ba6d34ac079d92846e50b3034fa",
+  "library_unchanged_during_run": true,
+  "driver_sha256": "59f58d83c29fb25a6bc60dbe96bb69133858825a0e740256c2dd5108987e534b",
+  "mean_reference_flow": 0.004161830474266472
+}

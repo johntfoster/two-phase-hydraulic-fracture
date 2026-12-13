@@ -1,0 +1,79 @@
+{
+  "case": "physical-grain-water-n96-serial-native-t0p15-r1",
+  "source": "physical-grain-water-n96-mpi1-output-checkpoint-r1",
+  "stage": "all_serial_native_control_gates_passed",
+  "started_unix": 1796576532.494098,
+  "stages": [
+    {
+      "stage": "loading",
+      "exit_code": 0,
+      "receipt": "validation/evidence/reference-model/physical-grain-water-n96-serial-native-t0p15-r1.json",
+      "log": ".agent-runtime/detached-launches/physical-grain-water-n96-serial-native-t0p15-r1-loading.log"
+    },
+    {
+      "stage": "native-transfer",
+      "exit_code": 0,
+      "receipt": "validation/evidence/reference-model/physical-grain-water-n96-serial-native-t0p15-native-transfer-r1.json",
+      "log": ".agent-runtime/detached-launches/physical-grain-water-n96-serial-native-t0p15-r1-native-transfer.log"
+    },
+    {
+      "stage": "mass",
+      "exit_code": 0,
+      "receipt": "validation/evidence/reference-model/physical-grain-water-n96-serial-native-t0p15-mass-r1.json",
+      "log": ".agent-runtime/detached-launches/physical-grain-water-n96-serial-native-t0p15-r1-mass.log"
+    },
+    {
+      "stage": "admissibility",
+      "exit_code": 0,
+      "receipt": "validation/evidence/reference-model/physical-grain-water-n96-serial-native-t0p15-admissibility-r1.json",
+      "log": ".agent-runtime/detached-launches/physical-grain-water-n96-serial-native-t0p15-r1-admissibility.log"
+    },
+    {
+      "stage": "mechanical",
+      "exit_code": 1,
+      "receipt": "validation/evidence/reference-model/physical-grain-water-n96-serial-native-t0p15-mechanical-r1.json",
+      "log": ".agent-runtime/detached-launches/physical-grain-water-n96-serial-native-t0p15-r1-mechanical.log"
+    },
+    {
+      "stage": "essential-work",
+      "exit_code": 0,
+      "receipt": "validation/evidence/reference-model/physical-grain-water-n96-serial-native-t0p15-essential-work-r1.json",
+      "log": ".agent-runtime/detached-launches/physical-grain-water-n96-serial-native-t0p15-r1-essential-work.log"
+    },
+    {
+      "stage": "fluid-work",
+      "exit_code": 0,
+      "receipt": "validation/evidence/reference-model/physical-grain-water-n96-serial-native-t0p15-fluid-work-r1.json",
+      "log": ".agent-runtime/detached-launches/physical-grain-water-n96-serial-native-t0p15-r1-fluid-work.log"
+    }
+  ],
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/queue-audited-serial-native-water-r1.py": "6cdc417d76d7f7f4004fe9cff54ab5642e19c391437ef13d29b06498192b2673",
+    "validation/reference_model/continue_audited_serial_water.py": "c166afad876d46d1d55e585fdf9895d8b7d53b26eb9a6c19249537b3f7f55b86",
+    "validation/reference_model/verify_native_initial_fields.py": "995d9f2a6d65ecf8118f102e0ba1e7929471090cbc65e3025122e75b53c0cad4",
+    "validation/reference_model/audit_compliant_fracture.py": "0c8d1531abfd2fe05a43031a2e7b1a7f21872d3e2cd57f2b06bba9d4992116e1",
+    "validation/reference_model/audit_compliant_essential_work.py": "6d8cd2e4952812f0e83385457a7b7d9813352027aa7977fe3505120ff2e93380",
+    "validation/reference_model/continue_audited_compliant_water.py": "7a96e2bba7e060ca69c38b335348a7968daf11ccf8b3d5430e22d86bd31402b7"
+  },
+  "propagation_verified": false,
+  "opening_resolution_verified": false,
+  "observed_unix": 1796584838.2866855,
+  "source_audit_stage": "fluid-work",
+  "verified_source_child": {
+    "pid": 898285,
+    "birth_ticks": 2894861,
+    "command": [
+      "/home/jfoster/miniconda3/envs/moose/bin/python",
+      "validation/reference_model/audit_compliant_fracture.py",
+      "physical-grain-water-n96-mpi1-output-checkpoint-r1",
+      "--mode",
+      "fluid",
+      "--mechanical",
+      "physical-grain-water-n96-mpi1-output-checkpoint-essential-work-r1",
+      "--name",
+      "physical-grain-water-n96-mpi1-output-checkpoint-fluid-work-r1"
+    ]
+  },
+  "passed": true,
+  "completed_unix": 1796584838.2870421
+}

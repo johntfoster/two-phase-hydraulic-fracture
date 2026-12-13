@@ -1,0 +1,54 @@
+{
+  "scope": "parent centered shared phase mass flux, pressure penalty and paired gas entropy viscosity on total/gas rows; new constituent law in rigid/incompressible reduction",
+  "entropy_parameters": {
+    "lambda_entropy": 1,
+    "lambda_linear": 2,
+    "epsilon": 0.0001,
+    "startup_floor": false,
+    "coefficient_timing": "accepted state prepared for next solve"
+  },
+  "error_metrics": {
+    "saturation_L1_at_half_time": "Integral of absolute raw enriched linear field error against the entropy solution, split at fan/shock transitions",
+    "cell_average_saturation_error_at_half_time": "Sum of cell widths times absolute errors of cell averages"
+  },
+  "reference_breakthrough": 0.7193080754055566,
+  "cases": [
+    {
+      "cells": 16,
+      "steps": 82,
+      "saturation_bounds": [
+        0.02919172587951159,
+        0.9101933721276148
+      ],
+      "saturation_L1_at_half_time": 0.053763617732385034,
+      "cell_average_saturation_error_at_half_time": 0.05100886492277333,
+      "pressure_max_error_at_half_time": 0.022086791271305584,
+      "breakthrough": 0.699331655621164,
+      "breakthrough_error": 0.019976419784392685,
+      "phase_mass_defects": {
+        "gas": {
+          "global": 1.7763568394002505e-15,
+          "elemental_rate": 2.743263949334107e-12
+        },
+        "water": {
+          "global": 2.0816681711721685e-15,
+          "elemental_rate": 4.0886599661504874e-12
+        }
+      },
+      "coefficient_reconstruction_errors": {
+        "prepared_viscosity": 1.7197834620366518e-15,
+        "complete_entropy_residual": 1.2434497875801753e-13,
+        "linear_cap": 2.220446049250313e-16,
+        "transport_speed": 1.7763568394002505e-15
+      },
+      "input_sha256": "1f8ea2f04270ab448d408baadf46755d366734af2a666832066231865d4ef370"
+    }
+  ],
+  "library_sha256": "e1f8610c7c62ba565a6dcfdc9d613d666e52389e140c59ea8917c980d3d15fda",
+  "app_sha256": "7ac436fb61aabde7950da0afb253c1204dbb400ac2e36f334ba610dfeaabf373",
+  "source_sha256": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/verify-active-property-core-flood-r3.py": "1842337e82fce10eefd008db037fdd9fc5bfbc83144707b06a13bf09484afb1c",
+    "validation/reference_model/core_flood.py": "7aba5c3ab6910016e89c75f07bcab011606d047029036650710e2a9565c1a73f",
+    "validation/reference_model/buckley_leverett.py": "571cffc4895ea86b7fc4714529677a7b8399a3d00e864bd1d5e4e7d4a74545c9"
+  }
+}

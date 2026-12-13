@@ -1,0 +1,125 @@
+{
+  "scope": "Stop only the observed stalled final static initialization; no physical acceptance gate changes.",
+  "observed_unix": 1796880736.4243042,
+  "case": "localwell-normal-level658-preparation-r1-prepare",
+  "stage": "preparation658",
+  "qualified_predecessor_levels": [
+    14,
+    106
+  ],
+  "owned_mpi": {
+    "pid": 4025477,
+    "birth_ticks": 33141755,
+    "command": [
+      "prterun",
+      "-n",
+      "4",
+      "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/intrinsic-pressure-gradient-cohort-r1/moose_app/four_phase_fracture-opt",
+      "--n-threads=1",
+      "-i",
+      ".agent-runtime/reference-model/localwell-normal-level658-preparation-r1/prepare.i",
+      "Outputs/file_base=build/reference-model/localwell-normal-level658-preparation-r1-prepare"
+    ]
+  },
+  "owned_workers": [
+    {
+      "pid": 4025487,
+      "birth_ticks": 33141760,
+      "affinity": [
+        8
+      ]
+    },
+    {
+      "pid": 4025488,
+      "birth_ticks": 33141760,
+      "affinity": [
+        9
+      ]
+    },
+    {
+      "pid": 4025489,
+      "birth_ticks": 33141760,
+      "affinity": [
+        10
+      ]
+    },
+    {
+      "pid": 4025490,
+      "birth_ticks": 33141760,
+      "affinity": [
+        11
+      ]
+    }
+  ],
+  "child": {
+    "pid": 4025092,
+    "birth_ticks": 33141125,
+    "command": [
+      "/home/jfoster/miniconda3/envs/moose/bin/python3",
+      "validation/reference_model/prepare_localwell_opening_refinement_r2.py",
+      "--level",
+      "658",
+      "--guess",
+      "localwell-normal-level106-preparation-r1-prepare",
+      "--guess-equilibrium",
+      "localwell-normal-level106-preparation-r1-equilibrium-r1",
+      "--guess-domain",
+      "localwell-normal-level106-preparation-r1-domain-r1",
+      "--mpi-ranks",
+      "4",
+      "--name",
+      "localwell-normal-level658-preparation-r1",
+      "--preflight",
+      "localwell-normal-level658-preparation-input-r1-input-only"
+    ]
+  },
+  "recent_residuals": [
+    [
+      9,
+      2.288185e-09
+    ],
+    [
+      10,
+      2.285899e-09
+    ],
+    [
+      11,
+      2.28567e-09
+    ],
+    [
+      12,
+      2.285647e-09
+    ],
+    [
+      13,
+      2.285625e-09
+    ],
+    [
+      14,
+      2.285602e-09
+    ],
+    [
+      15,
+      2.285579e-09
+    ]
+  ],
+  "last_six_accepted_cubic_steps": [
+    0.0010000000000000002,
+    0.00010000000000000003,
+    1.0000000000000004e-05,
+    1.0000000000000004e-05,
+    1.0000000000000004e-05,
+    1.0000000000000004e-05
+  ],
+  "relative_residual_reduction_last_six_updates": 0.0011388939268460498,
+  "reason": "Six-update residual plateau below1% improvement with accepted cubic steps at most1e-3. The supervisor only detected global stagnation using quadratic-step messages; this observed cubic plateau requires a separate resource intervention.",
+  "signal": "SIGTERM to the verified owned MPI launcher only",
+  "unrestricted_nonconvergence_proved": false,
+  "physical_opening_resolution_verified": false,
+  "scientific_tolerances_changed": false,
+  "bindings": {
+    ".archive/localwell-final-nested-preparation-stagnation-20261209-r1/localwell-normal-level658-preparation-r1-prepare.log": "65128e04590ba034cc8facc9741c7609bf90b71d6144e517c54fc138ec172113",
+    ".archive/localwell-final-nested-preparation-stagnation-20261209-r1/owner-state-before.json": "5d83cc68a2c966107ffa9b04e0cfdcfd2e896a4d17044361b3f818d550230364",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/intrinsic-pressure-gradient-cohort-r1/moose_app/lib/libfour_phase_fracture-opt.so.0": "47a1935953292f7330f20eb6d1237ceb8739600a6343a0f740ff537a8b158e24"
+  }
+}

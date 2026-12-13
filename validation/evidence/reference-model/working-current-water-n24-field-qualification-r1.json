@@ -1,0 +1,69 @@
+{
+  "scope": "Verify direct fields against the frozen source for an explicit solver cohort.\n\nRequire exact equality of all frozen physical sources and declare the additional\nalgebraic solver and inactive diagnostic classes. Different library hashes are recorded explicitly.\nThe same saved-field gate as the native controls remains 5e-11; solver\ncounters are reported separately. No refined-flow acceptance follows.\n",
+  "reference": "scalar-last-water-n24-direct-r1",
+  "case": "working-current-water-n24-direct-r1",
+  "passed": true,
+  "physical_sources_byte_identical": true,
+  "source_library_sha256": "6163b11dd70814a69d2da37efe6e5456a51b6d0fbd1b778d15df848e58493da6",
+  "rebuilt_library_sha256": "408407bfbc8c7418a47549e6bae7287f000c549ab13a405c85c10a8e5adccb16",
+  "maximum_absolute_field_difference": 7.548150395718784e-15,
+  "field_errors": {
+    "vals_nod_var1": 0.0,
+    "vals_nod_var2": 3.469446951953614e-18,
+    "vals_nod_var3": 5.421010862427522e-20,
+    "vals_nod_var4": 0.0,
+    "vals_nod_var5": 9.26442286059391e-21,
+    "vals_nod_var6": 1.2705494208814505e-20,
+    "vals_nod_var7": 4.385380947269368e-15,
+    "vals_nod_var8": 7.548150395718784e-15,
+    "vals_elem_var1eb1": 2.5709600618760653e-20,
+    "vals_elem_var2eb1": 0.0,
+    "vals_elem_var3eb1": 2.7755575615628914e-17,
+    "global_energy": 0.0,
+    "global_gas_fraction": 0.0,
+    "global_integral_pressure_cell": 4.4073217012591006e-24,
+    "global_mass_w": 0.0,
+    "global_opening_lip": 6.776263578034403e-21,
+    "global_pressure": 0.0,
+    "global_tip_damage": 2.168404344971009e-19,
+    "global_pressure_gauge": 5.335218823451763e-20
+  },
+  "solver_counters": {
+    "linear_iterations": {
+      "reference": [
+        0.0,
+        0.0,
+        4.0
+      ],
+      "current": [
+        0.0,
+        0.0,
+        4.0
+      ]
+    },
+    "nonlinear_iterations": {
+      "reference": [
+        0.0,
+        0.0,
+        4.0
+      ],
+      "current": [
+        0.0,
+        0.0,
+        4.0
+      ]
+    }
+  },
+  "absolute_gate": 5e-11,
+  "reduced_field_split_and_refined_flow_qualified": false,
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/verify_working_app_fields.py": "d2b441c889c7e7c1de6e23d18d0e9684dc1c355f86bcfb01c0bfe65939bb9a29",
+    ".agent-runtime/working-current-app-source-manifest-r1.json": "d16b97df6d5192caaab8a47fffd36abff215f7a253f9795293c82bbcc3cb0c31",
+    "validation/evidence/reference-model/scalar-last-water-n24-direct-r1.json": "7ed11cd88b3a196045f77cbd61c4167af8b7c091074ba11705762aae8d7aadcd",
+    "validation/evidence/reference-model/working-current-water-n24-direct-r1.json": "7df021cb5ef6bc2355027ff4ed1f687519895f736e5666260c6c887697f437a5",
+    ".agent-runtime/reference-model/scalar-last-water-n24-direct-r1/flow.i": "7c3c074840a00933c6b029ced088e020dbbef0e2300d3edb4a48f0b7cb50aba2",
+    ".agent-runtime/reference-model/working-current-water-n24-direct-r1/flow.i": "09f1a0c506285325f2a5d83e906351d8f4e4f0bbd5b68408cdc4c23a6bbeec04",
+    "build/reference-model/scalar-last-water-n24-direct-r1.e": "784a4f787992608b7dece3ca77b5a71a9480fde055e627ed11dc11d30f033960",
+    "build/reference-model/working-current-water-n24-direct-r1.e": "3f6030deaee937abdd9780b18af86360df65cd9475f3cd4a4bf15e3bd85268b2"
+  }
+}

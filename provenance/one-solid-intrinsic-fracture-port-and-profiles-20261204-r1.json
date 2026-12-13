@@ -1,0 +1,345 @@
+{
+  "timestamp": "2026-12-05T03:54:58.101169+00:00",
+  "scope": "One-solid intrinsic-flow fracture input/auditor port, two completed six-step implementation checks, sampled admissibility and current-section profile diagnostics. Not propagation/physical-viscosity aperture acceptance.",
+  "material_interface": "one_solid_s_g_w",
+  "library_sha256": "207202fcdf5585252d9ceb2256eec2545a47d1768ea69fd419ce086a98e06903",
+  "equation_traceability": [
+    "eq:ct-constituent-energy",
+    "eq:active-phase-reconstruction",
+    "eq:active-constituent-piola",
+    "eq:active-constituent-damage-force",
+    "eq:ct-reference-mass",
+    "eq:ct-flow-viscous-dissipation"
+  ],
+  "new_MOOSE_object_or_library_change": false,
+  "completed_cases": [
+    {
+      "source_integral": 1.0,
+      "nonzero_source_cells": 4,
+      "case": "one-solid-intrinsic-fracture-water-six-step-r1",
+      "parameters": {
+        "cells": 8,
+        "gas": 0.0,
+        "matched": false,
+        "freeze": false,
+        "end": 0.06,
+        "dt": 0.01,
+        "rate": 0.01,
+        "water_bulk": 10.0,
+        "name": "one-solid-intrinsic-fracture-water-six-step-r1",
+        "app": ".agent-runtime/hydraulic-small-opening-cohort-r2/moose_app/four_phase_fracture-opt",
+        "gas_source_fraction": 0,
+        "capillary_curvature": 0,
+        "condense_solid_velocity": true,
+        "limited_newton": false,
+        "well_half_width": 0.0,
+        "point_trace": "arithmetic",
+        "source_start_time": 0.01,
+        "gas_viscosity": 0.05,
+        "water_viscosity": 0.2,
+        "material_interface": "one_solid_s_g_w",
+        "material": {
+          "G": 0.3,
+          "K": 0.6,
+          "K_s": 3.0,
+          "reference_solid_fraction": 0.8,
+          "reference_density": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "toughness": 0.0025,
+          "length": 0.5,
+          "degradation_shape": 1.01,
+          "gas_viscosity": 0.05,
+          "water_viscosity": 0.2,
+          "permeability": 1e-05
+        },
+        "viscosity_units": "fixed_verification_units_not_a_validated_physical_opening_range"
+      },
+      "steps": 6,
+      "final_time": 0.06,
+      "run_status": "completed_output",
+      "execution_exit_code": 0,
+      "wrapper_exit_code": null,
+      "raw_saturation_bounds": [
+        0.0,
+        0.0
+      ],
+      "global_phase_mass_defects": {
+        "w": 1.5421548586747047e-12
+      },
+      "maximum_element_phase_mass_rate_defects": {
+        "w": 3.1765457479337625e-11
+      },
+      "independent_constitutive_mass_defect": 3.0531133177191805e-16,
+      "maximum_numerical_pressure_work": 6.190282143425091e-09,
+      "time_integrated_numerical_pressure_work": 2.350342542432682e-10,
+      "library_sha256": "207202fcdf5585252d9ceb2256eec2545a47d1768ea69fd419ce086a98e06903",
+      "input_sha256": "4b49b3fd1753750455eaa3a32bdf08ad3076d1bc08415b211cb069799f78ad64"
+    },
+    {
+      "source_integral": 1.0,
+      "nonzero_source_cells": 4,
+      "case": "one-solid-intrinsic-fracture-capillary-six-step-r1",
+      "parameters": {
+        "cells": 8,
+        "gas": 0.1,
+        "matched": false,
+        "freeze": false,
+        "end": 0.06,
+        "dt": 0.01,
+        "rate": 0.01,
+        "water_bulk": 10.0,
+        "name": "one-solid-intrinsic-fracture-capillary-six-step-r1",
+        "app": ".agent-runtime/hydraulic-small-opening-cohort-r2/moose_app/four_phase_fracture-opt",
+        "gas_source_fraction": 0,
+        "capillary_curvature": 0.2,
+        "condense_solid_velocity": true,
+        "limited_newton": false,
+        "well_half_width": 0.0,
+        "point_trace": "arithmetic",
+        "source_start_time": 0.01,
+        "gas_viscosity": 0.05,
+        "water_viscosity": 0.2,
+        "material_interface": "one_solid_s_g_w",
+        "material": {
+          "G": 0.3,
+          "K": 0.6,
+          "K_s": 3.0,
+          "reference_solid_fraction": 0.8,
+          "reference_density": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "toughness": 0.0025,
+          "length": 0.5,
+          "degradation_shape": 1.01,
+          "gas_viscosity": 0.05,
+          "water_viscosity": 0.2,
+          "permeability": 1e-05
+        },
+        "viscosity_units": "fixed_verification_units_not_a_validated_physical_opening_range"
+      },
+      "steps": 6,
+      "final_time": 0.06,
+      "run_status": "completed_output",
+      "execution_exit_code": 0,
+      "wrapper_exit_code": null,
+      "raw_saturation_bounds": [
+        0.09834555889965378,
+        0.1006026634772862
+      ],
+      "global_phase_mass_defects": {
+        "g": 4.6567194544877566e-12,
+        "w": 2.033317524768874e-12
+      },
+      "maximum_element_phase_mass_rate_defects": {
+        "g": 7.843252107486539e-11,
+        "w": 5.240845302964358e-11
+      },
+      "independent_constitutive_mass_defect": 1.942890293094024e-16,
+      "maximum_numerical_pressure_work": 4.788976729813183e-09,
+      "time_integrated_numerical_pressure_work": 1.8055448539845325e-10,
+      "library_sha256": "207202fcdf5585252d9ceb2256eec2545a47d1768ea69fd419ce086a98e06903",
+      "input_sha256": "57a6c552a067858da22c914d13f41f1ba04f6e64876bc1e300ff5c7d435fea3c"
+    }
+  ],
+  "all_saved_sampled_admissibility_passed": true,
+  "current_gradient_independent_inverse_map_finite_difference_passed": true,
+  "section_integral_quadrature_passed": true,
+  "localization_sample_quantiles_converged": false,
+  "localization_next_action": "Replace weighted-node quantiles by an independently integrated cellwise cumulative distribution or refine quadrature until widths converge; retain current failed width evidence.",
+  "combined_weak_work_audit_complete": false,
+  "physical_side_identification_accepted": false,
+  "physical_viscosity_propagation_verified": false,
+  "opening_resolution_item9": "outstanding",
+  "objects": [
+    {
+      "path": "validation/reference_model/fracture_injection.py",
+      "sha256": "9911b82063be725de7785b001c0235b9b6f0e85a3f8d2fda850cc87ba68a2046",
+      "archive": ".archive/20261204-one-solid-intrinsic-fracture-port-qualified/objects/9911b82063be725de7785b001c0235b9b6f0e85a3f8d2fda850cc87ba68a2046"
+    },
+    {
+      "path": "validation/reference_model/verify_weighted_fracture_transport.py",
+      "sha256": "5820c5f446880c7557c2cfff5b52dd7aa92602c2484543cb23c6711d73041dc9",
+      "archive": ".archive/20261204-one-solid-intrinsic-fracture-port-qualified/objects/5820c5f446880c7557c2cfff5b52dd7aa92602c2484543cb23c6711d73041dc9"
+    },
+    {
+      "path": "validation/reference_model/diagnose_fracture_admissibility.py",
+      "sha256": "aeb3f1aa0faaaae43ca460ef43d34cb61cf856d0f2a4315daa2d7ad69c62153b",
+      "archive": ".archive/20261204-one-solid-intrinsic-fracture-port-qualified/objects/aeb3f1aa0faaaae43ca460ef43d34cb61cf856d0f2a4315daa2d7ad69c62153b"
+    },
+    {
+      "path": "validation/reference_model/measure_intrinsic_fracture_section.py",
+      "sha256": "e6185d7bbe3258a3be0b6a2cb8ce7c75d84803b7816b725059a3ea9e5a4386ad",
+      "archive": ".archive/20261204-one-solid-intrinsic-fracture-port-qualified/objects/e6185d7bbe3258a3be0b6a2cb8ce7c75d84803b7816b725059a3ea9e5a4386ad"
+    },
+    {
+      "path": "validation/reference_model/model.py",
+      "sha256": "800a8ab8b723017ef1f7bc79df5a0ec383c7756217aa466d593c714122ff2bc5",
+      "archive": ".archive/20261204-one-solid-intrinsic-fracture-port-qualified/objects/800a8ab8b723017ef1f7bc79df5a0ec383c7756217aa466d593c714122ff2bc5"
+    },
+    {
+      "path": "validation/reference_model/input_file.py",
+      "sha256": "2a981b5a4d908f2407aaad0d946c6f1636154b8b693c18c7703875d210575fd9",
+      "archive": ".archive/20261204-one-solid-intrinsic-fracture-port-qualified/objects/2a981b5a4d908f2407aaad0d946c6f1636154b8b693c18c7703875d210575fd9"
+    },
+    {
+      "path": "validation/evidence/reference-model/one-solid-intrinsic-fracture-water-six-step-r1.json",
+      "sha256": "588937b6f9b4f9e7b6a58d2504b27b399003114dd88d4aa6ac62ab76a06018ef",
+      "archive": ".archive/20261204-one-solid-intrinsic-fracture-port-qualified/objects/588937b6f9b4f9e7b6a58d2504b27b399003114dd88d4aa6ac62ab76a06018ef"
+    },
+    {
+      "path": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/fracture_injection.py",
+      "sha256": "9911b82063be725de7785b001c0235b9b6f0e85a3f8d2fda850cc87ba68a2046",
+      "archive": ".archive/20261204-one-solid-intrinsic-fracture-port-qualified/objects/9911b82063be725de7785b001c0235b9b6f0e85a3f8d2fda850cc87ba68a2046"
+    },
+    {
+      "path": ".agent-runtime/reference-model/one-solid-intrinsic-fracture-water-six-step-r1.i",
+      "sha256": "4b49b3fd1753750455eaa3a32bdf08ad3076d1bc08415b211cb069799f78ad64",
+      "archive": ".archive/20261204-one-solid-intrinsic-fracture-port-qualified/objects/4b49b3fd1753750455eaa3a32bdf08ad3076d1bc08415b211cb069799f78ad64"
+    },
+    {
+      "path": ".agent-runtime/reference-model/one-solid-intrinsic-fracture-water-six-step-r1.log",
+      "sha256": "50de2f1bd1ccff4fcf40bb79f5954e469a4c23d1e2dc6c4608a21b65f2ae8b80",
+      "archive": ".archive/20261204-one-solid-intrinsic-fracture-port-qualified/objects/50de2f1bd1ccff4fcf40bb79f5954e469a4c23d1e2dc6c4608a21b65f2ae8b80"
+    },
+    {
+      "path": "build/reference-model/one-solid-intrinsic-fracture-water-six-step-r1.e",
+      "sha256": "2d8877be35e685cbdcc562d7b94644213f0b2e4c775fafe680ec756502307074",
+      "archive": ".archive/20261204-one-solid-intrinsic-fracture-port-qualified/objects/2d8877be35e685cbdcc562d7b94644213f0b2e4c775fafe680ec756502307074"
+    },
+    {
+      "path": "validation/evidence/reference-model/one-solid-intrinsic-fracture-capillary-six-step-r1.json",
+      "sha256": "6a108bd84c87546bfcfd6675954b0c3d1ea657642f35e5e5e91c22bb6bd7a803",
+      "archive": ".archive/20261204-one-solid-intrinsic-fracture-port-qualified/objects/6a108bd84c87546bfcfd6675954b0c3d1ea657642f35e5e5e91c22bb6bd7a803"
+    },
+    {
+      "path": ".agent-runtime/reference-model/one-solid-intrinsic-fracture-capillary-six-step-r1.i",
+      "sha256": "57a6c552a067858da22c914d13f41f1ba04f6e64876bc1e300ff5c7d435fea3c",
+      "archive": ".archive/20261204-one-solid-intrinsic-fracture-port-qualified/objects/57a6c552a067858da22c914d13f41f1ba04f6e64876bc1e300ff5c7d435fea3c"
+    },
+    {
+      "path": ".agent-runtime/reference-model/one-solid-intrinsic-fracture-capillary-six-step-r1.log",
+      "sha256": "135d622fc974b7d0f467fe575dc57041baaded88c0ca93dc41457f7092cb2cfe",
+      "archive": ".archive/20261204-one-solid-intrinsic-fracture-port-qualified/objects/135d622fc974b7d0f467fe575dc57041baaded88c0ca93dc41457f7092cb2cfe"
+    },
+    {
+      "path": "build/reference-model/one-solid-intrinsic-fracture-capillary-six-step-r1.e",
+      "sha256": "ed52b609b6c81f388228bb277acbebc3625636437cdd2f3e4f133a655f36d6ba",
+      "archive": ".archive/20261204-one-solid-intrinsic-fracture-port-qualified/objects/ed52b609b6c81f388228bb277acbebc3625636437cdd2f3e4f133a655f36d6ba"
+    },
+    {
+      "path": "validation/evidence/reference-model/one-solid-intrinsic-fracture-water-six-step-r1-admissibility.json",
+      "sha256": "b6863eccae3c75100ef137c9efb08edde36c1246e643b9a3d933f9a20b493121",
+      "archive": ".archive/20261204-one-solid-intrinsic-fracture-port-qualified/objects/b6863eccae3c75100ef137c9efb08edde36c1246e643b9a3d933f9a20b493121"
+    },
+    {
+      "path": "validation/evidence/reference-model/one-solid-intrinsic-fracture-capillary-six-step-r1-admissibility.json",
+      "sha256": "7c334e4f928f3ee5b8cff0448f1e3841f99d4fbfb5e8af09679c7579edee6120",
+      "archive": ".archive/20261204-one-solid-intrinsic-fracture-port-qualified/objects/7c334e4f928f3ee5b8cff0448f1e3841f99d4fbfb5e8af09679c7579edee6120"
+    },
+    {
+      "path": "validation/evidence/reference-model/one-solid-intrinsic-fracture-six-step-phase-ledgers-r1.json",
+      "sha256": "c4a52e2cc57a437bddacd6c9e74b93d402787943682c40877941252e18e57058",
+      "archive": ".archive/20261204-one-solid-intrinsic-fracture-port-qualified/objects/c4a52e2cc57a437bddacd6c9e74b93d402787943682c40877941252e18e57058"
+    },
+    {
+      "path": "validation/evidence/reference-model/one-solid-water-current-section-r1.json",
+      "sha256": "610bb701b50f360cffbbcb276a8aa40fa067104011ba66193daaf4e3705be185",
+      "archive": ".archive/20261204-one-solid-intrinsic-fracture-port-qualified/objects/610bb701b50f360cffbbcb276a8aa40fa067104011ba66193daaf4e3705be185"
+    },
+    {
+      "path": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/measure_intrinsic_fracture_section.py",
+      "sha256": "e6185d7bbe3258a3be0b6a2cb8ce7c75d84803b7816b725059a3ea9e5a4386ad",
+      "archive": ".archive/20261204-one-solid-intrinsic-fracture-port-qualified/objects/e6185d7bbe3258a3be0b6a2cb8ce7c75d84803b7816b725059a3ea9e5a4386ad"
+    },
+    {
+      "path": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/model.py",
+      "sha256": "800a8ab8b723017ef1f7bc79df5a0ec383c7756217aa466d593c714122ff2bc5",
+      "archive": ".archive/20261204-one-solid-intrinsic-fracture-port-qualified/objects/800a8ab8b723017ef1f7bc79df5a0ec383c7756217aa466d593c714122ff2bc5"
+    },
+    {
+      "path": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/section_profiles.py",
+      "sha256": "c772e10ee963c29f2850e538ce3df3e083cb02abf495e48d27309d09546ed752",
+      "archive": ".archive/20261204-one-solid-intrinsic-fracture-port-qualified/objects/c772e10ee963c29f2850e538ce3df3e083cb02abf495e48d27309d09546ed752"
+    },
+    {
+      "path": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/opening_geometry.py",
+      "sha256": "4ad0d1f531b734f1603145da014ba225d06ad646b5a25e8ffdb515f8a06e70b7",
+      "archive": ".archive/20261204-one-solid-intrinsic-fracture-port-qualified/objects/4ad0d1f531b734f1603145da014ba225d06ad646b5a25e8ffdb515f8a06e70b7"
+    },
+    {
+      "path": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/circular_mesh.py",
+      "sha256": "b93ee25666c89977c9bf878dc921084b26c6c168be343f2b7f016c90ccda209f",
+      "archive": ".archive/20261204-one-solid-intrinsic-fracture-port-qualified/objects/b93ee25666c89977c9bf878dc921084b26c6c168be343f2b7f016c90ccda209f"
+    },
+    {
+      "path": "validation/evidence/reference-model/one-solid-capillary-current-section-r2.json",
+      "sha256": "16bc93e011ffda9ad9281824d9c36bc2db0c402c18e4f74fae3d1135ec06f7dc",
+      "archive": ".archive/20261204-one-solid-intrinsic-fracture-port-qualified/objects/16bc93e011ffda9ad9281824d9c36bc2db0c402c18e4f74fae3d1135ec06f7dc"
+    },
+    {
+      "path": "validation/evidence/reference-model/one-solid-capillary-current-section-r3.json",
+      "sha256": "ea0865fd031dd8385adfdd7a3a247d22f4ebdf5b91c56ee104e56008f2a7c0ab",
+      "archive": ".archive/20261204-one-solid-intrinsic-fracture-port-qualified/objects/ea0865fd031dd8385adfdd7a3a247d22f4ebdf5b91c56ee104e56008f2a7c0ab"
+    },
+    {
+      "path": "validation/evidence/reference-model/one-solid-intrinsic-section-quadrature-r1.json",
+      "sha256": "ff0d2aa6ed35fd86f4b7ddaf80df9df8d28e7a6f3619ff0c13f04e11a1014af8",
+      "archive": ".archive/20261204-one-solid-intrinsic-fracture-port-qualified/objects/ff0d2aa6ed35fd86f4b7ddaf80df9df8d28e7a6f3619ff0c13f04e11a1014af8"
+    },
+    {
+      "path": "validation/evidence/reference-model/current-section-profiles-controls-r4.json",
+      "sha256": "d77c88d1a13cddc92f7203336b05f67bd922e681ede0a0f77d743b0d7cd392b2",
+      "archive": ".archive/20261204-one-solid-intrinsic-fracture-port-qualified/objects/d77c88d1a13cddc92f7203336b05f67bd922e681ede0a0f77d743b0d7cd392b2"
+    },
+    {
+      "path": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/verify_section_profiles.py",
+      "sha256": "1691a8c69713fd84617a5561ef2fb5d32f344de7634c58d948b35b1bd71a7eb5",
+      "archive": ".archive/20261204-one-solid-intrinsic-fracture-port-qualified/objects/1691a8c69713fd84617a5561ef2fb5d32f344de7634c58d948b35b1bd71a7eb5"
+    },
+    {
+      "path": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/verify_opening_geometry.py",
+      "sha256": "52a76e493db725ca6038c4a1f8c11e93abc8abbb2dd52f2f6e80d6ded39970ff",
+      "archive": ".archive/20261204-one-solid-intrinsic-fracture-port-qualified/objects/52a76e493db725ca6038c4a1f8c11e93abc8abbb2dd52f2f6e80d6ded39970ff"
+    },
+    {
+      "path": "validation/evidence/reference-model/one-solid-capillary-current-section-r1-execution-failure.json",
+      "sha256": "25fa2e9364286ce037ae4667ebf1fb4bfe021e663aa0f6b836ea1b1a2f349055",
+      "archive": ".archive/20261204-one-solid-intrinsic-fracture-port-qualified/objects/25fa2e9364286ce037ae4667ebf1fb4bfe021e663aa0f6b836ea1b1a2f349055"
+    },
+    {
+      "path": "build/reference-model/one-solid-intrinsic-fracture-water-six-step-r1.csv",
+      "sha256": "0fa9a0d9a0b8e68cbfd2b9ceae095f996a4b6426436ea20fe45ca93fc21f9854",
+      "archive": ".archive/20261204-one-solid-intrinsic-fracture-port-qualified/objects/0fa9a0d9a0b8e68cbfd2b9ceae095f996a4b6426436ea20fe45ca93fc21f9854"
+    },
+    {
+      "path": "build/reference-model/one-solid-intrinsic-fracture-capillary-six-step-r1.csv",
+      "sha256": "81629fedfe61bd4c135cf31bfd471097a31f402190d03f9bbf388298d812558b",
+      "archive": ".archive/20261204-one-solid-intrinsic-fracture-port-qualified/objects/81629fedfe61bd4c135cf31bfd471097a31f402190d03f9bbf388298d812558b"
+    },
+    {
+      "path": ".archive/20261204-before-one-solid-intrinsic-fracture-port/verify_weighted_fracture_transport.py",
+      "sha256": "cd9e2a25818690825a516e8610c7c818621f2ee6c731f3f94e66fbfe7751939e",
+      "archive": ".archive/20261204-one-solid-intrinsic-fracture-port-qualified/objects/cd9e2a25818690825a516e8610c7c818621f2ee6c731f3f94e66fbfe7751939e"
+    },
+    {
+      "path": ".archive/20261204-before-one-solid-intrinsic-fracture-port/fracture_injection.py",
+      "sha256": "7e7c47d8e9bfac76dcdc61a154f6226ecf47130fa081b3c6e7b8273117c65480",
+      "archive": ".archive/20261204-one-solid-intrinsic-fracture-port-qualified/objects/7e7c47d8e9bfac76dcdc61a154f6226ecf47130fa081b3c6e7b8273117c65480"
+    },
+    {
+      "path": ".archive/20261204-before-one-solid-intrinsic-fracture-port/diagnose_fracture_admissibility.py",
+      "sha256": "1b53f71a18017ca4e2681322e4fae96ddf803049928f3cd260dc26008d69ef3f",
+      "archive": ".archive/20261204-one-solid-intrinsic-fracture-port-qualified/objects/1b53f71a18017ca4e2681322e4fae96ddf803049928f3cd260dc26008d69ef3f"
+    },
+    {
+      "path": ".archive/20261204-intrinsic-section-masked-coordinate-failure/measure_intrinsic_fracture_section.py",
+      "sha256": "a533801e4211a6807c3e4f6896d772906c91b714f2100d9f3a042db2620b8422",
+      "archive": ".archive/20261204-one-solid-intrinsic-fracture-port-qualified/objects/a533801e4211a6807c3e4f6896d772906c91b714f2100d9f3a042db2620b8422"
+    }
+  ]
+}

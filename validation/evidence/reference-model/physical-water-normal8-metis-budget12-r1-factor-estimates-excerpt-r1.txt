@@ -1,0 +1,111 @@
+Entering DMUMPS 5.8.1 from C interface with JOB, N =   1     1286780
+      executing #MPI =      4 and #OMP =      1
+
+Advanced settings:
+   KEEP(370) Static mapping              =         1
+   KEEP(371) Advanced optimizations      =         0
+
+ =================================================
+ MUMPS compiled with option -Dmetis
+ MUMPS compiled with option -Dparmetis
+ MUMPS compiled with option -Dpord
+ MUMPS compiled with option -Dptscotch
+ MUMPS compiled with option -Dscotch
+ =================================================
+L U Solver for unsymmetric matrices
+Type of parallelism: Working host
+
+ ****** ANALYSIS STEP ********
+
+ ** Maximum transversal (ICNTL(6)) not allowed because matrix is distributed
+ Processing a graph of size:   1286780 with     199935516 edges
+ Ordering based on METIS
+ ELAPSED TIME SPENT IN METIS reordering  =     42.5848
+ SYMBOLIC based on column counts 
+ ELAPSED TIME IN symbolic factorization  =      1.9048
+ A root of estimated size         2639  has been selected for Scalapack.
+
+Leaving analysis phase with  ...
+ INFOG(1)                                       =               0
+ INFOG(2)                                       =               0
+ -- (20) Number of entries in factors (estim.)  =      3100161504
+ --  (3) Real space for factors    (estimated)  =      3100193084
+ --  (4) Integer space for factors (estimated)  =        16214002
+ --  (5) Maximum frontal size      (estimated)  =            8171
+ --  (6) Number of nodes in the tree            =           13326
+ -- (32) Type of analysis effectively used      =               1
+ --  (7) Ordering option effectively used       =               5
+ ICNTL (6) Maximum transversal option           =               0
+ ICNTL (7) Pivot order option                   =               7
+ ICNTL(12) Ordering symmetric indef. matrices   =               1
+ ICNTL(13) Parallelism/splitting of root node   =               0
+ ICNTL(14) Percentage of memory relaxation      =              20
+ ICNTL(15) Analysis by block effectively used   =               0
+ ICNTL(18) Distributed input matrix (on if >0)  =               3
+ ICNTL(32) Forward elimination during facto.    =               0
+ ICNTL(35) BLR activation                       =               0
+ ICNTL(48) Tree based multithreading (effective)=               0
+ ICNTL(58) Symbolic factorization option        =               2
+ Number of level 2 nodes                        =               5
+ Number of split nodes                          =               0
+ RINFOG(1) Operations during elimination (estim)= 8.384D+12
+ Distributed matrix entry format (ICNTL(18))    =               3
+
+ MEMORY ESTIMATIONS ... 
+ Estimations with standard Full-Rank (FR) factorization:
+    Maximum estim. space in Mbytes, IC facto.    (INFOG(16)):            8574
+    Total space in MBytes, IC factorization      (INFOG(17)):           33430
+    Maximum estim. space in Mbytes, OOC facto.   (INFOG(26)):            1575
+    Total space in MBytes,  OOC factorization    (INFOG(27)):            6049
+
+ Elapsed time in analysis driver=      47.3306
+
+Entering DMUMPS 5.8.1 from C interface with JOB, N =   2     1286780
+      executing #MPI =      4 and #OMP =      1
+
+Advanced settings:
+   KEEP(370) Static mapping              =         1
+   KEEP(371) Advanced optimizations      =         0
+
+
+
+****** FACTORIZATION STEP ********
+
+ GLOBAL STATISTICS PRIOR NUMERICAL FACTORIZATION ...
+ Number of working processes                =               4
+ ICNTL(22) Out-of-core option               =               0
+ ICNTL(35) BLR activation (eff. choice)     =               0
+ ICNTL(37) BLR CB compression (eff. choice) =               0
+ ICNTL(49) Compact workarray S (end facto.) =               0
+ ICNTL(56) Effective value during facto.    =               0
+ ICNTL(14) Memory relaxation                =              20
+ INFOG(3) Real space for factors (estimated)=      3100193084
+ INFOG(4) Integer space for factors (estim.)=        16214002
+ Maximum frontal size (estimated)           =            8171
+ Number of nodes in the tree                =           13326
+ ICNTL(23) Memory allowed (value on host)   =            2048
+           Sum over all procs               =            8192
+ Memory provided by user, sum of LWK_USER   =               0
+ Effective threshold for pivoting, CNTL(1)  =      0.1000D-01
+
+ Statistics on the scaling phase
+ Elapsed time for scaling                   =      2.2973
+ Max difference from 1 after scaling the entries for ONE-NORM (option 7/8)   = 0.19D+01
+
+
+ Elapsed time in factorization driver               =      2.2999
+ ** ERROR RETURN ** FROM DMUMPS INFO(1)=  -19
+ ** INFO(2)=       767540501
+ On return from DMUMPS, INFOG(1)=             -19
+ On return from DMUMPS, INFOG(2)=       767540501
+ ** ERROR RETURN ** FROM DMUMPS INFO(1)=  -19
+ ** INFO(2)=       795182453
+ ** ERROR RETURN ** FROM DMUMPS INFO(1)=  -19
+ ** INFO(2)=       776327249
+ ** ERROR RETURN ** FROM DMUMPS INFO(1)=  -19
+ ** INFO(2)=       815723605
+      0 Linear |R| = 2.078581e-05
+      1 Linear |R| = -nan
+    Linear solve did not converge due to DIVERGED_PC_FAILED iterations 0
+                   PC failed due to FACTOR_OTHER
+

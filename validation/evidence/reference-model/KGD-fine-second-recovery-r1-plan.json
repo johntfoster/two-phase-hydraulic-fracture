@@ -1,0 +1,32 @@
+{
+  "scope": "Recover the same qualified fine KGD solution after the bounded quadrature experiment.",
+  "source_case": "KGD-fine-first-target25-accepted-prefix-r1",
+  "source_normalized_endpoint": 0.4303993334960937,
+  "source_native_counter": "0010",
+  "source_loaded_states": 11,
+  "target_normalized_endpoint": 0.51002,
+  "initial_normalized_increment": 0.005,
+  "wall_budget_seconds": 28800,
+  "cpus": [
+    0,
+    1,
+    5,
+    7
+  ],
+  "rank_memory_limit_GiB": 8,
+  "only_initial_increment_reseeded": true,
+  "physical_and_nonlinear_tolerances_unchanged": true,
+  "required_checks": [
+    "new-input zero-advance exact native decode",
+    "whole-window solve",
+    "six physical checks including endpoint damage-constraint work",
+    "exact final native decode"
+  ],
+  "no_rejected_fields_imported": true,
+  "diagnostic_wait_is_CPU_ownership_only": true,
+  "bindings": {
+    ".agent-runtime/queue-KGD-fine-second-recovery-r1.py": "2eae0d2fe6f468e63e095e17407ad825900369b80beb5325a5d7c561a34eed4f",
+    "validation/evidence/reference-model/KGD-fine-second-recovery-to0p51002-r1-input.json": "cb193ecf6e708d4d18ba505eeaa4f6374bb277a233225b25ce2b91fd8c7cb4c3",
+    "validation/evidence/reference-model/KGD-fine-second-terminal-source-recovery-r1.json": "80d6b4474feebbd3234486689cdbd0e8cadd099084e2248c87ebbfcbeeb0cc5c"
+  }
+}

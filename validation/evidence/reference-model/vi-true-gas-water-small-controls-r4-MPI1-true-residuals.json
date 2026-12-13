@@ -1,0 +1,89 @@
+{
+  "scope": "Check completed outer solves using their monitored true residuals.\n\nUse the declared relative and absolute tolerances without accepting the\nrecursive Krylov estimate as a substitute. A successful application exit\nalone does not pass this gate. Optionally require the reduced-field partition\ndiagnostic from the application-local preconditioner.\n",
+  "case": "vi-true-gas-water-n24-mpi1-r2",
+  "passed": true,
+  "relative_gate": 1e-11,
+  "absolute_gate": 1e-16,
+  "solves": [
+    {
+      "iterations": 629,
+      "initial_true_residual": 0.0001540820088178,
+      "final_true_residual": 3.209470805156e-16,
+      "applicable_gate": 1.540820088178e-15,
+      "true_residual_over_gate": 0.2082962722111936,
+      "final_recursive_residual": 1.659073481631e-24,
+      "reported_reason": "Linear solve converged due to CONVERGED_RTOL iterations 629",
+      "passed": true
+    },
+    {
+      "iterations": 65,
+      "initial_true_residual": 2.581005827295e-07,
+      "final_true_residual": 7.756963134531e-17,
+      "applicable_gate": 1e-16,
+      "true_residual_over_gate": 0.7756963134531001,
+      "final_recursive_residual": 9.057520748162e-24,
+      "reported_reason": "Linear solve converged due to CONVERGED_ATOL iterations 65",
+      "passed": true
+    },
+    {
+      "iterations": 6,
+      "initial_true_residual": 8.105447390263e-12,
+      "final_true_residual": 5.344435395769e-17,
+      "applicable_gate": 1e-16,
+      "true_residual_over_gate": 0.5344435395769,
+      "final_recursive_residual": 5.333019623914e-17,
+      "reported_reason": "Linear solve converged due to CONVERGED_ATOL iterations 6",
+      "passed": true
+    },
+    {
+      "iterations": 1,
+      "initial_true_residual": 1.87249990643e-12,
+      "final_true_residual": 1.3610508669e-17,
+      "applicable_gate": 1e-16,
+      "true_residual_over_gate": 0.13610508669,
+      "final_recursive_residual": 1.361050867014e-17,
+      "reported_reason": "Linear solve converged due to CONVERGED_ATOL iterations 1",
+      "passed": true
+    },
+    {
+      "iterations": 1,
+      "initial_true_residual": 6.891633169797e-13,
+      "final_true_residual": 7.217929947375e-18,
+      "applicable_gate": 1e-16,
+      "true_residual_over_gate": 0.07217929947375,
+      "final_recursive_residual": 7.217929946842e-18,
+      "reported_reason": "Linear solve converged due to CONVERGED_ATOL iterations 1",
+      "passed": true
+    }
+  ],
+  "reduced_partitions": [
+    {
+      "full": 17435,
+      "inactive": 17117,
+      "fields": 2
+    },
+    {
+      "full": 17435,
+      "inactive": 17047,
+      "fields": 2
+    },
+    {
+      "full": 17435,
+      "inactive": 17037,
+      "fields": 2
+    },
+    {
+      "full": 17435,
+      "inactive": 17031,
+      "fields": 2
+    }
+  ],
+  "reduced_partition_required": true,
+  "maximum_true_residual_over_gate": 0.7756963134531001,
+  "independent_field_and_balance_gates_established": false,
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/verify_true_linear_residuals.py": "716985938b700ba7295939d24062475fbb4c936bbabc1673b73138d43cc13ea9",
+    "validation/evidence/reference-model/vi-true-gas-water-n24-mpi1-r2.json": "bead96b86f1d23013500c161984de05d9686af3cddd874f58dfbc991b1175ed7",
+    ".agent-runtime/reference-model/vi-true-gas-water-n24-mpi1-r2/vi-true-gas-water-n24-mpi1-r2.log": "4f0a31e8bf326bc9865d510760d19e61542b714a26ea36962488b9273eaa8322"
+  }
+}

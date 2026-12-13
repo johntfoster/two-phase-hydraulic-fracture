@@ -1,0 +1,47 @@
+{
+  "scope": "Inspect mixed-order initial field transfer without constitutive evaluation.\n\nA passive MOOSE problem exports raw Q2 displacement and Q1 damage for two\nreader layouts. This is an initialization diagnostic, never flow evidence.\n",
+  "records": [
+    {
+      "layout": "single_second_order_reader",
+      "exit_code": 0,
+      "vertex_damage_bounds": [
+        2.8211045327399946e-17,
+        1.0
+      ],
+      "maximum_seed_damage_error": 0.0,
+      "maximum_vertex_position": [
+        2.25,
+        3.0
+      ]
+    },
+    {
+      "layout": "separate_orders",
+      "exit_code": 0,
+      "vertex_damage_bounds": [
+        2.8211045327399946e-17,
+        1.0
+      ],
+      "maximum_seed_damage_error": 0.0,
+      "maximum_vertex_position": [
+        2.25,
+        3.0
+      ]
+    }
+  ],
+  "constitutive_or_flow_verification_established": false,
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/probe_preparation_reader_orders.py": "af9bb86dc9a5a581a686012419b732d939b0028af335a22fe1961d408a58bf69",
+    "validation/evidence/reference-model/one-solid-intrinsic-nested-target8-via336-r1-prepare.json": "d2a1834cb48aeadcf3b864298b9deed8ded58442eaa0f78416330f9e60629ea7",
+    "build/reference-model/one-solid-intrinsic-nested-target8-via336-r1-prepare.e": "97f31717b01bb883fe07a451991d0549989b1acc149d89b199755a4a02623a33",
+    ".agent-runtime/reference-meshes/7cc6262c643d0da12d69be6a9757ceb16c0ac2890d66269a0ca97a6ca0b5310c.msh": "7cc6262c643d0da12d69be6a9757ceb16c0ac2890d66269a0ca97a6ca0b5310c",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/hydraulic-small-opening-cohort-r2/moose_app/four_phase_fracture-opt": "7ac436fb61aabde7950da0afb253c1204dbb400ac2e36f334ba610dfeaabf373",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/hydraulic-small-opening-cohort-r2/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "207202fcdf5585252d9ceb2256eec2545a47d1768ea69fd419ce086a98e06903",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/input_file.py": "2a981b5a4d908f2407aaad0d946c6f1636154b8b693c18c7703875d210575fd9",
+    ".agent-runtime/reference-model/preparation-reader-order-probe-r1/single_second_order_reader.i": "3af30547836cbf3d7fde2496d808212fbe0e5e1b61866df61c99263a02a29e59",
+    ".agent-runtime/reference-model/preparation-reader-order-probe-r1/single_second_order_reader.log": "78d75bd021c5da15f8eda21dbde69a6efe0cfb0b8c33de0d1aa3a525592576b2",
+    "build/reference-model/preparation-reader-order-probe-r1-single_second_order_reader.e": "1ac13905117270be0eae8c264f7c5b9268d6def281dfdd3eb243a0cb6be5c48d",
+    ".agent-runtime/reference-model/preparation-reader-order-probe-r1/separate_orders.i": "c0690f51188a176708fbbe6900adeb6212508d9c456f0ef3ee9cc7d09764fc41",
+    ".agent-runtime/reference-model/preparation-reader-order-probe-r1/separate_orders.log": "73ca88190cf66c23a2926445fcde2568642ac7c1169eaa38b27b35aed9d8ff64",
+    "build/reference-model/preparation-reader-order-probe-r1-separate_orders.e": "701409606207e3577075a4dd510b68da35cf58c3985bc20afa53d10a18700924"
+  }
+}

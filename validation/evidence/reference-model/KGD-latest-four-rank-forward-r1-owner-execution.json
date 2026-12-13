@@ -1,0 +1,29 @@
+{
+  "stage": "stopped_for_inspection",
+  "passed": false,
+  "started_unix": 1796967075.116374,
+  "stages": [
+    {
+      "label": "prepare_ordinary_continuation",
+      "exit_code": 0
+    },
+    {
+      "label": "ordinary_canonical_forward",
+      "exit_code": 1
+    }
+  ],
+  "new_physical_prediction_started": true,
+  "prerequisite_owner_verified_live": false,
+  "observed_unix": 1796981521.761132,
+  "error": "AssertionError(('ordinary_canonical_forward', 1))",
+  "traceback": "Traceback (most recent call last):\n  File \"/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/queue-KGD-latest-four-rank-forward-r1.py\", line 38, in <module>\n    run=execute('ordinary_canonical_forward','continue_converted_kgd_native_r1.py',arguments+['--execute'],case+'.json')\n  File \"/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/queue-KGD-latest-four-rank-forward-r1.py\", line 28, in execute\n    assert code==0,(label,code)\n           ^^^^^^^\nAssertionError: ('ordinary_canonical_forward', 1)\n",
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/queue-KGD-latest-four-rank-forward-r1.py": "2163cc74cbaa93ae4553fe56bb253048d0b78a2a262f1188bd30ad2859774cd1",
+    ".agent-runtime/detached-launches/KGD-latest-four-rank-conversion-r1-handle.json": "464dea31bf2ff96140e7631f920abf6f1db7d684bfa2d058920408cc7c80e571",
+    "validation/evidence/reference-model/KGD-latest-four-rank-conversion-r1-owner-execution.json": "db059ed05ba22359e819672104c1d6a8f4cea54e727db2fc76e2da3dcfcd56e5",
+    ".agent-runtime/detached-launches/KGD-latest-four-rank-forward-r1-prepare_ordinary_continuation.log": "59382700a4d1d210632d5fff25247b7f5c4e335971b312aee4e57bdf116f6a09",
+    "validation/evidence/reference-model/KGD-fine-four-rank-forward-to0p51002-r1-input.json": "d09f5ffc6ea89bd47c953222c7549a69bdcccf641cd1a02af671c43371534a24",
+    ".agent-runtime/detached-launches/KGD-latest-four-rank-forward-r1-ordinary_canonical_forward.log": "415805f7e45472b962acc699ca91567050a28326b33c5751cb2b44e48a8247f8",
+    ".agent-runtime/detached-launches/KGD-latest-four-rank-forward-r1-state.json": "096cd5d0a00040143e3ddcfa16dfd74a1fe97321c325ef49793e1fb0c04c3d4f"
+  }
+}

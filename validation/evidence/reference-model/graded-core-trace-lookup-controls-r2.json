@@ -1,0 +1,57 @@
+{
+  "scope": "Independent polynomial and rejection controls for graded KGD trace lookup.",
+  "passed": true,
+  "gate": 5e-14,
+  "records": [
+    {
+      "mesh": "uniform",
+      "points": 1800,
+      "errors": {
+        "mapping": 8.881784197001252e-16,
+        "quadratic_displacement": 1.3322676295501878e-15,
+        "enriched_pressure": 1.7763568394002505e-15,
+        "one_sided_cell_selection": 0.0
+      },
+      "rejected": [
+        "(-1e-08, 0.5)",
+        "(3.00000001, 0.5)",
+        "(1.0, -1e-08)",
+        "(1.0, 1.20000001)",
+        "(nan, 0.5)",
+        "missing",
+        "warped"
+      ],
+      "shuffled_cell_numbering": true,
+      "exterior_excluded": true
+    },
+    {
+      "mesh": "graded",
+      "points": 1856,
+      "errors": {
+        "mapping": 1.3322676295501878e-15,
+        "quadratic_displacement": 1.3322676295501878e-15,
+        "enriched_pressure": 1.7763568394002505e-15,
+        "one_sided_cell_selection": 0.0
+      },
+      "rejected": [
+        "(-1e-08, 0.5)",
+        "(3.00000001, 0.5)",
+        "(1.0, -1e-08)",
+        "(1.0, 1.20000001)",
+        "(nan, 0.5)",
+        "missing",
+        "warped"
+      ],
+      "shuffled_cell_numbering": true,
+      "exterior_excluded": true
+    }
+  ],
+  "physical_surface_identification_verified": false,
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/verify_graded_core_trace_lookup.py": "609eeeee4ca68f1adc2edd03d45a9241c4d789f4576ebc9ed8fb4f732774b431",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/rectangular_core_lookup.py": "73afa79a68e4753c1ac3704dd57df696ee717b8457ab66bb760f9d7e45fe656c",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/circular_kgd_fields.py": "119d62f335eec0be4f7ab3dd709559cb5eb7ee26a0bdd961b80c51c824cad520",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/transverse_mesh.py": "d440872463d02f556df91c0045d0a16d53552f768c5dbd7f19a0a9271114bc85",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/circular_mesh.py": "b93ee25666c89977c9bf878dc921084b26c6c168be343f2b7f016c90ccda209f"
+  }
+}

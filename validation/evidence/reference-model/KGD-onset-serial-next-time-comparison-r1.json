@@ -1,0 +1,100 @@
+{
+  "scope": "Compare qualified finite-milestone endpoints at the same injected volume.\n\nThe working targets are 0.5 percent for pressure, displacement increments\nand relative volume flux, and 0.001 absolute damage difference. These targets\napply only to this explicitly tested interval. They do not establish a convergence rate,\npropagating KGD agreement or the physical opening-resolution range.\n",
+  "passed": false,
+  "coarse_case": "KGD-onset-serial-next-dt0p005-r1",
+  "fine_case": "KGD-onset-serial-next-dt0p0025-r1",
+  "comparison_end": 0.05002,
+  "comparison_steps": [
+    0.005,
+    0.0025
+  ],
+  "metrics": {
+    "pressure": {
+      "absolute_reference_volume_L2_difference": 7.620455573191388e-11,
+      "fine_reference_volume_L2_norm": 0.0003713861529369128,
+      "relative_L2_difference": 2.0518954497708137e-07,
+      "maximum_absolute_difference": 1.4790729354312174e-12
+    },
+    "displacement_increment": {
+      "absolute_reference_volume_L2_difference": 9.418911352868895e-10,
+      "fine_reference_volume_L2_norm": 0.0002411697710228166,
+      "relative_L2_difference": 3.905510758219276e-06,
+      "maximum_absolute_difference": 7.595329841957564e-11
+    },
+    "relative_volume_flux": {
+      "absolute_reference_volume_L2_difference": 2.48117802974367e-10,
+      "fine_reference_volume_L2_norm": 5.300743669267249e-09,
+      "relative_L2_difference": 0.04680811192831471,
+      "maximum_absolute_difference": 2.664195431588903e-10
+    },
+    "damage": {
+      "absolute_reference_volume_L2_difference": 7.478831609286212e-05,
+      "fine_reference_volume_L2_norm": 2.785843825563551,
+      "relative_L2_difference": 2.6845839456823503e-05,
+      "maximum_absolute_difference": 5.7191274035570117e-05
+    }
+  },
+  "scalars": {
+    "inlet_pressure": {
+      "coarse": 2.619153934812457e-06,
+      "fine": 2.6191528780255522e-06,
+      "relative_difference": 4.034842385508521e-07
+    },
+    "upper_offset_displacement_increment": {
+      "coarse": 2.5208335518377638e-05,
+      "fine": 2.5208301953058216e-05,
+      "relative_difference": 1.3315184610306436e-06
+    }
+  },
+  "working_target_checks": {
+    "pressure": true,
+    "displacement_increment": true,
+    "relative_volume_flux": false,
+    "maximum_absolute_damage_difference": true,
+    "inlet_pressure": true,
+    "upper_offset_displacement_increment": true
+  },
+  "primary_relative_target": 0.005,
+  "damage_absolute_target": 0.001,
+  "own_tip_threshold_0p5": [
+    6.70838169185633,
+    6.708390446301191
+  ],
+  "native_inherited_fields_identical": true,
+  "only_input_difference": "ConstantDT step",
+  "temporal_rate_established": false,
+  "propagating_KGD_agreement_verified": false,
+  "physical_surface_opening_verified": false,
+  "full_baseline_changed_or_promoted": false,
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/compare_milestone_timesteps.py": "ccbc82e0dc16a1c94209213f0c298ef05d6a5c186dc9e80f40ffa56087d06421",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/circular_kgd_fields.py": "119d62f335eec0be4f7ab3dd709559cb5eb7ee26a0bdd961b80c51c824cad520",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/compare_joint_startup_scales.py": "0acf5866817061d553b07de663337fa4733fb140a0e8f2f8afb6ba98fd9e33c2",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/extract_graded_circular_kgd_profiles.py": "1c3b01324f6c0a21da7f1ccf1c6afd281786b55f384d9ef03d42a73234164ec0",
+    "validation/evidence/reference-model/KGD-onset-serial-next-dt0p005-r1-original-audits-r2-common-damage.json": "7bc3f05cbb320faca8dbe130afb28c9c6b4d0f4e4229b9355230835271fd8918",
+    "validation/evidence/reference-model/KGD-onset-serial-next-dt0p005-r1-original-audits-r2-damage-history.json": "4682f7ae198e200d24013d5be2a487db70b91c95015078cbc25679b3ebab9a3c",
+    "validation/evidence/reference-model/KGD-onset-serial-next-dt0p005-r1-original-audits-r2-mass.json": "e783e708febe21b7f6c6e007b7038ad308c009913e750bc70f9294ee16dd8937",
+    "validation/evidence/reference-model/KGD-onset-serial-next-dt0p005-r1-original-audits-r2-admissibility.json": "a8a601805eae46d3ab84d722d8f7749d57b1278d565a55183ecdc8f8cb948d8b",
+    "validation/evidence/reference-model/KGD-onset-serial-next-dt0p005-r1-original-audits-r2-work.json": "597ff63a51d922880056458152a0f00891051aae024b3b0fa34c0b51a9452bc8",
+    "validation/evidence/reference-model/KGD-onset-serial-next-dt0p005-r1-original-audits-r2-matrix-storage.json": "714d65816657c99d9103bf6e79833bfaec232e63d8d5662828c7ba109c3d1d94",
+    "validation/evidence/reference-model/KGD-onset-serial-next-dt0p005-r1-original-audits-r2-execution.json": "3c755bf77a13bf76e7b41885c15067ea269a3967412a759b7232f215b7705847",
+    "validation/evidence/reference-model/KGD-onset-serial-next-dt0p005-r1.json": "9e92c761a944f701c0857a9cc32481522341df54560f693721c8149849c00ac2",
+    "build/reference-model/wilson-landis/KGD-onset-serial-next-dt0p005-r1.e": "f1627cc48c4efe1422dc12d38105914d9dc2a59210d271dde1393dcb73866896",
+    ".agent-runtime/reference-model/wilson-landis/KGD-onset-serial-next-dt0p005-r1/flow.i": "35b40de664d1480313556e2402f74a64ae3fc6dd1c302f0db5995a3d11c408ac",
+    "validation/evidence/reference-model/KGD-onset-serial-next-dt0p0025-r1-original-audits-r2-common-damage.json": "13fd4cc14ee9b7a5f6c0b953c411c90db5fec1ef55c5556120afae15c0a2b698",
+    "validation/evidence/reference-model/KGD-onset-serial-next-dt0p0025-r1-original-audits-r2-damage-history.json": "641b1bbd3bf309f0c36c2f74a5a9677602edcbb903a21cb77551e5d61bec709a",
+    "validation/evidence/reference-model/KGD-onset-serial-next-dt0p0025-r1-original-audits-r2-mass.json": "3e178030a3afec982e112a9cb15978b7c7d5c0720362b9c8cb33d40dcbc84796",
+    "validation/evidence/reference-model/KGD-onset-serial-next-dt0p0025-r1-original-audits-r2-admissibility.json": "1c1ca72cca21987ce12a5bc9954d9a8817702360a2d7b3126109c53cdf10b2d1",
+    "validation/evidence/reference-model/KGD-onset-serial-next-dt0p0025-r1-original-audits-r2-work.json": "5a29c40648fae32f8d70bb011c0461aa807eaa18f97cf69a8dc678f3816cda9d",
+    "validation/evidence/reference-model/KGD-onset-serial-next-dt0p0025-r1-original-audits-r2-matrix-storage.json": "5962a99d382d4247815688f1c6f41e46867912f70316663deb3d2dbe4356774e",
+    "validation/evidence/reference-model/KGD-onset-serial-next-dt0p0025-r1-original-audits-r2-execution.json": "df701c2661818465a104b0bb8d6a11ff074e7c19cfe3f833a9acbea2531d14ad",
+    "validation/evidence/reference-model/KGD-onset-serial-next-dt0p0025-r1.json": "5e351a0b4da7a87c8866e8638cf49f09fd1fafa0ae4cc3406fed629a2b2ffb74",
+    "build/reference-model/wilson-landis/KGD-onset-serial-next-dt0p0025-r1.e": "78d4e061f5606cc1cd5223366d6d6ce61d088b90a26b5b1b4b6a6071e9a086cb",
+    ".agent-runtime/reference-model/wilson-landis/KGD-onset-serial-next-dt0p0025-r1/flow.i": "505ebe65dcb7862015297016624f0db84d0c599143af09ccdb630c9dbd22054a"
+  },
+  "source_timestep_metadata_dispositions": [],
+  "verified_dimensional_steps": [
+    4999.999999999999,
+    2499.9999999999995
+  ]
+}

@@ -1,0 +1,262 @@
+\subsection{Grain compliance and the prepared-crack pressure response}
+\label{sec:grain-compliance-checks}
+
+We first check the storage in Eq.~\eqref{eq:ct-full-damage-mineral-storage}
+using a confined, fully damaged cube containing incompressible water.
+The skeleton is fixed, the crack-energy density is zero, and a uniform
+reservoir pressure supplies the fluid needed as the grains shrink.
+In nondimensional units the cube side, water reference density and viscosity
+are one, with $\phi_{s0}=0.8$, $K_s=80/3$ and reservoir pressure
+$p_R=0.01t$. We take two steps of size $0.1$ from zero pressure.
+The exact backward-Euler fluid velocity is affine and isotropic, so its
+deviatoric shear stress vanishes. Independent mineral roots predict the
+change in pore volume and the boundary inflow. On one and two quadratic
+hexahedral elements per direction, the maximum boundary volume-rate error
+is $4.60\times10^{-15}$ in the verification units, and the maximum
+phase-mass balance defect is $1.17\times10^{-15}$. Both $\beta_s=0$ and
+$\beta_s=1/K_s$ recover their predicted responses. Positive grain storage
+therefore enters the phase balance without an additional pressure-storage term.
+With matched direct LU/MUMPS settings, each loaded step requires two Newton
+iterations for $\beta_s=1/K_s$ and one for $\beta_s=0$ on both meshes.
+
+We then compare the two compliance choices in a prepared, water-filled
+crack. The reference domain is a clamped $6\,\mathrm{mm}$ square with
+zero fluid velocity on its exterior. The solid parameters are
+$G=1.2\,\mathrm{GPa}$, $K=3\,\mathrm{GPa}$,
+$K_s=30\,\mathrm{GPa}$ and $\phi_{s0}=0.8$.
+The crack has $G_{cs}=10\,\mathrm{J\,m^{-2}}$ and
+$\ell_s=0.1\,\mathrm{mm}$; its fixed initial segment extends from
+$x=2\,\mathrm{mm}$ to $x=4\,\mathrm{mm}$ at $y=3\,\mathrm{mm}$.
+Water has bulk modulus $2.2\,\mathrm{GPa}$, intrinsic reference density
+$1000\,\mathrm{kg\,m^{-3}}$ and viscosity $10^{-3}\,\mathrm{Pa\,s}$.
+The intrinsic matrix permeability is $10^{-14}\,\mathrm{m^2}$.
+Each material has its own converged initial equilibrium and fluid inventory.
+
+The mesh has $24$ quadratic quadrilateral elements per direction, with
+enriched Galerkin pressure. A compact reference mass source centered at
+$(3,3)\,\mathrm{mm}$ has half-width $0.75\,\mathrm{mm}$ and supplies
+$10^{-3}\,\mathrm{kg\,m^{-1}\,s^{-1}}$ per unit thickness.
+Two steps of $0.5\,\mathrm{ms}$ first test the source-free equilibrium and
+then inject $5\times10^{-7}\,\mathrm{kg\,m^{-1}}$.
+Both cases use the same quadrature, convergence tolerances and direct
+LU solver. Table~\ref{tab:grain-compliance-water} reports the pressure
+averaged with the normalized source distribution at the end of injection.
+Finite compliance lowers that pressure by $0.39\%$ in this test and requires
+four Newton iterations rather than six. The zero-compliance case accepts
+one quadratically backtracked step; the finite-compliance case accepts full
+steps. Neither case cuts the time step. These are measurements for this
+loading and direct solver, rather than a general conditioning result.
+
+For the capillary gas--water check, the initial gas saturation is $0.25$
+and $\gamma(S_g)=\tfrac12(0.1\,\mathrm{MPa})S_g^2$.
+Gas has bulk modulus $0.1\,\mathrm{MPa}$, intrinsic reference density
+$1.2\,\mathrm{kg\,m^{-3}}$ and viscosity
+$1.8\times10^{-5}\,\mathrm{Pa\,s}$.
+Each case starts from its own capillary-loaded equilibrium, with the same
+mesh, water injection and solver controls as above. Finite grain compliance
+changes the final source-weighted water pressure by $-0.0017\%$ in this
+two-fluid pair. The zero-compliance case takes seven Newton iterations and
+the finite-compliance case takes four; both retain the prescribed time steps.
+
+\begin{table}[htbp]
+ \centering
+ \caption{Prepared-crack water-pressure response at $t=1\,\mathrm{ms}$.
+ Within each pore-fluid case, the compliance choices have identical loading
+ and numerical controls.}
+ \label{tab:grain-compliance-water}
+ \begin{tabular}{llrr}
+  \hline
+  Pore fluids & Grain compliance & \shortstack{Source-weighted\\water pressure (kPa)} & Newton iterations\\
+  \hline
+  Water & $\beta_s=0$ & $137.923316$ & $6$\\
+        & $\beta_s=1/K_s$ & $137.379274$ & $4$\\
+  Gas--water & $\beta_s=0$ & $0.882527$ & $7$\\
+             & $\beta_s=1/K_s$ & $0.882512$ & $4$\\
+  \hline
+ \end{tabular}
+\end{table}
+
+For the water-only pair, independent reconstruction gives a maximum element-average mass discrepancy
+of $9.72\times10^{-16}$ in the nondimensional verification variables.
+The global injected-mass defect is below $6.12\times10^{-16}$ and the
+element mass-rate defect is below $7.05\times10^{-15}$.
+The minimum sampled porosity exceeds $0.19999914$ over all saved states,
+volume and facet quadrature points, and element corners.
+The mechanical weak-work residual is below $1.06\times10^{-13}$ relative
+to the contributing powers; the chemical mass-work residual is below
+$3.51\times10^{-13}$. The energy audit retains the backward-Euler chain
+remainder, EG projection and pressure-penalty work, and the explicit work
+of the essential-boundary test lift.
+
+In the capillary pair, the maximum global gas-mass defect is
+$4.34\times10^{-19}$ and the water-mass defect is
+$1.17\times10^{-15}$ in the nondimensional verification variables.
+Element mass-rate defects remain below $3.03\times10^{-19}$ for gas and
+$2.15\times10^{-16}$ for water. The mechanical weak-work residual is
+below $1.97\times10^{-13}$ relative and the chemical mass-work residual
+below $1.07\times10^{-11}$. All sampled states remain admissible, with
+gas saturation between $0.246468$ and $0.250052$ and porosity above
+$0.19999921$. These short pressure and storage checks precede the
+propagating-crack opening-resolution study.
+
+
+We also continue the physical-compliance water case to
+$t=1.5\,\mathrm{ms}$. The uninterrupted calculation uses a MUMPS
+workspace parameter $\mathrm{ICNTL}(14)=400$ and retains its initial
+automatic residual scaling throughout the three time steps. A native restart
+at $t=1\,\mathrm{ms}$ reproduces all saved physical fields within
+$3.62\times10^{-14}$ in nondimensional variables. The uninterrupted
+history has maximum global water-mass defect $3.34\times10^{-16}$,
+element mass-rate defect $5.05\times10^{-16}$, relative mechanical
+weak-work defect $5.13\times10^{-14}$ and relative chemical mass-work
+defect $1.81\times10^{-13}$. The same-workspace control that recomputes
+scaling each step fails its third-step line search. Positive constitutive
+storage therefore does not establish solver robustness. This short
+continuation verifies history transfer and balance; crack propagation and
+current-opening resolution require the longer refinement study.
+
+
+The water test through $1\,\mathrm{ms}$ also passes on a source-aligned
+graded mesh of $11{,}520$ quadratic quadrilaterals. Its maximum global
+water-mass defect is $6.12\times10^{-16}$, element mass-rate defect
+$1.14\times10^{-14}$, relative mechanical weak-work defect
+$2.74\times10^{-12}$ and relative chemical mass-work defect
+$6.32\times10^{-13}$. All saved volume, facet and corner samples remain
+admissible, with minimum porosity $0.19750$. At $x=3.5\,\mathrm{mm}$,
+the displacement-trace opening candidate is $74.71\,\mathrm{nm}$,
+the largest intersecting current normal element chord is
+$1.595\,\mathrm{\mu m}$ and the current $\alpha=0.5$ damage-band
+width is $138.5\,\mathrm{\mu m}$. The opening candidate spans only
+$0.047$ of that element chord and remains unresolved; its interpretation
+as a physical wall separation requires further verification. The coarser
+water history continues to $10\,\mathrm{ms}$ and reaches mean pressure
+$2.31\,\mathrm{MPa}$ without reference-tip advance at $\alpha=0.5$.
+These loading and balance checks establish no propagating-crack
+physical-viscosity range.
+
+At the same fine-mesh section, the interval containing the central $90\%$
+of positive excess normal strain has width $4.47\,\mathrm{\mu m}$.
+With $16$ quadrature points per intersected element, the sampled intervals
+for the squared normal gradient of
+along-crack intrinsic water velocity and for viscous heating each have
+width $12.95\,\mathrm{\mu m}$. These widths measure different fields
+and remain distinct from both the opening candidate and the damage band.
+The velocity and heating intervals use weighted quadrature samples.
+At $x=3.5$ and $3.875\,\mathrm{mm}$, increasing the section quadrature
+from $32$ to $64$ points per intersected element changes these sampled
+widths by at most $0.27\%$. The wider-section volume-flux and heating
+integrals change by less than $8\times10^{-13}$ relative, and the sampled
+peak water speeds by less than $4\times10^{-6}$ relative. These integration
+checks leave the finite-element opening unresolved. The coarse and fine
+sections have the same time and injected mass, but both tangential and
+normal mesh spacings change. This comparison therefore supplies a
+localization diagnostic rather than an isolated normal-refinement test.
+
+The capillary gas--water test through $1\,\mathrm{ms}$ also passes on
+this fine mesh with physical grain compliance. The separate gas and water
+mass ledgers have maximum global defects $4.34\times10^{-19}$ and
+$6.12\times10^{-16}$, respectively. The maximum relative mechanical
+weak-work defect is $7.78\times10^{-10}$ and the relative chemical
+mass-work defect is $6.85\times10^{-12}$, retaining the discrete temporal
+and EG test remainders. All saved volume, facet and corner samples remain
+admissible. These checks verify the short coupled calculation.
+At $x=3.5\,\mathrm{mm}$, the opening candidate is
+$58.96\,\mathrm{nm}$ and the largest current normal element chord is
+$1.5885\,\mathrm{\mu m}$, giving only $0.0371$ effective elements
+across the candidate. At the two sections $x=3.5$ and
+$3.875\,\mathrm{mm}$, more than $99.4\%$ of each phase's volume flux
+integrated over the wider sampling window lies outside its opening
+candidate. The candidate sides therefore remain unverified as physical
+no-slip walls, and the phase profiles establish no slit conductance or
+resolved physical-viscosity opening range.
+
+The coarse water continuation reaches $100\,\mathrm{ms}$ with physical
+grain compliance and viscosity. Over its $181$ saved states from
+$10$ to $100\,\mathrm{ms}$, the maximum global water-mass defect is
+$7.46\times10^{-15}$ and the element mass-rate defect is
+$8.72\times10^{-14}$ in the nondimensional verification variables.
+The maximum relative mechanical weak-work defect is
+$6.32\times10^{-11}$ after accounting for the essential-boundary test
+lift; the relative chemical mass-work defect is $1.39\times10^{-10}$.
+The latter audit retains the temporal chain and EG projection remainders.
+All saved volume, facet and corner samples remain admissible, with minimum
+porosity $0.200009$ and minimum $J=0.999333$. The final reference-volume
+mean water pressure is $24.12\,\mathrm{MPa}$. The reference tip does not
+advance at damage thresholds $0.25$, $0.5$ or $0.75$. Displacement-trace
+opening candidates range from $116$ to $442\,\mathrm{nm}$, compared
+with current normal element chords of about $250\,\mathrm{\mu m}$.
+This longer history verifies pressure loading and the discrete balances;
+it establishes neither crack propagation nor resolved flow across an opening.
+
+Continuing the coarse water calculation from $100$ to $200\,\mathrm{ms}$
+raises the mean water pressure to $48.25\,\mathrm{MPa}$.
+Across the $201$ saved states in this interval, the global water-mass defect
+is $1.75\times10^{-13}$ and the maximum element mass-rate defect is
+$2.27\times10^{-13}$. The maximum relative mechanical weak-work defect is
+$1.14\times10^{-10}$, including the essential-boundary test lift, and the
+relative chemical mass-work residual is $7.10\times10^{-12}$.
+All saved volume, facet and corner samples remain admissible, with minimum
+porosity $0.200095$ and minimum $J=0.998625$.
+The reference tip remains stationary at all three damage thresholds.
+At current distances from $25$ to $500\,\mathrm{\mu m}$ behind the
+$\alpha=0.5$ tip, the displacement-trace opening candidates range from
+$243$ to $999\,\mathrm{nm}$. Current normal element chords range from
+$250.16$ to $250.42\,\mathrm{\mu m}$, giving fewer than $0.004$
+effective elements across any of these candidates. Between $99.44\%$
+and $99.94\%$ of the signed water flux in the wider sampling window lies
+outside its candidate opening. These measurements do not identify physical
+no-slip walls or establish slit conductance.
+
+A separate serial native continuation on the graded mesh reaches
+$1.5\,\mathrm{ms}$ from its independently verified $1\,\mathrm{ms}$
+state. The initial physical fields transfer exactly. Its maximum global
+water-mass defect is $1.50\times10^{-15}$ and element mass-rate defect
+$2.30\times10^{-14}$. The maximum relative mechanical weak-work defect is
+$5.08\times10^{-13}$ and the relative chemical mass-work residual is
+$6.92\times10^{-14}$. The sampled domain remains admissible.
+These balance and transfer checks precede the required comparison of
+approximately eight current elements across a measured opening against
+finer resolution in a propagating crack.
+
+\paragraph{Normal refinement of the initial equilibrium.}
+Two further meshes retain the tangential partition and refine the normal
+spacing near the initial crack. They contain $69\,120$ and $126\,912$
+quadratic quadrilateral elements and use $\beta_s=1/K_s$. Each has its
+own mechanically equilibrated initial state and passes the sampled
+admissibility checks. The first mesh gives $12.41$ and $7.21$ effective
+current elements across the opening candidates at $x=3.5$ and
+$3.875\,\mathrm{mm}$; the finer mesh gives $24.82$ and $14.42$.
+The candidate openings change by less than $0.008\%$ under this refinement.
+Their sensitivity to the side-fit window, polynomial degree and damage
+threshold is larger: the first-mesh ranges are $68.86$--$70.45\,\mathrm{nm}$
+and $36.90$--$40.35\,\mathrm{nm}$ at the two stations.
+
+Table~\ref{tab:initial-normal-refinement} separates the finer-mesh opening
+candidates, actual current element spacings, positive excess-strain
+localization and damage widths. The strain width encloses $5$--$95\%$
+of the integrated positive excess normal gradient relative to the fitted
+background. Its signed integral also agrees with an independent
+displacement-primitive endpoint calculation, including the background
+jump, to $2.54\times10^{-16}$ in normalized length. The adaptive
+integration retains relative tolerance $10^{-9}$. The positive strain
+integral is carried $90\%$ by $132$ and $125$ elements at the two
+stations. These static measurements establish neither physical no-slip
+sides nor the localization of fluid velocity or phase flux. The loaded,
+propagating-crack comparison remains necessary.
+\begin{table}[htbp]
+ \centering
+ \caption{Distinct transverse length measurements in the finer initial
+ equilibrium. Current spacing is the full normal element chord through
+ the candidate opening. The damage width is measured between the two
+ $\alpha=0.5$ crossings.}
+ \label{tab:initial-normal-refinement}
+ \setlength{\tabcolsep}{5pt}
+ \begin{tabular}{rrrrrr}
+  \hline
+  $x$ (mm) & \shortstack{Opening\\candidate (nm)} & Spacing (nm) & Elements & Strain width (nm) & Damage width ($\mu$m) \\
+  \hline
+  3.500 & 69.90 & 2.807--2.816 & 24.82 & 440.60 & 138.45 \\
+  3.875 & 39.38 & 2.729--2.732 & 14.42 & 412.45 & 134.00 \\
+  \hline
+ \end{tabular}
+\end{table}

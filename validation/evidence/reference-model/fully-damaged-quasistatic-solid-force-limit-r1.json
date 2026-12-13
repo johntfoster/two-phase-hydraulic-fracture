@@ -1,0 +1,196 @@
+{
+  "scope": "Check the stress-free, drag-free full-damage momentum limit.\n\nThis analytical diagnostic concerns an ideal homogeneous tensile patch, not an\nadvancing diffuse tip or a constrained channel. At zero inertia/body force,\nsubtracting the fluid equation from aggregate momentum leaves the residual\n-solid_fraction*grad(p). A positive remaining solid fraction therefore needs\nan additional balancing force for a nonzero pressure gradient. Verify the\nstress reduction using the independent finite-compliance energy derivative.\n",
+  "passed": true,
+  "records": [
+    {
+      "beta_s": 0.0,
+      "pressure": 0.0,
+      "solid_fraction": 0.7952199282400298,
+      "water_fraction": 0.20478007175997015,
+      "mineral_residual": 0.0,
+      "full_damage_C": 0.0,
+      "strain_coefficient": 0.0,
+      "stress_error": 0.0,
+      "imposed_pressure_gradient": [
+        0.2,
+        -0.3,
+        0.1
+      ],
+      "fluid_residual": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "aggregate_residual": [
+        -0.15904398564800598,
+        0.23856597847200894,
+        -0.07952199282400299
+      ],
+      "subtraction_error": 0.0,
+      "passed": true
+    },
+    {
+      "beta_s": 0.0,
+      "pressure": 0.01,
+      "solid_fraction": 0.7952199282400298,
+      "water_fraction": 0.20478007175997015,
+      "mineral_residual": 0.0,
+      "full_damage_C": 0.0,
+      "strain_coefficient": 0.0,
+      "stress_error": 1.734723475976807e-18,
+      "imposed_pressure_gradient": [
+        0.2,
+        -0.3,
+        0.1
+      ],
+      "fluid_residual": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "aggregate_residual": [
+        -0.15904398564800598,
+        0.23856597847200894,
+        -0.07952199282400299
+      ],
+      "subtraction_error": 0.0,
+      "passed": true
+    },
+    {
+      "beta_s": 0.0,
+      "pressure": 0.04,
+      "solid_fraction": 0.7952199282400298,
+      "water_fraction": 0.20478007175997015,
+      "mineral_residual": 0.0,
+      "full_damage_C": 0.0,
+      "strain_coefficient": 0.0,
+      "stress_error": 6.938893903907228e-18,
+      "imposed_pressure_gradient": [
+        0.2,
+        -0.3,
+        0.1
+      ],
+      "fluid_residual": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "aggregate_residual": [
+        -0.15904398564800598,
+        0.23856597847200894,
+        -0.07952199282400299
+      ],
+      "subtraction_error": 0.0,
+      "passed": true
+    },
+    {
+      "beta_s": 0.03333333333333333,
+      "pressure": 0.0,
+      "solid_fraction": 0.795218602876796,
+      "water_fraction": 0.20478139712320398,
+      "mineral_residual": -8.740088290419817e-17,
+      "full_damage_C": 0.02666666666666667,
+      "strain_coefficient": 0.0,
+      "stress_error": 0.0,
+      "imposed_pressure_gradient": [
+        0.2,
+        -0.3,
+        0.1
+      ],
+      "fluid_residual": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "aggregate_residual": [
+        -0.1590437205753592,
+        0.2385655808630388,
+        -0.0795218602876796
+      ],
+      "subtraction_error": 0.0,
+      "passed": true
+    },
+    {
+      "beta_s": 0.03333333333333333,
+      "pressure": 0.01,
+      "solid_fraction": 0.7949536633497319,
+      "water_fraction": 0.20504633665026806,
+      "mineral_residual": 1.5178830414797062e-18,
+      "full_damage_C": 0.02666666666666667,
+      "strain_coefficient": 0.0,
+      "stress_error": 1.734723475976807e-18,
+      "imposed_pressure_gradient": [
+        0.2,
+        -0.3,
+        0.1
+      ],
+      "fluid_residual": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "aggregate_residual": [
+        -0.1589907326699464,
+        0.23848609900491957,
+        -0.0794953663349732
+      ],
+      "subtraction_error": 0.0,
+      "passed": true
+    },
+    {
+      "beta_s": 0.03333333333333333,
+      "pressure": 0.04,
+      "solid_fraction": 0.7941604304947549,
+      "water_fraction": 0.20583956950524507,
+      "mineral_residual": -2.233456475320139e-17,
+      "full_damage_C": 0.02666666666666667,
+      "strain_coefficient": 0.0,
+      "stress_error": 6.938893903907228e-18,
+      "imposed_pressure_gradient": [
+        0.2,
+        -0.3,
+        0.1
+      ],
+      "fluid_residual": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "aggregate_residual": [
+        -0.158832086098951,
+        0.23824812914842647,
+        -0.0794160430494755
+      ],
+      "subtraction_error": 0.0,
+      "passed": true
+    }
+  ],
+  "equation_labels": [
+    "eq:ct-damaged-grain-compliance",
+    "eq:ct-mineral-pressure-residual",
+    "eq:ct-total-momentum",
+    "eq:ct-flow-brinkman"
+  ],
+  "assumptions": [
+    "one water phase",
+    "uniform full damage and zero damage gradient",
+    "strictly tensile homogeneous deformation",
+    "zero phase inertia",
+    "zero body force",
+    "no imposed skeleton reaction",
+    "zero Darcy drag"
+  ],
+  "compiled_coupled_test": false,
+  "observed_solver_failure_cause_established": false,
+  "propagating_diffuse_crack_incompatibility_established": false,
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/verify_fully_damaged_quasistatic_limit.py": "d12d4c4ec622088ef11ec9cd77ea0182e3ec7a0ea202f41259faacd9984d1c46",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/damaged_grain_field_reference.py": "aa25527946fc578eea6ad57527803521a32dfd19c3229f3e9dc69aebd104e95f",
+    "moose_app/src/materials/ADReferenceDamageEnergy.C": "a9f56d4e952264398c3ee19aac789422b365a72501b899a9cbbef323c0c9a581",
+    "moose_app/src/materials/ADFractureFluidBalance.C": "e5eaf2762e535545c0d631ad82f4c9945577780b6ffdace8a1825ee6715f3718",
+    "moose_app/src/kernels/ADFractureMixtureMomentum.C": "3746126211fb998613cbee05b388e883197d2d25aeff25a2b54c7e256ee3ea03",
+    "sections/constituent_extension.tex": "7c5bab53deb8be13b40ea6fe8cfd35c7c28775e2ab412075efcb8fe2fca4c31e",
+    "sections/coupled_theory.tex": "6b459e30d0aa23b8761c6bdf97599e170c4b103664e93089385843b5397ae785",
+    "sections/crack_flow.tex": "66fdd1eee8324ab955bf3656d1a0cf7442b1712939d3ca3b11147f0f69600b6a"
+  }
+}

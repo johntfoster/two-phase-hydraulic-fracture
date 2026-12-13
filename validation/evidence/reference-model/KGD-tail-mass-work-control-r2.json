@@ -1,0 +1,66 @@
+{
+  "scope": "Compare a read-only one-interval ledger with full independent reassembly.\n\nUse an already qualified KGD history. Compare every defined tail power value and raw\nweak-work record with its full-history counterpart. Full-history cumulative\nmass-error maxima and preparation errors have different scope and are not\nclaimed identical. No new scientific run or gate relaxation is involved.\n",
+  "passed": true,
+  "source_case": "KGD-main-accepted-through2p03308-r1",
+  "target_case": "KGD-main-iteration80-accepted-step-r1",
+  "tail_power_component_differences": {
+    "source_power": 0.0,
+    "physical_heating": 0.0,
+    "numerical_pressure_work": 0.0,
+    "interior_energy": 0.0
+  },
+  "tail_raw_work_record_differences": {
+    "time": 0.0,
+    "relative_weak_work_defect": 0.0,
+    "comparison_time": 0.0,
+    "absolute_weak_work_defect": 0.0,
+    "source_power": 0.0,
+    "physical_heating": 0.0,
+    "numerical_pressure_work": 0.0,
+    "pressure_potential_direction_power": 0.0,
+    "endpoint_pressure_storage_work": 0.0,
+    "exterior_traction_power": 0.0,
+    "interior_energy_rate": 0.0,
+    "exterior_energy_rate": 0.0,
+    "signed_material_BE_remainder": 0.0,
+    "signed_exterior_BE_remainder": 0.0,
+    "total_energy_defect_after_measured_remainders": 0.0,
+    "new_upper_bound_damage_vertices": 0
+  },
+  "all_new_interval_mass_gates_passed": true,
+  "raw_work_failure_status_preserved": true,
+  "whole_target_physical_suite_verified_by_this_control": false,
+  "thresholds_changed": false,
+  "anchor_interval_rates_excluded_because_inherited": true,
+  "runs": [
+    {
+      "command": [
+        "/home/jfoster/miniconda3/envs/moose/bin/python",
+        "validation/reference_model/wilson_landis/run_kgd_tail_mass_work_r1.py",
+        "--source",
+        "KGD-main-accepted-through2p03308-r1",
+        "--cpu",
+        "10",
+        "validation/reference_model/wilson_landis/audit_direct_circular_precision_stricter_damage.py",
+        "KGD-main-iteration80-accepted-step-r1",
+        "--damage-gate",
+        "KGD-main-iteration80-accepted-step-r1-original-audits-r2-common-damage",
+        "--mode",
+        "work",
+        "--mass",
+        "KGD-tail-mass-work-control-r1-mass",
+        "--name",
+        "KGD-tail-mass-work-control-r2-raw-work"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/verify_kgd_tail_mass_work_control_r2.py": "21f87e1256211fc3ef4f5d650c2e45937fac020f52fcadf3c5909602aefbbe69",
+    "validation/evidence/reference-model/KGD-tail-mass-work-control-r1-mass.json": "e058cc92edb5ac9d11ef46256c4de100eee2f3ad1174d127107f43c2f8cde9fe",
+    "validation/evidence/reference-model/KGD-main-iteration80-accepted-step-r1-stable-enrichment-mass-r1.json": "b2dc1dd8c6f3204cb97557407483e6c8afb2c93b87020465ac68d779f0a1b094",
+    ".agent-runtime/reference-model/wilson-landis/KGD-tail-mass-work-control-r2/KGD-tail-mass-work-control-r2-raw-work.log": "3e5d0f31a4e4fed8d201a714c4ebf9ec50c24a9242cc1d49d59622db864671e3",
+    "validation/evidence/reference-model/KGD-tail-mass-work-control-r2-raw-work.json": "3cc7b536c984d3e0ac9b6d146746890b73d10a862957d7178347be166f05b2df",
+    "validation/evidence/reference-model/KGD-main-iteration80-accepted-step-r1-stable-enrichment-work-r1.json": "575cd68bcf6631b01224744645f981854f281c86fd981ee0a2a41a46ddc41ca6"
+  }
+}

@@ -1,0 +1,96 @@
+{
+  "scope": "Compare all saved physical fields in same-material checkpoint controls.\n\nSolver iteration counters are reported separately. The unchanged absolute\nfield gate is the prior native-restart gate. Equivalence of fields does not\nreplace independent mass/work ledgers or establish propagating resolution.\n",
+  "passed": true,
+  "reference": "pressure-work-capillary-gas-water-n8-superlu-dist-mpi4-r1",
+  "case": "pressure-work-capillary-gas-water-n8-linear-export-mpi4-r2",
+  "times": [
+    0.0,
+    0.05,
+    0.1,
+    0.15000000000000002,
+    0.2
+  ],
+  "maximum_absolute_field_difference": 7.548172156757182e-14,
+  "field_errors": {
+    "vals_nod_var1": 0.0,
+    "vals_nod_var2": 3.4399081254841924e-23,
+    "vals_nod_var3": 1.4399560103323106e-20,
+    "vals_nod_var4": 1.6653345369377348e-16,
+    "vals_nod_var5": 9.277657750394758e-21,
+    "vals_nod_var6": 2.2234614865425384e-21,
+    "vals_nod_var7": 1.1442940247705657e-15,
+    "vals_nod_var8": 4.562322741819003e-16,
+    "vals_nod_var9": 5.2330332425418076e-17,
+    "vals_nod_var10": 2.0220370516854658e-17,
+    "vals_elem_var1eb1": 3.5157423847187452e-15,
+    "vals_elem_var2eb1": 3.699446890319258e-15,
+    "vals_elem_var3eb1": 7.548172156757182e-14,
+    "vals_elem_var4eb1": 7.548172156757182e-14,
+    "vals_elem_var5eb1": 2.949029909160572e-17,
+    "vals_elem_var6eb1": 2.0816681711721685e-17,
+    "vals_elem_var7eb1": 4.0657581468206416e-20,
+    "vals_elem_var8eb1": 4.85722573273506e-16,
+    "vals_elem_var9eb1": 2.949029909160572e-17,
+    "vals_elem_var10eb1": 1.0515119946774088e-20,
+    "vals_elem_var11eb1": 6.040700166638768e-17,
+    "vals_elem_var12eb1": 1.942890293094024e-16,
+    "vals_elem_var13eb1": 1.214306433183765e-17,
+    "vals_elem_var14eb1": 5.551115123125783e-17,
+    "vals_elem_var15eb1": 5.551115123125783e-17,
+    "global_energy": 2.117582368135751e-22,
+    "global_entropy_spread": 0.0,
+    "global_gas_fraction": 6.938893903907228e-18,
+    "global_integral_pressure_cell": 1.1839022517165209e-23,
+    "global_integral_saturation_cell": 3.5575383784680614e-20,
+    "global_mass_g": 0.0,
+    "global_mass_w": 8.881784197001252e-16,
+    "global_opening_lip": 2.2234614865425384e-21,
+    "global_pressure": 2.514629062161204e-22,
+    "global_tip_damage": 0.0,
+    "global_pressure_gauge": 1.1951007245996001e-19,
+    "global_saturation_gauge": 1.8266128340873893e-20
+  },
+  "absolute_gate": 5e-11,
+  "solver_counters": {
+    "linear_iterations": {
+      "reference": [
+        0.0,
+        0.0,
+        3.0,
+        6.0,
+        4.0
+      ],
+      "current": [
+        0.0,
+        0.0,
+        3.0,
+        6.0,
+        4.0
+      ]
+    },
+    "nonlinear_iterations": {
+      "reference": [
+        0.0,
+        0.0,
+        3.0,
+        3.0,
+        2.0
+      ],
+      "current": [
+        0.0,
+        0.0,
+        3.0,
+        3.0,
+        2.0
+      ]
+    }
+  },
+  "full_mass_work_and_opening_gates_established": false,
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/compare_compliant_checkpoint_fields.py": "32787da5ad15fb8050f224fa3ad1dbc0d33ac828710ca7e1f07d8b1690c166c2",
+    "validation/evidence/reference-model/pressure-work-capillary-gas-water-n8-superlu-dist-mpi4-r1.json": "b08b4d2b65e4b3ef6594c153d3358ba9855f630db1c9a46f1762fa1e677355e8",
+    "validation/evidence/reference-model/pressure-work-capillary-gas-water-n8-linear-export-mpi4-r2.json": "e06d03be9565d4dba3a752c51feef38d90749696b1021745a5623ff42b6fa9c0",
+    "build/reference-model/pressure-work-capillary-gas-water-n8-superlu-dist-mpi4-r1.e": "9eef6aac057b02d7274c673283024f910004e90fa563e161a258d58ae9df0d6d",
+    "build/reference-model/pressure-work-capillary-gas-water-n8-linear-export-mpi4-r2.e": "97cdb05a1940016172b4081bf702da5daf3d43334b14409d82bf1c4f7de2652c"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "scope": "Finite-grain spatial reference, separate phase ledgers and closed-core work.\n\nUse the same mass/work thresholds as the earlier capillary matrix checks.\nCompare absolute water pressure, including its inventory-determined mean.\n",
+  "case": "finite-grain-capillary-matrix-n64-r1",
+  "passed": true,
+  "cells": 64,
+  "steps": 64,
+  "errors_at_final_time": {
+    "saturation_L1": 0.00013357435426047037,
+    "absolute_water_pressure_L2": 1.4884423912098526e-05,
+    "gas_flux_L2": 4.66543254976374e-05,
+    "water_flux_L2": 4.6654325477591104e-05,
+    "mean_water_pressure_error": 1.1577594692049409e-06
+  },
+  "phase_mass_defects": {
+    "gas": {
+      "global_mass": 1.3877787807814457e-16,
+      "elemental_rate": 1.4813454282669447e-14,
+      "constitutive_cell_to_global": 1.7763568394002505e-15,
+      "boundary_flux": 0.0
+    },
+    "water": {
+      "global_mass": 1.3877787807814457e-16,
+      "elemental_rate": 8.914310262175817e-16,
+      "constitutive_cell_to_global": 1.7763568394002505e-15,
+      "boundary_flux": 0.0
+    }
+  },
+  "raw_saturation_bounds": [
+    0.4,
+    0.6
+  ],
+  "minimum_sampled_pore_fraction": 0.25068904938070724,
+  "initial_final_mean_water_pressure": [
+    3.1679032227310833e-19,
+    0.0003952945608448496
+  ],
+  "maximum_relative_full_work_defect": 8.476871260838861e-11,
+  "maximum_relative_grain_remainder_correction": 3.1823822443601676e-07,
+  "time_mesh_convergence_verified": false,
+  "fracture_or_opening_resolution_verified": false,
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/audit_finite_grain_capillary_matrix.py": "36252766e693a10b07fd19e5bc1463d1bc77e7406a42249b5fbc53bf5603109f",
+    "validation/evidence/reference-model/finite-grain-capillary-matrix-n64-r1.json": "54c77a0b456119ef554cf2ca68b5d6fac2aacbcc7ddc62cf7f1756ed1c49c23f",
+    "validation/evidence/reference-model/finite-grain-capillary-reference-r1.json": "89b085aaf149b626744cf53ccaf674d17a627d7053f50e85cf0099909bd6388a",
+    "build/reference-model/finite-grain-capillary-reference-r1.npz": "9d3d2234ddf9c3a420498978ad96c5d7fba686470b445762af06f02102c5efa6",
+    "build/reference-model/finite-grain-capillary-matrix-n64-r1.e": "94d67caca5fcb122a58dcb8bffa2fe220cb411b9d3c59949445a230c25ab11c6",
+    "build/reference-model/finite-grain-capillary-matrix-n64-r1.csv": "b91396ee48c104dc82caa1281eebd3a611a05aab416763ea2b2f5bbf88c5e0cf",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/finite_grain_capillary_reference.py": "763c34f766eee8be94d7909e874723f6c079807a2f70ef28369a19a57251f952",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/verify_core_flood.py": "c97508a8518a7a3c6a5a0728931fb5ece70e3f0e01e297c165e714b6e79ec1ab"
+  }
+}

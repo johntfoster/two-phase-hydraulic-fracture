@@ -1,0 +1,72 @@
+{
+  "recorded_utc": "2026-12-09T19:47:03.858912+00:00",
+  "scope": "One bounded replay of the original failed target with a larger Newton iteration budget, before further fine profile continuation.",
+  "prerequisites": [
+    "Exact zero-advance replay and complete inherited-variable equality",
+    "All six source-prefix physical audits at their original tolerances",
+    "Original two-rank native checkpoint materialized by exact byte copies",
+    "Generated input changes confined to endpoint, timestep/controller settings and iteration budget; physical blocks and stopping tolerances identical"
+  ],
+  "source": "KGD-fine-controller-accepted-prefix-closure-r1",
+  "original_failed_attempt": {
+    "normalized_start": 0.0472075,
+    "normalized_target": 0.04736375,
+    "physical_dt": 156.25,
+    "maximum_iterations": 40,
+    "last_residual": 1.254977e-11
+  },
+  "candidate_maximum_iterations": 80,
+  "convergence_tolerance_unchanged": true,
+  "controller": {
+    "optimal_iterations": 80,
+    "iteration_window": 16,
+    "reason": "Do not shrink the next step solely because a successful solve uses the allowed nonlinear work. The diagnostic endpoint is one original interval."
+  },
+  "stopping_conditions": [
+    "First failed nonlinear solve",
+    "21600 application wall seconds",
+    "Existing available-memory, address-space and disk guards"
+  ],
+  "same_step_success_requires": [
+    "Exactly one new accepted state at the failed target, with no additional cutback",
+    "All inherited fields and masks unchanged",
+    "All six candidate physical audits"
+  ],
+  "if_inconclusive": "Preserve the exact failure/cap status and accepted prefix; no automatic retry or tolerance relaxation.",
+  "no_time_accuracy_or_speedup_claim": true,
+  "command": [
+    "/home/jfoster/miniconda3/envs/moose/bin/python3",
+    "validation/reference_model/wilson_landis/continue_kgd_iteration_budget_r1.py",
+    "KGD-fine-controller-accepted-prefix-closure-r1",
+    "--audit-summary",
+    "KGD-fine-controller-accepted-prefix-closure-r1-constraint-audits-r3-execution",
+    "--name",
+    "KGD-fine-iteration-budget80-r1",
+    "--comparison-end",
+    ".04736375",
+    "--comparison-step",
+    ".00015625",
+    "--comparison-step-cap",
+    ".00015625",
+    "--optimal-iterations",
+    "80",
+    "--iteration-window",
+    "16",
+    "--nonlinear-iteration-budget",
+    "80",
+    "--wall-limit-seconds",
+    "21600",
+    "--stop-on-first-solve-failure",
+    "--cpus",
+    "2",
+    "3"
+  ],
+  "application_started": false,
+  "bindings": {
+    "validation/reference_model/wilson_landis/continue_kgd_iteration_budget_r1.py": "baadb52e4ee69f1cee4925c9d884456aa337d7af0576e8014252ac8ba7663ba8",
+    "validation/reference_model/wilson_landis/continue_kgd_constraint_profile_range_r2.py": "0ff8e46f5ea56b6256186b1a35a448d46eb34592c7550932cbc354037695e802",
+    "validation/evidence/reference-model/KGD-fine-successful-step-cutback-diagnosis-r1.json": "3fa5ab8ae397cdcfc2feabe5a99a0b651388298ce90f9d996fc49a65d48c1e5e",
+    "provenance/KGD-fine-controller-recovery-stop-20261209-r1.json": "3dd9d038d160ef25f6d79ad479b167146e7198d8dc3919a6d5f7657f1e9eb82a",
+    "validation/evidence/reference-model/KGD-fine-controller-accepted-prefix-closure-r1.json": "2f46f31acf21473b4b58c2fafff3c06d9f20b548af8a32eb1867fe46f8e39541"
+  }
+}

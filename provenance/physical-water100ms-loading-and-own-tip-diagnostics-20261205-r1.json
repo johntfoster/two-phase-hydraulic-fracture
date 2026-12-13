@@ -1,0 +1,193 @@
+{
+  "scope": "Completed physical-compliance100ms water loading with zero measured seed-connected reference-tip advance and unresolved own-tip opening candidates. Full independent field/work acceptance remains pending.",
+  "observed_unix": 1796524066.4127038,
+  "case": "physical-grain-water-n24-native-t10-r1",
+  "diagnostics": {
+    "scope": "Completed100ms water loading diagnostics: compiled global mass ledger and measured seed-connected tip/opening candidates. Independent local mass, full-domain and work gates remain separate.",
+    "case": "physical-grain-water-n24-native-t10-r1",
+    "execution_exit_code": 0,
+    "all_rank_libraries_verified": true,
+    "observed_time_range_s": [
+      0.01,
+      0.1
+    ],
+    "final_mean_water_pressure_Pa": 24116101.368886694,
+    "compiled_global_water_mass_maximum_defect": 1.2934098236883074e-14,
+    "compiled_global_water_mass_gate": 2e-09,
+    "compiled_global_water_mass_gate_passed": true,
+    "compiled_added_mass_kg_per_m": 9.000000000000964e-05,
+    "reference_tips": [
+      {
+        "threshold": 0.25,
+        "reference_tip_m": 0.0041875,
+        "reference_tip_advance_over_observed_history_m": 0.0,
+        "advance_over_local_reference_cell": 0.0,
+        "component_normal_ridge_passed": true
+      },
+      {
+        "threshold": 0.5,
+        "reference_tip_m": 0.004125,
+        "reference_tip_advance_over_observed_history_m": 0.0,
+        "advance_over_local_reference_cell": 0.0,
+        "component_normal_ridge_passed": true
+      },
+      {
+        "threshold": 0.75,
+        "reference_tip_m": 0.0040625,
+        "reference_tip_advance_over_observed_history_m": 0.0,
+        "advance_over_local_reference_cell": 0.0,
+        "component_normal_ridge_passed": true
+      }
+    ],
+    "global_normal_ridge_passed": false,
+    "global_normal_ridge_excess": 0.0336478640817467,
+    "global_normal_ridge_witness_reference_x_m": 0.00425,
+    "sections": [
+      {
+        "reference_station_m": 0.004099996908986382,
+        "opening_candidate_m": 1.1604077765782676e-07,
+        "maximum_current_normal_chord_m": 0.00025007052768826724,
+        "effective_current_elements": 0.0004640322021573083,
+        "physical_wall_identification_accepted": false
+      },
+      {
+        "reference_station_m": 0.004074994440739501,
+        "opening_candidate_m": 1.45791730502552e-07,
+        "maximum_current_normal_chord_m": 0.0002500782210533966,
+        "effective_current_elements": 0.0005829845153585869,
+        "physical_wall_identification_accepted": false
+      },
+      {
+        "reference_station_m": 0.004024991372359826,
+        "opening_candidate_m": 2.1431308104333275e-07,
+        "maximum_current_normal_chord_m": 0.00025009535777401314,
+        "effective_current_elements": 0.0008569254661535406,
+        "physical_wall_identification_accepted": false
+      },
+      {
+        "reference_station_m": 0.003925038266117672,
+        "opening_candidate_m": 3.3731412732750697e-07,
+        "maximum_current_normal_chord_m": 0.000250129352689787,
+        "effective_current_elements": 0.001348558750503174,
+        "physical_wall_identification_accepted": false
+      },
+      {
+        "reference_station_m": 0.0036250727009107006,
+        "opening_candidate_m": 4.42398779623836e-07,
+        "maximum_current_normal_chord_m": 0.00025018405999441013,
+        "effective_current_elements": 0.0017682932303269862,
+        "physical_wall_identification_accepted": false
+      }
+    ],
+    "propagating_crack_verified": false,
+    "physical_viscosity_verified_opening_range": null,
+    "independent_local_mass_domain_and_work_gates_complete": false,
+    "bindings": {
+      "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/summarize-water100ms-loading-r1.py": "4e5bb5df76db42258181daf44086a2d0c697536f1b4cffee7bbacb07496d6733",
+      "validation/evidence/reference-model/physical-grain-water-n24-native-t10-r1.json": "2a1b03d98dd23755cbd2bbe92319971f78b3b780c3b2b0b4347eafd08a4e0ea6",
+      "build/reference-model/physical-grain-water-n24-native-t10-r1.e": "51383920f4bf1fec87d98887a852c4fedbc10226eb49818728f99b03e9070b0f",
+      "validation/evidence/reference-model/physical-grain-water-n24-t10-centerline-r1.json": "b4e572398d6a7703b57232d9fd5588980b69e1de348a65486f068693fbc6c9ea",
+      "validation/evidence/reference-model/physical-grain-water-n24-t10-own-tip-r1-opening.json": "00174a454b542b721f19541e5696633524577e1c93d1f635a573dd37aed5b490",
+      "validation/evidence/reference-model/physical-grain-water-n24-t10-own-tip-r1-flow-profiles.json": "661b8c045bbcbee43f44c3fda5244fd2b91191799650df43f2c2ad8e4c48d76c"
+    }
+  },
+  "independent_audit_stage": "mass",
+  "independent_audit_controller_live": true,
+  "independent_audit_active_child": {
+    "pid": 3895190,
+    "birth_ticks": 57945775,
+    "command": [
+      "/home/jfoster/miniconda3/envs/moose/bin/python",
+      "validation/reference_model/audit_compliant_fracture.py",
+      "physical-grain-water-n24-native-t10-r1",
+      "--mode",
+      "transport",
+      "--name",
+      "physical-grain-water-n24-t10-mass-r1"
+    ]
+  },
+  "profile_pdf_pages": 5,
+  "rendered_pages_inspected": [
+    1,
+    5
+  ],
+  "files": {
+    "validation/evidence/reference-model/physical-grain-water-n24-t10-loading-diagnostics-r1.json": {
+      "sha256": "4e91ca3a85207fbf222f00424639de51c9fb6a253ef92ce65d70c54d4a456b7a",
+      "archived": ".archive/physical-water100ms-loading-and-own-tip-diagnostics-20261205-r1/4e91ca3a85207fbf222f00424639de51c9fb6a253ef92ce65d70c54d4a456b7a",
+      "bytes": 4154
+    },
+    "validation/evidence/reference-model/physical-grain-water-n24-native-t10-r1.json": {
+      "sha256": "2a1b03d98dd23755cbd2bbe92319971f78b3b780c3b2b0b4347eafd08a4e0ea6",
+      "archived": ".archive/physical-water100ms-loading-and-own-tip-diagnostics-20261205-r1/2a1b03d98dd23755cbd2bbe92319971f78b3b780c3b2b0b4347eafd08a4e0ea6",
+      "bytes": 90279
+    },
+    "validation/evidence/reference-model/physical-grain-water-n24-t10-centerline-r1.json": {
+      "sha256": "b4e572398d6a7703b57232d9fd5588980b69e1de348a65486f068693fbc6c9ea",
+      "archived": ".archive/physical-water100ms-loading-and-own-tip-diagnostics-20261205-r1/b4e572398d6a7703b57232d9fd5588980b69e1de348a65486f068693fbc6c9ea",
+      "bytes": 2005730
+    },
+    "validation/evidence/reference-model/physical-grain-water-n24-t10-own-tip-r1-opening.json": {
+      "sha256": "00174a454b542b721f19541e5696633524577e1c93d1f635a573dd37aed5b490",
+      "archived": ".archive/physical-water100ms-loading-and-own-tip-diagnostics-20261205-r1/00174a454b542b721f19541e5696633524577e1c93d1f635a573dd37aed5b490",
+      "bytes": 272484
+    },
+    "validation/evidence/reference-model/physical-grain-water-n24-t10-own-tip-r1-flow-profiles.json": {
+      "sha256": "661b8c045bbcbee43f44c3fda5244fd2b91191799650df43f2c2ad8e4c48d76c",
+      "archived": ".archive/physical-water100ms-loading-and-own-tip-diagnostics-20261205-r1/661b8c045bbcbee43f44c3fda5244fd2b91191799650df43f2c2ad8e4c48d76c",
+      "bytes": 936215
+    },
+    "validation/evidence/reference-model/physical-grain-water-n24-t10-own-tip-r1-analysis-execution.json": {
+      "sha256": "6b5daa9ba341c655820d21cf97bf13db230650001f4719bc1a31d19000470653",
+      "archived": ".archive/physical-water100ms-loading-and-own-tip-diagnostics-20261205-r1/6b5daa9ba341c655820d21cf97bf13db230650001f4719bc1a31d19000470653",
+      "bytes": 2216
+    },
+    "validation/evidence/reference-model/physical-grain-water-n24-t10-own-tip-profile-figure-r1.json": {
+      "sha256": "8039baf4a2c5a2afecd0122acd3df9253fba2f73e09577a407c98530de5b1b39",
+      "archived": ".archive/physical-water100ms-loading-and-own-tip-diagnostics-20261205-r1/8039baf4a2c5a2afecd0122acd3df9253fba2f73e09577a407c98530de5b1b39",
+      "bytes": 5885
+    },
+    "validation/verification-matrix.md": {
+      "sha256": "fcd07615e135c060c9d01263d812619f4e0bbb2ef03eb12390fc5e78021ab608",
+      "archived": ".archive/physical-water100ms-loading-and-own-tip-diagnostics-20261205-r1/fcd07615e135c060c9d01263d812619f4e0bbb2ef03eb12390fc5e78021ab608",
+      "bytes": 166650
+    },
+    ".agent-runtime/summarize-water100ms-loading-r1.py": {
+      "sha256": "4e5bb5df76db42258181daf44086a2d0c697536f1b4cffee7bbacb07496d6733",
+      "archived": ".archive/physical-water100ms-loading-and-own-tip-diagnostics-20261205-r1/4e5bb5df76db42258181daf44086a2d0c697536f1b4cffee7bbacb07496d6733",
+      "bytes": 3498
+    },
+    ".agent-runtime/run-water100ms-own-tip-profiles-r1.py": {
+      "sha256": "265fce966d7a362efe54afbda0f8a7316919cd306dcc94649c44d74df5004078",
+      "archived": ".archive/physical-water100ms-loading-and-own-tip-diagnostics-20261205-r1/265fce966d7a362efe54afbda0f8a7316919cd306dcc94649c44d74df5004078",
+      "bytes": 1987
+    },
+    "build/reference-model/physical-grain-water-n24-t10-own-tip-profile-figure-r1.pdf": {
+      "sha256": "30555ae24b06903f24df2c1fa567d7b124b13bdc306ed4aa7a29b81aac5748ac",
+      "archived": ".archive/physical-water100ms-loading-and-own-tip-diagnostics-20261205-r1/30555ae24b06903f24df2c1fa567d7b124b13bdc306ed4aa7a29b81aac5748ac",
+      "bytes": 55660
+    },
+    "build/reference-model/physical-grain-water-n24-t10-own-tip-profile-figure-r1.csv": {
+      "sha256": "fb9459f11e70287060a9be76e61fc56d5ae87187a3698980c8d2d63dbc9be760",
+      "archived": ".archive/physical-water100ms-loading-and-own-tip-diagnostics-20261205-r1/fb9459f11e70287060a9be76e61fc56d5ae87187a3698980c8d2d63dbc9be760",
+      "bytes": 218586
+    },
+    "build/reference-model/water100ms-own-tip-first.png": {
+      "sha256": "b3258d5bd89e6a8885ddece1e5a3bfcb15b9c2a9774494b1d11069562bb83a98",
+      "archived": ".archive/physical-water100ms-loading-and-own-tip-diagnostics-20261205-r1/b3258d5bd89e6a8885ddece1e5a3bfcb15b9c2a9774494b1d11069562bb83a98",
+      "bytes": 118012
+    },
+    "build/reference-model/water100ms-own-tip-last.png": {
+      "sha256": "4a996185e73978bc57b95d7c93952150d4bfbe707a1b06f4e950ba36d67f7366",
+      "archived": ".archive/physical-water100ms-loading-and-own-tip-diagnostics-20261205-r1/4a996185e73978bc57b95d7c93952150d4bfbe707a1b06f4e950ba36d67f7366",
+      "bytes": 115756
+    },
+    "build/reference-model/physical-grain-water-n24-native-t10-r1.e": {
+      "sha256": "51383920f4bf1fec87d98887a852c4fedbc10226eb49818728f99b03e9070b0f",
+      "archived": ".archive/physical-water100ms-loading-and-own-tip-diagnostics-20261205-r1/51383920f4bf1fec87d98887a852c4fedbc10226eb49818728f99b03e9070b0f",
+      "bytes": 30570520
+    }
+  },
+  "item9_complete": false,
+  "item10_complete": false
+}

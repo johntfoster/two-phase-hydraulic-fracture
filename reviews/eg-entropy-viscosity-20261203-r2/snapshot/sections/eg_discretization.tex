@@ -1,0 +1,221 @@
+\subsection{Conservative enriched Galerkin transport and entropy viscosity}
+\label{sec:active-eg-entropy}
+
+Pressure and gas saturation use continuous linear fields with an elementwise
+constant enrichment. The numerical construction follows the centered shared
+mass flux and accepted-state entropy viscosity of the four-phase formulation
+of \cite{tirmiziFourPhaseEG2026}. Both fluids remain mobile here. We apply the
+stabilization to the gas-saturation transport, retaining a separate numerical
+mass flux for each fluid. Write $[a]=a^+-a^-$ on a reference interior face,
+$\{a\}=(a^-+a^+)/2$, and take $\mathbf N^-$ toward the plus element.
+The shared physical phase-mass flux is
+\begin{equation}
+ \widehat{J\mathbf F^{-1}\mathbf w_f}\cdot\mathbf N^-
+ =\{J\mathbf F^{-1}\mathbf w_f\}\cdot\mathbf N^-
+   -\frac{\gamma_p}{h_e}\{\mathbf N^-\cdot\mathbf M_f^h\mathbf N^-\}[\bar p_f].
+ \label{eq:active-eg-phase-flux}
+\end{equation}
+Here $h_e$ is the smaller adjoining reference edge length, $\gamma_p>0$ is
+the pressure penalty, and $\mathbf M_f^h$ is its reference mass-mobility
+weight. In the Darcy reduction this weight is
+$J\bar\rho_f\kappa k_{{\rm rel},f}\mathbf F^{-1}\mathbf F^{-T}/(\mu_f^{\rm visc} g_D)$.
+For these numerical examples we specialize the physical phase permeability to
+$\boldsymbol\kappa_f=\kappa k_{{\rm rel},f}\mathbf I$, with positive scalar
+absolute permeability $\kappa$ and positive relative permeability
+$k_{{\rm rel},f}$. The physical flux uses the same reconstructed states as the volume balance.
+Equal and opposite numerical face contributions give elemental conservation.
+
+Let $R_f(v)$ denote the physical backward-Euler mass residual of fluid $f$,
+including Eq.~\eqref{eq:active-eg-phase-flux}, sources and boundary fluxes.
+For the total-fluid pressure row and gas-saturation row we assemble
+\begin{equation}
+ R_p(v)=R_g(v)+R_w(v)+\mathcal D_g(S_g,v),\qquad
+ R_{S_g}(v)=R_g(v)+\mathcal D_g(S_g,v).
+ \label{eq:active-eg-paired-rows}
+\end{equation}
+The same gas artificial mass flux therefore occurs in both rows. Their
+difference is exactly $R_w(v)$; stabilization supplies no numerical water
+source. The scalar mean constraints contribute their measured multipliers
+to the element-indicator balances.
+
+The gas artificial reference mass flux is
+$-\bar\rho_g\nu_h\nabla_{\mathbf X}S_g$. Its symmetric interior-penalty
+form includes volume diffusion, the common face flux, and the continuous-row
+adjoint term:
+\begin{equation}
+ \widehat{\mathbf W_g^{\rm ent}}\cdot\mathbf N^-
+ =-\{\bar\rho_g\nu_h\nabla_{\mathbf X}S_g\}\cdot\mathbf N^-
+   -\frac{\gamma_\nu}{h_e}\{\bar\rho_g\nu_h\}[S_g].
+ \label{eq:active-eg-entropy-flux}
+\end{equation}
+\begin{equation}
+ \begin{aligned}
+ \mathcal D_g(S_g,v)
+ &=\sum_E\int_E\bar\rho_g\nu_h\nabla S_g\cdot\nabla v\,dV
+  +\sum_e\int_e\widehat{\mathbf W_g^{\rm ent}}\cdot\mathbf N^-(v^--v^+)\,dA
+  \\
+ &\quad+\sum_e\int_e\{\bar\rho_g\nu_h\nabla v\}\cdot\mathbf N^-[S_g]\,dA.
+ \end{aligned}
+ \label{eq:active-eg-entropy-form}
+\end{equation}
+All gradients in this subsection are reference gradients. The adjoint term
+acts on the continuous tests; a constant enrichment test has zero gradient.
+It is retained in both mass rows of Eq.~\eqref{eq:active-eg-paired-rows}.
+
+The sensor uses the complete accepted-state gas inventory and physical
+reference mass flux. An affine, quadrature-weighted fit of that flux gives
+its element divergence. Subtracting the actual reference sources gives
+\begin{equation}
+ r_{g,E}^n=\delta_t(J\rho_g)^n
+       +\nabla_{\mathbf X}\cdot\mathcal P_E(J\mathbf F^{-1}\mathbf w_g)^n
+       -J^n\dot c_g^n-f_g^n.
+ \label{eq:active-eg-volume-detector}
+\end{equation}
+Here $f_g$ is a prescribed reference mass source and $\mathcal P_E$ is the
+affine flux fit. At initialization the inventory rate is zero. For a supplied
+reference transport scale $\mathbf a_g$ and total porosity
+$\phi=\phi_g+\phi_w$, the facet detector is
+\begin{equation}
+ j_E=\max_{e,\mathbf X\in\mathcal Q_e}
+ \left(\frac{|[J\mathbf F^{-1}\mathbf w_g]\cdot\mathbf N^-|}
+ {h_e\min_\pm(J\phi\bar\rho_g)^\pm}
+ +\frac{\max_\pm|\mathbf a_g^\pm\cdot\mathbf N^-|}{h_e}|[S_g]|\right).
+ \label{eq:active-eg-facet-detector}
+\end{equation}
+The maximum runs over interior faces adjoining $E$ and their quadrature
+points. Thus the detector sees a stationary discontinuity of the physical
+flux even when its fitted volume divergence vanishes.
+
+We use $E(S)=-\ln(S(1-S)+\varepsilon_E)$ on $[0,1]$ and evaluate this
+sensor with the raw total enriched field, clamped only within the entropy
+function. With $N$ equal to the range of element-mean entropies, bounded
+below by $N_{\min}>0$, the coefficients are
+\begin{equation}
+ R_E=|E'(S_g)|\max\left(\frac{|r_{g,E}|}{J\bar\rho_g\max(\phi,\phi_{\min})},j_E\right).
+ \label{eq:active-eg-entropy-residual}
+\end{equation}
+\begin{equation}
+ \nu_h\big|_E=\Pi_0^E\min\left(\lambda_{\rm Lin}h_E|\mathbf a_g|,
+                  \lambda_{\rm Ent}h_E^2R_E/N\right).
+ \label{eq:active-eg-viscosity}
+\end{equation}
+Here $\Pi_0^E$ is the quadrature-weighted element mean.
+The detector uses the parent porosity floor $\phi_{\min}=10^{-3}$ in its
+volume normalization. The element length $h_E$ is its extent along $\mathbf a_g$, with the minimum
+edge length as fallback at zero speed. All ingredients and $N$ use the same
+accepted state. The element mean is prepared for the next step and frozen
+through its Newton solve. We retain the parent values
+$\lambda_{\rm Ent}=1$, $\lambda_{\rm Lin}=2$ and $\varepsilon_E=10^{-4}$,
+without a viscosity floor. Artificial diffusion is distinct from physical
+Brinkman heating. Neither this detector nor the viscosity cap proves a maximum
+principle; raw traces, phase inventories and refinement require separate checks.
+
+For the nonreacting Darcy core flood with fixed pressure gradient, the
+transport scale follows the saturation sensitivity of the same relative
+permeability used in the physical flux. With
+$\mathbf q_f=\phi_f(\mathbf v_f-\mathbf v_{\mathcal S})$, this scale is
+\begin{equation}
+ \mathbf a_g=\frac{J\mathbf F^{-1}\mathbf q_g}{J\phi}
+       \frac{\partial k_{{\rm rel},g}/\partial S_g}{k_{{\rm rel},g}}.
+ \label{eq:active-eg-darcy-speed}
+\end{equation}
+This is a frozen-pressure-gradient scalar transport scale, rather than a
+characteristic velocity of the complete coupled system. A mixed Brinkman
+calculation requires its transport sensitivity to be specified consistently
+with its independent velocity variables; holding an independent relative
+flux fixed and differentiating it as though it were a Darcy constitutive
+function would give a spurious zero scale.
+
+At a pressure reservoir with prescribed intrinsic pressure $p_{f,\partial}$,
+we use the same phase numerical mass flux in each row containing that phase:
+\begin{equation}
+ \widehat{J\mathbf F^{-1}\mathbf w_f}\cdot\mathbf N
+ =J\mathbf F^{-1}\mathbf w_f\cdot\mathbf N
+  +\frac{\gamma_p}{h_E}(\mathbf N\cdot\mathbf M_f^h\mathbf N)
+                          (\bar p_f-p_{f,\partial}).
+ \label{eq:active-eg-reservoir-flux}
+\end{equation}
+The phase inventory ledger includes this boundary penalty. Prescribed
+injection instead uses its given phase mass flux directly. The artificial
+entropy flux has homogeneous natural boundary data in the core-flood check.
+
+\subsubsection{Pressure weight and transport scale in the Brinkman region}
+
+The phase pressure penalty must remain finite as the Darcy drag vanishes.
+We determine its scale from the frozen-coefficient principal part of
+Eq.~\eqref{eq:ct-flow-brinkman}. Hold the skeleton motion, deformation,
+porosity and damage fixed, and write
+$\mathbf q_f=\phi_f(\mathbf v_f-\mathbf v_{\mathcal S})$.
+For a local spatial Fourier mode with wave vector $\mathbf k$, the intrinsic
+viscous operator divided by $\phi_f$ has symbol
+$\mu_f^{\rm visc}g_S(|\mathbf k|^2\mathbf I+
+\mathbf k\otimes\mathbf k/3)$. The factor $1/3$ follows from the
+three-dimensional deviatoric stress, including plane strain. Dividing the
+velocity response once more by $\phi_f$ gives the corresponding relative-flux
+resistance. To sample the unresolved reference-element scale, set
+$\mathbf k_i=\mathbf F^{-T}\mathbf e_i/h_E$, where $\mathbf e_i$ runs over
+the reference mesh dimensions, and define the numerical matrices
+\begin{equation}
+ \mathbf H_E=\sum_i\left(|\mathbf k_i|^2\mathbf I+
+                         \mathbf k_i\otimes\mathbf k_i/3\right),\qquad
+ \mathbf D_f^h=\frac{\mu_f^{\rm visc}g_D}{\kappa k_{{\rm rel},f}}\mathbf I
+                 +\frac{\mu_f^{\rm visc}g_S}{\phi_f}\mathbf H_E.
+ \label{eq:active-eg-brinkman-resistance}
+\end{equation}
+Here $h_E$ is the minimum reference edge length. These matrices specify a
+numerical pressure scale; the physical momentum equation and its full
+coefficient gradients are unchanged. The reference penalty mobility is
+\begin{equation}
+ \mathbf M_f^h=J\bar\rho_f\mathbf F^{-1}(\mathbf D_f^h)^{-1}\mathbf F^{-T}.
+ \label{eq:active-eg-brinkman-mobility}
+\end{equation}
+For positive phase fraction, viscosity, and at least one positive flow weight,
+$\mathbf D_f^h$ is positive definite. At $g_S=0$, this expression recovers
+the isotropic parent Darcy mobility exactly. At $g_D=0$, it scales as
+$\bar\rho_f\phi_f h_E^2/\mu_f^{\rm visc}$ in an undeformed element.
+Consequently the pressure-jump coefficient scales as
+$\bar\rho_f\phi_f h_E/\mu_f^{\rm visc}$ and remains finite.
+The penalty vanishes on continuous phase pressure. Its contribution to
+phase-pressure work is the nonnegative face integral of
+$\gamma_p\{\mathbf N\cdot\mathbf M_f^h\mathbf N\}[\bar p_f]^2/h_e$.
+This is numerical work, distinct from the physical viscous heating.
+
+For the gas detector, differentiate the same frozen-coefficient response
+$\mathbf q_g=-(\mathbf D_g^h)^{-1}\nabla_{\mathbf x}\bar p_g$ at fixed
+pressure gradient and total porosity $\phi=\phi_g+\phi_w$.
+Using $\phi_g=\phi S_g$ gives the supplied reference transport scale
+\begin{equation}
+ \mathbf a_g=\mathbf F^{-1}
+ \left(\mathbf I+\frac{\mu_g^{\rm visc}g_D}{\kappa k_{{\rm rel},g}}
+ (\mathbf D_g^h)^{-1}
+ \left(S_g\frac{\partial\log k_{{\rm rel},g}}{\partial S_g}-1\right)\right)
+ \frac{\mathbf q_g}{\phi_g}.
+ \label{eq:active-eg-brinkman-speed}
+\end{equation}
+This reduces to Eq.~\eqref{eq:active-eg-darcy-speed} when $g_S=0$.
+For $g_D=0$ it is the reference relative intrinsic velocity,
+consistent with the fraction-linear slit flux in
+Eq.~\eqref{eq:ct-flow-plate-limit}. Reconstructing $\mathbf q_g$ from either
+intrinsic velocity or relative flux gives the same scale. It is a local
+principal-part response scale, rather than a characteristic of the complete
+coupled system. It supplies the cap and facet detector without altering the
+physical flux. Verification must check its two limits, finite-deformation
+pullback, fraction dependence, pressure-jump work and transport refinement;
+these scaling arguments alone do not establish a uniform stability theorem.
+
+A prescribed point injection must also enter the entropy detector. For a
+reference point $\mathbf X_*$ with phase mass rate $Q_f(t)$, select one
+containing active element $E_*$ and use the same selection in every mass row
+containing phase $f$. At a shared face or vertex we select the smallest global
+element identifier. The physical residual and its cell-mean detector source are
+\begin{equation}
+ R_f^{\rm point}(v)=-Q_f(t)v|_{E_*}(\mathbf X_*),\qquad
+ f_{f,E}^{\rm point}=\frac{Q_f(t)}{|E|}\mathbf1_{E=E_*}.
+ \label{eq:active-eg-point-source}
+\end{equation}
+The detector subtracts this element-mean source in
+Eq.~\eqref{eq:active-eg-volume-detector}. The physical residual retains its
+point evaluation; the projection is used only in the detector. This assignment
+preserves the prescribed total rate exactly and removes ambiguity for a
+constant enrichment test at an element interface. A mesh change requires a
+new common element selection.

@@ -1,0 +1,71 @@
+{
+  "scope": "Distinguish coupled KGD retries from a displacement/damage-only preparation.",
+  "assessment_completed": true,
+  "original_observation": "validation/evidence/reference-model/KGD-and-physical-static-solver-observation-20261211-r1.json",
+  "KGD_fine": {
+    "new_accepted_steps": 6,
+    "latest_saved_normalized_volume": 0.4866932788085901,
+    "most_recent_physically_qualified_normalized_volume": 0.47143448974609375,
+    "accepted_new_steps_Newton_updates": [
+      13,
+      12,
+      11,
+      13,
+      11,
+      17
+    ],
+    "failed_time_step_counter": 17,
+    "actual_factorization_failure_preserved": true,
+    "subsequent_function_domain_failure_iterations": 24,
+    "timestep_cutback_observed": true,
+    "retry_is_not_an_accepted_state": true,
+    "requested_window_completed": false
+  },
+  "KGD_coarse": {
+    "new_accepted_steps": 2,
+    "latest_saved_normalized_volume": 0.31274308349609004,
+    "accepted_Newton_updates": [
+      23,
+      18
+    ],
+    "full_physical_native_audits_still_required": true
+  },
+  "physical_static": {
+    "solved_variables": [
+      "ux",
+      "uy",
+      "d"
+    ],
+    "pressure_and_saturation_prescribed": true,
+    "mobile_phase_mass_and_momentum_not_solved": true,
+    "flow_splitting_cannot_change_this_solved_problem": true,
+    "accepted_numerical_time_steps": 0,
+    "accepted_energy_search_updates": 36,
+    "observed_negative_pore_trial_messages": 196,
+    "observed_domain_rejection_messages": 215,
+    "summed_search_cuts": 174,
+    "relative_merit_decrease": 0.004252911824605188,
+    "original_equilibrium_qualified": false,
+    "negative_trial_states_not_accepted_physical_states": true
+  },
+  "interpretation": {
+    "linear_preonly_one_update_does_not_measure_factorization_cost_or_conditioning": true,
+    "labeled_completed_timers_are_not_total_or_exclusive_wall_time": true,
+    "rejected_domain_trials_are_a_measured_static_search_cost": true,
+    "actual_KGD_factorization_failure_must_not_be_dismissed_as_a_linear_iteration_issue": true,
+    "Newton_projection_and_Hessian_indefiniteness_not_distinguished": true,
+    "operator_splitting_speedup_not_established": true,
+    "current_bounded_solve_must_reach_its_actual_terminal_or_acceptance_state": true
+  },
+  "next_discriminating_check_if_static_attempt_fails": "At a frozen existing static state, compare the unprojected Newton energy work, the bound-projected work and a verified positive-curvature direction. This distinguishes a Hessian direction problem from loss of descent on projection before choosing another numerical globalization. Preserve the original energy, pore domain, displacement and damage gates. Fluid splitting has no rows to act on in this static problem.",
+  "full_goal_complete": false,
+  "physical_opening_gate9_verified": false,
+  "physical_or_nonlinear_acceptance_changed": false,
+  "new_solver_or_solve_started": false,
+  "bindings": {
+    "validation/evidence/reference-model/KGD-and-physical-static-solver-observation-20261211-r1.json": "92a06340b595eea6a00c6062340839ccf9d78b98457906c5d074b0b6c9604aae",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/assess_solver_split_scope_r2.py": "4d5f2dbd241f65b9876c197363799ec29ec2a400513bc45776c61f6cf0ff0af3",
+    "validation/evidence/reference-model/KGD-fine-second-recovery-to0p51002-r1-input.json": "cb193ecf6e708d4d18ba505eeaa4f6374bb277a233225b25ce2b91fd8c7cb4c3",
+    "validation/evidence/reference-model/KGD-coarse-fine-history-through0p272743-r1.json": "65064eb68c6a076e93913cd8a07c0709f2bc724de29efc397930ccbe38bb0d0a"
+  }
+}

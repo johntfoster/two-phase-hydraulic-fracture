@@ -1,0 +1,58 @@
+{
+  "scope": "Source and input-convention check; no new physical solve or convergence qualification.",
+  "passed": true,
+  "published_point_injection_locator": "Wilson and Landis2016 journal p277, opening of Section4; p284, Section4.4",
+  "published_mesh_locator": "Figure6 caption, journal p283: h_e=ell_0/5 near crack",
+  "source_point_injection_matches_stated_load_geometry": true,
+  "paper_material_length_mapping": "ell_s=2ell_0; benchmark ell_0=1, material ell_s=2",
+  "typo_location": "sections/kgd_onset_window_checks.tex first paragraph previously labeled ell_0=2",
+  "input_length_values_correct": true,
+  "published_fine_mesh_ratio": 0.2,
+  "records": [
+    {
+      "case": "KGD-h0p5-monitored-large-start-r1",
+      "ell0": 1.0,
+      "ell_s": 2.0,
+      "spacing": 0.5,
+      "initial_half_length": 5.0,
+      "point_source": [
+        0,
+        0,
+        0
+      ],
+      "actual_source_quarter_rate": 2.5e-09,
+      "full_rate": 1e-08,
+      "inherited_source_quarter_rate_metadata": 2.5e-09
+    },
+    {
+      "case": "KGD-h0p2-prescribed-seed-start-r1",
+      "ell0": 1.0,
+      "ell_s": 2.0,
+      "spacing": 0.2,
+      "initial_half_length": 5.0,
+      "point_source": [
+        0,
+        0,
+        0
+      ],
+      "actual_source_quarter_rate": 2.5e-09,
+      "full_rate": 1e-08,
+      "inherited_source_quarter_rate_metadata": 2.5e-09
+    }
+  ],
+  "inlet_regularization_equivalence_beyond_point_load_not_established": true,
+  "whole_domain_flux_L2_limit_qualified": false,
+  "pressure_discrepancy_cause_established": false,
+  "physics_inputs_or_acceptance_gates_changed": false,
+  "bindings": {
+    "references/pdfs/wilson-landis-2016-phase-field-modeling-hydraulic-fracture-journal.pdf": "c09f70bfe707a969e22cabc0fbe376154824f3523e86d92400dc50d152580d6a",
+    ".agent-runtime/research/WL-point-injection-page277-r1.txt": "e214b19e36986207816d5f5f39d8f78a9f22c9f4c8a0a3da6f6f0cbdfd1784a7",
+    ".agent-runtime/research/WL-KGD-length-and-inlet-pages283-284-r1.txt": "aeed45816572a4bda7f235125ea5062676738b78be1007f91834230e61682b4c",
+    "sections/coupled_theory.tex": "6b459e30d0aa23b8761c6bdf97599e170c4b103664e93089385843b5397ae785",
+    "provenance/reference-intake-2026-11-24-wilson-landis.json": "04608cbe180322845d8126657ae3f145d198b9e81d60a41faa76a9bf8ba2eddb",
+    "validation/evidence/reference-model/KGD-h0p5-monitored-large-start-r1.json": "01f485009f7ad7c362b8fa0602a4b14d11c121b13c6e4998491b1f8a2c206b3c",
+    ".agent-runtime/reference-model/wilson-landis/KGD-h0p5-monitored-large-start-r1/flow.i": "8a8c4b17d9f96a295370e0b783468e1557b1a68f1571784d6cd19b2dfe0475b0",
+    "validation/evidence/reference-model/KGD-h0p2-prescribed-seed-start-r1.json": "f148e8cc0e8a189342aed66ebb171181ef04b65fd4e4e3fc33c85cbee54baff4",
+    ".agent-runtime/reference-model/wilson-landis/KGD-h0p2-prescribed-seed-start-r1/flow.i": "531fa0fa4760f1bbfeb9297354948e00ec6e849e7b3a7a97a94eb94543660bdd"
+  }
+}

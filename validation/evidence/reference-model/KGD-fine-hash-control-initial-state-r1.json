@@ -1,0 +1,93 @@
+{
+  "scope": "Exact input comparison and initial residual for the fine matrix-assembly control",
+  "observed_unix": 1796919434.2680128,
+  "input_text_identical_after_removing_only_hash_assembly_flag": true,
+  "records": [
+    {
+      "case": "KGD-fine-predictor-one-step-r2",
+      "initial_printed_residual": 0.003521911,
+      "owner_handle": {
+        "pid": 980557,
+        "birth_ticks": 37089321,
+        "owner": ".agent-runtime/queue-KGD-fine-predictor-one-step-r2.py",
+        "owner_sha256": "a5dd0265e0e603c91767fba33e3bfdd555df90d76515834edce42086479c5893",
+        "launched_unix": 1796918608.5219007
+      },
+      "owner_verified_live": true,
+      "actual_workers": [
+        {
+          "pid": 980886,
+          "birth_ticks": 37090656,
+          "affinity": [
+            2
+          ],
+          "libraries": {
+            "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "cb6505b0ff7d14ca2996518c4870e46be9d4275824941f7e224341fa62e19844"
+          }
+        },
+        {
+          "pid": 980887,
+          "birth_ticks": 37090656,
+          "affinity": [
+            3
+          ],
+          "libraries": {
+            "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "cb6505b0ff7d14ca2996518c4870e46be9d4275824941f7e224341fa62e19844"
+          }
+        }
+      ]
+    },
+    {
+      "case": "KGD-fine-predictor-hash-one-step-r1",
+      "initial_printed_residual": 0.003521911,
+      "owner_handle": {
+        "pid": 993263,
+        "birth_ticks": 37158048,
+        "owner": ".agent-runtime/queue-KGD-fine-predictor-hash-one-step-r1.py",
+        "owner_sha256": "185c59e3bdb873f04320e96eb520828706174d1a22cccf99c26c6459798de0b0",
+        "launched_unix": 1796919295.787521
+      },
+      "owner_verified_live": true,
+      "actual_workers": [
+        {
+          "pid": 993593,
+          "birth_ticks": 37160155,
+          "affinity": [
+            10
+          ],
+          "libraries": {
+            "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "cb6505b0ff7d14ca2996518c4870e46be9d4275824941f7e224341fa62e19844"
+          }
+        },
+        {
+          "pid": 993594,
+          "birth_ticks": 37160155,
+          "affinity": [
+            11
+          ],
+          "libraries": {
+            "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "cb6505b0ff7d14ca2996518c4870e46be9d4275824941f7e224341fa62e19844"
+          }
+        }
+      ]
+    }
+  ],
+  "initial_printed_residual_identical": true,
+  "thread_siblings": {
+    "2": "2,10",
+    "3": "3,11",
+    "10": "2,10",
+    "11": "3,11"
+  },
+  "controls_share_two_physical_cores": true,
+  "isolated_performance_comparison": false,
+  "completed_solution_or_physical_audits_established": false,
+  "bindings": {
+    ".agent-runtime/reference-model/wilson-landis/KGD-fine-predictor-one-step-r2/flow.i": "0f88e67507849a406cd9939009a6727e123834723465ab874303153d66bbe2bf",
+    ".agent-runtime/reference-model/wilson-landis/KGD-fine-predictor-hash-one-step-r1/flow.i": "18bb2a70538a8475f0064b3b0c33cc141a3b4204534b6f80ddd1cbaca2f793e8",
+    ".agent-runtime/detached-launches/KGD-fine-predictor-one-step-r2-initial-assembly-frozen-r1.log": "2f101f450abb2fce6acd8c132982467a32a8d520d6653c72a3998d069c2cc7d6",
+    ".agent-runtime/detached-launches/KGD-fine-predictor-hash-one-step-r1-initial-assembly-frozen-r1.log": "196f91a2f1f9a18679194eadd22ed62dbfa23693818497da495c084b8e999159",
+    "validation/evidence/reference-model/KGD-fine-predictor-live-stack-r1.json": "5c2018e66a89b3c679cf5f61fbf0c2321a7d95d3a9f25fa824e1a0a77c17a40a",
+    "validation/evidence/reference-model/KGD-fine-predictor-hash-one-step-r1-plan.json": "b8d273a79af371636ca2017fbba3594e12db5c3e95d45af71d7507539f933703"
+  }
+}

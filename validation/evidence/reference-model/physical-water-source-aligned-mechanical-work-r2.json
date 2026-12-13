@@ -1,0 +1,63 @@
+{
+  "scope": "Independent aggregate mechanical weak work in completed one-solid fractures.\n\nTest mixture momentum with solid velocity, phase momentum with velocity relative\nto the solid, and damage with its BE rate. Pressure work uses the volume quadrature and centered fraction-face lift.\nA cellwise integration-by-parts calculation is retained as an aliasing diagnostic. This is not\na compressible-fluid free-energy/chemical-source-work audit or stability theorem.\n",
+  "quadrature_order": "FIFTH",
+  "passed": false,
+  "case": "physical-water-source-aligned-graded32-nx96-two-step-mpi4-r2",
+  "relative_work_gate": 2e-06,
+  "maximum_essential_displacement_increment": 5.708229015755729e-26,
+  "maximum_fixed_seed_damage_increment": 0.0,
+  "homogeneous_essential_test_passed": false,
+  "maximum_fraction_root_consistency_defect": 1.3322676295501878e-15,
+  "fraction_root_consistency_gate": 1e-12,
+  "fraction_gradient_evaluation": "analytic implicit scalar-root derivative",
+  "maximum_face_normal_cofactor_jump": 8.881784197001252e-16,
+  "maximum_relative_velocity_trace_jump": 0.0,
+  "records": [
+    {
+      "time": 0.05,
+      "material_pressure_potential_direction_power": 0.0,
+      "damage_dissipation": 0.0,
+      "darcy_heating": 0.0,
+      "intrinsic_shear_heating": 0.0,
+      "pressure_volume_work": 0.0,
+      "centered_pressure_fraction_face_work": 0.0,
+      "integrated_by_parts_pressure_work": 0.0,
+      "pressure_integration_by_parts_quadrature_difference": 0.0,
+      "absolute_weak_work_defect": 0.0,
+      "relative_weak_work_defect": 0.0,
+      "new_upper_damage_vertices": 0,
+      "passed": true
+    },
+    {
+      "time": 0.1,
+      "material_pressure_potential_direction_power": 1.5707013772609328e-14,
+      "damage_dissipation": 3.149903992394303e-16,
+      "darcy_heating": 1.1538181171691911e-07,
+      "intrinsic_shear_heating": 1.8683392453708553e-09,
+      "pressure_volume_work": -1.1948648147979894e-07,
+      "centered_pressure_fraction_face_work": 2.2363144947655993e-09,
+      "integrated_by_parts_pressure_work": -1.1725056802294725e-07,
+      "pressure_integration_by_parts_quadrature_difference": 4.010379139105684e-13,
+      "absolute_weak_work_defect": -7.391950651569872e-19,
+      "relative_weak_work_defect": 6.304426545092626e-12,
+      "new_upper_damage_vertices": 0,
+      "passed": true
+    }
+  ],
+  "compressible_fluid_free_energy_and_chemical_source_work_audited": false,
+  "propagation_or_energy_stability_established": false,
+  "reference_geometry": "actual_affine_QUAD9_rectangles",
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/verify_intrinsic_fracture_mechanical_work.py": "3d6e4d9542efa13f9e603ce3cfdb7a6d97b3de16b2cca6980743f26b3b2daf68",
+    "validation/evidence/reference-model/intrinsic-analytic-fraction-gradient-controls-r2.json": "aeae7fc402505bd1a55027c72e418871ff14000a9744fd205d556fff675f8817",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/intrinsic_fraction_gradient.py": "bdf39ac44ee8f6b9f9625473ff2b31b08575bbe0fd237bed8d0c7e44d8ea9b94",
+    "validation/evidence/reference-model/physical-water-source-aligned-graded32-nx96-two-step-mpi4-r2.json": "e5605e71317db6466447816600d5db74c3203ecd0b1bc0af8d118907674d9c70",
+    "build/reference-model/physical-water-source-aligned-graded32-nx96-two-step-mpi4-r2.e": "9a8aae772b8b4d27dca63cbeee40ae455a1e5877952d185b7b34ae9d402d8834",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/model.py": "800a8ab8b723017ef1f7bc79df5a0ec383c7756217aa466d593c714122ff2bc5",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/verify_weighted_fracture_transport.py": "f7e26e0f71e5e29ca6a61cd352bbd33a8ef732efeb07dd758962da9e30916ba4",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/pressure_potential_direction.py": "11e719fbb6a1a5b3d0ee83713572d4ccc026ec8cfac6770d7008ffd6327e355f",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/batched_pressure_potential.py": "2baa47fcebd1e163fb37d81a18c929f89560c941bcdca8813921f5b8729d6cde",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/transverse_mesh.py": "d440872463d02f556df91c0045d0a16d53552f768c5dbd7f19a0a9271114bc85",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/circular_mesh.py": "b93ee25666c89977c9bf878dc921084b26c6c168be343f2b7f016c90ccda209f"
+  }
+}

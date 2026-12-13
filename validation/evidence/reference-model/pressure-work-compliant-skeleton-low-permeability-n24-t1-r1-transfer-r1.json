@@ -1,0 +1,46 @@
+{
+  "passed": true,
+  "scope": "Check preparation transfer and source-free stationarity before fluid injection.",
+  "case": "pressure-work-compliant-skeleton-low-permeability-n24-t1-r1",
+  "prepared_from": "pressure-work-compliant-skeleton-low-permeability-n24-preparation-r1-prepare",
+  "source_free_first_step": 0.05,
+  "source_free_last_step": 0.05,
+  "source_free_states_checked": 2,
+  "exact_seed_required": true,
+  "maximum_fixed_seed_damage_error": 0.0,
+  "exact_seed_passed": true,
+  "exact_boundary_required": true,
+  "initial_and_first_step_boundary_displacement_maximum": 0.0,
+  "exact_boundary_passed": true,
+  "errors": {
+    "initial_ux": 1.951563910473908e-18,
+    "source_free_ux": 0.0,
+    "initial_uy": 2.7929509955756895e-18,
+    "source_free_uy": 0.0,
+    "initial_d": 0.0,
+    "source_free_d": 0.0,
+    "source_free_pressure": 0.0,
+    "source_free_saturation": 0.0,
+    "source_free_fluid_velocity": 0.0
+  },
+  "gates": {
+    "initial_ux": 1e-10,
+    "source_free_ux": 1e-10,
+    "initial_uy": 1e-10,
+    "source_free_uy": 1e-10,
+    "initial_d": 1e-10,
+    "source_free_d": 1e-10,
+    "source_free_pressure": 1e-09,
+    "source_free_saturation": 1e-09,
+    "source_free_fluid_velocity": 1e-10
+  },
+  "raw_non_DOF_damage_output_is_not_the_test": true,
+  "physical_opening_or_propagation_agreement_established": false,
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/verify_prepared_intrinsic_transfer.py": "d127f1edfedc8113d1b8d2d6bb34408767cbb681408643ee5ef290439c296064",
+    "validation/evidence/reference-model/pressure-work-compliant-skeleton-low-permeability-n24-t1-r1.json": "089113ee0d0aff7ed6955afe1959a25541f575251b5eac9809931106cca67812",
+    "validation/evidence/reference-model/pressure-work-compliant-skeleton-low-permeability-n24-preparation-r1-prepare.json": "f6a76982b052af9f4fdb992a2dab74c6dadb7f03da882043223d4705c0559a41",
+    "build/reference-model/pressure-work-compliant-skeleton-low-permeability-n24-t1-r1.e": "e196472339ec06c4f6b5c83ba04a64980cfd97424b5a19aed89472efda7bec60",
+    "build/reference-model/pressure-work-compliant-skeleton-low-permeability-n24-preparation-r1-prepare.e": "017bff47fcd71dd4f46de9df80544c6673db62758ff6103e93a194917f923bcc"
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "scope": "Separate low-permeability stiff-skeleton water preparation; same finite law, physical mineral compliance and viscosities as the original stiff case. No flow, propagation or opening-resolution acceptance.",
+  "command": [
+    ".agent/shared/skills/setup-moose-conda/scripts/moose_conda_env.sh",
+    "run",
+    "--",
+    "python3",
+    "validation/reference_model/prepared_scalar_last_compliant_fracture.py",
+    "--name",
+    "physical-stiff-water-low-permeability-n24-preparation-r1",
+    "--prepare-only",
+    "--cells",
+    "24",
+    "--gas",
+    "0",
+    "--grain-compliance",
+    "physical",
+    "--physical-data-json",
+    "validation/reference_model/cases/physical-stiff-water-low-permeability-r1.json",
+    "--scale-pressure",
+    "1200000000",
+    "--scale-time",
+    ".01",
+    "--mpi-ranks",
+    "1",
+    "--well-half-width",
+    ".75",
+    "--quadrature-order",
+    "SEVENTH",
+    "--dt",
+    ".05",
+    "--end",
+    ".1",
+    "--rate",
+    ".01",
+    "--source-start-time",
+    ".05",
+    "--app",
+    ".agent-runtime/vi-field-split-cohort-r3/moose_app/four_phase_fracture-opt"
+  ],
+  "process_address_space_limit_bytes": 4294967296,
+  "local_MUMPS_factor_caps_MB": {
+    "solid_damage": 2048,
+    "fluid": 2048
+  },
+  "global_memory_floor_bytes": 6442450944,
+  "worker_placements": [
+    {
+      "pid": 3140070,
+      "birth_ticks": 13785337,
+      "rank": 0,
+      "cpu": 10,
+      "limits": "Limit                     Soft Limit           Hard Limit           Units     \nMax cpu time              unlimited            unlimited            seconds   \nMax file size             unlimited            unlimited            bytes     \nMax data size             unlimited            unlimited            bytes     \nMax stack size            8388608              unlimited            bytes     \nMax core file size        0                    unlimited            bytes     \nMax resident set          unlimited            unlimited            bytes     \nMax processes             254756               254756               processes \nMax open files            1048576              1048576              files     \nMax locked memory         8414863360           8414863360           bytes     \nMax address space         4294967296           4294967296           bytes     \nMax file locks            unlimited            unlimited            locks     \nMax pending signals       254756               254756               signals   \nMax msgqueue size         819200               819200               bytes     \nMax nice priority         0                    0                    \nMax realtime priority     0                    0                    \nMax realtime timeout      unlimited            unlimited            us        \n"
+    }
+  ],
+  "started_unix": 1796685533.6288097,
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/run-stiff-water-low-permeability-preparation-r1.py": "155519672df671473adf74816d1c6beed627e4e64272bfaf5292f2eb035fd215",
+    "validation/reference_model/prepared_scalar_last_compliant_fracture.py": "f1865ec9c8229d3d032f740a839b9f77ebb65687adbaf16cc50a7d16be15543b"
+  },
+  "child": {
+    "pid": 3138031,
+    "birth_ticks": 13781832
+  },
+  "observed_unix": 1796685617.9167402,
+  "MemAvailable_bytes": 20355665920,
+  "owned_mpi": {
+    "pid": 3140060,
+    "birth_ticks": 13785330
+  },
+  "stage": "diagnostic_terminal",
+  "wrapper_exit_code": 0,
+  "finished_unix": 1796685618.9179175,
+  "loaded_flow_accepted": false
+}

@@ -1,0 +1,75 @@
+{
+  "scope": "Observed MPI execution and exact-input replay of a completed MOOSE case.\n\nRank processes, loaded application libraries, inputs and outputs are recorded.\nA successful replay is an execution control, not propagation convergence.\n",
+  "parameters": {
+    "stage": "prescribed_state_intrinsic_flow",
+    "grain_compliance_choice": "zero",
+    "beta_s": 0.0,
+    "fixture_options": {
+      "fraction": 0.0,
+      "phases": [
+        "g"
+      ]
+    },
+    "app": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/damaged-grain-compliance-cohort-r1/moose_app/four_phase_fracture-opt",
+    "mpi_entrypoint_source": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/fixed_channel_compliance.py",
+    "mpi_ranks": 1
+  },
+  "exit_code": 0,
+  "history": [
+    {
+      "time": "0",
+      "bodypower_g": "0",
+      "dragpower_g": "0",
+      "flux_g": "0",
+      "fraction_integral_g": "0.8",
+      "heating_g": "0",
+      "tau_g_left": "0",
+      "tau_g_right": "0",
+      "tau_integral_g": "0"
+    },
+    {
+      "time": "1",
+      "bodypower_g": "0.33333333333333",
+      "dragpower_g": "0",
+      "flux_g": "0.33333333333333",
+      "fraction_integral_g": "0.8",
+      "heating_g": "0.33333333333333",
+      "tau_g_left": "0.4",
+      "tau_g_right": "-0.4",
+      "tau_integral_g": "-2.0816681711722e-17"
+    }
+  ],
+  "input_sha256": "59b2c36a7f0c1034ea393a97585fca246f5132d1b82cebe8319e47388049c9ea",
+  "library_sha256": "f79f04a964e664433c6c673316f7dcf7b783399ac11807743939f6bba34284a5",
+  "library_unchanged": true,
+  "observed_rank_processes": {
+    "2537767": {
+      "birth_ticks": 6367112,
+      "rank": 0,
+      "libraries": {
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/damaged-grain-compliance-cohort-r1/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "f79f04a964e664433c6c673316f7dcf7b783399ac11807743939f6bba34284a5"
+      }
+    }
+  },
+  "all_ranks_library_verified": true,
+  "command": [
+    "mpiexec",
+    "-n",
+    "1",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/damaged-grain-compliance-cohort-r1/moose_app/four_phase_fracture-opt",
+    "--n-threads=1",
+    "-i",
+    ".agent-runtime/reference-model/explicit-zero-grain-intrinsic-channel-r1/pure_gas.i",
+    "Outputs/file_base=build/reference-model/explicit-zero-grain-intrinsic-channel-r1/pure_gas"
+  ],
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/mpi_case_runner.py": "19fb17064d7a7439c5c1cec4bcd59c17c4d58b99b39d60573f80da21ad286d49",
+    ".agent-runtime/reference-model/explicit-zero-grain-intrinsic-channel-r1/pure_gas.i": "59b2c36a7f0c1034ea393a97585fca246f5132d1b82cebe8319e47388049c9ea",
+    ".agent-runtime/reference-model/explicit-zero-grain-intrinsic-channel-r1/explicit-zero-grain-intrinsic-channel-r1-pure_gas.log": "dfd253590d09cb5a5cb5d59f50c1d4bcc5b4576f09324258b5d8ae9a91c644cc",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/damaged-grain-compliance-cohort-r1/moose_app/four_phase_fracture-opt": "57e4f75b92a5bfb03969808d73a10c0b24f043e1af08ef3246019d127d5c375a",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/damaged-grain-compliance-cohort-r1/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "f79f04a964e664433c6c673316f7dcf7b783399ac11807743939f6bba34284a5",
+    "build/reference-model/explicit-zero-grain-intrinsic-channel-r1/pure_gas.e": "b349465170aad1385e9e40cb740aca6477d349061ca580028154a899f58b3606",
+    "build/reference-model/explicit-zero-grain-intrinsic-channel-r1/pure_gas.csv": "9e01eb8e8bb4ecd8269065e4ef92b5cf9a48666b39237cff23f55516570108d0",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/fixed_channel_compliance.py": "107ce23f28d352afa7a06eb2fe087acf12f4e514d99ba140c7fb196ff43965cd"
+  }
+}

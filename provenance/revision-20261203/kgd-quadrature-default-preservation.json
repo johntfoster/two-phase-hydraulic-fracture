@@ -1,0 +1,63 @@
+{
+  "scope": "Byte preservation of four default KGD input families; explicit quadrature option changes only the integration rule",
+  "cases": [
+    {
+      "case": 0,
+      "parameters": {},
+      "input_sha256": "45367c7679a5ff20780df1f43b7165af08be2d2e991beb825a2eaf45012505e1",
+      "metadata_equal": true
+    },
+    {
+      "case": 1,
+      "parameters": {
+        "spacing": 0.2,
+        "radius": 40.0,
+        "porosity": 0.01,
+        "biot": 0.02,
+        "aperture_estimator": "corner",
+        "printed_trace": true
+      },
+      "input_sha256": "6c0c546656c16bfc9f9d4e7b8dd325897a511cc16eb88ff0d9ce4b5c0524d428",
+      "metadata_equal": true
+    },
+    {
+      "case": 2,
+      "parameters": {
+        "regime": "toughness",
+        "spacing": 0.5,
+        "radius": 40.0,
+        "porosity": 0.0001,
+        "biot": 0.000101,
+        "aperture_estimator": "corner",
+        "printed_trace": true,
+        "line_search": "basic",
+        "mumps_workspace_percent": 400,
+        "dt": 0.000125,
+        "end": 0.001
+      },
+      "input_sha256": "2e65575274bf90d79e1b8571c0c6791ab187203144358d0691a29f54750bd269",
+      "metadata_equal": true
+    },
+    {
+      "case": 3,
+      "parameters": {
+        "radius": 400.0,
+        "refined_length": 120.0,
+        "porosity": 0.01,
+        "biot": 0.02,
+        "aperture_estimator": "corner",
+        "printed_trace": true,
+        "line_search": "basic",
+        "mumps_workspace_percent": 400
+      },
+      "input_sha256": "8f23d33ef6b3f5232a4b26746347984816819068d47312e9fef5de0627efa58a",
+      "metadata_equal": true
+    }
+  ],
+  "eleventh_changes_only_quadrature": true,
+  "gauss_points_per_axis": 6,
+  "source_sha256": {
+    ".archive/20261203-previous-work/kgd-quadrature-source-versions/786719217b806adfdf99ac93a1d2d6a41656d3bcb4a5b67cd262a286ceccd344-kgd.py": "786719217b806adfdf99ac93a1d2d6a41656d3bcb4a5b67cd262a286ceccd344",
+    "validation/reference_model/wilson_landis/kgd.py": "c0650a2e1b320e32e717241d38fa093410e5919f18deb67dcfce0165c90fa352"
+  }
+}

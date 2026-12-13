@@ -1,0 +1,27 @@
+{
+  "scope": "Aligned finite-channel operator and boundary preflight only; complete source orientation sweep remains open",
+  "equations": [
+    "eq:legacy-corner-aperture",
+    "eq:legacy-eg-pressure-weight",
+    "eq:active-eg-reservoir-flux"
+  ],
+  "run_receipt_sha256": "56b49d9118467832bd456a31b5244b019e474c077a4e4655efbc8fb28fcc1e2b",
+  "independent_audit_sha256": "8e4b72b8ed648020a326018dc7dad0ad7c2ceebc99c79b55f6085bad91377358",
+  "relative_Poiseuille_difference": 4.7577091599748655e-05,
+  "setup_failures_preserved": [
+    "orientation-aligned-a0p01-L12-preflight.json",
+    "orientation-aligned-a0p01-L12-preflight-v2.json"
+  ],
+  "setup_corrections": [
+    "Absolute mesh path: MOOSE resolves mesh input relative to input directory",
+    "MUMPS ICNTL14=400 workspace allowance; physical equations unchanged"
+  ],
+  "auditor_correction": "Raw compiled current-volume heating density integrates over reference measure; independent physical power includes J. Both integrals independently match their respective definitions. The initial failed check and old auditor are archived.",
+  "maximum_cell_mass_rate_defect": 2.6257544322155692e-20,
+  "relative_energy_balance_defect": 1.1927886561938624e-13,
+  "limitations": [
+    "Pressure-only finite reservoirs require length sensitivity, particularly for openings comparable with channel length",
+    "Full published range through aperture671.08864 is not verified by the small-opening preflight",
+    "Reported physical heating and numerical pressure work remain separate"
+  ]
+}

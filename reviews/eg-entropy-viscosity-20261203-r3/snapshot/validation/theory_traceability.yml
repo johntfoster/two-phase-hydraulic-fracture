@@ -1,0 +1,31 @@
+schema: reference-model-multiphase-v1
+active_law: eq:ct-constituent-energy
+single_solid_reduction: sec:ct-native-wl-limit
+primitive_material_symbols: [G, K, K_s, phi_s0, rho_bar_s0]
+solid_motion: shared
+crack_field: shared
+solid_phases: [A, B]
+fluid_phases: [g, w]
+initial_reactions: disabled
+phase_appearance: disabled
+fixed_absent_phase_reduction: permitted
+reference_mass: J_rho_phase
+fluid_storage: separate_backward_euler_of_reconstructed_masses
+pressure_saturation_discretization: CG1_plus_elementwise_DG0
+displacement_discretization: continuous_quadratic
+active_viscous_closure: phase_volume_weighted_intrinsic_newtonian
+comparison_viscous_closure: explicitly_matched_wilson_landis
+alternative_solid_laws: forbidden
+old_results_verify_active_code: false
+intrinsic_fluid_velocity_discretization: continuous_quadratic
+intrinsic_pressure_face: eq:active-velocity-pressure-face
+damage_viscosity_reference_weight: J
+implementation_status: coupled_constitutive_flow_verified_benchmarks_in_progress
+entropy_viscosity_source: provenance/four-phase-eg-entropy-viscosity-20261203.json
+production_transport_flux: centered_shared_EG
+production_stabilization: complete_cell_facet_entropy_viscosity
+entropy_viscosity_status: Darcy_and_intrinsic_Brinkman_smoke_verified
+Brinkman_pressure_scale: eq:active-eg-brinkman-mobility
+Brinkman_transport_scale: eq:active-eg-brinkman-speed
+point_injection_and_detector_source: eq:active-eg-point-source
+independent_upwind_transport: retired

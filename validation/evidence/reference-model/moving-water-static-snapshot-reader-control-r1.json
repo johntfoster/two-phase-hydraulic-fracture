@@ -1,0 +1,53 @@
+{
+  "scope": "Evaluate independent physical rows on a saved or reconstructed static state.\n\nA captured nonlinear iterate is diagnostic only. Preserve the original force,\ndamage and sampled-domain limits; no successful application exit or compiled\nenergy comparison is invented for that iterate.\n",
+  "diagnostic_completed": true,
+  "case": "moving-water-normal106-traction-free-preparation-r1-prepare",
+  "original_equilibrium_control_exact": true,
+  "actual_iterate_reconstruction": null,
+  "independent_state": {
+    "free_displacement_residual_divided_by_G": 1.0192297309960519e-13,
+    "damage_KKT_divided_by_reference_effective_Gc": 1.0869018782466407e-12,
+    "energy": 0.015722380067922023,
+    "omission_controls": {
+      "without_gradient": 0.03382106400940168,
+      "without_local": 0.03382106400937282
+    },
+    "damage_bounds_passed": true,
+    "fixed_seed_error": 0.0,
+    "maximum_pin_displacement_error": 0.0,
+    "sampled_domain": {
+      "volume": {
+        "minimum_J": 0.9952259045685795,
+        "minimum_reference_pore_volume": 0.19522634972648045,
+        "passed": true
+      },
+      "facet": {
+        "minimum_J": 0.9949749595549321,
+        "minimum_reference_pore_volume": 0.19497542512158683,
+        "passed": true
+      },
+      "corner": {
+        "minimum_J": 0.9949246725175492,
+        "minimum_reference_pore_volume": 0.19492514176130216,
+        "passed": true
+      }
+    },
+    "force_gate": 1e-10,
+    "damage_KKT_gate": 0.0001,
+    "force_gate_passed": true,
+    "damage_KKT_gate_passed": true
+  },
+  "compiled_energy_at_captured_iterate_available": false,
+  "captured_iterate_is_not_a_converged_application": true,
+  "full_equilibrium_qualified": false,
+  "propagation_or_opening_verified": false,
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/evaluate_preparation_snapshot_r1.py": "105a5109432c8a16c3a49c829d12d699fdbbd25e264e9596c2d60310e7203ca8",
+    "validation/evidence/reference-model/moving-water-normal106-traction-free-preparation-r1-prepare.json": "0840d2a65df8dbb16c96a557eeef2ebf581147f148dbde2f3f22243e3de558ed",
+    "build/reference-model/moving-water-normal106-traction-free-preparation-r1-prepare.e": "8183f19085869f865f5bc8e1d221553ddba2a203961bb2247db0bd09428adaa3",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/verify_traction_free_preparation_equilibrium_r2.py": "187f581fe08ce0485f2db2993ddefa899cd12d586b5e565cb36075c8e5df7b30",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/damaged_grain_field_reference.py": "aa25527946fc578eea6ad57527803521a32dfd19c3229f3e9dc69aebd104e95f",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/circular_kgd_fields.py": "119d62f335eec0be4f7ab3dd709559cb5eb7ee26a0bdd961b80c51c824cad520",
+    "validation/evidence/reference-model/moving-water-normal106-traction-free-preparation-r1-equilibrium-r1.json": "a9e9e18420dc36fab7a766f7becfbc983dcd0699d6b8044830247e92614b9349"
+  }
+}

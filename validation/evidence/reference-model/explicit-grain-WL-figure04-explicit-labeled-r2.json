@@ -1,0 +1,98 @@
+{
+  "scope": "Labeled current-material Figure4(c,d), with corrected panel descriptions.\n\nRequire complete execution, independent field conservation and sampled domain\nchecks. Record discrepancies without fitting the published ordinates. Joint\nspace/time refinement is distinct from isolated spatial convergence.\n",
+  "cases": [
+    {
+      "case": "explicit-grain-WL-consolidation-n100-t40-r1",
+      "cells": 100,
+      "steps": 40,
+      "beta_s": 0.0,
+      "comparisons": {
+        "settlement": {
+          "maximum_error_against_series": 0.011236496803744056,
+          "maximum_difference_from_digitized_curve": 0.00943965901202437,
+          "RMS_difference_from_digitized_curve": 0.0038589924414100256,
+          "digitized_samples": 401
+        },
+        "pressure": {
+          "maximum_error_against_series": 0.035496122223554694,
+          "maximum_difference_from_digitized_curve": 0.02643746414112469,
+          "RMS_difference_from_digitized_curve": 0.0100861814293543,
+          "digitized_samples": 401
+        }
+      }
+    },
+    {
+      "case": "explicit-grain-WL-consolidation-n200-t80-r1",
+      "cells": 200,
+      "steps": 80,
+      "beta_s": 0.0,
+      "comparisons": {
+        "settlement": {
+          "maximum_error_against_series": 0.005864099951539914,
+          "maximum_difference_from_digitized_curve": 0.003505132877113293,
+          "RMS_difference_from_digitized_curve": 0.0016031317440243027,
+          "digitized_samples": 401
+        },
+        "pressure": {
+          "maximum_error_against_series": 0.018561408967348147,
+          "maximum_difference_from_digitized_curve": 0.007780524539602762,
+          "RMS_difference_from_digitized_curve": 0.0035510114149876417,
+          "digitized_samples": 401
+        }
+      }
+    },
+    {
+      "case": "explicit-grain-WL-consolidation-n400-t160-r1",
+      "cells": 400,
+      "steps": 160,
+      "beta_s": 0.0,
+      "comparisons": {
+        "settlement": {
+          "maximum_error_against_series": 0.0029655750730859243,
+          "maximum_difference_from_digitized_curve": 0.0016845892706061072,
+          "RMS_difference_from_digitized_curve": 0.0005959638277196817,
+          "digitized_samples": 401
+        },
+        "pressure": {
+          "maximum_error_against_series": 0.009421563233879215,
+          "maximum_difference_from_digitized_curve": 0.002795183104939175,
+          "RMS_difference_from_digitized_curve": 0.0021650491328811068,
+          "digitized_samples": 401
+        }
+      }
+    }
+  ],
+  "adjacent_joint_space_time_refinement_differences": [
+    {
+      "settlement": 0.005341621403087027,
+      "pressure": 0.01683758092765264
+    },
+    {
+      "settlement": 0.0028747394096385603,
+      "pressure": 0.009064742453685493
+    }
+  ],
+  "artifacts": [
+    "build/reference-model/wilson-landis/explicit-grain-WL-figure04-explicit-labeled-r2.pdf",
+    "build/reference-model/wilson-landis/explicit-grain-WL-figure04-explicit-labeled-r2.png"
+  ],
+  "published_curve_comparison": "Log-time interpolation at digitized stroke samples; no fitted ordinates",
+  "figure4_all_panels_recovered": false,
+  "fracture_or_saturation_transport_verified": false,
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/plot_explicit_grain_consolidation_r2.py": "d605e223c9f77e0f664f4f42ef150bf88ad1a5b279d4f050e80c392137055a96",
+    "validation/evidence/reference-model/explicit-grain-WL-consolidation-n100-t40-r1.json": "2dbab4f280ac58594d2d86df6f268e88fcf96b4f38b235ef6d15caab13b5c60a",
+    "validation/evidence/reference-model/explicit-grain-WL-consolidation-n100-t40-r1-series.json": "2c366a96a6ae69fe2a6966bc447ea000006e567894ca91437f5d54cb607270c5",
+    "validation/evidence/reference-model/explicit-grain-WL-consolidation-n100-t40-r1-fields.json": "dad85c51fd7f3f84768aefbe7244ac7cb9f1e3369a6f7b6617a25edec34f1cd0",
+    "references/data/wilson-landis-published-curves/fig4-explicit-settlement.csv": "e76200697e7d71f2e98cd3b61428426810fde8b78edf8944e435796ab2c7f38f",
+    "references/data/wilson-landis-published-curves/fig4-explicit-pressure.csv": "b791eb0dd22982229139285652039e366878415b2b0fa8b3e3f3c188663591ad",
+    "validation/evidence/reference-model/explicit-grain-WL-consolidation-n200-t80-r1.json": "5632049737a292120ade2f688c28c4b8edb7f53137836e522ea289323c40d214",
+    "validation/evidence/reference-model/explicit-grain-WL-consolidation-n200-t80-r1-series.json": "f8e50345be7c9340d65829c845b91be385daa05e5ab4108e3a100dac395a414a",
+    "validation/evidence/reference-model/explicit-grain-WL-consolidation-n200-t80-r1-fields.json": "6b1982ceea48be18f4380d8387c6eaef16754feb25d9221f16c3e2f05c3a50eb",
+    "validation/evidence/reference-model/explicit-grain-WL-consolidation-n400-t160-r1.json": "3c45c8be83ea146778f9451a36618c9ffcace423a39cf81a4618426ae5f01c6c",
+    "validation/evidence/reference-model/explicit-grain-WL-consolidation-n400-t160-r1-series.json": "70a703970612ab983f50c8f769e98059524b073e9eaaccaf8551f0778f429987",
+    "validation/evidence/reference-model/explicit-grain-WL-consolidation-n400-t160-r1-fields.json": "37f54036738529824982d90c749de0dcdda1aaca345b8bd56724299f7773bd4c",
+    "build/reference-model/wilson-landis/explicit-grain-WL-figure04-explicit-labeled-r2.pdf": "0eb8d27053cc7f5f6acc13bd06733594544143dd299c482c7c9e583c564b1f26",
+    "build/reference-model/wilson-landis/explicit-grain-WL-figure04-explicit-labeled-r2.png": "e6e97487cf2ed9bc49b8ddace0f85e05a8cd457311606aabf8b34667a5911b57"
+  }
+}

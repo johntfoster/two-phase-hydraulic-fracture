@@ -1,0 +1,141 @@
+{
+  "scope": "Replay the existing damage inequality at each accepted loading frame.\n\nTrace: eq:ct-damage and eq:ct-irreversibility. The assembled damage audit and\nits gates are unchanged. Read the selected current frame and its actual previous\nframe from one closed, successfully executed, zero-compliance benchmark.\nInitial equilibrium, phase balances and work require their separate checks.\n",
+  "case": "KGD-fine-core40-matched-step03-r2",
+  "passed": true,
+  "selected_states": [
+    1,
+    2,
+    3
+  ],
+  "all_requested_states_audited": true,
+  "all_noninitial_saved_states_selected": true,
+  "original_damage_audit_bytecode_unchanged": true,
+  "previous_accepted_state_used_without_interpolation": true,
+  "initial_equilibrium_audited": false,
+  "full_coupled_acceptance_established": false,
+  "records": [
+    {
+      "scope": "Independent nodal damage inequality for rate-free circular benchmark states.\n\nAssemble the reference weak damage derivative of the explicit-compliance\npressure potential. Retain the previous accepted nodal damage as lower bound.\nReport the common inactive-set norm independently of the nonlinear algorithm.\nSaved-state selection preserves the recorded execution status. A deliberately\nstopped history can supply its last accepted state only with its actual stop\nrecord. This damage-only check does not replace mass, mechanics or fluid work.\n",
+      "case": "KGD-fine-core40-matched-step03-r2",
+      "old_case": "KGD-fine-core40-matched-step03-r2",
+      "old_state": 0,
+      "passed": true,
+      "time": 10019.999999999998,
+      "old_time": 0.0,
+      "execution_exit_code": 0,
+      "accepted_saved_prefix_only": false,
+      "damage_KKT_divided_by_Gc": 1.0869966427804177e-13,
+      "common_scaled_inactive_damage_l2": 3.901611230392816e-18,
+      "common_bound_classification_tolerance": 1e-08,
+      "damage_row_scaling": 106666.66666666667,
+      "maximum_bound_violation": 6.661338147750939e-16,
+      "fixed_seed_error": 0.0,
+      "omission_controls": {
+        "without_gradient": 0.016184729588733005,
+        "without_local": 0.01706441099499215
+      },
+      "gates": {
+        "damage_KKT_divided_by_Gc": 0.0001,
+        "common_scaled_inactive_damage_l2": 1e-12,
+        "maximum_bound_violation": 7.105427357601002e-15
+      },
+      "full_coupled_acceptance_established": false,
+      "state": 1,
+      "previous_state": 0
+    },
+    {
+      "scope": "Independent nodal damage inequality for rate-free circular benchmark states.\n\nAssemble the reference weak damage derivative of the explicit-compliance\npressure potential. Retain the previous accepted nodal damage as lower bound.\nReport the common inactive-set norm independently of the nonlinear algorithm.\nSaved-state selection preserves the recorded execution status. A deliberately\nstopped history can supply its last accepted state only with its actual stop\nrecord. This damage-only check does not replace mass, mechanics or fluid work.\n",
+      "case": "KGD-fine-core40-matched-step03-r2",
+      "old_case": "KGD-fine-core40-matched-step03-r2",
+      "old_state": 1,
+      "passed": true,
+      "time": 20019.999999999996,
+      "old_time": 10019.999999999998,
+      "execution_exit_code": 0,
+      "accepted_saved_prefix_only": false,
+      "damage_KKT_divided_by_Gc": 1.973278125336461e-13,
+      "common_scaled_inactive_damage_l2": 7.360594267872971e-18,
+      "common_bound_classification_tolerance": 1e-08,
+      "damage_row_scaling": 106666.66666666667,
+      "maximum_bound_violation": 0.0,
+      "fixed_seed_error": 0.0,
+      "omission_controls": {
+        "without_gradient": 0.046154435814892016,
+        "without_local": 0.04615443581488007
+      },
+      "gates": {
+        "damage_KKT_divided_by_Gc": 0.0001,
+        "common_scaled_inactive_damage_l2": 1e-12,
+        "maximum_bound_violation": 7.105427357601002e-15
+      },
+      "full_coupled_acceptance_established": false,
+      "state": 2,
+      "previous_state": 1
+    },
+    {
+      "scope": "Independent nodal damage inequality for rate-free circular benchmark states.\n\nAssemble the reference weak damage derivative of the explicit-compliance\npressure potential. Retain the previous accepted nodal damage as lower bound.\nReport the common inactive-set norm independently of the nonlinear algorithm.\nSaved-state selection preserves the recorded execution status. A deliberately\nstopped history can supply its last accepted state only with its actual stop\nrecord. This damage-only check does not replace mass, mechanics or fluid work.\n",
+      "case": "KGD-fine-core40-matched-step03-r2",
+      "old_case": "KGD-fine-core40-matched-step03-r2",
+      "old_state": 2,
+      "passed": true,
+      "time": 30019.999999999993,
+      "old_time": 20019.999999999996,
+      "execution_exit_code": 0,
+      "accepted_saved_prefix_only": false,
+      "damage_KKT_divided_by_Gc": 1.9124340368159753e-11,
+      "common_scaled_inactive_damage_l2": 3.1948817120199804e-16,
+      "common_bound_classification_tolerance": 1e-08,
+      "damage_row_scaling": 106666.66666666667,
+      "maximum_bound_violation": 0.0,
+      "fixed_seed_error": 0.0,
+      "omission_controls": {
+        "without_gradient": 0.0874211369818807,
+        "without_local": 0.0874211369819183
+      },
+      "gates": {
+        "damage_KKT_divided_by_Gc": 0.0001,
+        "common_scaled_inactive_damage_l2": 1e-12,
+        "maximum_bound_violation": 7.105427357601002e-15
+      },
+      "full_coupled_acceptance_established": false,
+      "state": 3,
+      "previous_state": 2
+    }
+  ],
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/continue_kgd_constraint_profile_range_r2.py": "0ff8e46f5ea56b6256186b1a35a448d46eb34592c7550932cbc354037695e802",
+    ".agent-runtime/reference-model/wilson-landis/KGD-fine-core40-matched-step03-r2/rank-placements.json": "277fda301d08bb07c187904c197d04f8555f5788c81e6520a1be976883afb5c7",
+    "validation/evidence/reference-model/KGD-fine-core40-matched-step02-r2.json": "e5f55b0da0feb1486526385aaa46d5f727b210abfa790bfbf4946f0bdf35a116",
+    "validation/evidence/reference-model/KGD-fine-core40-matched-step02-r2-constraint-audits-r3-execution.json": "19127b3956e89ae89680b1ef1cbb0f26a8580f83582108a73d4253f0cdbe42be",
+    "validation/evidence/reference-model/KGD-fine-core40-matched-step02-r2-original-audits-r2-common-damage.json": "56430cc14439593a95644555cca8602003c7abe6ebfc4d872159d07d3aa63d35",
+    "validation/evidence/reference-model/KGD-fine-core40-matched-step02-r2-original-audits-r2-damage-history.json": "30e7c082ee50ba6a9d6755ddefbf7ff628a4e8fb2db3c15baafecefdf025af16",
+    "validation/evidence/reference-model/KGD-fine-core40-matched-step02-r2-stable-enrichment-mass-r1.json": "bac69ddd3d1d39c02f4c80a537c51d0c64a2959f50ed1fc67d593499eb7099bf",
+    "validation/evidence/reference-model/KGD-fine-core40-matched-step02-r2-original-audits-r2-admissibility.json": "d6be93aa8b925925a8aba1de36aea7cc5f7d57d073c6390fe90b7e480dfbe677",
+    "validation/evidence/reference-model/KGD-fine-core40-matched-step02-r2-stable-enrichment-constraint-work-r1.json": "bea4b070337ce0122c9ecc27f60b28b2e9ead8803ee48839b7146d4ccffb7f56",
+    "validation/evidence/reference-model/KGD-fine-core40-matched-step02-r2-original-audits-r2-matrix-storage.json": "99c0e555ad46a92e02962aeb6184688977ec68c7738f07b09badfb6bada6d5d9",
+    ".agent-runtime/reference-model/wilson-landis/KGD-fine-core40-matched-step02-r2/flow.i": "b1ca0892502d8df02e2f0b1a1fabf1380a384fe97e1e90176192c5ee8f0e1b6a",
+    ".agent-runtime/reference-model/wilson-landis/KGD-fine-core40-matched-step03-r2/flow.i": "48cef85daa3eb8614fac1cf3124d3888c8d459bd0785a31f105c5c3dca0514e0",
+    ".agent-runtime/reference-model/wilson-landis/KGD-fine-core40-matched-step03-r2/input-control.json": "063fd92d8c08a73332174070b7cad3532e67422556d8f1d59b04f447d5a9d6c7",
+    "build/reference-model/wilson-landis/KGD-fine-core40-matched-step02-r2.e": "52e58348c673beba60f13add0d5bbfa74787ed78c530731c456cd588e7a0daa8",
+    "build/reference-model/wilson-landis/KGD-fine-core40-matched-step02-r2.csv": "d9792fe894f46824619b824c50ff5fc19c0505467b5f566dc8438ed8f238f1a5",
+    ".agent-runtime/reference-model/wilson-landis/KGD-fine-core40-matched-step03-r2/KGD-fine-core40-matched-step03-r2.log": "9d0c72a81c1dfa507ead0ac1418b6b5b22f74d94b8fe296d8c31524cb3483ff4",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/damaged-grain-compliance-cohort-r1/moose_app/four_phase_fracture-opt": "57e4f75b92a5bfb03969808d73a10c0b24f043e1af08ef3246019d127d5c375a",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/damaged-grain-compliance-cohort-r1/moose_app/lib/libfour_phase_fracture-opt.so.0": "f79f04a964e664433c6c673316f7dcf7b783399ac11807743939f6bba34284a5",
+    ".archive/KGD-fine-core40-matched-step03-r2-native-source/0002-mesh.cpa.gz/1/header.gz": "2af46d1e78dc69163785c104be5661a20456ec91eb59f15fbe9fb73254d81c0b",
+    ".archive/KGD-fine-core40-matched-step03-r2-native-source/0002-mesh.cpa.gz/1/split-1-0.gz": "408d7b62a5dee54477be0570ddcb5e8a8d7115c3eb1b30ee64dbb029ee7aea16",
+    ".archive/KGD-fine-core40-matched-step03-r2-native-source/0002-mesh.cpa.gz/meta_data_mesh.rd/data": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    ".archive/KGD-fine-core40-matched-step03-r2-native-source/0002-mesh.cpa.gz/meta_data_mesh.rd/header": "c163a910625e340d8ef23bacac17fe23a6f11c7967e7367f7b1377576475114e",
+    ".archive/KGD-fine-core40-matched-step03-r2-native-source/0002-restart-0.rd/data": "2063eaa55364ac98f3be4d6dab61c7b53c0a2d5ab86f976cbfbaccedf8bdbd68",
+    ".archive/KGD-fine-core40-matched-step03-r2-native-source/0002-restart-0.rd/header": "f2d4c3dfb71062c6e6581c87ceacd52492741d93e79c59d549ddc61f028c7fec",
+    "build/reference-model/wilson-landis/KGD-fine-core40-matched-step03-r2.e": "80032c61ab3fab370c850b7d99eab7d9e8ba031e6daffe2dfa9a95b86a7c159a",
+    "build/reference-model/wilson-landis/KGD-fine-core40-matched-step03-r2.csv": "6e491e688ed2a3c90e2a27f2e328d560055fc756ee8901f512d24e3146c185ae",
+    "validation/evidence/reference-model/KGD-fine-core40-matched-step03-r2.json": "1e573f12d6e62f7be8eb561ecf4ba1b722ea8bd3125101afe4df91ee6ad20770",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/verify_saved_damage_kkt.py": "714c4e1f2e7e3a40b3c3d2cec4ddc95f4289e3d82178909c84d933f8fa6b1a35",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/damaged_grain_field_reference.py": "aa25527946fc578eea6ad57527803521a32dfd19c3229f3e9dc69aebd104e95f",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/model.py": "800a8ab8b723017ef1f7bc79df5a0ec383c7756217aa466d593c714122ff2bc5",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/circular_kgd_fields.py": "119d62f335eec0be4f7ab3dd709559cb5eb7ee26a0bdd961b80c51c824cad520",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/pressure_potential_direction.py": "11e719fbb6a1a5b3d0ee83713572d4ccc026ec8cfac6770d7008ffd6327e355f",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/batched_pressure_potential.py": "2baa47fcebd1e163fb37d81a18c929f89560c941bcdca8813921f5b8729d6cde",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/verify_saved_damage_history.py": "58089ecb8ae2d35852a5112802fc5964e91f8415b4f6eb17729fa65080acf184"
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "stage": "measurements_complete",
+  "commands": [
+    {
+      "stage": "pressure",
+      "arguments": [
+        "validation/reference_model/measure_accepted_water_pressure_distribution.py",
+        "physical-stiff-water-low-permeability-n24-through9p5ms-r1",
+        "--gate-prefix",
+        "physical-stiff-water-low-permeability-n24-through9p5ms-",
+        "--name",
+        "physical-stiff-water-low-permeability-n24-through9p5ms-pressure-r1"
+      ],
+      "exit_code": 0
+    },
+    {
+      "stage": "centerline",
+      "arguments": [
+        "validation/reference_model/measure_accepted_history_centerline.py",
+        "physical-stiff-water-low-permeability-n24-through9p5ms-r1",
+        "--domain-gate",
+        "physical-stiff-water-low-permeability-n24-through9p5ms-domain-r1",
+        "--name",
+        "physical-stiff-water-low-permeability-n24-through9p5ms-centerline-r1"
+      ],
+      "exit_code": 0
+    },
+    {
+      "stage": "opening",
+      "arguments": [
+        "validation/reference_model/measure_accepted_history_sections.py",
+        "--mode",
+        "opening",
+        "--domain-gate",
+        "physical-stiff-water-low-permeability-n24-through9p5ms-domain-r1",
+        "physical-stiff-water-low-permeability-n24-through9p5ms-r1",
+        "--name",
+        "physical-stiff-water-low-permeability-n24-through9p5ms-opening-r1",
+        "--tip-locations",
+        "physical-stiff-water-low-permeability-n24-through9p5ms-centerline-r1",
+        "--tip-threshold",
+        ".5",
+        "--state",
+        "-1",
+        "--straight-horizontal-symmetry"
+      ],
+      "exit_code": 0
+    },
+    {
+      "stage": "flow",
+      "arguments": [
+        "validation/reference_model/measure_accepted_history_sections.py",
+        "--mode",
+        "flow",
+        "--domain-gate",
+        "physical-stiff-water-low-permeability-n24-through9p5ms-domain-r1",
+        "physical-stiff-water-low-permeability-n24-through9p5ms-r1",
+        "--name",
+        "physical-stiff-water-low-permeability-n24-through9p5ms-flow-r1",
+        "--opening",
+        "physical-stiff-water-low-permeability-n24-through9p5ms-opening-r1"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "started_unix": 1796690620.9288447,
+  "observed_unix": 1796695056.3914404,
+  "passed": true,
+  "parent_execution_complete": false,
+  "snapshot_restart_qualified": false,
+  "propagation_or_opening_resolution_verified": false
+}

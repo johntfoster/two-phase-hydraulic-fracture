@@ -1,0 +1,44 @@
+scope: Short physical-compliance gas-water loading with nonzero frozen entropy viscosity
+status: verified_short_history_only
+case: gas-water-n24-four-step-EV-ledger-control-r1
+material:
+  constituents: [solid, gas, water]
+  beta_s: 0.04
+  physical_beta_s_per_Pa: 3.3333333333333335e-11
+  physical_water_viscosity_Pa_s: 0.001
+  physical_gas_viscosity_Pa_s: 1.8e-5
+discretization:
+  pressure: continuous_linear_plus_cell_constant_EG
+  saturation: continuous_linear_plus_cell_constant_EG
+  displacement: quadratic_continuous
+  shared_mass_flux: centered_conservative
+  stabilization: accepted_state_frozen_entropy_viscosity
+equations:
+  - eq:ct-damaged-grain-compliance
+  - eq:ct-mineral-pressure-residual
+  - eq:active-eg-phase-flux
+  - eq:active-eg-paired-rows
+  - eq:active-eg-entropy-form
+  - eq:active-eg-viscosity
+execution:
+  generator: reference_model/replay_compliant_gas_water_history.py
+  cells: [24, 24]
+  time_increment_s: 0.0005
+  final_time_s: 0.002
+  source_free_initial_steps: 1
+  loaded_steps: 3
+verification:
+  complete_proof: ../provenance/active-entropy-capillary-short-history-verification-20261207-r1.json
+  scalar_batch_qualification: ../provenance/batched-compliant-mass-entropy-qualification-20261207-r1.json
+  omitted_entropy_control: evidence/reference-model/gas-water-n24-four-step-entropy-ledger-control-r1.json
+  global_phase_mass_gate: 2e-9
+  element_phase_mass_rate_gate: 3e-8
+  scalar_batch_absolute_comparison_gate: 1e-12
+  mechanical_and_fluid_work_gates_unchanged: true
+  raw_pore_and_saturation_bounds_checked: true
+manuscript: ../sections/two_phase_active_entropy_checks.tex
+excluded_claims:
+  - propagating_crack_acceptance
+  - resolved_physical_opening
+  - mesh_convergence
+  - unconditional_energy_stability

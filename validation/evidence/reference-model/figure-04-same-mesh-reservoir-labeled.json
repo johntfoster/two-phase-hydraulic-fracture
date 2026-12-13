@@ -1,0 +1,64 @@
+{
+  "scope": "Explicit same-mesh pressure/damage reservoir with recorded source assumptions; not all-figure completion",
+  "cases": [
+    {
+      "case": "consolidation-reservoir-n80-t12-R10-Gc1em08-printed-rigid1",
+      "comparisons": {
+        "settlement": {
+          "maximum_absolute_published_difference": 0.029197313489544574,
+          "rms_published_difference": 0.011483722343707547,
+          "maximum_published_half_stroke": 0.00593798573349818,
+          "maximum_uniform_Biot_series_difference": 0.017833766347918556
+        },
+        "pressure": {
+          "maximum_absolute_published_difference": 0.10075116475889423,
+          "rms_published_difference": 0.038425534321114854,
+          "maximum_published_half_stroke": 0.016356627498257458,
+          "maximum_uniform_Biot_series_difference": 0.07744363273359756
+        }
+      }
+    },
+    {
+      "case": "consolidation-reservoir-n400-t80-R10-Gc1em08-printed-rigid1",
+      "comparisons": {
+        "settlement": {
+          "maximum_absolute_published_difference": 0.005711899075317106,
+          "rms_published_difference": 0.004592934910758668,
+          "maximum_published_half_stroke": 0.00593798573349818,
+          "maximum_uniform_Biot_series_difference": 0.01262265115421235
+        },
+        "pressure": {
+          "maximum_absolute_published_difference": 0.0059949241776304785,
+          "rms_published_difference": 0.0031105610457995043,
+          "maximum_published_half_stroke": 0.016356627498257458,
+          "maximum_uniform_Biot_series_difference": 0.010110626111408172
+        }
+      }
+    }
+  ],
+  "consecutive_case_differences": [
+    {
+      "first": 80,
+      "second": 400,
+      "first_steps": 12,
+      "second_steps": 80,
+      "first_printed": true,
+      "second_printed": true,
+      "maximum_interpolated_change": {
+        "settlement": 0.02049594204555194,
+        "pressure": 0.06863131650417886
+      }
+    }
+  ],
+  "source_sha256": {
+    "validation/evidence/reference-model/consolidation-reservoir-n80-t12-R10-Gc1em08-printed-rigid1.json": "15b88ce5196a0bee331639c27841a6de946e6e16ab607685724b93184e4f2e99",
+    "validation/evidence/reference-model/consolidation-reservoir-n80-t12-R10-Gc1em08-printed-rigid1-mass-reservoir.json": "9ab8c25933d4c5258f499d98e4462ade232b20ebbf56e40fcb8f4bf47e33177e",
+    "references/data/wilson-landis-published-curves/fig4-diffuse-settlement.csv": "72e7e3b12f1fd192bc2e280af5751c1c10cd70ca99fe37974bc11ac58cdbfdee",
+    "references/data/wilson-landis-published-curves/fig4-diffuse-pressure.csv": "447e4286183d11fb6f84136e0de03bac4c558512a5c9e7d78d8cc88cdb1cc079",
+    "validation/evidence/reference-model/consolidation-reservoir-n400-t80-R10-Gc1em08-printed-rigid1.json": "c74859533eca71bfd9b371255827a5a7743b75b6dfa88cebb24c9f5669663f37",
+    "validation/evidence/reference-model/consolidation-reservoir-n400-t80-R10-Gc1em08-printed-rigid1-mass-reservoir.json": "fd86963298345d79bb40f6480000e5b1dc78dcbc77d0be0d42a3f4be81270884"
+  },
+  "artifact": "build/reference-model/wilson-landis/figure-04-same-mesh-reservoir-labeled.pdf",
+  "artifact_sha256": "6f233574857fb6dd6035d7d35dbf37f0574084d63b5c303fe8d3e637be689639",
+  "driver_sha256": "4c68df847e54081de49ea3d57fe2af2d85521aa2a20f57586cae8d550220c01c"
+}

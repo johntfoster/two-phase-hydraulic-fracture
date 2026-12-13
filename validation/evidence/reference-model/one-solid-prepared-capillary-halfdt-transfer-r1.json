@@ -1,0 +1,43 @@
+{
+  "passed": true,
+  "scope": "Check preparation transfer and source-free stationarity before fluid injection.",
+  "case": "one-solid-prepared-intrinsic-capillary-fixed-start-dt0p005-r1",
+  "prepared_from": "one-solid-prepared-intrinsic-capillary-six-step-r3-prepare",
+  "source_free_first_step": 0.005,
+  "source_free_last_step": 0.01,
+  "source_free_states_checked": 3,
+  "exact_boundary_required": true,
+  "initial_and_first_step_boundary_displacement_maximum": 0.0,
+  "exact_boundary_passed": true,
+  "errors": {
+    "initial_ux": 7.589415207398531e-19,
+    "source_free_ux": 0.0,
+    "initial_uy": 8.604652244314971e-19,
+    "source_free_uy": 0.0,
+    "initial_d": 0.0,
+    "source_free_d": 0.0,
+    "source_free_pressure": 0.0,
+    "source_free_saturation": 0.0,
+    "source_free_fluid_velocity": 0.0
+  },
+  "gates": {
+    "initial_ux": 1e-10,
+    "source_free_ux": 1e-10,
+    "initial_uy": 1e-10,
+    "source_free_uy": 1e-10,
+    "initial_d": 1e-10,
+    "source_free_d": 1e-10,
+    "source_free_pressure": 1e-09,
+    "source_free_saturation": 1e-09,
+    "source_free_fluid_velocity": 1e-10
+  },
+  "raw_non_DOF_damage_output_is_not_the_test": true,
+  "physical_opening_or_propagation_agreement_established": false,
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/verify_prepared_intrinsic_transfer.py": "facad91d998a0b1240ef8f885922147c1fe9648310144f45542d89ebb2759aba",
+    "validation/evidence/reference-model/one-solid-prepared-intrinsic-capillary-fixed-start-dt0p005-r1.json": "16fa24c9364d22e11289ff25aef48bde9fde82391a59c60310b6604bff101f9f",
+    "validation/evidence/reference-model/one-solid-prepared-intrinsic-capillary-six-step-r3-prepare.json": "a4d027bac01fbbea09fc243054d3bc4e0fe7257bdc20c370ad8e99b8d2b1a606",
+    "build/reference-model/one-solid-prepared-intrinsic-capillary-fixed-start-dt0p005-r1.e": "4f90c27c55b275492f559254dac86b0f9901c613889948829b323fedc9517014",
+    "build/reference-model/one-solid-prepared-intrinsic-capillary-six-step-r3-prepare.e": "0a53e22d7f22dd2d3c466d846c26d3bfbf93c6aaf0cbc27fa90f7a582726628e"
+  }
+}

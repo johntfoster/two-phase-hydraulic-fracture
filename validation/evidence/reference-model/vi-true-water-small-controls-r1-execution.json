@@ -1,0 +1,142 @@
+{
+  "stage": "small_water_field_true_residual_and_balance_controls_passed",
+  "started_unix": 1796620309.9623544,
+  "stages": [
+    {
+      "stage": "rebuilt-direct",
+      "exit_code": 0,
+      "receipt": "validation/evidence/reference-model/vi-true-rebuild-water-n24-direct-r1.json"
+    },
+    {
+      "stage": "rebuilt-field-control",
+      "exit_code": 0,
+      "receipt": "validation/evidence/reference-model/vi-true-water-small-controls-r1-rebuilt-field-control.json"
+    },
+    {
+      "stage": "reduced-MPI2",
+      "exit_code": 0,
+      "receipt": "validation/evidence/reference-model/vi-true-water-n24-mpi2-r1.json"
+    },
+    {
+      "stage": "MPI2-fields",
+      "exit_code": 0,
+      "receipt": "validation/evidence/reference-model/vi-true-water-small-controls-r1-MPI2-fields.json"
+    },
+    {
+      "stage": "MPI2-true-residuals",
+      "exit_code": 0,
+      "receipt": "validation/evidence/reference-model/vi-true-water-small-controls-r1-MPI2-true-residuals.json"
+    },
+    {
+      "stage": "MPI2-transfer",
+      "exit_code": 0,
+      "receipt": "validation/evidence/reference-model/vi-true-water-small-controls-r1-MPI2-transfer.json"
+    },
+    {
+      "stage": "MPI2-domain",
+      "exit_code": 0,
+      "receipt": "validation/evidence/reference-model/vi-true-water-small-controls-r1-MPI2-domain.json"
+    },
+    {
+      "stage": "MPI2-mass",
+      "exit_code": 0,
+      "receipt": "validation/evidence/reference-model/vi-true-water-small-controls-r1-MPI2-mass.json"
+    },
+    {
+      "stage": "MPI2-mechanical",
+      "exit_code": 0,
+      "receipt": "validation/evidence/reference-model/vi-true-water-small-controls-r1-MPI2-mechanical.json"
+    },
+    {
+      "stage": "MPI2-essential-work",
+      "exit_code": 0,
+      "receipt": "validation/evidence/reference-model/vi-true-water-small-controls-r1-MPI2-essential-work.json"
+    },
+    {
+      "stage": "MPI2-fluid-work",
+      "exit_code": 0,
+      "receipt": "validation/evidence/reference-model/vi-true-water-small-controls-r1-MPI2-fluid-work.json"
+    },
+    {
+      "stage": "reduced-MPI1",
+      "exit_code": 0,
+      "receipt": "validation/evidence/reference-model/vi-true-water-n24-mpi1-r1.json"
+    },
+    {
+      "stage": "MPI1-fields",
+      "exit_code": 0,
+      "receipt": "validation/evidence/reference-model/vi-true-water-small-controls-r1-MPI1-fields.json"
+    },
+    {
+      "stage": "MPI1-true-residuals",
+      "exit_code": 0,
+      "receipt": "validation/evidence/reference-model/vi-true-water-small-controls-r1-MPI1-true-residuals.json"
+    }
+  ],
+  "worker_placements": [
+    {
+      "stage": "rebuilt-direct",
+      "pid": 3061203,
+      "birth_ticks": 7262268,
+      "rank": 0,
+      "cpu": 9
+    },
+    {
+      "stage": "rebuilt-direct",
+      "pid": 3061204,
+      "birth_ticks": 7262268,
+      "rank": 1,
+      "cpu": 11
+    },
+    {
+      "stage": "rebuilt-direct",
+      "pid": 3066666,
+      "birth_ticks": 7264980,
+      "rank": 0,
+      "cpu": 9
+    },
+    {
+      "stage": "rebuilt-direct",
+      "pid": 3066667,
+      "birth_ticks": 7264980,
+      "rank": 1,
+      "cpu": 11
+    },
+    {
+      "stage": "reduced-MPI2",
+      "pid": 3123809,
+      "birth_ticks": 7283521,
+      "rank": 0,
+      "cpu": 9
+    },
+    {
+      "stage": "reduced-MPI2",
+      "pid": 3123810,
+      "birth_ticks": 7283521,
+      "rank": 1,
+      "cpu": 11
+    },
+    {
+      "stage": "reduced-MPI1",
+      "pid": 3217795,
+      "birth_ticks": 7327367,
+      "rank": 0,
+      "cpu": 9
+    }
+  ],
+  "scope": "Small single-water controls for the compact inactive field mapping, before any refined replay. Exact rebuilt direct baseline, two-rank Schur fields and true residuals, independent balance gates, then serial equivalence.",
+  "library_sha256": "6163b11dd70814a69d2da37efe6e5456a51b6d0fbd1b778d15df848e58493da6",
+  "propagation_verified": false,
+  "refined_opening_qualified": false,
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/run-vi-true-water-small-controls-r1.py": "357ddd5b4ab8c09dc2bf1ff937ab7d52c414d9f3f50002c65ef8e6e4e89ff878",
+    "validation/evidence/reference-model/vi-field-split-cohort3-build-r1.json": "716a09dbe86bf945922f5604157f257de3ff2627c89af897e52415eb0acdd483",
+    ".agent-runtime/vi-field-split-cohort-r3/source-manifest-r1.json": "cb6e023764a5f50d7122123b77ef77d86634c1d6a1be3c3595d081454f8f9e2d",
+    "validation/reference_model/prepared_true_residual_vi_schur_fracture.py": "d57562def4a91213ccf004bb61c5e9fced78f773d89c5fc967dac5e723bcf276",
+    "validation/reference_model/verify_solver_cohort_rebuild_fields.py": "7431ff1352da2e848b896af569e3c479ddfcbeab01cc002f53af6355b2902bae",
+    "validation/reference_model/verify_true_linear_residuals.py": "716985938b700ba7295939d24062475fbb4c936bbabc1673b73138d43cc13ea9"
+  },
+  "observed_unix": 1796621206.3486953,
+  "passed": true,
+  "capillary_two_fluid_and_refined_mesh_gates_pending": true
+}

@@ -1,0 +1,43 @@
+status: experimental_not_compiled_or_adopted
+authority:
+  - eq:ct-tractions
+  - eq:ct-flow-reference-weak
+  - eq:active-velocity-pressure-face
+derivation: references/notes/intrinsic-pressure-work-by-parts.md
+prescribed_work_control: validation/evidence/reference-model/intrinsic-phase-pressure-weak-work-identity-r1.json
+configuration: reference mesh; cofactor equals J F inverse transpose
+space: continuous intrinsic velocity; EG1 phase pressures and saturation; quadratic displacement
+objects:
+  ADFractureFluidBalance:
+    family: material
+    change: optional reference pressure-gradient property selects equivalent pressure volume work
+    retained: [intrinsic shear, phase fraction, phase density, phase mass flux, Darcy drag, inertia, imposed gradient]
+    restriction: intrinsic velocity and active intrinsic Newtonian shear only
+  ADFracturePhasePressureGradient:
+    family: material
+    consumes: [water pressure, pressure enrichment, gas saturation, saturation enrichment, constant capillary curvature]
+    returns: reference gradient of the active phase pressure
+    AD: pressure and saturation gradient columns; P0 gradients zero within cells
+  ADFracturePressureJumpFace:
+    family: DG momentum kernel
+    consumes: [phase fraction, phase pressure jump, J, F inverse]
+    work: minus mean fraction times pressure jump times common cofactor normal and continuous test
+    AD: both element and neighbor states, including geometry
+  ADFracturePressureExteriorWork:
+    family: integrated boundary condition
+    consumes: [phase fraction, full intrinsic pressure, J, F inverse]
+    work: minus phase fraction times pressure times cofactor normal and test
+    retained: existing applied traction functionals
+required_checks:
+  - default-path regression
+  - variable-fraction volume, interface and nonzero exterior test work
+  - volume, interface and exterior AD Jacobian actions
+  - gas capillary-pressure and enrichment columns
+  - finite-map and quadrature convergence
+  - pure-phase and two-fluid coupled field/mass/work checks
+  - actual thin-element physical opening tests
+unchanged:
+  - finite pressure-coupling energy and damage law
+  - phase masses, pressure penalty and paired entropy mass fluxes
+  - intrinsic relative-flux viscous fraction-gradient term
+  - default and named legacy benchmark paths

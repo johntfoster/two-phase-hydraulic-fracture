@@ -1,0 +1,78 @@
+{
+  "scope": "Additional existing compliant-skeleton water case with pressure-work evaluation: physical G1MPa,K2.5MPa,Ks30GPa,mu0.001Pa s,k1e-18; same EG/Q2 law and own fresh inventories. Independent original gates remain required; no opening-resolution claim.",
+  "command": [
+    ".agent/shared/skills/setup-moose-conda/scripts/moose_conda_env.sh",
+    "run",
+    "--",
+    "python3",
+    "validation/reference_model/prepared_intrinsic_pressure_gradient_elided_preparation.py",
+    "--cells",
+    "24",
+    "--gas",
+    "0",
+    "--dt",
+    ".05",
+    "--end",
+    "1",
+    "--rate",
+    ".01",
+    "--well-half-width",
+    ".75",
+    "--source-start-time",
+    ".05",
+    "--quadrature-order",
+    "SEVENTH",
+    "--grain-compliance",
+    "physical",
+    "--physical-data-json",
+    "validation/reference_model/cases/physical-compliant-skeleton-water-low-permeability-r1.json",
+    "--scale-pressure",
+    "1000000",
+    "--scale-time",
+    "1",
+    "--mpi-ranks",
+    "1",
+    "--app",
+    ".agent-runtime/intrinsic-pressure-gradient-cohort-r1/moose_app/four_phase_fracture-opt",
+    "--name",
+    "pressure-work-compliant-skeleton-low-permeability-n24-t1-r1",
+    "--prepared-from",
+    "pressure-work-compliant-skeleton-low-permeability-n24-preparation-r1-prepare"
+  ],
+  "process_address_space_limit_bytes": 4294967296,
+  "local_MUMPS_factor_caps_MB": {
+    "solid_damage": 2048,
+    "fluid": 2048
+  },
+  "global_memory_floor_bytes": 6442450944,
+  "global_disk_floor_bytes": 2147483648,
+  "worker_placements": [
+    {
+      "pid": 2420262,
+      "birth_ticks": 17782398,
+      "rank": 0,
+      "cpu": 12,
+      "limits": "Limit                     Soft Limit           Hard Limit           Units     \nMax cpu time              unlimited            unlimited            seconds   \nMax file size             unlimited            unlimited            bytes     \nMax data size             unlimited            unlimited            bytes     \nMax stack size            8388608              unlimited            bytes     \nMax core file size        0                    unlimited            bytes     \nMax resident set          unlimited            unlimited            bytes     \nMax processes             254756               254756               processes \nMax open files            1048576              1048576              files     \nMax locked memory         8414863360           8414863360           bytes     \nMax address space         4294967296           4294967296           bytes     \nMax file locks            unlimited            unlimited            locks     \nMax pending signals       254756               254756               signals   \nMax msgqueue size         819200               819200               bytes     \nMax nice priority         0                    0                    \nMax realtime priority     0                    0                    \nMax realtime timeout      unlimited            unlimited            us        \n"
+    }
+  ],
+  "started_unix": 1796725466.150379,
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/run-pressure-work-compliant-skeleton-low-permeability-n24-t1-r1.py": "d062d4ac0acff4e0e2268db95bedb25e7a82096b3179925ba366e515f26f599a",
+    "validation/reference_model/prepared_intrinsic_pressure_gradient_elided_preparation.py": "d63a7b2370790b80e85626f16fd5a7cd74e7a19a7cad4f4cce1a2b1183e8d0c6"
+  },
+  "child": {
+    "pid": 2415187,
+    "birth_ticks": 17775085
+  },
+  "observed_unix": 1796728795.5066679,
+  "MemAvailable_bytes": 37263974400,
+  "disk_available_bytes": 3559735296,
+  "owned_mpi": {
+    "pid": 2420248,
+    "birth_ticks": 17782385
+  },
+  "stage": "diagnostic_terminal",
+  "wrapper_exit_code": 0,
+  "finished_unix": 1796728796.507326,
+  "loaded_flow_accepted": false
+}

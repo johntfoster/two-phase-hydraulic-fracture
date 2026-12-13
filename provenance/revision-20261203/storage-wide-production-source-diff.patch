@@ -1,0 +1,30 @@
+--- b385/moose_app/src/materials/ADReferenceDamageEnergy.C
++++ df53/moose_app/src/materials/ADReferenceDamageEnergy.C
+@@ -311,8 +311,11 @@
+       for (unsigned j=0;j<3;++j)
+         delta_J+=old_cofactor(i,j)*delta_H(i,j)+delta_cofactor(i,j)*oldF(i,j);
+     delta_pore_volume=delta_J;
+-    delta_logJ=log1p(delta_J/oldF.det());
+     old_logJ=logVolumeFromGradient(_old_storage_u_gradient[_qp]);
++    const ADReal relative_delta_J=delta_J/oldF.det();
++    // A large contraction can round delta_J/J_old to -1 at positive J.
++    delta_logJ=std::abs(MetaPhysicL::raw_value(relative_delta_J))<.5 ?
++        log1p(relative_delta_J) : logJ-old_logJ;
+     old_damage=(*_old_storage_values[0])[_qp];
+     old_pw=(*_old_storage_values[1])[_qp]+(*_old_storage_values[2])[_qp];
+     old_S=(*_old_storage_values[3])[_qp]+(*_old_storage_values[4])[_qp];
+@@ -365,8 +368,12 @@
+       const ADReal delta_pE=delta_pw+_capillary_curvature*(S+old_S)*delta_S/2;
+       const ADReal delta_c=-compression*delta_chi, delta_x=-(_K[s]/_Ks[s])*delta_chi;
+       const ADReal delta_b=c*(delta_pE+delta_h)+delta_c*(old_pE+old_h);
+-      const ADReal delta_z=mineralLogIncrement(_phi0[s],c*(pE+h)*old_r,
+-          x*delta_logJ+delta_x*old_logJ-delta_b*old_r);
++      ADReal delta_z=z-old_z;
++      // The incremental equation retains small changes; its large negative
++      // roots instead suffer cancellation between B*expm1(delta_z) and D.
++      if (std::abs(MetaPhysicL::raw_value(delta_z))<.125)
++        delta_z=mineralLogIncrement(_phi0[s],c*(pE+h)*old_r,
++            x*delta_logJ+delta_x*old_logJ-delta_b*old_r);
+       delta_pore_volume-=old_mass*old_r*expm1(delta_z)/_rho0[s]+(mass-old_mass)*r/_rho0[s];
+     }
+     const ADReal phi=mass*r/(J*_rho0[s]), factor=mass/(_phi0[s]*_rho0[s]);

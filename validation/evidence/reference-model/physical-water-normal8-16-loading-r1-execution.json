@@ -1,0 +1,101 @@
+{
+  "stage": "stopped_for_inspection",
+  "started_unix": 1796603306.347901,
+  "stages": [
+    {
+      "stage": "physical-water-normal8-two-step-r1-loading",
+      "exit_code": 1,
+      "receipt": "validation/evidence/reference-model/physical-water-normal8-two-step-r1.json"
+    }
+  ],
+  "worker_placements": [
+    {
+      "stage": "physical-water-normal8-two-step-r1-loading",
+      "pid": 2146420,
+      "birth_ticks": 5561590,
+      "cpu": 4,
+      "tasks": [
+        {
+          "tid": 2146420,
+          "before": [
+            0,
+            8
+          ],
+          "after": [
+            4
+          ]
+        }
+      ]
+    },
+    {
+      "stage": "physical-water-normal8-two-step-r1-loading",
+      "pid": 2146421,
+      "birth_ticks": 5561590,
+      "cpu": 5,
+      "tasks": [
+        {
+          "tid": 2146421,
+          "before": [
+            1,
+            9
+          ],
+          "after": [
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "stage": "physical-water-normal8-two-step-r1-loading",
+      "pid": 2146423,
+      "birth_ticks": 5561590,
+      "cpu": 7,
+      "tasks": [
+        {
+          "tid": 2146423,
+          "before": [
+            3,
+            11
+          ],
+          "after": [
+            7
+          ]
+        }
+      ]
+    },
+    {
+      "stage": "physical-water-normal8-two-step-r1-loading",
+      "pid": 2146422,
+      "birth_ticks": 5561590,
+      "cpu": 6,
+      "tasks": [
+        {
+          "tid": 2146422,
+          "before": [
+            2,
+            10
+          ],
+          "after": [
+            6
+          ]
+        }
+      ]
+    }
+  ],
+  "scope": "First1ms physical-viscosity flow on two independently equilibrated normal-refined meshes, with the original default permeability. These loaded-state and conservation checks do not establish propagating-crack resolution or the tight-permeability family range.",
+  "propagation_verified": false,
+  "opening_resolution_verified": false,
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/run-normal-refined-water-loading-r1.py": "a47af50f3d59b02a0964a8de22d1ed533cc2804603243da308902fa7630d7965",
+    "validation/reference_model/prepared_checkpointed_compliant_fracture.py": "bf942f6a69288f1bac555de0cb63bcbdb9784e2ba24c3e398497488980516afa",
+    "validation/reference_model/audit_compliant_fracture.py": "0c8d1531abfd2fe05a43031a2e7b1a7f21872d3e2cd57f2b06bba9d4992116e1",
+    "validation/reference_model/audit_compliant_essential_work.py": "6d8cd2e4952812f0e83385457a7b7d9813352027aa7977fe3505120ff2e93380",
+    "validation/reference_model/audit_qualified_compliant_domain.py": "80d96b5efa10c22bd05e94752ffff458b4dbc368306259e6dc0a7198b474ef61",
+    "validation/reference_model/verify_prepared_intrinsic_transfer.py": "d127f1edfedc8113d1b8d2d6bb34408767cbb681408643ee5ef290439c296064",
+    "validation/evidence/reference-model/physical-water-normal8-16-preparations-r1-execution.json": "40b4032763ac89c9fb4618fca5d6358093d065f94b1148badc79bad5895d2967"
+  },
+  "observed_unix": 1796606694.3656218,
+  "passed": false,
+  "error": "AssertionError()",
+  "traceback": "Traceback (most recent call last):\n  File \"/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/run-normal-refined-water-loading-r1.py\", line 37, in <module>\n    cmd=['.agent/shared/skills/setup-moose-conda/scripts/moose_conda_env.sh','run','--','python3',str(entry),'--name',case,'--prepared-from',prep,'--preparation-initial-guess',guess,'--grain-compliance','physical','--mpi-ranks','4','--cells','96','--mesh-file',f'build/reference-model/physical-water-loaded-normal8-16-plan-r2/target{target}.msh','--well-half-width','.75','--rate','.01','--dt','.05','--end','.1','--quadrature-order','SEVENTH'];run(case+'-loading',cmd,E/(case+'.json'),execution=True)\n                                                                                                                                                                                                                                                                                                                                                                                                                                                             ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/run-normal-refined-water-loading-r1.py\", line 27, in run\n    if execution:assert code==0 and r['exit_code']==0 and r['all_ranks_library_verified'] and r['library_unchanged'] and r['parameters']['beta_s']==1/r['parameters']['material']['K_s']\n                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+}

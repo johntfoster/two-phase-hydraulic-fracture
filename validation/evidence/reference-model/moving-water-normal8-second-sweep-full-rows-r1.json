@@ -1,0 +1,63 @@
+{
+  "scope": "Evaluate every original static equation on the saved split-initializer state.\n\nReport the original independent state gates without claiming monolithic\nsolver convergence or changing the preparation acceptance protocol.\n",
+  "diagnostic_completed": true,
+  "case": "moving-water-normal8-second-sweep-mechanics-r1",
+  "all_original_field_rows_evaluated": true,
+  "independent_state": {
+    "free_displacement_residual_divided_by_G": 1.676132106373518e-13,
+    "damage_KKT_divided_by_reference_effective_Gc": 0.005900995672586061,
+    "energy": 0.015728084076808972,
+    "omission_controls": {
+      "without_gradient": 0.01450618863031945,
+      "without_local": 0.014506176845687762
+    },
+    "damage_bounds_passed": true,
+    "fixed_seed_error": 0.0,
+    "maximum_pin_displacement_error": 0.0,
+    "sampled_domain": {
+      "volume": {
+        "minimum_J": 0.9952299632634807,
+        "minimum_reference_pore_volume": 0.1952304081694325,
+        "passed": true
+      },
+      "facet": {
+        "minimum_J": 0.9449679869025175,
+        "minimum_reference_pore_volume": 0.14496970654476116,
+        "passed": true
+      },
+      "corner": {
+        "minimum_J": 0.9448991071041317,
+        "minimum_reference_pore_volume": 0.14490082696574746,
+        "passed": true
+      }
+    },
+    "force_gate": 1e-10,
+    "damage_KKT_gate": 0.0001,
+    "force_gate_passed": true,
+    "damage_KKT_gate_passed": false
+  },
+  "compiled_energy": 0.015728084076809,
+  "relative_compiled_energy_error": 1.7763568394002505e-15,
+  "selected_original_state_gates": {
+    "force": true,
+    "damage_KKT": false,
+    "energy": true,
+    "damage_bounds": true,
+    "fixed_seed": true,
+    "rigid_pins": true,
+    "sampled_domain": true
+  },
+  "all_selected_original_state_gates_passed": false,
+  "monolithic_solver_convergence_established": false,
+  "preparation_protocol_changed": false,
+  "physical_initialization_qualified": false,
+  "physical_opening_gate9_qualified": false,
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/audit_static_split_full_rows_r2.py": "41d4460c1b36aa013e12054c1a56af9a2546be17a71a0a1a98249a864791f159",
+    "validation/evidence/reference-model/moving-water-static-snapshot-reader-control-r1.json": "da75180ed7bc21b8a8d8d6c8199fed0491d8f53b395c55252bc3d1400e1646e6",
+    "validation/evidence/reference-model/moving-water-normal8-second-sweep-mechanics-r1.json": "ffc478a431668e80ac14817c5273b4136f26dd0cd557d39ca26ed2971803e5a2",
+    "build/reference-model/moving-water-normal8-second-sweep-mechanics-r1.e": "72107c076526833c0679cd91bfff35f2fa31d93df78e5af74e6aed80b54bd9f9",
+    "validation/reference_model/evaluate_preparation_snapshot_r1.py": "105a5109432c8a16c3a49c829d12d699fdbbd25e264e9596c2d60310e7203ca8",
+    "validation/reference_model/verify_traction_free_preparation_equilibrium_r2.py": "187f581fe08ce0485f2db2993ddefa899cd12d586b5e565cb36075c8e5df7b30"
+  }
+}

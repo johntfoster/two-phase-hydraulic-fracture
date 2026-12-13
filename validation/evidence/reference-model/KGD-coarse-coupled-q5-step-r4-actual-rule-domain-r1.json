@@ -1,0 +1,83 @@
+{
+  "scope": "Independently sample finite circular KGD states at volume, face and corner points.\n\nThese samples supplement solver-point checks; they do not certify positivity\nat every point of a quadratic cell. No clipping or phase appearance is used.\n",
+  "case": "KGD-coarse-coupled-q5-step-r4",
+  "passed": true,
+  "execution_exit_code": 0,
+  "accepted_steps": 1,
+  "requested_end": 292743.0834960937,
+  "last_accepted_time": 292743.0834960937,
+  "requested_time_reached": true,
+  "diagnostic_scope": "completed_execution",
+  "records": [
+    {
+      "time": 272743.0834960937,
+      "minimum_pore_fraction": {
+        "volume": 0.0009994656387680874,
+        "face": 0.0009743690409861329,
+        "corner": 0.0009743688903815587
+      },
+      "minimum_J": 0.9999742751035384,
+      "raw_damage_range": [
+        1.3163656485011835e-07,
+        1.0
+      ],
+      "worst": {
+        "element": 0,
+        "kind": "corner",
+        "local_coordinates": [
+          -1.0,
+          1.0
+        ],
+        "reference_position": [
+          0.0,
+          0.5
+        ],
+        "pore_fraction": 0.0009743688903815587,
+        "J": 0.9999742751035384,
+        "damage": 0.9698397742161541,
+        "pressure": 1.4757218284983407e-06
+      },
+      "passed": true
+    },
+    {
+      "time": 292743.0834960937,
+      "minimum_pore_fraction": {
+        "volume": 0.0009994695466916856,
+        "face": 0.0009895427762607754,
+        "corner": 0.0009895427504097326
+      },
+      "minimum_J": 0.9999895079419543,
+      "raw_damage_range": [
+        1.49084407807558e-07,
+        1.0
+      ],
+      "worst": {
+        "element": 0,
+        "kind": "corner",
+        "local_coordinates": [
+          -1.0,
+          1.0
+        ],
+        "reference_position": [
+          0.0,
+          0.5
+        ],
+        "pore_fraction": 0.0009895427504097326,
+        "J": 0.9999895079419543,
+        "damage": 0.9718638139287485,
+        "pressure": 1.4424252480420216e-06
+      },
+      "passed": true
+    }
+  ],
+  "points_per_element_per_state": 25,
+  "raw_fields_used_without_clipping": true,
+  "global_polynomial_positivity_certificate": false,
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/verify_circular_kgd_admissibility.py": "799305e53f9436da6a7ddbaae911c1bb490e1652579dfc63c9ba05de509c5138",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/circular_kgd_fields.py": "119d62f335eec0be4f7ab3dd709559cb5eb7ee26a0bdd961b80c51c824cad520",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/batched_pressure_potential.py": "2baa47fcebd1e163fb37d81a18c929f89560c941bcdca8813921f5b8729d6cde",
+    "validation/evidence/reference-model/KGD-coarse-coupled-q5-step-r4.json": "b43a085078ce8a619712bdca9e87a44a75e75ac59c805106f0a2440775337aa9",
+    "build/reference-model/wilson-landis/KGD-coarse-coupled-q5-step-r4.e": "407cc38062c641d84937bf2fdcf94ce2f2670e2f5762e336e2975d24e8ce1b88"
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "scope": "Verify MOOSE import of a checked graded QUAD9 mesh, including boundaries.\n\nMesh-only infrastructure check for GOAL item 9; no equilibrium or flow solve.\n",
+  "passed": true,
+  "exit_code": 0,
+  "observed_process": {
+    "pid": 2255620,
+    "libraries": {
+      "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/hydraulic-small-opening-cohort-r2/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "207202fcdf5585252d9ceb2256eec2545a47d1768ea69fd419ce086a98e06903"
+    }
+  },
+  "library_sha256": "207202fcdf5585252d9ceb2256eec2545a47d1768ea69fd419ce086a98e06903",
+  "nodes": 6953,
+  "elements": 1632,
+  "boundary_names": [
+    "",
+    "bottom",
+    "left",
+    "right",
+    "starter",
+    "top"
+  ],
+  "bulk_subdomain_id": 1,
+  "command": [
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/hydraulic-small-opening-cohort-r2/moose_app/four_phase_fracture-opt",
+    "--n-threads=1",
+    "-i",
+    ".agent-runtime/reference-model/transverse-graded-MOOSE-import-r1/mesh.i",
+    "--mesh-only",
+    "build/reference-model/transverse-graded-MOOSE-import-r1.e"
+  ],
+  "coupled_field_auditors_ready": false,
+  "coupled_flow_or_propagation_verified": false,
+  "opening_resolution_item9": "outstanding",
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/verify_transverse_mesh_import.py": "314f5525cec2b5bf7cb1422f797f491c5a4d02ff1c421ed4dda1dbd0dccf4c54",
+    "validation/evidence/reference-model/transverse-graded-geometry-source-controls-r1.json": "fb5d0308c9f3f0909e45d6a0dde532a82bcac14343cd4c36c0f0180cc023414e",
+    "build/reference-model/transverse-graded-geometry-source-controls-r1/normal84.msh": "e4d0b7db59f1a152b0b22dbf70df0d30f1eb00072180e7c87436c7887a8c1596",
+    ".agent-runtime/reference-model/transverse-graded-MOOSE-import-r1/mesh.i": "03f3243f938e98849dc8206e55e5e556f16a99ccd8fea4e4f5a96d5505541100",
+    ".agent-runtime/reference-model/transverse-graded-MOOSE-import-r1/mesh-only.log": "8ed0af362fe0f1f50a25ee6f0765db1151c9675243c6c4c7021f045b19b88d57",
+    "build/reference-model/transverse-graded-MOOSE-import-r1.e": "f980ec07a20ff556b77120c6e5f42c9dc15b4719e4a889c82329f5fcba13382c",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/hydraulic-small-opening-cohort-r2/moose_app/four_phase_fracture-opt": "7ac436fb61aabde7950da0afb253c1204dbb400ac2e36f334ba610dfeaabf373",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/hydraulic-small-opening-cohort-r2/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "207202fcdf5585252d9ceb2256eec2545a47d1768ea69fd419ce086a98e06903"
+  }
+}

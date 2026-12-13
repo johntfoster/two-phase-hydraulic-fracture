@@ -1,0 +1,73 @@
+{
+  "scope": "Combined finite-material, fluid and circular-exterior endpoint weak work.\n\nRetain signed material/exterior backward-Euler remainders separately from\nphysical dissipation and numerical pressure work. This is a short-run work\ngate, not an energy-stability theorem or propagation convergence result.\n",
+  "passed": true,
+  "case": "circular-kgd-shifted-tight-mpi1-r1",
+  "maximum_modal_projection_defect": 6.927637630131607e-24,
+  "relative_work_gate": 2e-06,
+  "opening_scale": 0.01,
+  "comparison_normalized_modal_projection_defect": 6.927637630131607e-22,
+  "comparison_normalized_mean_normal_flux": 1.5949107351956797e-26,
+  "maximum_outer_face_mean_reference_normal_volume_flux": 1.5949107351956797e-34,
+  "current_normal_to_total_relative_volume_flux_L2_ratio": [
+    0.0,
+    0.01353198183846711,
+    0.013913941386230633
+  ],
+  "pointwise_impermeability_at_finite_resolution": false,
+  "records": [
+    {
+      "time": 10.0,
+      "relative_weak_work_defect": 4.989540927205832e-10,
+      "comparison_time": 1e-05,
+      "absolute_weak_work_defect": -5.910957946262932e-25,
+      "source_power": 1.1846696985754756e-15,
+      "physical_heating": 5.827639736183932e-18,
+      "numerical_pressure_work": 3.033670865670677e-17,
+      "pressure_potential_direction_power": -1.2567807482167436e-18,
+      "endpoint_pressure_storage_work": 1.149728869973127e-15,
+      "exterior_traction_power": 3.3261548770495267e-20,
+      "interior_energy_rate": 5.73864103720318e-16,
+      "exterior_energy_rate": 1.7327928998460717e-20,
+      "signed_material_BE_remainder": 5.746079855045922e-16,
+      "signed_exterior_BE_remainder": 1.593361977203455e-20,
+      "total_energy_defect_after_measured_remainders": -5.910958057726128e-25,
+      "new_upper_bound_damage_vertices": 0,
+      "passed": true
+    },
+    {
+      "time": 20.0,
+      "relative_weak_work_defect": 3.002455463486911e-10,
+      "comparison_time": 2e-05,
+      "absolute_weak_work_defect": 7.007201260834065e-25,
+      "source_power": 2.333823547442809e-15,
+      "physical_heating": 2.245501363890554e-17,
+      "numerical_pressure_work": 1.0184756437753182e-16,
+      "pressure_potential_direction_power": -2.4174345336874175e-18,
+      "endpoint_pressure_storage_work": 2.211873587185433e-15,
+      "exterior_traction_power": 6.481607390626301e-20,
+      "interior_energy_rate": 1.6635510482540063e-15,
+      "exterior_energy_rate": 4.898429113707099e-20,
+      "signed_material_BE_remainder": 5.459051043977391e-16,
+      "signed_exterior_BE_remainder": 1.5831782769192018e-20,
+      "total_energy_defect_after_measured_remainders": 7.007201555681903e-25,
+      "new_upper_bound_damage_vertices": 0,
+      "passed": true
+    }
+  ],
+  "exterior_energy": [
+    4.2378773431265005e-22,
+    1.7370307771891982e-19,
+    6.635459890896297e-19
+  ],
+  "propagation_or_energy_stability_established": false,
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/verify_circular_kgd_work.py": "c78cd9f71d1b22b77db79743b440c99fe995bf04bfca5ac3c550216a323ae32b",
+    "validation/evidence/reference-model/circular-kgd-shifted-mpi1-mass-r1.json": "02f7c2025337e20606384d4ed3d77be14286975ac3e5310f75de3c574cb5a357",
+    "validation/evidence/reference-model/circular-kgd-shifted-tight-mpi1-r1.json": "184ec1390ca5a59e05458b1b82818d933847da309dabfca53875d1b54b48141e",
+    "build/reference-model/wilson-landis/circular-kgd-shifted-tight-mpi1-r1.e": "1f972f16b825b55ffa9af00367d96aba4844969bead490a997b2c310c3ea01ef",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/circular_kgd_fields.py": "119d62f335eec0be4f7ab3dd709559cb5eb7ee26a0bdd961b80c51c824cad520",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/pressure_potential_direction.py": "11e719fbb6a1a5b3d0ee83713572d4ccc026ec8cfac6770d7008ffd6327e355f",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/batched_pressure_potential.py": "2baa47fcebd1e163fb37d81a18c929f89560c941bcdca8813921f5b8729d6cde",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/verify_circular_exterior.py": "3f0c03d29cfe85e9e9146238b394813c3dd403d6de99b7177c1b9c969fa71706"
+  }
+}

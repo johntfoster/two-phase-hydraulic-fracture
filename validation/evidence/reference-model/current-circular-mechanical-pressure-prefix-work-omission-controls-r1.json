@@ -1,0 +1,21 @@
+{
+  "passed": true,
+  "scope": "Triangle-inequality lower bounds on combined work defects after omitting pressure work or exterior far-motion work. Each bound exceeds the unchanged2e-6 work gate.",
+  "records": [
+    {
+      "time": 1.01,
+      "normalized_missing_pressure_lower_bound": 0.9999999999650118,
+      "normalized_missing_far_motion_lower_bound": 0.0034855764884735483
+    },
+    {
+      "time": 1.02,
+      "normalized_missing_pressure_lower_bound": 0.9999999999718707,
+      "normalized_missing_far_motion_lower_bound": 0.003483664933762794
+    }
+  ],
+  "relative_gate": 2e-06,
+  "formula": "abs(omitted_power)/max(abs(pressure_power),abs(far_power),abs(field_power),1e-20) - relative_combined_energy_defect",
+  "bindings": {
+    "validation/evidence/reference-model/current-circular-mechanical-pressure-prefix-loaded-work-r1.json": "0573eb2d642d96f840f60abf2637d1ef77760f8cf91222074f47a874db237364"
+  }
+}

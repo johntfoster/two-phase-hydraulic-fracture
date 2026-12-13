@@ -1,0 +1,122 @@
+{
+  "recorded_utc": "2026-12-09T06:17:28.687498+00:00",
+  "previous_goal_turn_classification": "verified wait",
+  "current_goal_turn_classification": "progress: quantified unclipped viscosity pressure discrepancy, rendered standalone diagnostic, integrated source-scoped numbers in canonical paper and inspected pages",
+  "canonical_manuscript_manifest": "validation/evidence/reference-model/KGD-unclipped-viscosity-pressure-r1-manuscript.json",
+  "pages": 70,
+  "figure_count": 13,
+  "all_figure_bindings_verified": true,
+  "text_page": 67,
+  "figure13_page": 69,
+  "unclipped_comparison": "validation/evidence/reference-model/KGD-viscosity-unclipped-pressure-comparison-r1.json",
+  "endpoint": {
+    "volume": 0.15001999999999996,
+    "computed_pressure_over_sigma0": 0.5480605551566349,
+    "source_midpoint": 0.46623828771335557,
+    "source_lower": 0.41957830141506025,
+    "source_upper": 0.5128982740116509,
+    "relative_midpoint_difference": 0.17549452629592668,
+    "signed_excess_above_upper_stroke": 0.03516228114498399,
+    "relative_excess_above_upper_stroke": 0.06855605278208686,
+    "bracketing_raw_volumes": [
+      0.15,
+      0.16
+    ]
+  },
+  "canonical_source_pdf_snapshot": ".archive/KGD-unclipped-viscosity-paper-snapshot-20261209-r1",
+  "predecessor_archive_limitation": "Archive path normalization failed before the rebuild; the old changed source was recovered exactly. Missing old PDF/aux/log copies are explicit in the recovery manifest.",
+  "producers": [
+    {
+      "name": "KGD-constraint-profile-range-MPI4-r3",
+      "handle": {
+        "pid": 3724337,
+        "birth_ticks": 24560826,
+        "script": ".agent-runtime/queue-KGD-constraint-profile-range-MPI4-r3.py",
+        "script_sha256": "f8ba58d55b082d21fb2724a15ac6863ea102ca9d900e396678fea85d43b953c0"
+      },
+      "live_verified": true,
+      "stage": "KGD-constraint-profile-range-mpi4-t1p31002-r3",
+      "latest_step": [
+        "Time Step 49, time = 627676, dt = 20000"
+      ],
+      "last_residual": [
+        "4 Nonlinear |R| = 6.213110e-05"
+      ]
+    },
+    {
+      "name": "KGD-fine-profile-range-MPI2-r3",
+      "handle": {
+        "pid": 3572636,
+        "birth_ticks": 23899998,
+        "script": ".agent-runtime/queue-KGD-fine-profile-range-MPI2-r3.py",
+        "script_sha256": "3801147df43c8cba647788ef1a9a3af3a68c34d89188792cb47e3ab5040d6f1e"
+      },
+      "live_verified": true,
+      "stage": "KGD-fine-profile-range-mpi2-t0p05002-r3",
+      "latest_step": [
+        "Time Step 3, time = 30020, dt = 10000"
+      ],
+      "last_residual": [
+        "34 Nonlinear |R| = 1.509479e-10"
+      ]
+    },
+    {
+      "name": "KGD-onset-next-time-pair-serial-r1",
+      "handle": {
+        "pid": 3404819,
+        "birth_ticks": 23167792,
+        "script": ".agent-runtime/queue-KGD-onset-next-time-pair-serial-r1.py",
+        "script_sha256": "11dc81571a8c038192609a26189ddfb6deae44717c0da2e2bcb4091d441d6997"
+      },
+      "live_verified": true,
+      "stage": "KGD-onset-serial-next-dt0p0025-r1",
+      "latest_step": [
+        "Time Step 13, time = 35020, dt = 2500"
+      ],
+      "last_residual": [
+        "3 Nonlinear |R| = 1.435852e-07"
+      ]
+    },
+    {
+      "name": "KGD-low-storage-viscosity-profiles-r1",
+      "handle": {
+        "pid": 3448839,
+        "birth_ticks": 23348234,
+        "script": ".agent-runtime/queue-KGD-low-storage-viscosity-profiles-r1.py",
+        "script_sha256": "5c4eaf57fad654fad5939f03d7a4e1cb96944c0612066c017ddf9494b0440a53"
+      },
+      "live_verified": true,
+      "stage": "KGD-low-storage-viscosity-profile-t0p31002-r1",
+      "latest_step": [
+        "Time Step 15, time = 224737, dt = 20000"
+      ],
+      "last_residual": [
+        "9 Nonlinear |R| = 7.058056e-05"
+      ]
+    },
+    {
+      "name": "KGD-loaded-propagation-split-r1",
+      "handle": {
+        "pid": 3777816,
+        "birth_ticks": 24788786,
+        "script": ".agent-runtime/queue-KGD-loaded-propagation-split-r1.py",
+        "script_sha256": "5d2ba9aeb6a7118282b3d7506110d4ebec9728d2143b3e6a287437e2e83cfde5"
+      },
+      "live_verified": true,
+      "stage": "waiting_for_current_serial_refinement_core"
+    }
+  ],
+  "full_KGD_agreement_verified": false,
+  "temporal_flux_gate_passed": false,
+  "physical_opening_range_verified": false,
+  "item10": {
+    "matched_beta_s": 0,
+    "physical_beta_s": "1/K_s",
+    "opening_refinement": "outstanding"
+  },
+  "bindings": {
+    "validation/evidence/reference-model/KGD-unclipped-viscosity-pressure-r1-manuscript.json": "3429bc98b2d485f5c4fa9ec0414a559a69a943b3a460f0493001249e4126e6a4",
+    "validation/evidence/reference-model/KGD-viscosity-unclipped-pressure-comparison-r1.json": "d4447389c47de1d42f4814bb922b43813ee30491f632c5a0d534931e088a47df",
+    "validation/reference_model/wilson_landis/bind_kgd_unclipped_viscosity_manuscript.py": "4bd2cfcd3b8c3756169650abba4950183041f2660b711096c85edbdc4def6f78"
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "stage": "stopped_for_inspection",
+  "passed": false,
+  "started_unix": 1797009893.0429142,
+  "stages": [
+    {
+      "label": "preserve_terminal_prefix",
+      "exit_code": 0,
+      "receipt": "validation/evidence/reference-model/KGD-coarse-fine-matched-capped-prefix-snapshot-r1.json"
+    },
+    {
+      "label": "actual_zero_advance_native_closure",
+      "exit_code": 0,
+      "receipt": "validation/evidence/reference-model/KGD-coarse-fine-matched-accepted-prefix-r1.json"
+    },
+    {
+      "label": "six_physical_checks",
+      "exit_code": 1,
+      "receipt": "validation/evidence/reference-model/KGD-coarse-fine-matched-accepted-prefix-r1-constraint-audits-r3-execution.json"
+    }
+  ],
+  "new_physical_advance_started": false,
+  "full_requested_range_completed": false,
+  "physical_opening_gate9_qualified": false,
+  "observed_unix": 1797013479.7168584,
+  "original_terminal_guard": "declared wall limit",
+  "original_failure_preserved": true,
+  "error": "AssertionError(('six_physical_checks', 1))",
+  "traceback": "Traceback (most recent call last):\n  File \"/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/queue-KGD-matched-mesh-cap-recovery-r1.py\", line 82, in <module>\n    suite=execute('six_physical_checks','validation/reference_model/wilson_landis/run_kgd_audits_inherited_bulk_work_r1.py',\n        [case,'--source',original_plan['source_case'],'--cpu',str(plan['cpus'][-1])],\n        E/(case+'-constraint-audits-r3-execution.json'))\n  File \"/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/queue-KGD-matched-mesh-cap-recovery-r1.py\", line 47, in execute\n    assert code==0,(label,code)\n           ^^^^^^^\nAssertionError: ('six_physical_checks', 1)\n",
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/queue-KGD-matched-mesh-cap-recovery-r1.py": "caee665d8ac89728232128e9094e8ceb2b502374a72b990ade27cd2450487bc6",
+    "validation/evidence/reference-model/KGD-matched-mesh-cap-recovery-r1-plan.json": "b2d49b807baf449b129557d9685d044c19185d7fb8a5c208d2b07e0f72b553e8",
+    "validation/evidence/reference-model/KGD-capped-prefix-recovery-controls-r2.json": "fc95fb9201d91b35c6a2b3c7db0a4eb936e30a125f7ff9daed587806237d4be2",
+    "validation/evidence/reference-model/KGD-coarse-fine-history-through0p471434-r1-plan.json": "d4be565881bbd19fa97cacc5e148d8b1dc57704030cc8fff3c5a40cbd6ef34a0",
+    "validation/evidence/reference-model/KGD-matched-mesh-through0p471434-r1-owner-execution.json": "ae93fc7dc31f24d868dda2eb27eb1afddb92de211cc04ee24d78b52579779e34",
+    "validation/evidence/reference-model/KGD-coarse-fine-history-through0p471434-r1.json": "3c3a6c9ff5125c23127b038f14f1c76b2e6f6afe725349d8cdd9ac5fc4758f85",
+    ".agent-runtime/detached-launches/KGD-matched-mesh-cap-recovery-r1-preserve_terminal_prefix.log": "a2ff1877ed5fcac9f80a38a159e82fe36f6a7b0a02c4dbcce2de46252559b1d8",
+    "validation/evidence/reference-model/KGD-coarse-fine-matched-capped-prefix-snapshot-r1.json": "537636ade5e899ae47980890254781f98e3e50757ffa860c73718fda062a76c6",
+    ".agent-runtime/detached-launches/KGD-matched-mesh-cap-recovery-r1-actual_zero_advance_native_closure.log": "4313575e1995cec33c15a3bbc24749923e1b96e675386dc70d0abf68aca2b530",
+    "validation/evidence/reference-model/KGD-coarse-fine-matched-accepted-prefix-r1.json": "0af504bdd5d31d97071ec37333fc8c6dd4a6a1b6108f0e8bac9e5e8ce48b9393",
+    ".agent-runtime/detached-launches/KGD-matched-mesh-cap-recovery-r1-six_physical_checks.log": "e346f84ddcd853542dd655728d01aff830dbc304ace7a81bb9319f1193a678d0",
+    ".agent-runtime/detached-launches/KGD-matched-mesh-cap-recovery-r1-state.json": "c9a226fd181be1490edde8c14110f25eb0a1831268be0b6885f51bc49e8aa65b"
+  }
+}

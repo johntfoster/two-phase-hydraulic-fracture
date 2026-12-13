@@ -1,0 +1,284 @@
+{
+  "scope": "Prescribed affine material history only, zero pressure and fracture energy; exact finite pore-volume law at fixed intact/full damage with 90-digit increments. Measures arithmetic accuracy, not a PDE residual floor or its causal role.",
+  "precision_digits": 90,
+  "dt": 0.001,
+  "cases": [
+    {
+      "case": "damaged_water",
+      "increment": 1e-12,
+      "base_strain": 1e-12,
+      "damage": 1.0,
+      "solid_reference_fraction": 0.99,
+      "saturation": 0.0,
+      "phases": {
+        "gas": {
+          "exact_rate": 0.0,
+          "computed_rate": 0.0,
+          "absolute_rate_error": 0.0,
+          "relative_rate_error": null
+        },
+        "water": {
+          "exact_rate": 1e-09,
+          "computed_rate": 1.0000000000000003e-09,
+          "absolute_rate_error": 3.1000677867850285e-25,
+          "relative_rate_error": 3.1000677867850284e-16
+        }
+      },
+      "mapped_libraries": {
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "df539b2694599d2e9e86768cb66706a312788ba6d34ac079d92846e50b3034fa"
+      },
+      "sha256": {
+        ".agent-runtime/storage-small-increment-wide/damaged_water-1e-12.i": "40a3cebe22752ee868cedb93fe4787bdb66f93dd9b73f0dc488cedece6babf25",
+        ".agent-runtime/storage-small-increment-wide/damaged_water-1e-12.log": "3b920e1a678ad842305cff8e00cea794b1b89c3eedfa9fee1be3f88db1b2b313",
+        ".agent-runtime/storage-small-increment-wide/damaged_water-1e-12.csv": "42dd63271b7acb7b2ff1975c5a5d9c4526138dd98a8b1675f293d940bbaad1e1"
+      }
+    },
+    {
+      "case": "damaged_water",
+      "increment": 1e-14,
+      "base_strain": 1e-12,
+      "damage": 1.0,
+      "solid_reference_fraction": 0.99,
+      "saturation": 0.0,
+      "phases": {
+        "gas": {
+          "exact_rate": 0.0,
+          "computed_rate": 0.0,
+          "absolute_rate_error": 0.0,
+          "relative_rate_error": null
+        },
+        "water": {
+          "exact_rate": 1e-11,
+          "computed_rate": 9.999999999999957e-12,
+          "absolute_rate_error": 4.239032206481742e-26,
+          "relative_rate_error": 4.239032206481742e-15
+        }
+      },
+      "mapped_libraries": {
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "df539b2694599d2e9e86768cb66706a312788ba6d34ac079d92846e50b3034fa"
+      },
+      "sha256": {
+        ".agent-runtime/storage-small-increment-wide/damaged_water-1e-14.i": "8c44b371fb5d4ee916b4fd4fe145fb0ee97b96a1452be5660a31d12549a0c5fe",
+        ".agent-runtime/storage-small-increment-wide/damaged_water-1e-14.log": "ee34c85226b8feaa48f622fd3230d14c3b2752920023abffe6d6111ff0969ad6",
+        ".agent-runtime/storage-small-increment-wide/damaged_water-1e-14.csv": "ef61f87cafe0ed374b443b1bd9106b15bb59701b577c18a9450f93f935194139"
+      }
+    },
+    {
+      "case": "damaged_water",
+      "increment": 1e-16,
+      "base_strain": 1e-12,
+      "damage": 1.0,
+      "solid_reference_fraction": 0.99,
+      "saturation": 0.0,
+      "phases": {
+        "gas": {
+          "exact_rate": 0.0,
+          "computed_rate": 0.0,
+          "absolute_rate_error": 0.0,
+          "relative_rate_error": null
+        },
+        "water": {
+          "exact_rate": 9.999999999999999e-14,
+          "computed_rate": 9.999999999996928e-14,
+          "absolute_rate_error": 3.071418982887198e-26,
+          "relative_rate_error": 3.0714189828871975e-13
+        }
+      },
+      "mapped_libraries": {
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "df539b2694599d2e9e86768cb66706a312788ba6d34ac079d92846e50b3034fa"
+      },
+      "sha256": {
+        ".agent-runtime/storage-small-increment-wide/damaged_water-1e-16.i": "2fbdb8eb8f4608b2c2fba5ccddc78d171d94c9c8b13f19a7b8287625d2f875d6",
+        ".agent-runtime/storage-small-increment-wide/damaged_water-1e-16.log": "2fe4547e0cc9e5073844f14a560749ca36db3e901e41af465e29ce6f9a86ef6e",
+        ".agent-runtime/storage-small-increment-wide/damaged_water-1e-16.csv": "0b8ac6db97001513f0bf55f513af54b96a111203d8d84fcac34cfd22f0ab26db"
+      }
+    },
+    {
+      "case": "intact_water",
+      "increment": 1e-12,
+      "base_strain": 1e-12,
+      "damage": 0.0,
+      "solid_reference_fraction": 0.99,
+      "saturation": 0.0,
+      "phases": {
+        "gas": {
+          "exact_rate": 0.0,
+          "computed_rate": 0.0,
+          "absolute_rate_error": 0.0,
+          "relative_rate_error": null
+        },
+        "water": {
+          "exact_rate": 2.0000000000014827e-11,
+          "computed_rate": 2.000000000001506e-11,
+          "absolute_rate_error": 2.3251691017261387e-25,
+          "relative_rate_error": 1.1625845508622075e-14
+        }
+      },
+      "mapped_libraries": {
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "df539b2694599d2e9e86768cb66706a312788ba6d34ac079d92846e50b3034fa"
+      },
+      "sha256": {
+        ".agent-runtime/storage-small-increment-wide/intact_water-1e-12.i": "901be8056d19da8043dbdf693746db4e95efa1af404629e9c5214c0317e2b400",
+        ".agent-runtime/storage-small-increment-wide/intact_water-1e-12.log": "45a9f656a0b97936a1fa78dab0a9788435da576c16fb734784d0d3dde6a7dbfd",
+        ".agent-runtime/storage-small-increment-wide/intact_water-1e-12.csv": "737086840084e81e86d543aad5a101a989898373b0f6194edef2c9c38e4098e8"
+      }
+    },
+    {
+      "case": "intact_water",
+      "increment": 1e-14,
+      "base_strain": 1e-12,
+      "damage": 0.0,
+      "solid_reference_fraction": 0.99,
+      "saturation": 0.0,
+      "phases": {
+        "gas": {
+          "exact_rate": 0.0,
+          "computed_rate": 0.0,
+          "absolute_rate_error": 0.0,
+          "relative_rate_error": null
+        },
+        "water": {
+          "exact_rate": 2.0000000000009926e-13,
+          "computed_rate": 2.0000000000010106e-13,
+          "absolute_rate_error": 1.7844518182906193e-27,
+          "relative_rate_error": 8.922259091448667e-15
+        }
+      },
+      "mapped_libraries": {
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "df539b2694599d2e9e86768cb66706a312788ba6d34ac079d92846e50b3034fa"
+      },
+      "sha256": {
+        ".agent-runtime/storage-small-increment-wide/intact_water-1e-14.i": "98ca50afb2580a19be5f1c120ab3c7663179632922d8971166a007cb9cddd487",
+        ".agent-runtime/storage-small-increment-wide/intact_water-1e-14.log": "0caa11ad88445e13b9c99ed7c1cf83d1bdc510370d899c3443d02253b1d2bdce",
+        ".agent-runtime/storage-small-increment-wide/intact_water-1e-14.csv": "bc08e69d588ebc276b7018a2b10573c19b2f487213fa493482785dc219cfd173"
+      }
+    },
+    {
+      "case": "intact_water",
+      "increment": 1e-16,
+      "base_strain": 1e-12,
+      "damage": 0.0,
+      "solid_reference_fraction": 0.99,
+      "saturation": 0.0,
+      "phases": {
+        "gas": {
+          "exact_rate": 0.0,
+          "computed_rate": 0.0,
+          "absolute_rate_error": 0.0,
+          "relative_rate_error": null
+        },
+        "water": {
+          "exact_rate": 2.000000000000988e-15,
+          "computed_rate": 2.0000000000003776e-15,
+          "absolute_rate_error": 6.1015069746686435e-28,
+          "relative_rate_error": 3.050753487332815e-13
+        }
+      },
+      "mapped_libraries": {
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "df539b2694599d2e9e86768cb66706a312788ba6d34ac079d92846e50b3034fa"
+      },
+      "sha256": {
+        ".agent-runtime/storage-small-increment-wide/intact_water-1e-16.i": "85138f27bd42223e4fa53e3f16c3c7b012434b51fd4d8b66958e4e6b683579f3",
+        ".agent-runtime/storage-small-increment-wide/intact_water-1e-16.log": "a8c003e26309feaf8ec164de6c5446922a4b10e035b5e30d6ef63467837df949",
+        ".agent-runtime/storage-small-increment-wide/intact_water-1e-16.csv": "ea75fd28b1c3fb7b6ede3ddf112fc6c6627c302a0babbc3f19fd75abd5550a7b"
+      }
+    },
+    {
+      "case": "damaged_two_fluids",
+      "increment": 1e-12,
+      "base_strain": 1e-12,
+      "damage": 1.0,
+      "solid_reference_fraction": 0.9,
+      "saturation": 0.25,
+      "phases": {
+        "gas": {
+          "exact_rate": 2e-10,
+          "computed_rate": 2.0000000000000008e-10,
+          "absolute_rate_error": 8.191839846018754e-26,
+          "relative_rate_error": 4.095919923009377e-16
+        },
+        "water": {
+          "exact_rate": 8.999999999999999e-10,
+          "computed_rate": 9.000000000000003e-10,
+          "absolute_rate_error": 3.7435133749088434e-25,
+          "relative_rate_error": 4.159459305454271e-16
+        }
+      },
+      "mapped_libraries": {
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "df539b2694599d2e9e86768cb66706a312788ba6d34ac079d92846e50b3034fa"
+      },
+      "sha256": {
+        ".agent-runtime/storage-small-increment-wide/damaged_two_fluids-1e-12.i": "9f1d215d01aba0dc79288127036732fc23ff57b0f42b0b77ebb1b24acdae839e",
+        ".agent-runtime/storage-small-increment-wide/damaged_two_fluids-1e-12.log": "6d2e498ca804b6669c4ea284cdc6b79d6469ea743a5e0b4c40a2bc7c1eb5ec16",
+        ".agent-runtime/storage-small-increment-wide/damaged_two_fluids-1e-12.csv": "95d5a5448297a6be31486204a2396d894a8d831293e0b9bfe04ff28d193f19d4"
+      }
+    },
+    {
+      "case": "damaged_two_fluids",
+      "increment": 1e-14,
+      "base_strain": 1e-12,
+      "damage": 1.0,
+      "solid_reference_fraction": 0.9,
+      "saturation": 0.25,
+      "phases": {
+        "gas": {
+          "exact_rate": 2e-12,
+          "computed_rate": 1.9999999999999915e-12,
+          "absolute_rate_error": 8.589086715426e-27,
+          "relative_rate_error": 4.294543357713e-15
+        },
+        "water": {
+          "exact_rate": 9e-12,
+          "computed_rate": 8.99999999999996e-12,
+          "absolute_rate_error": 4.024160365178708e-26,
+          "relative_rate_error": 4.471289294643009e-15
+        }
+      },
+      "mapped_libraries": {
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "df539b2694599d2e9e86768cb66706a312788ba6d34ac079d92846e50b3034fa"
+      },
+      "sha256": {
+        ".agent-runtime/storage-small-increment-wide/damaged_two_fluids-1e-14.i": "88eab083bd445e5a14f8d423d5fcbc22f389c8770d1b97d8ac6f615870623078",
+        ".agent-runtime/storage-small-increment-wide/damaged_two_fluids-1e-14.log": "a88f3ca073448e3ebd5cbbc26afaf704d46f07ce74866a4b3d93ac49fbe06c12",
+        ".agent-runtime/storage-small-increment-wide/damaged_two_fluids-1e-14.csv": "00ed781116b95e6462ecb85a70f5bccd1fa95f0ef83cbec9465777d9da1e6c68"
+      }
+    },
+    {
+      "case": "damaged_two_fluids",
+      "increment": 1e-16,
+      "base_strain": 1e-12,
+      "damage": 1.0,
+      "solid_reference_fraction": 0.9,
+      "saturation": 0.25,
+      "phases": {
+        "gas": {
+          "exact_rate": 2e-14,
+          "computed_rate": 1.9999999999993856e-14,
+          "absolute_rate_error": 6.1439481887990204e-27,
+          "relative_rate_error": 3.07197409439951e-13
+        },
+        "water": {
+          "exact_rate": 9e-14,
+          "computed_rate": 8.999999999997234e-14,
+          "absolute_rate_error": 2.765206195139444e-26,
+          "relative_rate_error": 3.072451327932716e-13
+        }
+      },
+      "mapped_libraries": {
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "df539b2694599d2e9e86768cb66706a312788ba6d34ac079d92846e50b3034fa"
+      },
+      "sha256": {
+        ".agent-runtime/storage-small-increment-wide/damaged_two_fluids-1e-16.i": "e1d78dbdaf63e6f56e0e5f1186eec5a38ce658a5eaac3a5b614ed274c26419ce",
+        ".agent-runtime/storage-small-increment-wide/damaged_two_fluids-1e-16.log": "e4e2eb114a7224160e79f4c70f85fc5e318d1907da5289cbf5974c15021b0381",
+        ".agent-runtime/storage-small-increment-wide/damaged_two_fluids-1e-16.csv": "10212caf5803b681d1834ec99e1882591e2789db8ce4cbee140db123fda7f7de"
+      }
+    }
+  ],
+  "library_sha256": "df539b2694599d2e9e86768cb66706a312788ba6d34ac079d92846e50b3034fa",
+  "source_sha256": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/measure_small_increment_storage.py": "a825593724b9c527e9d8e3a14857108bddac59ae8ceecf11e9d5fe48d241814c",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/moose_app/src/materials/ADReferenceDamageEnergy.C": "bff1ff29e8bbc90c1dd13e107f8003c598fb011c645817a36654c5953986dfc7",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/moose_app/include/utils/ReferenceDamageConstitutive.h": "4aebfb23e4c52d00848f83b2995a697f9418d7f61e0f1f693be6dc62d96bd37e",
+    "validation/reference_model/input_file.py": "2a981b5a4d908f2407aaad0d946c6f1636154b8b693c18c7703875d210575fd9"
+  }
+}

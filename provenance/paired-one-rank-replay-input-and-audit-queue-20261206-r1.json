@@ -1,0 +1,131 @@
+{
+  "scope": "Verify the exact one-rank checkpoint-output input control and launch a dependent, source-bound comparison/transfer/mass/domain/work audit queue. No new nonlinear field or propagation acceptance.",
+  "created_utc": "2026-12-06T15:41:24.668937+00:00",
+  "input_control_passed": true,
+  "only_input_difference": "Outputs/checkpoint=true",
+  "independent_field_gate": 5e-11,
+  "audit_controller_verified_live": {
+    "pid": 699641,
+    "birth_ticks": 2389800,
+    "stage": "waiting_for_live_loading"
+  },
+  "current_runs": [
+    {
+      "case": "WL-step24-grain-energy-scaling-r1",
+      "observed_unix": 1796571661.940453,
+      "wrapper_pid": 689314,
+      "wrapper_birth_ticks": 2364486,
+      "wrapper_live": true,
+      "actual_app_processes": [
+        {
+          "pid": 690244,
+          "birth_ticks": 2365504,
+          "cpu_ticks": 21897,
+          "affinity": [
+            0,
+            8
+          ]
+        },
+        {
+          "pid": 690245,
+          "birth_ticks": 2365504,
+          "cpu_ticks": 29039,
+          "affinity": [
+            1,
+            9
+          ]
+        },
+        {
+          "pid": 690246,
+          "birth_ticks": 2365504,
+          "cpu_ticks": 29038,
+          "affinity": [
+            2,
+            10
+          ]
+        },
+        {
+          "pid": 690247,
+          "birth_ticks": 2365504,
+          "cpu_ticks": 29041,
+          "affinity": [
+            3,
+            11
+          ]
+        }
+      ],
+      "terminal_receipt_present": false,
+      "latest_log_entries": [
+        " 0 Nonlinear |R| = 1.938919e-02",
+        " 1 Nonlinear |R| = 1.090135e-06",
+        " 2 Nonlinear |R| = 2.559997e-10",
+        " 3 Nonlinear |R| = 4.404061e-11",
+        " 4 Nonlinear |R| = 2.965779e-11"
+      ]
+    },
+    {
+      "case": "physical-grain-water-n96-mpi1-output-checkpoint-r1",
+      "observed_unix": 1796571661.9638472,
+      "wrapper_pid": 687801,
+      "wrapper_birth_ticks": 2361437,
+      "wrapper_live": true,
+      "actual_app_processes": [
+        {
+          "pid": 688522,
+          "birth_ticks": 2362452,
+          "cpu_ticks": 24715,
+          "affinity": [
+            0,
+            8
+          ]
+        }
+      ],
+      "terminal_receipt_present": false,
+      "latest_log_entries": []
+    },
+    {
+      "case": "physical-grain-water-n24-native-t20-r1",
+      "observed_unix": 1796571661.98773,
+      "wrapper_pid": 692668,
+      "wrapper_birth_ticks": 2371717,
+      "wrapper_live": true,
+      "actual_app_processes": [
+        {
+          "pid": 693394,
+          "birth_ticks": 2372692,
+          "cpu_ticks": 14481,
+          "affinity": [
+            0,
+            8
+          ]
+        },
+        {
+          "pid": 693395,
+          "birth_ticks": 2372692,
+          "cpu_ticks": 21859,
+          "affinity": [
+            1,
+            9
+          ]
+        }
+      ],
+      "terminal_receipt_present": false,
+      "latest_log_entries": [
+        "Time Step 6, time = 10.3, dt = 0.05",
+        " 0 Nonlinear |R| = 2.343757e-05",
+        " 1 Nonlinear |R| = 2.594363e-10",
+        " 2 Nonlinear |R| = 1.988133e-16",
+        " Solve Converged!"
+      ]
+    }
+  ],
+  "prior_goal_turn_classification": "progress: audited100ms results in paper, preserved fine native state, executed paired controls and200ms continuation",
+  "item9_complete": false,
+  "item10_complete": false,
+  "bindings": {
+    "validation/evidence/reference-model/physical-water-mpi1-checkpoint-output-input-control-r1.json": "cf835cdd37f5f449fde34bfaec38cf135a366ae2beb82cd5b28ea4daed965279",
+    ".agent-runtime/detached-launches/physical-grain-water-n96-mpi1-output-checkpoint-audit-pipeline-r1.json": "43dc9ddbd7922e6b00e330304972e03772e598fcdb59b592a80b1d7814082d11",
+    ".agent-runtime/queue-mpi1-output-water-audits-r1.py": "23da8cd361aed3f41f35d23903c2ce3487bfd52c194e67b494a6a2bc00e81bfa",
+    "validation/reference_model/compare_compliant_checkpoint_fields.py": "32787da5ad15fb8050f224fa3ad1dbc0d33ac828710ca7e1f07d8b1690c166c2"
+  }
+}

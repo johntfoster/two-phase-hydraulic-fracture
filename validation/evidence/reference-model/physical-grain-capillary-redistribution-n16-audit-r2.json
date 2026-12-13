@@ -1,0 +1,129 @@
+{
+  "scope": "Independent diffusion reference and closed phase ledgers for capillary EG flow.",
+  "case": "physical-grain-capillary-redistribution-n16-r1",
+  "passed": true,
+  "errors_at_final_time": {
+    "saturation_L1": 0.0004555062753052709,
+    "mean_free_pressure_L2": 5.081604285468378e-05,
+    "g_physical_flux_L2": 0.0001611226268251812,
+    "w_physical_flux_L2": 0.0001611226268251783
+  },
+  "time": 0.2,
+  "cells": 16,
+  "steps": 16,
+  "phase_mass_defects": {
+    "gas": {
+      "global_mass": 2.7755575615628914e-17,
+      "elemental_rate": 3.694961003830599e-15,
+      "constitutive_cell_to_global": 1.3877787807814457e-16,
+      "boundary_physical_flux": 0.0
+    },
+    "water": {
+      "global_mass": 2.7755575615628914e-17,
+      "elemental_rate": 4.119968255444917e-16,
+      "constitutive_cell_to_global": 1.3877787807814457e-16,
+      "boundary_physical_flux": 0.0
+    }
+  },
+  "raw_saturation_bounds": [
+    0.4,
+    0.6
+  ],
+  "maximum_raw_bound_violation": 0.0,
+  "maximum_total_physical_flux": 2.4494295480792516e-15,
+  "maximum_entropy_viscosity": 0.0,
+  "maximum_transport_speed": 0.0,
+  "maximum_linear_viscosity": 0.0,
+  "maximum_stored_energy_increase": -2.68890774230042e-06,
+  "stored_energy_initial_final": [
+    0.0063741993866835,
+    0.0062765878391964
+  ],
+  "maximum_relative_closed_energy_work_defect": 1.5507607708263656e-11,
+  "closed_energy_work": {
+    "bulk_Darcy_dissipation": [
+      0.0008905804861709503,
+      0.0008087854811681891,
+      0.0007345029945704602,
+      0.0006670429453680299,
+      0.0006057787296409572,
+      0.0005501412942504994,
+      0.0004996138504549291,
+      0.0004537270737083444,
+      0.00041205474433601136,
+      0.0003742097885896872,
+      0.0003398406833101501,
+      0.00030862819080166367,
+      0.0002802823935902297,
+      0.0002545400015229106,
+      0.0002311619061952453,
+      0.0002099309599910185
+    ],
+    "facet_pressure_penalty_dissipation": [
+      7.072062887268722e-09,
+      6.520669636417671e-09,
+      5.922463007922748e-09,
+      5.378522150253837e-09,
+      4.884534586329756e-09,
+      4.435917023474226e-09,
+      4.028502509410243e-09,
+      3.6585067714653677e-09,
+      3.322493101517936e-09,
+      3.0173404339906864e-09,
+      2.740214356049234e-09,
+      2.4885407799920453e-09,
+      2.2599820338971337e-09,
+      2.052415148105762e-09,
+      1.8639121360173723e-09,
+      1.6927220859682592e-09
+    ],
+    "capillary_backward_Euler_remainder": [
+      2.7468495272485177e-07,
+      2.494559302053029e-07,
+      2.265447787509087e-07,
+      2.0573789023854648e-07,
+      1.8684199968408162e-07,
+      1.6968159246442194e-07,
+      1.5409727400661712e-07,
+      1.3994428925016963e-07,
+      1.2709117808854948e-07,
+      1.1541855430099942e-07,
+      1.0481799663271298e-07,
+      9.519104172317218e-08,
+      8.644826952851029e-08,
+      7.850847274271072e-08,
+      7.129790250295328e-08,
+      6.474958337274215e-08
+    ],
+    "signed_work_defect": [
+      -4.158457432568152e-15,
+      6.2461971359062396e-15,
+      -2.465042059363043e-15,
+      -2.7591861087583602e-15,
+      -1.6973185010260572e-15,
+      4.67171874102279e-15,
+      -2.035481158624286e-15,
+      3.1337237492434777e-15,
+      -3.800833345973809e-15,
+      2.190684699615586e-15,
+      -8.772821878666459e-16,
+      2.859041128844275e-16,
+      -1.4738644332767947e-15,
+      -2.5179511253803355e-15,
+      3.673249855326577e-15,
+      -1.1100332892449716e-15
+    ]
+  },
+  "final_mean_water_pressure": 0.000575744154405269,
+  "reference": "Rigid incompressible-grain cosine diffusion; compare mean-free pressure. Finite material and separate masses retained.",
+  "mesh_time_convergence_verified": false,
+  "compressible_capillary_or_fracture_verified": false,
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/audit_capillary_matrix_redistribution_r2.py": "f6de361facbfeaf01209152a845a09bb856a514dcff5c00cb71802e9411bc99f",
+    "validation/evidence/reference-model/physical-grain-capillary-redistribution-n16-r1.json": "fa27f1a1a242f9bc678d12dd0c2da8515824a90bb731711f5f8f84029b1cfe5b",
+    "build/reference-model/physical-grain-capillary-redistribution-n16-r1.e": "efba4c9eb3bfa7400b91f835c2ecf779099dce1458b12aa01a696184c72e7498",
+    "build/reference-model/physical-grain-capillary-redistribution-n16-r1.csv": "e1826f9a736b474275f5e47d126443b2f3ae1a681097db9261a28659902bf6d0",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/verify_core_flood.py": "c97508a8518a7a3c6a5a0728931fb5ece70e3f0e01e297c165e714b6e79ec1ab",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/capillary_matrix_redistribution.py": "74ce2b8cf3d1735eaa48c0db2c39668e6871913eb4e08299833ab633a1a29adb"
+  }
+}

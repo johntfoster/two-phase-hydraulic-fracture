@@ -1,0 +1,57 @@
+{
+  "scope": "Run the KGD physical suite with discrete damage-cone work accounted for.\n\nPreserve original short-run work results, including failures when nodes first\nreach full damage. Damage, domain and storage checks are unchanged. The mass checker uses\nsymbolic continuous-pressure trace cancellation, matching the actual DG input.\nThe work check adds the independently reconstructed endpoint constraint term\nat the original 2e-6 relative tolerance. This is an explicit audit extension;\nit does not label the original six-check suite as passed.\n",
+  "case": "KGD-coarse-fine-history-through0p09002-r2",
+  "passed": true,
+  "stages": [
+    {
+      "label": "common-damage",
+      "exit_code": 0,
+      "receipt": "validation/evidence/reference-model/KGD-coarse-fine-history-through0p09002-r2-original-audits-r2-common-damage.json"
+    },
+    {
+      "label": "damage-history",
+      "exit_code": 0,
+      "receipt": "validation/evidence/reference-model/KGD-coarse-fine-history-through0p09002-r2-original-audits-r2-damage-history.json"
+    },
+    {
+      "label": "mass",
+      "exit_code": 0,
+      "receipt": "validation/evidence/reference-model/KGD-coarse-fine-history-through0p09002-r2-stable-enrichment-mass-r1.json"
+    },
+    {
+      "label": "admissibility",
+      "exit_code": 0,
+      "receipt": "validation/evidence/reference-model/KGD-coarse-fine-history-through0p09002-r2-original-audits-r2-admissibility.json"
+    },
+    {
+      "label": "work",
+      "exit_code": 0,
+      "receipt": "validation/evidence/reference-model/KGD-coarse-fine-history-through0p09002-r2-stable-enrichment-constraint-work-r1.json"
+    },
+    {
+      "label": "matrix-storage",
+      "exit_code": 0,
+      "receipt": "validation/evidence/reference-model/KGD-coarse-fine-history-through0p09002-r2-original-audits-r2-matrix-storage.json"
+    }
+  ],
+  "original_physical_gates_unchanged": false,
+  "physical_tolerances_unchanged": true,
+  "damage_constraint_work_accounted": true,
+  "continuous_pressure_cancelled_symbolically_on_facets": true,
+  "original_short_run_work": "validation/evidence/reference-model/KGD-coarse-fine-history-through0p09002-r2-stable-enrichment-work-r1.json",
+  "original_short_run_work_passed": false,
+  "full_KGD_agreement_verified": false,
+  "bindings": {
+    "validation/evidence/reference-model/KGD-enrichment-cancellation-controls-r1.json": "0ad78bf6c1f4bd6fc5793c7e2c17074ce6aeb9ee5a316bad3f95ca49064e6d43",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/audit_kgd_stable_enrichment_mass.py": "f437e15e30bf516f8651497d54a454cc0aa935fc01482e5b6d8e73002b79efcb",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/audit_kgd_with_constraint_work_r3.py": "ed03b3c6b73b926c8500e37647de67191766851efafd42e7a01d77b2713c0432",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/verify_kgd_constraint_work_r2.py": "88fb2cfad147abcf3302093f34eb82598c1fdb9ad7119bff7b7aca135c6c6a76",
+    "validation/evidence/reference-model/KGD-coarse-fine-history-through0p09002-r2-stable-enrichment-work-r1.json": "c5a7770fd46ee73992cb585a55dae8ac86213edeac65d26c317cc056885c82c1",
+    "validation/evidence/reference-model/KGD-coarse-fine-history-through0p09002-r2-original-audits-r2-common-damage.json": "ba5b3226947ce30ba86d3a49182bad42ca7180db3fe63b0babd3774a5b90ab80",
+    "validation/evidence/reference-model/KGD-coarse-fine-history-through0p09002-r2-original-audits-r2-damage-history.json": "239636491527f3cbe2b6359f91a77c08eb56841896ee719c6f1b744cc120fcd4",
+    "validation/evidence/reference-model/KGD-coarse-fine-history-through0p09002-r2-stable-enrichment-mass-r1.json": "54a200274e393eb4a59b2c787968587bf109b86ba642f10cc5ec8e1815193bb9",
+    "validation/evidence/reference-model/KGD-coarse-fine-history-through0p09002-r2-original-audits-r2-admissibility.json": "e7bf7a9959c375552200e0ab146b60896b2359b05a3da88616516c044f7c780a",
+    "validation/evidence/reference-model/KGD-coarse-fine-history-through0p09002-r2-stable-enrichment-constraint-work-r1.json": "422d8dc5deefec949b130524a4d4462bf8f94a1c50ff34066947b5e97a3eb58e",
+    "validation/evidence/reference-model/KGD-coarse-fine-history-through0p09002-r2-original-audits-r2-matrix-storage.json": "e8a6a84d2ae10b6b1e587b88d70c45f6b0b065b82ea7dd9cc671814b056b93fe"
+  }
+}

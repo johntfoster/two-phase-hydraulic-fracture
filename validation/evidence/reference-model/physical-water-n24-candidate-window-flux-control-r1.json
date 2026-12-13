@@ -1,0 +1,58 @@
+{
+  "scope": "Report instantaneous candidate and fixed-window fluxes without wall acceptance.\n\nFluxes keep their signs. Lab-frame and solid-relative fluxes are distinct;\nneither is a mass ledger relative to the advancing section. Flow in the\nsurrounding porous matrix is allowed and is reported separately.\n",
+  "case": "physical-water-n24-closed-history-snapshot-control-r1",
+  "records": [
+    {
+      "time_s": 0.2,
+      "phase": "w",
+      "reference_station_m": 0.0035,
+      "distance_behind_own_tip_m": null,
+      "candidate_available": true,
+      "fluxes": {
+        "relative_volume_flux": {
+          "fixed_window": 2.407830834073528e-07,
+          "fitted_candidate": 1.3331331469593284e-09,
+          "outside_fitted_candidate": 2.3944995026039346e-07,
+          "signed_outside_to_window_ratio": 0.9944633438192834,
+          "fixed_window_quadrature8_to16_change": -7.2173170218015055e-19,
+          "candidate_quadrature8_to16_change": 0.0
+        },
+        "absolute_volume_flux": {
+          "fixed_window": 2.4085025263017235e-07,
+          "fitted_candidate": 1.3331368835033185e-09,
+          "outside_fitted_candidate": 2.3951711574666905e-07,
+          "signed_outside_to_window_ratio": 0.994464872388777,
+          "fixed_window_quadrature8_to16_change": -7.216449660063517e-19,
+          "candidate_quadrature8_to16_change": 1.6940658945086005e-25
+        },
+        "absolute_mass_flux": {
+          "fixed_window": 0.000246133802469441,
+          "fitted_candidate": 1.3623823623089045e-06,
+          "outside_fitted_candidate": 0.0002447714201071321,
+          "signed_outside_to_window_ratio": 0.9944648709415764,
+          "fixed_window_quadrature8_to16_change": -7.375176858115396e-16,
+          "candidate_quadrature8_to16_change": 0.0
+        }
+      }
+    }
+  ],
+  "fixed_window_records_exactly_reproduced": true,
+  "units": {
+    "relative_volume_flux": "m^2/s per unit out-of-plane thickness",
+    "absolute_volume_flux": "m^2/s per unit out-of-plane thickness",
+    "absolute_mass_flux": "kg/(m s)"
+  },
+  "signed_ratios_are_not_bounded_fractions": true,
+  "porous_matrix_flow_outside_candidate_is_permitted": true,
+  "moving_section_mass_ledger_established": false,
+  "physical_sides_accepted": false,
+  "slit_conductance_verified": false,
+  "physical_opening_resolution_verified": false,
+  "full_physics_acceptance_verified": false,
+  "bindings": {
+    "validation/evidence/reference-model/physical-water-n24-fixed-window-pair-flow-control-r1.json": "fb80be195eb4000f17cd3c862d3e6b00e1ced131cf6451836f40c3618e0f7bb1",
+    "validation/evidence/reference-model/physical-water-n24-window-reader-control-flow-r1.json": "c596c7ae542a04e095ee212f0a96f986a3c71fa914ed7141293bf92292a81668",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/compare_candidate_window_flux.py": "56d6ee4ebf3c9cc95246e6a1f97dd8dd49e0122cbd4fd97ec15a3d2c743df438",
+    "validation/evidence/reference-model/physical-water-n24-closed-history-snapshot-control-r1.json": "0ece99e299c6ed4ffe34aa9bf3b0b8d327cac52f00e2718d88cabb6152f03b11"
+  }
+}

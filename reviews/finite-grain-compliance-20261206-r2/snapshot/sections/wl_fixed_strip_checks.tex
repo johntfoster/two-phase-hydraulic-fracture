@@ -1,0 +1,92 @@
+\subsection{Prescribed-strip comparisons with Wilson and Landis}
+\label{sec:wl-fixed-strip-checks}
+
+The fixed-strip examples in Figs.~2 and~3 of
+\cite{wilson2016hydraulic} isolate flow through a prescribed deformation
+and damage field. We retain the single-solid finite material with explicit
+$\beta_s=0$ and use the named relative-flux-gradient benchmark closure in
+Eq.~\eqref{eq:legacy-eg-flux-rate}. The strip has reference width
+$200\ell_0$ and reference normal coordinate $X_1$. Its central element has width $h$ and damage $\alpha=1$;
+the imposed displacement increases linearly by $a$ across that element
+and is constant on either side. Outside it, nodal damage samples the
+profile $\exp[-\operatorname{dist}(X_1,\text{central element})/(2\ell_0)]$.
+Displacement and relative volume flux use quadratic interpolation, and
+damage uses linear interpolation. The prescribed fields separate the flow
+comparison from crack growth.
+The fracture-energy input is zero in this prescribed-field check, and
+$\lambda_c$ is supplied independently as a flow-regularization parameter.
+The coupled propagation calculations retain their fracture energy and its
+corresponding cutoff.
+
+For an independent operator check, let $X=X_1/\ell_0$ and let $y$
+be the along-strip coordinate. The normalized relative volume flux $q$
+uses the scale $-\bar p_{w,y}\ell_0^2/\mu_w^{\rm visc}$.
+The benchmark weights are $g_D=(1-\alpha)^4$ and $g_S=\alpha^2$.
+With $\widehat\kappa=\kappa/\ell_0^2$, define
+\begin{equation}
+ A=\frac{J(1-\alpha)^4}{\widehat\kappa},\qquad
+ B=\frac{\alpha^2}{J}\frac{\mu_{w,{\rm app}}^{\rm visc}}{\mu_w^{\rm visc}}.
+ \label{eq:wl-fixed-strip-coefficients}
+\end{equation}
+Here $J=1+a/h$ in the central element and $J=1$ outside it.
+The reference weak flow equation is
+\begin{equation}
+ \int_0^{200}\left(Aq\,\delta q+Bq_{,X}\delta q_{,X}\right)\,dX
+ =\int_0^{200}J\,\delta q\,dX.
+ \label{eq:wl-fixed-strip-weak}
+\end{equation}
+An independent quadratic finite-element assembly uses the same three-point
+quadrature as the application. Across $82$ cases, including the two smoke
+controls, the maximum relative integrated-flux difference is
+$8.55\times10^{-12}$ and the maximum relative profile difference is
+$5.35\times10^{-11}$.
+
+Figure~\ref{fig:wl-fixed-strip-sweep} compares $78$ fresh aperture-sweep
+calculations with the digitized published curves. The three reference
+cell widths are $h/\ell_0=0.5$, $0.25$ and $0.125$;
+$\kappa/\ell_0^2=10^{-14}$ and the selected critical stretch is
+$\lambda_c=1.0001$. Corrected and uncorrected cases use the same finite
+material. All $72$ nonzero-aperture comparison points lie within the
+digitized half-stroke widths. The median relative differences range from
+$0.29\%$ to $0.64\%$ across the six series; the largest pointwise
+difference is $20.5\%$. Stroke overlap measures agreement with the
+available plotted data, rather than an exact-solution or convergence error.
+The normalized discrete-slit volume flow is $(a/\ell_0)^3/12$.
+
+\begin{figure}[tbp]
+ \centering
+ \includegraphics[page=2,width=\textwidth]{build/reference-model/wilson-landis/explicit-grain-WL-figures02-03-labeled-r1.pdf}
+ \caption{Fresh one-solid counterparts to Wilson--Landis Fig.~3:
+ (a) unscaled benchmark shear and (b) the published viscosity correction.
+ Points are current application results; dashed curves are digitized
+ published strokes. The solid curve is discrete-slit flow and the dotted
+ line is intact-matrix Darcy flow. The deformation and damage are prescribed.}
+ \label{fig:wl-fixed-strip-sweep}
+\end{figure}
+
+The profile comparison in Fig.~\ref{fig:wl-fixed-strip-profiles} retains
+selected reconstruction data $h/\ell_0=0.25$,
+$\kappa/\ell_0^2=10^{-3}$, $a/\ell_0=0.01$ and $2$, and
+$\lambda_c=1.002$. The full transverse plotting range is sampled.
+The maximum profile errors normalized by the published peak are $81.0\%$
+and $12.0\%$ for the nearly closed and open cases, respectively;
+the relative profile $L^2$ errors are $74.9\%$ and $7.13\%$.
+The source prescribes the cutoff relation
+$\lambda_c=1+2\sqrt{G_c/(E\ell_0)}$, but its Fig.~2 caption does not
+tabulate the corresponding numerical material group.
+A separate reconstruction fits the cutoff to the closed profile alone,
+with the other selected data fixed. It gives $\lambda_c=1.04240$ and
+still leaves a $40.6\%$ peak-normalized maximum error. The open profile
+is withheld from that fit. This sensitivity does not identify a unique
+published input or establish reproduction of Fig.~2.
+
+\begin{figure}[tbp]
+ \centering
+ \includegraphics[page=1,width=\textwidth]{build/reference-model/wilson-landis/explicit-grain-WL-figures02-03-labeled-r1.pdf}
+ \caption{Fresh one-solid counterparts to Wilson--Landis Fig.~2 with
+ the stated reconstruction data: (a) nearly closed and (b) open strip.
+ The blue curves are current relative volume fluxes, the dashed curves
+ are digitized published fluxes, and the red curves show intactness.
+ The nearly closed profile retains a substantial discrepancy.}
+ \label{fig:wl-fixed-strip-profiles}
+\end{figure}

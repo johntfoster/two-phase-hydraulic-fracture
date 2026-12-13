@@ -1,0 +1,103 @@
+{
+  "scope": "Diagnose finite-step damage-bound work from independent nodal residuals.\n\nAssemble the manuscript pressure-potential derivative and viscous damage row\nbefore applying bounds. Report upper-bound reactions and their backward-Euler\nendpoint work. This diagnostic does not waive the existing mechanical gate.\n",
+  "case": "physical-water-n24-growth-accepted-snapshot-r1",
+  "records": [
+    {
+      "saved_state_index": 168,
+      "time": 27.988281250000114,
+      "free_damage_nodes": 458,
+      "upper_damage_nodes": 0,
+      "new_upper_damage_nodes": 0,
+      "maximum_projected_damage_residual": 2.818593120315099e-12,
+      "maximum_free_damage_residual": 2.818593120315099e-12,
+      "maximum_upper_wrong_sign_residual": 0.0,
+      "assembled_damage_row_power": 1.9010411363547822e-16,
+      "endpoint_upper_constraint_work": 0.0,
+      "raw_aggregate_weak_defect": 2.507962912866313e-16,
+      "aggregate_defect_plus_upper_constraint_work": 2.507962912866313e-16,
+      "damage_row_power_plus_upper_constraint_work": 1.9010411363547822e-16,
+      "maximum_upper_reaction": 0.0
+    },
+    {
+      "saved_state_index": 169,
+      "time": 27.991406250000114,
+      "free_damage_nodes": 492,
+      "upper_damage_nodes": 2,
+      "new_upper_damage_nodes": 2,
+      "maximum_projected_damage_residual": 6.37392292808861e-20,
+      "maximum_free_damage_residual": 6.37392292808861e-20,
+      "maximum_upper_wrong_sign_residual": 0.0,
+      "assembled_damage_row_power": -2.7288587584849693e-05,
+      "endpoint_upper_constraint_work": 2.7288587584843168e-05,
+      "raw_aggregate_weak_defect": -2.7288587584869534e-05,
+      "aggregate_defect_plus_upper_constraint_work": -2.636644158213186e-17,
+      "damage_row_power_plus_upper_constraint_work": -6.52554182564713e-18,
+      "maximum_upper_reaction": 5.086361899540513e-07
+    },
+    {
+      "saved_state_index": 176,
+      "time": 28.016406250000117,
+      "free_damage_nodes": 430,
+      "upper_damage_nodes": 4,
+      "new_upper_damage_nodes": 2,
+      "maximum_projected_damage_residual": 3.0798382659962377e-18,
+      "maximum_free_damage_residual": 3.0798382659962377e-18,
+      "maximum_upper_wrong_sign_residual": 0.0,
+      "assembled_damage_row_power": -1.782985746153917e-05,
+      "endpoint_upper_constraint_work": 1.782985746100336e-05,
+      "raw_aggregate_weak_defect": -1.7829857461572084e-05,
+      "aggregate_defect_plus_upper_constraint_work": -5.687250258408494e-16,
+      "damage_row_power_plus_upper_constraint_work": -5.358093255105473e-16,
+      "maximum_upper_reaction": 3.428275368720168e-06
+    },
+    {
+      "saved_state_index": 180,
+      "time": 28.03828125000012,
+      "free_damage_nodes": 334,
+      "upper_damage_nodes": 6,
+      "new_upper_damage_nodes": 2,
+      "maximum_projected_damage_residual": 7.219924654153282e-19,
+      "maximum_free_damage_residual": 7.219924654153282e-19,
+      "maximum_upper_wrong_sign_residual": 0.0,
+      "assembled_damage_row_power": -9.433784863948002e-05,
+      "endpoint_upper_constraint_work": 9.433784863948154e-05,
+      "raw_aggregate_weak_defect": -9.433784863950123e-05,
+      "aggregate_defect_plus_upper_constraint_work": -1.9691821957767974e-17,
+      "damage_row_power_plus_upper_constraint_work": 1.5178830414797062e-18,
+      "maximum_upper_reaction": 5.0702054684249735e-06
+    },
+    {
+      "saved_state_index": 188,
+      "time": 28.06875000000012,
+      "free_damage_nodes": 196,
+      "upper_damage_nodes": 8,
+      "new_upper_damage_nodes": 2,
+      "maximum_projected_damage_residual": 5.1301741590538776e-20,
+      "maximum_free_damage_residual": 5.1301741590538776e-20,
+      "maximum_upper_wrong_sign_residual": 0.0,
+      "assembled_damage_row_power": -2.2024816296498628e-05,
+      "endpoint_upper_constraint_work": 2.202481629649168e-05,
+      "raw_aggregate_weak_defect": -2.2024816296468487e-05,
+      "aggregate_defect_plus_upper_constraint_work": 2.3191762095822743e-17,
+      "damage_row_power_plus_upper_constraint_work": -6.94905829927428e-18,
+      "maximum_upper_reaction": 5.92677657166147e-06
+    }
+  ],
+  "diagnostic_only": true,
+  "physical_acceptance_established": false,
+  "existing_mechanical_gate_waived": false,
+  "physical_opening_resolution_verified": false,
+  "equation_traces": [
+    "eq:ct-irreversibility",
+    "eq:ct-damage-weak",
+    "eq:active-constituent-damage-force"
+  ],
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/measure_damage_bound_work.py": "20059526c76999f23d97ffc41e501c0ab58b9916a5137c59026771554a994407",
+    "validation/evidence/reference-model/physical-water-n24-growth-accepted-snapshot-r1.json": "9daf546f43ac331ac1b635388658de6bc86ceae98f35611b6107a5a30eadcef0",
+    "validation/evidence/reference-model/physical-water-n24-growth-snapshot-batched-mechanical-r1.json": "154822127bc3510b8e1e93ddec0c39829c34b733540f3caaaa3d27049b87e727",
+    "build/reference-model/physical-water-n24-growth-accepted-snapshot-r1.e": "ecd46770cf1452a180c3df162b38586af5304ddc885459b523b6e683fec934bc",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/batched_compliant_essential_work.py": "288aa7dd04bc3d0f4fa5e51dc4b44fad4d172902dc90e32539cf03a5e4148de6",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/damaged_grain_field_reference.py": "aa25527946fc578eea6ad57527803521a32dfd19c3229f3e9dc69aebd104e95f"
+  }
+}

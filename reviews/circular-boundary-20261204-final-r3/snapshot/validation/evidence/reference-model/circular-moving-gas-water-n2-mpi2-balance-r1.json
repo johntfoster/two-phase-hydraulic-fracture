@@ -1,0 +1,119 @@
+{
+  "scope": "Moving EG phase ledgers, phase work and combined finite-step energy ledger.\n\nRetain separate physical heating, signed numerical chemical work and measured\nbackward Euler material/exterior defects. The physical EOS chemical test is\nnot generally an EG polynomial; its projection error is reported explicitly.\n",
+  "case": "circular-moving-gas-water-n2-mpi2-r1",
+  "passed": true,
+  "records": [
+    {
+      "time": 0.01,
+      "phases": {
+        "g": {
+          "maximum_cell_mass_residual": 3.246108165388473e-14,
+          "maximum_CG_mass_residual": 1.1188030230268008e-14,
+          "maximum_normal_volume_flux_moment": 7.505108959367126e-19,
+          "heating": 1.2192832205196497e-06
+        },
+        "w": {
+          "maximum_cell_mass_residual": 1.0497515383404944e-13,
+          "maximum_CG_mass_residual": 2.6437028649274824e-14,
+          "maximum_normal_volume_flux_moment": 3.0321661929335816e-18,
+          "heating": 1.8130803346698965e-05
+        }
+      },
+      "body_work": 0.0,
+      "pressure_volume_work": 6.197308264161572e-09,
+      "intrinsic_solid_cross_work": 1.940417805246028e-05,
+      "Darcy_drag_heating": 4.6442684037931485e-08,
+      "pressure_fraction_face_work": -2.6622250468415324e-12,
+      "boundary_pressure_lift_work": 1.4541551625231042e-09,
+      "boundary_reaction_work": 8.565455242986602e-22,
+      "relative_momentum_work_defect": 1.0807886873736716e-13,
+      "energy_rate": 0.00010466344946280515,
+      "endpoint_mass_chemical_power": 7.440639083501154e-09,
+      "numerical_pressure_work": 2.0815983065863597e-10,
+      "entropy_diffusion_chemical_work": 0.0,
+      "discrete_chemical_power_defect": 2.2895760824895657e-15,
+      "current_instead_of_frozen_viscosity_cell_residual": 6.064841837791851e-10,
+      "omitted_continuous_adjoint_residual": 1.1188030230268008e-14,
+      "omitted_pressure_fraction_face_relative_work_defect": 1.3719843955577253e-07,
+      "omitted_boundary_pressure_lift_relative_work_defect": 7.494031237442246e-05,
+      "energetic_solid_power": 0.0002091775354921084,
+      "material_backward_Euler_defect": 0.00010452152666838674,
+      "exterior_backward_Euler_defect": 1.311941459994361e-05,
+      "exterior_energy_rate": 1.3119414599943908e-05,
+      "applied_mechanical_power": 0.00025482054281562356,
+      "combined_energy_balance_defect": 7.345694182320315e-14,
+      "relative_physical_chemical_projection_defect": 1.1799397409669034e-10
+    },
+    {
+      "time": 0.02,
+      "phases": {
+        "g": {
+          "maximum_cell_mass_residual": 6.234539992343511e-14,
+          "maximum_CG_mass_residual": 2.943190015399503e-14,
+          "maximum_normal_volume_flux_moment": 2.5764675071568042e-14,
+          "heating": 1.7983924274025716e-06
+        },
+        "w": {
+          "maximum_cell_mass_residual": 1.2715394668715192e-13,
+          "maximum_CG_mass_residual": 4.778779409510504e-14,
+          "maximum_normal_volume_flux_moment": 1.5775488893172464e-14,
+          "heating": 2.6376099814546788e-05
+        }
+      },
+      "body_work": 0.0,
+      "pressure_volume_work": 6.729773782375376e-09,
+      "intrinsic_solid_cross_work": 2.829440635554714e-05,
+      "Darcy_drag_heating": 1.0960288809739113e-07,
+      "pressure_fraction_face_work": -2.0517878721215028e-11,
+      "boundary_pressure_lift_work": 3.6019696064594782e-09,
+      "boundary_reaction_work": -6.150990308380056e-18,
+      "relative_momentum_work_defect": 1.2627275643013118e-13,
+      "energy_rate": 0.0003412250382472948,
+      "endpoint_mass_chemical_power": 9.695776433280412e-09,
+      "numerical_pressure_work": 6.155721094088723e-10,
+      "entropy_diffusion_chemical_work": -1.2000332953115723e-13,
+      "discrete_chemical_power_defect": -3.038969916580523e-15,
+      "current_instead_of_frozen_viscosity_cell_residual": 1.5684583931136115e-09,
+      "omitted_continuous_adjoint_residual": 7.467153899991324e-11,
+      "omitted_pressure_fraction_face_relative_work_defect": 7.251568397018219e-07,
+      "omitted_boundary_pressure_lift_relative_work_defect": 0.0001273032399981948,
+      "energetic_solid_power": 0.0004598508518359335,
+      "material_backward_Euler_defect": 0.000118635509365072,
+      "exterior_backward_Euler_defect": 1.5938902045257712e-05,
+      "exterior_energy_rate": 4.469060580798505e-05,
+      "applied_mechanical_power": 0.0005487747661118398,
+      "combined_energy_balance_defect": 6.407741904353864e-14,
+      "relative_physical_chemical_projection_defect": 1.074053252219844e-10
+    }
+  ],
+  "maximum_combined_energy_balance_defect": 7.345694182320315e-14,
+  "maximum_relative_chemical_projection_defect": 1.1799397409669034e-10,
+  "phase_negative_controls": {
+    "current_instead_of_frozen_viscosity_cell_residual": 1.5684583931136115e-09,
+    "omitted_continuous_adjoint_residual": 7.467153899991324e-11,
+    "omitted_pressure_fraction_face_relative_work_defect": 7.251568397018219e-07,
+    "omitted_boundary_pressure_lift_relative_work_defect": 0.0001273032399981948
+  },
+  "independent_entropy_sensor_maximum_scaled_error": 1.7274125652024658e-14,
+  "tolerances": {
+    "cell_and_CG_mass": 3e-11,
+    "phase_weak_work_relative": 2e-08,
+    "entropy_sensor": 2e-07,
+    "combined_energy_absolute": 2e-08,
+    "physical_chemical_projection_relative": 2e-08
+  },
+  "interpretation": "Finite-step defects and signed numerical work remain separate from intrinsic/Darcy heating. Chemical projection gate applies to these short coupled states; it is not an exact EOS entropy identity for every EG state.",
+  "excluded_intermediate_field": "The phase-only backward_Euler_energy_defect_not_closed subtotal omits energetic solid power and is not a material energy defect.",
+  "limitations": [
+    "Two accepted advances, fixed damage and four modes only.",
+    "Mesh/time/radius/mode convergence and source-specific exterior loading remain open.",
+    "Initial tension/compression switch uses a generalized derivative; classical FD switch agreement is not claimed.",
+    "No fracture-figure adoption or final scientific acceptance."
+  ],
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/verify_circular_moving_balance.py": "7e606bfb37daa323f88bd43a4e4660a6da797385c77eaaac314e543e3bd45c14",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/verify_circular_moving_eg.py": "bade4702d2ff3cae8cc6ef6f4eeb18440cd97db9fc850fe95ad593991ff94616",
+    "validation/evidence/reference-model/circular-moving-gas-water-n2-mpi2-work-r1.json": "e01d9e6b432362cc91f75f6d2445d4b993ae1e5d9869769d27bbdb4c61194ccf",
+    "validation/evidence/reference-model/circular-moving-gas-water-n2-mpi2-balance-r1-phase.json": "d8c963ce9ceff79f7e6727d389c0a225afbf18e8eea2637511ca4ffaf7a42dd5"
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "scope": "Discriminate the role of automatic residual scaling in the stalled static preparation.",
+  "hypothesis": "The fieldwise automatic scale changes the residual merit used by backtracking. Removing it may change globalization while preserving the physical roots.",
+  "prediction": "Only a completed solve that passes independent force, damage KKT, energy and full saved-domain checks qualifies the state. Nonconvergence within budget leaves the cause unresolved.",
+  "sole_input_change": "automatic_scaling true to false; original vinewtonrsls and backtracking retained",
+  "numeric_nonlinear_tolerance_values_unchanged": true,
+  "nonlinear_residual_metric_changed": true,
+  "independent_physical_acceptance_gates_unchanged": true,
+  "material_initialization_and_bounds_unchanged": true,
+  "mpi_ranks": 4,
+  "cpu_placements": [
+    8,
+    9,
+    10,
+    11
+  ],
+  "application_wall_seconds": 900,
+  "nonlinear_update_budget": 12,
+  "residual_growth_stop_factor": 100,
+  "address_space_GiB_per_process": 8,
+  "aggregate_RSS_GiB": 16,
+  "available_memory_reserve_GiB": 12,
+  "physical_opening_resolution_verified": false,
+  "isolated_performance_comparison": false,
+  "bindings": {
+    ".agent-runtime/queue-localwell-normal658-unscaled-preparation-r1.py": "b97cfe28b0aff7be766d97f1682806a38b4e8ff62cb56462e2293f5d33cc89e4",
+    "validation/reference_model/prepare_localwell_static_unscaled.py": "74be12323281ecaaf0463b58ed3a4b30228d1ccb85c4cb728f7ad87cec58a9b5",
+    "validation/evidence/reference-model/localwell-normal658-unscaled-preparation-input-r1-input-only.json": "7c43ca8dc868c91b1524e8402eafb95a7002cb12c97008bffb2741ea08b3054c",
+    "validation/evidence/reference-model/localwell-normal658-unscaled-preparation-input-r1-vi-control-r1.json": "3a578d01a39c0dc937a9f45533167913fa47bbc238e423cdd86a5e164685404e",
+    "validation/evidence/reference-model/localwell-normal658-unscaled-preparation-input-r1-syntax-r1.json": "41430c7c70c616212a4970c1241bf34e3557a41ca32f7a705442cb2a0b3754b2",
+    "validation/evidence/reference-model/localwell-normal658-basic-preparation-r1-outcome-r1.json": "45f9b87491ac99880e9b269a77394f90f26793f072a2940e9f6960c07e94df17",
+    "validation/evidence/reference-model/localwell-normal658-late-tangent-r1-volumetric-crossings-r1.json": "a895c37bea58681d88df76bf0b5004207da3355b11b025e2c6096d0be1657300"
+  }
+}

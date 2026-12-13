@@ -1,0 +1,184 @@
+{
+  "scope": "Observed MPI execution and exact-input replay of a completed MOOSE case.\n\nRank processes, loaded application libraries, inputs and outputs are recorded.\nA successful replay is an execution control, not propagation convergence.\n",
+  "parameters": {
+    "G": 1.0,
+    "K": 1.452380952380952,
+    "Ku": 1.75,
+    "Ks": 2.64069264069264,
+    "storage": 0.6803999999999994,
+    "Kfluid": 0.18252871086853764,
+    "B": 0.45,
+    "porosity": 0.1,
+    "Cd": 2.7857142857142856,
+    "diffusivity": 1.3278584707156145,
+    "L": 200.0,
+    "pressure_load": 0.0001,
+    "initial_stretch": 0.9999675691047641,
+    "initial_pressure": 2.1451054541057517e-05,
+    "initial_displacement": 0.006486179047171525,
+    "cells": 40,
+    "steps": 12,
+    "beta_s": 0.0,
+    "material_interface": "one_solid_s_g_w",
+    "grain_compliance_choice": "explicit_zero",
+    "source_generator_sha256": "31af7bc4749cf2a0ec6ce8362f60bd046f7bfe99222d64d7ba7c60c4a31984e0",
+    "input_port_changes": "one-solid material interface and explicit beta_s only",
+    "name": "explicit-grain-WL-consolidation-smoke-r1",
+    "app": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/damaged-grain-compliance-cohort-r1/moose_app/four_phase_fracture-opt",
+    "mpi_entrypoint_source": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/consolidation_explicit_grain.py",
+    "mpi_ranks": 1
+  },
+  "exit_code": 0,
+  "history": [
+    {
+      "time": "0",
+      "integral_pressure_cell": "0",
+      "pressure_right": "2.1451054541058e-05",
+      "surface_displacement": "0.0064861790471715",
+      "water_mass": "20",
+      "water_outflow": "-6.2848579557057e-05",
+      "pressure_gauge": "0"
+    },
+    {
+      "time": "1.2049476923077",
+      "integral_pressure_cell": "-2.3293406049493e-21",
+      "pressure_right": "2.1451054811283e-05",
+      "surface_displacement": "0.0064688458779763",
+      "water_mass": "20.000080812733",
+      "water_outflow": "-6.7067419739859e-05",
+      "pressure_gauge": "4.4522530377813e-23"
+    },
+    {
+      "time": "3.4317342472812",
+      "integral_pressure_cell": "1.71524171819e-20",
+      "pressure_right": "2.1451054811283e-05",
+      "surface_displacement": "0.0064559080294514",
+      "water_mass": "20.000141133788",
+      "water_outflow": "-2.7088836029617e-05",
+      "pressure_gauge": "-6.076004811946e-24"
+    },
+    {
+      "time": "9.7737022271965",
+      "integral_pressure_cell": "2.1705219273391e-21",
+      "pressure_right": "2.1451054811283e-05",
+      "surface_displacement": "0.0064366294461402",
+      "water_mass": "20.000231016424",
+      "water_outflow": "-1.4172672629878e-05",
+      "pressure_gauge": "5.7410182517854e-25"
+    },
+    {
+      "time": "27.835854510467",
+      "integral_pressure_cell": "1.6146565557035e-21",
+      "pressure_right": "2.1451054811283e-05",
+      "surface_displacement": "0.0064035073291801",
+      "water_mass": "20.000385441883",
+      "water_outflow": "-8.5496709337924e-06",
+      "pressure_gauge": "-2.4350288953099e-24"
+    },
+    {
+      "time": "79.277512074369",
+      "integral_pressure_cell": "-1.9322939109239e-21",
+      "pressure_right": "2.145105482032e-05",
+      "surface_displacement": "0.0063469554562104",
+      "water_mass": "20.00064910433",
+      "water_outflow": "-5.1254656135306e-06",
+      "pressure_gauge": "-5.0802077724139e-25"
+    },
+    {
+      "time": "225.78519794816",
+      "integral_pressure_cell": "1.0587911840679e-22",
+      "pressure_right": "2.1451228476437e-05",
+      "surface_displacement": "0.0062512969709356",
+      "water_mass": "20.001095094088",
+      "water_outflow": "-3.0441389843235e-06",
+      "pressure_gauge": "2.8522395063301e-24"
+    },
+    {
+      "time": "643.04434231823",
+      "integral_pressure_cell": "-3.9704669402545e-23",
+      "pressure_right": "2.1511136593573e-05",
+      "surface_displacement": "0.0060898059547677",
+      "water_mass": "20.001848015709",
+      "water_outflow": "-1.8044460657548e-06",
+      "pressure_gauge": "-2.5740924922154e-25"
+    },
+    {
+      "time": "1831.413351917",
+      "integral_pressure_cell": "1.6543612251061e-23",
+      "pressure_right": "2.3340647221389e-05",
+      "surface_displacement": "0.0058173388454909",
+      "water_mass": "20.00311834284",
+      "water_outflow": "-1.0689668956075e-06",
+      "pressure_gauge": "4.6717982389611e-24"
+    },
+    {
+      "time": "5215.9309161919",
+      "integral_pressure_cell": "9.0989867380833e-24",
+      "pressure_right": "3.5338749215489e-05",
+      "surface_displacement": "0.0053654484497547",
+      "water_mass": "20.005225210345",
+      "water_outflow": "-6.2250157224186e-07",
+      "pressure_gauge": "1.109876678512e-24"
+    },
+    {
+      "time": "14855.158336598",
+      "integral_pressure_cell": "1.778438316989e-23",
+      "pressure_right": "6.2550699577526e-05",
+      "surface_displacement": "0.0047297058440132",
+      "water_mass": "20.008189347043",
+      "water_outflow": "-3.075077045714e-07",
+      "pressure_gauge": "-6.7156422807578e-26"
+    },
+    {
+      "time": "42308.023773924",
+      "integral_pressure_cell": "-9.7193721974981e-24",
+      "pressure_right": "8.8372783781663e-05",
+      "surface_displacement": "0.0041882166972962",
+      "water_mass": "20.010714141256",
+      "water_outflow": "-9.1968330887796e-08",
+      "pressure_gauge": "-5.845838585506e-25"
+    },
+    {
+      "time": "120494.76923077",
+      "integral_pressure_cell": "5.4283727698792e-25",
+      "pressure_right": "9.8427969077003e-05",
+      "surface_displacement": "0.0039809228482168",
+      "water_mass": "20.011680716644",
+      "water_outflow": "-1.2362394450146e-08",
+      "pressure_gauge": "2.9175017707561e-26"
+    }
+  ],
+  "input_sha256": "47df8035a15816e0e5f12663dfc033e80506a79996cd46a6c56e7ca40c5cc1a6",
+  "library_sha256": "f79f04a964e664433c6c673316f7dcf7b783399ac11807743939f6bba34284a5",
+  "library_unchanged": true,
+  "observed_rank_processes": {
+    "1993117": {
+      "birth_ticks": 5226820,
+      "rank": 0,
+      "libraries": {
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/damaged-grain-compliance-cohort-r1/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "f79f04a964e664433c6c673316f7dcf7b783399ac11807743939f6bba34284a5"
+      }
+    }
+  },
+  "all_ranks_library_verified": true,
+  "command": [
+    "mpiexec",
+    "-n",
+    "1",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/damaged-grain-compliance-cohort-r1/moose_app/four_phase_fracture-opt",
+    "--n-threads=1",
+    "-i",
+    ".agent-runtime/reference-model/explicit-grain-WL-consolidation-smoke-r1/flow.i",
+    "Outputs/file_base=build/reference-model/explicit-grain-WL-consolidation-smoke-r1"
+  ],
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/mpi_case_runner.py": "19fb17064d7a7439c5c1cec4bcd59c17c4d58b99b39d60573f80da21ad286d49",
+    ".agent-runtime/reference-model/explicit-grain-WL-consolidation-smoke-r1/flow.i": "47df8035a15816e0e5f12663dfc033e80506a79996cd46a6c56e7ca40c5cc1a6",
+    ".agent-runtime/reference-model/explicit-grain-WL-consolidation-smoke-r1/explicit-grain-WL-consolidation-smoke-r1.log": "b7c9ca81fe35025d18b5c369131b214019f529a75ed65427d690e575f4bade18",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/damaged-grain-compliance-cohort-r1/moose_app/four_phase_fracture-opt": "57e4f75b92a5bfb03969808d73a10c0b24f043e1af08ef3246019d127d5c375a",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/damaged-grain-compliance-cohort-r1/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "f79f04a964e664433c6c673316f7dcf7b783399ac11807743939f6bba34284a5",
+    "build/reference-model/explicit-grain-WL-consolidation-smoke-r1.e": "877f2644b6254931ea6142b921e59a2c4a157264b78f61e17bef3750bc1648bd",
+    "build/reference-model/explicit-grain-WL-consolidation-smoke-r1.csv": "ddd660bf4059972e672642dbf4fd5bead1fa6a3a9f95ee2f16157eb3ef63089c",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/consolidation_explicit_grain.py": "d8f09c10edaa90c5dc59cf150cca0f01b672f72cf0710e2dd197574d40bd0c2a"
+  }
+}

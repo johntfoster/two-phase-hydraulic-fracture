@@ -1,0 +1,118 @@
+{
+  "recorded_utc": "2026-12-08T09:43:31.561865+00:00",
+  "scope": "Accepted graded static state, independently checked exact boundary clamps, fresh physical-water loading and finer equilibrium preparation orchestration. No physical opening or propagation acceptance.",
+  "static_equilibrium": {
+    "case": "pressure-work-stiff-water-low-permeability-target8-fine-static-guess-preparation-r1-prepare",
+    "passed": true,
+    "free_displacement_residual_divided_by_G": 1.4304659040000153e-12,
+    "damage_KKT_divided_by_reference_effective_Gc": 5.483225708022515e-11,
+    "relative_energy_difference": 3.558129613136767e-14,
+    "boundary_nodes": 1880,
+    "maximum_boundary_displacement": 0.0
+  },
+  "forward_loading": {
+    "case": "pressure-work-stiff-water-low-permeability-target8-verified-static-four-step-mpi4-r2",
+    "workers": [
+      {
+        "pid": 2245294,
+        "birth_ticks": 17507331,
+        "verified_alive": true,
+        "state": "R",
+        "cpu_affinity": [
+          4
+        ]
+      },
+      {
+        "pid": 2245295,
+        "birth_ticks": 17507331,
+        "verified_alive": true,
+        "state": "R",
+        "cpu_affinity": [
+          9
+        ]
+      },
+      {
+        "pid": 2245296,
+        "birth_ticks": 17507331,
+        "verified_alive": true,
+        "state": "R",
+        "cpu_affinity": [
+          14
+        ]
+      },
+      {
+        "pid": 2245297,
+        "birth_ticks": 17507331,
+        "verified_alive": true,
+        "state": "R",
+        "cpu_affinity": [
+          15
+        ]
+      }
+    ],
+    "requires_original_eight_checks": true,
+    "terminal_acceptance": false,
+    "old_r1_stopped_before_numerical_launch": true
+  },
+  "finer_preparation": {
+    "case": "pressure-work-stiff-water-low-permeability-target16-from-fine-static-preparation-r1",
+    "source": "pressure-work-stiff-water-low-permeability-target8-fine-static-guess-preparation-r1-prepare",
+    "queue": {
+      "pid": 2256186,
+      "birth_ticks": 17525198,
+      "command": [
+        "/home/jfoster/miniconda3/envs/moose/bin/python3",
+        ".agent-runtime/queue-target16-from-verified-fine-static-r1.py"
+      ],
+      "started_unix": 1796722967.2971137,
+      "bindings": {
+        ".agent-runtime/queue-target16-from-verified-fine-static-r1.py": "e9e98499dffe211b08a3fba2047355164f8b3f8092572aae67e2f3858f476b98",
+        ".agent-runtime/run-pressure-work-stiff-water-low-permeability-target16-from-fine-static-preparation-r1.py": "5f0de80c50a791bd661c61f35a48edbbaaa3a6259b8c3ae9bf15ad9d794cfcf7"
+      }
+    },
+    "original_finer_gate_reused_if_available": true,
+    "requires_original_independent_full_equilibrium": true,
+    "accepted": false
+  },
+  "physical_parameters": {
+    "beta_s_nd": 0.04,
+    "mineral_bulk_modulus_Pa": 30000000000.0,
+    "water_viscosity_Pa_s": 0.001,
+    "matrix_permeability_m2": 1e-18
+  },
+  "matched_WL": {
+    "beta_s_nd": 0.0,
+    "flow_closure": "named legacy relative-volume-flux-gradient shear",
+    "published_apparent_viscosity_correction_retained": true,
+    "worker": {
+      "pid": 1961700,
+      "birth_ticks": 16994351,
+      "verified_alive": true,
+      "state": "R",
+      "cpu_affinity": [
+        6
+      ]
+    }
+  },
+  "item9": {
+    "physical_propagating_current_opening_range_verified": null,
+    "near_tip_resolution_limit_verified": null,
+    "gas_water_positive_capillarity_in_matrix_and_fracture_required": true
+  },
+  "storage": {
+    "lossless_retired_checkpoint_archive_verified": true,
+    "restore_positive_and_path_rejection_controls_passed": true,
+    "current_free_bytes": 5232615424
+  },
+  "bindings": {
+    "validation/evidence/reference-model/pressure-work-stiff-water-low-permeability-target8-fine-static-guess-preparation-r1-equilibrium-r1.json": "2b637e286f3db059a85d72397ccbb192bdb8fe3f1f25723f1219fe6e838a40d0",
+    "validation/evidence/reference-model/verified-static-fields-actual-equilibrium-boundary-contract-r2.json": "dc76e8e2b2415a2192cf7897a5d80db7186e01aeaa5af2938e59d18db074d8cf",
+    "validation/evidence/reference-model/verified-static-fields-generated-input-contract-r2.json": "8c6fc2e2c5d9e47a72852fcc75d775ccf5a5628505da35ae47401554aac58773",
+    "validation/verified_static_fields_traceability_r2.yml": "c068637723a6994f5214a92379b7c857de6c698c0b2030d3538b2656ee88dc09",
+    ".agent-runtime/queue-target16-from-verified-fine-static-r1.py": "e9e98499dffe211b08a3fba2047355164f8b3f8092572aae67e2f3858f476b98",
+    ".agent-runtime/run-pressure-work-stiff-water-low-permeability-target16-from-fine-static-preparation-r1.py": "5f0de80c50a791bd661c61f35a48edbbaaa3a6259b8c3ae9bf15ad9d794cfcf7",
+    ".agent-runtime/target16-stale-dependency-retirement-r1.json": "3c7e6c29c88b186a962a03d3c321c958e8d031d2af4180785b95f6721598e3c0",
+    "provenance/retired-generated-checkpoint-lossless-archive-20261208-r1.json": "1ffc254d5c84164f45e8ce444c19b3134c4475037bc1d1f82562f157d96659c1",
+    "validation/evidence/reference-model/checkpoint-archive-restore-control-r1.json": "26dd87ab53ac9c6822d349c154a467bb42e21879c924f101c8027c80168cc289"
+  }
+}

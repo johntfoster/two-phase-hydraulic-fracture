@@ -1,0 +1,80 @@
+{
+  "observed_utc": "2026-12-09T10:00:14.096971+00:00",
+  "goal_turn_classification": "progress",
+  "canonical_manuscript_manifest": "validation/evidence/reference-model/KGD-first-load-limit-r1-manuscript.json",
+  "canonical_manuscript_manifest_sha256": "aa570ae37b12e6cf7c7a696eaf67fa14a32c96e666c55ce559630cb7bd4b8320",
+  "canonical_PDF_sha256": "b9d1a605b5bc0166d6ae8cb7f72f5f2cdf8673b910d70bfd90121157bdb3da8a",
+  "canonical_pages": 70,
+  "first_load_table": 16,
+  "first_load_table_page": 66,
+  "all_13_figure_bytes_and_page_numbers_unchanged": true,
+  "first_load_limit_comparison": "validation/evidence/reference-model/KGD-eta0p01-vs0p005-first-load-r1.json",
+  "first_load_normalized_time": 0.01002,
+  "first_load_field_relative_L2_differences": {
+    "displacement_increment": 0.038157972899591656,
+    "relative_volume_flux": 0.0024698032452708054,
+    "EG_pressure": 0.002310040564423386,
+    "damage": 8.62333427207089e-05,
+    "damage_increment": 0.00477415609755341,
+    "fluid_volume_increment": 0.0026266427425478385
+  },
+  "asymptotic_rate_established": false,
+  "loaded_split_outcome": "validation/evidence/reference-model/KGD-loaded-growth-split-outcome-r1.json",
+  "coupled_growth_all_six_physical_checks_passed": true,
+  "coupled_growth_reported_application_seconds": 2760.51,
+  "coupled_damage_contour_half_lengths": [
+    20.511740083089695,
+    20.924376584721237
+  ],
+  "split_new_accepted_advances": 0,
+  "split_actual_initial_fields_verified": true,
+  "split_failure": "First mechanics Newton line search rejected; zero accepted mechanics updates",
+  "underlying_split_failure_cause_determined": false,
+  "successful_split_speedup_verified": false,
+  "production_coupled_solver_unchanged": true,
+  "mesh_core_candidates": {
+    "radius": 160.0,
+    "core_width": 40.0,
+    "target_half_length": 25.0,
+    "candidate_bulk_cells": [
+      2752,
+      9280
+    ],
+    "original_bulk_cells": [
+      7872,
+      26880
+    ],
+    "estimated_loading_DOF_ratios": [
+      0.3507787508521684,
+      0.3456882633315051
+    ],
+    "MOOSE_parameter_checks_passed": true,
+    "full_x0_to100_sampling_qualified": true,
+    "candidate_hydraulic_accuracy_verified": false,
+    "runtime_speedup_measured": false,
+    "owner": {
+      "pid": 4084773,
+      "birth_ticks": 26120989,
+      "script": ".agent-runtime/queue-KGD-core40-own-preparations-r1.py",
+      "script_sha256": "45d43ab81d119cfe6a224f29c6922c8b637aa0439ec07bc056318524f94d0f14"
+    },
+    "owner_stage": "waiting_for_smaller_opening_control_core",
+    "queue_order": "After existing smaller-opening growth control and actual CPU5 release"
+  },
+  "damaged_grain_compliance_checkpoint": {
+    "benchmark_beta_s": 0.0,
+    "published_apparent_viscosity_correction_retained": true,
+    "active_physical_opening_requires_physical_grain_compliance": true,
+    "first_outstanding_physical_test": "Propagating water then capillary gas-water flow: physical viscosities/compliance, measured current opening and approximately eight/finer current normal cells"
+  },
+  "full_KGD_agreement_verified": false,
+  "physical_opening_range_verified": false,
+  "evidence_snapshot": ".archive/KGD-core40-and-loaded-split-evidence-20261209-r1",
+  "snapshot_manifest_sha256": "8efc84ac4eae3ace482b693f3a69b67ff7a2080c1613c0ff4ba7dda02e3e3b2a",
+  "next_actions": [
+    "Complete the live smaller-opening .05002 growth control and retain all six gates.",
+    "Allow queued independent core40 preparations and original equilibrium/domain audits to finish; loading and same-spacing outer-mesh controls remain required.",
+    "Continue full-length KGD profile, spatial, temporal, material-path and boundary verification.",
+    "Before any split retry, diagnose the failed first mechanics Jacobian/active-set/admissibility direction; retain all failed records."
+  ]
+}

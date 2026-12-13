@@ -1,0 +1,193 @@
+{
+  "scope": "Advance a qualified KGD state over a declared temporal refinement interval.\n\nDerived from the verified matched-history restart driver. Future times are\nexperimental inputs, not observations from another executed history. Keep\nall physical sections, exact source-prefix checks and explicit native paths.\nIndependent six-check audits and endpoint decoding remain mandatory.\n",
+  "passed": false,
+  "runs": [
+    {
+      "label": "zero",
+      "command": [
+        "/home/jfoster/miniconda3/envs/moose/bin/mpiexec",
+        "--bind-to",
+        "none",
+        "-n",
+        "2",
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/moose_app/four_phase_fracture-opt",
+        "--n-threads=1",
+        "-i",
+        ".agent-runtime/reference-model/wilson-landis/KGD-coarse-temporal-dt0p01-to0p292743-r1/flow.i",
+        "Problem/restart_file_base=/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.archive/KGD-coarse-temporal-dt0p01-to0p292743-r1-native-source/0003",
+        "Outputs/file_base=build/reference-model/wilson-landis/KGD-coarse-temporal-dt0p01-to0p292743-r1-zero",
+        "Executioner/num_steps=0"
+      ],
+      "exit_code": 0,
+      "resource_guard": null,
+      "all_ranks_library_verified": true,
+      "observed_rank_processes": {
+        "3933615": {
+          "rank": 1,
+          "birth_ticks": 43490635,
+          "libraries": {
+            "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "cb6505b0ff7d14ca2996518c4870e46be9d4275824941f7e224341fa62e19844"
+          }
+        },
+        "3933614": {
+          "rank": 0,
+          "birth_ticks": 43490634,
+          "libraries": {
+            "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "cb6505b0ff7d14ca2996518c4870e46be9d4275824941f7e224341fa62e19844"
+          }
+        }
+      },
+      "elapsed_seconds": 24.196508646011353
+    },
+    {
+      "label": "raw",
+      "command": [
+        "/home/jfoster/miniconda3/envs/moose/bin/mpiexec",
+        "--bind-to",
+        "none",
+        "-n",
+        "2",
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/moose_app/four_phase_fracture-opt",
+        "--n-threads=1",
+        "-i",
+        ".agent-runtime/reference-model/wilson-landis/KGD-coarse-temporal-dt0p01-to0p292743-r1/flow.i",
+        "Problem/restart_file_base=/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.archive/KGD-coarse-temporal-dt0p01-to0p292743-r1-native-source/0003",
+        "Outputs/file_base=build/reference-model/wilson-landis/KGD-coarse-temporal-dt0p01-to0p292743-r1-raw"
+      ],
+      "exit_code": 1,
+      "resource_guard": "declared wall limit",
+      "all_ranks_library_verified": true,
+      "observed_rank_processes": {
+        "3934180": {
+          "rank": 0,
+          "birth_ticks": 43493058,
+          "libraries": {
+            "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "cb6505b0ff7d14ca2996518c4870e46be9d4275824941f7e224341fa62e19844"
+          }
+        },
+        "3934181": {
+          "rank": 1,
+          "birth_ticks": 43493058,
+          "libraries": {
+            "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "cb6505b0ff7d14ca2996518c4870e46be9d4275824941f7e224341fa62e19844"
+          }
+        }
+      },
+      "elapsed_seconds": 1200.4138360023499
+    }
+  ],
+  "original_source_unchanged": false,
+  "physical_audits_still_required": true,
+  "fracture_restart_qualified": false,
+  "full_KGD_validation": false,
+  "zero_advance_comparison": {
+    "solution_field_differences": {
+      "nodal/bounds_dummy": 0.0,
+      "nodal/d": 0.0,
+      "nodal/pw": 0.0,
+      "nodal/qx": 0.0,
+      "nodal/qy": 0.0,
+      "nodal/ux": 0.0,
+      "nodal/uy": 0.0,
+      "cell/cell_h@eb1": 0.0,
+      "cell/pressure_cell@eb1": 0.0,
+      "cell/water_mass_cell@eb1": 0.0,
+      "cell/normal_reaction_w@eb2": 0.0,
+      "scalar/pressure_gauge": 0.0,
+      "scalar/amplitudes_0": 0.0,
+      "scalar/amplitudes_1": 0.0,
+      "scalar/amplitudes_2": 0.0,
+      "scalar/amplitudes_3": 0.0,
+      "scalar/amplitudes_4": 0.0,
+      "scalar/amplitudes_5": 0.0,
+      "scalar/amplitudes_6": 0.0,
+      "scalar/amplitudes_7": 0.0,
+      "scalar/amplitudes_8": 0.0
+    },
+    "initial_solution_field_differences": {
+      "nodal/bounds_dummy": 0.0,
+      "nodal/d": 0.0,
+      "nodal/pw": 0.0,
+      "nodal/qx": 0.0,
+      "nodal/qy": 0.0,
+      "nodal/ux": 0.0,
+      "nodal/uy": 0.0,
+      "cell/cell_h@eb1": 0.0,
+      "cell/pressure_cell@eb1": 0.0,
+      "cell/water_mass_cell@eb1": 0.0,
+      "cell/normal_reaction_w@eb2": 0.0,
+      "scalar/pressure_gauge": 0.0,
+      "scalar/amplitudes_0": 0.0,
+      "scalar/amplitudes_1": 0.0,
+      "scalar/amplitudes_2": 0.0,
+      "scalar/amplitudes_3": 0.0,
+      "scalar/amplitudes_4": 0.0,
+      "scalar/amplitudes_5": 0.0,
+      "scalar/amplitudes_6": 0.0,
+      "scalar/amplitudes_7": 0.0,
+      "scalar/amplitudes_8": 0.0
+    },
+    "postprocessor_differences": {
+      "integral_pressure_cell": 0.0,
+      "modal_0": 0.0,
+      "modal_1": 0.0,
+      "modal_2": 0.0,
+      "modal_3": 0.0,
+      "modal_4": 0.0,
+      "modal_5": 0.0,
+      "modal_6": 0.0,
+      "modal_7": 0.0,
+      "modal_8": 0.0,
+      "pressure_continuous": 0.0,
+      "pressure_enrichment": 0.0,
+      "tip_damage": 0.0,
+      "upper_displacement_probe": 0.0,
+      "water_mass": 0.0
+    }
+  },
+  "error": "AssertionError({'label': 'raw', 'command': ['/home/jfoster/miniconda3/envs/moose/bin/mpiexec', '--bind-to', 'none', '-n', '2', '/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/moose_app/four_phase_fracture-opt', '--n-threads=1', '-i', '.agent-runtime/reference-model/wilson-landis/KGD-coarse-temporal-dt0p01-to0p292743-r1/flow.i', 'Problem/restart_file_base=/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.archive/KGD-coarse-temporal-dt0p01-to0p292743-r1-native-source/0003', 'Outputs/file_base=build/reference-model/wilson-landis/KGD-coarse-temporal-dt0p01-to0p292743-r1-raw'], 'exit_code': 1, 'resource_guard': 'declared wall limit', 'all_ranks_library_verified': True, 'observed_rank_processes': {'3934180': {'rank': 0, 'birth_ticks': 43493058, 'libraries': {'/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0': 'cb6505b0ff7d14ca2996518c4870e46be9d4275824941f7e224341fa62e19844'}}, '3934181': {'rank': 1, 'birth_ticks': 43493058, 'libraries': {'/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0': 'cb6505b0ff7d14ca2996518c4870e46be9d4275824941f7e224341fa62e19844'}}}, 'elapsed_seconds': 1200.4138360023499})",
+  "traceback": "Traceback (most recent call last):\n  File \"/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/continue_kgd_controlled_timestep_history_r1.py\", line 264, in main\n    raw_base, right, execution = execute('raw', plan['extension_wall_limit_seconds'])\n                                 ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/continue_kgd_controlled_timestep_history_r1.py\", line 225, in execute\n    assert child.returncode == 0 and guard is None and verified, row\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: {'label': 'raw', 'command': ['/home/jfoster/miniconda3/envs/moose/bin/mpiexec', '--bind-to', 'none', '-n', '2', '/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/moose_app/four_phase_fracture-opt', '--n-threads=1', '-i', '.agent-runtime/reference-model/wilson-landis/KGD-coarse-temporal-dt0p01-to0p292743-r1/flow.i', 'Problem/restart_file_base=/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.archive/KGD-coarse-temporal-dt0p01-to0p292743-r1-native-source/0003', 'Outputs/file_base=build/reference-model/wilson-landis/KGD-coarse-temporal-dt0p01-to0p292743-r1-raw'], 'exit_code': 1, 'resource_guard': 'declared wall limit', 'all_ranks_library_verified': True, 'observed_rank_processes': {'3934180': {'rank': 0, 'birth_ticks': 43493058, 'libraries': {'/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0': 'cb6505b0ff7d14ca2996518c4870e46be9d4275824941f7e224341fa62e19844'}}, '3934181': {'rank': 1, 'birth_ticks': 43493058, 'libraries': {'/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0': 'cb6505b0ff7d14ca2996518c4870e46be9d4275824941f7e224341fa62e19844'}}}, 'elapsed_seconds': 1200.4138360023499}\n",
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/continue_kgd_controlled_timestep_history_r1.py": "265f6c102ef8423c37fce1f5e0f36e00829f3802ff700afa1599c84b1f420045",
+    "validation/evidence/reference-model/KGD-coarse-temporal-dt0p01-to0p292743-r1-plan.json": "d052555d13fa9b02cbf9a29238d0b046502860f08eeb4e0c3177404a0422f032",
+    "validation/evidence/reference-model/KGD-coarse-fine-history-through0p272743-r1.json": "65064eb68c6a076e93913cd8a07c0709f2bc724de29efc397930ccbe38bb0d0a",
+    "validation/evidence/reference-model/KGD-coarse-fine-history-through0p272743-r1-constraint-audits-r3-execution.json": "9d736757823f289b7f5b409739fac7e21d29a9c46f957536445dff2f01e35005",
+    "validation/evidence/reference-model/KGD-coarse-fine-history-through0p272743-r1-original-audits-r2-common-damage.json": "da5e98bdd50f4117145721fd6e7403a151a89ce4169fb48f3c8bbc99fbc464bb",
+    "validation/evidence/reference-model/KGD-coarse-fine-history-through0p272743-r1-original-audits-r2-damage-history.json": "1fe2c2235f9d90172dd08bb635a7366d742c4048e2b31d1f54bc0fb54762fa2f",
+    "validation/evidence/reference-model/KGD-coarse-fine-history-through0p272743-r1-stable-enrichment-mass-r1.json": "51dea3557637ac81c9d289ffb02d798a6becd483ef5392700663e2c62b0a8da8",
+    "validation/evidence/reference-model/KGD-coarse-fine-history-through0p272743-r1-original-audits-r2-admissibility.json": "a949ce7269ece640f8fc6b077247b88f573863d71d322302c9e4db8fdbfb5994",
+    "validation/evidence/reference-model/KGD-coarse-fine-history-through0p272743-r1-stable-enrichment-constraint-work-r1.json": "d14481371e5461cc03b51a6e5d113706e9885805f3a129b9f0e9cd3fb65be881",
+    "validation/evidence/reference-model/KGD-coarse-fine-history-through0p272743-r1-original-audits-r2-matrix-storage.json": "209eb21ffb209d4a0356599b67e9f0d6c86d78cc6861e6c25ee6cbb79074ee97",
+    "validation/evidence/reference-model/KGD-restart-overlap-assembled-audits-r1-owner-execution.json": "c94481ef2846811288c3f7745d1c09e10792465ca58193b892e0be1229be1fa4",
+    "validation/evidence/reference-model/KGD-coarse-fine-history-through0p272743-r1-end-explicit-native-readback-r1.json": "c45500570ed901429546e3e3c7af53cac17dc438699a484de9ddc6ecfaf76ec1",
+    "build/reference-model/wilson-landis/KGD-coarse-fine-history-through0p272743-r1.e": "32bbe0c634c4266743c92465da42a307e56941c5df908d36edda11ebb4327c06",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/moose_app/four_phase_fracture-opt": "7ac436fb61aabde7950da0afb253c1204dbb400ac2e36f334ba610dfeaabf373",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/moose_app/lib/libfour_phase_fracture-opt.so.0": "cb6505b0ff7d14ca2996518c4870e46be9d4275824941f7e224341fa62e19844",
+    ".archive/KGD-coarse-temporal-dt0p01-to0p292743-r1-native-source/0003-restart-1.rd/data": "850efa11879143a93093ff01a71a4d20e4c6967c201bee8e76ec424ad2fbc08b",
+    ".archive/KGD-coarse-temporal-dt0p01-to0p292743-r1-native-source/0003-restart-1.rd/header": "c1ab4c2bf601c708b4fb4f707966e374793be334bf3027aec609d81adcb51f0b",
+    ".archive/KGD-coarse-temporal-dt0p01-to0p292743-r1-native-source/0003-restart-0.rd/data": "7f2135e5cc981451202ae66436ffc0d3f7e59dd1c6e1434c880443446d4f15bd",
+    ".archive/KGD-coarse-temporal-dt0p01-to0p292743-r1-native-source/0003-restart-0.rd/header": "6bd0f73552165a09d46234ee76f6421dbd5feb9c1a0393d9bc97c7168e78e221",
+    ".archive/KGD-coarse-temporal-dt0p01-to0p292743-r1-native-source/0003-mesh.cpa.gz/1/split-1-0.gz": "2cbec08b298c296fd49af092b9228fd332a7d7869669b9b5acfd1a0e2d09c0ad",
+    ".archive/KGD-coarse-temporal-dt0p01-to0p292743-r1-native-source/0003-mesh.cpa.gz/1/header.gz": "2af46d1e78dc69163785c104be5661a20456ec91eb59f15fbe9fb73254d81c0b",
+    ".archive/KGD-coarse-temporal-dt0p01-to0p292743-r1-native-source/0003-mesh.cpa.gz/meta_data_mesh.rd/data": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    ".archive/KGD-coarse-temporal-dt0p01-to0p292743-r1-native-source/0003-mesh.cpa.gz/meta_data_mesh.rd/header": "70e855853010fe14d9c70093dcebe8d3a822efa3818ec930873f36ca16db23c1",
+    ".agent-runtime/reference-model/wilson-landis/KGD-coarse-fine-history-through0p272743-r1/flow.i": "1dc83377757b3fd9991e4e5a8264d26be570b4f933bec8de01e001b0bbc98b2f",
+    ".agent-runtime/reference-model/wilson-landis/KGD-coarse-temporal-dt0p01-to0p292743-r1/flow.i": "35abf2070f6da5ff502cd81d7d1537bcb286e7709f2554fe1f4b936dac9048f2",
+    ".agent-runtime/reference-model/wilson-landis/KGD-coarse-temporal-dt0p01-to0p292743-r1/zero.log": "88f6fe521fd92b142b56e771b77843eed8e014bf2ebdb76401bb62b6bfd68bab",
+    ".agent-runtime/reference-model/wilson-landis/KGD-coarse-temporal-dt0p01-to0p292743-r1/zero-handle.json": "5619a76d476df98077499af34927bc6c220ca3371af9998fad97ea2ce40d160e",
+    "build/reference-model/wilson-landis/KGD-coarse-temporal-dt0p01-to0p292743-r1-zero.e": "8d97dc00438b0f611229ca227aad82a2d844be69e51a145d165d6f916f318a1f",
+    "build/reference-model/wilson-landis/KGD-coarse-temporal-dt0p01-to0p292743-r1-zero.csv": "44ae0fd700be2f27aa7482fa2baad8b7a383ce15ea3dae06177388afaf584345",
+    ".agent-runtime/reference-model/wilson-landis/KGD-coarse-temporal-dt0p01-to0p292743-r1/raw.log": "576bf917e7fb4ebffa7a48f78f4f0750ce90a8edf83a61b5c1e779c52e87dce9",
+    ".agent-runtime/reference-model/wilson-landis/KGD-coarse-temporal-dt0p01-to0p292743-r1/raw-handle.json": "b3105d226da9329cc2ff4ccdf7f46672c0bcb81a1cea009f0b31b422e36e6f5f",
+    "build/reference-model/wilson-landis/KGD-coarse-temporal-dt0p01-to0p292743-r1-raw.e": "6ba3b8aea770cd602cdcb6c4c10482b02b5c78c28fc7e0c72dea350225e8fccc",
+    "build/reference-model/wilson-landis/KGD-coarse-temporal-dt0p01-to0p292743-r1-raw.csv": "c0cc6ae124aee53c726d09dd994a01274baf9b93c2ab1be243b089879d8eb052",
+    "build/reference-model/wilson-landis/KGD-coarse-temporal-dt0p01-to0p292743-r1-raw_cp/0001-restart-0.rd/data": "051d7e621657b23d0be023dc71ad490086e232484433bb731480d46808faa3e0",
+    "build/reference-model/wilson-landis/KGD-coarse-temporal-dt0p01-to0p292743-r1-raw_cp/0001-restart-0.rd/header": "027c8526a100cdbd089cb4746e8bbd563028c1cf4e3bc02d53e49618811be476",
+    "build/reference-model/wilson-landis/KGD-coarse-temporal-dt0p01-to0p292743-r1-raw_cp/0001-restart-1.rd/data": "d42e1962f936b7102286d1594772d6285e203d8e774f29f4ff3d03787680863d",
+    "build/reference-model/wilson-landis/KGD-coarse-temporal-dt0p01-to0p292743-r1-raw_cp/0001-restart-1.rd/header": "e3f60d737d1ba701132e28d3b8350d48512148f7f48f758bdce9d9d73e27d381",
+    "build/reference-model/wilson-landis/KGD-coarse-temporal-dt0p01-to0p292743-r1-raw_cp/0001-mesh.cpa.gz/1/split-1-0.gz": "ecf21d4c4fc9cb0046901206c720de0124c387f12a532a5e5e0dbe32ae8418db",
+    "build/reference-model/wilson-landis/KGD-coarse-temporal-dt0p01-to0p292743-r1-raw_cp/0001-mesh.cpa.gz/1/header.gz": "2af46d1e78dc69163785c104be5661a20456ec91eb59f15fbe9fb73254d81c0b",
+    "build/reference-model/wilson-landis/KGD-coarse-temporal-dt0p01-to0p292743-r1-raw_cp/0001-mesh.cpa.gz/meta_data_mesh.rd/data": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "build/reference-model/wilson-landis/KGD-coarse-temporal-dt0p01-to0p292743-r1-raw_cp/0001-mesh.cpa.gz/meta_data_mesh.rd/header": "70e855853010fe14d9c70093dcebe8d3a822efa3818ec930873f36ca16db23c1"
+  }
+}

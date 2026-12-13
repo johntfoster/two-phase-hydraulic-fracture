@@ -1,0 +1,43 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,bm,mathrsfs,graphicx,booktabs,longtable,array}
+\usepackage{fontspec,microtype}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\input{defs}
+\title{Capillary two-phase flow and phase-field fracture at finite deformation}
+\author{John T. Foster}
+\date{\today}
+\begin{document}
+\maketitle
+\begin{abstract}
+Gas and water redistribute through a deformable porous solid as fractures
+open and capillary pressure changes. We develop a finite-deformation
+phase-field formulation with one compressible solid constituent and two
+compressible pore fluids. Separate fluid masses, capillary pressure work and
+the current solid volume enter a common variational description. The crack
+energy contributes to intrinsic solid pressure and mixture stress, while
+an irreversible damage law governs fracture growth. The pressure-coupling
+energy preserves the intact finite-deformation reference model and admits
+finite grain compliance at full damage. Setting that compliance to zero
+recovers the Wilson--Landis constitutive small-opening limit. Darcy drag and intrinsic
+Newtonian shear, weighted by phase volume, describe flow through the matrix
+and damaged region. Pressure and saturation use enriched Galerkin discretization
+with entropy-viscosity stabilization, and displacement uses quadratic elements.
+The verification program combines constitutive reductions, phase-mass and
+work checks, matrix displacement tests, single-fluid hydraulic-fracture
+benchmarks and gas--water fracture studies. Computational recovery of the
+single-fluid benchmarks requires the stated mechanical, hydraulic and
+boundary specializations as well as resolution of the small-opening limit.
+\end{abstract}
+\input{sections/introduction}
+\input{sections/coupled_theory}
+\input{sections/crack_flow}
+\input{sections/verification}
+\input{sections/discussion}
+\appendix
+\input{sections/variational_details}
+\input{sections/thermodynamic_details}
+\input{sections/reference_equations}
+\bibliographystyle{plain}
+\bibliography{all}
+\end{document}

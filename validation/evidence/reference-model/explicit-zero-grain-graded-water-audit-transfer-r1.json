@@ -1,0 +1,46 @@
+{
+  "passed": true,
+  "scope": "Check preparation transfer and source-free stationarity before fluid injection.",
+  "case": "explicit-zero-grain-graded-water-six-step-r1-audit-view",
+  "prepared_from": "explicit-zero-grain-graded-water-six-step-r1-prepare",
+  "source_free_first_step": 0.01,
+  "source_free_last_step": 0.01,
+  "source_free_states_checked": 2,
+  "exact_seed_required": true,
+  "maximum_fixed_seed_damage_error": 0.0,
+  "exact_seed_passed": true,
+  "exact_boundary_required": true,
+  "initial_and_first_step_boundary_displacement_maximum": 0.0,
+  "exact_boundary_passed": true,
+  "errors": {
+    "initial_ux": 1.0842021724855044e-17,
+    "source_free_ux": 0.0,
+    "initial_uy": 3.9898639947466563e-17,
+    "source_free_uy": 0.0,
+    "initial_d": 3.0531133177191805e-16,
+    "source_free_d": 0.0,
+    "source_free_pressure": 0.0,
+    "source_free_saturation": 0.0,
+    "source_free_fluid_velocity": 0.0
+  },
+  "gates": {
+    "initial_ux": 1e-10,
+    "source_free_ux": 1e-10,
+    "initial_uy": 1e-10,
+    "source_free_uy": 1e-10,
+    "initial_d": 1e-10,
+    "source_free_d": 1e-10,
+    "source_free_pressure": 1e-09,
+    "source_free_saturation": 1e-09,
+    "source_free_fluid_velocity": 1e-10
+  },
+  "raw_non_DOF_damage_output_is_not_the_test": true,
+  "physical_opening_or_propagation_agreement_established": false,
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/verify_prepared_intrinsic_transfer.py": "d127f1edfedc8113d1b8d2d6bb34408767cbb681408643ee5ef290439c296064",
+    "validation/evidence/reference-model/explicit-zero-grain-graded-water-six-step-r1-audit-view.json": "5fd0d2b0b66da2d76926be94984002c67ddc3dcec65e02e9e58510aa7d03f6ca",
+    "validation/evidence/reference-model/explicit-zero-grain-graded-water-six-step-r1-prepare.json": "1102cb6ecf5537c3078a218ebe3a84f82a4415c21582e58616768e9bc936e133",
+    "build/reference-model/explicit-zero-grain-graded-water-six-step-r1-audit-view.e": "679fc3bee3722cb6853bdfdb7fd9a7fe4b590b0b7de786c8d9dd1f63f5354fcf",
+    "build/reference-model/explicit-zero-grain-graded-water-six-step-r1-prepare.e": "c5c1cf783567d0c662ddb76ff519d1f883a768359af8c7f1b2fa3d4bf6e2e57a"
+  }
+}

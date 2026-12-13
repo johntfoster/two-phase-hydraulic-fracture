@@ -1,0 +1,50 @@
+{
+  "scope": "Persistent measured current opening and explicit-compliance phase-profile analysis; physical side and conductance acceptance remain separate.",
+  "case": "physical-grain-water-n24-native-t10-r1",
+  "state": -1,
+  "stages": [
+    {
+      "stage": 0,
+      "exit_code": 0,
+      "command": [
+        "/home/jfoster/miniconda3/envs/moose/bin/python",
+        "validation/reference_model/measure_intrinsic_opening.py",
+        "physical-grain-water-n24-native-t10-r1",
+        "--name",
+        "physical-grain-water-n24-t10-own-tip-r1-opening",
+        "--state",
+        "-1",
+        "--tip-locations",
+        "physical-grain-water-n24-t10-centerline-r1",
+        "--straight-horizontal-symmetry"
+      ],
+      "pid": 3904233,
+      "birth_ticks": 57993843,
+      "log": ".agent-runtime/detached-launches/physical-grain-water-n24-t10-own-tip-r1-stage0.log"
+    },
+    {
+      "stage": 1,
+      "exit_code": 0,
+      "command": [
+        "/home/jfoster/miniconda3/envs/moose/bin/python",
+        "validation/reference_model/measure_compliant_flow_profiles.py",
+        "physical-grain-water-n24-native-t10-r1",
+        "--opening",
+        "physical-grain-water-n24-t10-own-tip-r1-opening",
+        "--name",
+        "physical-grain-water-n24-t10-own-tip-r1-flow-profiles"
+      ],
+      "pid": 3906038,
+      "birth_ticks": 58003168,
+      "log": ".agent-runtime/detached-launches/physical-grain-water-n24-t10-own-tip-r1-stage1.log"
+    }
+  ],
+  "exodus_unchanged": true,
+  "completed_unix": 1796522916.4665315,
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/run-water100ms-own-tip-profiles-r1.py": "265fce966d7a362efe54afbda0f8a7316919cd306dcc94649c44d74df5004078",
+    "build/reference-model/physical-grain-water-n24-native-t10-r1.e": "51383920f4bf1fec87d98887a852c4fedbc10226eb49818728f99b03e9070b0f",
+    ".agent-runtime/detached-launches/physical-grain-water-n24-t10-own-tip-r1-stage0.log": "08312048831abd7f8efd619f03c9ff4dfb9a011a79bd94b1d986aaabe6f004b9",
+    ".agent-runtime/detached-launches/physical-grain-water-n24-t10-own-tip-r1-stage1.log": "781096d218226aafea89fae61e917d464b85868966db81b299e5fe7639f83586"
+  }
+}

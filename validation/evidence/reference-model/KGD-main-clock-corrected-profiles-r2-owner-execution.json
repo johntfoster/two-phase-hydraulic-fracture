@@ -1,0 +1,77 @@
+{
+  "stage": "stopped_for_inspection",
+  "passed": false,
+  "stages": [
+    {
+      "label": "KGD-main-iteration80-accepted-step-r1-profiles",
+      "exit_code": 0,
+      "receipt": "validation/evidence/reference-model/KGD-main-iteration80-accepted-step-r1-constraint-qualified-profiles-r1.json"
+    },
+    {
+      "label": "KGD-main-iteration80-accepted-step-r1-observables",
+      "exit_code": 0,
+      "receipt": "validation/evidence/reference-model/KGD-main-iteration80-accepted-step-r1-constraint-qualified-observables-r1.json"
+    },
+    {
+      "label": "KGD-main-iteration80-accepted-step-r1-render",
+      "exit_code": 0,
+      "receipt": "validation/evidence/reference-model/KGD-main-iteration80-accepted-step-r1-constraint-qualified-labeled-progress-r1.json"
+    },
+    {
+      "label": "KGD-main-clock-corrected-t2p51002-r2-input",
+      "exit_code": 0,
+      "receipt": null
+    },
+    {
+      "label": "KGD-main-clock-corrected-t2p51002-r2",
+      "exit_code": 0,
+      "receipt": "validation/evidence/reference-model/KGD-main-clock-corrected-t2p51002-r2.json"
+    }
+  ],
+  "started_unix": 1796905030.8349204,
+  "full_KGD_agreement_verified": false,
+  "physical_tolerances_changed": false,
+  "source": "KGD-main-iteration80-accepted-step-r1",
+  "original_interrupted_trajectory_preserved": true,
+  "source_audit_handle": {
+    "pid": 631305,
+    "birth_ticks": 35669788
+  },
+  "source_audit_verified_live": true,
+  "observed_unix": 1796919657.307629,
+  "accepted_physical_increment_qualified": true,
+  "physical_increment_repeated": false,
+  "milestone_reports": [
+    {
+      "case": "KGD-main-iteration80-accepted-step-r1",
+      "profiles": "validation/evidence/reference-model/KGD-main-iteration80-accepted-step-r1-constraint-qualified-profiles-r1.json",
+      "observables": "validation/evidence/reference-model/KGD-main-iteration80-accepted-step-r1-constraint-qualified-observables-r1.json",
+      "render": "validation/evidence/reference-model/KGD-main-iteration80-accepted-step-r1-constraint-qualified-labeled-progress-r1.json",
+      "targets": [
+        {
+          "target": 25.0,
+          "available": true
+        },
+        {
+          "target": 50.0,
+          "available": true
+        },
+        {
+          "target": 75.0,
+          "available": false
+        }
+      ]
+    }
+  ],
+  "error": "AssertionError(PosixPath('validation/evidence/reference-model/KGD-main-clock-corrected-t2p51002-r2.json'))",
+  "traceback": "Traceback (most recent call last):\n  File \"/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/queue-KGD-main-clock-corrected-profiles-r2.py\", line 156, in <module>\n    result=execute(case,command(source,case,end),E/(case+'.json'))\n  File \"/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/queue-KGD-main-clock-corrected-profiles-r2.py\", line 58, in execute\n    assert record.get('exit_code', 0) == 0 and record.get('passed', True), receipt\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: validation/evidence/reference-model/KGD-main-clock-corrected-t2p51002-r2.json\n",
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/queue-KGD-main-clock-corrected-profiles-r2.py": "c97cc5a97461bf7933c0f182380bc7d1509c834a2551fd251d3a1d7140503093",
+    "validation/evidence/reference-model/KGD-main-clock-corrected-profiles-r2-plan.json": "f6b1dffaefb5710b7348b2de7e65b6b7e807771ffe6ed3c6d99337a382a80ed2",
+    ".agent-runtime/detached-launches/KGD-main-clock-corrected-profiles-r2-state.json": "ac9b0459e410ee82246d577b0fa2843e4244b66489555440342ef44ed862065f",
+    "validation/evidence/reference-model/KGD-main-iteration80-accepted-step-r1-constraint-qualified-profiles-r1.json": "3a5f3a4ca3ca0245ab2f1bb12711471d45b985ddc7386d3a43e1a6e8ae5e405f",
+    "validation/evidence/reference-model/KGD-main-iteration80-accepted-step-r1-constraint-qualified-observables-r1.json": "a3d8b95306ebb5067953c77a19a43189c2221c6c1e142613fca89a66420887e3",
+    "validation/evidence/reference-model/KGD-main-iteration80-accepted-step-r1-constraint-qualified-labeled-progress-r1.json": "0489181a1835f6d11332f8f43f575108394353219e8da60c3d68d46fe07f63f0",
+    "validation/evidence/reference-model/KGD-main-clock-corrected-t2p51002-r2.json": "6f5b916fa2135b1e2774f997df17f286f5223f3ca1c9a96dbf2ba9d420bcb393"
+  }
+}

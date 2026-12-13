@@ -1,0 +1,52 @@
+{
+  "stage": "all20_sampling_window_profiles_measured",
+  "case": "physical-water-n24-growth-accepted-snapshot-r1",
+  "records": [
+    {
+      "saved_state_index": 170,
+      "receipt": "validation/evidence/reference-model/physical-water-n24-growth-fast-stage170-window-flow-r1.json",
+      "sha256": "ad7ae4c7281edadb8d5f1d3f8e3d54f16bb1e74077ebc46471bac641870c73bc"
+    },
+    {
+      "saved_state_index": 178,
+      "receipt": "validation/evidence/reference-model/physical-water-n24-growth-fast-stage178-window-flow-r1.json",
+      "sha256": "50cd9d7a5d6281ebe45b86c3dfbf9a5ab1102d852804aed4eefa1dbb4cc2ed77"
+    },
+    {
+      "saved_state_index": 184,
+      "receipt": "validation/evidence/reference-model/physical-water-n24-growth-fast-stage184-window-flow-r1.json",
+      "sha256": "2633385de8e84dfbc08d056b31c1f559f370be8aadd8e78821ed533f6516f9dd"
+    },
+    {
+      "saved_state_index": 200,
+      "receipt": "validation/evidence/reference-model/physical-water-n24-growth-fast-stage200-window-flow-r1.json",
+      "sha256": "a060d53ade8e586b55828add4f9c758536b79391f5ecd2dd463ecb1264b990e6"
+    }
+  ],
+  "diagnostic_measurements_only": true,
+  "physical_opening_resolution_verified": false,
+  "full_physics_acceptance_verified": false,
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/measure-water-growth-window-profiles-r1.py": "efb0986e957eafc86f3c923528b7a03a2007b3a50d86b7be442ae7be3b122aec",
+    "validation/evidence/reference-model/physical-water-n24-growth-fast-stage-selection-r2.json": "5d2e79329db8775588d07430b2ef3bbf4e701925c52e4b83cef1240d7c581ec6",
+    "validation/evidence/reference-model/physical-water-n24-window-reader-control-flow-r1.json": "c596c7ae542a04e095ee212f0a96f986a3c71fa914ed7141293bf92292a81668",
+    "validation/evidence/reference-model/physical-water-n24-window-withheld-fit-control-r1.json": "1034a96dbc1b57d5ec175ed93040e8feb0035dceabdd8568bc0210e4610b37d9"
+  },
+  "observed_unix": 1796656788.942621,
+  "command": [
+    "/home/jfoster/miniconda3/envs/moose/bin/python",
+    "validation/reference_model/measure_accepted_window_profiles.py",
+    "--mode",
+    "flow",
+    "--domain-gate",
+    "physical-water-n24-growth-snapshot-domain-r1",
+    "physical-water-n24-growth-accepted-snapshot-r1",
+    "--opening",
+    "physical-water-n24-growth-fast-stage200-opening-r1",
+    "--name",
+    "physical-water-n24-growth-fast-stage200-window-flow-r1"
+  ],
+  "passed": true,
+  "physical_apertures_available": false,
+  "no_candidate_aperture_substitution": true
+}

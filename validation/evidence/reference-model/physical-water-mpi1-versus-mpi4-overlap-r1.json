@@ -1,0 +1,68 @@
+{
+  "scope": "Compare all saved physical fields in same-material checkpoint controls.\n\nSolver iteration counters are reported separately. The unchanged absolute\nfield gate is the prior native-restart gate. Equivalence of fields does not\nreplace independent mass/work ledgers or establish propagating resolution.\n",
+  "passed": false,
+  "reference": "physical-grain-water-source-aligned-n96-two-step-r1",
+  "case": "physical-grain-water-n96-mpi1-replay-r1",
+  "times": [
+    0.0,
+    0.05,
+    0.1
+  ],
+  "maximum_absolute_field_difference": 2.1215961407208828e-06,
+  "field_errors": {
+    "vals_nod_var1": 0.0,
+    "vals_nod_var2": 2.1215961407208828e-06,
+    "vals_nod_var3": 7.320917960393358e-14,
+    "vals_nod_var4": 0.0,
+    "vals_nod_var5": 3.93296244740281e-13,
+    "vals_nod_var6": 7.375078000900121e-13,
+    "vals_nod_var7": 2.2130770965800295e-08,
+    "vals_nod_var8": 1.0404621782200696e-09,
+    "vals_elem_var1eb1": 3.1296602062863375e-16,
+    "vals_elem_var2eb1": 1.917572767240472e-10,
+    "vals_elem_var3eb1": 2.451479852449978e-10,
+    "global_energy": 9.814994276309205e-20,
+    "global_gas_fraction": 0.0,
+    "global_integral_pressure_cell": 1.4205534550891136e-22,
+    "global_mass_w": 4.085620730620576e-14,
+    "global_opening_lip": 3.2533363210438676e-14,
+    "global_pressure": 1.1248516224374172e-14,
+    "global_tip_damage": 6.446889082344434e-08,
+    "global_pressure_gauge": 5.840733438170623e-20
+  },
+  "absolute_gate": 5e-11,
+  "solver_counters": {
+    "linear_iterations": {
+      "reference": [
+        0.0,
+        0.0,
+        7.0
+      ],
+      "current": [
+        0.0,
+        0.0,
+        7.0
+      ]
+    },
+    "nonlinear_iterations": {
+      "reference": [
+        0.0,
+        0.0,
+        7.0
+      ],
+      "current": [
+        0.0,
+        0.0,
+        7.0
+      ]
+    }
+  },
+  "full_mass_work_and_opening_gates_established": false,
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/compare_compliant_checkpoint_fields.py": "32787da5ad15fb8050f224fa3ad1dbc0d33ac828710ca7e1f07d8b1690c166c2",
+    "validation/evidence/reference-model/physical-grain-water-source-aligned-n96-two-step-r1.json": "f964f1fbd120ac2e8e4cea8c592f0adbb91532d4a99c49719c86505a14cfa5f0",
+    "validation/evidence/reference-model/physical-grain-water-n96-mpi1-replay-r1.json": "de569a53e12e2e65109643440f9a5a40064cc161fd1c8237a755979698885fd4",
+    "build/reference-model/physical-grain-water-source-aligned-n96-two-step-r1.e": "9cea6d2028e3a50c8266f97d7e09ceaedfce099f40de0d39afe9f46089ef6bed",
+    "build/reference-model/physical-grain-water-n96-mpi1-replay-r1.e": "a6b78fb82624c8d3ce412846ea78e1be50a872110f008b943b993c60cd5d08ea"
+  }
+}

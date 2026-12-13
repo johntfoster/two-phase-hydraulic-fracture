@@ -1,0 +1,39 @@
+{
+  "stage": "stopped_for_inspection",
+  "passed": false,
+  "source_waiter": {
+    "pid": 1013545,
+    "birth_ticks": 15431504
+  },
+  "started_unix": 1796717648.8655615,
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/queue-qualified-WL-unused-gradient-t6-r2.py": "9f6ae629f0d7f4892a48c393ad94e2828f8eabd7f2402c4733dd97e777372961",
+    "validation/reference_model/wilson_landis/continue_qualified_unused_gradient_wl_r2.py": "819116cca3405f7ddc1f70ffca654168f63ebf688298c46214fe8cc40fcd51fc",
+    ".agent-runtime/audit-WL-viscosity-qualified-unused-gradient-target12-t6-r2-r1.py": "42611a0977b62f30caad35dd89ec0a281ffce952c1e460ea4c2df8aad1afc107",
+    ".agent-runtime/planned-inputs/WL-viscosity-qualified-unused-gradient-target12-t6-r2/plan.json": "61322da763c1d4a22553c3c7016974272d8aa76e41e29291a957df43ec56b875",
+    "validation/evidence/reference-model/unused-fraction-gradient-WL-native-full-control-r1.json": "0b94763b2bc662529077f643215a30f445368835c652dafe6c3a0dfb39d1e2bc"
+  },
+  "observed_unix": 1796779774.8179793,
+  "child": {
+    "pid": 1961288,
+    "birth_ticks": 16993356,
+    "command": [
+      "/home/jfoster/miniconda3/envs/moose/bin/python3",
+      "validation/reference_model/wilson_landis/continue_qualified_unused_gradient_wl_r2.py",
+      "WL-viscosity-adaptive-target12-prefix-r1",
+      "--source-audit",
+      "WL-viscosity-target12-prefix-audit-pipeline-r1",
+      "--compatibility",
+      "unused-fraction-gradient-WL-native-full-control-r1",
+      "--name",
+      "WL-viscosity-qualified-unused-gradient-target12-t6-r2",
+      "--comparison-end",
+      "6",
+      "--cpu",
+      "6"
+    ]
+  },
+  "last_exit_code": 0,
+  "error": "AssertionError()",
+  "traceback": "Traceback (most recent call last):\n  File \"/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/queue-qualified-WL-unused-gradient-t6-r2.py\", line 70, in <module>\n    assert run['exit_code'] == 0 and run['all_ranks_library_verified']\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+}

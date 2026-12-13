@@ -1,0 +1,67 @@
+{
+  "recorded_utc": "2026-12-09T17:43:58.487901+00:00",
+  "scope": "New qualified fine baseline and corrected single-advance optimization control; no production adoption.",
+  "baseline": "KGD-fine-core40-matched-step02-r2",
+  "all_six_baseline_physical_checks_passed": true,
+  "baseline_complete_inherited_prefix": {
+    "variables": 47,
+    "time_dependent_variables": 13,
+    "static_variables": 34,
+    "prefix_frames": 2,
+    "complete_frames": 3
+  },
+  "baseline_own_initial_preparation_verified_by_exact_prefix": true,
+  "baseline_reported_application_seconds": 4113.0,
+  "baseline_accepted_normalized_end": 0.02002,
+  "candidate": "KGD-fine-gradient-elision-disabled-r3",
+  "handle": {
+    "pid": 1721225,
+    "birth_ticks": 29037125,
+    "script": ".agent-runtime/queue-KGD-fine-gradient-elision-r3.py",
+    "script_sha256": "93badf8af82819065830e053a8355769a8c203264774599097e618dc4c50087e",
+    "command": [
+      "/home/jfoster/miniconda3/envs/moose/bin/python3",
+      ".agent-runtime/queue-KGD-fine-gradient-elision-r3.py"
+    ],
+    "started_unix": 1796838086.564109
+  },
+  "corrected_control_verified_live": true,
+  "actual_rank_processes": [
+    {
+      "pid": 1721728,
+      "birth_ticks": 29039762,
+      "rank": 0,
+      "affinity": [
+        13
+      ],
+      "libraries": {
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/fraction-gradient-elision-cohort-r2/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "c9da357938612ff358132c3dc45de695a745f98daf73c3b662e35a6c8ddc1358"
+      }
+    }
+  ],
+  "original_executioner_and_time_stepper_byte_unchanged": true,
+  "initial_printed_residual_matches_reference": "5.964985e-03",
+  "syntax_passed": true,
+  "wall_limit_seconds": 3600,
+  "production_runs_unchanged": true,
+  "completed_fine_field_comparison": false,
+  "fine_optimization_adopted": false,
+  "full_KGD_agreement_verified": false,
+  "physical_opening_gate_verified": false,
+  "bindings": {
+    "validation/evidence/reference-model/KGD-fine-core40-matched-step02-r2-constraint-audits-r3-execution.json": "19127b3956e89ae89680b1ef1cbb0f26a8580f83582108a73d4253f0cdbe42be",
+    "validation/evidence/reference-model/KGD-fine-core40-matched-step02-r2.json": "e5f55b0da0feb1486526385aaa46d5f727b210abfa790bfbf4946f0bdf35a116",
+    "validation/evidence/reference-model/KGD-target25-core40-h0p2-matched-start-r1-initial-transfer-r1.json": "86ea9e493647bfa05cec3a71fd490199b8aadcdfd74780a8002a092b3581a01f",
+    "validation/evidence/reference-model/KGD-fine-gradient-elision-disabled-r3-input.json": "ddcb3819c409e4a57be17e5b940ac548fccd7869c9b9f6f8a8b6489d6dbe95a5",
+    "validation/evidence/reference-model/KGD-fine-gradient-elision-disabled-r3-syntax.json": "b997faa6b89a4f35d4e96ea22b2a04776cc8a4a55db1b28b2f03590dab463600",
+    "validation/evidence/reference-model/KGD-fine-gradient-elision-native-stepper-diagnosis-r1.json": "4a0c83fcdccb5bf41e7ac9398fec2395f79e52b84e92dff0c34386bbf5ebf4f5",
+    ".agent-runtime/queue-KGD-fine-gradient-elision-r3.py": "93badf8af82819065830e053a8355769a8c203264774599097e618dc4c50087e",
+    ".agent-runtime/detached-launches/KGD-fine-gradient-elision-r3-launch.json": "9fb7d890c66f1e39c3852b5f76d8daec48dd4a84f92b1b1d9341bef171f5c594",
+    "validation/reference_model/wilson_landis/prepare_fine_gradient_elision_overlap_r3.py": "864662d53f4716df4e679bc59e2ef9c9b2e59b2594658a4b35fa72660dbd0f32",
+    "validation/reference_model/wilson_landis/run_fine_gradient_elision_overlap_r3.py": "870056f69d2fd743a97a7862bab240885240bd0fd557a6adcb324be3df449b1b",
+    "validation/reference_model/wilson_landis/verify_fine_gradient_elision_overlap_r3.py": "0b5125bd066c627187e41c7fbfb403e0089419d4fbc899d9ebe2af7bbd4281bb",
+    "validation/fine_gradient_elision_native_traceability.yml": "2153b704a22c13346ca5768504ed7828396e40d41d2c79ac426c6e54838b63be",
+    ".agent-runtime/reference-model/wilson-landis/KGD-fine-core40-matched-step02-r2/flow.i": "b1ca0892502d8df02e2f0b1a1fabf1380a384fe97e1e90176192c5ee8f0e1b6a",
+    ".agent-runtime/reference-model/wilson-landis/KGD-fine-gradient-elision-disabled-r3/flow.i": "34780103bd7343bf13d650106f5b041caaa47e6cfd97904b82b07a05dbeed2eb"
+  }
+}

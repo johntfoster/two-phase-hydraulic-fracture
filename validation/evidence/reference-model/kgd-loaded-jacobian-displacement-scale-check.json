@@ -1,0 +1,80 @@
+{
+  "scope": "Smaller-increment displacement Jacobian actions at exactly restored loaded state; no full tangent or physical-convergence verdict",
+  "rows": [
+    {
+      "variable": "ux",
+      "step": 1e-09,
+      "action_norm": 13263.63522703622,
+      "fd_norm": 13263.635058302738,
+      "error_norm": 0.16088334486054884,
+      "relative_error": 1.2129656923360555e-05
+    },
+    {
+      "variable": "ux",
+      "step": 3e-10,
+      "action_norm": 13263.63522703622,
+      "fd_norm": 13263.636183889672,
+      "error_norm": 0.10669505870660495,
+      "relative_error": 8.044179207305155e-06
+    },
+    {
+      "variable": "ux",
+      "step": 1e-10,
+      "action_norm": 13263.63522703622,
+      "fd_norm": 13263.6376858393,
+      "error_norm": 0.09277195628850128,
+      "relative_error": 6.994459264033252e-06
+    },
+    {
+      "variable": "ux",
+      "step": 3e-11,
+      "action_norm": 13263.63522703622,
+      "fd_norm": 13263.636827409327,
+      "error_norm": 0.2076932343993762,
+      "relative_error": 1.565884697854327e-05
+    },
+    {
+      "variable": "uy",
+      "step": 1e-09,
+      "action_norm": 22144.929407215684,
+      "fd_norm": 22144.9305529478,
+      "error_norm": 1.786738699658673,
+      "relative_error": 8.068387425414342e-05
+    },
+    {
+      "variable": "uy",
+      "step": 3e-10,
+      "action_norm": 22144.929407215684,
+      "fd_norm": 22144.927194258154,
+      "error_norm": 0.8632381944776528,
+      "relative_error": 3.898130260900159e-05
+    },
+    {
+      "variable": "uy",
+      "step": 1e-10,
+      "action_norm": 22144.929407215684,
+      "fd_norm": 22144.924539763855,
+      "error_norm": 0.6101244431332816,
+      "relative_error": 2.7551428677595118e-05
+    },
+    {
+      "variable": "uy",
+      "step": 3e-11,
+      "action_norm": 22144.929407215684,
+      "fd_norm": 22144.946685841216,
+      "error_norm": 0.5041486498989589,
+      "relative_error": 2.2765872973823414e-05
+    }
+  ],
+  "exact_reproduction_at_shared_increment": true,
+  "minimum_relative_errors": {
+    "ux": 6.994459264033252e-06,
+    "uy": 2.2765872973823414e-05
+  },
+  "interpretation": "Displacement differences decrease, but ux rises again at the smallest step. Row-resolved localization is required before identifying a missing derivative or a nonsmooth/cancellation effect.",
+  "source_sha256": {
+    "validation/evidence/reference-model/kgd-lobatto7-jacobian-displacement-smaller-steps.json": "92cb14ca4140ff62cc7357d3ebc3c947c2d01d36049d8f5aec86307b66aafe7c",
+    "validation/evidence/reference-model/kgd-lobatto7-loaded-jacobian-action-probe-replay.json": "2fecaa189a8c4a4775f4b52a34d8726b14584966311be59ab2090cae71c6dfbd",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/verify-displacement-scale-result.py": "1ccd02ffcbd41e62efda7983eb689fe1d2701a0954898b8645a3434b0e8e0f38"
+  }
+}

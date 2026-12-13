@@ -1,0 +1,123 @@
+{
+  "scope": "Classify frozen Newton work, bound projection and measured merit derivatives.\n\nA completed probe is diagnostic evidence, not an equilibrium acceptance.\n",
+  "passed": true,
+  "case": "static-frozen-direction-coarse-r1",
+  "directions": [
+    {
+      "candidate": 0,
+      "name": "Newton",
+      "raw_gradient_work": -6.848177853649625e-08,
+      "raw_tangent_curvature": 6.848177853649601e-08,
+      "raw_descent": true,
+      "raw_positive_curvature": true,
+      "projected_work_sign_changes": [],
+      "smallest_step_relative_work_error": 2.054055250549991e-06,
+      "roundoff_allowance": 6.585663592165525e-06,
+      "smallest_step_derivative_pass": true,
+      "admissible_energy_decreasing_steps": [
+        1.0,
+        0.01,
+        0.0001,
+        1e-06
+      ],
+      "relative_work_projection_changes": [
+        {
+          "step": 1.0,
+          "value": 6.661338147750939e-16
+        },
+        {
+          "step": 0.01,
+          "value": 3.019806626980426e-14
+        },
+        {
+          "step": 0.0001,
+          "value": -4.0956127378422025e-13
+        },
+        {
+          "step": 1e-06,
+          "value": 2.429898504630046e-10
+        }
+      ]
+    },
+    {
+      "candidate": 1,
+      "name": "reversed_Newton",
+      "raw_gradient_work": 6.848177853649625e-08,
+      "raw_tangent_curvature": 6.848177853649601e-08,
+      "raw_descent": false,
+      "raw_positive_curvature": true,
+      "projected_work_sign_changes": [],
+      "smallest_step_relative_work_error": 1.9534147759104034e-06,
+      "roundoff_allowance": 6.585663592165525e-06,
+      "smallest_step_derivative_pass": true,
+      "admissible_energy_decreasing_steps": [],
+      "relative_work_projection_changes": [
+        {
+          "step": 1.0,
+          "value": 4.440892098500626e-16
+        },
+        {
+          "step": 0.01,
+          "value": 3.019806626980426e-14
+        },
+        {
+          "step": 0.0001,
+          "value": -4.0956127378422025e-13
+        },
+        {
+          "step": 1e-06,
+          "value": 2.429898504630046e-10
+        }
+      ]
+    },
+    {
+      "candidate": 2,
+      "name": "diagonal_metric_gradient",
+      "raw_gradient_work": -1.1682110559475291e-07,
+      "raw_tangent_curvature": 2.5173446948963767e-07,
+      "raw_descent": true,
+      "raw_positive_curvature": true,
+      "projected_work_sign_changes": [],
+      "smallest_step_relative_work_error": 1.0902605536472589e-06,
+      "roundoff_allowance": 3.860586265798944e-06,
+      "smallest_step_derivative_pass": true,
+      "admissible_energy_decreasing_steps": [
+        1.0,
+        0.01,
+        0.0001,
+        1e-06
+      ],
+      "relative_work_projection_changes": [
+        {
+          "step": 1.0,
+          "value": -7.771561172376096e-16
+        },
+        {
+          "step": 0.01,
+          "value": 4.6629367034256575e-15
+        },
+        {
+          "step": 0.0001,
+          "value": 1.0835776720341528e-12
+        },
+        {
+          "step": 1e-06,
+          "value": -1.561371032465786e-10
+        }
+      ]
+    }
+  ],
+  "projection_alone_reverses_Newton_work": false,
+  "Newton_non_descent_before_projection": false,
+  "negative_Newton_tangent_curvature": false,
+  "measured_merit_derivative_matches_existing_rows": true,
+  "numerical_derivative_relative_bound": 0.001,
+  "roundoff_floor_factor": 128,
+  "original_unsaved_terminal_Newton_state_not_measured": true,
+  "physical_equilibrium_verified": false,
+  "physical_opening_resolution_verified": false,
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/analyze_static_frozen_directions_r1.py": "0a659a71c4f12a5769a85e087d37afe6e60e46556a5652498cc71c7cfe510435",
+    "validation/evidence/reference-model/static-frozen-direction-coarse-r1.json": "6acb8a429193bd94f16579e7f085e911ca9a1af92b55fbdf25c2bc27cd8a30a7"
+  }
+}

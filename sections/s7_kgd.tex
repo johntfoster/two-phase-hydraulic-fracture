@@ -1,0 +1,60 @@
+The KGD problem is a plane-strain crack driven by a constant volumetric
+injection rate $Q$ at its center in an impermeable, linearly elastic medium.
+For a Newtonian fluid, zero fluid lag and linear elastic fracture
+mechanics at the tip, the solution is self-similar for every value of the
+dimensionless toughness \cite{detournay2004}
+\begin{equation}
+ \mathcal K=K'\left(E'^3\mu'Q\right)^{-1/4},\qquad
+ K'=4\sqrt{2/\pi}\,K_{Ic},\qquad \mu'=12\mu_w,
+ \label{eq:kgd-toughness}
+\end{equation}
+where $E'=E/(1-\nu^2)$ and $K_{Ic}=\sqrt{E'G_c}$. The crack half-length
+grows as $\ell=c\,t^{2/3}$, the opening as $w=t^{1/3}W(x/\ell)$ and the net
+pressure as $p=t^{-1/3}P(x/\ell)$. For $\mathcal K\to\infty$ the pressure is
+uniform and
+\begin{equation}
+ \ell=\left(\frac{E'Qt}{2\sqrt\pi K_{Ic}}\right)^{2/3},\qquad
+ p=\frac{K_{Ic}}{\sqrt{\pi\ell}},\qquad
+ w(0)=\frac{4p\ell}{E'} .
+ \label{eq:kgd-k-vertex}
+\end{equation}
+For finite $\mathcal K$ we compute $c$, $W$ and $P$ numerically. The
+opening is expanded in functions that contain the near-tip behavior of the
+viscosity-dominated solution, $(1-\xi^2)^{2/3}$, the inlet behavior
+$4\sqrt{1-\xi^2}+2\xi^2\ln[(1-\sqrt{1-\xi^2})/(1+\sqrt{1-\xi^2})]$
+\cite{detournay2004}, and $\sqrt{1-\xi^2}\,U_{2k}(\xi)$, whose elastic
+pressures are known in closed form. The lubrication equation is enforced by
+least squares, and the tip and global volume conditions exactly. At
+$\mathcal K=0$ this gives $\ell/(E'Q^3t^4/\mu')^{1/6}=0.6154$ and
+$w(0)/(\mu'Q^3t^2/E')^{1/6}=1.126$, in agreement with the published
+viscosity-vertex values \cite{detournay2004}; at large $\mathcal K$ it
+reproduces Eq.~\eqref{eq:kgd-k-vertex} to six digits.
+
+\paragraph{Calculations.}
+We use the data of \cite[Section~4.4]{wilson2016hydraulic}: $G=0.375$,
+$K=0.625$ (so $E'=1$), $\ell_0=1$, $\sqrt{\widehat G_c/(E\ell_0)}=10^{-3}$,
+$\widehat Q=1$, and viscosities that give $\mathcal K=56.0$ (toughness
+dominated) and $\mathcal K=0.995$ (viscosity dominated). The finite
+material is driven at $\eta=0.01$ in the hydraulic scaling of
+Section~\ref{sec:hydraulic-scaling}, and all results are reported in the
+scaled variables. The analytic solution assumes an impermeable medium with
+no fluid storage. We therefore take $\phi_{s0}=0.999$ and $B_0=1.00625\times10^{-3}$,
+which makes the intact storage coefficient
+$(\phi_{s0}-K/K_s)/K_s=1.0\times10^{-5}$; with the larger Biot
+coefficient $B_0=10^{-2}$, about 90\% of the injected water is stored in the
+intact matrix early in the injection. Water is incompressible and
+$\beta_s=0$. A quarter domain of radius $160\ell_0$ with the circular
+exterior of Appendix~\ref{app:exterior} contains a band of elements of size
+$h=\ell_0/2$ along the crack path. A seed crack of half-length $5\ell_0$ is
+equilibrated at zero pressure before injection. Both calculations use the
+flow weights~\eqref{eq:flow-weights} with $n=8$. The toughness-dominated
+calculation uses the intrinsic closure without correction; the
+viscosity-dominated calculation adds the apparent
+viscosity~\eqref{eq:apparent-viscosity} with
+$\lambda_c=1+2\eta\times10^{-3}$. Pressures are normalized by
+$\sigma_0=\sqrt{E'G_c/\ell_0}$. The crack half-length is the position on
+the symmetry line where $\alpha=1/2$, and the opening is twice the normal
+displacement at $(0,y^*)$ outside the damage band.
+
+\paragraph{Results.}
+Results pending.

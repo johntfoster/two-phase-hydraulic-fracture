@@ -1,0 +1,260 @@
+{
+  "scope": "Compare qualified matched histories on the B0/porosity-constant material path.\n\nKeep the reference mesh and comparison times matched. This path removes the\nsealed stiffness correction as porosity vanishes. Two solved scales provide\nfield differences, not a convergence rate or full propagating KGD agreement.\n",
+  "report_completed": true,
+  "coarse_case": "KGD-startup-fixed-dt1e-2-one-step-r1",
+  "fine_case": "KGD-eta0p005-first-load-r1",
+  "eta_coarse": 0.01,
+  "eta_fine": 0.005,
+  "same_case_reader_control": false,
+  "invariant_checks": {
+    "porosity_coefficient": {
+      "coarse": 0.010000000000000009,
+      "fine": 0.010000000000000358,
+      "relative_difference": 3.486794186713379e-14
+    },
+    "B_to_porosity": {
+      "coarse": 1.0062499999999854,
+      "fine": 1.0062499999999548,
+      "relative_difference": 3.045183153257616e-14
+    },
+    "storage_coefficient": {
+      "coarse": 0.009999999999976686,
+      "fine": 0.009999999999927775,
+      "relative_difference": 4.891052840528011e-12
+    },
+    "fracture_coefficient": {
+      "coarse": 9.374999999999999e-07,
+      "fine": 9.374999999999999e-07,
+      "relative_difference": 0.0
+    },
+    "injection_coefficient": {
+      "coarse": 1.0,
+      "fine": 1.0,
+      "relative_difference": 0.0
+    },
+    "permeability_coefficient": {
+      "coarse": 1e-12,
+      "fine": 1e-12,
+      "relative_difference": 0.0
+    },
+    "cutoff_coefficient": {
+      "coarse": 0.001999999999990898,
+      "fine": 0.0020000000000131024,
+      "relative_difference": 1.1102230246302091e-11
+    },
+    "time_coefficient": {
+      "coarse": 1.0,
+      "fine": 1.0,
+      "relative_difference": 0.0
+    }
+  },
+  "parameter_path": "B0/porosity fixed; storage follows the reference law",
+  "identical_mesh_and_matched_saved_times": true,
+  "identical_input_sections": [
+    "Kernels",
+    "DGKernels",
+    "ScalarKernels",
+    "BCs",
+    "Bounds"
+  ],
+  "records": [
+    {
+      "saved_state": 0,
+      "comparison_time": 0.0,
+      "metrics": {
+        "displacement_increment": {
+          "absolute_reference_volume_L2_difference": 0.0,
+          "fine_reference_volume_L2_norm": 0.0,
+          "relative_L2_difference": null,
+          "maximum_absolute_difference": 0.0
+        },
+        "relative_volume_flux": {
+          "absolute_reference_volume_L2_difference": 0.0,
+          "fine_reference_volume_L2_norm": 0.0,
+          "relative_L2_difference": null,
+          "maximum_absolute_difference": 0.0
+        },
+        "EG_pressure": {
+          "absolute_reference_volume_L2_difference": 0.0,
+          "fine_reference_volume_L2_norm": 0.0,
+          "relative_L2_difference": null,
+          "maximum_absolute_difference": 0.0
+        },
+        "damage": {
+          "absolute_reference_volume_L2_difference": 5.008501517947658e-09,
+          "fine_reference_volume_L2_norm": 2.2661682510649594,
+          "relative_L2_difference": 2.2101190040033307e-09,
+          "maximum_absolute_difference": 2.9564146891526984e-09
+        },
+        "damage_increment": {
+          "absolute_reference_volume_L2_difference": 0.0,
+          "fine_reference_volume_L2_norm": 0.0,
+          "relative_L2_difference": null,
+          "maximum_absolute_difference": 0.0
+        },
+        "fluid_volume_increment": {
+          "absolute_reference_volume_L2_difference": 0.0,
+          "fine_reference_volume_L2_norm": 0.0,
+          "relative_L2_difference": null,
+          "maximum_absolute_difference": 0.0
+        }
+      }
+    },
+    {
+      "saved_state": 1,
+      "comparison_time": 1e-05,
+      "metrics": {
+        "displacement_increment": {
+          "absolute_reference_volume_L2_difference": 1.9596747158437527e-07,
+          "fine_reference_volume_L2_norm": 5.1094748271533e-06,
+          "relative_L2_difference": 0.03835374049460909,
+          "maximum_absolute_difference": 1.2183657222395073e-08
+        },
+        "relative_volume_flux": {
+          "absolute_reference_volume_L2_difference": 0.0009968859039132848,
+          "fine_reference_volume_L2_norm": 0.42114746502748734,
+          "relative_L2_difference": 0.0023670708877428963,
+          "maximum_absolute_difference": 0.0004668429940929454
+        },
+        "EG_pressure": {
+          "absolute_reference_volume_L2_difference": 1.366341548297768e-07,
+          "fine_reference_volume_L2_norm": 1.4027391726700343e-05,
+          "relative_L2_difference": 0.009740524645768711,
+          "maximum_absolute_difference": 1.041063595503383e-09
+        },
+        "damage": {
+          "absolute_reference_volume_L2_difference": 8.613792844805049e-09,
+          "fine_reference_volume_L2_norm": 2.2661682851371796,
+          "relative_L2_difference": 3.801038475959266e-09,
+          "maximum_absolute_difference": 4.661857272833286e-09
+        },
+        "damage_increment": {
+          "absolute_reference_volume_L2_difference": 9.327826345055693e-09,
+          "fine_reference_volume_L2_norm": 5.8872699104908816e-08,
+          "relative_L2_difference": 0.15844060977115854,
+          "maximum_absolute_difference": 4.5410674628423e-09
+        },
+        "fluid_volume_increment": {
+          "absolute_reference_volume_L2_difference": 1.480494370682816e-08,
+          "fine_reference_volume_L2_norm": 1.8773240270329242e-06,
+          "relative_L2_difference": 0.007886195187213951,
+          "maximum_absolute_difference": 7.087539130893813e-08
+        }
+      }
+    },
+    {
+      "saved_state": 2,
+      "comparison_time": 2e-05,
+      "metrics": {
+        "displacement_increment": {
+          "absolute_reference_volume_L2_difference": 3.997567464872528e-07,
+          "fine_reference_volume_L2_norm": 1.022004675928215e-05,
+          "relative_L2_difference": 0.03911496257335436,
+          "maximum_absolute_difference": 5.28894629412129e-09
+        },
+        "relative_volume_flux": {
+          "absolute_reference_volume_L2_difference": 0.0010676695793695496,
+          "fine_reference_volume_L2_norm": 0.42124970878423723,
+          "relative_L2_difference": 0.002534528943535499,
+          "maximum_absolute_difference": 0.000355926657983896
+        },
+        "EG_pressure": {
+          "absolute_reference_volume_L2_difference": 1.805093642351388e-07,
+          "fine_reference_volume_L2_norm": 2.8294803858957826e-05,
+          "relative_L2_difference": 0.006379594116818431,
+          "maximum_absolute_difference": 1.355176409514097e-09
+        },
+        "damage": {
+          "absolute_reference_volume_L2_difference": 2.1212422840460994e-08,
+          "fine_reference_volume_L2_norm": 2.266168386859597,
+          "relative_L2_difference": 9.360479549296277e-09,
+          "maximum_absolute_difference": 1.51720919161491e-08
+        },
+        "damage_increment": {
+          "absolute_reference_volume_L2_difference": 2.1484491559921578e-08,
+          "fine_reference_volume_L2_norm": 1.6360910148381698e-07,
+          "relative_L2_difference": 0.1313159926011003,
+          "maximum_absolute_difference": 1.512329700359416e-08
+        },
+        "fluid_volume_increment": {
+          "absolute_reference_volume_L2_difference": 1.0381177532659603e-08,
+          "fine_reference_volume_L2_norm": 3.7530847613292665e-06,
+          "relative_L2_difference": 0.0027660386569534337,
+          "maximum_absolute_difference": 2.5311229745169153e-08
+        }
+      }
+    },
+    {
+      "saved_state": 3,
+      "comparison_time": 0.01002,
+      "metrics": {
+        "displacement_increment": {
+          "absolute_reference_volume_L2_difference": 0.00019437562177448438,
+          "fine_reference_volume_L2_norm": 0.005093971377514252,
+          "relative_L2_difference": 0.038157972899591656,
+          "maximum_absolute_difference": 1.9813985095881134e-06
+        },
+        "relative_volume_flux": {
+          "absolute_reference_volume_L2_difference": 0.0010310764514477686,
+          "fine_reference_volume_L2_norm": 0.4174731138693255,
+          "relative_L2_difference": 0.0024698032452708054,
+          "maximum_absolute_difference": 0.00035085649073865466
+        },
+        "EG_pressure": {
+          "absolute_reference_volume_L2_difference": 3.1291668267127754e-05,
+          "fine_reference_volume_L2_norm": 0.013545938867501462,
+          "relative_L2_difference": 0.002310040564423386,
+          "maximum_absolute_difference": 2.2076458062267204e-07
+        },
+        "damage": {
+          "absolute_reference_volume_L2_difference": 0.00019860493311920445,
+          "fine_reference_volume_L2_norm": 2.3031106861117836,
+          "relative_L2_difference": 8.62333427207089e-05,
+          "maximum_absolute_difference": 8.804277519458559e-05
+        },
+        "damage_increment": {
+          "absolute_reference_volume_L2_difference": 0.00019860470459126103,
+          "fine_reference_volume_L2_norm": 0.04159996039782593,
+          "relative_L2_difference": 0.00477415609755341,
+          "maximum_absolute_difference": 8.80426753956387e-05
+        },
+        "fluid_volume_increment": {
+          "absolute_reference_volume_L2_difference": 4.940243323733181e-06,
+          "fine_reference_volume_L2_norm": 0.0018808204266641737,
+          "relative_L2_difference": 0.0026266427425478385,
+          "maximum_absolute_difference": 5.964328509360352e-06
+        }
+      }
+    }
+  ],
+  "maximum_extended_mineral_root_residual": 6.462348535570529e-27,
+  "background_porosity_removed_by_initial_volume_subtraction": true,
+  "asymptotic_rate_established": false,
+  "propagating_KGD_agreement_verified": false,
+  "spatial_temporal_exterior_convergence_verified": false,
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/compare_porosity_path_growth_r2.py": "c026ab05b1ba2c6ad521d1804d3059e2931b48526bd7a6065d0e6cddc012cdc8",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/circular_kgd_fields.py": "119d62f335eec0be4f7ab3dd709559cb5eb7ee26a0bdd961b80c51c824cad520",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/verify_circular_control_mass_precision.py": "ae672a926e11f5623ab0afe34abd39f97ef2535d0fa5f2a3f5342013881f4d99",
+    "validation/evidence/reference-model/KGD-startup-fixed-dt1e-2-original-audits-r1-common-damage.json": "6f0e28fb20b8a06ae579bad9c1499f15c09b3ddbb8ffe1c2f13be4fa3f3bb580",
+    "validation/evidence/reference-model/KGD-startup-fixed-dt1e-2-original-audits-r1-damage-history.json": "634d11b73251425cba89a73d92b2323e0d4427d1d8062180755251b4a0d6a696",
+    "validation/evidence/reference-model/KGD-startup-fixed-dt1e-2-original-audits-r1-mass.json": "d98ddf72485e85f889149d01209e8b5886c985ea559d4aa52a426692c9658672",
+    "validation/evidence/reference-model/KGD-startup-fixed-dt1e-2-original-audits-r1-admissibility.json": "d6835e1644af8b57b7c5cbeedac78355fc64dcd8cc29d02157ca5e6d458bf046",
+    "validation/evidence/reference-model/KGD-startup-fixed-dt1e-2-original-audits-r1-work.json": "3f44b828df2c8897c55216b9a2ab49cb4ff3a17fc5a18352d7c855c91c2e169c",
+    "validation/evidence/reference-model/KGD-startup-fixed-dt1e-2-original-audits-r1-matrix-storage.json": "d31c9ec1f7f3a9b51ccb3dddf7a48ef3cb6af03b6b08edd284fa7d7be5f3ac0c",
+    "validation/evidence/reference-model/KGD-startup-fixed-dt1e-2-original-audits-r1-execution.json": "dcf877f05f9a32ad1fec8bf25acd31ce82fe4034fbcfc3c5cbeedc69b85b6f0d",
+    "validation/evidence/reference-model/KGD-startup-fixed-dt1e-2-one-step-r1.json": "cc9cdb2f14817c41f1aa337d3a40a615d7db0b8378418bd27ea94106daf1151b",
+    "build/reference-model/wilson-landis/KGD-startup-fixed-dt1e-2-one-step-r1.e": "a147d6d3667917b186d1416a4af22ad87cc9a5ff76f0bca2e11b61e3f42d1389",
+    ".agent-runtime/reference-model/wilson-landis/KGD-startup-fixed-dt1e-2-one-step-r1/flow.i": "d124bbc7ab4d3cb4ea79d7282e557adfab8b1475e4ce8a52c61e7f6679541bc1",
+    "validation/evidence/reference-model/KGD-eta0p005-first-load-r1-original-audits-r2-common-damage.json": "d3e6c7f7bb6fcb83ed56d625a2f0f8cb053fab64e0a24b5e0d33ace28cf35c93",
+    "validation/evidence/reference-model/KGD-eta0p005-first-load-r1-original-audits-r2-damage-history.json": "a070997493fac0cd218d46344c1c96b6694447ee0ecb21c7b69cb7988d4b6a4d",
+    "validation/evidence/reference-model/KGD-eta0p005-first-load-r1-stable-enrichment-mass-r1.json": "dd6f661f6dd985caee2100ac5451ef566e88679b259f1e6c6354bf8dbdc51f40",
+    "validation/evidence/reference-model/KGD-eta0p005-first-load-r1-original-audits-r2-admissibility.json": "82d2786c5626ffe5d20840fbeb2f880fb677ddb3fbc596bb7b208dbeee0ddb07",
+    "validation/evidence/reference-model/KGD-eta0p005-first-load-r1-stable-enrichment-constraint-work-r1.json": "39a9e19d6b2730c814ae2f542edbf49b9e3106b743994af0730773c11e3c4844",
+    "validation/evidence/reference-model/KGD-eta0p005-first-load-r1-original-audits-r2-matrix-storage.json": "c844833316a50fd2ed705d33a41e1c3e612a53f6a4c60454ff8d02f5c5184e03",
+    "validation/evidence/reference-model/KGD-eta0p005-first-load-r1-constraint-audits-r3-execution.json": "e2833b66a63be12375a9fb044cf43321828805598924301df75624f1667e0d95",
+    "validation/evidence/reference-model/KGD-eta0p005-first-load-r1.json": "c09728ee6f7f65277d47985d8bbac77f8111552970f7f1a0123773b7e5f602ba",
+    "build/reference-model/wilson-landis/KGD-eta0p005-first-load-r1.e": "ec1b7620393d0d3a5662becb58f963b5719aa2755f52dbcb91005de15704aadf",
+    ".agent-runtime/reference-model/wilson-landis/KGD-eta0p005-first-load-r1/flow.i": "c6dcbaf3155c3791846fe340b668a7fa5098f4b21cecf6e26d9fed91dcaf3035"
+  }
+}

@@ -1,0 +1,107 @@
+{
+  "timestamp": "2026-12-04T21:44:52.168009+00:00",
+  "scope": "Explicit parent phase-volume weights and calibrated normalization; prescribed uniform exterior pressure/diagonal stress lift; independent analytic and loaded boundary matrix/Jacobian/MPI/thread controls and unchanged zero-load moving EG solution.",
+  "parent_revision": "b0610a4f520de54bd164d345e6654a8b206ba376",
+  "parent_source_labels": [
+    "eq:MC_phase_biot_split",
+    "eq:MC_solid_biot_rollup_definition",
+    "eq:MC_solid_biot_rollup_coefficient",
+    "eq:MC_additive_component_stress"
+  ],
+  "mixture_rule": "Parent partial stress phi_s times intrinsic stress; aggregate B=1-sum(phi_s*(1-bar_B_s)).",
+  "normalization": "Intrinsic G_s=G_reference/phi_s0 and intrinsic drained K_s=K_reference/phi_s0; actual reference volume weights are explicit, distinct from calibration fractions.",
+  "phase_weight_material_maximum_scaled_defect": 1.8307370680759048e-08,
+  "existing_calibrated_data_change": 0.0,
+  "identical_phase_splitting_defect": 8.881784197001252e-16,
+  "new_library_sha256": "b2bddf3b31902d868ddffbee0fd128187505707cca8469e7e2f35d7a88c26a38",
+  "compiled_loaded_boundary_cases": 6,
+  "maximum_compiled_boundary_solution_defect": 2.5979218776228663e-14,
+  "maximum_compiled_boundary_work_defect": 8.490522224522313e-15,
+  "maximum_compiled_boundary_Jacobian_ratio": 1.45189e-08,
+  "MPI_and_two_threads_verified": true,
+  "zero_load_moving_EG_maximum_field_defect": 0.0,
+  "manuscript_pages": 35,
+  "rendered_new_pages_inspected": [
+    32,
+    33,
+    34
+  ],
+  "volume_constitutive_change": false,
+  "hydraulic_figure_adoption": false,
+  "independent_scientific_review_complete": false,
+  "remaining": [
+    "Nonzero prescribed-load finite-interior and transient exterior work checks.",
+    "Source far-field parameter selection, radius/mode/time controls and independent scientific acceptance.",
+    "Solution-dependent exterior pressure would require its own AD coupling; current exterior loading is prescribed in time.",
+    "All Wilson-Landis ranges and active gas/fracture studies remain open."
+  ],
+  "initial_infrastructure_failure": "Copied executable initially lacked framework share/moose/data; resource path added without changing any frozen source/library bytes. Original failed log retained.",
+  "verification_cohort": ".agent-runtime/loaded-exterior-verification-cohort-r1",
+  "fine_R40_observed_processes": [
+    {
+      "pid": 3833540,
+      "birth": "46121727",
+      "state": "R"
+    },
+    {
+      "pid": 74467,
+      "birth": "46728458",
+      "state": "R"
+    },
+    {
+      "pid": 74468,
+      "birth": "46728458",
+      "state": "R"
+    },
+    {
+      "pid": 74469,
+      "birth": "46728458",
+      "state": "R"
+    },
+    {
+      "pid": 74470,
+      "birth": "46728458",
+      "state": "R"
+    }
+  ],
+  "fine_R40_last_saved_time": 0.000193359375,
+  "bindings": {
+    "validation/evidence/reference-model/circular-loaded-reference-r1.json": "148c770d30aba2b34c4cd62c9c5de8b688454e7eed87cf0d3c5e0a7f82af0892",
+    "validation/evidence/reference-model/circular-loaded-boundary-r2.json": "021feb478aa855f44bcbf71e015a582e6dcd4f022c758ce841f9e2d95e0ba6d4",
+    "validation/evidence/reference-model/exterior-parent-phase-weights-r1.json": "1d2d6447a1413ddfc845e57d09494ccacb13124afef7ebcdac5a94854f9de467",
+    "validation/evidence/reference-model/loaded-exterior-zero-replay-r1.json": "27d4503043aa7c6b20cfe80c47a6192e6c0e8fd343650972fad98e55e2f69648",
+    "validation/evidence/reference-model/circular-moving-gas-water-loadedlib-zero-r1.json": "61975abc771d639afbd7540d38765e9db9acfd07b355267075773585db1b9dee",
+    "validation/evidence/reference-model/circular-moving-gas-water-loadedlib-zero-work-r1.json": "99b66a6b43504af8258d9eeb65e1146ea151d0d6a3c55f4efa54c60740618509",
+    "validation/evidence/reference-model/circular-moving-gas-water-loadedlib-zero-balance-r1.json": "9169ad2829f9b6833e21cdd2ed9ddd414cab059f61a9a4981da740e3c036b5ce",
+    "validation/evidence/reference-model/circular-moving-gas-water-loadedlib-zero-balance-r1-phase.json": "812491c4c1a85bbc92bde2dfd0c9a12c856a52f645e7efe4e863f7afb1e99bad",
+    "sections/reference_equations.tex": "620ff75d835bd6cd9a42962904505abb46ff8e53042b1903461ee95cc3f22253",
+    "main.tex": "2f4dbce32c0925fc585ef99141f8bffec359bd2f874c2dfc7264776a3f05df79",
+    "defs.tex": "8b0748e31822c59134650d52a0fdc1b60a4b1b6c5ba2853fac998b21cf5cdbcc",
+    "all.bib": "df2ca68f571950f8041a4cf17dab896e49e5f05b4e4282f2c4b19cb8effbe633",
+    "moose_app/EQUATION_MAP.md": "431afeab596d8f88d1f61f136a9ee4641bd2d014ca7308ee8725d255d3bceb82",
+    "validation/theory_traceability.yml": "cadd40c44c32c7d88e0656e49e03f3b16030fb9c434b0cba7f4eca9cfc139f1c",
+    "references/notes/exterior-mixture-weights.md": "1ae36d45988862c669242d01bb1c515201a2d5c01fb4947b10493b5051668061",
+    "validation/reference_model/wilson_landis/verify_exterior_loaded_reference.py": "de3dfeb1033985640439906224361de2a6954ad3b6645ac7b4cb4da0570145df",
+    "validation/reference_model/wilson_landis/verify_circular_loaded_boundary.py": "9444dfd4200ebe769f7909221d62a8e265c58525e4ba5652ee123ca000047caf",
+    "validation/reference_model/wilson_landis/exterior_phase_properties.py": "7c23bafc22b1493e845869da69cd4f9b32c08ae18aa9e6c0371c14cd8680be4c",
+    "validation/reference_model/wilson_landis/verify_exterior_phase_properties.py": "334f98deef006bbb1921ea7ba9e7e94e78ad50166dba17ece9a009ce1041fc7c",
+    "validation/reference_model/wilson_landis/verify_loaded_exterior_zero_replay.py": "71e4a12160d3340c85552a86d6fbb14388a441b9a856adb0faddb4f8cb840d3f",
+    "validation/reference_model/wilson_landis/verify_circular_boundary.py": "9d483ae03fd8d8d6532f11a53befd7014d574c6db5ea3bb6f017402380538a48",
+    "validation/reference_model/wilson_landis/verify_circular_exterior.py": "3f0c03d29cfe85e9e9146238b394813c3dd403d6de99b7177c1b9c969fa71706",
+    "validation/reference_model/wilson_landis/circular_mesh.py": "b93ee25666c89977c9bf878dc921084b26c6c168be343f2b7f016c90ccda209f",
+    "validation/reference_model/wilson_landis/compare_circular_moving_controls.py": "fe7609d97377cdffbce6b3ff2c2444f104fb95a43cc8b31d34800b6c6122afad",
+    "validation/reference_model/wilson_landis/compare_circular_two_fluid.py": "826badf208414ba02444b6b6a4afe310ba49a7b22dad973a37e7a2ce6bca9d0c",
+    "validation/reference_model/model.py": "800a8ab8b723017ef1f7bc79df5a0ec383c7756217aa466d593c714122ff2bc5",
+    "validation/reference_model/input_file.py": "2a981b5a4d908f2407aaad0d946c6f1636154b8b693c18c7703875d210575fd9",
+    ".agent-runtime/loaded-exterior-verification-cohort-r1/manifest.json": "b1bad420f8beedb0648f328a0382b834148b2ead7a05e2bae19fd7f0940f0710",
+    ".agent-runtime/loaded-exterior-cohort-r1/manifest.json": "96022171508ddcfbdac7e03ed9474cdd82f2838e2edd20f231f06baf70cff939",
+    ".agent-runtime/loaded-exterior-cohort-r1/resource-setup.json": "299ff5ff26221186e8ef695ad1a8caa713995b983b6ea00b30044d1185efab9e",
+    "build/main.pdf": "9fb2ed77a0b5f6b607a5dfd9a0704ede21721425b46521bb5d326136ddcef047",
+    "build/parent-weighted-exterior-pages-32.png": "4309528d4d8a68316952c243d4ff1743dc261348ea91a35cb9068c9a75a7e9fe",
+    "build/parent-weighted-exterior-pages-33.png": "e5e4e4379cc5c8e7a1c5c16340f0b602f95ce75c036514e0c164be73c0d3b899",
+    "build/parent-weighted-exterior-page34.png": "daf4958e5495a7e6003938ffc5fa5b10dae8f9911033b46ec680bba6ab1ef970",
+    ".agent-runtime/reference-model/wilson-landis/circular-loaded-boundary-r1/zero-default.log": "14392189431ae20e16ae3c7617845308483aadd27acbe4e269877652d4e647c6",
+    "provenance/parent-theory.json": "3849223d00da6b4f900e55169db37a5065230e962a7f4d0dab95be2af4ec2ecf",
+    "references/parent-theory/sections/multicomponent_solids.tex": "c98ca183efbbac67ea25ccc273e9847f4eb78528ec32ebe8f60a2d761d79fb6f"
+  }
+}

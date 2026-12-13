@@ -1,0 +1,27 @@
+{
+  "stage": "stopped_for_inspection",
+  "passed": false,
+  "stages": [
+    {
+      "label": "native-input-check",
+      "exit_code": 0,
+      "receipt": "validation/evidence/reference-model/KGD-source-resolution-h0p2-cold-r1-syntax-r1.json"
+    },
+    {
+      "label": "short-refined-hydraulic-control",
+      "exit_code": 1,
+      "receipt": "validation/evidence/reference-model/KGD-source-resolution-h0p2-cold-r1.json"
+    }
+  ],
+  "started_unix": 1796770288.521398,
+  "full_KGD_agreement_verified": false,
+  "spatial_convergence_verified": false,
+  "observed_unix": 1796777557.6124,
+  "error": "AssertionError()",
+  "traceback": "Traceback (most recent call last):\n  File \"/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/queue-KGD-spatial-cold-r1.py\", line 31, in <module>\n    run('short-refined-hydraulic-control',[py,'validation/reference_model/wilson_landis/run_kgd_spatial_loading.py',str(plan_path),'--cpu','5'],E/(case+'.json'))\n  File \"/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/queue-KGD-spatial-cold-r1.py\", line 15, in run\n    s.pop('active_child');s['stages'].append(dict(label=label,exit_code=code,receipt=str(receipt)));save();assert code==0\nAssertionError\n",
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/queue-KGD-spatial-cold-r1.py": "89354f1886bd2ae1d614e16d87b5255faccb6949f7da9d1b8ce4ea858108a6aa",
+    "validation/evidence/reference-model/KGD-source-resolution-h0p2-cold-r1-syntax-r1.json": "310a64c8ed7ab96cb54949a49ba540e103d958bb3c5d7691141e84b7d98e5a41",
+    "validation/evidence/reference-model/KGD-source-resolution-h0p2-cold-r1.json": "dc67e66237b77fc0942a5146c38b87886f23113de12cd9c07a99a93fbfb09ec7"
+  }
+}

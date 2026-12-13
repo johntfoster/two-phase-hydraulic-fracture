@@ -1,0 +1,68 @@
+{
+  "scope": "Finish the controlled physical-water permeability comparison through all gates.",
+  "stage": "permeability_comparison_complete",
+  "passed": true,
+  "stages": [
+    {
+      "stage": "short_flow",
+      "exit_code": 0
+    },
+    {
+      "stage": "independent_audits",
+      "exit_code": 0
+    }
+  ],
+  "started_unix": 1796681412.2187295,
+  "flow": {
+    "pid": 2535030,
+    "birth_ticks": 13369694,
+    "entrypoint": ".agent-runtime/run-compliant-skeleton-low-permeability-two-step-r1.py",
+    "entrypoint_sha256": "33a45419b71595967f15d8cbce7a531fc09aec5b21f33f782247b429ee0429ef",
+    "started_unix": 1796681412.2528806
+  },
+  "audit": {
+    "pid": 2535035,
+    "birth_ticks": 13369695,
+    "entrypoint": ".agent-runtime/audit-compliant-skeleton-low-permeability-two-step-r1.py",
+    "entrypoint_sha256": "7a61fb0b0efdb4930d50d6f845bba3568d0394754552282f353b188d8c4c55a8",
+    "started_unix": 1796681412.2561357
+  },
+  "comparison_completed": true,
+  "results": [
+    {
+      "case": "physical-compliant-skeleton-water-n24-two-step-r1",
+      "pressure": {
+        "time_s": 0.1,
+        "mean_pressure_Pa": 118127.6836545441,
+        "source_weighted_pressure_Pa": 118253.50045909877,
+        "standard_deviation_Pa": 35.31972422662702,
+        "sampled_pressure_range_Pa": [
+          118094.25705867758,
+          118274.00966046988
+        ]
+      }
+    },
+    {
+      "case": "physical-compliant-skeleton-water-n24-low-permeability-two-step-r1",
+      "pressure": {
+        "time_s": 0.1,
+        "mean_pressure_Pa": 118125.4032011719,
+        "source_weighted_pressure_Pa": 119435.78291380683,
+        "standard_deviation_Pa": 248.77583892557948,
+        "sampled_pressure_range_Pa": [
+          117858.06564313489,
+          120902.31540548927
+        ]
+      }
+    }
+  ],
+  "physical_opening_resolution_verified": false,
+  "propagation_verified": false,
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/complete-compliant-skeleton-permeability-comparison-r1.py": "593077f251517bacace033c3713fbd20f06e1b23309d22e0d0dad16f983bdf9a",
+    "validation/evidence/reference-model/physical-compliant-skeleton-water-n24-low-permeability-preparation-audits-r1.json": "eff86ff4f08203aa28d6b6d9c0944c9b87113943db5eb3169ff0fe4bd892c391",
+    "validation/evidence/reference-model/physical-compliant-skeleton-water-n24-low-permeability-two-step-r1-audits-r1-execution.json": "39c8ebbd6764836b35515e3ff340f18f5c9ae11f6c86a0b535a54c4b5f4a9d07",
+    "validation/evidence/reference-model/physical-compliant-skeleton-water-n24-pressure-distribution-r1.json": "8d20c012baa5044498a94a4eec102e6119eed1ade7d17499346ccebb193078c7",
+    "validation/evidence/reference-model/physical-compliant-skeleton-water-n24-low-permeability-pressure-distribution-r1.json": "38f15ebf4e71a1c89ada6cdf3a5a1ceac1c9aab11af7d42548ef3568c4b18720"
+  }
+}

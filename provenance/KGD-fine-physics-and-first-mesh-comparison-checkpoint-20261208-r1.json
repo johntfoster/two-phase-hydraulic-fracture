@@ -1,0 +1,107 @@
+{
+  "recorded_utc": "2026-12-09T03:27:00.391183+00:00",
+  "previous_goal_turn_classification": "verified wait: live simulation and child handles, advancing residuals",
+  "current_goal_turn_classification": "progress: fine startup converged, exact seed passed; signed initial seed work qualified with sign controls and exact coarse parity; all six fine physics passed; actual coarse/fine diagnostic completed and fine propagation launched",
+  "fine_startup_case": "KGD-h0p2-prescribed-seed-start-r1",
+  "all_six_physical_gates_passed": true,
+  "exact_final_seed_error": 0,
+  "seed_signed_numerical_work": -4.334135957152086e-30,
+  "relative_work_defect": 5.388764697151694e-12,
+  "relative_work_gate": 2e-06,
+  "original_failed_runs_and_auditor_assertion_preserved": true,
+  "actual_two_mesh_comparison_completed": true,
+  "comparison_spacings": [
+    0.5,
+    0.2
+  ],
+  "startup_core_relative_L2_differences": {
+    "displacement": 0.10001129819473868,
+    "displacement_increment": 0.10000794197426359,
+    "pressure": 0.20442776832967585,
+    "relative_volume_flux": 0.6260602907998372,
+    "damage": 0.02287125577919247
+  },
+  "inlet_pressure_over_sigma0_coarse_fine": [
+    0.09843996031479887,
+    0.08173455212177311
+  ],
+  "controllers": [
+    {
+      "name": "KGD-constraint-profile-range-MPI4-r2",
+      "handle": {
+        "pid": 3528816,
+        "birth_ticks": 23694671,
+        "script": ".agent-runtime/queue-KGD-constraint-profile-range-MPI4-r2.py",
+        "script_sha256": "354a75b6bf9eb73fd793ffc55e326bc75c4d05589f9ee3084b56f91244148fa3"
+      },
+      "stage": "KGD-constraint-profile-range-mpi4-t0p51002-r2",
+      "verified_live": true
+    },
+    {
+      "name": "KGD-onset-next-time-pair-serial-r1",
+      "handle": {
+        "pid": 3404819,
+        "birth_ticks": 23167792,
+        "script": ".agent-runtime/queue-KGD-onset-next-time-pair-serial-r1.py",
+        "script_sha256": "11dc81571a8c038192609a26189ddfb6deae44717c0da2e2bcb4091d441d6997"
+      },
+      "stage": "KGD-onset-serial-next-dt0p005-r1",
+      "verified_live": true
+    },
+    {
+      "name": "KGD-low-storage-viscosity-profiles-r1",
+      "handle": {
+        "pid": 3448839,
+        "birth_ticks": 23348234,
+        "script": ".agent-runtime/queue-KGD-low-storage-viscosity-profiles-r1.py",
+        "script_sha256": "5c4eaf57fad654fad5939f03d7a4e1cb96944c0612066c017ddf9494b0440a53"
+      },
+      "stage": "KGD-low-storage-viscosity-profile-t0p15002-r1",
+      "verified_live": true
+    },
+    {
+      "name": "KGD-fine-profile-range-MPI2-r3",
+      "handle": {
+        "pid": 3572636,
+        "birth_ticks": 23899998,
+        "script": ".agent-runtime/queue-KGD-fine-profile-range-MPI2-r3.py",
+        "script_sha256": "3801147df43c8cba647788ef1a9a3af3a68c34d89188792cb47e3ab5040d6f1e"
+      },
+      "stage": "KGD-fine-profile-range-mpi2-t0p05002-r3",
+      "verified_live": true
+    },
+    {
+      "name": "KGD-growing-spatial-comparisons-r4",
+      "handle": {
+        "pid": 3572652,
+        "birth_ticks": 23900018,
+        "script": ".agent-runtime/observe-KGD-growing-spatial-comparisons-r4.py",
+        "script_sha256": "e06fefb75b03e1a0e396574ec071a996f3859eb486464b5303a887b83921c2af"
+      },
+      "stage": "waiting_for_audited_fine_growth",
+      "verified_live": true
+    }
+  ],
+  "canonical_manuscript_manifest": "validation/evidence/reference-model/KGD-viscosity-startup-source-context-r1-manuscript.json",
+  "canonical_build_unchanged": true,
+  "full_KGD_agreement_verified": false,
+  "temporal_flux_gate_passed": false,
+  "physical_opening_range_verified": false,
+  "item10": {
+    "matched_benchmarks": "Explicit beta_s=0; same finite material and published correction",
+    "physical_studies": "Physical beta_s=1/K_s and phase viscosities required; approximately8/finer current-opening gate outstanding"
+  },
+  "next_actions": [
+    "Collect fine growing histories and compare matched endpoints without claiming isolated spatial rates",
+    "Continue coarse targets25/50/75 and viscosity profiles",
+    "Complete serial fixed-step refinement and retain failed flux gate until measured convergence"
+  ],
+  "bindings": {
+    "validation/evidence/reference-model/KGD-prescribed-seed-startup-h0p5-vs0p2-core-r2.json": "3eba2afd129a5380ff8ac4fc061b0ac7af9247ff824a6767c6c05b5e87a9ed1c",
+    "validation/evidence/reference-model/KGD-fine-seed-corrected-work-qualification-r1.json": "f145d8dd1ddbf20dc99c5428fa0c728a50623fa9bbab065c475fcda12aa51598",
+    "validation/evidence/reference-model/KGD-h0p2-prescribed-seed-start-r1-constraint-audits-r2-execution.json": "4fffb974f10c5eb801ed94c68911987e3e5076927653917041dd9d6be68e68aa",
+    "agent_workflows/kgd-prescribed-seed-work.md": "c63dda6045213e4ee28e31cbcb1e0d6a43900e6b6f63eb60a6b856d8f83f4dae",
+    ".agent-runtime/queue-KGD-fine-profile-range-MPI2-r3.py": "3801147df43c8cba647788ef1a9a3af3a68c34d89188792cb47e3ab5040d6f1e",
+    ".agent-runtime/observe-KGD-growing-spatial-comparisons-r4.py": "e06fefb75b03e1a0e396574ec071a996f3859eb486464b5303a887b83921c2af"
+  }
+}

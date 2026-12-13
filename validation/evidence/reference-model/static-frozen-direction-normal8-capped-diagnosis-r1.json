@@ -1,0 +1,56 @@
+{
+  "scope": "Assess the completed direction measurements in a wall-capped frozen diagnostic.\n\nPreserve the failed full twelve-sample check. Distinguish the observed initial\ntangent and projection from unsaved later iterations and physical equilibrium.\n",
+  "passed": true,
+  "scope_limited_to_completed_direction_measurements": true,
+  "full_twelve_sample_test_passed": false,
+  "original_wall_cap_preserved": true,
+  "raw_directions": [
+    {
+      "candidate": 0.0,
+      "raw_work": 8.443191953083245e-09,
+      "raw_curvature": -8.443191953089555e-09,
+      "norm": 0.028676586000270687
+    },
+    {
+      "candidate": 1.0,
+      "raw_work": -8.443191953083245e-09,
+      "raw_curvature": -8.443191953089555e-09,
+      "norm": 0.028676586000270687
+    },
+    {
+      "candidate": 2.0,
+      "raw_work": -2.7767590944225428e-09,
+      "raw_curvature": 5.6210056896884935e-09,
+      "norm": 0.0052432291764829535
+    }
+  ],
+  "measured_Newton_and_reverse_derivatives": [
+    {
+      "candidate": 0,
+      "smallest_step_relative_work_error": 2.8721898417346226e-05,
+      "maximum_relative_work_change_due_to_projection": 2.939200216545146e-09,
+      "roundoff_allowance": 5.2944317350372645e-05
+    },
+    {
+      "candidate": 1,
+      "smallest_step_relative_work_error": 1.2209237980399324e-05,
+      "maximum_relative_work_change_due_to_projection": 2.939200216545146e-09,
+      "roundoff_allowance": 5.2944317350372645e-05
+    }
+  ],
+  "initial_tangent_has_positive_and_negative_directional_curvatures": true,
+  "initial_Newton_is_uphill_before_projection": true,
+  "initial_projection_not_the_cause": true,
+  "reversed_direction_descends_but_has_negative_curvature": true,
+  "diagonal_metric_direction_has_negative_work_and_positive_curvature": true,
+  "diagonal_trial_energies_not_completed": true,
+  "later_unsaved_iterates_not_diagnosed": true,
+  "physical_equilibrium_verified": false,
+  "physical_opening_resolution_verified": false,
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/analyze_capped_static_directions_r1.py": "fb9ae292559da10944ff9c69a83cc58cdf2493697810499c19999409868d1119",
+    "validation/evidence/reference-model/static-frozen-direction-normal8-r1.json": "34e981722a559e7c55e42867101c8a2fd8a55ddca3d28d314fe44fead0b39639",
+    "validation/evidence/reference-model/static-frozen-direction-diagnosis-r1-owner-execution.json": "348b8421f3d6292b5bb0aaea981a5d021de0923c3185035df52de017b5c70211",
+    "validation/evidence/reference-model/static-frozen-direction-normal8-first-Newton-r1.json": "e7a7face082d37ab091cef76e36a947f0a105bb12e90e3b2847ba6f6031ebd38"
+  }
+}

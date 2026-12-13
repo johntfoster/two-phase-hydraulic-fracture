@@ -1,0 +1,179 @@
+{
+  "scope": "Qualified split acceleration and numerical coefficient study; larger startup time-step comparison; launch the actual KGD mesh cost controls and larger-step trajectory.",
+  "recorded_unix": 1796759218.6084552,
+  "goal_status": "active",
+  "classification": "progress",
+  "small_controls": {
+    "accelerated-flow-mechanics-split-small-field-comparison-r1": {
+      "maximum_saved_field_absolute_difference": 1.6653345369377348e-16,
+      "costs": [
+        {
+          "case": "accelerated-flow-mechanics-split-small-direct-r1",
+          "elapsed_seconds": 6.59,
+          "original_coupled_residual_checks": 0,
+          "final_original_coupled_residual": null,
+          "nonlinear_iterations": 7
+        },
+        {
+          "case": "accelerated-flow-mechanics-split-small-Aitken-r1",
+          "elapsed_seconds": 17.94,
+          "original_coupled_residual_checks": 11,
+          "final_original_coupled_residual": 9.18414e-16,
+          "nonlinear_iterations": 61
+        }
+      ]
+    },
+    "flow-mechanics-split-KGD-small-L2p8-field-comparison-r1": {
+      "maximum_saved_field_absolute_difference": 1.1102230246251565e-16,
+      "costs": [
+        {
+          "case": "flow-mechanics-split-KGD-small-direct-r2",
+          "elapsed_seconds": 9.97,
+          "original_coupled_residual_checks": 0,
+          "final_original_coupled_residual": null,
+          "nonlinear_iterations": 7
+        },
+        {
+          "case": "flow-mechanics-split-KGD-small-stabilized-L2p8-r1",
+          "elapsed_seconds": 7.24,
+          "original_coupled_residual_checks": 6,
+          "final_original_coupled_residual": 5.37351e-14,
+          "nonlinear_iterations": 25
+        }
+      ]
+    }
+  },
+  "original_physical_audits_passed": true,
+  "single_run_costs_are_not_a_repeatable_speedup_claim": true,
+  "chosen_full_mesh_split_coefficient": 2.8,
+  "full_mesh_cost_verified": false,
+  "full_KGD_agreement_verified": false,
+  "physical_opening_range": null,
+  "near_tip_resolution_limit": null,
+  "item10": {
+    "physical_mineral_Ks_Pa": 30000000000.0,
+    "matched_WL_beta_s": 0
+  },
+  "preserved_original_records": true,
+  "canonical_manuscript_manifest": "validation/evidence/reference-model/coupled-porosity-path-startup-r1-manuscript.json",
+  "user_core_flood_scope_untouched": true,
+  "verified_live_process_snapshot": [
+    {
+      "case": "KGD-time-qualified-full-toughness-r2",
+      "verified_live_MPI_pid": 1412493,
+      "MPI_birth_ticks": 20862553,
+      "ranks": [
+        {
+          "pid": 1412511,
+          "birth_ticks": 20862556,
+          "cpu_ticks": 286560,
+          "cpu": 0,
+          "library_sha256": {
+            "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/damaged-grain-compliance-cohort-r1/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "f79f04a964e664433c6c673316f7dcf7b783399ac11807743939f6bba34284a5"
+          }
+        }
+      ]
+    },
+    {
+      "case": "KGD-startup-qualified-constant-full-toughness-r1",
+      "verified_live_MPI_pid": 1773039,
+      "MPI_birth_ticks": 21112012,
+      "ranks": [
+        {
+          "pid": 1773056,
+          "birth_ticks": 21112016,
+          "cpu_ticks": 38077,
+          "cpu": 1,
+          "library_sha256": {
+            "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/damaged-grain-compliance-cohort-r1/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "f79f04a964e664433c6c673316f7dcf7b783399ac11807743939f6bba34284a5"
+          }
+        }
+      ]
+    },
+    {
+      "case": "flow-mechanics-split-full-mesh-direct-r1",
+      "verified_live_MPI_pid": 1807774,
+      "MPI_birth_ticks": 21140151,
+      "ranks": [
+        {
+          "pid": 1807795,
+          "birth_ticks": 21140156,
+          "cpu_ticks": 9904,
+          "cpu": 4,
+          "library_sha256": {
+            "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/flow-mechanics-split-cohort-r2/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "bb600018b01ce7e9e028cbbcbe9141379d1da095927cf467266295441840d4e4"
+          }
+        }
+      ]
+    },
+    {
+      "case": "flow-mechanics-split-full-mesh-L2p8-r1",
+      "verified_live_MPI_pid": 1807790,
+      "MPI_birth_ticks": 21140155,
+      "ranks": [
+        {
+          "pid": 1807805,
+          "birth_ticks": 21140158,
+          "cpu_ticks": 9906,
+          "cpu": 7,
+          "library_sha256": {
+            "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/flow-mechanics-split-cohort-r2/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "bb600018b01ce7e9e028cbbcbe9141379d1da095927cf467266295441840d4e4"
+          }
+        }
+      ]
+    }
+  ],
+  "bindings": {
+    "validation/evidence/reference-model/accelerated-flow-mechanics-split-small-field-comparison-r1.json": "e3d0bbd50d7c1b5580f03f0a8f8741708b4ee5f6fa772bf63b24372e61fa28b7",
+    "validation/evidence/reference-model/flow-mechanics-split-KGD-small-L2p8-field-comparison-r1.json": "d83a3bdb9b67c382aeb6866b357e8de442ff884a69f72df547161111dbb8eb81",
+    "validation/evidence/reference-model/accelerated-flow-mechanics-split-small-direct-r1-original-audits-r2-execution.json": "33c53e81a26809b1c78f7db492c4748b28c055cbb85ceb95f69576e219fcb63b",
+    "validation/evidence/reference-model/accelerated-flow-mechanics-split-small-direct-r1-original-audits-r2-common-damage.json": "21bab99b58dcffb30d56c7c961bdcf3f9affc4d478e4086efc431c2735d5eaa7",
+    "validation/evidence/reference-model/accelerated-flow-mechanics-split-small-direct-r1-original-audits-r2-damage-history.json": "510f5009ea549d87f15d0455b4324e0058077be90d321329d5dd652fa4c90b1c",
+    "validation/evidence/reference-model/accelerated-flow-mechanics-split-small-direct-r1-original-audits-r2-mass.json": "7ee1b6a66e1e301d52a7a449ef55113a1f6be2bd087ec9159c8b5b5602e1630d",
+    "validation/evidence/reference-model/accelerated-flow-mechanics-split-small-direct-r1-original-audits-r2-admissibility.json": "6ade5f44d49ee6d09ce842620a023aef6dff43b9b2c7e8d20766bfbd44ddb79b",
+    "validation/evidence/reference-model/accelerated-flow-mechanics-split-small-direct-r1-original-audits-r2-work.json": "2d38cbf5c9ee80abc305e750f5dfd26a15ddc6e1365c8a65eca4535f65e680d2",
+    "validation/evidence/reference-model/accelerated-flow-mechanics-split-small-direct-r1-original-audits-r2-matrix-storage.json": "c50a6712dedd1f07341e47d357d521793eb19c15e8f870be7d7f5dc32c1e4ea5",
+    "validation/evidence/reference-model/accelerated-flow-mechanics-split-small-Aitken-r1-original-audits-r2-execution.json": "e8c2338a2d383e2795244495f2fa947379300e60fea4c924fd960b0f92dcc8b5",
+    "validation/evidence/reference-model/accelerated-flow-mechanics-split-small-Aitken-r1-original-audits-r2-common-damage.json": "c634d805e228911e6d78b7c70d72dbed4900f790457319cb3a7e6a70d8e913b0",
+    "validation/evidence/reference-model/accelerated-flow-mechanics-split-small-Aitken-r1-original-audits-r2-damage-history.json": "288dbe08906b15e4ea971b37ef520cce2cbe66409fc255a31e404a13d848d80d",
+    "validation/evidence/reference-model/accelerated-flow-mechanics-split-small-Aitken-r1-original-audits-r2-mass.json": "2c082187886672ecebcf7a46ad68317b8075171a6797392ddaa7f1b41d6c09c9",
+    "validation/evidence/reference-model/accelerated-flow-mechanics-split-small-Aitken-r1-original-audits-r2-admissibility.json": "86e37a2c0236eee0a60c510fa3663094180f3167d39244cce3e490bac733512e",
+    "validation/evidence/reference-model/accelerated-flow-mechanics-split-small-Aitken-r1-original-audits-r2-work.json": "e518f8a7d84e36e8eb0491f8d828581759ffa66260e535ab6a0d9ecebba71002",
+    "validation/evidence/reference-model/accelerated-flow-mechanics-split-small-Aitken-r1-original-audits-r2-matrix-storage.json": "07c319dc12517502eba4cccebd802c70add747d9a64c11dfd4d7e9d5ea4200af",
+    "validation/evidence/reference-model/flow-mechanics-split-KGD-small-stabilized-L2p8-r1-original-audits-r2-execution.json": "7df46c0fafe6d38b329a60f5afea1dce9359115c579a8075f65aadd83890dfba",
+    "validation/evidence/reference-model/flow-mechanics-split-KGD-small-stabilized-L2p8-r1-original-audits-r2-common-damage.json": "71dc04d661f5d348769cbb40fb589153e6e398dc2c9dbb355da11eea55af0645",
+    "validation/evidence/reference-model/flow-mechanics-split-KGD-small-stabilized-L2p8-r1-original-audits-r2-damage-history.json": "2fa6f06903e2e23d33f06894b8c284f54045a9960376ba9c9c9c17d19d68018b",
+    "validation/evidence/reference-model/flow-mechanics-split-KGD-small-stabilized-L2p8-r1-original-audits-r2-mass.json": "72e7c9c47958f1c59c8b09fef7712317b1ddbdc940f3fbee7618fd0559e1022e",
+    "validation/evidence/reference-model/flow-mechanics-split-KGD-small-stabilized-L2p8-r1-original-audits-r2-admissibility.json": "8d8b757c10338e99d64aae5eea0e8c711f6046e4e729bbbec42b5e6f2dfe547c",
+    "validation/evidence/reference-model/flow-mechanics-split-KGD-small-stabilized-L2p8-r1-original-audits-r2-work.json": "63aca8e3cd909368596cce981cc562b53f72ff2ceb47588846bbc21727209ade",
+    "validation/evidence/reference-model/flow-mechanics-split-KGD-small-stabilized-L2p8-r1-original-audits-r2-matrix-storage.json": "6c5413d5050c962fdadff98410dbb50a370da3a1ebafa2afca91af8291938561",
+    "validation/flow_mechanics_split_acceleration_traceability.yml": "4c77cea7e443ece7f1325162d06c26519396cb0245748219dc5e2c4645c706e4",
+    "agent_workflows/flow-mechanics-split-acceleration.md": "d63737c2d602063107765d9ef3ba5e737c596fe7c87a9c40218d02bd987b05db",
+    "validation/reference_model/run_accelerated_flow_mechanics_split_control.py": "12829629fb48d7800e8ca6bb770b79d7fbb13c22ed8d59c0739bd12ce203b468",
+    ".agent-runtime/flow-mechanics-split-accelerated-cohort-r1/qualified-source-manifest-r1.json": "d8bd3841b42ce9eda9c6f522677b67389b800cf0dfc23a4e438e0a4758ba047f",
+    ".agent-runtime/flow-mechanics-split-accelerated-cohort-r1/build-execution-r1.json": "8fae08e92141e19f88b79c092e76073993fe86a17e7c6365b1a04c554cda97e1",
+    ".agent-runtime/flow-mechanics-split-accelerated-cohort-r1/build-real-part-fix-r1-execution.json": "8a9afeb6c5233e1d5a5a4540c87074b27917405bae305608ed6c3359e26db699",
+    "validation/evidence/reference-model/flow-mechanics-split-KGD-small-stabilized-L0p8-r1-retirement-r1.json": "464a3714cd00ad25594821045bee2eff9f66328efc5b1954c130b61de7d51d16",
+    "validation/evidence/reference-model/accelerated-flow-mechanics-split-small-r1-execution.json": "7c08655c0b14a12dc4268f73c3cf789f921e07a5f93ba730fe79752bf89f6a7e",
+    "validation/evidence/reference-model/KGD-startup-time-ladder-comparison-r1.json": "91823f3632cf3e20527665c0a9a94d4d8c940bfc88ad46898c62a51d7537683a",
+    "validation/evidence/reference-model/KGD-startup-time-ladder-r2-execution.json": "c48b372c2e9181cc1165b379b80a89ef5f86d688f97cc1bcc2ab9a1c00c06eb7",
+    "provenance/KGD-old-startup-ramp-priority-supersession-20261208-r1.json": "203b534c21d5c952655838c518ad87905e88d805eb2a68893db709b668d32426",
+    "provenance/KGD-old-startup-ramp-native-preservation-20261208-r1.json": "46f7f90553a0b38e40851951c1fcca87222ad775e0544f3bb5bf128a114d303d",
+    "moose_app/include/userobjects/AcceleratedFlowMechanicsSplitLag.h": "915512b8d05567174a257ae50182311648ed38350343d8a5c7f27122fc8f0a2e",
+    "moose_app/include/convergence/AcceleratedFlowMechanicsSplitConvergence.h": "ae9a97c3b5d08b9f20016a87e46588648e6543c9086bd9eedf31d6b4a9f587df",
+    "moose_app/src/userobjects/AcceleratedFlowMechanicsSplitLag.C": "d5a06a4899f29d955e8274696028a8c2a350d83bfc8e2343c95efee974c95b71",
+    "moose_app/src/convergence/AcceleratedFlowMechanicsSplitConvergence.C": "be8885c887984260fc4dd5f7f9bd29bb5f417eb8d37394764c499817ed8c8404",
+    ".agent-runtime/reference-model/wilson-landis/KGD-time-qualified-full-toughness-r2/handle.json": "3f5c9fd6adb2dc6e8077a1186c4ec0ffe84b7391d484f4bc50111a2453614a31",
+    ".agent-runtime/reference-model/wilson-landis/KGD-time-qualified-full-toughness-r2/flow.i": "0db6f2177e748488b3e49da6d10dad070ea7219e48e1fe90f70a7ab27b85b6d4",
+    ".agent-runtime/reference-model/wilson-landis/KGD-time-qualified-full-toughness-r2/input-control.json": "1f20773e372cdfa6e1625d241eecbb1dda7796124128ac22c67810a109575b40",
+    ".agent-runtime/reference-model/wilson-landis/KGD-startup-qualified-constant-full-toughness-r1/handle.json": "e8b2be7ec49b10d5eeaa5c954f4fb1f5346e9841541c42b2d7df8ce55f78a973",
+    ".agent-runtime/reference-model/wilson-landis/KGD-startup-qualified-constant-full-toughness-r1/flow.i": "718d8d28fd69a5c169887e681d38a2681c7dc4b55dc2145e3e480118b229ebb5",
+    ".agent-runtime/reference-model/wilson-landis/KGD-startup-qualified-constant-full-toughness-r1/input-control.json": "394d3a2cea1fc53cb69a674b2de2949623aae6388e233bd160dc91f6937e6581",
+    ".agent-runtime/reference-model/wilson-landis/flow-mechanics-split-full-mesh-direct-r1/flow-mechanics-split-full-mesh-direct-r1-handle.json": "ceec7d2af0c1fa91844e48383a2eb6a4afc0b9e9dc0bebe31dae23395fa64766",
+    ".agent-runtime/reference-model/wilson-landis/flow-mechanics-split-full-mesh-direct-r1/flow.i": "2bfad4d89f9a556a6c0ccb0d1da50485a388aeeca72d99e3d142037a889ca00b",
+    ".agent-runtime/reference-model/wilson-landis/flow-mechanics-split-full-mesh-direct-r1/input-control.json": "4802b1daa44a8232172bb9a3cc911eb695fb82912cea433094b5e6e02f8a4c3a",
+    ".agent-runtime/reference-model/wilson-landis/flow-mechanics-split-full-mesh-L2p8-r1/flow-mechanics-split-full-mesh-L2p8-r1-handle.json": "e91385fd68f03dda674a22a79f277d0e5c3b6937b77fa191db7d32beead2de14",
+    ".agent-runtime/reference-model/wilson-landis/flow-mechanics-split-full-mesh-L2p8-r1/flow.i": "cb62ae86dcfb066da166bfc13c937b0d0ed76a0f117fc52f8529a19c0956133f",
+    ".agent-runtime/reference-model/wilson-landis/flow-mechanics-split-full-mesh-L2p8-r1/input-control.json": "025c30cc8bbb3af0cb93b88d1603783e73096fc254ed355bd73b98d0d3a2b914"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "scope": "Verify the actual corrected MOOSE initialization before replaying its history.\n\nRequire identical initial nodal/cell fields and geometry, own-prepared modal\ncoefficients, and the unchanged exterior projection tolerance. The original\nfailed history is preserved and is not qualified by this zero-advance test.\n",
+  "passed": true,
+  "case": "KGD-coarse-fine-corrected-initial-state-r1",
+  "no_physical_time_advance": true,
+  "same_application_library_as_failed_replay": true,
+  "initial_nodal_cell_fields_and_geometry_exactly_unchanged": true,
+  "own_prepared_modal_coefficients_verified": true,
+  "only_initial_modal_values_changed": true,
+  "measured_normalized_initial_projection_defect": 1.2407709188295415e-21,
+  "unchanged_normalized_projection_gate": 2e-10,
+  "corrected_forward_history_verified": false,
+  "old_failed_history_promoted": false,
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/verify_corrected_kgd_initial_modal_state_r1.py": "6f8e8321a417353463d523add55ece09f267a331b57a4dd30c66579e71896c00",
+    "validation/evidence/reference-model/KGD-coarse-fine-corrected-initial-state-r1.json": "c337b587ecc74b0e11b0f62101e226b93f9fa44598a47c9437e7525bdd138bca",
+    "validation/evidence/reference-model/KGD-coarse-fine-history-initialization-correction-r1.json": "c446b64e12488b3d8572a7506e18d0f92ca064588de69c4c6f7bdfff24c5d387",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/verify_circular_kgd_work.py": "c78cd9f71d1b22b77db79743b440c99fe995bf04bfca5ac3c550216a323ae32b",
+    "build/reference-model/wilson-landis/KGD-coarse-fine-corrected-initial-state-r1.e": "142721d49227c9c5ddd10080e3c4e55898415a149d42f8f4c12a67b60441aa97",
+    "validation/evidence/reference-model/KGD-coarse-fine-history-through0p09002-r1.json": "abf34ae8ad63e319d8dc143ea97ca587bbfe0a107ef82629d8045b5250b50c5c",
+    "build/reference-model/wilson-landis/KGD-coarse-fine-history-through0p09002-r1.e": "e0444af0bb1f1d448fcfc55b604c6bfa70465d6b56bb4e1a53abae5675b98013",
+    "validation/reference_model/wilson_landis/circular_kgd_fields.py": "119d62f335eec0be4f7ab3dd709559cb5eb7ee26a0bdd961b80c51c824cad520"
+  }
+}

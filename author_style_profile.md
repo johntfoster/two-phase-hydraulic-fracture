@@ -212,3 +212,19 @@ After editing:
 6. Is all drafting-history and discussion-local commentary absent?
 7. Does any sentence establish importance by saying what another formulation
    lacks or what the present model is not? If so, rewrite it affirmatively.
+
+## Equation layout
+
+- Never split a single bracketed expression across rendered lines. Keep each
+  bracketed expression on one line. If a display is too long, simplify it using
+  locally defined physical quantities or split it into separately stated
+  equations; do not put an aligned or split environment inside delimiters.
+
+## Pressure-coupling reference notation
+
+- Use the finite-deformation pressure-coupling reference symbols $G$, $K$,
+  $K_s$, $\bar J$, $J^e$, $W_s$, $W'$, $W''$ and $B$ in its
+  single-solid specialization. Preserve reference-volume normalizations.
+  Do not introduce a separate named distension modulus; express its
+  coefficient through $K$, $K_s$ and $\phi_{s0}$. State any constituent
+  indexing and damage-variable translation locally.

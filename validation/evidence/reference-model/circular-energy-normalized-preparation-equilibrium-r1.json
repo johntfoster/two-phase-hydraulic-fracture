@@ -1,0 +1,33 @@
+{
+  "scope": "Independent equilibrium of a completed zero-pressure circular preparation.\n\nTrace: ct-native-wl-specific-energy, active-constituent-piola,\nactive-constituent-damage-force and the conservative circular exterior.\nThis checks the saved finite-material state, not propagation or global stability.\n",
+  "case": "circular-energy-normalized-preparation-r2",
+  "passed": true,
+  "comparison_normalized_displacement_residual": 3.5392313916948914e-12,
+  "comparison_normalized_modal_residual": 4.5104921844951385e-25,
+  "damage_KKT_divided_by_Gc": 1.0839512610330298e-14,
+  "omission_controls": {
+    "without_gradient": 0.09807275512933145,
+    "without_local": 0.09807275512934228
+  },
+  "relative_energy_difference": 1.5677614029818008e-14,
+  "reference_energy": 2.868927996442945e-10,
+  "damage_bounds_passed": true,
+  "fixed_seed_error": 0.0,
+  "solver_residual_row_scaling": null,
+  "gates": {
+    "normalized_displacement_and_modal": 1e-10,
+    "damage_KKT_divided_by_Gc": 0.0001,
+    "relative_energy": 1e-10
+  },
+  "propagation_or_global_stability_verified": false,
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/verify_circular_preparation_equilibrium.py": "af2bd2fe78f95265e3c2a965478c6aa369e2d07283c7489f6b9a700ded0007ed",
+    "validation/evidence/reference-model/circular-energy-normalized-preparation-r2.json": "77ba1dbeca4ed328a6d30412c37f4fd738085544bc02f0274ef5b88d7447bbfe",
+    "build/reference-model/wilson-landis/circular-energy-normalized-preparation-r2.e": "b575880e3e79e55c4442c995c026f00a0d79cd3cee971e850236db06e9174244",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/model.py": "800a8ab8b723017ef1f7bc79df5a0ec383c7756217aa466d593c714122ff2bc5",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/circular_kgd_fields.py": "119d62f335eec0be4f7ab3dd709559cb5eb7ee26a0bdd961b80c51c824cad520",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/pressure_potential_direction.py": "11e719fbb6a1a5b3d0ee83713572d4ccc026ec8cfac6770d7008ffd6327e355f",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/batched_pressure_potential.py": "2baa47fcebd1e163fb37d81a18c929f89560c941bcdca8813921f5b8729d6cde",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/verify_circular_exterior.py": "3f0c03d29cfe85e9e9146238b394813c3dd403d6de99b7177c1b9c969fa71706"
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "stage": "stopped_for_inspection",
+  "passed": false,
+  "started_unix": 1796980826.7690704,
+  "stages": [
+    {
+      "label": "zero_advance_closure",
+      "exit_code": 0
+    },
+    {
+      "label": "original_physical_audits",
+      "exit_code": 0
+    },
+    {
+      "label": "fresh_native_readback",
+      "exit_code": 0
+    },
+    {
+      "label": "qualified_profiles",
+      "exit_code": 0
+    },
+    {
+      "label": "qualified_observables",
+      "exit_code": 0
+    },
+    {
+      "label": "qualified_pressure_join",
+      "exit_code": 1
+    }
+  ],
+  "original_producer_interrupted": false,
+  "observed_unix": 1796981139.3159547,
+  "error": "AssertionError(('qualified_pressure_join', 1))",
+  "traceback": "Traceback (most recent call last):\n  File \"/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/qualify_running_kgd_snapshot_r1.py\", line 110, in main\n    joined = execute('qualified_pressure_join', 'join_qualified_kgd_pressure_histories_r1.py',\n        ['--reports', args.pressure_history_source, observations, '--name', args.pressure_history_name],\n        args.pressure_history_name)\n  File \"/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/qualify_running_kgd_snapshot_r1.py\", line 63, in execute\n    assert code == 0, (label, code)\n           ^^^^^^^^^\nAssertionError: ('qualified_pressure_join', 1)\n",
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/qualify_running_kgd_snapshot_r1.py": "241b25d343fba4fa125e063c56224e73ad3fc370a37324330485d49970fbec1c",
+    "validation/evidence/reference-model/KGD-fifth-four-rank-accepted-state-snapshot-r1.json": "76bc77cb1f684b313042c264f79dfa3967460d1ccad7b2e97eec7aaf95a8b277",
+    ".agent-runtime/detached-launches/KGD-fifth-four-rank-prefix-qualification-r1-zero_advance_closure.log": "24a1b1f1f6bb91bd4c4f2b4b952d3bcace9155ad22485123a442940d27187d31",
+    "validation/evidence/reference-model/KGD-fine-four-rank-fifth-accepted-prefix-r1.json": "2760d4b4c895570c4568f7a17684a072e20643051cf75d882bd3e6eb76dc7d33",
+    "validation/evidence/reference-model/KGD-fine-four-rank-fifth-accepted-prefix-r1-native-materialization-r1.json": "29d5e21c89608e497d2ce223773fa3ef2349c2d0fe366e9504a429b684b5539f",
+    ".agent-runtime/detached-launches/KGD-fifth-four-rank-prefix-qualification-r1-original_physical_audits.log": "c5c23db3d6aa5ca924c6e995f398135ed6c34257e7290e8c4cb542eb1163dfcf",
+    "validation/evidence/reference-model/KGD-fine-four-rank-fifth-accepted-prefix-r1-constraint-audits-r3-execution.json": "7b37b636438af41577912291058ff51ca3ca88e3368a8c7bb41e311a7561be01",
+    ".agent-runtime/detached-launches/KGD-fifth-four-rank-prefix-qualification-r1-fresh_native_readback.log": "59b3171cd645f03534548fb5701f48743420ec1bd0a130b270d1ebe513fbada2",
+    "validation/evidence/reference-model/KGD-fine-four-rank-fifth-accepted-prefix-r1-end-native-readback-r1.json": "4d173498a42c6b41cd23e6269fd754bbe7fa9008422f557efdc68f780b3e6c45",
+    ".agent-runtime/detached-launches/KGD-fifth-four-rank-prefix-qualification-r1-qualified_profiles.log": "a7e43c06e1564043848ca236a5f54919647b69acc3a92a2f1bdda5cbeaf9d33e",
+    "validation/evidence/reference-model/KGD-fine-four-rank-fifth-accepted-prefix-r1-qualified-profiles-r1.json": "0df9fc6f1e9da2fd1a56130099a841f42ce4e94de5ee512144e3d7c3fc475b0c",
+    ".agent-runtime/detached-launches/KGD-fifth-four-rank-prefix-qualification-r1-qualified_observables.log": "c8ef9487dddc3d86ff9c5b6a453b1bfd9176797678e8f54829d95956a3a170eb",
+    "validation/evidence/reference-model/KGD-fine-four-rank-fifth-accepted-prefix-r1-qualified-observables-r1.json": "0bb3e7eb16faf9e493b2599146dc2e53c311119115d4b29f5b5d9535e0f751e4",
+    ".agent-runtime/detached-launches/KGD-fifth-four-rank-prefix-qualification-r1-qualified_pressure_join.log": "4c868f74eccbfa2b022815e03331e9622c909cd106da86028f8a265d74dcd57f",
+    ".agent-runtime/detached-launches/KGD-fifth-four-rank-prefix-qualification-r1-state.json": "91e53ac57d7e573ffcd8d5ea45c35982b5936f34500e58125cf3bdaaea953d4b"
+  }
+}

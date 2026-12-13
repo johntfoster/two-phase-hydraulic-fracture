@@ -1,0 +1,56 @@
+{
+  "recorded_utc": "2026-12-08T15:14:41.524412+00:00",
+  "scope": "Solved single-fluid KGD prefix inventory, independent far-intact Biot storage integration and inspected labeled diagnostics.",
+  "previous_goal_turn_classification": "progress: frozen toughness/viscosity inventories completed and coarse two-phase steering recorded",
+  "current_goal_turn_classification": "progress: independent matrix-storage diagnosis completed, labeled two-page diagnostics rendered and inspected, physical refined terminal guard reconciled",
+  "benchmark_recovered": false,
+  "complete_trajectory_work_acceptance": false,
+  "rendered_diagnostic": "build/reference-model/wilson-landis/KGD-priority-prefix-diagnostic-panels-r1/kgd-prefix-diagnostics.pdf",
+  "physical_refined_run": {
+    "case": "released-reliable-lu-physical-water-target8-four-step-r2",
+    "terminal": true,
+    "exit_code": 1,
+    "last_saved_time": 0.05,
+    "loaded_state_accepted": false,
+    "maximum_observed_aggregate_RSS_bytes": 17350295552,
+    "cap_bytes": 17179869184,
+    "reason": "Owned aggregate RSS guard"
+  },
+  "low_storage_control_live_witness": {
+    "mpi": {
+      "pid": 4155799,
+      "birth_ticks": 8984382
+    },
+    "workers": [
+      {
+        "pid": 4155808,
+        "birth_ticks": 8984388,
+        "rank": 0,
+        "library_sha256": "f79f04a964e664433c6c673316f7dcf7b783399ac11807743939f6bba34284a5"
+      },
+      {
+        "pid": 4155809,
+        "birth_ticks": 8984388,
+        "rank": 1,
+        "library_sha256": "f79f04a964e664433c6c673316f7dcf7b783399ac11807743939f6bba34284a5"
+      }
+    ]
+  },
+  "low_storage_control_library_sha256": "f79f04a964e664433c6c673316f7dcf7b783399ac11807743939f6bba34284a5",
+  "low_storage_no_propagation_or_KGD_acceptance": true,
+  "published_source_verified": "Wilson and Landis section4.4, journal282; Figure6 caption283, impermeable reference with finite printed kappa/ell0^2=1e-12",
+  "next_action": "Use the existing finite-material low-storage control and separately scoped mobility sensitivity to test the diagnosed matrix uptake; retain original inputs/results and published correction. Do not start gas-water fracture production before single-fluid baseline.",
+  "manuscript_and_core_scope_untouched": true,
+  "bindings": {
+    "validation/reference_model/wilson_landis/KGD_STORAGE_DIAGNOSIS.md": "c009b65850a457765864f53cff8d2915b3f3e1382d1d8cc94cad8b1c9c789fd4",
+    "references/pdfs/wilson-landis-2016-phase-field-modeling-hydraulic-fracture-journal.pdf": "c09f70bfe707a969e22cabc0fbe376154824f3523e86d92400dc50d152580d6a",
+    "validation/evidence/reference-model/KGD-priority-toughness-inventory-and-profiles-r1.json": "8295bad31960aaf23c1ce2446fd4600981eb6fdf9223a39c7a917070e8a765ac",
+    "validation/evidence/reference-model/KGD-priority-toughness-matrix-storage-linearization-r1.json": "e909f7118d15fc5963a0edd691ecbb763244c6431ccd84bb3f7c020574aa9ea2",
+    "validation/evidence/reference-model/KGD-priority-viscosity-inventory-and-profiles-r1.json": "0a4b62cf0da208997562a1f29ba57ebee5de53059c9f996bcced463ef5d70e36",
+    "validation/evidence/reference-model/KGD-priority-viscosity-matrix-storage-linearization-r1.json": "4cdd378c1e9399aaeae6811f955b05f8191370475b13a3d5e6e43af38f5ddf52",
+    "validation/evidence/reference-model/KGD-priority-prefix-diagnostic-panels-r1.json": "24a2f351cde5146b7edd1ceb6b0c09cc33e8580dc5cc86cc018ccb7c436ef8c6",
+    "validation/evidence/reference-model/released-reliable-lu-physical-water-target8-four-step-r2.json": "27846cccb64d3463698dbc6bcda799228e0d38cef96f30c139b4d464ddd18112",
+    "validation/evidence/reference-model/released-reliable-lu-physical-water-target8-four-step-r2-resource-control.json": "83dcdd551e4d4e0c9a20c6459849443bbcde52f85e7f3ffa434c7d17c7b76fae",
+    "validation/evidence/reference-model/released-reliable-lu-physical-water-target8-four-step-r2-queue-execution-r1.json": "a27f3cd4aa7d3c406c0cc190945aa05dc81969eabac716102655173228b25d41"
+  }
+}

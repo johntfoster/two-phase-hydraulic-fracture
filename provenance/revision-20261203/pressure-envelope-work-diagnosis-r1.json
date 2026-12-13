@@ -1,0 +1,99 @@
+{
+  "timestamp": "2026-12-05T01:39:10.226939+00:00",
+  "status": "accepted_prefix_work_verified_with_unchanged_gates",
+  "frozen_source_cohort": ".agent-runtime/pressure-envelope-work-cohort-r1",
+  "frozen_source_manifest_sha256": "d10871139dc1795687b00b275d29874cc72ffbdfb392edb63c4d9440158cede7",
+  "independent_scalar_Brent_direction_conformance_states": 96,
+  "initial_split_crossing_test_failure_preserved": ".archive/20261204-pressure-envelope-initial-kink-check",
+  "split_crossing_difference_control": "first_order_stencil_error_halves_and_Richardson_limit_matches_analytic",
+  "records": [
+    {
+      "case": "circular-prepared-pressure-a5-h0p5-R30-m4-t1p8-r1",
+      "receipt": "validation/evidence/reference-model/circular-coarse-t1p8-envelope-work-diagnostic-r1.json",
+      "accepted_advances": 32,
+      "maximum_analytic_weak_defect": 7.806341144040638e-11,
+      "execution_exit_code": 1,
+      "full_requested_run_completed": false,
+      "audit_scope": "accepted_prefix_of_failed_execution",
+      "requested_end": 1.8,
+      "accepted_end": 1.6306250000000007
+    },
+    {
+      "case": "circular-prepared-pressure-a5-h0p5-R30-m4-smoke-r1",
+      "receipt": "validation/evidence/reference-model/circular-completed-prefix-envelope-work-control-r1.json",
+      "accepted_advances": 2,
+      "maximum_analytic_weak_defect": 3.0556572391200363e-11,
+      "execution_exit_code": 0,
+      "full_requested_run_completed": true,
+      "audit_scope": "completed_execution",
+      "requested_end": 1.02,
+      "accepted_end": 1.02
+    },
+    {
+      "case": "circular-prepared-pressure-a5-h0p5-R30-m4-eta0p5-t1p8-r1",
+      "receipt": "validation/evidence/reference-model/circular-coarse-eta0p5-t1p8-envelope-work-r1.json",
+      "accepted_advances": 32,
+      "maximum_analytic_weak_defect": 1.4366411938752818e-10,
+      "execution_exit_code": 1,
+      "full_requested_run_completed": false,
+      "audit_scope": "accepted_prefix_of_failed_execution",
+      "requested_end": 1.8,
+      "accepted_end": 1.6306250000000007
+    },
+    {
+      "case": "circular-prepared-pressure-a5-h0p5-R30-m4-eta0p25-t1p8-r1",
+      "receipt": "validation/evidence/reference-model/circular-coarse-eta0p25-t1p8-envelope-work-r1.json",
+      "accepted_advances": 32,
+      "maximum_analytic_weak_defect": 5.383920477950884e-10,
+      "execution_exit_code": 1,
+      "full_requested_run_completed": false,
+      "audit_scope": "accepted_prefix_of_failed_execution",
+      "requested_end": 1.8,
+      "accepted_end": 1.6306250000000007
+    }
+  ],
+  "old_finite_difference_failure_time": 1.6200000000000006,
+  "step_refinement_at_that_time": [
+    {
+      "step": 0.05,
+      "power": -1.1410944009634292e-06,
+      "relative_weak_defect": 4.581819155178963e-06,
+      "relative_difference_from_analytic": 4.58181900338026e-06
+    },
+    {
+      "step": 0.025,
+      "power": -1.1410982619417e-06,
+      "relative_weak_defect": 1.1982598482435705e-06,
+      "relative_difference_from_analytic": 1.1982596964443536e-06
+    },
+    {
+      "step": 0.0125,
+      "power": -1.1410998492761306e-06,
+      "relative_weak_defect": 1.9279694243841674e-07,
+      "relative_difference_from_analytic": 1.927970942377863e-07
+    },
+    {
+      "step": 0.00625,
+      "power": -1.1410998621901865e-06,
+      "relative_weak_defect": 2.0411414077762792e-07,
+      "relative_difference_from_analytic": 2.0411429257699574e-07
+    }
+  ],
+  "analytic_defect_at_that_time": 1.5179939881627397e-13,
+  "relative_work_gate": 2e-06,
+  "relative_exterior_identity_gate": 2e-08,
+  "original_failed_audits_preserved": true,
+  "failed_solve_status_changed": false,
+  "critical_pressure_or_fluid_transport_established": false,
+  "bindings": {
+    ".archive/20261204-pressure-envelope-work/recorded-r1/validation/evidence/reference-model/pressure-potential-envelope-scalar-directions-r2.json": "4d61aea993fc7191224a48e8396a96afe7bec200acad3bb88c8766c8e8ccc9ea",
+    ".archive/20261204-pressure-envelope-work/recorded-r1/validation/evidence/reference-model/circular-coarse-t1p8-envelope-work-diagnostic-r1.json": "ba530960323e2065c80632fc06058b2528d38eeb00b41588fe927ec580e42e93",
+    ".archive/20261204-pressure-envelope-work/recorded-r1/validation/evidence/reference-model/circular-completed-prefix-envelope-work-control-r1.json": "8cbc55ebf081d87cabe1cc7000f6d6a243cc21f74a3fd843cf6e77f82e8df534",
+    ".archive/20261204-pressure-envelope-work/recorded-r1/validation/evidence/reference-model/circular-coarse-eta0p5-t1p8-envelope-work-r1.json": "ceb33832ea2c50c2d53069933a4dfb9e45e9647fdc949e1ff71785dc0e0f35e4",
+    ".archive/20261204-pressure-envelope-work/recorded-r1/validation/evidence/reference-model/circular-coarse-eta0p25-t1p8-envelope-work-r1.json": "9a116559859f7b9ac8f0fbf068f6ea34c67b3501ab9e7a12f455fd79b17c1827"
+  },
+  "draft_context_field_correction": {
+    "archived_draft": ".archive/20261204-pressure-envelope-work/draft-context-field-correction/ea86aae028c543493d83252934e611d538371c6c9ebb8bb556f81a8fc480a0e4.json",
+    "reason": "Use the actual execution_exit_code and requested_time_reached keys; do not default completion from a nonexistent failed_prefix flag."
+  }
+}

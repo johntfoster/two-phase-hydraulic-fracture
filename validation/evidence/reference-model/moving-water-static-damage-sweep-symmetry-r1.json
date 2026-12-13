@@ -1,0 +1,60 @@
+{
+  "scope": "Measure reflection parity of the actual fine-mesh damage update.\n\nThis diagnoses a numerical initializer path. It neither certifies stability\nnor authorizes accepting an unconverged state or suppressing a physical mode.\n",
+  "diagnostic_completed": true,
+  "cases": [
+    "moving-water-normal8-staggered-mechanics-r1",
+    "moving-water-normal8-second-sweep-mechanics-r1"
+  ],
+  "reference_center": [
+    3.0,
+    3.0
+  ],
+  "update_squared_reference_L2": 8.442135680828108e-10,
+  "records": [
+    {
+      "reflection": "x",
+      "paired_Q1_vertices": 66787,
+      "maximum_coordinate_pairing_error": 0.0,
+      "even_update_squared_L2_fraction": 0.9999999999999999,
+      "odd_update_squared_L2_fraction": 8.235553198315312e-21,
+      "decomposition_relative_error": 1.1102230246251565e-16,
+      "state_reflection_maximum_errors": [
+        5.59996493620929e-13,
+        5.579980921766037e-13
+      ]
+    },
+    {
+      "reflection": "y",
+      "paired_Q1_vertices": 66787,
+      "maximum_coordinate_pairing_error": 4.440892098500626e-16,
+      "even_update_squared_L2_fraction": 1.0,
+      "odd_update_squared_L2_fraction": 2.6878763423476178e-20,
+      "decomposition_relative_error": 0.0,
+      "state_reflection_maximum_errors": [
+        1.113775738303957e-12,
+        1.1095568908103814e-12
+      ]
+    },
+    {
+      "reflection": "both",
+      "paired_Q1_vertices": 66787,
+      "maximum_coordinate_pairing_error": 4.440892098500626e-16,
+      "even_update_squared_L2_fraction": 1.0000000000000002,
+      "odd_update_squared_L2_fraction": 1.8894878500633642e-20,
+      "decomposition_relative_error": 2.220446049250313e-16,
+      "state_reflection_maximum_errors": [
+        9.487965968446588e-13,
+        9.341416529196067e-13
+      ]
+    }
+  ],
+  "physical_initialization_qualified": false,
+  "physical_symmetry_constraints_changed": false,
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/check_static_damage_sweep_symmetry_r1.py": "b9a921a9c170fcb88b5c8cfffe12c38a8fa0b5e5a07a02d091608b087866440b",
+    "validation/evidence/reference-model/moving-water-normal8-staggered-mechanics-r1.json": "7d3b908ce5c6cdfca7f2e679d23afbb23ed81c95ee06f896e1ef396a22cc9f94",
+    "build/reference-model/moving-water-normal8-staggered-mechanics-r1.e": "851e876a488a98a19562c5f1e144b529e4a5bb7ad2c4c1317b606989018bdb34",
+    "validation/evidence/reference-model/moving-water-normal8-second-sweep-mechanics-r1.json": "ffc478a431668e80ac14817c5273b4136f26dd0cd557d39ca26ed2971803e5a2",
+    "build/reference-model/moving-water-normal8-second-sweep-mechanics-r1.e": "72107c076526833c0679cd91bfff35f2fa31d93df78e5af74e6aed80b54bd9f9"
+  }
+}

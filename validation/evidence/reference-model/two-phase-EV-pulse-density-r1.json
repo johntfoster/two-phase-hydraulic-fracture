@@ -1,0 +1,229 @@
+{
+  "passed": true,
+  "scope": "Check smooth saturation refinement and density weighting of both EG entropy fluxes.",
+  "cases": [
+    {
+      "cells": 16,
+      "entropy_penalty": 4,
+      "time": 0.0625,
+      "bounds": [
+        0.748562055300314,
+        0.9011957077653023
+      ],
+      "L1": 0.0055822023141264355,
+      "L2": 0.008927124916576355,
+      "max_jump": 0.004670067222026453,
+      "sensor": {
+        "gas": {
+          "prepared_viscosity": 5.561957144850638e-16,
+          "complete_entropy_residual": 9.470202400052585e-14,
+          "linear_cap": 1.1102230246251565e-16,
+          "transport_speed": 8.881784197001252e-16
+        },
+        "water": {
+          "prepared_viscosity": 2.688821387764051e-16,
+          "complete_entropy_residual": 4.618527782440651e-14,
+          "linear_cap": 4.163336342344337e-17,
+          "transport_speed": 3.3306690738754696e-16
+        },
+        "shared_maximum": 1.734723475976807e-18
+      },
+      "g_cell_rate_defect": 3.4416913763379853e-15,
+      "g_global_mass_defect": 2.7755575615628914e-17,
+      "w_cell_rate_defect": 3.365363543395006e-16,
+      "w_global_mass_defect": 6.0173220572945496e-18,
+      "peak_total_artificial_mass_flux": 0.0,
+      "densities": [
+        1.0,
+        1.0
+      ],
+      "command": [
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/moose_app/four_phase_fracture-opt",
+        "-i",
+        ".agent-runtime/reference-model/two-phase-EV-pulse-density-r1/two-phase-EV-pulse-density-r1-16-equal.i",
+        "--n-threads=1",
+        "Outputs/file_base=build/reference-model/two-phase-EV-pulse-density-r1-16-equal"
+      ],
+      "bindings": {
+        ".agent-runtime/reference-model/two-phase-EV-pulse-density-r1/two-phase-EV-pulse-density-r1-16-equal.i": "e9051d1284101ab659564ea6762f64aa7b697c9d35f17c028dd9d362157ec3c8",
+        ".agent-runtime/reference-model/two-phase-EV-pulse-density-r1/two-phase-EV-pulse-density-r1-16-equal.log": "fb7722e05897baf4d2c8cc0ff354bcc634a09f5d0610012c38281048db27fd4f",
+        "build/reference-model/two-phase-EV-pulse-density-r1-16-equal.e": "bdd5f3b3c9406f254236a60ed48c202704cef8fe5c473896b2a8650f9206ad6a",
+        "build/reference-model/two-phase-EV-pulse-density-r1-16-equal.csv": "e3c6c6e52cc8cb3c1f55b0d66e64f6235b48d9e27fb796ba80af542c8ec1a5ed"
+      }
+    },
+    {
+      "cells": 32,
+      "entropy_penalty": 4,
+      "time": 0.0625,
+      "bounds": [
+        0.7493578479902308,
+        0.9001857341535483
+      ],
+      "L1": 0.0012726631745562861,
+      "L2": 0.0021658312403659372,
+      "max_jump": 0.0031643709245847695,
+      "sensor": {
+        "gas": {
+          "prepared_viscosity": 4.970186046580893e-16,
+          "complete_entropy_residual": 3.670570791758365e-13,
+          "linear_cap": 5.551115123125783e-17,
+          "transport_speed": 8.881784197001252e-16
+        },
+        "water": {
+          "prepared_viscosity": 2.363907490131182e-16,
+          "complete_entropy_residual": 1.7542144494821221e-13,
+          "linear_cap": 2.0816681711721685e-17,
+          "transport_speed": 3.3306690738754696e-16
+        },
+        "shared_maximum": 1.0842021724855044e-19
+      },
+      "g_cell_rate_defect": 2.1199708655217364e-13,
+      "g_global_mass_defect": 9.540979117872439e-17,
+      "w_cell_rate_defect": 6.638786742563241e-14,
+      "w_global_mass_defect": 1.8444989459409644e-17,
+      "peak_total_artificial_mass_flux": 0.0,
+      "densities": [
+        1.0,
+        1.0
+      ],
+      "command": [
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/moose_app/four_phase_fracture-opt",
+        "-i",
+        ".agent-runtime/reference-model/two-phase-EV-pulse-density-r1/two-phase-EV-pulse-density-r1-32-equal.i",
+        "--n-threads=1",
+        "Outputs/file_base=build/reference-model/two-phase-EV-pulse-density-r1-32-equal"
+      ],
+      "bindings": {
+        ".agent-runtime/reference-model/two-phase-EV-pulse-density-r1/two-phase-EV-pulse-density-r1-32-equal.i": "e79eb2599401c4e2122be7ba4977ce80216e66088a1c4c7e6140d68ff4a579f0",
+        ".agent-runtime/reference-model/two-phase-EV-pulse-density-r1/two-phase-EV-pulse-density-r1-32-equal.log": "7969f6662b9395fc91a21514e334df5a7e895bb45bd507eb295e4f8aeb5e4895",
+        "build/reference-model/two-phase-EV-pulse-density-r1-32-equal.e": "ba748c9fde48a8bda27d9d763745ba4bf8b5682862d0f64d3912185a13e61ef5",
+        "build/reference-model/two-phase-EV-pulse-density-r1-32-equal.csv": "47d779a0547e306d0b12df8c8f05e3e272eeffe3c65a2794a39f962c0caaad2e"
+      }
+    },
+    {
+      "cells": 64,
+      "entropy_penalty": 4,
+      "time": 0.0625,
+      "bounds": [
+        0.7495465436143235,
+        0.9000738854277802
+      ],
+      "L1": 0.00030117668433056813,
+      "L2": 0.0005399376729656997,
+      "max_jump": 0.0016700139380286805,
+      "sensor": {
+        "gas": {
+          "prepared_viscosity": 4.193943877893371e-16,
+          "complete_entropy_residual": 1.254539874762095e-12,
+          "linear_cap": 4.163336342344337e-17,
+          "transport_speed": 1.3322676295501878e-15
+        },
+        "water": {
+          "prepared_viscosity": 3.0769657655138616e-16,
+          "complete_entropy_residual": 9.191952754505905e-13,
+          "linear_cap": 1.3877787807814457e-17,
+          "transport_speed": 4.440892098500626e-16
+        },
+        "shared_maximum": 2.710505431213761e-20
+      },
+      "g_cell_rate_defect": 2.1121993043493603e-14,
+      "g_global_mass_defect": 1.2571324189969424e-16,
+      "w_cell_rate_defect": 1.4883927423881005e-15,
+      "w_global_mass_defect": 2.210586585744273e-17,
+      "peak_total_artificial_mass_flux": 0.0,
+      "densities": [
+        1.0,
+        1.0
+      ],
+      "command": [
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/moose_app/four_phase_fracture-opt",
+        "-i",
+        ".agent-runtime/reference-model/two-phase-EV-pulse-density-r1/two-phase-EV-pulse-density-r1-64-equal.i",
+        "--n-threads=1",
+        "Outputs/file_base=build/reference-model/two-phase-EV-pulse-density-r1-64-equal"
+      ],
+      "bindings": {
+        ".agent-runtime/reference-model/two-phase-EV-pulse-density-r1/two-phase-EV-pulse-density-r1-64-equal.i": "9786a129d080e5d9d7d15cd4b995974e0e827fb175f11a1ca5d298272f39d7d1",
+        ".agent-runtime/reference-model/two-phase-EV-pulse-density-r1/two-phase-EV-pulse-density-r1-64-equal.log": "3a5768ad73752a29bb8e40cf08030d163cb24ada2077b0bdfbad322240875447",
+        "build/reference-model/two-phase-EV-pulse-density-r1-64-equal.e": "36cb5dd79d02eafd47234217204d83c1c60166b49c1232daf42391adf04c4a1d",
+        "build/reference-model/two-phase-EV-pulse-density-r1-64-equal.csv": "b8d2ec879e927f389ca7963ee05380c450c7f0725ae742781f397229400130a1"
+      }
+    },
+    {
+      "cells": 32,
+      "entropy_penalty": 4,
+      "time": 0.0625,
+      "bounds": [
+        0.7493578479902314,
+        0.9001857341535476
+      ],
+      "L1": 0.0012726631745560654,
+      "L2": 0.002165831240364862,
+      "max_jump": 0.0031643709245853247,
+      "sensor": {
+        "gas": {
+          "prepared_viscosity": 3.948518199008806e-16,
+          "complete_entropy_residual": 2.9301105812507e-13,
+          "linear_cap": 8.326672684688674e-17,
+          "transport_speed": 1.3322676295501878e-15
+        },
+        "water": {
+          "prepared_viscosity": 3.0768797718173806e-16,
+          "complete_entropy_residual": 2.28329785905302e-13,
+          "linear_cap": 2.0816681711721685e-17,
+          "transport_speed": 3.3306690738754696e-16
+        },
+        "shared_maximum": 1.0842021724855044e-19
+      },
+      "g_cell_rate_defect": 1.5804024755539103e-13,
+      "g_global_mass_defect": 5.334274688628682e-17,
+      "w_cell_rate_defect": 8.320080735479962e-14,
+      "w_global_mass_defect": 1.957662547694139e-17,
+      "peak_total_artificial_mass_flux": 0.000761524905476296,
+      "densities": [
+        0.75,
+        1.25
+      ],
+      "command": [
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/moose_app/four_phase_fracture-opt",
+        "-i",
+        ".agent-runtime/reference-model/two-phase-EV-pulse-density-r1/two-phase-EV-pulse-density-r1-32-unequal.i",
+        "--n-threads=1",
+        "Outputs/file_base=build/reference-model/two-phase-EV-pulse-density-r1-32-unequal",
+        "Materials/active_energy/reference_density=2 0.75 1.25",
+        "Functions/inlet_g/value=0.18519111192392101",
+        "Functions/inlet_w/value=0.0038481467934649988"
+      ],
+      "bindings": {
+        ".agent-runtime/reference-model/two-phase-EV-pulse-density-r1/two-phase-EV-pulse-density-r1-32-unequal.i": "e79eb2599401c4e2122be7ba4977ce80216e66088a1c4c7e6140d68ff4a579f0",
+        ".agent-runtime/reference-model/two-phase-EV-pulse-density-r1/two-phase-EV-pulse-density-r1-32-unequal.log": "3fceb0380fc2a75649a108b0133fb5e6bfe39ece9ff929cc637554a4b8d00033",
+        "build/reference-model/two-phase-EV-pulse-density-r1-32-unequal.e": "ba88281ab4737fc585af61f88afbf42a232d0d544d94975d4b32b9196bffec9b",
+        "build/reference-model/two-phase-EV-pulse-density-r1-32-unequal.csv": "5dfdae9f30e5a4a948406d687b4b4ba8de5005c7c9bd4e46562a86730724a600"
+      }
+    }
+  ],
+  "smooth_L2_orders": [
+    2.0432747797751074,
+    2.0040560475270195
+  ],
+  "density_rescaling_max_difference": {
+    "S": 3.352873534367973e-14,
+    "P": 1.1657341758564144e-15,
+    "qg": 1.1074474670635936e-14,
+    "qw": 2.4528989950312052e-15,
+    "nu": 1.5755951231211096e-14
+  },
+  "library_sha256": "408407bfbc8c7418a47549e6bae7287f000c549ab13a405c85c10a8e5adccb16",
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/verify_phase_entropy_pulse.py": "65588ce490b82af649a7f189c6a3a4234e0a0e6c273a20c079f0250ed1cdc25d",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/core_flood_penalty_input.py": "81868791dc14de29cb3fbd7ea9912a1483c3804105ad8e4abb768d9c8561201f",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/verify_explicit_grain_core_flood.py": "67e6ee716a8a6afaf767d314d0982e73ebfa096658d80c0783f2029281120ab1",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/core_flood.py": "76e37ec0ecfc84fcd2fd9ae63e505e8aa3d4c80d968d203a09adea24cb7e0a03",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/phase_entropy.py": "270363c12aea38373e39039192bf59ffd85ff635038ac7387d2b3bb33e95f678",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/check_core_flood_penalty.py": "530e2c2c955c18b1c6595203463afc4de768e8473cca4948e4ec4901337e50e2",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/verify_core_flood.py": "01f7cc0407c7acd63b351ada1e574ed7999453767ef42256a25c64c6ca3cc2c7",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/buckley_leverett.py": "571cffc4895ea86b7fc4714529677a7b8399a3d00e864bd1d5e4e7d4a74545c9",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/moose_app/four_phase_fracture-opt": "7ac436fb61aabde7950da0afb253c1204dbb400ac2e36f334ba610dfeaabf373",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "408407bfbc8c7418a47549e6bae7287f000c549ab13a405c85c10a8e5adccb16"
+  }
+}

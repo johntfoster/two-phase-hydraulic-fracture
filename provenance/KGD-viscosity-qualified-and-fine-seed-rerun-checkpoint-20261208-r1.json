@@ -1,0 +1,97 @@
+{
+  "recorded_utc": "2026-12-09T02:22:07.570037+00:00",
+  "previous_goal_turn_classification": "progress: automatic growing spatial comparisons queued",
+  "current_goal_turn_classification": "progress: both-regime driver/report controls; viscosity startup six physics checks; fine seed audit failure diagnosed and preserved; same-gate fine rerun launched",
+  "viscosity_startup": {
+    "case": "KGD-low-storage-viscosity-monitored-start-r1",
+    "execution_exit_code": 0,
+    "elapsed_seconds": 1697.564979314804,
+    "all_six_physical_checks_passed": true,
+    "inlet_pressure_over_sigma0": 2.3501505710824984,
+    "normalized_volume": 0.01002,
+    "source_figure_agreement_verified": false,
+    "render_visually_inspected": true
+  },
+  "viscosity_continuation_controller": "KGD-low-storage-viscosity-profiles-r1",
+  "original_fine_startup": {
+    "case": "KGD-h0p2-monitored-large-start-r1",
+    "execution_exit_code": 0,
+    "elapsed_seconds": 4050.218337535858,
+    "nonlinear_solve_converged": true,
+    "physical_audit_passed": false,
+    "failed_requirement": "fixed_seed_error ==0",
+    "fixed_seed_error": 6.661338147750939e-16,
+    "common_scaled_inactive_damage_l2": 3.888607718265742e-18,
+    "remaining_physical_gates_not_run": true
+  },
+  "native_probe_recovered_report": "validation/evidence/reference-model/KGD-fine-native-fixed-damage-probe-r2-recovered-report-r1.json",
+  "native_probe_reporting_error_preserved": true,
+  "simple_boundary_fixture_reproduced_failure": false,
+  "root_cause_not_fully_established": true,
+  "new_prescribed_seed_rerun": {
+    "case": "KGD-h0p2-prescribed-seed-start-r1",
+    "controller": {
+      "pid": 3477510,
+      "birth_ticks": 23461533,
+      "script": ".agent-runtime/queue-KGD-prescribed-seed-fine-startup-r1.py",
+      "script_sha256": "aa686631dade09ed5c0eb0d9885d38f4ae9c52369d0170b50a5d3d53ae9f672e"
+    },
+    "workers": [
+      {
+        "pid": 3477535,
+        "birth_ticks": 23461550,
+        "affinity": [
+          2
+        ],
+        "libraries": {
+          "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/damaged-grain-compliance-cohort-r1/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "f79f04a964e664433c6c673316f7dcf7b783399ac11807743939f6bba34284a5"
+        }
+      },
+      {
+        "pid": 3477536,
+        "birth_ticks": 23461550,
+        "affinity": [
+          3
+        ],
+        "libraries": {
+          "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/damaged-grain-compliance-cohort-r1/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "f79f04a964e664433c6c673316f7dcf7b783399ac11807743939f6bba34284a5"
+        }
+      }
+    ],
+    "only_numerical_change": "Constant unit lower bound on prescribed starter; old-value lower bound elsewhere unchanged.",
+    "physical_acceptance_and_solver_tolerances_unchanged": true,
+    "fix_not_yet_verified_on_full_mesh": true
+  },
+  "old_fine_continuation_and_spatial_observers_stopped": true,
+  "actual_two_mesh_comparison_completed": false,
+  "canonical_manuscript_manifest": "validation/evidence/reference-model/KGD-first-increment-control-r1-manuscript.json",
+  "canonical_build_unchanged": true,
+  "full_KGD_agreement_verified": false,
+  "temporal_flux_gate_passed": false,
+  "physical_opening_range_verified": false,
+  "item10": {
+    "matched_benchmarks": "Explicit beta_s=0; same finite energy and published correction.",
+    "physical_studies": "Physical beta_s=1/K_s and physical viscosities required; current-opening eight/finer propagation remains outstanding."
+  },
+  "next_actions": [
+    "Collect next coarse milestone and any attained target profiles.",
+    "Verify fine seed-bound rerun with unchanged gates; prepare fresh fine continuation and spatial reader recognizing only the redundant prescribed-seed lower-bound block.",
+    "Continue viscosity profiles and serial time refinement. Verify source startup clipping and opening definitions before inferring pressure-point agreement."
+  ],
+  "bindings": {
+    "validation/evidence/reference-model/KGD-regime-general-driver-toughness-input-parity-r1.json": "5ecaa702413770e18cf3b0a2efdddb703fb3101c0e59be8b1ba0fb6a1b5ae667",
+    "validation/evidence/reference-model/KGD-regime-report-toughness-parity-r1.json": "96de30f9e864a85fd889d879eeebf01f2e82e7269e62cc47ca0784a21fb0c49a",
+    "validation/evidence/reference-model/KGD-low-storage-viscosity-monitored-start-r1.json": "87eb19227484699865478bb77f1eb095a17adb2e9ae9e71e325cd592109a5ad8",
+    "validation/evidence/reference-model/KGD-low-storage-viscosity-monitored-start-r1-constraint-audits-r1-execution.json": "94ac66677fc69364b309ca63479261b336d5807bcc190599044724bf0e34885e",
+    "validation/evidence/reference-model/KGD-low-storage-viscosity-monitored-start-r1-regime-observables-r1.json": "0d738c91e5e4144b6bea6ec47a4705000b398e9425f13f23e413b771df025601",
+    "validation/evidence/reference-model/KGD-low-storage-viscosity-monitored-start-r1-regime-labeled-progress-r1.json": "3051168ba4d243e2271aa40f3361da8f3c98494985853d3b91fca11e166a5be5",
+    "validation/evidence/reference-model/KGD-h0p2-monitored-large-start-r1.json": "7b8b98e3e872f6765d6a34baa98fd08e9f027781c45214cc9bb948847471d373",
+    "validation/evidence/reference-model/KGD-h0p2-monitored-large-start-r1-original-audits-r2-common-damage.json": "ba12fb7962de40f9d3dbe2ba9116cd6680a42d0d7391703854396f6ef332da67",
+    "validation/evidence/reference-model/KGD-fine-native-fixed-damage-probe-r2-recovered-report-r1.json": "8c1802b7a4a7d47e1641fc8c696916fc410297c25e891e90491996659bf0b7d7",
+    "validation/evidence/reference-model/KGD-prescribed-seed-bounds-mechanism-r1.json": "02387c02aa7ed82d2993b2cc5c1fb09f74b0fca5ebe1532095fd4bde93b14107",
+    "validation/evidence/reference-model/KGD-h0p2-prescribed-seed-start-r1-input.json": "6e93d85c05bd1cb8132f88c129ac863040809d72cfcd517c609e37c4a464c72b",
+    "validation/evidence/reference-model/KGD-h0p2-prescribed-seed-start-r1-syntax-r1.json": "9e6a221b13b79a051e6a214596cfc897392bdad42d025bc9f082f1834a9a4942",
+    ".agent-runtime/detached-launches/KGD-prescribed-seed-fine-startup-r1-launch.json": "f0086180c0f1ab2986e46ea74567c4df2548b8e1376056c9d3fcc664afa9ff6c",
+    ".agent-runtime/queue-KGD-prescribed-seed-fine-startup-r1.py": "aa686631dade09ed5c0eb0d9885d38f4ae9c52369d0170b50a5d3d53ae9f672e"
+  }
+}

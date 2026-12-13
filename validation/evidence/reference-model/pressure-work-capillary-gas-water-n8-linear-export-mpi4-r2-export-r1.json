@@ -1,0 +1,35 @@
+{
+  "passed": true,
+  "scope": "Export a qualified small solve's operator, RHS and correction through PETSc.\n\nOnly viewer options change. A separate executable checks A*x-b from the\nexported data before this route is used for a large diagnostic. No exported\nlinear system by itself verifies a coupled physical history.\n",
+  "case": "pressure-work-capillary-gas-water-n8-linear-export-mpi4-r2",
+  "application_input_equal_after_restoring_only_viewer_options": true,
+  "exported_files": {
+    "matrix": {
+      "path": "build/reference-model/pressure-work-capillary-gas-water-n8-linear-export-mpi4-r2-linear-system/matrix.bin",
+      "size": 4715496,
+      "sha256": "88afad83b719a92e40c4a0f7e03930acf44ee0f425daaadc7ec93e4102e2f4e1"
+    },
+    "rhs": {
+      "path": "build/reference-model/pressure-work-capillary-gas-water-n8-linear-export-mpi4-r2-linear-system/rhs.bin",
+      "size": 16264,
+      "sha256": "99d606d60769178dbeb392d0bca99b627d1a46aa3eb0d4e8387b68a425653588"
+    },
+    "solution": {
+      "path": "build/reference-model/pressure-work-capillary-gas-water-n8-linear-export-mpi4-r2-linear-system/solution.bin",
+      "size": 16264,
+      "sha256": "c1ee9f1ae01c33a627680c77e51b414f20b3b4222939a488d73872138d5f29f3"
+    }
+  },
+  "exported_operator_rhs_solution_independently_verified": false,
+  "physical_model_acceptance": false,
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/replay_intrinsic_linear_export_r2.py": "efd2b495a5395408e9082e207c2373f1dac3589721f5e8428cd3560a498f7e4e",
+    "validation/evidence/reference-model/pressure-work-capillary-gas-water-n8-superlu-dist-mpi4-r1.json": "b08b4d2b65e4b3ef6594c153d3358ba9855f630db1c9a46f1762fa1e677355e8",
+    "validation/evidence/reference-model/pressure-work-capillary-gas-water-n8-superlu-dist-mpi4-r1-qualification-r1.json": "f4474ddd6fca47df047cebdaf70f17068d2ee17ae4c30c4ce08427c9e47f8695",
+    ".agent-runtime/reference-model/pressure-work-capillary-gas-water-n8-superlu-dist-mpi4-r1/flow.i": "e921033a807a994bbc1a3d074c060a9ea20afc078600738e2972d533fdbd2074",
+    ".agent-runtime/reference-model/pressure-work-capillary-gas-water-n8-linear-export-mpi4-r2/flow.i": "83c2645803d75ea2d1f7abcbcc29e252df3023198ce9e8f78e813722e85b88f2",
+    "build/reference-model/pressure-work-capillary-gas-water-n8-linear-export-mpi4-r2-linear-system/matrix.bin": "88afad83b719a92e40c4a0f7e03930acf44ee0f425daaadc7ec93e4102e2f4e1",
+    "build/reference-model/pressure-work-capillary-gas-water-n8-linear-export-mpi4-r2-linear-system/rhs.bin": "99d606d60769178dbeb392d0bca99b627d1a46aa3eb0d4e8387b68a425653588",
+    "build/reference-model/pressure-work-capillary-gas-water-n8-linear-export-mpi4-r2-linear-system/solution.bin": "c1ee9f1ae01c33a627680c77e51b414f20b3b4222939a488d73872138d5f29f3"
+  }
+}

@@ -1,0 +1,114 @@
+{
+  "scope": "parent centered shared phase mass flux, pressure penalty and paired gas entropy viscosity on total/gas rows; new constituent law in rigid/incompressible reduction",
+  "entropy_parameters": {
+    "lambda_entropy": 1,
+    "lambda_linear": 2,
+    "epsilon": 0.0001,
+    "startup_floor": false,
+    "coefficient_timing": "accepted state prepared for next solve"
+  },
+  "error_metrics": {
+    "saturation_L1_at_half_time": "Integral of absolute raw enriched linear field error against the entropy solution, split at fan/shock transitions",
+    "cell_average_saturation_error_at_half_time": "Sum of cell widths times absolute errors of cell averages"
+  },
+  "reference_breakthrough": 0.7193080754055566,
+  "cases": [
+    {
+      "cells": 16,
+      "steps": 82,
+      "saturation_bounds": [
+        0.02919172587951159,
+        0.9101933721276148
+      ],
+      "saturation_L1_at_half_time": 0.053763617732385034,
+      "cell_average_saturation_error_at_half_time": 0.05100886492277333,
+      "pressure_max_error_at_half_time": 0.022086791271305584,
+      "breakthrough": 0.699331655621164,
+      "breakthrough_error": 0.019976419784392685,
+      "phase_mass_defects": {
+        "gas": {
+          "global": 1.7763568394002505e-15,
+          "elemental_rate": 2.743263949334107e-12
+        },
+        "water": {
+          "global": 2.0816681711721685e-15,
+          "elemental_rate": 4.0886599661504874e-12
+        }
+      },
+      "coefficient_reconstruction_errors": {
+        "prepared_viscosity": 1.7197834620366518e-15,
+        "complete_entropy_residual": 1.2434497875801753e-13,
+        "linear_cap": 2.220446049250313e-16,
+        "transport_speed": 1.7763568394002505e-15
+      },
+      "input_sha256": "1f8ea2f04270ab448d408baadf46755d366734af2a666832066231865d4ef370"
+    },
+    {
+      "cells": 32,
+      "steps": 162,
+      "saturation_bounds": [
+        0.02919172587951141,
+        0.9101933721276229
+      ],
+      "saturation_L1_at_half_time": 0.030279542467287302,
+      "cell_average_saturation_error_at_half_time": 0.028265248745509494,
+      "pressure_max_error_at_half_time": 0.013537855504197227,
+      "breakthrough": 0.7064123454353423,
+      "breakthrough_error": 0.012895729970214376,
+      "phase_mass_defects": {
+        "gas": {
+          "global": 2.1926904736346842e-14,
+          "elemental_rate": 7.084985376160091e-12
+        },
+        "water": {
+          "global": 8.965050923848139e-15,
+          "elemental_rate": 9.88856219130696e-12
+        }
+      },
+      "coefficient_reconstruction_errors": {
+        "prepared_viscosity": 1.0407932226107962e-15,
+        "complete_entropy_residual": 3.7969627442180354e-13,
+        "linear_cap": 1.1102230246251565e-16,
+        "transport_speed": 1.7763568394002505e-15
+      },
+      "input_sha256": "f6cbae11cd37afab846203cc2a486d5600ca9c0ba07031dcbe447f1c925b1e7e"
+    },
+    {
+      "cells": 64,
+      "steps": 322,
+      "saturation_bounds": [
+        0.029191725879511604,
+        0.910193372127621
+      ],
+      "saturation_L1_at_half_time": 0.0170110588300145,
+      "cell_average_saturation_error_at_half_time": 0.015444754761503903,
+      "pressure_max_error_at_half_time": 0.007854456160790502,
+      "breakthrough": 0.711231574517339,
+      "breakthrough_error": 0.008076500888217653,
+      "phase_mass_defects": {
+        "gas": {
+          "global": 3.627653732962699e-14,
+          "elemental_rate": 7.460754236632283e-12
+        },
+        "water": {
+          "global": 1.6681100944992977e-14,
+          "elemental_rate": 6.160225107798567e-12
+        }
+      },
+      "coefficient_reconstruction_errors": {
+        "prepared_viscosity": 8.697674165852723e-16,
+        "complete_entropy_residual": 6.198718679034388e-13,
+        "linear_cap": 6.938893903907228e-17,
+        "transport_speed": 2.220446049250313e-15
+      },
+      "input_sha256": "07c596bf5246c3ec3ced229452c36198ae3678028ed7545726fb7f1727a8065d"
+    }
+  ],
+  "library_sha256": "df539b2694599d2e9e86768cb66706a312788ba6d34ac079d92846e50b3034fa",
+  "app_sha256": "7ac436fb61aabde7950da0afb253c1204dbb400ac2e36f334ba610dfeaabf373",
+  "source_sha256": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/storage-wide-core-flood.py": "33a71c83aa83890e14f9f9824f2d283b3e5a550c38ca321fdd1d4a7619835e34",
+    "validation/reference_model/core_flood.py": "7aba5c3ab6910016e89c75f07bcab011606d047029036650710e2a9565c1a73f",
+    "validation/reference_model/buckley_leverett.py": "571cffc4895ea86b7fc4714529677a7b8399a3d00e864bd1d5e4e7d4a74545c9"
+  }
+}

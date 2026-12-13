@@ -1,0 +1,179 @@
+{
+  "scope": "Qualify a diagnostic merit derivative with previous damage held fixed.\n\nCompare zero rate and a nonzero numerical penalty at the same perturbed fields.\nThe compiled diagnostic accepts no Newton update or physical flow step.\n",
+  "passed": true,
+  "cohorts": [
+    {
+      "rate": 0,
+      "samples": [
+        {
+          "perturbation": 0.0,
+          "current_damage": 0.35500000000000004,
+          "scaled_merit": 4.639829989088346e-06,
+          "scaled_damage_row": 6.919371026118098e-06
+        },
+        {
+          "perturbation": 0.001,
+          "current_damage": 0.35600000000000004,
+          "scaled_merit": 4.64675486912256e-06,
+          "scaled_damage_row": 6.930389041937158e-06
+        },
+        {
+          "perturbation": -0.001,
+          "current_damage": 0.35400000000000004,
+          "scaled_merit": 4.632916127071078e-06,
+          "scaled_damage_row": 6.908353008041742e-06
+        },
+        {
+          "perturbation": 0.0001,
+          "current_damage": 0.3551,
+          "scaled_merit": 4.64052198128104e-06,
+          "scaled_damage_row": 6.9204728278013786e-06
+        },
+        {
+          "perturbation": -0.0001,
+          "current_damage": 0.35490000000000005,
+          "scaled_merit": 4.639138107075819e-06,
+          "scaled_damage_row": 6.918269224412244e-06
+        },
+        {
+          "perturbation": 1e-05,
+          "current_damage": 0.35501000000000005,
+          "scaled_merit": 4.639899183349507e-06,
+          "scaled_damage_row": 6.919481206287442e-06
+        },
+        {
+          "perturbation": -1e-05,
+          "current_damage": 0.35499,
+          "scaled_merit": 4.6397607959289845e-06,
+          "scaled_damage_row": 6.919260845948528e-06
+        }
+      ],
+      "derivatives": [
+        {
+          "step": 0.001,
+          "energy_derivative": 6.919371025741285e-06,
+          "damage_row": 6.919371026118098e-06,
+          "relative_error": 5.445777162549348e-11
+        },
+        {
+          "step": 0.0001,
+          "energy_derivative": 6.919371026105509e-06,
+          "damage_row": 6.919371026118098e-06,
+          "relative_error": 1.8194334927557065e-12
+        },
+        {
+          "step": 1e-05,
+          "energy_derivative": 6.9193710261436245e-06,
+          "damage_row": 6.919371026118098e-06,
+          "relative_error": 3.68904906622447e-12
+        }
+      ],
+      "mapped_libraries": {
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/static-energy-merit-directional-source-r1/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "4cac73d60e732d579dbf2eb1761b9bcfe7e06e88ee02f2bd060ccefa24789bf3"
+      },
+      "actual_exit_code": 1,
+      "diagnostic_termination": true,
+      "passed": true
+    },
+    {
+      "rate": 1,
+      "samples": [
+        {
+          "perturbation": 0.0,
+          "current_damage": 0.35500000000000004,
+          "scaled_merit": 2.686205221131056e-05,
+          "scaled_damage_row": 0.002229141593248343
+        },
+        {
+          "perturbation": 0.001,
+          "current_damage": 0.35600000000000004,
+          "scaled_merit": 2.9146754869122544e-05,
+          "scaled_damage_row": 0.002340263722375273
+        },
+        {
+          "perturbation": -0.001,
+          "current_damage": 0.35400000000000004,
+          "scaled_merit": 2.468847168262664e-05,
+          "scaled_damage_row": 0.002118019464119155
+        },
+        {
+          "perturbation": 0.0001,
+          "current_damage": 0.3551,
+          "scaled_merit": 2.7085521981281023e-05,
+          "scaled_damage_row": 0.0022402538061611368
+        },
+        {
+          "perturbation": -0.0001,
+          "current_damage": 0.35490000000000005,
+          "scaled_merit": 2.66396936626314e-05,
+          "scaled_damage_row": 0.002218029380335527
+        },
+        {
+          "perturbation": 1e-05,
+          "current_damage": 0.35501000000000005,
+          "scaled_merit": 2.6884349183349535e-05,
+          "scaled_damage_row": 0.0022302528145396244
+        },
+        {
+          "perturbation": -1e-05,
+          "current_damage": 0.35499,
+          "scaled_merit": 2.6839766351484525e-05,
+          "scaled_damage_row": 0.0022280303719570613
+        }
+      ],
+      "derivatives": [
+        {
+          "step": 0.001,
+          "energy_derivative": 0.002229141593247952,
+          "damage_row": 0.002229141593248343,
+          "relative_error": 1.7530421558831222e-13
+        },
+        {
+          "step": 0.0001,
+          "energy_derivative": 0.0022291415932481112,
+          "damage_row": 0.002229141593248343,
+          "relative_error": 1.0391687510491465e-13
+        },
+        {
+          "step": 1e-05,
+          "energy_derivative": 0.0022291415932504995,
+          "damage_row": 0.002229141593248343,
+          "relative_error": 9.674483436583614e-13
+        }
+      ],
+      "mapped_libraries": {
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/static-energy-merit-directional-source-r1/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "4cac73d60e732d579dbf2eb1761b9bcfe7e06e88ee02f2bd060ccefa24789bf3"
+      },
+      "actual_exit_code": 1,
+      "diagnostic_termination": true,
+      "passed": true
+    }
+  ],
+  "independent_penalty_mass_check": {
+    "reference_Q1_mass_integral": 0.1111111111111111,
+    "fixed_old_field": true,
+    "scaled_penalty_energy": 2.2222222222222213e-05,
+    "independent_energy": 2.2222222222222217e-05,
+    "scaled_penalty_row": 0.002222222222222225,
+    "independent_row": 0.0022222222222222214,
+    "energy_relative_error": 1.1102230246251565e-16,
+    "residual_relative_error": 1.5543122344752192e-15,
+    "passed": true
+  },
+  "fine_initializer_qualified": false,
+  "physical_opening_qualified": false,
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/check_static_merit_held_history_r1.py": "83e3e64c713b7b1d481aa6babacd198e547245b159fdd16ec32552865bcdd8a2",
+    "validation/evidence/reference-model/static-energy-merit-directional-source-r1-build-r1.json": "7108268b1336942193cdd1d2da32fd3f260e42505f0b37dc23ec1422f590f1d3",
+    ".agent-runtime/reference-model/static-merit-zero-rate-damage-derivative-r2/0/probe.i": "92b29cb8772e421f043c79167ac8c5014671f719d9da0170d5b05a7de11a8f20",
+    "validation/evidence/reference-model/static-merit-zero-rate-damage-derivative-r2.json": "cabb8a632cc0e924e77dd71651fdb6500ae35a9e52e04e4322d233cd0d6f0c37",
+    ".agent-runtime/reference-model/static-merit-held-history-r1/rate0/probe.i": "f2e78a6295c135656e545b2b920f80302cf5188dab1ab859d98e9c1e987e4ca8",
+    ".agent-runtime/reference-model/static-merit-held-history-r1/rate0/probe.log": "74bf4070e8709d7637e8b2cb7d68f6171a942df47859a42a082f1cd0481aaa2b",
+    ".agent-runtime/reference-model/static-merit-held-history-r1/rate0/samples.csv": "4938601f9a3bb00264c7b18b94b542696da2b14f07e4a34b65ca28e6951036d9",
+    ".agent-runtime/reference-model/static-merit-held-history-r1/rate0/probe.csv": "960d2e417f8b801afbf85407580129474eb56d90142c8e4cb8137fcd55d63d54",
+    ".agent-runtime/reference-model/static-merit-held-history-r1/rate1/probe.i": "5a71ff78ef086077de2e2ab3db5bc208c9fb57a5fd8d709c9ef24d6de4d673d2",
+    ".agent-runtime/reference-model/static-merit-held-history-r1/rate1/probe.log": "6546f1d6a6544718299bbb3c1ee557bd7c69ad5c73834c11e67d5894f1f0e96e",
+    ".agent-runtime/reference-model/static-merit-held-history-r1/rate1/samples.csv": "e682a61196b88c934fdc85546f546283ec76a63505acd2f411343f2e831d32cd",
+    ".agent-runtime/reference-model/static-merit-held-history-r1/rate1/probe.csv": "960d2e417f8b801afbf85407580129474eb56d90142c8e4cb8137fcd55d63d54"
+  }
+}

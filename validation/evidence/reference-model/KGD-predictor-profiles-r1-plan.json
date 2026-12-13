@@ -1,0 +1,37 @@
+{
+  "scope": "Independent predictor trajectory for the outstanding complete KGD profiles",
+  "source": "KGD-main-predictor-one-step-r1",
+  "native_readback": "KGD-main-predictor-end-native-readback-r1",
+  "windows": [
+    2.51002,
+    3.51002
+  ],
+  "wall_limit_seconds_per_window": 10800,
+  "adaptive_target_iterations": 40,
+  "adaptive_window": 8,
+  "maximum_normalized_step": 0.02,
+  "nonlinear_iteration_budget": 80,
+  "cpus": [
+    8,
+    9,
+    12,
+    13
+  ],
+  "hardware_shared": true,
+  "physical_rows_and_audit_thresholds_unchanged": true,
+  "strict_ordinary_predictor_field_replication_passed": false,
+  "strict_comparison_remains_failed": true,
+  "production_solver_equivalence_claimed": false,
+  "why_this_is_independent_evidence": "The source passes all six physical gates and exact native readback; the new trajectory is independently audited rather than asserted identical to the ordinary nonlinear history.",
+  "source_source_field_norm_gate_not_relabelled": true,
+  "complete_time_mesh_and_opening_convergence_outstanding": true,
+  "physical_viscosity_gate9_verified": false,
+  "bindings": {
+    "validation/reference_model/wilson_landis/continue_kgd_predictor_profiles_r1.py": "7adc3c02eb2c99d1495ad1f81e5239e62a19e314ddd3ac67f40a57c166a25911",
+    "validation/reference_model/wilson_landis/run_kgd_audits_inherited_damage_work_r1.py": "8cfbeaa588fae7b8a35c9c950e56d1f295d45170257bcf0c85eb68e0aa20866b",
+    "validation/evidence/reference-model/KGD-main-predictor-one-step-r1-constraint-audits-r3-execution.json": "14deaae98ade62778e2b5e5d4403822ee69277f851f6dad49f86a3c150bb4465",
+    "validation/evidence/reference-model/KGD-main-predictor-end-native-readback-r1.json": "f7695f540670d61700177bbc451b6a56ab25e02210448b0be7f3a714f66de17b",
+    "validation/evidence/reference-model/KGD-main-predictor-solution-comparison-r1.json": "13e7838dcc1ec7d579a9f80777c5ceba456680fd9c352b7621f58f3aba63d9cf",
+    "validation/evidence/reference-model/KGD-inherited-constraint-work-two-case-control-r1.json": "05d1fa1fb90179fbc7d821ff5d7c1a4daeb1e6d2605292071aa4940edcd378d4"
+  }
+}

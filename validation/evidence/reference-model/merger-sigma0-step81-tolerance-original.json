@@ -1,0 +1,99 @@
+{
+  "scope": "One-step tolerance control from a recovered accepted field; not physical continuation of the interrupted trajectory",
+  "parameters": {
+    "regime": "merger",
+    "E": 0.9375,
+    "nu": 0.25,
+    "Eprime": 1.0,
+    "G": 0.375,
+    "K": 0.625,
+    "Gc": 9.374999999999999e-07,
+    "ell0": 1.0,
+    "ell_s": 2.0,
+    "printed_sqrt_toughness_ratio": 0.001,
+    "sigma0": 0.0009682458365518542,
+    "KIc": 0.0009682458365518542,
+    "initial_half_length": 10.0,
+    "reference_solid_fraction": 0.9,
+    "K_s": 1.1363636363636362,
+    "intact_B": 0.45,
+    "calibration_margin": 0.35,
+    "reference_storage": 0.308,
+    "undrained_bulk": 1.2824675324675325,
+    "undrained_nu": 0.36678200692041524,
+    "undrained_Eprime": 1.1844262295081969,
+    "water_bulk": 0.07098576514309782,
+    "Q_full_per_unit_height": 1.0,
+    "viscosity": 4.841229182759271e-15,
+    "permeability": 1e-14,
+    "viscosity_rate_group": 5e-12,
+    "dimensionless_toughness": 6.294358413200111,
+    "cutoff_stretch": 1.002,
+    "darcy_exponent": 8,
+    "spacing": 2.0,
+    "radius": 80.0,
+    "boundary": "Quarter rectangle; zero normal displacement and normal volume flux; tangential components natural",
+    "fluid": "Single compressible water; gas and solid B absent",
+    "dt": 0.00015625000000002442,
+    "end": 0.33015625000000015,
+    "starter_band_half_width": 1.0,
+    "source_quarter_rate": 0.25,
+    "line_search": "basic",
+    "height": 40.0,
+    "full_domain": [
+      160.0,
+      80.0
+    ],
+    "natural_crack_center": [
+      40.0,
+      0.0
+    ],
+    "natural_crack_half_length": 10.0,
+    "natural_geometry_authority": "Natural centers and vertical endpoints inferred from journal Figure8; text supplies center-crack half-length10 and full domain160x80",
+    "compressibility_ratio": 0.01364,
+    "compressibility_stress_unit": "sigma0",
+    "compressibility_qualification": "Caption cf/rho0 has inverse-stress units but gives no independent stress unit. This run records the chosen conversion; the alternate unit is a separate sensitivity case.",
+    "source_rate_basis": "current_volume",
+    "apparent_viscosity_geometry": "source_Q1_vertex_reconstruction",
+    "degradation_exponent_authority": "Selected comparison exponent; Figure8 caption does not specify n",
+    "actual_x_widths": [
+      2.0,
+      2.0714285714285716,
+      2.0,
+      1.95
+    ],
+    "actual_y_widths": [
+      1.0,
+      2.25,
+      2.0
+    ],
+    "mpi_ranks": 4,
+    "tolerance_replay_source": "merger-volume-h2-sigma0-mpi4-t3p5",
+    "source_frame": 80,
+    "nl_rel_tol": 1e-08,
+    "nl_abs_tol": 1e-10
+  },
+  "exit_code": 0,
+  "input_sha256": "651f4b0ea380fc7b090b9fd4d144a5bf32ff6d632861901b728daed8788be569",
+  "library_sha256": "4c4c58d33ad2a2972de04ef9ff8bbf321652f5e34bc1af739082597858d9b736",
+  "all_rank_library_bindings_validated": true,
+  "rank_library_bindings": {
+    "2798139": {
+      "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/volume-source-roundoff-cohort/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "4c4c58d33ad2a2972de04ef9ff8bbf321652f5e34bc1af739082597858d9b736"
+    },
+    "2798140": {
+      "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/volume-source-roundoff-cohort/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "4c4c58d33ad2a2972de04ef9ff8bbf321652f5e34bc1af739082597858d9b736"
+    },
+    "2798141": {
+      "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/volume-source-roundoff-cohort/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "4c4c58d33ad2a2972de04ef9ff8bbf321652f5e34bc1af739082597858d9b736"
+    },
+    "2798143": {
+      "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/volume-source-roundoff-cohort/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "4c4c58d33ad2a2972de04ef9ff8bbf321652f5e34bc1af739082597858d9b736"
+    }
+  },
+  "source_sha256": {
+    "validation/evidence/reference-model/merger-volume-h2-sigma0-mpi4-t3p5-interrupted-prefix.json": "381400547c0a7f95d411265779d3c729e84e9df4de9a74c2f34700eceee5bfec",
+    "build/reference-model/wilson-landis/merger-volume-h2-sigma0-mpi4-t3p5.e": "2e10621fb81ef0ffe3aaeaf693b8d973c30ff94824d39718b593bdccd53ad84c"
+  },
+  "log_sha256": "50db82dc1f9ed7df68cac129f71dd7f20a006284f5babd95096df1d8d7ae884c"
+}

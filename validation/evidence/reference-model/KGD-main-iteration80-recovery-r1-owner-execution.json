@@ -1,0 +1,76 @@
+{
+  "stage": "stopped_for_inspection",
+  "passed": false,
+  "stages": [
+    {
+      "label": "KGD-main-accepted-through2p03308-r1-profiles",
+      "exit_code": 0,
+      "receipt": "validation/evidence/reference-model/KGD-main-accepted-through2p03308-r1-constraint-qualified-profiles-r1.json"
+    },
+    {
+      "label": "KGD-main-accepted-through2p03308-r1-observables",
+      "exit_code": 0,
+      "receipt": "validation/evidence/reference-model/KGD-main-accepted-through2p03308-r1-constraint-qualified-observables-r1.json"
+    },
+    {
+      "label": "KGD-main-accepted-through2p03308-r1-render",
+      "exit_code": 0,
+      "receipt": "validation/evidence/reference-model/KGD-main-accepted-through2p03308-r1-constraint-qualified-labeled-progress-r1.json"
+    },
+    {
+      "label": "control_input",
+      "exit_code": 0,
+      "receipt": null
+    },
+    {
+      "label": "control_advance",
+      "exit_code": 0,
+      "receipt": "validation/evidence/reference-model/KGD-main-iteration80-one-step-r1.json"
+    }
+  ],
+  "started_unix": 1796899902.1595223,
+  "full_KGD_agreement_verified": false,
+  "physical_tolerances_changed": false,
+  "source": "KGD-main-accepted-through2p03308-r1",
+  "original_interrupted_trajectory_preserved": true,
+  "source_audit_handle": {
+    "pid": 528428,
+    "birth_ticks": 35194412
+  },
+  "source_audit_verified_live": true,
+  "observed_unix": 1796903376.2380567,
+  "closed_prefix_physical_audits_passed": true,
+  "milestone_reports": [
+    {
+      "case": "KGD-main-accepted-through2p03308-r1",
+      "profiles": "validation/evidence/reference-model/KGD-main-accepted-through2p03308-r1-constraint-qualified-profiles-r1.json",
+      "observables": "validation/evidence/reference-model/KGD-main-accepted-through2p03308-r1-constraint-qualified-observables-r1.json",
+      "render": "validation/evidence/reference-model/KGD-main-accepted-through2p03308-r1-constraint-qualified-labeled-progress-r1.json",
+      "targets": [
+        {
+          "target": 25.0,
+          "available": true
+        },
+        {
+          "target": 50.0,
+          "available": true
+        },
+        {
+          "target": 75.0,
+          "available": false
+        }
+      ]
+    }
+  ],
+  "error": "AssertionError(PosixPath('validation/evidence/reference-model/KGD-main-iteration80-one-step-r1.json'))",
+  "traceback": "Traceback (most recent call last):\n  File \"/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/queue-KGD-main-iteration80-recovery-r1.py\", line 146, in <module>\n    result = execute('control_advance', command(source, case, plan['control_normalized_end'],\n        plan['control_normalized_step'], 3600), E/(case+'.json'))\n  File \"/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/queue-KGD-main-iteration80-recovery-r1.py\", line 58, in execute\n    assert record.get('exit_code', 0) == 0 and record.get('passed', True), receipt\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: validation/evidence/reference-model/KGD-main-iteration80-one-step-r1.json\n",
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/queue-KGD-main-iteration80-recovery-r1.py": "ab5c4ca46e691764f8f1c3eccdd0c7ebc34625d40dbbabfd8a739bb56c688d80",
+    "validation/evidence/reference-model/KGD-main-iteration80-recovery-r1-plan.json": "536a10beb47876276bbcfd2dc43c8ad32df23b2b990241a6aaeef14258973f80",
+    ".agent-runtime/detached-launches/KGD-main-iteration80-recovery-r1-state.json": "cd7fab6c6e0059fe476543efc85ae28da535a2ecda133c601775b3980ac71528",
+    "validation/evidence/reference-model/KGD-main-accepted-through2p03308-r1-constraint-qualified-profiles-r1.json": "6b98dc62775f06d2d02084e5ab9242bee127d070b54912817b204df7f136b924",
+    "validation/evidence/reference-model/KGD-main-accepted-through2p03308-r1-constraint-qualified-observables-r1.json": "7bd3d816fe19e95218f24bf7b83165ab7992f79e9f7296b172476ed2c905f1a0",
+    "validation/evidence/reference-model/KGD-main-accepted-through2p03308-r1-constraint-qualified-labeled-progress-r1.json": "cda24f18629653bb8880a2189a251012efc3e103cb137ef5aeb6a540eba1f3f6",
+    "validation/evidence/reference-model/KGD-main-iteration80-one-step-r1.json": "12650aaec6a1b807007f795277eca3d774e00cb70e5d16b61e62b2a157e29b67"
+  }
+}

@@ -1,0 +1,601 @@
+{
+  "scope": "new finite-material prescribed-pressure center crack; preliminary benchmark, not a claim of figure reproduction",
+  "parameters": {
+    "half_length": 5.0,
+    "spacing": 0.2,
+    "radius": 120.0,
+    "pressure_max": 0.0006,
+    "small_opening_scale": 1,
+    "G": 0.375,
+    "K": 0.625,
+    "K_s": 0.6313131313131313,
+    "calibration_solid_fraction": 0.999,
+    "intact_B": 0.01,
+    "Gc_reference": 9.374999999999999e-07,
+    "sqrt_toughness_ratio": 0.001,
+    "caption_sqrt_toughness_ratio": 0.001,
+    "ell0": 1.0,
+    "ell_s": 2.0,
+    "damage_frozen": false,
+    "null_pivot_solver": true,
+    "maximum_nonlinear_iterations": 80,
+    "stop_tip_damage": 0.98,
+    "analytic_initial_guess": false,
+    "null_pivot_tolerance": 1e-12,
+    "starter_band_half_width": 0.0,
+    "seed_damage": 1,
+    "target_half_opening": 0.004242640687119286,
+    "outer_boundary": "clamped finite square quarter domain",
+    "flow": "prescribed uniform pressure; single water, gas and solid B absent",
+    "published_boundary_difference": "published circular infinite-domain DtN not implemented in this fixture",
+    "stop_probe": "propagation_damage",
+    "solver_prediction": "MOOSE SimplePredictor scale1; initial guess only",
+    "newton_displacement_increment": 0.0001,
+    "solver_line_search": "basic",
+    "quadrature_order": "FIFTEENTH",
+    "quadrature_type": "GAUSS_LOBATTO",
+    "quadrature_points_per_axis": 9,
+    "restart_from": "figure5-a5-h0p2-lobatto9-prefix-t0p25",
+    "restart_time": 0.25,
+    "restart_receipt_sha256": "6ab812345c73c8a3bcfe97455e50bee3e29d044d6f724648ba467cd6c4014815",
+    "restart_exodus_sha256": "7739fb2bf40bf3ed74c57ea579d81c0cfbaad345fb065927730915f54d33e3a0"
+  },
+  "exit_code": 0,
+  "history": [
+    {
+      "time": "0.25",
+      "opening_at_half_crack": "0.0010281465902952",
+      "opening_at_length": "0.0010606601717798",
+      "pressure": "0.00012424893916464",
+      "propagation_damage": "0.60653065971263",
+      "tip_damage": "0.90483741803596",
+      "pressure_load": "0.00012424893916464"
+    },
+    {
+      "time": "0.25625",
+      "opening_at_half_crack": "0.0010537902680486",
+      "opening_at_length": "0.0010871766760743",
+      "pressure": "0.00012696918902781",
+      "propagation_damage": "0.60653065971263",
+      "tip_damage": "0.90483741803596",
+      "pressure_load": "0.00012696918902781"
+    },
+    {
+      "time": "0.2625",
+      "opening_at_half_crack": "0.0010794318737087",
+      "opening_at_length": "0.0011136931803688",
+      "pressure": "0.00012967376507641",
+      "propagation_damage": "0.60653065971263",
+      "tip_damage": "0.90483741803596",
+      "pressure_load": "0.00012967376507641"
+    },
+    {
+      "time": "0.26875",
+      "opening_at_half_crack": "0.0011050715013233",
+      "opening_at_length": "0.0011402096846633",
+      "pressure": "0.00013236345985036",
+      "propagation_damage": "0.60653065971263",
+      "tip_damage": "0.90483741803596",
+      "pressure_load": "0.00013236345985036"
+    },
+    {
+      "time": "0.275",
+      "opening_at_half_crack": "0.0011307091159293",
+      "opening_at_length": "0.0011667261889578",
+      "pressure": "0.00013503882858938",
+      "propagation_damage": "0.60653065971263",
+      "tip_damage": "0.90483741803596",
+      "pressure_load": "0.00013503882858938"
+    },
+    {
+      "time": "0.28125",
+      "opening_at_half_crack": "0.0011563449536271",
+      "opening_at_length": "0.0011932426932523",
+      "pressure": "0.00013770059666019",
+      "propagation_damage": "0.60653065971263",
+      "tip_damage": "0.90483741803596",
+      "pressure_load": "0.00013770059666019"
+    },
+    {
+      "time": "0.2875",
+      "opening_at_half_crack": "0.0011819792326951",
+      "opening_at_length": "0.0012197591975468",
+      "pressure": "0.00014034943654067",
+      "propagation_damage": "0.60653065971263",
+      "tip_damage": "0.90483741803596",
+      "pressure_load": "0.00014034943654067"
+    },
+    {
+      "time": "0.29375",
+      "opening_at_half_crack": "0.0012076120103559",
+      "opening_at_length": "0.0012462757018413",
+      "pressure": "0.00014298601658781",
+      "propagation_damage": "0.60653065971263",
+      "tip_damage": "0.90483741803596",
+      "pressure_load": "0.00014298601658781"
+    },
+    {
+      "time": "0.3",
+      "opening_at_half_crack": "0.0012332434238646",
+      "opening_at_length": "0.0012727922061358",
+      "pressure": "0.00014561100106244",
+      "propagation_damage": "0.60653065971263",
+      "tip_damage": "0.90483741803596",
+      "pressure_load": "0.00014561100106244"
+    },
+    {
+      "time": "0.30625",
+      "opening_at_half_crack": "0.0012588735889541",
+      "opening_at_length": "0.0012993087104303",
+      "pressure": "0.00014822504450745",
+      "propagation_damage": "0.60653065971263",
+      "tip_damage": "0.90483741803596",
+      "pressure_load": "0.00014822504450745"
+    },
+    {
+      "time": "0.3125",
+      "opening_at_half_crack": "0.0012845025708981",
+      "opening_at_length": "0.0013258252147248",
+      "pressure": "0.00015082888584115",
+      "propagation_damage": "0.60653065971263",
+      "tip_damage": "0.90483741803596",
+      "pressure_load": "0.00015082888584115"
+    },
+    {
+      "time": "0.31875",
+      "opening_at_half_crack": "0.001310130526288",
+      "opening_at_length": "0.0013523417190193",
+      "pressure": "0.00015342321026983",
+      "propagation_damage": "0.60653065971263",
+      "tip_damage": "0.90483741803596",
+      "pressure_load": "0.00015342321026983"
+    },
+    {
+      "time": "0.325",
+      "opening_at_half_crack": "0.0013357576904745",
+      "opening_at_length": "0.0013788582233138",
+      "pressure": "0.00015600854748381",
+      "propagation_damage": "0.60653065971263",
+      "tip_damage": "0.90483741803596",
+      "pressure_load": "0.00015600854748381"
+    },
+    {
+      "time": "0.33125",
+      "opening_at_half_crack": "0.00136138412587",
+      "opening_at_length": "0.0014053747276083",
+      "pressure": "0.00015858546622582",
+      "propagation_damage": "0.60653065971263",
+      "tip_damage": "0.90483741803596",
+      "pressure_load": "0.00015858546622582"
+    },
+    {
+      "time": "0.3375",
+      "opening_at_half_crack": "0.0013870099630859",
+      "opening_at_length": "0.0014318912319028",
+      "pressure": "0.00016115467678552",
+      "propagation_damage": "0.60653065971263",
+      "tip_damage": "0.90483741803596",
+      "pressure_load": "0.00016115467678552"
+    },
+    {
+      "time": "0.34375",
+      "opening_at_half_crack": "0.001412635134551",
+      "opening_at_length": "0.0014584077361973",
+      "pressure": "0.00016371665526864",
+      "propagation_damage": "0.60653065971263",
+      "tip_damage": "0.90483741803596",
+      "pressure_load": "0.00016371665526864"
+    },
+    {
+      "time": "0.35",
+      "opening_at_half_crack": "0.0014382597905401",
+      "opening_at_length": "0.0014849242404917",
+      "pressure": "0.00016627183531144",
+      "propagation_damage": "0.60653065971263",
+      "tip_damage": "0.90483741803596",
+      "pressure_load": "0.00016627183531144"
+    },
+    {
+      "time": "0.35625",
+      "opening_at_half_crack": "0.0014638841244139",
+      "opening_at_length": "0.0015114407447862",
+      "pressure": "0.0001688206855321",
+      "propagation_damage": "0.60653065971263",
+      "tip_damage": "0.90483741803596",
+      "pressure_load": "0.0001688206855321"
+    },
+    {
+      "time": "0.3625",
+      "opening_at_half_crack": "0.0014895082637015",
+      "opening_at_length": "0.0015379572490807",
+      "pressure": "0.00017136374348981",
+      "propagation_damage": "0.60653065971263",
+      "tip_damage": "0.90483741803596",
+      "pressure_load": "0.00017136374348981"
+    },
+    {
+      "time": "0.36875",
+      "opening_at_half_crack": "0.0015151323122928",
+      "opening_at_length": "0.0015644737533752",
+      "pressure": "0.00017390130076523",
+      "propagation_damage": "0.60653065971263",
+      "tip_damage": "0.90483741803596",
+      "pressure_load": "0.00017390130076523"
+    },
+    {
+      "time": "0.375",
+      "opening_at_half_crack": "0.0015407562552635",
+      "opening_at_length": "0.0015909902576697",
+      "pressure": "0.00017643416656511",
+      "propagation_damage": "0.60653065971263",
+      "tip_damage": "0.90483741803596",
+      "pressure_load": "0.00017643416656511"
+    },
+    {
+      "time": "0.38125",
+      "opening_at_half_crack": "0.0015663801692153",
+      "opening_at_length": "0.0016175067619642",
+      "pressure": "0.00017896281140875",
+      "propagation_damage": "0.60653065971263",
+      "tip_damage": "0.90483741803596",
+      "pressure_load": "0.00017896281140875"
+    },
+    {
+      "time": "0.3875",
+      "opening_at_half_crack": "0.0015920043381151",
+      "opening_at_length": "0.0016440232662587",
+      "pressure": "0.00018148688575893",
+      "propagation_damage": "0.60653065971263",
+      "tip_damage": "0.90483741803596",
+      "pressure_load": "0.00018148688575893"
+    },
+    {
+      "time": "0.39375",
+      "opening_at_half_crack": "0.0016176286298143",
+      "opening_at_length": "0.0016705397705532",
+      "pressure": "0.00018400735446808",
+      "propagation_damage": "0.60653065971263",
+      "tip_damage": "0.90483741803596",
+      "pressure_load": "0.00018400735446808"
+    },
+    {
+      "time": "0.4",
+      "opening_at_half_crack": "0.0016432530536239",
+      "opening_at_length": "0.0016970562748477",
+      "pressure": "0.00018652473809967",
+      "propagation_damage": "0.60653065971263",
+      "tip_damage": "0.90483741803596",
+      "pressure_load": "0.00018652473809967"
+    },
+    {
+      "time": "0.40625",
+      "opening_at_half_crack": "0.001668877759508",
+      "opening_at_length": "0.0017235727791422",
+      "pressure": "0.00018903941194278",
+      "propagation_damage": "0.60653065971263",
+      "tip_damage": "0.90483741803596",
+      "pressure_load": "0.00018903941194278"
+    },
+    {
+      "time": "0.4125",
+      "opening_at_half_crack": "0.0016945028245519",
+      "opening_at_length": "0.0017500892834367",
+      "pressure": "0.00019155169441221",
+      "propagation_damage": "0.60653065971263",
+      "tip_damage": "0.90483741803596",
+      "pressure_load": "0.00019155169441221"
+    },
+    {
+      "time": "0.41875",
+      "opening_at_half_crack": "0.0017201287457092",
+      "opening_at_length": "0.0017766057877312",
+      "pressure": "0.00019406032199995",
+      "propagation_damage": "0.60653065971263",
+      "tip_damage": "0.90483741803596",
+      "pressure_load": "0.00019406032199995"
+    },
+    {
+      "time": "0.425",
+      "opening_at_half_crack": "0.0017457552718297",
+      "opening_at_length": "0.0018031222920257",
+      "pressure": "0.00019656658438955",
+      "propagation_damage": "0.60653065971263",
+      "tip_damage": "0.90483741803596",
+      "pressure_load": "0.00019656658438955"
+    },
+    {
+      "time": "0.43125",
+      "opening_at_half_crack": "0.0017713822496171",
+      "opening_at_length": "0.0018296387963202",
+      "pressure": "0.00019907126975413",
+      "propagation_damage": "0.60653065971263",
+      "tip_damage": "0.90483741803596",
+      "pressure_load": "0.00019907126975413"
+    },
+    {
+      "time": "0.4375",
+      "opening_at_half_crack": "0.0017970095000061",
+      "opening_at_length": "0.0018561553006147",
+      "pressure": "0.00020157460933244",
+      "propagation_damage": "0.60653065971263",
+      "tip_damage": "0.90483741803596",
+      "pressure_load": "0.00020157460933244"
+    },
+    {
+      "time": "0.44375",
+      "opening_at_half_crack": "0.001822637234219",
+      "opening_at_length": "0.0018826718049092",
+      "pressure": "0.00020407694638211",
+      "propagation_damage": "0.60653065971263",
+      "tip_damage": "0.90483741803596",
+      "pressure_load": "0.00020407694638211"
+    },
+    {
+      "time": "0.45",
+      "opening_at_half_crack": "0.0018482657077138",
+      "opening_at_length": "0.0019091883092037",
+      "pressure": "0.0002065777110931",
+      "propagation_damage": "0.60653065971263",
+      "tip_damage": "0.90483741803596",
+      "pressure_load": "0.0002065777110931"
+    },
+    {
+      "time": "0.45625",
+      "opening_at_half_crack": "0.0018738966477674",
+      "opening_at_length": "0.0019357048134982",
+      "pressure": "0.00020907099698466",
+      "propagation_damage": "0.60653065971263",
+      "tip_damage": "0.90483741803596",
+      "pressure_load": "0.00020907099698466"
+    },
+    {
+      "time": "0.4625",
+      "opening_at_half_crack": "0.0018995282009457",
+      "opening_at_length": "0.0019622213177927",
+      "pressure": "0.00021156374522742",
+      "propagation_damage": "0.60653065971263",
+      "tip_damage": "0.90483741803596",
+      "pressure_load": "0.00021156374522742"
+    },
+    {
+      "time": "0.46875",
+      "opening_at_half_crack": "0.0019251608325335",
+      "opening_at_length": "0.0019887378220872",
+      "pressure": "0.00021405490930905",
+      "propagation_damage": "0.60653065971263",
+      "tip_damage": "0.90483741803596",
+      "pressure_load": "0.00021405490930905"
+    },
+    {
+      "time": "0.475",
+      "opening_at_half_crack": "0.0019507957945283",
+      "opening_at_length": "0.0020152543263817",
+      "pressure": "0.00021654112070032",
+      "propagation_damage": "0.60653065971263",
+      "tip_damage": "0.90483741803596",
+      "pressure_load": "0.00021654112070032"
+    },
+    {
+      "time": "0.48125",
+      "opening_at_half_crack": "0.001976434534751",
+      "opening_at_length": "0.0020417708306762",
+      "pressure": "0.0002190184628338",
+      "propagation_damage": "0.60653065971263",
+      "tip_damage": "0.90483741803596",
+      "pressure_load": "0.0002190184628338"
+    },
+    {
+      "time": "0.4875",
+      "opening_at_half_crack": "0.0020020755037901",
+      "opening_at_length": "0.0020682873349706",
+      "pressure": "0.00022149154622429",
+      "propagation_damage": "0.60653065971263",
+      "tip_damage": "0.90483741803596",
+      "pressure_load": "0.00022149154622429"
+    },
+    {
+      "time": "0.49375",
+      "opening_at_half_crack": "0.0020277283424602",
+      "opening_at_length": "0.0020948038392651",
+      "pressure": "0.00022393170495625",
+      "propagation_damage": "0.60653065971263",
+      "tip_damage": "0.90523735361647",
+      "pressure_load": "0.00022393170495625"
+    },
+    {
+      "time": "0.5",
+      "opening_at_half_crack": "0.0020534121053957",
+      "opening_at_length": "0.0021213203435596",
+      "pressure": "0.00022628339126434",
+      "propagation_damage": "0.60720659701175",
+      "tip_damage": "0.90829081092979",
+      "pressure_load": "0.00022628339126434"
+    },
+    {
+      "time": "0.50625",
+      "opening_at_half_crack": "0.0020791083957011",
+      "opening_at_length": "0.0021478368478541",
+      "pressure": "0.00022860120719956",
+      "propagation_damage": "0.60831117134385",
+      "tip_damage": "0.91172069685014",
+      "pressure_load": "0.00022860120719956"
+    },
+    {
+      "time": "0.5125",
+      "opening_at_half_crack": "0.0021048226565559",
+      "opening_at_length": "0.0021743533521486",
+      "pressure": "0.00023086899159192",
+      "propagation_damage": "0.61007940201921",
+      "tip_damage": "0.91562007197084",
+      "pressure_load": "0.00023086899159192"
+    },
+    {
+      "time": "0.51875",
+      "opening_at_half_crack": "0.002130568007342",
+      "opening_at_length": "0.0022008698564431",
+      "pressure": "0.00023304740848932",
+      "propagation_damage": "0.6126341889762",
+      "tip_damage": "0.92028283482503",
+      "pressure_load": "0.00023304740848932"
+    },
+    {
+      "time": "0.525",
+      "opening_at_half_crack": "0.002156342519991",
+      "opening_at_length": "0.0022273863607376",
+      "pressure": "0.00023514326970978",
+      "propagation_damage": "0.6160538618368",
+      "tip_damage": "0.9256104072634",
+      "pressure_load": "0.00023514326970978"
+    },
+    {
+      "time": "0.53125",
+      "opening_at_half_crack": "0.0021821643426906",
+      "opening_at_length": "0.0022539028650321",
+      "pressure": "0.00023710280603621",
+      "propagation_damage": "0.62072022603641",
+      "tip_damage": "0.93187360348748",
+      "pressure_load": "0.00023710280603621"
+    },
+    {
+      "time": "0.5375",
+      "opening_at_half_crack": "0.0022080256766874",
+      "opening_at_length": "0.0022804193693266",
+      "pressure": "0.00023895011862602",
+      "propagation_damage": "0.62651567950371",
+      "tip_damage": "0.93888991258999",
+      "pressure_load": "0.00023895011862602"
+    },
+    {
+      "time": "0.54375",
+      "opening_at_half_crack": "0.0022339607895375",
+      "opening_at_length": "0.0023069358736211",
+      "pressure": "0.00024058483139242",
+      "propagation_damage": "0.63422794186164",
+      "tip_damage": "0.94709819647962",
+      "pressure_load": "0.00024058483139242"
+    },
+    {
+      "time": "0.55",
+      "opening_at_half_crack": "0.0022599712443269",
+      "opening_at_length": "0.0023334523779156",
+      "pressure": "0.00024200325177179",
+      "propagation_damage": "0.64401878232693",
+      "tip_damage": "0.95628647351831",
+      "pressure_load": "0.00024200325177179"
+    },
+    {
+      "time": "0.55625",
+      "opening_at_half_crack": "0.00228609230492",
+      "opening_at_length": "0.0023599688822101",
+      "pressure": "0.00024310216778187",
+      "propagation_damage": "0.65681140626558",
+      "tip_damage": "0.96636920466319",
+      "pressure_load": "0.00024310216778187"
+    },
+    {
+      "time": "0.5625",
+      "opening_at_half_crack": "0.0023123424970726",
+      "opening_at_length": "0.0023864853865046",
+      "pressure": "0.00024382877032885",
+      "propagation_damage": "0.67330279436247",
+      "tip_damage": "0.97657647902968",
+      "pressure_load": "0.00024382877032885"
+    },
+    {
+      "time": "0.56875",
+      "opening_at_half_crack": "0.0023387409597144",
+      "opening_at_length": "0.0024130018907991",
+      "pressure": "0.0002441230553122",
+      "propagation_damage": "0.6942775644305",
+      "tip_damage": "0.98565022474682",
+      "pressure_load": "0.0002441230553122"
+    },
+    {
+      "time": "0.575",
+      "opening_at_half_crack": "0.0023652773137507",
+      "opening_at_length": "0.0024395183950936",
+      "pressure": "0.00024401856627338",
+      "propagation_damage": "0.71983683945348",
+      "tip_damage": "0.99221974718668",
+      "pressure_load": "0.00024401856627338"
+    },
+    {
+      "time": "0.58125",
+      "opening_at_half_crack": "0.0023919418376618",
+      "opening_at_length": "0.0024660348993881",
+      "pressure": "0.00024355500095265",
+      "propagation_damage": "0.74980715719902",
+      "tip_damage": "0.99614018875118",
+      "pressure_load": "0.00024355500095265"
+    },
+    {
+      "time": "0.5875",
+      "opening_at_half_crack": "0.002418716537594",
+      "opening_at_length": "0.0024925514036826",
+      "pressure": "0.00024277806971265",
+      "propagation_damage": "0.78390340066849",
+      "tip_damage": "0.99841429807626",
+      "pressure_load": "0.00024277806971265"
+    },
+    {
+      "time": "0.59375",
+      "opening_at_half_crack": "0.0024456028786719",
+      "opening_at_length": "0.0025190679079771",
+      "pressure": "0.00024169276881635",
+      "propagation_damage": "0.82181116772441",
+      "tip_damage": "1",
+      "pressure_load": "0.00024169276881635"
+    },
+    {
+      "time": "0.6",
+      "opening_at_half_crack": "0.0024725558137133",
+      "opening_at_length": "0.0025455844122716",
+      "pressure": "0.0002404312115376",
+      "propagation_damage": "0.86175068824997",
+      "tip_damage": "1",
+      "pressure_load": "0.0002404312115376"
+    },
+    {
+      "time": "0.60625",
+      "opening_at_half_crack": "0.0024995897162334",
+      "opening_at_length": "0.0025721009165661",
+      "pressure": "0.0002389477762791",
+      "propagation_damage": "0.9027534596709",
+      "tip_damage": "1",
+      "pressure_load": "0.0002389477762791"
+    },
+    {
+      "time": "0.6125",
+      "opening_at_half_crack": "0.0025266592618339",
+      "opening_at_length": "0.0025986174208606",
+      "pressure": "0.00023737876063403",
+      "propagation_damage": "0.94068507631638",
+      "tip_damage": "1",
+      "pressure_load": "0.00023737876063403"
+    },
+    {
+      "time": "0.61875",
+      "opening_at_half_crack": "0.0025537759311718",
+      "opening_at_length": "0.0026251339251551",
+      "pressure": "0.00023568340000602",
+      "propagation_damage": "0.97074833218844",
+      "tip_damage": "1",
+      "pressure_load": "0.00023568340000602"
+    },
+    {
+      "time": "0.625",
+      "opening_at_half_crack": "0.0025809048784956",
+      "opening_at_length": "0.0026516504294495",
+      "pressure": "0.00023396701046266",
+      "propagation_damage": "0.98828891544473",
+      "tip_damage": "1",
+      "pressure_load": "0.00023396701046266"
+    }
+  ],
+  "input_sha256": "feb21b641701c059fd6bc38684a7f4a67b4c612a31eee63b33438ea77c3fd2f5",
+  "library_sha256": "90a317baa42ca5fdc0df6a7d7136aace28b5f68e6b7042c01c0c452e114e4bbe",
+  "library_unchanged_during_run": true,
+  "app_sha256": "7ac436fb61aabde7950da0afb253c1204dbb400ac2e36f334ba610dfeaabf373",
+  "driver_sha256": "5f65ad8ebb56a77be9abefefd40f5ca1360e821538edfb250028c94157d1c006",
+  "driver_unchanged_during_run": true
+}

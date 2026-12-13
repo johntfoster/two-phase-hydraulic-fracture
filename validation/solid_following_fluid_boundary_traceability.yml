@@ -1,0 +1,31 @@
+scope: Isolated boundary control for the physical water opening study
+active_theory_changed: false
+production_adoption: false
+object:
+  name: ADFluidFollowsSolidBC
+  family: automatic_differentiation_nodal_boundary_condition
+  equations: [eq:ct-kinematic-weak, eq:active-normal-flow-pullback, eq:ct-momentum-weak]
+  boundary_specialization: Zero relative velocity in every imposed component, a no-slip specialization of material-boundary impermeability
+  residual: Intrinsic fluid velocity minus the discrete time derivative of the matching solid displacement component
+  variables: Quadratic intrinsic phase velocity and matching quadratic solid displacement
+  configuration: Current Cartesian velocities evaluated at shared reference-mesh boundary nodes
+  AD: Retain the displacement time-integrator derivative and the unit velocity derivative
+  flow_discretization: Existing centered conservative EG pressure and saturation rows unchanged
+  material_or_stabilization_changes: none
+  consequence: With matching interpolation, zero relative velocity gives zero pulled-back normal volume flux
+  valid_use: Transient intrinsic-velocity form; not the relative-volume-flux variable
+  phase_scope: Apply independently to each present fluid component
+verification:
+  - Linear and quadratic time histories on one and two ranks
+  - Backward-Euler difference rather than the continuous derivative for a quadratic history
+  - Two time increments and zero-motion reduction
+  - Off-diagonal displacement/velocity Jacobian check
+  - A wrong velocity boundary must fail the derivative measurement
+physical_counterfactual:
+  starting_evidence: localwell-n48-water-t1-closed-storage-partition-r1.json
+  retained: One solid, pure water, finite mineral compliance, physical viscosity, capillarity endpoint, source and EG rows
+  change: Permit exterior solid motion with zero aggregate traction, retaining relative impermeability
+  rigid_motion_control: Pin two translations at one corner and one transverse component at a second corner
+  preparation_check: Include all free exterior displacement rows; do not reuse the clamped-boundary exclusion mask
+  required: Fresh consistent preparation, phase masses, moving-boundary work, pore admissibility and quantified damage-ridge growth
+  propagation_cause_proved: false

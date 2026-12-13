@@ -1,0 +1,76 @@
+{
+  "scope": "Render full coarse toughness history and the qualified fine prefix against Figure6.\n\nKeep the extracted published stroke as a footprint, not resolved point data.\nPressure history coverage does not establish agreement or mesh convergence.\n",
+  "render_completed": true,
+  "case": "KGD-toughness-continued-profile-t3p51002-r1",
+  "artifacts": [
+    "build/reference-model/wilson-landis/KGD-history-renderer-r4-known-prefix-control-r1.pdf",
+    "build/reference-model/wilson-landis/KGD-history-renderer-r4-known-prefix-control-r1.png"
+  ],
+  "fine_case": "KGD-fine-first-target25-accepted-prefix-r1",
+  "fine_pressure_records": 39,
+  "fine_native_loaded_states": 11,
+  "fine_qualification": "KGD-fine-first-target25-prefix-qualification-r1-owner-execution",
+  "fine_pressure_interval": [
+    0.0,
+    0.4303993334960937
+  ],
+  "fine_length_interval": [
+    0.25274308349609376,
+    0.4303993334960937
+  ],
+  "fine_complete_published_pressure_volume_range_covered": false,
+  "single_water_input_reductions": [
+    {
+      "case": "KGD-toughness-continued-profile-t3p51002-r1",
+      "finite_reference_material": true,
+      "zero_damaged_grain_compliance": true,
+      "incompressible_water": true,
+      "gas_saturation_default_zero": true,
+      "saturation_gradient_and_jump_zero": true,
+      "entropy_saturation_diffusion_zero": true,
+      "one_water_momentum": true,
+      "EG_pressure": true,
+      "quadratic_displacement": true,
+      "published_flow_specialization_retained": true
+    },
+    {
+      "case": "KGD-fine-first-target25-accepted-prefix-r1",
+      "finite_reference_material": true,
+      "zero_damaged_grain_compliance": true,
+      "incompressible_water": true,
+      "gas_saturation_default_zero": true,
+      "saturation_gradient_and_jump_zero": true,
+      "entropy_saturation_diffusion_zero": true,
+      "one_water_momentum": true,
+      "EG_pressure": true,
+      "quadratic_displacement": true,
+      "published_flow_specialization_retained": true
+    }
+  ],
+  "original_six_audits_and_fresh_native_readback_passed": true,
+  "published_stroke_footprints_without_midpoint_curve": true,
+  "physical_crack_surfaces_identified": false,
+  "full_KGD_agreement_verified": false,
+  "mesh_or_time_convergence_verified": false,
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/render_kgd_full_toughness_history_paper_r4.py": "861b4e1ef42df9b2dd6f42ca1421a72ef5289937187c6ec9d2514fbf84f27ae9",
+    "validation/evidence/reference-model/KGD-full-toughness-range-qualified-r1.json": "5406dcb96276b1f1e5f448f085fc7e170689944ed7da53c58a5f743527e64cce",
+    "validation/evidence/reference-model/KGD-toughness-continued-profile-t3p51002-r1-qualified-observables-r1.json": "e744f71318ab026d08973442467538122e2b3d17b1861bba346011388077ff44",
+    "validation/evidence/reference-model/KGD-toughness-continued-profile-t3p51002-r1-qualified-profiles-r1.json": "bd500145165f11a26575c75fc6b37ccccfe163e390c2caee4dfa5efb5f0486ec",
+    "validation/evidence/reference-model/KGD-fine-first-target25-prefix-qualification-r1-owner-execution.json": "e55d399ed28172d49df1a29fe51016185d079bbdae694efb775c2ca2cd1e3879",
+    "validation/evidence/reference-model/KGD-fine-qualified-pressure-history-through-target25-r1.json": "24df08c11b3d163e80d4f1ffbb1106cc316e8e685e27da4d05ccc92b707008a3",
+    "validation/evidence/reference-model/KGD-fine-first-target25-accepted-prefix-r1-qualified-profiles-r1.json": "0a7363253254ccaef9086d117331eebc47666d41bca281d03367afdbc79e7180",
+    "validation/evidence/reference-model/KGD-fine-first-target25-accepted-prefix-r1-qualified-observables-r1.json": "6f6bdae8bec6dfeb15de17a7973f90b07d08ea65f121950024663f1745579dff",
+    "validation/evidence/reference-model/KGD-toughness-continued-profile-t3p51002-r1.json": "bed7a8ab651107631ac0caca6e7bd1b0f60f85dfba67a9e62bc4b56699f459d1",
+    ".agent-runtime/reference-model/wilson-landis/KGD-toughness-continued-profile-t3p51002-r1/flow.i": "659b50aa70b3cf8849bc23058e10cd57bdfd621667d64e82946a4a79519d5053",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/damaged-grain-compliance-cohort-r1/moose_app/src/materials/ADReferenceDamageEnergy.C": "a9f56d4e952264398c3ee19aac789422b365a72501b899a9cbbef323c0c9a581",
+    "validation/evidence/reference-model/KGD-fine-first-target25-accepted-prefix-r1.json": "6c2d494b322447e1df5e64851da312dab4daa1477d346033440209718018d7b1",
+    ".agent-runtime/reference-model/wilson-landis/KGD-fine-first-target25-accepted-prefix-r1/flow.i": "cb4c5fad90a7cae14ad7c89dd7542c3922d29f3ec90102dd0b9c89d240c4228d",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/moose_app/src/materials/ADReferenceDamageEnergy.C": "06aa3d9ae7549f501717fc116466329da7c7614a7ac12faee040263acecc6e18",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/kgd_single_water_input_reduction.py": "e9af5f1b9860b818b46a6747452dd9f5e6ea80c2a13858d97146e69545ec4d7f",
+    "references/data/wilson-landis-published-curves/fig6-toughness-pressure-8.csv": "6ce1d2582356462ec06042b50e5e80c942e961fe18e0bd478959d096f45e55bd",
+    "references/data/wilson-landis-published-curves/fig6-toughness-length-8.csv": "fc26de06b7215c8927df5e267197b24aab3915ec71e2253b8d2f567f045885b5",
+    "build/reference-model/wilson-landis/KGD-history-renderer-r4-known-prefix-control-r1.pdf": "85668fb83228aff3babee3c135d0f2ed0d60362bd2294668808b945fea4c7ba6",
+    "build/reference-model/wilson-landis/KGD-history-renderer-r4-known-prefix-control-r1.png": "c12cbaa3378e12c0a30e5bc8e2eddc24d4a922203e6f710bc58148895c0017d6"
+  }
+}

@@ -1,99 +1,130 @@
-# Durable objective — fully compressible four-phase phase-field fracture
+# Active goal — finite-deformation fracture with capillary two-phase flow
 
-Requested by John on 2026-10-26 in Telegram message 7655.
-Status: COMPLETE — final scientific/editorial/re-review gates passed; private artifacts delivered and hashes verified on 2026-10-26.
-Local goal ID: four-phase-compressible-fracture-2026-10-26.
-Native /goal ID: unavailable; OpenClaw Codex runtime does not support native
-Goal start/resume. This document is a durable research charter, not native Goal
-state. The completed scheduled continuation is disabled; its receipt is recorded in the runtime checkpoint.
+Requested 3 December 2026. Status: ACTIVE.
+Native goal thread: `01a2335f-bc15-7743-918e-46f6358f4841`.
 
-For new work, use the active scope in [VISION.md](VISION.md) and
-[AGENTS.md](AGENTS.md), and start from the
-[context routing guide](agent_workflows/context-routing.md). The two-model scope
-and checklist below record the original completed objective.
+Amended by the user on 4 December 2026: refocus the paper on capillary gas--water
+flow, finite deformation and phase-field fracture, with one solid constituent.
+This amendment supersedes the earlier requirement to retain separate A/B solid
+constituents. Chemical production, conversion, kinetics and reaction-focused
+exposition leave the active manuscript. Preserve their immutable source and
+review provenance. The active goal remains unfinished.
 
-## Scope
+Amended 5 December 2026. Fracture may destroy skeleton stiffness while the
+remaining mineral retains its intrinsic pressure compliance. Implement the
+energy in completion item 10 for the physical flow studies. Choose its zero
+fully damaged compliance explicitly for matched Wilson–Landis comparisons.
 
-Create a clean independent project under reactive_transport. Preserve all Talha
-information at its exact Git revision, reorganize useful code and references into
-the established research layout, and preserve a source-to-destination map. Do not
-change upstream repositories. Derive from the actual multicomponent_reactive_flow
-source, not the legacy three-phase incompressible theory or merely a citation.
+Amended 7 December 2026. Stabilize both mobile phase mass balances with one
+enriched gas saturation and its water complement. The two accepted-state
+residual detectors supply a common viscosity. Apply opposite artificial
+volume fluxes and weight each by its own intrinsic density. Include their
+mass-flux sum in the total-fluid pressure row. Rebuild all manuscript figures
+under this amendment and continue the outstanding verification and review.
 
-Four single-component compressible phases: reactant A, product B, gas g, water w.
-Damage is an internal field rather than a fifth phase. Keep intrinsic and partial
-densities, compressible solid kinematics, phase volumes, phase velocities,
-capillarity, reaction transfer and reference measures explicit.
+Implement only the revised finite-deformation pressure-coupling damage theory.
+The starting single-solid law is the accepted reference-model extension in
+`reviews/reference-model-reduction-20261203-final-r2/snapshot/`, identified by
+`b73664875f80b0009849d6ac800b9b70bfbc968eeb242464cd314439832de810`.
+Make its one-solid, two-fluid specialization explicit before adapting the
+implementation interface. Retain separate gas and water mass balances and
+capillary pressure work.
+Previous constitutive branches and previous simulation results do not verify
+this implementation and must not remain selectable as active alternatives.
 
-Model I: phase-resolved Helmholtz energies depending on damage and its gradient,
-with constituent-specific degradation functions and fracture toughnesses, then
-derive the mixture microforce and thermodynamic restrictions. Primary reading is
-a shared physical crack field with constituent-specific energetic contributions;
-state the distinct independent-damage-field extension explicitly so the two are
-not confused. Fluid damage dependence, if any, must have a justified constitutive
-meaning; do not automatically assign brittle fracture energy to mobile fluids.
+The system has one compressible solid skeleton and separate gas and water
+masses and velocities. Use one solid damage field and fracture energy.
+Use the reference's G, K, K_s, bar J,
+W_s, W', W'' and B notation and correct reference/current normalizations.
+Pressure and saturation use enriched Galerkin discretization; displacement
+uses quadratic continuous elements. Pressure and saturation use the parent
+four-phase centered conservative EG formulation with residual-based entropy
+viscosity, including the cell/facet detector and accepted-state coefficient
+freeze. Independent upwind transport is not the production method. The active
+model has no chemical sources or phase conversion. Initial verification
+excludes phase appearance.
 
-Model II: one solid degradation function and one solid fracture energy depending
-on evolving solid composition, using the parent multicomponent-solid/plasticity
-construction as the derivational template. Derive all composition, reaction,
-stress, density and damage-gradient cross derivatives. Distinguish derived
-mixture restrictions from optional arithmetic or other constitutive interpolation.
+Completion requires:
 
-Both models require Hamilton--d'Alembert development, the full Coleman--Noll
-collection, microforce balance/boundary terms, irreversible evolution, strong and
-weak forms, and equation-to-code traceability. Include limiting cases and
-reproducible checks. Preserve the selected parent functional and transfer-work
-conventions; document and resolve inconsistencies instead of silently replacing it.
+1. Clean obsolete generated runs and sync conflicts; preserve immutable source,
+   review and licensing provenance and an archive of superseded source.
+2. One active manuscript constitutive model, a derived one-solid/two-fluid formulation,
+   equation-to-object mapping and independent scientific review.
+3. MOOSE implementation of that model alone, with consistent stresses,
+   material tangents, pressure equilibrium, storage and crack forces.
+4. Fresh constitutive, conservation, pure-phase and small-strain tests,
+   gas–water Buckley–Leverett core floods, and fixed-opening flow tests.
+5. Fresh Wilson–Landis Figures 1–11 comparisons with all model, boundary,
+   regularization and resolution assumptions recorded. Distinguish published
+   numerical curves, analytic references, and application illustrations.
+   Prioritize the complete KGD fracture profiles and pressure/injection curves.
+   Demonstrate computational recovery in the controlled small-opening limit,
+   using the finite material itself. Include the necessary flow-closure and
+   boundary specializations; the constitutive limit alone is insufficient.
+6. Quantified discrepancies, convergence and limitations; no inferred exact
+   figure agreement from the constitutive limit alone.
+7. Three exact independent ACCEPT reviews, three Foster prose cycles and fresh
+   final three-reviewer acceptance of the final scientific snapshot.
+8. Incorporate the relevant verification results and labeled figures into the
+   manuscript: constitutive reductions, matrix Buckley--Leverett floods, phase
+   conservation, capillary and flow limits, single-fluid hydraulic fracture,
+   and subsequent gas--water fracture studies. State remaining discrepancies
+   and convergence limits explicitly.
+9. Verify flow through an opening, propagating crack on the deforming mesh
+   using the physical phase viscosities. Start with a single fluid, then
+   repeat for capillary gas--water flow. The prescribed-width slit tests
+   provide the fixed-geometry baseline.
 
-## Acceptance gates
+   At several stages of growth, sample sections normal to the crack at
+   documented distances behind the advancing tip. Measure the local opening
+   from the normal displacement difference and state how the two sides are
+   identified in the diffuse field. Report the deformed element spacings
+   across the opening, where the opening and velocity gradients localize,
+   and the number of elements carrying them. Record the phase-field band
+   width separately.
 
-- [x] Complete, hash-verified upstream preservation and useful reorganization.
-- [x] Pinned shared workflows, author style, local authority and build/run routing.
-- [x] Equation-level parent-to-specialization contract and independent fidelity audit.
-- [x] Complete two-model derivation with compressible four-phase balances and closures.
-- [x] Reorganized/adapted code with equation map; verify claimed implementation paths.
-- [x] Analytic/symbolic checks, thermodynamic accounting, finite-deformation derivative
-      checks, limiting cases, and appropriate implementation verification. Report
-      convergence and physical-validation scope honestly; no relabeled old results.
-- [x] Reproducible manuscript build, source supplement and rendered-page inspection.
-- [x] Three independent exact ACCEPT verdicts on one immutable scientific snapshot.
-- [x] Three separate Foster engineering/prose/narrative editorial cycles with invariant proofs.
-- [x] Fresh final three-reviewer round: all three exact ACCEPT on one post-editorial snapshot.
-- [x] Deliver final PDF, source/code package and review/evidence summary; record receipts
-      and verify delivered digest. Only then complete the goal and retire its watcher.
+   Test approximately eight elements across the current physical opening
+   against a finer mesh at matched stages and locations. Compare the opening,
+   the profile of each phase's along-crack velocity across the opening,
+   and each integrated phase volume flux. Where fully developed slit flow
+   applies, check conductance against the cubic law using the independently
+   measured opening. Quantify refinement differences and report the smallest
+   opening and near-tip extent for which the flow is resolved. Use this
+   evidence to delimit the range over which physical viscosities suffice
+   without an aperture correction. Retain the Wilson–Landis apparent
+   viscosity correction in matched benchmarks that call for it.
 
-Reviews are simulated AI peer review, not journal acceptance. Resolve substantive
-correctness findings regardless of acceptance counts. Each final reviewer must
-read the exact parent source contexts and check fidelity, not only internal algebra.
+10. Implement and verify finite grain compliance through full damage.
+    Follow the [implementation and verification handoff](agent_workflows/damaged-grain-compliance.md).
+    At the next implementation checkpoint, record the status of this item,
+    the compliance used by each run family, and the first outstanding test.
+    Recover the intact reference and the Wilson–Landis constitutive choice
+    in the same material. Verify storage, pressure and damage tangents,
+    phase conservation, work and pore-volume admissibility. Measure pressure
+    solver behavior against the zero-compliance control at matched settings.
+    Report the measured effect including any deterioration. Item 9 requires
+    the physical compliance and physical viscosities for its new water and
+    gas–water propagation studies. Existing runs retain their original scope.
 
-## Continuation
+11. Assemble the symmetric interior-penalty operator for each mobile phase
+    using the cellwise maximum of the gas and water accepted-state viscosity estimates.
+    Verify equal-density cancellation in the total row, unequal-density
+    mass and work balances, exchange of phase labels, smooth convergence,
+    the shock and breakthrough, and the pure-fluid endpoints. Rerun every
+    figure with active two-fluid transport. For each single-fluid reduction,
+    verify the zero saturation gradient and jump. For prescribed fields,
+    identify the solved rows and verify the contribution of stabilization to
+    the plotted quantity. Regenerate these figures from their qualified
+    inputs. Bind every figure and quantitative claim to its
+    applicable evidence before final review.
 
-Read .agent-runtime/goal-checkpoint.json, provenance manifests and current task
-artifacts. Reconcile writer/reviewer ownership before doing any work. Never count
-a spawned audit, missing report, checkpoint or inherited test result as a passed
-gate. Keep public publication separate from local delivery: no new public remote
-or live Pages site is authorized by this folder-creation request.
+The active intrinsic Newtonian shear and a Wilson–Landis-matched benchmark
+flow closure must be clearly distinguished. A flow comparison option does not
+authorize a second solid constitutive model. No old small-strain solid material
+may substitute for the finite model in the new figures.
 
-## Completion record — 2026-10-26
-
-Final snapshot: c2a61dd3eb195abb62c93161cf079028088f35066a4b87820cf570df71a7bf19.
-All three final independent reviewers returned exact ACCEPT. Three sequential
-Foster cycles have structural/numerical invariance proofs. See
-reviews/final-20261026-r1/acceptance.json and reviews/DELIVERY-SUMMARY.md.
-Private Telegram artifacts received success IDs 7667, 7668, 7669, 7670;
-all four artifact digests were checked after sending against the frozen/current
-payloads. Receipts: reviews/delivery-20261026.json. No public publication.
-The verified PDE implementation is 1D; no calibrated multidimensional cracking
-claim is made. Other research goals are unchanged.
-
-Continuation 6c5172e3-0031-4889-a35a-e338cec9a6dc is disabled; enabled=false was independently queried after retirement.
-
-## Subsequent scope simplification — 26 October 2026
-
-Telegram 7685 narrows subsequent manuscript work to separate solid A and B
-fracture energies with G_cA and G_cB and one shared damage field. Gas and water
-remain separate mobile phases. This supersedes the two-model scope for the
-current manuscript; the original completed goal, its review snapshots and its
-numerical records remain historical and unchanged. The follow-up revision has
-its own review/delivery record under reviews/separate-solids-20261026-* and does
-not reactivate the completed continuation job.
+Cleanup provenance is in `provenance/revision-20261203/`. Previous source and
+run-input archives are in `.archive/20261203-previous-work/`; old immutable
+reference and review trees remain intact. The old goal checkpoint was archived
+before starting this goal. The current checkpoint is
+`.agent-runtime/goal-checkpoint.json`.

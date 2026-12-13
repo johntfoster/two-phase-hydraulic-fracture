@@ -1,0 +1,21 @@
+{
+  "scope": "Roundoff admissibility of bounded nodal damage; raw field retained and no saturation, pore-volume or positive-J relaxation",
+  "witness": "J=1, d-1=4.44089e-16, S=0 at INITIAL",
+  "witness_log_sha256": "824ba5876c60427ef145aa1a89de588a383b723d067d55e44ebabadc39e21285",
+  "damage_roundoff": 7.105427357601002e-15,
+  "checks": {
+    ".agent-runtime/check_damage_roundoff": {
+      "output": "Accepted the observed interpolation roundoff without clipping; raw damage derivative 6.21007e-17; finite bound violations remain rejected.\n",
+      "sha256": "70c34a21039eee7fc51b126d73538f6e9a91dd5a10e4ea546e3933c322f40a9f"
+    },
+    ".agent-runtime/check_local_hessian_roundoff": {
+      "output": "local gradient defect 1.52585e-11, local Hessian defect 3.57517e-10\n",
+      "sha256": "0e8729f091dfdfb69e61f095662e2f4430473f08f060f3471d715b70a1749ffb"
+    }
+  },
+  "source_sha256": {
+    "moose_app/include/utils/ReferenceDamageConstitutive.h": "421ed11842d62b3793d7ebccc63e806fe2e55ecde4e74a93b73cef5827640167",
+    "moose_app/src/materials/ADReferenceDamageEnergy.C": "edbf79cf98d417e7fc04961bbfa67b5df888a3945fc358c58e861b4a54e3d687",
+    "validation/reference_model/check_damage_roundoff.cpp": "2d1a663179d0385440130a74d36c87309065dbae0e8985ef5a59849ee131b76f"
+  }
+}

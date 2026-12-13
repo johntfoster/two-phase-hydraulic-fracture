@@ -1,0 +1,50 @@
+{
+  "scope": "Solve one bounded quadrature diagnostic and verify its actual field import.",
+  "passed": true,
+  "case": "KGD-coarse-coupled-q5-step-r4",
+  "all_initial_primary_DOFs_and_scalars_exact": true,
+  "actual_coupled_step_completed": true,
+  "target_field_differences": [
+    {
+      "variable": "ux",
+      "maximum_absolute_difference": 8.773248361755501e-07,
+      "maximum_relative_to_field_peak": 0.08096969677599312
+    },
+    {
+      "variable": "uy",
+      "maximum_absolute_difference": 1.9494297769647535e-06,
+      "maximum_relative_to_field_peak": 0.03884235107787768
+    },
+    {
+      "variable": "qx",
+      "maximum_absolute_difference": 4.3417855686009316e-11,
+      "maximum_relative_to_field_peak": 0.003997491268633784
+    },
+    {
+      "variable": "qy",
+      "maximum_absolute_difference": 9.84071265541824e-11,
+      "maximum_relative_to_field_peak": 0.011767373353397977
+    },
+    {
+      "variable": "d",
+      "maximum_absolute_difference": 0.006383037203731123,
+      "maximum_relative_to_field_peak": 0.006383037203731123
+    },
+    {
+      "variable": "pw",
+      "maximum_absolute_difference": 7.931529976749988e-10,
+      "maximum_relative_to_field_peak": 0.0005501770119796003
+    }
+  ],
+  "baseline_target_peak_relative_gate": 1e-10,
+  "baseline_target_agreement": false,
+  "independent_physical_suite_passed": false,
+  "full_quadrature_history_convergence_verified": false,
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/run_coupled_quadrature_step_r1.py": "6ff5aaeab0349d410b5af038d29c4c978eab750995b6b8f0d9a08a3c6bc1e32e",
+    "validation/evidence/reference-model/KGD-coarse-coupled-q5-step-r4-input.json": "9c57b101ae809d414f3c145b5323b1d9670348e0b185a0d7bfa4520a541e3327",
+    "validation/evidence/reference-model/KGD-coarse-coupled-q5-step-r4.json": "b43a085078ce8a619712bdca9e87a44a75e75ac59c805106f0a2440775337aa9",
+    "build/reference-model/wilson-landis/KGD-coarse-temporal-dt0p02-to0p292743-r1.e": "f174550d9e7680d814a066776084347d668211df2ba72007d3e45195382a50b3",
+    "build/reference-model/wilson-landis/KGD-coarse-coupled-q5-step-r4.e": "407cc38062c641d84937bf2fdcf94ce2f2670e2f5762e336e2975d24e8ce1b88"
+  }
+}

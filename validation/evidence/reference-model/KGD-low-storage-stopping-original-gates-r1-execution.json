@@ -1,0 +1,22 @@
+{
+  "stage": "stopped_for_inspection",
+  "case": "KGD-low-storage-native-stopping1e-11-one-step-r3",
+  "passed": false,
+  "started_unix": 1796743755.8691077,
+  "verified_pinned_launcher": "/home/jfoster/miniconda3/envs/moose/bin/prte",
+  "stages": [
+    {
+      "label": "original-damage-all-states",
+      "exit_code": 1,
+      "receipt": "validation/evidence/reference-model/KGD-low-storage-stopping-original-gates-r1-original-damage-all-states.json"
+    }
+  ],
+  "original_physical_gates_unchanged": true,
+  "observed_unix": 1796744142.493369,
+  "verified_live_runner": {
+    "pid": 3731291,
+    "birth_ticks": 19599567
+  },
+  "error": "AssertionError()",
+  "traceback": "Traceback (most recent call last):\n  File \"/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/queue-KGD-control-audits-r2.py\", line 32, in <module>\n    damage=run('original-damage-all-states','audit_fixed_damage_gate.py',[a.case,'--all-states'])\n  File \"/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/queue-KGD-control-audits-r2.py\", line 18, in run\n    status.pop('active_child');status['stages'].append(dict(label=label,exit_code=code,receipt=str(path)));save();assert code==0\n                                                                                                                         ^^^^^^^\nAssertionError\n"
+}

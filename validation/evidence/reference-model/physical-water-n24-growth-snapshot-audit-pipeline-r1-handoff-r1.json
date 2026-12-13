@@ -1,0 +1,31 @@
+{
+  "passed": true,
+  "scope": "Replace only the sequencing observer; retain original scalar mass audit and all simulation workers.",
+  "observed_unix": 1796655095.094272,
+  "old_supervisor": {
+    "pid": 505810,
+    "birth_ticks": 10544553,
+    "ppid": 1,
+    "state": "S",
+    "command": "/home/jfoster/miniconda3/envs/moose/bin/python .agent-runtime/audit-water-growth-snapshot-r1.py "
+  },
+  "retained_scalar_mass_child": {
+    "pid": 505890,
+    "birth_ticks": 10544645
+  },
+  "retained_child_after_handoff": {
+    "pid": 505890,
+    "birth_ticks": 10544645,
+    "ppid": 1,
+    "state": "R",
+    "command": "/home/jfoster/miniconda3/envs/moose/bin/python validation/reference_model/audit_accepted_history.py physical-water-n24-growth-accepted-snapshot-r1 --mode mass --name physical-water-n24-growth-snapshot-mass-r1 --domain-gate physical-water-n24-growth-snapshot-domain-r1 "
+  },
+  "signal": "SIGTERM to old observer PID only",
+  "bindings": {
+    "provenance/batched-compliant-mass-water-qualification-20261207-r1.json": "6ffde8d116d018e976c61c0a90bd32e32c92e7f07e08ba908cd46fd1c4f419b1",
+    "validation/evidence/reference-model/physical-water-n24-growth-snapshot-batched-mass-r1.json": "524b2ae323951d7a4adf7b633e823ff20df62fdbd8599b4f3f3df409dc69f5b9",
+    ".agent-runtime/detached-launches/physical-water-n24-growth-snapshot-audit-pipeline-r1-supervisor.json": "4ed006349a6d75b591a6a039e046ea816d0cf071f24d7119bb325b24352a5080",
+    ".agent-runtime/detached-launches/physical-water-n24-growth-snapshot-audit-pipeline-r1-state.json": "82965536d2e9b9c949f859e4c0ccfdd0e3230acbb23a44ac0668fa19182fdcb4",
+    ".agent-runtime/audit-water-growth-snapshot-r1.py": "4b9665de6a4ff3aea0baa11c9d636c102575d18462444d24c276be0e3fa48723"
+  }
+}

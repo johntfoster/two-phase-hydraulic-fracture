@@ -1,0 +1,69 @@
+{
+  "scope": "Measure an affine-in-time damage predictor on an audited KGD history.\n\nThis checks the data needed by an extrapolated-damage solver candidate. It\ndoes not implement the Lee--Wheeler algorithm, modify a constitutive state,\nclip a field or advance a simulation. Damage is one minus their intact field.\n",
+  "case": "KGD-constraint-profile-range-mpi4-t0p31002-r1",
+  "measured": true,
+  "accepted_source_times": [
+    309941.87499999994,
+    310020.0
+  ],
+  "independent_Q1_damage_nodes": 8145,
+  "predictor": "d_previous + dt_next/dt_previous * (d_previous - d_older)",
+  "affine_history_and_intact_complement_checks_passed": true,
+  "material_damage_roundoff_tolerance": 7.105427357601002e-15,
+  "records": [
+    {
+      "label": "repeat_previous_step",
+      "physical_solver_step": 78.12500000005821,
+      "normalized_step": 7.812500000005822e-05,
+      "ratio_to_previous_step": 1.0,
+      "raw_prediction_range": [
+        1.6473305294279296e-07,
+        1.0
+      ],
+      "outside_material_damage_domain": 0,
+      "material_damage_domain_passed": true,
+      "violations": []
+    },
+    {
+      "label": "requested_loaded_comparison_step",
+      "physical_solver_step": 9999.999999999998,
+      "normalized_step": 0.01,
+      "ratio_to_previous_step": 127.9999999999046,
+      "raw_prediction_range": [
+        1.652002040580788e-07,
+        1.0014011460994356
+      ],
+      "outside_material_damage_domain": 1,
+      "material_damage_domain_passed": false,
+      "violations": [
+        {
+          "exodus_node_one_based": 232,
+          "reference_position": [
+            19.5,
+            0.0
+          ],
+          "older": 0.8868899163369484,
+          "previous": 0.8877776002885962,
+          "prediction": 1.0014011460994356
+        }
+      ]
+    }
+  ],
+  "raw_predictor_admissible_for_requested_step": false,
+  "fields_clipped": false,
+  "simulation_advanced": false,
+  "full_Lee_Wheeler_algorithm_implemented": false,
+  "production_adoption_verified": false,
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/measure_damage_predictor_readiness.py": "2b5f9ad41e310b9b08bc2b07563d5401c79f877dffba09831006b2ac1f87d351",
+    "validation/evidence/reference-model/KGD-constraint-profile-range-mpi4-t0p31002-r1-constraint-audits-r1-execution.json": "33be9e51706fc5b3e2c158d7ba7476b7112046c6a8319c418a5c44a1722c186e",
+    "validation/evidence/reference-model/KGD-constraint-profile-range-mpi4-t0p31002-r1-original-audits-r2-common-damage.json": "b2f122369a1456df6fb080105a6d09d3cfc3317c8126836d7956d1ab955d1856",
+    "validation/evidence/reference-model/KGD-constraint-profile-range-mpi4-t0p31002-r1-original-audits-r2-damage-history.json": "fd548752b1e3d09af46c178f9c0777c27285241b6714b249ec0367e706137afe",
+    "validation/evidence/reference-model/KGD-constraint-profile-range-mpi4-t0p31002-r1-original-audits-r2-mass.json": "620ba65e87b5f5ce91c084981bd8835ec32024888634a6acce51cb2913bf2f61",
+    "validation/evidence/reference-model/KGD-constraint-profile-range-mpi4-t0p31002-r1-original-audits-r2-admissibility.json": "58838cb33dbb4da42713847427737f8c0bcab85d3001b57bd53168ade8e51b78",
+    "validation/evidence/reference-model/KGD-constraint-profile-range-mpi4-t0p31002-r1-constraint-work-history-r1.json": "229533a760dda045521336f3f0af11004c65b7fd604bf5de15cecba75d55daa5",
+    "validation/evidence/reference-model/KGD-constraint-profile-range-mpi4-t0p31002-r1-original-audits-r2-matrix-storage.json": "b570461e1e1ff6e1c0f2b2b4e09b9464cdea304367ddabe1fef6cb73eb8fdcef",
+    "validation/evidence/reference-model/KGD-constraint-profile-range-mpi4-t0p31002-r1.json": "34a8e388b7770e8d83cd060e693bf2d8b540f0c8b3573a791e160a0018cd1c02",
+    "build/reference-model/wilson-landis/KGD-constraint-profile-range-mpi4-t0p31002-r1.e": "309bdbbeb6cd63e4445adb47f93bd19431c612bd79e0de4ccebce2b8bcfd62f4"
+  }
+}

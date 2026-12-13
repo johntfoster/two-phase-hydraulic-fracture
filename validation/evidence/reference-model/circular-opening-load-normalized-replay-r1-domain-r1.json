@@ -1,0 +1,97 @@
+{
+  "scope": "Sample all saved current-material circular opening-controlled states.\n\nUse the executed QUAD9 map and volume/face/corner samples. Reconstruct the\nexplicit-zero mineral root at the actual Q1 pressure. No positivity between\nsamples or fluid mass balance is established.\n",
+  "case": "circular-opening-load-normalized-replay-r1",
+  "passed": true,
+  "records": [
+    {
+      "time": 1.0,
+      "minimum_pore_fraction": {
+        "volume": 0.000999999983273364,
+        "face": 0.0009999998720050035,
+        "corner": 0.0009999998720357191
+      },
+      "minimum_J": 0.999999999853278,
+      "raw_damage_range": [
+        2.772579680566675e-07,
+        1.0
+      ],
+      "worst": {
+        "element": 0,
+        "kind": "face",
+        "local_coordinates": [
+          -0.7745966692414834,
+          1.0
+        ],
+        "pore_fraction": 0.0009999998720050035,
+        "J": 0.999999999853278,
+        "damage": 0.7765236362205397
+      },
+      "passed": true
+    },
+    {
+      "time": 1.01,
+      "minimum_pore_fraction": {
+        "volume": 0.0009999973985963945,
+        "face": 0.000999883551877347,
+        "corner": 0.0009998835416580654
+      },
+      "minimum_J": 0.9999998664888691,
+      "raw_damage_range": [
+        2.784452361503788e-07,
+        1.0
+      ],
+      "worst": {
+        "element": 0,
+        "kind": "corner",
+        "local_coordinates": [
+          -1.0,
+          1.0
+        ],
+        "pore_fraction": 0.0009998835416580654,
+        "J": 0.9999998664888691,
+        "damage": 0.7765697829840615
+      },
+      "passed": true
+    },
+    {
+      "time": 1.02,
+      "minimum_pore_fraction": {
+        "volume": 0.000999994805576943,
+        "face": 0.000999767141971437,
+        "corner": 0.0009997671214872694
+      },
+      "minimum_J": 0.9999997330518003,
+      "raw_damage_range": [
+        2.820055749777271e-07,
+        1.0
+      ],
+      "worst": {
+        "element": 0,
+        "kind": "corner",
+        "local_coordinates": [
+          -1.0,
+          1.0
+        ],
+        "pore_fraction": 0.0009997671214872694,
+        "J": 0.9999997330518003,
+        "damage": 0.776665278069263
+      },
+      "passed": true
+    }
+  ],
+  "all_saved_states_sampled": true,
+  "points_per_element_per_state": 25,
+  "raw_fields_used_without_clipping": true,
+  "actual_saved_Q1_pressure_used": true,
+  "global_polynomial_positivity_certificate": false,
+  "coupled_flow_or_propagation_verified": false,
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/verify_circular_opening_domain.py": "e3f722ccefa7288f2c627605d6ad864558b59f909fa2aab1ef3d9a7db33a5a94",
+    "validation/evidence/reference-model/circular-opening-load-normalized-replay-r1.json": "94554075383bb1cd26c902be07fac5f3153692065eab7262ec141aca789042e5",
+    "build/reference-model/wilson-landis/circular-opening-load-normalized-replay-r1.e": "50052261cb5e1aaf3a45fc47e2df7d95aecf11298f87f8901ace3ece12d0e7ff",
+    ".agent-runtime/reference-model/circular-opening-load-normalized-replay-r1/solid.i": "0b9d9820d8c93c32b8e895f7e8ad7e22ba053dc6b0a0ea281fec6bfa2e125764",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/model.py": "800a8ab8b723017ef1f7bc79df5a0ec383c7756217aa466d593c714122ff2bc5",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/circular_kgd_fields.py": "119d62f335eec0be4f7ab3dd709559cb5eb7ee26a0bdd961b80c51c824cad520",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/batched_pressure_potential.py": "2baa47fcebd1e163fb37d81a18c929f89560c941bcdca8813921f5b8729d6cde"
+  }
+}

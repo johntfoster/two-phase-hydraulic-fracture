@@ -1,0 +1,99 @@
+\section{Verification and implementation scope}
+\label{sec:verification}
+
+Verification applies to the constituent energy
+\eqref{eq:ct-constituent-energy}, its pressure-based reconstruction and the
+selected flow law. The single-solid constitutive checks in
+Appendix~\ref{sec:ct-native-wl-evidence} establish the exact intact reference
+correspondence and convergence to the Wilson--Landis small-opening limit.
+The constituent extension requires additional checks of both mineral roots,
+aggregate stress, shared crack forces and separate fluid storage.
+
+The implementation uses continuous quadratic displacement and enriched
+Galerkin pressure and saturation, comprising continuous linear fields plus
+one constant enrichment on each element. Separate gas and water mass rows
+must conserve their phase masses on each element. Backward Euler storage is
+formed from successive reconstructed phase masses, including their damage,
+deformation, pressure and saturation dependence.
+
+The verification sequence is constitutive derivatives and consistent
+Jacobians; fixed-phase and pure-phase reductions; a rigid gas--water
+Buckley--Leverett core flood with zero capillarity; fixed straight and oblique
+channels; and the published hydraulic-fracture comparisons. Each stage uses
+fresh evidence from this constitutive law. Comparison with Wilson--Landis
+also requires their boundary conditions, degradation data, regularization,
+flow closure and resolution assumptions. Exact agreement of the limiting
+constitutive equations alone does not establish agreement of finite-opening
+propagation histories.
+
+The compiled material suite contains fifteen states, including nonuniform
+three-dimensional deformation, a finite rotation, full damage, fixed absent
+phases with retained calibration data, admissible suction, and unequal actual and calibration solid masses. Equal constituent
+materials reproduce the single-solid response with zero measured difference.
+Rescaling a constituent's calibration fraction and its reference-mixture
+moduli together, at fixed actual mass, also leaves its response unchanged.
+The local elastic Hessian differs from scalar finite differences by less
+than $4\times10^{-10}$. The assembled volume Jacobian, including both pressure
+and saturation enrichments, has a relative Frobenius difference below
+$6.4\times10^{-8}$ from finite differences.
+
+For the rigid gas--water core flood, the centered enriched Galerkin flux and
+entropy viscosity of Appendix~\ref{sec:active-eg-entropy} give saturation
+$L^1$ errors $0.05376$, $0.03028$, and $0.01701$ at half the reference
+injection time on meshes with $16$, $32$, and $64$ cells. The corresponding
+breakthrough times are $0.69933$, $0.70641$, and $0.71123$, compared with the
+independent entropy solution $0.71931$. Elemental phase-mass-rate defects
+remain below $10^{-11}$ and accumulated phase-mass defects below
+$3.7\times10^{-14}$. Independent reconstruction of the complete-inventory
+and facet detector reproduces the prepared viscosity to within
+$2.1\times10^{-15}$. Raw saturation ranges approximately from $0.02919$ to
+$0.91019$. These values stay in the physical interval but exceed the
+initial and injected range $[0.1,0.9]$; this method has no demonstrated
+discrete maximum principle.
+
+The Brinkman pressure weight in
+Eq.~\eqref{eq:active-eg-brinkman-mobility} passes independent Fourier-rate
+Hessian and saturation-response checks, including its Darcy, fully open,
+dilute and rotated limits. Mixed quadratic-velocity/enriched-pressure
+manufactured solutions converge in the Darcy, Brinkman and Stokes limits.
+Independent elemental mass and aggregate power ledgers include the numerical
+pressure-jump work. Point-source checks reproduce the prescribed inventory
+and detector source at interior, face and vertex locations on one and two
+MPI ranks. The coupled transport Jacobian has a relative Frobenius defect
+below $2.14\times10^{-8}$ at a smooth strained state with damage held fixed.
+
+Short sealed-fracture calculations retain evolving damage, both solid
+constituents and separate compressible fluid masses. Water-only and gas--water
+cases complete $20$ time steps. In the gas--water case, independent
+finite-deformation inventory reconstruction agrees with the material to within
+$4\times10^{-16}$; accumulated phase-mass defects remain below
+$3.2\times10^{-11}$ and elemental phase-mass-rate defects below
+$1.6\times10^{-9}$. The element ledger includes the centered physical flux,
+pressure penalty, frozen entropy flux and shared point injection. Raw gas
+saturation stays between $0.0885$ and $0.1069$. These short calculations
+verify the assembled transport and storage terms; longer loading and
+propagation convergence require further evidence.
+
+Fixed-state tests recover the phase-fraction-weighted Poiseuille flux for
+water fractions from $10^{-6}$ to unity and both pure-fluid limits. A
+variable-fraction moving-skeleton test verifies the relative-flux gradient
+terms and aggregate viscous work, with work defects below
+$2\times10^{-14}$. Oblique slit patches on nonorthogonal quadratic meshes
+verify the same closure with exact end-velocity data. A constant-pressure
+patch across a discontinuous fraction gives zero flow when the face work
+in Eq.~\eqref{eq:active-velocity-pressure-face} is included. Omitting that term
+in a negative control produces the independently predicted artificial
+viscous heating.
+
+A coupled compression box retains both solids, both fluid masses, moving
+solid and fluid velocities, and enriched pressure and saturation. Its
+homogeneous solution agrees with an independent fixed-mass reconstruction;
+the phase-mass difference is below $4\times10^{-15}$ and the mechanical
+power minus stored-energy rate and viscous heating is below
+$1.4\times10^{-12}$. Its full assembled Jacobian differs from finite
+differences by less than $5.8\times10^{-8}$. A separate finite-extension and
+unloading test verifies the shared damage evolution against scalar energy
+minimization, including current-volume viscous resistance and the lower
+bound supplied by the previously accepted damage. These are constitutive
+and coupled verification results; hydraulic crack-propagation comparisons
+require the additional benchmark calculations described above.

@@ -1,0 +1,43 @@
+scope: Low-permeability capillary gas-water verification of the existing pressure evaluation
+constitutive_law_changed: false
+status: own preparation and coupled verification in progress
+authority:
+  - eq:ct-constituent-energy
+  - eq:ct-capillary-chain
+  - eq:ct-fraction-equilibrium
+  - eq:ct-damaged-grain-compliance
+  - eq:ct-flow-reference-weak
+  - eq:active-eg-phase-flux
+  - eq:active-eg-entropy-form
+configuration:
+  case: pressure-work-low-permeability-capillary-gas-water-n24-r1
+  physical_data: validation/reference_model/cases/physical-stiff-capillary-low-permeability-r1.json
+  permeability_m2: 1e-18
+  capillary_curvature_Pa: 100000
+  capillary_law_regions: intact matrix, damaged transition and fully fractured material
+  damage_multiplier_on_capillary_curvature: none
+  initial_gas_saturation: 0.25
+  mineral_bulk_modulus_Pa: 30000000000
+  fully_damaged_mineral_compliance: 1/K_s
+  water_viscosity_Pa_s: 0.001
+  gas_viscosity_Pa_s: 0.000018
+  discretization: CG1+P0 pressure and saturation; Q2 displacement and intrinsic velocities
+  pressure_face_penalty: 4
+  paired_entropy_face_penalty: 4
+  stabilization: accepted-state shared cellwise maximum; opposite volume fluxes weighted by each phase density
+  phase_appearance_or_reaction: excluded
+implementation:
+  existing_objects: active finite material, intrinsic Newtonian flow and centered paired EG/EV objects
+  guarded_entry: validation/reference_model/prepared_capillary_intrinsic_pressure_gradient.py
+  library_sha256: 47a1935953292f7330f20eb6d1237ceb8739600a6343a0f740ff537a8b158e24
+  material_region_evidence: validation/evidence/reference-model/intrinsic-capillary-matrix-and-full-damage-r1.json
+verification:
+  own_same_library_equilibrium_before_mass_initialization: required
+  exact_boundary_and_seed_transfer: required
+  accepted_state_pore_J_damage_saturation_and_density: required
+  separate_global_and_cell_phase_mass_ledgers: required
+  nodal_damage_normal_cone_and_mechanical_work: required
+  actual_pressure_gradient_fluid_work_and_damage_constraint_work: required
+  physical_opening_resolution_or_propagation_claim: none
+  comparison_with_water: same SI data except positive capillary curvature; both fluids initialized present
+  previous_8_cell_nonzero_capillary_control: different permeability; not a mesh-convergence pair

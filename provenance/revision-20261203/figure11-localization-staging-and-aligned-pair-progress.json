@@ -1,0 +1,234 @@
+{
+  "scope": "Source-grounded Figure11 geometry hypothesis, exact default preservation and opening-volume checks, and two completed bound aligned EG flow audits. Oblique/full-range comparisons remain pending.",
+  "updated_at": "2026-12-04T16:48:24.503522+00:00",
+  "source_inspection": {
+    "journal_pdf_page": 25,
+    "preprint_pdf_page": 48,
+    "insets": "Two original665x383 rasters inspected; no authoritative nodal opening values or mesh recovered",
+    "limits": "Source geometry remains unidentified; do not fit viscosity coefficients or claim exact reproduction from this experiment"
+  },
+  "default_preserved_cases": 6,
+  "geometry_volume_maximum_defect": 3.2959746043559335e-17,
+  "geometry_records": [
+    {
+      "p": 1,
+      "q": 0,
+      "node_centered": false,
+      "cells": 2976,
+      "fully_damaged_cells": 96,
+      "fully_damaged_band": [
+        -0.125,
+        0.125
+      ],
+      "total_volume_equivalent_opening": 0.010240000000000034,
+      "band_volume_equivalent_opening": 0.010240000000000034,
+      "minimum_sampled_J": 1.0
+    },
+    {
+      "p": 1,
+      "q": 0,
+      "node_centered": true,
+      "cells": 3072,
+      "fully_damaged_cells": 192,
+      "fully_damaged_band": [
+        -0.25,
+        0.25
+      ],
+      "total_volume_equivalent_opening": 0.010240000000000034,
+      "band_volume_equivalent_opening": 0.010240000000000034,
+      "minimum_sampled_J": 1.0
+    },
+    {
+      "p": 2,
+      "q": 1,
+      "node_centered": false,
+      "cells": 3408,
+      "fully_damaged_cells": 144,
+      "fully_damaged_band": [
+        -0.2795084971874737,
+        0.2795084971874737
+      ],
+      "total_volume_equivalent_opening": 0.010239999999999996,
+      "band_volume_equivalent_opening": 0.010239999999999996,
+      "minimum_sampled_J": 1.0
+    },
+    {
+      "p": 2,
+      "q": 1,
+      "node_centered": true,
+      "cells": 3456,
+      "fully_damaged_cells": 192,
+      "fully_damaged_band": [
+        -0.33541019662496846,
+        0.33541019662496846
+      ],
+      "total_volume_equivalent_opening": 0.010239999999999996,
+      "band_volume_equivalent_opening": 0.010239999999999992,
+      "minimum_sampled_J": 1.0
+    },
+    {
+      "p": 1,
+      "q": 1,
+      "node_centered": false,
+      "cells": 3128,
+      "fully_damaged_cells": 136,
+      "fully_damaged_band": [
+        -0.2651650429449553,
+        0.2651650429449553
+      ],
+      "total_volume_equivalent_opening": 0.010240000000000011,
+      "band_volume_equivalent_opening": 0.010240000000000011,
+      "minimum_sampled_J": 1.0
+    },
+    {
+      "p": 1,
+      "q": 1,
+      "node_centered": true,
+      "cells": 3060,
+      "fully_damaged_cells": 204,
+      "fully_damaged_band": [
+        -0.35355339059327373,
+        0.35355339059327373
+      ],
+      "total_volume_equivalent_opening": 0.010240000000000013,
+      "band_volume_equivalent_opening": 0.010240000000000013,
+      "minimum_sampled_J": 1.0
+    }
+  ],
+  "domain_audit": "validation/evidence/reference-model/orientation-localization-domain-audit.json",
+  "aligned_cases": [
+    {
+      "case": "orientation-localization-v2-p1q0-between-nodes",
+      "flow": 8.9482378881875e-08,
+      "conductance_over_Poiseuille": 1.0000435137958263,
+      "maximum_cell_mass_rate_defect": 4.526731132827032e-20,
+      "relative_work_defect": 4.887333706857019e-13,
+      "band_opening": 0.010239999999999968
+    },
+    {
+      "case": "orientation-localization-v2-p1q0-node-centered",
+      "flow": 8.97581382627125e-08,
+      "conductance_over_Poiseuille": 1.0031253650342578,
+      "maximum_cell_mass_rate_defect": 9.685438114048152e-21,
+      "relative_work_defect": 7.363572670703922e-14,
+      "band_opening": 0.01024000000000019
+    }
+  ],
+  "aligned_relative_flow_change": 0.003081717141220963,
+  "old_aligned_result_reproduced_exactly": true,
+  "geometry_qualification": "Opening localization, prescribed damage support and discrete outer boundary placement change together; nominal spacing/domain settings and full opening volume are shared, not all physical fields or actual outer bounds.",
+  "monitoring": {
+    "first_attempt": "Flowexit0 but monitor output-path typo caused missing actual loader map; unbound output/source retained, excluded from verified pairs",
+    "active_controller_pid": 3731452,
+    "active_controller_state": {
+      "status": "running_mass-work",
+      "pid": 3731452,
+      "completed": [
+        "orientation-localization-v2-p1q0-between-nodes",
+        "orientation-localization-v2-p1q0-node-centered"
+      ],
+      "updated_at": "2026-12-04T16:47:26.021863+00:00",
+      "case": "orientation-localization-v2-p2q1-between-nodes",
+      "child_pid": 3761073,
+      "command": [
+        "python3",
+        ".agent-runtime/orientation-localization-cohort-v2/validation/reference_model/wilson_landis/verify_orientation.py",
+        "orientation-localization-v2-p2q1-between-nodes"
+      ]
+    },
+    "analysis_observer_pid": 3753531,
+    "analysis_after_gate": "Observer runs frozen comparison only after six audited cases; plot rendering then requires root visual inspection before dossier integration"
+  },
+  "other_latest_saved_times": {
+    "kgd": 0.036359375,
+    "fixed_start_time_refinement": 0.42
+  },
+  "processes": [
+    {
+      "pid": 3731452,
+      "state": "S",
+      "birth": "45953411",
+      "command": "python3 .agent-runtime/orientation-localization-cohort-v2/validation/reference_model/wilson_landis/run_orientation_localization.py "
+    },
+    {
+      "pid": 3753531,
+      "state": "S",
+      "birth": "45982978",
+      "command": "python3 .agent-runtime/finish-orientation-localization-v2-analysis.py "
+    },
+    {
+      "pid": 3550153,
+      "state": "S",
+      "birth": "45755051",
+      "command": "/usr/bin/python3 validation/reference_model/wilson_landis/restart_interrupted_kgd.py "
+    },
+    {
+      "pid": 3561896,
+      "state": "S",
+      "birth": "45774533",
+      "command": "/usr/bin/python3 .agent-runtime/finite-well-time-study-cohort/run_finite_well_time_study.py "
+    },
+    {
+      "pid": 3620439,
+      "state": "S",
+      "birth": "45848506",
+      "command": "python3 validation/reference_model/wilson_landis/run_merger_h1_study.py "
+    },
+    {
+      "pid": 3443277,
+      "state": "R",
+      "birth": "45562837",
+      "command": "python3 .agent-runtime/finite-well-cohort/validation/reference_model/verify_finite_well_transport.py finite-well-gas-water-n32-dt0p01-mpi4-t3p2 --evidence-name finite-well-gas-water-n32-dt0p01-mpi4-t3p2-mass "
+    },
+    {
+      "pid": 2972454,
+      "state": "S",
+      "birth": "44539555",
+      "command": "python3 .agent-runtime/run-figure5-integration-study.py --name figure5-a5-h0p2-lobatto9-through-peak --order FIFTEENTH --end 1 --parent figure5-a5-h0p2-lobatto9-prefix-t0p25 --capacity 15 "
+    },
+    {
+      "pid": 3110899,
+      "state": "S",
+      "birth": "44929760",
+      "command": "python3 .agent-runtime/run-figure5-a10-integration-study.py --name figure5-a10-h0p2-lobatto7-stable-storage-through-peak --order ELEVENTH --end 1 --capacity 15 "
+    },
+    {
+      "pid": 2360163,
+      "state": "R",
+      "birth": "42882967",
+      "command": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/toughness-workspace-cohort/moose_app/four_phase_fracture-opt --n-threads=1 -i .agent-runtime/reference-model/wilson-landis/kgd-printed-toughness-corner-R40-h0p5-mpi2-workspace400-t0p1.i Outputs/file_base=build/reference-model/wilson-landis/kgd-printed-toughness-corner-R40-h0p5-mpi2-workspace400-t0p1 "
+    },
+    {
+      "pid": 2360164,
+      "state": "R",
+      "birth": "42882968",
+      "command": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/toughness-workspace-cohort/moose_app/four_phase_fracture-opt --n-threads=1 -i .agent-runtime/reference-model/wilson-landis/kgd-printed-toughness-corner-R40-h0p5-mpi2-workspace400-t0p1.i Outputs/file_base=build/reference-model/wilson-landis/kgd-printed-toughness-corner-R40-h0p5-mpi2-workspace400-t0p1 "
+    }
+  ],
+  "source_sha256": {
+    "validation/evidence/reference-model/orientation-node-localization-staging.json": "75b6e1b6aba8d8593de0366149fbdb431eb66463b190554a443e18c314ab2e62",
+    "validation/evidence/reference-model/orientation-localization-volume-verification.json": "1ff50aeb68f4f1d65a113bf6acc4063b28497043f11d0a3be0a45ab97d3fc5e6",
+    "validation/evidence/reference-model/orientation-localization-domain-audit.json": "3716da49f300f0204be6259689f8cd794317d0914f9debfa3a4f595690fb263e",
+    "provenance/revision-20261203/orientation-localization-v1-loader-monitor-failure.json": "6b7bb92cf41f1b146729820809584eee7c78412a01a8ec4f81a37a3850b42617",
+    "references/notes/figure11-localization-geometry.md": "9a7395c0de5799edf23c1fd89795959eeafaf2cbd06814a7758f4f02ff809e36",
+    ".agent-runtime/orientation-localization-cohort/manifest.json": "c5ef5210cb0449919aba9ece7a7ad9f5678e370ecc7006f15239dc7f94166b16",
+    ".agent-runtime/orientation-localization-cohort-v2/manifest.json": "677a94feb37ab8458d99b33e25917d7e70a1629b99df44f0acc281f66957a539",
+    ".agent-runtime/orientation-localization-v2-detached-handle.json": "48937f318b1626b13a086f92e56a9b59cf3cd19bff0d4e592410b771457fd297",
+    ".agent-runtime/orientation-localization-analysis-cohort/manifest.json": "93a02080b82a77e6efbdb2f236704a882f971a59a8a2127f6617f5745f0ce3c7",
+    ".agent-runtime/finish-orientation-localization-v2-analysis.py": "355f8043487a96adafd21515fdf3add1e72d22586ca82c2717ce101bf96e3409",
+    "validation/reference_model/wilson_landis/compare_orientation_localization.py": "c13cc568f001124cfec5b79767e9c4d476be8d1a1cde473155e9f58b56f31e12",
+    "references/pdfs/wilson-landis-2016-phase-field-modeling-hydraulic-fracture-journal.pdf": "c09f70bfe707a969e22cabc0fbe376154824f3523e86d92400dc50d152580d6a",
+    "references/pdfs/Wilson & Landis 2016 - Phase Field Modeling of Hydraulic Fracture.pdf": "7ad6a00eea04d1b9f8cb6d3ddc123354d293bb422494f162abb21a00793a9e5c",
+    ".agent-runtime/wilson-landis-figure11-geometry-inspection.png": "926b9b1da35c73109e9dbc134ed9547c4b8b03cbb210e5b4033c7c98dfe5eeb0",
+    ".agent-runtime/research/wl-figure11-inset-6427.png": "1fa0e15ff537fae25d48508f39f673f2f369cc2920a32e1f113da4cb5a56bc04",
+    ".agent-runtime/research/wl-figure11-inset-6430.png": "0681a8ba55041d84d9906976573b0bd88226e7aaff24643cc82327b46b121e52",
+    "validation/evidence/reference-model/orientation-localization-v2-p1q0-between-nodes.json": "7e7cc62a10d0bdb3960b0d2edf9839a092784dce014437790bb1ca19d511aa79",
+    "validation/evidence/reference-model/orientation-localization-v2-p1q0-between-nodes-mass-work.json": "de00833d9aff8cd19fd17c223f457e0996ffdd6f050d8047b4fdc2f45138dad2",
+    "validation/evidence/reference-model/orientation-localization-v2-p1q0-between-nodes-geometry.json": "74b3c3ffd1ad4f431aae44a524498525ee7a45619eb78b3af322275e2306f5eb",
+    ".agent-runtime/orientation-localization-v2-p1q0-between-nodes-actual-loader.json": "aa842e29c79f197ba19e168cfc1ff3f21b7c9a861cd155cdbf027705969cb7bd",
+    "validation/evidence/reference-model/orientation-localization-v2-p1q0-node-centered.json": "58a77fb6a55b81b5c3e3d9f1816c0a2fd49c1fd32b6e66b79c0841c2ee053002",
+    "validation/evidence/reference-model/orientation-localization-v2-p1q0-node-centered-mass-work.json": "be4acf8d02cbdca74d1d03a023bcf5e2b093d813cf0eaa228a1fed4eb672b556",
+    "validation/evidence/reference-model/orientation-localization-v2-p1q0-node-centered-geometry.json": "1582150a6b65471a531ad433c9b764b2bb6576b92c65a5f1e4fbf91b19ccaebd",
+    ".agent-runtime/orientation-localization-v2-p1q0-node-centered-actual-loader.json": "fb5c2562dcee0c1b48f2586b9eaf53e873f9e7567da932125e80add861a7013b"
+  }
+}

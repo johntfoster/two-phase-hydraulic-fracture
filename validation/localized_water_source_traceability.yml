@@ -1,0 +1,24 @@
+scope: Source-support and reference-mesh controls for physical water loading
+equations:
+  - eq:ct-constituent-energy
+  - eq:ct-mass-weak
+  - eq:ct-flow-reference-weak
+  - eq:ct-damage
+  - eq:ct-damaged-grain-compliance
+case: pressure-work-compliant-skeleton-low-permeability-localwell-n48-t1-r1
+physical_data: validation/reference_model/cases/physical-compliant-skeleton-water-low-permeability-r1.json
+material_and_viscosity_change: none
+reference_mesh: 48 by 48 quadratic quadrilaterals, 0.125 mm spacing
+source: Centered normalized separable quartic, 0.125 mm reference half-width
+source_reference_volume_rate_per_thickness: 1e-8 m2/s
+source_support_faces: Aligned with generated element faces
+source_normalization_check: Independent analytic integral and Gauss12
+actual_input_contract: localwell-n48-actual-static-input-contract-r1
+preparation: Full same-library equilibrium, using accepted24 fields only as an initial guess
+preparation_equilibrium_gate: pressure-work-compliant-skeleton-low-permeability-localwell-n48-preparation-r1-equilibrium-r1
+preparation_domain_gate: pressure-work-compliant-skeleton-low-permeability-localwell-n48-preparation-r1-domain-r1
+loading_acceptance: Original transfer, domain, separate mass, damage and active-operator work gates
+source_support_is_measured_opening: false
+same_mesh_broad_source_control_complete: false
+source_effect_isolated_from_mesh_refinement: false
+propagation_or_opening_resolution_verified: false

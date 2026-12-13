@@ -1,0 +1,131 @@
+{
+  "scope": "Test framework projection of an out-of-bounds Newton predictor.\n\nSolve a spatially uniform bounded scalar ODE, not fracture physics. The raw\nthird-step guess is1.1 with upper bound1. A logarithmic material guard is\nfinite through1 and invalid at1.1. The unbounded negative control must fail.\nNo accepted field is modified after solving.\n",
+  "passed": true,
+  "raw_third_step_predictor": 1.1,
+  "upper_bound": 1.0,
+  "runs": [
+    {
+      "label": "bounded",
+      "exit_code": 0,
+      "command": [
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/damaged-grain-compliance-cohort-r1/moose_app/four_phase_fracture-opt",
+        "--n-threads=1",
+        "-i",
+        ".agent-runtime/reference-model/wilson-landis/KGD-predictor-bound-projection-r1/bounded/control.i",
+        "Outputs/file_base=.agent-runtime/reference-model/wilson-landis/KGD-predictor-bound-projection-r1/bounded/solution"
+      ],
+      "predictor_applied": true,
+      "saved_times": [
+        0.0,
+        1.0,
+        2.0,
+        3.0
+      ],
+      "values": [
+        [
+          0.2,
+          0.2
+        ],
+        [
+          0.49999999999999994,
+          0.5
+        ],
+        [
+          0.7999999999999998,
+          0.8
+        ],
+        [
+          1.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "label": "unbounded_negative_control",
+      "exit_code": 1,
+      "command": [
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/damaged-grain-compliance-cohort-r1/moose_app/four_phase_fracture-opt",
+        "--n-threads=1",
+        "-i",
+        ".agent-runtime/reference-model/wilson-landis/KGD-predictor-bound-projection-r1/unbounded_negative_control/control.i",
+        "Outputs/file_base=.agent-runtime/reference-model/wilson-landis/KGD-predictor-bound-projection-r1/unbounded_negative_control/solution"
+      ],
+      "predictor_applied": true,
+      "saved_times": [
+        0.0,
+        1.0,
+        2.0,
+        2.5,
+        2.625,
+        2.65625,
+        2.6640625,
+        2.666015625,
+        2.66650390625,
+        2.6666259765625,
+        2.666656494140625
+      ],
+      "values": [
+        [
+          0.2,
+          0.2
+        ],
+        [
+          0.49999999999999994,
+          0.5
+        ],
+        [
+          0.7999999999999998,
+          0.8
+        ],
+        [
+          0.9499999999999997,
+          0.9500000000000002
+        ],
+        [
+          0.9874999999999996,
+          0.9875000000000003
+        ],
+        [
+          0.9968749999999996,
+          0.9968750000000004
+        ],
+        [
+          0.9992187499999996,
+          0.9992187500000004
+        ],
+        [
+          0.9998046874999996,
+          0.9998046875000004
+        ],
+        [
+          0.9999511718749996,
+          0.9999511718750004
+        ],
+        [
+          0.9999877929687496,
+          0.9999877929687504
+        ],
+        [
+          0.9999969482421871,
+          0.9999969482421879
+        ]
+      ]
+    }
+  ],
+  "physical_fracture_validation": false,
+  "accepted_solution_clipping_used": false,
+  "library_unchanged": true,
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/verify_predictor_bound_projection_r1.py": "7e703bb21c1f8af8d47f0d246cb9b3b35bb7a0a128cf52555a93bfdb188253e1",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/damaged-grain-compliance-cohort-r1/moose_app/four_phase_fracture-opt": "57e4f75b92a5bfb03969808d73a10c0b24f043e1af08ef3246019d127d5c375a",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/damaged-grain-compliance-cohort-r1/moose_app/lib/libfour_phase_fracture-opt.so.0": "f79f04a964e664433c6c673316f7dcf7b783399ac11807743939f6bba34284a5",
+    ".agent-runtime/moose/framework/src/predictors/SimplePredictor.C": "a69a2a86549e1efcfd4317c0cd7fcb4baf0544205d5035dc1e327263498bb8bf",
+    ".agent-runtime/moose/framework/src/systems/NonlinearSystemBase.C": "1a3cc3bf0b597b7fcb09b119e48362d2054ffc22d2ca10492984565840e74fbf",
+    ".agent-runtime/reference-model/wilson-landis/KGD-predictor-bound-projection-r1/bounded/solution.e": "cd676c1bb9a86d4532c4bfe96b6fa3dea9ab75394bcfcb67934427aa042dffd6",
+    ".agent-runtime/reference-model/wilson-landis/KGD-predictor-bound-projection-r1/bounded/control.i": "fbe184fd95b978bf429d5f90d431e94c6f98c002cee90f96ca4c3efd995c74fd",
+    ".agent-runtime/reference-model/wilson-landis/KGD-predictor-bound-projection-r1/bounded/control.log": "ce4e1500c513a5ff870a5752ee20ea970d6a8517e7436e27f81dde4bfbf3fd7f",
+    ".agent-runtime/reference-model/wilson-landis/KGD-predictor-bound-projection-r1/unbounded_negative_control/solution.e": "9aa4f529a0f929d6460dc6dfc120f6b54e34230cb68372d8e0934cceb0e3e128",
+    ".agent-runtime/reference-model/wilson-landis/KGD-predictor-bound-projection-r1/unbounded_negative_control/control.i": "edf33b0e03c54f536f98a76965271fe4f700358cd5d085efd378e86c396af495",
+    ".agent-runtime/reference-model/wilson-landis/KGD-predictor-bound-projection-r1/unbounded_negative_control/control.log": "85716aa4bd0fb2130ba9c5eee7415ecc2bfb35c04b93dfa081c42c024fe63115"
+  }
+}

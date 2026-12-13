@@ -1,0 +1,135 @@
+{
+  "case": "pressure-work-compliant-skeleton-low-permeability-localwell-n48-t1-r1",
+  "stage": "all_eight_loading_checks_passed",
+  "started_unix": 1796874747.0083444,
+  "passed": true,
+  "stages": [
+    {
+      "label": "transfer",
+      "command": [
+        "/home/jfoster/miniconda3/envs/moose/bin/python3",
+        "validation/reference_model/verify_prepared_intrinsic_transfer.py",
+        "pressure-work-compliant-skeleton-low-permeability-localwell-n48-t1-r1",
+        "--require-exact-boundary",
+        "--require-exact-seed",
+        "--name",
+        "pressure-work-compliant-skeleton-low-permeability-localwell-n48-t1-r1-transfer-r1"
+      ],
+      "exit_code": 0,
+      "receipt": "validation/evidence/reference-model/pressure-work-compliant-skeleton-low-permeability-localwell-n48-t1-r1-transfer-r1.json",
+      "reused_immutable_stage": true
+    },
+    {
+      "label": "domain",
+      "command": [
+        "/home/jfoster/miniconda3/envs/moose/bin/python3",
+        "validation/reference_model/audit_qualified_compliant_domain.py",
+        "pressure-work-compliant-skeleton-low-permeability-localwell-n48-t1-r1",
+        "--name",
+        "pressure-work-compliant-skeleton-low-permeability-localwell-n48-t1-r1-domain-r1"
+      ],
+      "exit_code": 0,
+      "receipt": "validation/evidence/reference-model/pressure-work-compliant-skeleton-low-permeability-localwell-n48-t1-r1-domain-r1.json",
+      "reused_immutable_stage": true
+    },
+    {
+      "label": "mass",
+      "command": [
+        "/home/jfoster/miniconda3/envs/moose/bin/python3",
+        "validation/reference_model/audit_batched_compliant_mass_r2.py",
+        "pressure-work-compliant-skeleton-low-permeability-localwell-n48-t1-r1",
+        "--name",
+        "pressure-work-compliant-skeleton-low-permeability-localwell-n48-t1-r1-mass-r1"
+      ],
+      "exit_code": 0,
+      "receipt": "validation/evidence/reference-model/pressure-work-compliant-skeleton-low-permeability-localwell-n48-t1-r1-mass-r1.json",
+      "reused_immutable_stage": true
+    },
+    {
+      "label": "mechanical",
+      "command": [
+        "/home/jfoster/miniconda3/envs/moose/bin/python3",
+        "validation/reference_model/audit_scalar_root_batched_mechanical.py",
+        "pressure-work-compliant-skeleton-low-permeability-localwell-n48-t1-r1",
+        "--name",
+        "pressure-work-compliant-skeleton-low-permeability-localwell-n48-t1-r1-mechanical-r1"
+      ],
+      "exit_code": 1,
+      "receipt": "validation/evidence/reference-model/pressure-work-compliant-skeleton-low-permeability-localwell-n48-t1-r1-mechanical-r1.json",
+      "reused_immutable_stage": true
+    },
+    {
+      "label": "damage-ledger",
+      "exit_code": 0,
+      "receipt": "validation/evidence/reference-model/localwell-n48-stationary-damage-ledger-r2.json",
+      "qualification": "exact no-load equilibrium repeat; loaded relative gates unchanged"
+    },
+    {
+      "label": "constrained-work",
+      "exit_code": 0,
+      "command": [
+        "/home/jfoster/miniconda3/envs/moose/bin/python3",
+        "validation/reference_model/audit_intrinsic_pressure_gradient_mechanical.py",
+        "pressure-work-compliant-skeleton-low-permeability-localwell-n48-t1-r1",
+        "--raw-mechanical",
+        "pressure-work-compliant-skeleton-low-permeability-localwell-n48-t1-r1-mechanical-r1",
+        "--nodal-ledger",
+        "localwell-n48-stationary-damage-ledger-r2",
+        "--domain-gate",
+        "pressure-work-compliant-skeleton-low-permeability-localwell-n48-t1-r1-domain-r1",
+        "--pressure-reader-qualification",
+        "intrinsic-pressure-compiled-work-pairing-r1",
+        "--name",
+        "pressure-work-compliant-skeleton-low-permeability-localwell-n48-t1-r1-constrained-work-r2"
+      ],
+      "receipt": "validation/evidence/reference-model/pressure-work-compliant-skeleton-low-permeability-localwell-n48-t1-r1-constrained-work-r2.json"
+    },
+    {
+      "label": "fluid-work",
+      "exit_code": 0,
+      "command": [
+        "/home/jfoster/miniconda3/envs/moose/bin/python3",
+        "validation/reference_model/audit_intrinsic_pressure_gradient_fluid.py",
+        "pressure-work-compliant-skeleton-low-permeability-localwell-n48-t1-r1",
+        "--mechanical",
+        "pressure-work-compliant-skeleton-low-permeability-localwell-n48-t1-r1-constrained-work-r2",
+        "--name",
+        "pressure-work-compliant-skeleton-low-permeability-localwell-n48-t1-r1-fluid-work-r2"
+      ],
+      "receipt": "validation/evidence/reference-model/pressure-work-compliant-skeleton-low-permeability-localwell-n48-t1-r1-fluid-work-r2.json"
+    },
+    {
+      "label": "fluid-constraint-work",
+      "exit_code": 0,
+      "command": [
+        "/home/jfoster/miniconda3/envs/moose/bin/python3",
+        "validation/reference_model/audit_fluid_damage_constraint_work.py",
+        "pressure-work-compliant-skeleton-low-permeability-localwell-n48-t1-r1",
+        "--fluid",
+        "pressure-work-compliant-skeleton-low-permeability-localwell-n48-t1-r1-fluid-work-r2",
+        "--mechanical",
+        "pressure-work-compliant-skeleton-low-permeability-localwell-n48-t1-r1-constrained-work-r2",
+        "--name",
+        "pressure-work-compliant-skeleton-low-permeability-localwell-n48-t1-r1-fluid-constraint-work-r2"
+      ],
+      "receipt": "validation/evidence/reference-model/pressure-work-compliant-skeleton-low-permeability-localwell-n48-t1-r1-fluid-constraint-work-r2.json"
+    }
+  ],
+  "observed_unix": 1796874943.4287672,
+  "original_relative_idle_failure_preserved": true,
+  "loaded_interval_force_gates_unchanged": true,
+  "work_tolerances_unchanged": true,
+  "propagation_verified": false,
+  "physical_opening_resolution_verified": false,
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/audit-localwell-n48-stationary-ledger-r2.py": "93a62e25d9b2623874d533a9a9571de6adf331044fa3a2e755b21fa09a44fe0d",
+    "validation/evidence/reference-model/localwell-n48-stationary-damage-ledger-r2.json": "7f9d124261ea5d26d14ab167c945b9d16cd4e8b85fd2498481b64a92c35bec3d",
+    "validation/evidence/reference-model/pressure-work-compliant-skeleton-low-permeability-localwell-n48-t1-r1-transfer-r1.json": "bdc55c2abea05825066cc3d2213817096cfe6d428f849d36e6dc2fa124ef2f74",
+    "validation/evidence/reference-model/pressure-work-compliant-skeleton-low-permeability-localwell-n48-t1-r1-domain-r1.json": "4584a4cb4cbc8047b9cccde42df773c14538706400b6923042a4667171e7b02e",
+    "validation/evidence/reference-model/pressure-work-compliant-skeleton-low-permeability-localwell-n48-t1-r1-mass-r1.json": "34c06970baba55f1e2a3ce8fc42de01341db5e3b3d0072f33db5dd1a4a0d845f",
+    "validation/evidence/reference-model/pressure-work-compliant-skeleton-low-permeability-localwell-n48-t1-r1-mechanical-r1.json": "b9b9c875969dc8b2dbc1e7d3917ea2e2141c6b1745b7d2ccf2ae70e8216b6216",
+    "validation/evidence/reference-model/pressure-work-compliant-skeleton-low-permeability-localwell-n48-t1-r1-constrained-work-r2.json": "348cfe9d4b6d13cc2bfe66165076372781816e3ce7ae0dada0eebfcf933c22de",
+    "validation/evidence/reference-model/pressure-work-compliant-skeleton-low-permeability-localwell-n48-t1-r1-fluid-work-r2.json": "b46d6cf49d971da975fa0b2b0e96fa299d6e69c5a8560e218b6b27389104190c",
+    "validation/evidence/reference-model/pressure-work-compliant-skeleton-low-permeability-localwell-n48-t1-r1-fluid-constraint-work-r2.json": "a91b9367e73a188392892869bf65dd41f411eb72a8185fff50825030cdcc32e7"
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "passed": true,
+  "scope": "Fixed-state facet controls at4/100/1000 and actual paired fracture reader regression at4. No PDE verification at100/1000.",
+  "fixed_state_controls": [
+    {
+      "penalty": 4.0,
+      "phase_flux": {
+        "g": 0.34900000000000003,
+        "w": -1.2635
+      },
+      "phase_work": {
+        "g": 0.06320000000000002,
+        "w": -0.60805
+      },
+      "equal_density_total": 0.0,
+      "old_penalty_negative_control": 0.0
+    },
+    {
+      "penalty": 100.0,
+      "phase_flux": {
+        "g": 9.565,
+        "w": -35.247499999999995
+      },
+      "phase_work": {
+        "g": 1.9064,
+        "w": -17.600049999999996
+      },
+      "equal_density_total": 0.0,
+      "old_penalty_negative_control": 33.983999999999995
+    },
+    {
+      "penalty": 1000.0,
+      "phase_flux": {
+        "g": 95.965,
+        "w": -353.8475
+      },
+      "phase_work": {
+        "g": 19.186400000000003,
+        "w": -176.90005000000002
+      },
+      "equal_density_total": 0.0,
+      "old_penalty_negative_control": 352.584
+    }
+  ],
+  "baseline_regressions": {
+    "mass": {
+      "passed": true,
+      "compared_numbers": 19,
+      "maximum_absolute_difference": 0.0
+    },
+    "fluid-work": {
+      "passed": true,
+      "compared_numbers": 89,
+      "maximum_absolute_difference": 0.0
+    }
+  },
+  "fracture_PDE_sensitivity_at_100_or_1000_verified": false,
+  "bindings": {
+    "validation/evidence/reference-model/both-phase-ev-gas-water-n24-four-step-r1-mass-r1.json": "7e4c24852ab0f7b546268e0c977a1702c007a33262350da2f5f718bfa87f0893",
+    "validation/evidence/reference-model/both-phase-ev-fracture-input-penalty4-mass-r1.json": "4363ce8346f100ee10100f93ceafecd882bda27b464b5c0de39291680b4c2f51",
+    "validation/evidence/reference-model/both-phase-ev-gas-water-n24-four-step-r1-fluid-work-r1.json": "4be9b40a385440110bcef398ab80d0cd5d7f93351a85dc3f13e813df75b147c5",
+    "validation/evidence/reference-model/both-phase-ev-fracture-input-penalty4-fluid-work-r1.json": "468dc6a84d12a4761cc140bfd6f195fc28730988dfe292c3904c7eb7240988e5",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/verify_penalty_aware_fracture_readers.py": "eb2101458e8af70a91ffadec7fbad859489235ee250be1391ed8a77557512c3e",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/audit_penalty_aware_fracture.py": "c9158c915f3c19b88f64c8c841d74c8d0ced6b294156f8e31969b2f1df633369",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/both_phase_entropy_forms.py": "55010de325da05d6e80ecc9e3b5635f0d0f9317c1cb0d6432f4e987376f6f50c",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/fracture_entropy_penalty_input.py": "98cdd940ff3b6e593444a0ba80693ec2cf8ef13a8657f298c116eeccf8dbc834"
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "scope": "Compare a static solver's initial deformation with its source equilibrium.\n\nDifferentiate both Q2 fields on their actual reference maps. A nonmatching\nnodal transfer can preserve displacement values while changing gradients.\nNo transferred solver guess is treated as a physical loading state.\n",
+  "case": "one-solid-intrinsic-mesh-guess-normal336-via168-r2-prepare",
+  "source_case": "one-solid-intrinsic-mesh-guess-normal168-via126-r1-prepare",
+  "target_execution_exit_code": 0,
+  "volume_sample_points_per_element": 9,
+  "minimum_target_initial_J_witness": {
+    "target_initial_J": 0.9953860730292355,
+    "source_final_J_at_same_reference_point": 0.9953860730292375,
+    "reference_point": [
+      3.084526249034443,
+      3.0153734337826354
+    ],
+    "target_element": 2932,
+    "target_local_coordinate": [
+      -0.7745966692414834,
+      0.7745966692414834
+    ],
+    "target_F": [
+      [
+        0.9966092028824539,
+        -0.0014054671193943088
+      ],
+      [
+        0.0009413637643590629,
+        0.9987713810935167
+      ]
+    ],
+    "source_F": [
+      [
+        0.9966092028824539,
+        -0.001405467119395189
+      ],
+      [
+        0.0009413637643590855,
+        0.9987713810935188
+      ]
+    ],
+    "displacement_error": 1.734723475976807e-18,
+    "gradient_error": 2.1094237467877974e-15
+  },
+  "minimum_source_final_J_at_target_volume_samples": 0.9953860730292374,
+  "maximum_displacement_difference": 6.93930789340963e-08,
+  "maximum_deformation_gradient_difference": 8.219998589797939e-06,
+  "physical_loading_history": false,
+  "coupled_flow_verified": false,
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/diagnose_static_mesh_transfer.py": "68a214796528758ed575a33b62f4365d285c1c2ece8f7790cf1da97196ca6175",
+    "validation/evidence/reference-model/one-solid-intrinsic-mesh-guess-normal336-via168-r2-prepare.json": "918a497f01e8d59d3117e664e0bc7a53f616dcb952fa6bb9196d3b478fe95d1b",
+    "validation/evidence/reference-model/one-solid-intrinsic-mesh-guess-normal168-via126-r1-prepare.json": "a961a75ade43f85ca689c204dd630d16dbe8ecf7ea0f86ff2c598a33c3cc5847",
+    "build/reference-model/one-solid-intrinsic-mesh-guess-normal336-via168-r2-prepare.e": "629b6d00592f226506265ddcdf3f3dc189f9f7e5424a745293d2fd84b537d997",
+    "build/reference-model/one-solid-intrinsic-mesh-guess-normal168-via126-r1-prepare.e": "b062cef01cdb7c0943d0b949d2b3fa0eba5c55c0105866fb82547e1a93759114",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/transverse_mesh.py": "d440872463d02f556df91c0045d0a16d53552f768c5dbd7f19a0a9271114bc85",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/circular_mesh.py": "b93ee25666c89977c9bf878dc921084b26c6c168be343f2b7f016c90ccda209f"
+  }
+}

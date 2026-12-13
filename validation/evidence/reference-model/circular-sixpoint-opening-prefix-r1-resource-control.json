@@ -1,0 +1,51 @@
+{
+  "scope": "Fresh six-point Gauss mechanical opening prefix at the recorded three-point control displacements; independent history/domain/work and comparison pending. No source-figure or flow acceptance.",
+  "command": [
+    ".agent/shared/skills/setup-moose-conda/scripts/moose_conda_env.sh",
+    "run",
+    "--",
+    "python3",
+    "validation/reference_model/wilson_landis/load_circular_opening_control.py",
+    "circular-sixpoint-energy-normalized-preparation-r2",
+    "--name",
+    "circular-sixpoint-opening-prefix-r1",
+    "--equilibrium-gate",
+    "circular-sixpoint-energy-normalized-preparation-r2-equilibrium-r1",
+    "--domain-gate",
+    "circular-sixpoint-energy-normalized-preparation-r2-domain-r1",
+    "--reference-case",
+    "circular-energy-normalized-opening-replay-r1",
+    "--reference-work-gate",
+    "circular-stable-gradient-opening-work-control-r1"
+  ],
+  "process_address_space_limit_bytes": 8589934592,
+  "global_memory_floor_bytes": 6442450944,
+  "worker_placements": [
+    {
+      "pid": 421066,
+      "birth_ticks": 10308425,
+      "rank": 0,
+      "cpu": 5,
+      "limits": "Limit                     Soft Limit           Hard Limit           Units     \nMax cpu time              unlimited            unlimited            seconds   \nMax file size             unlimited            unlimited            bytes     \nMax data size             unlimited            unlimited            bytes     \nMax stack size            8388608              unlimited            bytes     \nMax core file size        0                    unlimited            bytes     \nMax resident set          unlimited            unlimited            bytes     \nMax processes             254756               254756               processes \nMax open files            1048576              1048576              files     \nMax locked memory         8414863360           8414863360           bytes     \nMax address space         8589934592           8589934592           bytes     \nMax file locks            unlimited            unlimited            locks     \nMax pending signals       254756               254756               signals   \nMax msgqueue size         819200               819200               bytes     \nMax nice priority         0                    0                    \nMax realtime priority     0                    0                    \nMax realtime timeout      unlimited            unlimited            us        \n"
+    }
+  ],
+  "started_unix": 1796650775.8703892,
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/run-circular-sixpoint-opening-prefix-r1.py": "fe03ef6dffb481f48915eacebc8ff0c4e66aca56b2c31063727cc79085ab3dd2",
+    "validation/reference_model/wilson_landis/load_circular_opening_control.py": "a099f788c7c06e250634f56889cdcd089196c64ff6bec382a711a7941429cf18"
+  },
+  "child": {
+    "pid": 419563,
+    "birth_ticks": 10306057
+  },
+  "observed_unix": 1796651642.6048906,
+  "MemAvailable_bytes": 43454402560,
+  "owned_mpi": {
+    "pid": 421048,
+    "birth_ticks": 10308419
+  },
+  "stage": "loading_terminal",
+  "wrapper_exit_code": 0,
+  "finished_unix": 1796651643.6062975,
+  "source_figure_agreement_verified": false
+}

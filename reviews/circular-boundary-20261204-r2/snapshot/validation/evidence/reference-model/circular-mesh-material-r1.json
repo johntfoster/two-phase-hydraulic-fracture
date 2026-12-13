@@ -1,0 +1,102 @@
+{
+  "scope": "Single conforming quarter-disk QUAD9 mesh and constant finite-deformation four-phase material probes. Geometry/read/implementation gate, not a coupled circular DtN or fracture result.",
+  "equations": "Existing active constituent energy and fluid EOS; no new physics or MOOSE object.",
+  "app": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/active-property-cohort/moose_app/four_phase_fracture-opt",
+  "app_sha256": "7ac436fb61aabde7950da0afb253c1204dbb400ac2e36f334ba610dfeaabf373",
+  "library": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/active-property-cohort/moose_app/lib/libfour_phase_fracture-opt.so.0",
+  "library_sha256": "e1f8610c7c62ba565a6dcfdc9d613d666e52389e140c59ea8917c980d3d15fda",
+  "cases": [
+    {
+      "n": 4,
+      "mesh": ".agent-runtime/reference-model/wilson-landis/circular-mesh-material-r1/n4.msh",
+      "mesh_sha256": "2ab636cfbd82067df0c5f4f7a7241786d7ca1eafe71a127e6af3aacb6a7c232c",
+      "geometry": {
+        "nodes": 353,
+        "cells": 80,
+        "minimum_sampled_jacobian": 0.1158869769781753,
+        "quadrature_area": 201.0589393876022,
+        "exact_quarter_circle_area": 201.06192982974676,
+        "relative_area_error": 1.487323904170168e-05,
+        "maximum_sampled_outer_radius_error": 0.0030945366915702266,
+        "conforming_shared_midsides": true,
+        "complete_boundary_coverage": true
+      },
+      "input": ".agent-runtime/reference-model/wilson-landis/circular-mesh-material-r1/n4.i",
+      "input_sha256": "40b25dda4c4ad608c2f4133b684a01802e306dc3c23bf0b8292df688a4fe4d6d",
+      "command": [
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/active-property-cohort/moose_app/four_phase_fracture-opt",
+        "--n-threads=1",
+        "-i",
+        ".agent-runtime/reference-model/wilson-landis/circular-mesh-material-r1/n4.i",
+        "Outputs/file_base=build/reference-model/wilson-landis/circular-mesh-material-r1/n4"
+      ],
+      "exit_code": 0,
+      "actual_libraries": [
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/active-property-cohort/moose_app/lib/libfour_phase_fracture-opt.so.0"
+      ],
+      "csv": "build/reference-model/wilson-landis/circular-mesh-material-r1/n4.csv",
+      "csv_sha256": "085e0e748d6a6bf80f2e5a932a88207d256f5c62f01c39d16de30a8dbdd59cf8",
+      "log": ".agent-runtime/reference-model/wilson-landis/circular-mesh-material-r1/n4.log",
+      "log_sha256": "77553ff266efd7ea360ea1762bfd92ab7d35c26dfd415366a13160354edb042f",
+      "compiled_scalar_property_defect": 1.5016861060201947e-07,
+      "compiled_geometry_volume_defect": 1.099120794378905e-14
+    },
+    {
+      "n": 8,
+      "mesh": ".agent-runtime/reference-model/wilson-landis/circular-mesh-material-r1/n8.msh",
+      "mesh_sha256": "62ba22344b2337a5803b40ca1561680dbdc4e35e1c66371518bf20068513368b",
+      "geometry": {
+        "nodes": 1345,
+        "cells": 320,
+        "minimum_sampled_jacobian": 0.027647924919398475,
+        "quadrature_area": 201.06174118133708,
+        "exact_quarter_circle_area": 201.06192982974676,
+        "relative_area_error": 9.382602158547471e-07,
+        "maximum_sampled_outer_radius_error": 0.0003937079095273077,
+        "conforming_shared_midsides": true,
+        "complete_boundary_coverage": true
+      },
+      "input": ".agent-runtime/reference-model/wilson-landis/circular-mesh-material-r1/n8.i",
+      "input_sha256": "31edb82793d53bf95f83a517640b5b80c55e8c55b6f373a62c833167392eb2fe",
+      "command": [
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/active-property-cohort/moose_app/four_phase_fracture-opt",
+        "--n-threads=1",
+        "-i",
+        ".agent-runtime/reference-model/wilson-landis/circular-mesh-material-r1/n8.i",
+        "Outputs/file_base=build/reference-model/wilson-landis/circular-mesh-material-r1/n8"
+      ],
+      "exit_code": 0,
+      "actual_libraries": [
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/active-property-cohort/moose_app/lib/libfour_phase_fracture-opt.so.0"
+      ],
+      "csv": "build/reference-model/wilson-landis/circular-mesh-material-r1/n8.csv",
+      "csv_sha256": "30b5c4bb26e38679daeca56f067609f52e827ee1be10241b0328f9bacd9f4038",
+      "log": ".agent-runtime/reference-model/wilson-landis/circular-mesh-material-r1/n8.log",
+      "log_sha256": "1e4938f925e5d36934dad82de71bca9c66f849b3826ded32cacf202c54d6645b",
+      "compiled_scalar_property_defect": 1.5016861060201947e-07,
+      "compiled_geometry_volume_defect": 1.4654943925052066e-14
+    },
+    {
+      "n": 16,
+      "mesh": ".agent-runtime/reference-model/wilson-landis/circular-mesh-material-r1/n16.msh",
+      "mesh_sha256": "e3bc5d0a8082fd25749a6625de2a098537b0962a39dd65f350902c813b99174e",
+      "geometry": {
+        "nodes": 5249,
+        "cells": 1280,
+        "minimum_sampled_jacobian": 0.00675404444809765,
+        "quadrature_area": 201.06191801159636,
+        "exact_quarter_circle_area": 201.06192982974676,
+        "relative_area_error": 5.877865794090553e-08,
+        "maximum_sampled_outer_radius_error": 4.887396583264092e-05,
+        "conforming_shared_midsides": true,
+        "complete_boundary_coverage": true
+      }
+    }
+  ],
+  "source_sha256": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/verify_circular_mesh.py": "651410102bade124c2c209a11fe7d8a43a710df9c4254b694f2705944a1de8f0",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/circular_mesh.py": "b93ee25666c89977c9bf878dc921084b26c6c168be343f2b7f016c90ccda209f",
+    "validation/reference_model/generate_material_probe.py": "a30d20ec25b3a2bfcadc840e1a4e39019d8058d926bcf3b5a586f2f2718b6a8a",
+    "validation/reference_model/model.py": "800a8ab8b723017ef1f7bc79df5a0ec383c7756217aa466d593c714122ff2bc5"
+  }
+}

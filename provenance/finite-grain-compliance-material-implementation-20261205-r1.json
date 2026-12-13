@@ -1,0 +1,420 @@
+{
+  "scope": "Item10 same-energy compliance implementation, guarded separate build and first independent material value/force gate.",
+  "material_input": "required explicit beta_s, inverse pressure units",
+  "physical_beta_s": "1/K_s",
+  "benchmark_beta_s": 0,
+  "cohort": ".agent-runtime/damaged-grain-compliance-cohort-r1",
+  "new_library_sha256": "f79f04a964e664433c6c673316f7dcf7b783399ac11807743939f6bba34284a5",
+  "build_exit_code": 0,
+  "build_external_product_guards": true,
+  "material_cases": 16,
+  "material_gate": 2e-06,
+  "maximum_scaled_discrepancy": 4.897388466984509e-10,
+  "actual_loaded_libraries_observed_in_every_case": true,
+  "parameter_guards": [
+    {
+      "case": "missing",
+      "exit_code": 1,
+      "rejected": true
+    },
+    {
+      "case": "negative",
+      "exit_code": 1,
+      "rejected": true
+    },
+    {
+      "case": "nonfinite",
+      "exit_code": 1,
+      "rejected": true
+    }
+  ],
+  "old_libraries": {
+    "moose_app/lib/libfour_phase_fracture-opt.so.0": "207202fcdf5585252d9ceb2256eec2545a47d1768ea69fd419ce086a98e06903",
+    ".agent-runtime/conforming-reference-face-cohort-r1/moose_app/lib/libfour_phase_fracture-opt.so.0": "ba4524ccaa019a63e8605dd67be225d6ac912ab6fbea426bcb403d9bfbb27112",
+    ".agent-runtime/shifted-elastic-spectrum-cohort-r1/moose_app/lib/libfour_phase_fracture-opt.so.0": "c23032c94e99bd4a5e6e97035f155068b681ff973b3c889793ac2fc3254c1870"
+  },
+  "full_storage_AD_tangents_and_coupled_verification": "outstanding",
+  "physical_item9": "must rerun with beta_s=1/K_s and physical viscosities; old evidence remains beta0 controls",
+  "objects": [
+    {
+      "path": "validation/evidence/reference-model/finite-grain-compliance-material-r2.json",
+      "sha256": "cffba3b0117301c2a7f893812050417f0e0bad4cdc3aafc6302e0f508db2d4f4",
+      "archive": ".archive/finite-grain-compliance-material-implementation-20261205-r1/objects/cffba3b0117301c2a7f893812050417f0e0bad4cdc3aafc6302e0f508db2d4f4"
+    },
+    {
+      "path": "validation/evidence/reference-model/finite-grain-compliance-material-r1-serialization-failure.json",
+      "sha256": "e69e5611ec57a45e0965cea4f4e0d1bd838cfe357f5fd50668d92194079a70a2",
+      "archive": ".archive/finite-grain-compliance-material-implementation-20261205-r1/objects/e69e5611ec57a45e0965cea4f4e0d1bd838cfe357f5fd50668d92194079a70a2"
+    },
+    {
+      "path": ".agent-runtime/damaged-grain-compliance-cohort-r1/build-bootstrap-failure-r1.json",
+      "sha256": "72cf34b23ac94d4ec11f06fc76494111065f166ccbeba467fcdd46c0ab62bbc8",
+      "archive": ".archive/finite-grain-compliance-material-implementation-20261205-r1/objects/72cf34b23ac94d4ec11f06fc76494111065f166ccbeba467fcdd46c0ab62bbc8"
+    },
+    {
+      "path": ".agent-runtime/damaged-grain-compliance-cohort-r1/source-manifest.json",
+      "sha256": "7e36e14e8e760e29311c75bd6c8d895846a9ca451c568bc0aaa54ba5efbf046a",
+      "archive": ".archive/finite-grain-compliance-material-implementation-20261205-r1/objects/7e36e14e8e760e29311c75bd6c8d895846a9ca451c568bc0aaa54ba5efbf046a"
+    },
+    {
+      "path": "agent_workflows/damaged-grain-compliance.md",
+      "sha256": "11931bf4955f51c7fee02a4648564667ddd238d1dca50b467e97289176c18bac",
+      "archive": ".archive/finite-grain-compliance-material-implementation-20261205-r1/objects/11931bf4955f51c7fee02a4648564667ddd238d1dca50b467e97289176c18bac"
+    },
+    {
+      "path": "GOAL.md",
+      "sha256": "8905923b0ea3eb5de54c2229d3d2f1c6006a1de6f57e4d68df4a5b48f74cf9ee",
+      "archive": ".archive/finite-grain-compliance-material-implementation-20261205-r1/objects/8905923b0ea3eb5de54c2229d3d2f1c6006a1de6f57e4d68df4a5b48f74cf9ee"
+    },
+    {
+      "path": "moose_app/EQUATION_MAP.md",
+      "sha256": "addb556376d94e08eac0cbb537cb79cfde4bde1615359f2ba960297bc85c5f86",
+      "archive": ".archive/finite-grain-compliance-material-implementation-20261205-r1/objects/addb556376d94e08eac0cbb537cb79cfde4bde1615359f2ba960297bc85c5f86"
+    },
+    {
+      "path": "moose_app/README.md",
+      "sha256": "dae4a116549189320e3ecf14e5536cc4d2bb7d7053e09268ebb6f7661e5da48c",
+      "archive": ".archive/finite-grain-compliance-material-implementation-20261205-r1/objects/dae4a116549189320e3ecf14e5536cc4d2bb7d7053e09268ebb6f7661e5da48c"
+    },
+    {
+      "path": "validation/theory_traceability.yml",
+      "sha256": "32f0a37e6502f5163a2cb8b5007deba455f6d1830d17cf4ab825ef5911da8958",
+      "archive": ".archive/finite-grain-compliance-material-implementation-20261205-r1/objects/32f0a37e6502f5163a2cb8b5007deba455f6d1830d17cf4ab825ef5911da8958"
+    },
+    {
+      "path": "validation/verification-matrix.md",
+      "sha256": "9e75905e1bd0cf245264f671221e959e6305f27c226b23dcd77b46744d2bf4df",
+      "archive": ".archive/finite-grain-compliance-material-implementation-20261205-r1/objects/9e75905e1bd0cf245264f671221e959e6305f27c226b23dcd77b46744d2bf4df"
+    },
+    {
+      "path": "moose_app/src/materials/ADReferenceDamageEnergy.C",
+      "sha256": "a9f56d4e952264398c3ee19aac789422b365a72501b899a9cbbef323c0c9a581",
+      "archive": ".archive/finite-grain-compliance-material-implementation-20261205-r1/objects/a9f56d4e952264398c3ee19aac789422b365a72501b899a9cbbef323c0c9a581"
+    },
+    {
+      "path": "moose_app/include/materials/ADReferenceDamageEnergy.h",
+      "sha256": "ba3ee088a40659d8c15c6becc8cac9165cf848f7904aaddf07f7ac64f55efabc",
+      "archive": ".archive/finite-grain-compliance-material-implementation-20261205-r1/objects/ba3ee088a40659d8c15c6becc8cac9165cf848f7904aaddf07f7ac64f55efabc"
+    },
+    {
+      "path": ".agent-runtime/reference-model/finite-grain-compliance-material-r2/zero-mixed.i",
+      "sha256": "b0171287afb47c5b88812e6f27acddf9ce391743822b8fd986f4a144a4102068",
+      "archive": ".archive/finite-grain-compliance-material-implementation-20261205-r1/objects/b0171287afb47c5b88812e6f27acddf9ce391743822b8fd986f4a144a4102068"
+    },
+    {
+      "path": ".agent-runtime/reference-model/finite-grain-compliance-material-r2/zero-mixed.log",
+      "sha256": "b6903b807bc2037b79989a689cc5ccb25544aca01139362702ef7275b832d33d",
+      "archive": ".archive/finite-grain-compliance-material-implementation-20261205-r1/objects/b6903b807bc2037b79989a689cc5ccb25544aca01139362702ef7275b832d33d"
+    },
+    {
+      "path": "build/reference-model/finite-grain-compliance-material-r2/zero-mixed.csv",
+      "sha256": "a2b994a64f92b133b4b9c15c11c4773d38d6d8e9a1de48e2348a16dc283ebbe7",
+      "archive": ".archive/finite-grain-compliance-material-implementation-20261205-r1/objects/a2b994a64f92b133b4b9c15c11c4773d38d6d8e9a1de48e2348a16dc283ebbe7"
+    },
+    {
+      "path": ".agent-runtime/reference-model/finite-grain-compliance-material-r2/zero-intact.i",
+      "sha256": "f28c40965851c45dbff100586223b06099bb855a6b4f0a71ba3dde3f21f2fc2b",
+      "archive": ".archive/finite-grain-compliance-material-implementation-20261205-r1/objects/f28c40965851c45dbff100586223b06099bb855a6b4f0a71ba3dde3f21f2fc2b"
+    },
+    {
+      "path": ".agent-runtime/reference-model/finite-grain-compliance-material-r2/zero-intact.log",
+      "sha256": "71ce51028457a0ecb9a13cac60465c0ca8aaf66be1ee1165e418cf481767dc07",
+      "archive": ".archive/finite-grain-compliance-material-implementation-20261205-r1/objects/71ce51028457a0ecb9a13cac60465c0ca8aaf66be1ee1165e418cf481767dc07"
+    },
+    {
+      "path": "build/reference-model/finite-grain-compliance-material-r2/zero-intact.csv",
+      "sha256": "e9d4573512231a41495736fc2d02866c42c3dac227a6dc9619ac88b03bd6eac6",
+      "archive": ".archive/finite-grain-compliance-material-implementation-20261205-r1/objects/e9d4573512231a41495736fc2d02866c42c3dac227a6dc9619ac88b03bd6eac6"
+    },
+    {
+      "path": ".agent-runtime/reference-model/finite-grain-compliance-material-r2/zero-partial_compression.i",
+      "sha256": "f877b5f27e9f16432a78a03cd2082c59b8cad86fbd0e14a57faf2122e4a4b19c",
+      "archive": ".archive/finite-grain-compliance-material-implementation-20261205-r1/objects/f877b5f27e9f16432a78a03cd2082c59b8cad86fbd0e14a57faf2122e4a4b19c"
+    },
+    {
+      "path": ".agent-runtime/reference-model/finite-grain-compliance-material-r2/zero-partial_compression.log",
+      "sha256": "76205cec29faba2572516b4f9b8f39861e17e2aef1dc4c83222e10eb1c578d0c",
+      "archive": ".archive/finite-grain-compliance-material-implementation-20261205-r1/objects/76205cec29faba2572516b4f9b8f39861e17e2aef1dc4c83222e10eb1c578d0c"
+    },
+    {
+      "path": "build/reference-model/finite-grain-compliance-material-r2/zero-partial_compression.csv",
+      "sha256": "8d810cd16d0263710849c8e60d82903c530420b010320b3cb945c1476a187f60",
+      "archive": ".archive/finite-grain-compliance-material-implementation-20261205-r1/objects/8d810cd16d0263710849c8e60d82903c530420b010320b3cb945c1476a187f60"
+    },
+    {
+      "path": ".agent-runtime/reference-model/finite-grain-compliance-material-r2/zero-full_damage.i",
+      "sha256": "8542e99a1eb107ae5424e1e58f66f992a685eb9b4dd501e24d52fc2b37dfa43a",
+      "archive": ".archive/finite-grain-compliance-material-implementation-20261205-r1/objects/8542e99a1eb107ae5424e1e58f66f992a685eb9b4dd501e24d52fc2b37dfa43a"
+    },
+    {
+      "path": ".agent-runtime/reference-model/finite-grain-compliance-material-r2/zero-full_damage.log",
+      "sha256": "ed4bbee3a7003b02cd41d49dab7cf0375557b200dab0c41d611c22c12be6fb96",
+      "archive": ".archive/finite-grain-compliance-material-implementation-20261205-r1/objects/ed4bbee3a7003b02cd41d49dab7cf0375557b200dab0c41d611c22c12be6fb96"
+    },
+    {
+      "path": "build/reference-model/finite-grain-compliance-material-r2/zero-full_damage.csv",
+      "sha256": "553ae1d883ab805e29ea2805f34e2f9810873170c92e1cfb1e92431b0f7f4e73",
+      "archive": ".archive/finite-grain-compliance-material-implementation-20261205-r1/objects/553ae1d883ab805e29ea2805f34e2f9810873170c92e1cfb1e92431b0f7f4e73"
+    },
+    {
+      "path": ".agent-runtime/reference-model/finite-grain-compliance-material-r2/zero-nonuniform.i",
+      "sha256": "2127ef2eca6d34843a9679ff6dd573a8f009147f03da7d97bc6f7533c83f1daf",
+      "archive": ".archive/finite-grain-compliance-material-implementation-20261205-r1/objects/2127ef2eca6d34843a9679ff6dd573a8f009147f03da7d97bc6f7533c83f1daf"
+    },
+    {
+      "path": ".agent-runtime/reference-model/finite-grain-compliance-material-r2/zero-nonuniform.log",
+      "sha256": "963ad9bd74c748c8ffc9ca3bbdbe7ce9523d5033d9fed30ac3bc84294be357a5",
+      "archive": ".archive/finite-grain-compliance-material-implementation-20261205-r1/objects/963ad9bd74c748c8ffc9ca3bbdbe7ce9523d5033d9fed30ac3bc84294be357a5"
+    },
+    {
+      "path": "build/reference-model/finite-grain-compliance-material-r2/zero-nonuniform.csv",
+      "sha256": "c6e92a6e8a137a68d175031d4007e51eaff5835fe387f927a4f79a19207c1127",
+      "archive": ".archive/finite-grain-compliance-material-implementation-20261205-r1/objects/c6e92a6e8a137a68d175031d4007e51eaff5835fe387f927a4f79a19207c1127"
+    },
+    {
+      "path": ".agent-runtime/reference-model/finite-grain-compliance-material-r2/zero-three_dimensional.i",
+      "sha256": "ab6d222ec6c5d016482f58eabc2f68b285f3e5fce049557fa9374ce2e8767c85",
+      "archive": ".archive/finite-grain-compliance-material-implementation-20261205-r1/objects/ab6d222ec6c5d016482f58eabc2f68b285f3e5fce049557fa9374ce2e8767c85"
+    },
+    {
+      "path": ".agent-runtime/reference-model/finite-grain-compliance-material-r2/zero-three_dimensional.log",
+      "sha256": "28bfbe31120a68693cbbeabab8ea492e3be7a943482f13b2db065dd92ba513a4",
+      "archive": ".archive/finite-grain-compliance-material-implementation-20261205-r1/objects/28bfbe31120a68693cbbeabab8ea492e3be7a943482f13b2db065dd92ba513a4"
+    },
+    {
+      "path": "build/reference-model/finite-grain-compliance-material-r2/zero-three_dimensional.csv",
+      "sha256": "05fd0b47cbeacb3c9aad5d522ae4f1e3ca798463cfc38c2f2c0ddf66ecb43c86",
+      "archive": ".archive/finite-grain-compliance-material-implementation-20261205-r1/objects/05fd0b47cbeacb3c9aad5d522ae4f1e3ca798463cfc38c2f2c0ddf66ecb43c86"
+    },
+    {
+      "path": ".agent-runtime/reference-model/finite-grain-compliance-material-r2/zero-suction.i",
+      "sha256": "d867b6283f6ce3d6d63ad4a7b5167e50c4aa5b9ea3442b783de23cf765c9539a",
+      "archive": ".archive/finite-grain-compliance-material-implementation-20261205-r1/objects/d867b6283f6ce3d6d63ad4a7b5167e50c4aa5b9ea3442b783de23cf765c9539a"
+    },
+    {
+      "path": ".agent-runtime/reference-model/finite-grain-compliance-material-r2/zero-suction.log",
+      "sha256": "90a177ee734279b7db8aad4ab418749ce380198d7a821301bd2a548e01ccd0e8",
+      "archive": ".archive/finite-grain-compliance-material-implementation-20261205-r1/objects/90a177ee734279b7db8aad4ab418749ce380198d7a821301bd2a548e01ccd0e8"
+    },
+    {
+      "path": "build/reference-model/finite-grain-compliance-material-r2/zero-suction.csv",
+      "sha256": "591cab49e750601d317596d701cd03169026bbd823171629b0152460386c1863",
+      "archive": ".archive/finite-grain-compliance-material-implementation-20261205-r1/objects/591cab49e750601d317596d701cd03169026bbd823171629b0152460386c1863"
+    },
+    {
+      "path": ".agent-runtime/reference-model/finite-grain-compliance-material-r2/zero-full_zero_load.i",
+      "sha256": "3a660869a4d9bc0f53bd5cf59ab5929a6d5afa603dba8c2b305c3eedb77f6c00",
+      "archive": ".archive/finite-grain-compliance-material-implementation-20261205-r1/objects/3a660869a4d9bc0f53bd5cf59ab5929a6d5afa603dba8c2b305c3eedb77f6c00"
+    },
+    {
+      "path": ".agent-runtime/reference-model/finite-grain-compliance-material-r2/zero-full_zero_load.log",
+      "sha256": "74a80c614fe7687ab36b8f00636bb3e5a27c526cb555360b0b9b90ca28b97537",
+      "archive": ".archive/finite-grain-compliance-material-implementation-20261205-r1/objects/74a80c614fe7687ab36b8f00636bb3e5a27c526cb555360b0b9b90ca28b97537"
+    },
+    {
+      "path": "build/reference-model/finite-grain-compliance-material-r2/zero-full_zero_load.csv",
+      "sha256": "78f5d085c1fb4e14515153bdab9ed01d58a367748aed34aa8194173ef99becde",
+      "archive": ".archive/finite-grain-compliance-material-implementation-20261205-r1/objects/78f5d085c1fb4e14515153bdab9ed01d58a367748aed34aa8194173ef99becde"
+    },
+    {
+      "path": ".agent-runtime/reference-model/finite-grain-compliance-material-r2/physical-mixed.i",
+      "sha256": "c71f55fa2948cc8317871a427644a7a0692abe0b2047e34e4f92435c852d6227",
+      "archive": ".archive/finite-grain-compliance-material-implementation-20261205-r1/objects/c71f55fa2948cc8317871a427644a7a0692abe0b2047e34e4f92435c852d6227"
+    },
+    {
+      "path": ".agent-runtime/reference-model/finite-grain-compliance-material-r2/physical-mixed.log",
+      "sha256": "bbe6b6169fd9b54671f3d96882e94bc6ea3d706c5c1084cc0f0ed9160a738cea",
+      "archive": ".archive/finite-grain-compliance-material-implementation-20261205-r1/objects/bbe6b6169fd9b54671f3d96882e94bc6ea3d706c5c1084cc0f0ed9160a738cea"
+    },
+    {
+      "path": "build/reference-model/finite-grain-compliance-material-r2/physical-mixed.csv",
+      "sha256": "46991dfce930ba172fc73b005ef126008748648a491b421c78bf5a1d26e715c0",
+      "archive": ".archive/finite-grain-compliance-material-implementation-20261205-r1/objects/46991dfce930ba172fc73b005ef126008748648a491b421c78bf5a1d26e715c0"
+    },
+    {
+      "path": ".agent-runtime/reference-model/finite-grain-compliance-material-r2/physical-intact.i",
+      "sha256": "3c8432aa6e6c73b094a903c5687dd1b8e958d36bc7f81d3034a4ad1f03969763",
+      "archive": ".archive/finite-grain-compliance-material-implementation-20261205-r1/objects/3c8432aa6e6c73b094a903c5687dd1b8e958d36bc7f81d3034a4ad1f03969763"
+    },
+    {
+      "path": ".agent-runtime/reference-model/finite-grain-compliance-material-r2/physical-intact.log",
+      "sha256": "0fb5b01aaedc63af547ffc09720929864c95d57de5a0eaf4286895fd80773fb8",
+      "archive": ".archive/finite-grain-compliance-material-implementation-20261205-r1/objects/0fb5b01aaedc63af547ffc09720929864c95d57de5a0eaf4286895fd80773fb8"
+    },
+    {
+      "path": "build/reference-model/finite-grain-compliance-material-r2/physical-intact.csv",
+      "sha256": "e9d4573512231a41495736fc2d02866c42c3dac227a6dc9619ac88b03bd6eac6",
+      "archive": ".archive/finite-grain-compliance-material-implementation-20261205-r1/objects/e9d4573512231a41495736fc2d02866c42c3dac227a6dc9619ac88b03bd6eac6"
+    },
+    {
+      "path": ".agent-runtime/reference-model/finite-grain-compliance-material-r2/physical-partial_compression.i",
+      "sha256": "937430277d885c72a55cf8bc67d6f1fae911d7696d2e42660bc25662b7fbd722",
+      "archive": ".archive/finite-grain-compliance-material-implementation-20261205-r1/objects/937430277d885c72a55cf8bc67d6f1fae911d7696d2e42660bc25662b7fbd722"
+    },
+    {
+      "path": ".agent-runtime/reference-model/finite-grain-compliance-material-r2/physical-partial_compression.log",
+      "sha256": "16833b6d3d2016b27d40876006ccae6a553a02a81f20da3311e9e50c93be13e9",
+      "archive": ".archive/finite-grain-compliance-material-implementation-20261205-r1/objects/16833b6d3d2016b27d40876006ccae6a553a02a81f20da3311e9e50c93be13e9"
+    },
+    {
+      "path": "build/reference-model/finite-grain-compliance-material-r2/physical-partial_compression.csv",
+      "sha256": "e21c257f9d538e56bd0383f76a5bfe4a3e9f37dc09f4029082c5f3a643504d20",
+      "archive": ".archive/finite-grain-compliance-material-implementation-20261205-r1/objects/e21c257f9d538e56bd0383f76a5bfe4a3e9f37dc09f4029082c5f3a643504d20"
+    },
+    {
+      "path": ".agent-runtime/reference-model/finite-grain-compliance-material-r2/physical-full_damage.i",
+      "sha256": "24c35222039f1675a87912110cd3f0dc2553e4bf2e2f311a1ea25b9a4f419f27",
+      "archive": ".archive/finite-grain-compliance-material-implementation-20261205-r1/objects/24c35222039f1675a87912110cd3f0dc2553e4bf2e2f311a1ea25b9a4f419f27"
+    },
+    {
+      "path": ".agent-runtime/reference-model/finite-grain-compliance-material-r2/physical-full_damage.log",
+      "sha256": "8f4bfbb47d4010a8ba7aae5b6b6a77c45c54b4c7a43c9595b4f196ddc10f7188",
+      "archive": ".archive/finite-grain-compliance-material-implementation-20261205-r1/objects/8f4bfbb47d4010a8ba7aae5b6b6a77c45c54b4c7a43c9595b4f196ddc10f7188"
+    },
+    {
+      "path": "build/reference-model/finite-grain-compliance-material-r2/physical-full_damage.csv",
+      "sha256": "7204b27af50bc59ccadf6485fae3a41abc4f88b435dc64fd9f27c5601994f202",
+      "archive": ".archive/finite-grain-compliance-material-implementation-20261205-r1/objects/7204b27af50bc59ccadf6485fae3a41abc4f88b435dc64fd9f27c5601994f202"
+    },
+    {
+      "path": ".agent-runtime/reference-model/finite-grain-compliance-material-r2/physical-nonuniform.i",
+      "sha256": "dee272559c6d5fa4d9d6fd82a23140be0cf17845aa29f6935ae0391131a6d9aa",
+      "archive": ".archive/finite-grain-compliance-material-implementation-20261205-r1/objects/dee272559c6d5fa4d9d6fd82a23140be0cf17845aa29f6935ae0391131a6d9aa"
+    },
+    {
+      "path": ".agent-runtime/reference-model/finite-grain-compliance-material-r2/physical-nonuniform.log",
+      "sha256": "ce1036840b6931af8f7bac86049ad5f2838433c9b65786363534b935fdcafd2d",
+      "archive": ".archive/finite-grain-compliance-material-implementation-20261205-r1/objects/ce1036840b6931af8f7bac86049ad5f2838433c9b65786363534b935fdcafd2d"
+    },
+    {
+      "path": "build/reference-model/finite-grain-compliance-material-r2/physical-nonuniform.csv",
+      "sha256": "0877994d7fe2596b5f25ea7053e51081f73c49a67e5d9b97572faf66246a9eac",
+      "archive": ".archive/finite-grain-compliance-material-implementation-20261205-r1/objects/0877994d7fe2596b5f25ea7053e51081f73c49a67e5d9b97572faf66246a9eac"
+    },
+    {
+      "path": ".agent-runtime/reference-model/finite-grain-compliance-material-r2/physical-three_dimensional.i",
+      "sha256": "fda93f6a80b4022843c443ad1a1c83f1ad6c990a3d08698800aa6ebb3b6c64cc",
+      "archive": ".archive/finite-grain-compliance-material-implementation-20261205-r1/objects/fda93f6a80b4022843c443ad1a1c83f1ad6c990a3d08698800aa6ebb3b6c64cc"
+    },
+    {
+      "path": ".agent-runtime/reference-model/finite-grain-compliance-material-r2/physical-three_dimensional.log",
+      "sha256": "dbe5d1d7cb1210a7551407c2112539e82d902b5070f6df33499620eb873edd15",
+      "archive": ".archive/finite-grain-compliance-material-implementation-20261205-r1/objects/dbe5d1d7cb1210a7551407c2112539e82d902b5070f6df33499620eb873edd15"
+    },
+    {
+      "path": "build/reference-model/finite-grain-compliance-material-r2/physical-three_dimensional.csv",
+      "sha256": "365cbc425d747cc2ac2c6d160faa90e66a33cf2991f12783e143036cbf2ffd21",
+      "archive": ".archive/finite-grain-compliance-material-implementation-20261205-r1/objects/365cbc425d747cc2ac2c6d160faa90e66a33cf2991f12783e143036cbf2ffd21"
+    },
+    {
+      "path": ".agent-runtime/reference-model/finite-grain-compliance-material-r2/physical-suction.i",
+      "sha256": "3ab491218f2c7aed247d60d78bd64de684f99bee87917b6fd6f1acb4ae2099d1",
+      "archive": ".archive/finite-grain-compliance-material-implementation-20261205-r1/objects/3ab491218f2c7aed247d60d78bd64de684f99bee87917b6fd6f1acb4ae2099d1"
+    },
+    {
+      "path": ".agent-runtime/reference-model/finite-grain-compliance-material-r2/physical-suction.log",
+      "sha256": "88b718659211b3a95e549dc660606fdbf39359e253725cbae5d623bc4ba5a546",
+      "archive": ".archive/finite-grain-compliance-material-implementation-20261205-r1/objects/88b718659211b3a95e549dc660606fdbf39359e253725cbae5d623bc4ba5a546"
+    },
+    {
+      "path": "build/reference-model/finite-grain-compliance-material-r2/physical-suction.csv",
+      "sha256": "ce9187581404d4e61a9824d7c42908906427926520005b58734d80ab409579be",
+      "archive": ".archive/finite-grain-compliance-material-implementation-20261205-r1/objects/ce9187581404d4e61a9824d7c42908906427926520005b58734d80ab409579be"
+    },
+    {
+      "path": ".agent-runtime/reference-model/finite-grain-compliance-material-r2/physical-full_zero_load.i",
+      "sha256": "c749c17ebd2d096063207580968d1837c3b8e045a196af2cb2ab3196aaf23282",
+      "archive": ".archive/finite-grain-compliance-material-implementation-20261205-r1/objects/c749c17ebd2d096063207580968d1837c3b8e045a196af2cb2ab3196aaf23282"
+    },
+    {
+      "path": ".agent-runtime/reference-model/finite-grain-compliance-material-r2/physical-full_zero_load.log",
+      "sha256": "242ac3c7d05a0129a598914a81f1cfafd27b196432db723600a059272ae24142",
+      "archive": ".archive/finite-grain-compliance-material-implementation-20261205-r1/objects/242ac3c7d05a0129a598914a81f1cfafd27b196432db723600a059272ae24142"
+    },
+    {
+      "path": "build/reference-model/finite-grain-compliance-material-r2/physical-full_zero_load.csv",
+      "sha256": "78f5d085c1fb4e14515153bdab9ed01d58a367748aed34aa8194173ef99becde",
+      "archive": ".archive/finite-grain-compliance-material-implementation-20261205-r1/objects/78f5d085c1fb4e14515153bdab9ed01d58a367748aed34aa8194173ef99becde"
+    },
+    {
+      "path": ".agent-runtime/reference-model/finite-grain-compliance-material-r2/reject-missing.i",
+      "sha256": "749026a20c16dbdda49fc0d2e4010c8f31a864ed07821a264b2dc1a48bc583fc",
+      "archive": ".archive/finite-grain-compliance-material-implementation-20261205-r1/objects/749026a20c16dbdda49fc0d2e4010c8f31a864ed07821a264b2dc1a48bc583fc"
+    },
+    {
+      "path": ".agent-runtime/reference-model/finite-grain-compliance-material-r2/reject-missing.log",
+      "sha256": "63843f71d0b8da560d2b1482b5cb49fe61bca29e01df3257ce4fa3f0574d4668",
+      "archive": ".archive/finite-grain-compliance-material-implementation-20261205-r1/objects/63843f71d0b8da560d2b1482b5cb49fe61bca29e01df3257ce4fa3f0574d4668"
+    },
+    {
+      "path": ".agent-runtime/reference-model/finite-grain-compliance-material-r2/reject-negative.i",
+      "sha256": "6db31bff558ea1fcf11cf868fc0a8cd311807a8662b2d0ec4984947ba6659ff3",
+      "archive": ".archive/finite-grain-compliance-material-implementation-20261205-r1/objects/6db31bff558ea1fcf11cf868fc0a8cd311807a8662b2d0ec4984947ba6659ff3"
+    },
+    {
+      "path": ".agent-runtime/reference-model/finite-grain-compliance-material-r2/reject-negative.log",
+      "sha256": "b39f9e12b3994f4365dc710444c5cc4f673c521035aec4d73d366148eed413a0",
+      "archive": ".archive/finite-grain-compliance-material-implementation-20261205-r1/objects/b39f9e12b3994f4365dc710444c5cc4f673c521035aec4d73d366148eed413a0"
+    },
+    {
+      "path": ".agent-runtime/reference-model/finite-grain-compliance-material-r2/reject-nonfinite.i",
+      "sha256": "34996a55d7ec2d08e70d073550c50e001164577fa55ae636a04eb402b6b9dc39",
+      "archive": ".archive/finite-grain-compliance-material-implementation-20261205-r1/objects/34996a55d7ec2d08e70d073550c50e001164577fa55ae636a04eb402b6b9dc39"
+    },
+    {
+      "path": ".agent-runtime/reference-model/finite-grain-compliance-material-r2/reject-nonfinite.log",
+      "sha256": "727c0e8af2d49863403f15ca444862002571323aaca35783764ba7e21319816a",
+      "archive": ".archive/finite-grain-compliance-material-implementation-20261205-r1/objects/727c0e8af2d49863403f15ca444862002571323aaca35783764ba7e21319816a"
+    },
+    {
+      "path": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/verify_damaged_grain_material.py",
+      "sha256": "f047d65d235ce2f1f3075cc53a39a64eac2bc71444e93d52758bbd6f26a67fd5",
+      "archive": ".archive/finite-grain-compliance-material-implementation-20261205-r1/objects/f047d65d235ce2f1f3075cc53a39a64eac2bc71444e93d52758bbd6f26a67fd5"
+    },
+    {
+      "path": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/damaged_grain_reference.py",
+      "sha256": "801f602854ce7e51656d179aa31e6a507041de67dc73c48d70b2eef8123512f5",
+      "archive": ".archive/finite-grain-compliance-material-implementation-20261205-r1/objects/801f602854ce7e51656d179aa31e6a507041de67dc73c48d70b2eef8123512f5"
+    },
+    {
+      "path": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/generate_one_solid_probe.py",
+      "sha256": "11325fcf92332d7ec9aa57e6651c4a2b0678a3ee118e366109613cdecabe19ad",
+      "archive": ".archive/finite-grain-compliance-material-implementation-20261205-r1/objects/11325fcf92332d7ec9aa57e6651c4a2b0678a3ee118e366109613cdecabe19ad"
+    },
+    {
+      "path": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/generate_material_probe.py",
+      "sha256": "a30d20ec25b3a2bfcadc840e1a4e39019d8058d926bcf3b5a586f2f2718b6a8a",
+      "archive": ".archive/finite-grain-compliance-material-implementation-20261205-r1/objects/a30d20ec25b3a2bfcadc840e1a4e39019d8058d926bcf3b5a586f2f2718b6a8a"
+    },
+    {
+      "path": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/model.py",
+      "sha256": "800a8ab8b723017ef1f7bc79df5a0ec383c7756217aa466d593c714122ff2bc5",
+      "archive": ".archive/finite-grain-compliance-material-implementation-20261205-r1/objects/800a8ab8b723017ef1f7bc79df5a0ec383c7756217aa466d593c714122ff2bc5"
+    },
+    {
+      "path": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/damaged-grain-compliance-cohort-r1/moose_app/four_phase_fracture-opt",
+      "sha256": "57e4f75b92a5bfb03969808d73a10c0b24f043e1af08ef3246019d127d5c375a",
+      "archive": ".archive/finite-grain-compliance-material-implementation-20261205-r1/objects/57e4f75b92a5bfb03969808d73a10c0b24f043e1af08ef3246019d127d5c375a"
+    },
+    {
+      "path": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/damaged-grain-compliance-cohort-r1/moose_app/lib/libfour_phase_fracture-opt.so.0",
+      "sha256": "f79f04a964e664433c6c673316f7dcf7b783399ac11807743939f6bba34284a5",
+      "archive": ".archive/finite-grain-compliance-material-implementation-20261205-r1/objects/f79f04a964e664433c6c673316f7dcf7b783399ac11807743939f6bba34284a5"
+    },
+    {
+      "path": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/damaged-grain-compliance-cohort-r1/moose_app/src/materials/ADReferenceDamageEnergy.C",
+      "sha256": "a9f56d4e952264398c3ee19aac789422b365a72501b899a9cbbef323c0c9a581",
+      "archive": ".archive/finite-grain-compliance-material-implementation-20261205-r1/objects/a9f56d4e952264398c3ee19aac789422b365a72501b899a9cbbef323c0c9a581"
+    },
+    {
+      "path": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/damaged-grain-compliance-cohort-r1/moose_app/include/materials/ADReferenceDamageEnergy.h",
+      "sha256": "ba3ee088a40659d8c15c6becc8cac9165cf848f7904aaddf07f7ac64f55efabc",
+      "archive": ".archive/finite-grain-compliance-material-implementation-20261205-r1/objects/ba3ee088a40659d8c15c6becc8cac9165cf848f7904aaddf07f7ac64f55efabc"
+    },
+    {
+      "path": ".archive/20261205-before-material-receipt-fix-r1/verify_damaged_grain_material.py",
+      "sha256": "4dcda6aae1b00994710697de5a77c1c516b23f6108d3c4e125591d5124554064",
+      "archive": ".archive/finite-grain-compliance-material-implementation-20261205-r1/objects/4dcda6aae1b00994710697de5a77c1c516b23f6108d3c4e125591d5124554064"
+    }
+  ]
+}

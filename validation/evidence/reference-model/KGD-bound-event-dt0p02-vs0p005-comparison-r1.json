@@ -1,0 +1,103 @@
+{
+  "scope": "Compare a matched KGD interval through the first upper damage-bound event.\n\nRequire fully audited endpoints, exact inherited fields, the same native\nsource and identical input apart from the time-stepper block. Verify any\nzero-advance closure against every saved source variable. Use the original\n0.5 percent field/scalar and 0.001 absolute damage targets. Report discrete\nconstraint work separately. No saved field is interpolated.\n",
+  "comparison_completed": true,
+  "passed": false,
+  "coarse_case": "KGD-profile-range-mpi4-t0p07002-r2",
+  "fine_case": "KGD-bound-event-dt0p005-accepted-closure-r1",
+  "comparison_interval": [
+    0.05002,
+    0.07002
+  ],
+  "comparison_steps": [
+    0.019999999999999993,
+    0.005000000000000001
+  ],
+  "native_inherited_fields_identical": true,
+  "only_input_difference": "TimeStepper block",
+  "metrics": {
+    "pressure": {
+      "absolute_reference_volume_L2_difference": 1.3976550178551905e-10,
+      "fine_reference_volume_L2_norm": 0.0003310460224019253,
+      "relative_L2_difference": 4.221935692549381e-07,
+      "maximum_absolute_difference": 1.1540226718465875e-12
+    },
+    "damage": {
+      "absolute_reference_volume_L2_difference": 9.730011162060705e-07,
+      "fine_reference_volume_L2_norm": 3.1311331810661702,
+      "relative_L2_difference": 3.1075047273292847e-07,
+      "maximum_absolute_difference": 6.637860051520833e-07
+    },
+    "displacement_increment": {
+      "absolute_reference_volume_L2_difference": 7.273780543691412e-12,
+      "fine_reference_volume_L2_norm": 0.00031952415637985667,
+      "relative_L2_difference": 2.2764415141884287e-08,
+      "maximum_absolute_difference": 2.1470415383430285e-12
+    },
+    "relative_volume_flux": {
+      "absolute_reference_volume_L2_difference": 4.79875416951808e-10,
+      "fine_reference_volume_L2_norm": 5.906170023714354e-09,
+      "relative_L2_difference": 0.08124984804450607,
+      "maximum_absolute_difference": 6.908052811508759e-10
+    }
+  },
+  "scalars": {
+    "inlet_pressure": {
+      "coarse": 2.3346590322860086e-06,
+      "fine": 2.334659107407288e-06,
+      "relative_difference": 3.217655167044344e-08
+    },
+    "upper_offset_displacement_increment": {
+      "coarse": 2.900144212999825e-05,
+      "fine": 2.900144262595076e-05,
+      "relative_difference": 1.7100959943906427e-08
+    }
+  },
+  "working_target_checks": {
+    "pressure": true,
+    "displacement_increment": true,
+    "relative_volume_flux": false,
+    "maximum_absolute_damage_difference": true,
+    "inlet_pressure": true,
+    "upper_offset_displacement_increment": true
+  },
+  "primary_relative_target": 0.005,
+  "damage_absolute_target": 0.001,
+  "accumulated_discrete_constraint_work": [
+    7.482550305224166e-12,
+    2.143829694836484e-13
+  ],
+  "own_tip_threshold_0p5": [
+    8.231468214555429,
+    8.231468078901498
+  ],
+  "temporal_rate_established": false,
+  "full_KGD_agreement_verified": false,
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/compare_kgd_bound_event_steps.py": "ea8914c0d85e19ddcbf29375130c30fbffa1f0b880e51391d13395b8e728d584",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/circular_kgd_fields.py": "119d62f335eec0be4f7ab3dd709559cb5eb7ee26a0bdd961b80c51c824cad520",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/compare_joint_startup_scales.py": "0acf5866817061d553b07de663337fa4733fb140a0e8f2f8afb6ba98fd9e33c2",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/extract_graded_circular_kgd_profiles.py": "1c3b01324f6c0a21da7f1ccf1c6afd281786b55f384d9ef03d42a73234164ec0",
+    "validation/evidence/reference-model/KGD-profile-range-mpi4-t0p07002-r2-original-audits-r2-common-damage.json": "c1639adb3a7edbc97c659b0901144373bb317b8cce71b9b9ab43a6adf2119153",
+    "validation/evidence/reference-model/KGD-profile-range-mpi4-t0p07002-r2-original-audits-r2-damage-history.json": "ceb6686ed5cab5d70e063345b92248a43e2aabd510728227d99ba48d83c994d0",
+    "validation/evidence/reference-model/KGD-profile-range-mpi4-t0p07002-r2-original-audits-r2-mass.json": "b13bceb2cca93565b01e4e0caf5b361a439410b1ef53a3769b430e1f7378d080",
+    "validation/evidence/reference-model/KGD-profile-range-mpi4-t0p07002-r2-original-audits-r2-admissibility.json": "5c9680614d8eced2966cab6886b83c2a8043ec251f2f630fa2da7a21c71aea04",
+    "validation/evidence/reference-model/KGD-profile-range-mpi4-t0p07002-r2-constraint-work-history-r1.json": "8530a9cfba4ab79a1d3932406a6fe3703feacbdef7d30588f9ad8c7bf8670452",
+    "validation/evidence/reference-model/KGD-profile-range-mpi4-t0p07002-r2-original-audits-r2-matrix-storage.json": "2608f4ffccfa7a31e0cffe8b3510aad7a8babd6589452b93668a915c284ff7a5",
+    "validation/evidence/reference-model/KGD-profile-range-mpi4-t0p07002-r2-constraint-audits-r1-execution.json": "dbf5d6937acccdf1b10a9da48e001d43869a1016b5ab4b42e6664ad896a2ec68",
+    "validation/evidence/reference-model/KGD-profile-range-mpi4-t0p07002-r2.json": "295dd4221c9bdaa3c8afefcc20f41262fc88cd19e1a6fa2beacaeca0ad539b92",
+    "build/reference-model/wilson-landis/KGD-profile-range-mpi4-t0p07002-r2.e": "ac4c7e4db0ff4742b23f1679a0d6cd605c378e58fe6a15799e55a71bc5baa5f4",
+    ".agent-runtime/reference-model/wilson-landis/KGD-profile-range-mpi4-t0p07002-r2/flow.i": "660352eb36e927641c8dc8438aecb9d3a3aca19435095881a0467ccb3ae977a9",
+    "validation/evidence/reference-model/KGD-bound-event-dt0p005-accepted-closure-r1-original-audits-r2-common-damage.json": "9cec2ce9128ba532048f6e84d35245af4f61b45c92a9ffb3ad15b4644c56be97",
+    "validation/evidence/reference-model/KGD-bound-event-dt0p005-accepted-closure-r1-original-audits-r2-damage-history.json": "d01438a9d5a0d5428ed95ff1b3885538997d443e94211734c823c174f515078e",
+    "validation/evidence/reference-model/KGD-bound-event-dt0p005-accepted-closure-r1-original-audits-r2-mass.json": "f2ca67c378981e55ce3a30e039cb5a999c7fe4061048d1748d8b1c9239020be6",
+    "validation/evidence/reference-model/KGD-bound-event-dt0p005-accepted-closure-r1-original-audits-r2-admissibility.json": "4348e35adff1bd241bf1c66cc1c990cf98ed92d83c20088b840a741fbdf48105",
+    "validation/evidence/reference-model/KGD-bound-event-dt0p005-accepted-closure-r1-constraint-work-history-r1.json": "03df7f5a2e610f341270dae77e2f58850fc23a88d2fee5933bf985c4dfaa9727",
+    "validation/evidence/reference-model/KGD-bound-event-dt0p005-accepted-closure-r1-original-audits-r2-matrix-storage.json": "f141c39d5f39035820c4e433197e9406e1dc58664da2dda128fce1eedeb8a851",
+    "validation/evidence/reference-model/KGD-first-profile-mpi4-t0p15002-dt0p005-r1.json": "12d7a7a4bd5d1b6fba613835b5848ae82292ffb162a8e1c9e97cc9de11ca0d51",
+    "build/reference-model/wilson-landis/KGD-first-profile-mpi4-t0p15002-dt0p005-r1.e": "26ab3c4e59f3681a8507798998f66e47b035aada38ecba56ac90bec3967d9e48",
+    "validation/evidence/reference-model/KGD-bound-event-dt0p005-accepted-closure-r1-constraint-audits-r1-execution.json": "6048ccb6733fa268a177d6495f6daa6cadd4b75f0d4da71a00b70114a5facf91",
+    "validation/evidence/reference-model/KGD-bound-event-dt0p005-accepted-closure-r1.json": "112160a7b908a22226d415c6a6f5c65d91383cabf7c238825f185e23907e0a52",
+    "build/reference-model/wilson-landis/KGD-bound-event-dt0p005-accepted-closure-r1.e": "26ab3c4e59f3681a8507798998f66e47b035aada38ecba56ac90bec3967d9e48",
+    ".agent-runtime/reference-model/wilson-landis/KGD-bound-event-dt0p005-accepted-closure-r1/flow.i": "c4cd8e841f6799bb79b37f17ccd0c54109118c779778e25f8b982106e92b6ed7"
+  }
+}

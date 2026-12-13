@@ -1,0 +1,30 @@
+scope: Current matched KGD native overlap for optional unused gradient calculations
+status: Experimental; no production adoption
+equations:
+  - eq:ct-mineral-pressure-residual
+  - eq:active-phase-reconstruction
+implementation:
+  existing_object: ADReferenceDamageEnergy
+  change: Optional omission of unconsumed spatial fraction gradients only
+  source_library: f79f04a964e664433c6c673316f7dcf7b783399ac11807743939f6bba34284a5
+  destination_library: c9da357938612ff358132c3dc45de695a745f98daf73c3b662e35a6c8ddc1358
+  physical_residual_change: false
+  allowed_flow: Named legacy Wilson--Landis relative-flux benchmark
+  forbidden_use: Intrinsic shear or any row consuming the omitted gradients
+  reference_configuration: unchanged
+  discretization: unchanged EG pressure and quadratic displacement; pure-water reduction
+verification:
+  source: KGD-target25-core40-h0p5-sequence-t0p05002-r1
+  baseline: KGD-target25-core40-h0p5-sequence-step16-r1
+  selected_global_step: 12
+  candidates: [KGD-current-growth-elision-default-r1, KGD-current-growth-elision-disabled-r1]
+  required:
+    - Immutable same-source native checkpoint and exact inherited variables/masks
+    - All six independent physical audits for source, baseline and both candidates
+    - Matching saved times and all newly advanced physical fields, modes and masks
+    - Existing maximum absolute field difference gate5e-11
+    - Additional maximum relative flux-coefficient difference gate1e-7
+    - Exact source and loaded-library bindings
+    - Retained guard rejecting an actual gradient consumer
+  timing_scope: Shared hardware; record assembly costs without claiming isolated speedup
+  complete_KGD_or_physical_opening_validation: false

@@ -1,0 +1,59 @@
+{
+  "checked_at_utc": "2026-12-07T16:59:09.756222+00:00",
+  "essential_lift_control_fixtures": 12,
+  "essential_lift_maximum_normalized_difference": 8.816959205167932e-13,
+  "completed_capillary_essential_records_exactly_reproduced": true,
+  "full_growing_raw_mechanical_gate_passed": false,
+  "failed_intervals": 4,
+  "raw_maximum_relative_work_defect": 0.6213542556512845,
+  "local_corner_entries_per_upper_event": 8,
+  "unique_damage_nodes_per_upper_event": 2,
+  "upper_reaction_wrong_sign_maximum": 0.0,
+  "maximum_absolute_aggregate_defect_plus_measured_upper_work": 5.687250258408494e-16,
+  "normal_cone_equations": [
+    "eq:ct-irreversibility",
+    "eq:ct-damage-weak"
+  ],
+  "diagnosis": "Backward-Euler endpoint upper-constraint work accounts for four events. Full constrained-work ledger, sign/complementarity coverage and time-step behavior remain unverified.",
+  "existing_work_gates_waived": false,
+  "physical_work_acceptance_established": false,
+  "refined_physical_water": {
+    "terminal": true,
+    "exit_code": 1,
+    "error": "MUMPS -20, third fluid factorization reception buffer",
+    "allocated_reception_buffer_bytes": 2157256,
+    "required_buffer_bytes": 41222176,
+    "failed_factorization_max_allocated_MB": 3690,
+    "local_memory_cap_MB": 4096,
+    "forced_load_step_accepted": false,
+    "source_free_saved_time": 0.05,
+    "execution_not_restarted": true
+  },
+  "physical_opening_resolution_verified": false,
+  "item9_complete": false,
+  "item10_complete": false,
+  "live_process_observation": [
+    {
+      "pid": 1263265,
+      "birth_ticks": 11494625,
+      "state": "R"
+    },
+    {
+      "pid": 581672,
+      "birth_ticks": 10738125,
+      "state": "R"
+    }
+  ],
+  "bindings": {
+    "validation/evidence/reference-model/batched-compliant-essential-work-controls-r1.json": "541a67096e7479b508d9c99e72e0fe34cb739176b89673638af3f7a96851059e",
+    "validation/evidence/reference-model/batched-capillary-essential-audit-control-r1.json": "9a69c8c4b75fcd4a7cb0739167ffb809a2c783786c48b19c9e8a7bf874c8d014",
+    "validation/evidence/reference-model/gas-water-n24-four-step-essential-work-r1.json": "f592eecc2104953556d893322f9b8c8b952249dca0f94288e7269b7ce1dc5ed3",
+    "validation/evidence/reference-model/physical-water-n24-growth-snapshot-batched-mechanical-r1.json": "154822127bc3510b8e1e93ddec0c39829c34b733540f3caaaa3d27049b87e727",
+    "validation/evidence/reference-model/physical-water-growth-upper-damage-work-diagnostic-r1.json": "b76d55f31640a15f16953d06f07544cd3ea847e6bfede46ebc0fccd3069bbf40",
+    "validation/evidence/reference-model/physical-water-normal8-fluid-workspace125-r1.json": "c62f629bdf4f8f915b9664419ecc905b30b68cf22db977de7df1ce7df84cbfd0",
+    ".agent-runtime/reference-model/physical-water-normal8-fluid-workspace125-r1/physical-water-normal8-fluid-workspace125-r1.log": "fa5bf97f77d7a80e9ce2100f6eb65c313878a2b9447ea8d23e7b3ed565fb3841",
+    "validation/evidence/reference-model/physical-water-n24-growth-batched-essential-pipeline-r1.json": "9fa09d837c899482370a7a86da04e7a44e9dd360cf208cbf2c7757b06c2e17cc",
+    "references/notes/discrete-damage-upper-bound-work.md": "ce84911b7d1031976fa6216dcf50e51165b576e49bd50561d516e0404a0f9c00",
+    ".agent-runtime/detached-launches/physical-water-growth-all-state-damage-bound-work-diagnostic-r1-execution.json": "57fe29333674a555f44d3c04012ffc4b12fbce731f79e7729f1895c08c203067"
+  }
+}

@@ -1,0 +1,77 @@
+# Companion-site goal: an inspectable, fully reproducible preprint
+
+Set by the author on 13 December 2026 as a durable goal separate from the
+scientific goal in GOAL.md. It runs in parallel with finishing the paper and
+never edits the manuscript, the theory or `moose_app/` behaviour. When this
+goal needs a change in those scopes, record it under "Requests to the paper"
+below.
+
+## Objective
+
+Publish the manuscript as an HTML preprint on GitHub Pages with Tufte-style
+margin notes:
+
+1. Every numbered equation that has a C++ implementation in `moose_app/`
+   carries a margin note. Clicking it slides the margin left into a wide
+   inspector that shows the implementing source with C++ highlighting,
+   scrolled to the principal line, with the whole file scrollable and a file
+   picker for the rest of the application.
+2. Every figure and table produced by a verified example carries a margin note
+   that opens that example's reproduction page in the same inspector.
+3. Every example has its own page listing the complete recipe: MOOSE inputs,
+   input generators, post-processing and plotting scripts, commands, cost and
+   expected outputs, with every file viewable.
+4. Every figure is 100% reproducible from a clean clone with `moose_app/` as
+   committed.
+
+## How the site is built
+
+| Step | Where | Command |
+| --- | --- | --- |
+| PDF (provides equation numbers and bibliography) | local | `latexmk -lualatex -outdir=build main.tex` |
+| Manuscript HTML and figures (needs TeX, tex4ht, pdftocairo) | local, output committed in `site/manuscript/` | `python3 site/render_manuscript.py` |
+| Site assembly (standard-library Python) | CI and local | `python3 site/build_site.py [--output DIR]` |
+| Deployment | GitHub Actions `pages.yml`, shared `research-site.yml` | push to `main` |
+
+Data: `site/data/equation-anchors.json` binds equation labels to source lines;
+`examples/<id>/example.json` and `examples/<id>/README.md` describe each
+example. `site/build_site.py` drops any anchor whose file no longer exists;
+re-check anchors after editing an implementation.
+
+## Acceptance criteria
+
+- [x] Manuscript renders with the PDF's equation numbers, references and figures.
+- [x] Margin code notes for every implemented equation (59 of 83 at creation;
+      23 are theory or derivation steps).
+- [x] One reproduction page per example; every listed file viewable.
+- [ ] Every published figure regenerated with the committed `moose_app/`
+      (see the status table).
+- [ ] Every required input tracked: no recipe depends on `.agent-runtime/`
+      or `build/` content that is not copied into `examples/`.
+- [ ] Line anchors re-verified after each implementation change
+      (`confidence: low` anchors reviewed by the author).
+- [ ] KGD and gas–water figures added when their runs finish.
+- [ ] Deployed site checked: links, inspector on desktop and narrow screens.
+
+## Status of each example (13 December 2026)
+
+| Example | Figures and tables | Code used for the published result | To reach full reproducibility |
+| --- | --- | --- | --- |
+| constitutive-reduction | `tab:reduction` | pure Python | Two table entries differ from the evidence in the last digit (5.16e-2 vs 5.17e-2; 1.46e-1 vs 1.47e-1). |
+| matrix-flow | `tab:matrix-flow`, `fig:matrix-flow` | 7 Dec build (gone) and frozen cohort-r1 tree | Rerun on `moose_app/`; caption (d) mentions a smooth pulse absent from the current PDF. |
+| resolved-slit-flow | `fig:slit-flow` | frozen cohort-r1 tree (48 source differences) | Rerun on `moose_app/`; update binary hash checks in the plot script. |
+| subelement-slit-flow | `fig:slit-subelement`, `fig:slit-layers` | r6/r7 trees (inferred from timestamps) | Rerun on `moose_app/`; record the binary in the driver output. |
+| capillary-band | `fig:capillary-band` | r10 = `moose_app/` | Track the `gas_water_fracture.py` template input and record its origin. |
+| wl-consolidation | `tab:consolidation`, `fig:consolidation` | frozen cohort-r1 tree | Rerun on `moose_app/`; promote the refinement driver from `.agent-runtime/`. |
+| kgd-propagation | pending | r4 and r9 trees (running) | Record generator arguments and command-line overrides; rerun or certify equivalence with `moose_app/`. |
+| gas-water-fracture | pending | r10 = `moose_app/` (running) | Record command-line overrides (`end_time`, `dt_cap`) in the inputs. |
+
+## Requests to the paper
+
+- `moose_app/EQUATION_MAP.md`: `ADFracturePressureJumpFace` and
+  `ADFracturePressureExteriorWork` belong with `eq:brinkman` and
+  `eq:app-tractions`, not `eq:eg-flux`; the r10 build note is stale; eleven
+  implemented labels are missing; several compiled objects are unlisted.
+- C++ comments still cite retired labels (`eq:ct-*`, `eq:active-exterior-*`).
+- `flow_drag_exponent` defaults to 0 (legacy weights); the paper's n = 8 holds
+  only when the input sets it.

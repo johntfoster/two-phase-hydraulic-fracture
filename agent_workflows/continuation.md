@@ -1,5 +1,9 @@
 # Research continuation
 
+The December 2026 revised finite-deformation goal remains ACTIVE. Read GOAL.md
+and reconcile the current checkpoint and actual processes. The October handoff
+below is historical and does not complete or disable the December goal.
+
 The October 2026 goal is complete and its scheduled continuation is disabled.
 The separate-solid revision has its own review and delivery record under
 [reviews](../reviews/separate-solids-20261026-r3/delivery-summary.md).

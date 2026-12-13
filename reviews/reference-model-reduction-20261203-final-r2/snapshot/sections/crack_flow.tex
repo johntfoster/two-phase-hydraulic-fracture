@@ -1,0 +1,227 @@
+\section{From matrix drag to viscous crack flow}
+\label{sec:ct-crack-flow}
+
+Fluid pressure drives fluid through the intact pores and along the crack.
+In the pores, motion relative to the skeleton dissipates energy through drag.
+In the crack, gradients of fluid velocity dissipate energy through viscous
+shear. Following the transition from Darcy to Stokes flow in
+\cite[Sec.~2.7]{wilson2016hydraulic}, we combine these mechanisms in one
+rate potential, a single expression whose velocity derivatives give the
+dissipative forces. The loss of shear stiffness of the solids sets the relative
+weight of the two mechanisms. Gas and water keep separate mass balances,
+pressures, viscosities, and matrix permeabilities.
+
+\subsection{Transport weights from constituent shear degradation}
+
+In intact material the fluid moves through pores and is resisted by the
+matrix. In a crack the fluid moves freely and is resisted only by its own
+viscosity. We let the shear stiffness of the solids indicate how far the
+material has passed from the first regime to the second. As a constitutive
+choice, we scale the drag by the fraction of degradable shear stiffness that
+remains and the viscous term by the fraction that has been lost. Shear
+stiffness is the curvature of the stored energy under simple shear, and
+subtracting the stiffness of the fully damaged material leaves the degradable
+part. For the energy \eqref{eq:ct-constituent-energy}, the shear modulus of the
+solid mixture measured by this probe is
+\begin{equation}
+ \mu_{\mathcal S}(\alpha)
+ =\sum_s\frac{\rho_s}{\bar\rho_{s0}}g_s(\alpha)\frac{G}{\phi_{s0}}.
+ \label{eq:ct-flow-probe-modulus}
+\end{equation}
+The probe varies $F_{12}$ about the identity with the other entries held fixed.
+The current densities and phase fractions are held fixed at each probe damage
+value. The drag and viscous weights are
+\begin{equation}
+ g_D=\frac{\mu_{\mathcal S}(\alpha)-\mu_{\mathcal S}(1)}
+              {\mu_{\mathcal S}(0)-\mu_{\mathcal S}(1)},
+ \qquad g_S=1-g_D.
+ \label{eq:ct-flow-stiffness-weights}
+\end{equation}
+Subtracting the fully damaged stiffness from both
+numerator and denominator isolates the degradable stiffness, so $g_D=1$ in
+intact material and $g_D=0$ in fully damaged material. For any monotone
+constituent degradation in \eqref{eq:ct-constituent-energy} with
+$g_s(1)<g_s(0)$, both weights are nonnegative. For the quadratic degradation
+used here,
+\begin{equation}
+ g_D=(1-\alpha)^2,\qquad g_S=\alpha(2-\alpha).
+ \label{eq:ct-flow-quadratic-weights}
+\end{equation}
+The two shear stiffnesses drop out of this ratio because the fraction of
+stiffness each solid loses depends on $\alpha$ in the same way. The two
+fracture toughnesses still govern the shared crack field through
+\eqref{eq:ct-damage-force} and \eqref{eq:ct-damage}.
+
+Equation~\eqref{eq:ct-flow-stiffness-weights} ties the transition from drag to
+viscous flow to the same loss of shear stiffness that governs the solid. This
+is a modeling choice. The entropy inequality requires only that the
+dissipation be nonnegative, so other weights are admissible. Viscosity and
+matrix permeability are independent inputs. Measurements or pore-scale
+calculations can test how well these weights describe fluid resistance through
+a diffuse crack.
+
+\subsection{Rate potential and phase momentum}
+
+The rate potential is the integral of a quadratic density per unit current
+mixture volume. Its first term measures drag and depends on the velocity of
+each fluid relative to the skeleton. For the viscous term, we use Newtonian
+shear dissipation per unit fluid volume and approximate the local shear rate
+by the deviatoric symmetric gradient of the phase velocity.
+Multiplication by $\phi_f$ converts the viscous rate potential to a density per
+unit mixture volume. The resulting potential is
+\begin{equation}
+ \int_{\mathcal B}\sum_f\mu_f^{\rm visc}\left[
+ \frac{g_D\phi_f^2}{2}
+    (\mathbf v_f-\mathbf v_{\mathcal S})\cdot\boldsymbol\kappa_f^{-1}
+                        (\mathbf v_f-\mathbf v_{\mathcal S})
+ +g_S\phi_f\left\lVert\dev\operatorname{sym}
+                              \nabla_{\mathbf x}\mathbf v_f\right\rVert^2
+ \right]dv .
+ \label{eq:ct-flow-rate-potential}
+\end{equation}
+Here $\mu_f^{\rm visc}>0$ is the dynamic viscosity and
+$\boldsymbol\kappa_f$ is the symmetric positive definite permeability tensor
+of the parent's relative-flow (Darcy) law. The factor $\phi_f^2$
+preserves the parent's normalization of drag against relative velocity.
+The symmetric spatial velocity gradient transforms as a tensor under
+a change of observer, so its squared deviatoric norm is objective.
+This constitutive example sets the bulk viscosity to zero. Fluid compression
+enters through the phase mass balance and the intrinsic pressure.
+
+Varying \eqref{eq:ct-flow-rate-potential} with respect to the velocities at
+fixed state gives \eqref{eq:ct-drag} with
+$\mathbf k_{f\mathcal S}^{-1}
+=g_D\phi_f^2\mu_f^{\rm visc}\boldsymbol\kappa_f^{-1}$. This coefficient
+is positive semidefinite and vanishes at $\alpha=1$. The viscous rate
+derivative gives the partial Cauchy stress
+\begin{equation}
+ \boldsymbol\sigma_f^{\rm visc}
+ =2g_S\phi_f\mu_f^{\rm visc}\dev\operatorname{sym}
+                                 \nabla_{\mathbf x}\mathbf v_f .
+ \label{eq:ct-flow-viscous-stress}
+\end{equation}
+This stress is measured per unit current area of the mixture. Its virtual
+work in the Hamilton--d'Alembert statement is the negative rate derivative
+evaluated on the fluid virtual displacements,
+\begin{equation}
+ \delta W^{\rm visc}=-\int_{\mathcal B}\sum_f
+ \boldsymbol\sigma_f^{\rm visc}:\nabla_{\mathbf x}\delta\mathbf x_f\,dv .
+ \label{eq:ct-flow-virtual-work}
+\end{equation}
+Integrating by parts gives the Brinkman-type fluid momentum balance
+\begin{equation}
+ \begin{split}
+ \rho_f\mathbf a_f={}&
+ \nabla_{\mathbf x}\cdot\boldsymbol\sigma_f^{\rm visc}
+ -\phi_f\nabla_{\mathbf x}\bar p_f+\rho_f\mathbf g\\
+ &-g_D\phi_f^2\mu_f^{\rm visc}\boldsymbol\kappa_f^{-1}
+      (\mathbf v_f-\mathbf v_{\mathcal S})
+ +\dot c_f(\nabla_{\mathbf x}\tau-\mathbf v_f).
+ \end{split}
+ \label{eq:ct-flow-brinkman}
+\end{equation}
+The viscous stress contributes
+$\nabla_{\mathbf x}\cdot\sum_f\boldsymbol\sigma_f^{\rm visc}$ to the total
+momentum balance. Differentiating the partial stress in the fluid equation
+accounts for the spatial variation of $g_S$, $\phi_f$, and $\mu_f^{\rm visc}$.
+The reversible pressure and capillary forces and the paired fluid--skeleton
+drag retain their original powers. The fluid boundary traction is
+$(\boldsymbol\sigma_f^{\rm visc}-\phi_f\bar p_f\mathbf I)\mathbf n$ on the
+free components of the fluid test. On a closed boundary the normal test
+components are common to all phases and give the aggregate normal traction.
+The rate derivative holds the transport weights fixed, so the stored energy
+and transfer work continue to determine the microforce and insertion
+coefficient.
+
+The pullback of the negative virtual work in
+\eqref{eq:ct-flow-virtual-work} gives the viscous contribution to the
+reference momentum residual,
+\begin{equation}
+ \int_{\mathcal B_0}\sum_f J\boldsymbol\sigma_f^{\rm visc}\mathbf F^{-T}
+                  :\nabla_{\mathbf X}\delta\mathbf x_f\,dV .
+ \label{eq:ct-flow-reference-weak}
+\end{equation}
+A formulation that uses $\phi_f(\mathbf v_f-\mathbf v_{\mathcal S})$ as
+the fluid rate variable pairs it with the test
+$\phi_f(\delta\mathbf x_f-\delta\mathbf x_s)$ at fixed state. For a fluid
+variation with the skeleton held fixed, recovering
+$\delta\mathbf x_f$ requires dividing that test by $\phi_f$.
+The gradient in \eqref{eq:ct-flow-virtual-work} then acts on the test
+and on $1/\phi_f$. For a skeleton variation with the fluid rate
+variable held fixed, the fluid and skeleton virtual displacements coincide.
+The corresponding momentum residual therefore contains the sum of the
+viscous stresses.
+
+\subsection{Viscous heating and limiting balances}
+
+The product rule separates viscous traction power from the local work of
+the viscous stresses,
+\begin{equation}
+ \sum_f\mathbf v_f\cdot\nabla_{\mathbf x}\cdot\boldsymbol\sigma_f^{\rm visc}
+ =\nabla_{\mathbf x}\cdot\sum_f(\boldsymbol\sigma_f^{\rm visc})^T\mathbf v_f
+  -\sum_f\boldsymbol\sigma_f^{\rm visc}:\nabla_{\mathbf x}\mathbf v_f .
+ \label{eq:ct-flow-viscous-power}
+\end{equation}
+The divergence gives the boundary flux of viscous traction power. The
+last sum removes mechanical energy at the same rate that viscosity adds
+heat to the first law \eqref{eq:ct-thermal-first-law}. Subtracting the stored
+free-energy rate \eqref{eq:ct-free-rate} adds the following term to
+temperature times the entropy production,
+\begin{equation}
+ 2\sum_f g_S\phi_f\mu_f^{\rm visc}
+ \left\lVert\dev\operatorname{sym}\nabla_{\mathbf x}\mathbf v_f\right\rVert^2
+ \geq0 .
+ \label{eq:ct-flow-viscous-dissipation}
+\end{equation}
+The stress is symmetric, and the heating is nonnegative for both fluids.
+The drag contribution continues to satisfy the interaction-energy condition
+in \eqref{eq:ct-thermal-first-law}. The reversible pressure, fraction,
+and reaction coefficients in the Coleman--Noll inequality follow from the
+same free-energy rate.
+
+In an intact region with $\alpha=0$, the viscous stress vanishes and
+\eqref{eq:ct-flow-brinkman} reduces to \eqref{eq:ct-relative-flow}. For
+negligible fluid acceleration this is the parent Darcy balance with
+conversion momentum retained. In a fully damaged region with $\alpha=1$,
+the drag vanishes. When a single fluid fills that region
+($\phi_f\to1$ with $\nabla_{\mathbf x}\phi_f\to\mathbf 0$) and inertia and
+conversion are negligible, \eqref{eq:ct-flow-brinkman} gives the compressible
+creeping Newtonian balance. In the incompressible limit of
+\eqref{eq:ct-fluid-eos}, $\grainmod{f}\to\infty$ at bounded pressure,
+the density tends to $\bar\rho_{f0}$. The source-free mass balance gives
+$\nabla_{\mathbf x}\cdot\mathbf v_f=0$, which completes the single-fluid
+Stokes limit.
+
+\subsection{Phase flux through an open slit}
+
+Consider a stationary, fully damaged channel of physical aperture $a$
+with constant positive fluid fractions and viscosities. We take fully
+developed creeping flow, negligible conversion and axial gravity, a
+prescribed constant pressure gradient $\partial\bar p_f/\partial x_1$,
+and no slip at $x_2=\pm a/2$. Equation \eqref{eq:ct-flow-brinkman}
+then gives $\phi_f\mu_f^{\rm visc}\partial^2(\mathbf v_f)_1/\partial x_2^2
+=\phi_f\,\partial\bar p_f/\partial x_1$. The phase volume flow per unit
+out-of-plane width is
+\begin{equation}
+ \int_{-a/2}^{a/2}\phi_f(\mathbf v_f)_1\,dx_2
+ =-\frac{\phi_f a^3}{12\mu_f^{\rm visc}}
+                \frac{\partial\bar p_f}{\partial x_1}.
+ \label{eq:ct-flow-plate-limit}
+\end{equation}
+At bounded pressure gradient the flux tends to zero as $\phi_f\to0^+$.
+The limit $\phi_f\to1$ recovers the single-fluid parallel-plate law for
+either fluid.
+
+The earlier multiphase extension of the Wilson--Landis flux-gradient law
+\cite{wilson2016hydraulic} uses the gradient of each phase's volume flux to
+measure shear in the stationary slit. At uniform $\phi_f$ this gradient
+is $\phi_f\nabla_{\mathbf x}\mathbf v_f$. Its square in the rate potential
+gives a shear coefficient proportional to $\phi_f^2$. With the pressure
+force proportional to $\phi_f$, the phase velocity grows as $1/\phi_f$ and
+the integrated volume flux is independent of $\phi_f$. The single-fluid
+limit admits either closure and therefore cannot distinguish them.
+Equation \eqref{eq:ct-flow-plate-limit} establishes the dilute limit of the
+phase-volume-weighted law under the stated loading. At intermediate
+fractions, direct gas--water momentum exchange can change the flux of either
+phase. Comparison with a curved or oblique crack also requires a separate
+check of how the diffuse geometry represents the physical aperture.

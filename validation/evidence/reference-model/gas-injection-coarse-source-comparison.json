@@ -1,0 +1,108 @@
+{
+  "scope": "Provisional coarse n8 gas effects with intrinsic shear and parent EG/entropy viscosity; separate point and finite-size forcing. Mesh/time convergence and propagated-fracture comparisons remain open.",
+  "cases": [
+    {
+      "source": "arithmetic-point",
+      "reference_injected_volume": 0.031899999999999845,
+      "comparison_protocol": "Equal total injected reference volume (mass divided by phase reference density); EOS actual volumes differ. Initial gas saturation and injected gas mass share both 0.1 in the gas case.",
+      "observables_receipt": "validation/evidence/reference-model/arithmetic-point-water-gas-n8-t3p2-observables.json",
+      "observables_sha256": "32cd065f5b865a30257b87908cbb3363435068f06ee4fccfcad328e7781965bc",
+      "audits": [
+        {
+          "receipt": "validation/evidence/reference-model/arithmetic-point-water-n8-dt0p01-mpi2-t3p2-mass.json",
+          "sha256": "3febc94fd30f4be9c04d2862309657e6f02bfec56bf1037c909d878c2007d851",
+          "global_phase_mass_defects": {
+            "w": 4.100761397118902e-12
+          }
+        },
+        {
+          "receipt": "validation/evidence/reference-model/arithmetic-point-gas-water-n8-dt0p01-mpi2-t3p2-mass.json",
+          "sha256": "238c1c0a780fea3750e3349f0529e4c28a50ab9c7e3963ee2c68f2f42404e104",
+          "global_phase_mass_defects": {
+            "g": 3.029182937472341e-11,
+            "w": 1.3050891964350164e-11
+          }
+        }
+      ],
+      "final_changes": {
+        "actual_injected_volume": {
+          "water": 0.031639165187590544,
+          "gas_water": 0.03143673099588642,
+          "relative_change_percent": -0.6398215329130208
+        },
+        "inlet_water_pressure": {
+          "water": 0.154750190020067,
+          "gas_water": 0.15188842141075407,
+          "relative_change_percent": -1.8492827756410812
+        },
+        "mean_water_pressure": {
+          "water": 0.0031972717609598843,
+          "gas_water": 0.0028219164304430218,
+          "relative_change_percent": -11.739863188988775
+        },
+        "normal_displacement_probe": {
+          "water": 0.0210761382167661,
+          "gas_water": 0.020751065755968048,
+          "relative_change_percent": -1.54237202970825
+        },
+        "maximum_damage_growth": {
+          "water": 0.09435879608903694,
+          "gas_water": 0.09038627739559349,
+          "relative_change_percent": -4.210014177899202
+        }
+      }
+    },
+    {
+      "source": "finite-well",
+      "reference_injected_volume": 0.031899999999999845,
+      "comparison_protocol": "Equal total injected reference volume (mass divided by phase reference density); EOS actual volumes differ. Initial gas saturation and injected gas mass share both 0.1 in the gas case.",
+      "observables_receipt": "validation/evidence/reference-model/finite-well-water-gas-n8-t3p2-observables.json",
+      "observables_sha256": "c8701514e8038e976f0cd5f811ebca45e1ca05a1491ad4acd55312bb993a4ecc",
+      "audits": [
+        {
+          "receipt": "validation/evidence/reference-model/finite-well-water-n8-dt0p01-mpi2-t3p2-mass.json",
+          "sha256": "afd09ae56d462976b68ab57082dea9537867e38bfc0b0684d0ce66d2108c4fe4",
+          "global_phase_mass_defects": {
+            "w": 7.324349460269275e-13
+          }
+        },
+        {
+          "receipt": "validation/evidence/reference-model/finite-well-gas-water-n8-dt0p01-mpi2-t3p2-mass.json",
+          "sha256": "c6cb23557ed27bb820f9c2704f59e4032202b0904bcb3b04e76fbc9b9fd7bf89",
+          "global_phase_mass_defects": {
+            "g": 3.56332107917523e-12,
+            "w": 1.1153959700305194e-12
+          }
+        }
+      ],
+      "final_changes": {
+        "actual_injected_volume": {
+          "water": 0.03185983306326517,
+          "gas_water": 0.03182676742053106,
+          "relative_change_percent": -0.10378473317310677
+        },
+        "inlet_water_pressure": {
+          "water": 0.02495426863914276,
+          "gas_water": 0.02415862671697817,
+          "relative_change_percent": -3.1884000836496673
+        },
+        "mean_water_pressure": {
+          "water": 0.004682222339793949,
+          "gas_water": 0.004176796838755855,
+          "relative_change_percent": -10.794564297865794
+        },
+        "normal_displacement_probe": {
+          "water": 0.008099463697141547,
+          "gas_water": 0.008002404647267295,
+          "relative_change_percent": -1.1983392173052887
+        },
+        "maximum_damage_growth": {
+          "water": 0.00432082687754997,
+          "gas_water": 0.004322711750916409,
+          "relative_change_percent": 0.04362297819040517
+        }
+      }
+    }
+  ],
+  "driver_sha256": "ac2c5d4f214b375ef0dfaf97253a8ff510762f126cfea80bdf59168a1bc45349"
+}

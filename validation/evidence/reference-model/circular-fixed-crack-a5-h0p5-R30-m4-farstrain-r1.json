@@ -1,0 +1,84 @@
+{
+  "scope": "Finite-material fixed-crack checks with a circular elastic exterior.\n\nUniform pressure and a fixed diffuse crack isolate mechanical boundary,\nmodal and mesh sensitivity. This is not damage growth or a fluid-mass solve.\nExterior data are explicit verification choices, not inferred source data.\n",
+  "parameters": {
+    "name": "circular-fixed-crack-a5-h0p5-R30-m4-farstrain-r1",
+    "half_length": 5.0,
+    "spacing": 0.5,
+    "radius": 30.0,
+    "modes": 4,
+    "pressure": 0.0001,
+    "loading": "zero-far-strain",
+    "app": ".agent-runtime/loaded-exterior-cohort-r1/moose_app/four_phase_fracture-opt"
+  },
+  "cells": 768,
+  "nodes": 3173,
+  "reference_coefficients": {
+    "G": 0.375,
+    "K": 0.625,
+    "B": 0.44999999999999996,
+    "fluid_fraction": 0.09999999999999998,
+    "solid_fractions": [
+      0.9,
+      0.0
+    ],
+    "intrinsic_G": [
+      0.41666666666666663,
+      0.0
+    ],
+    "intrinsic_K_dr": [
+      0.6944444444444444,
+      0.0
+    ],
+    "intrinsic_B": [
+      0.38888888888888884,
+      0.0
+    ],
+    "calibration_solid_fractions": [
+      0.9,
+      0.0
+    ],
+    "normalization": "G/K input per calibration reference mixture volume; phase intrinsic tangents G/phi_s0 and K/phi_s0; actual phase-volume weights."
+  },
+  "remote_total_stress": -4.4999999999999996e-05,
+  "exit_code": 0,
+  "command": [
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/loaded-exterior-cohort-r1/moose_app/four_phase_fracture-opt",
+    "--n-threads=1",
+    "-i",
+    ".agent-runtime/reference-model/wilson-landis/circular-fixed-crack-a5-h0p5-R30-m4-farstrain-r1/solid.i",
+    "Outputs/file_base=build/reference-model/wilson-landis/circular-fixed-crack-a5-h0p5-R30-m4-farstrain-r1"
+  ],
+  "library_sha256": "b2bddf3b31902d868ddffbee0fd128187505707cca8469e7e2f35d7a88c26a38",
+  "observed_process": {
+    "pid": 676167,
+    "birth": "48071312",
+    "libraries": {
+      "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/loaded-exterior-cohort-r1/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "b2bddf3b31902d868ddffbee0fd128187505707cca8469e7e2f35d7a88c26a38"
+    }
+  },
+  "authority": [
+    "eq:ct-constituent-energy",
+    "eq:active-exterior-loaded-functional",
+    "eq:active-exterior-circle-measure"
+  ],
+  "boundaries": "Circular intact drained exterior with explicit uniform pressure and diagonal total stress; quarter-symmetry displacement constraints.",
+  "limitations": [
+    "Fixed damage; no phase mass solve or propagation.",
+    "B0=.45 and solid fraction.9 are verification data, not claimed Figure5 source values.",
+    "Exterior is linear and the interior retains the sole finite constituent law."
+  ],
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/circular_fixed_crack.py": "50f914f03829ce37f9add3304b0901d2afaf8455fa9eec90576760f656e25451",
+    ".agent-runtime/reference-model/wilson-landis/circular-fixed-crack-a5-h0p5-R30-m4-farstrain-r1/disk.msh": "1791624a1d9855cfc75b9e1a3aabda737caeb1f392ff7bcb6a7fcfae61960c16",
+    ".agent-runtime/reference-model/wilson-landis/circular-fixed-crack-a5-h0p5-R30-m4-farstrain-r1/solid.i": "ae621d33cafd93eb381db1d96fdda77989acc73616e5efd950a47628f9703e4c",
+    ".agent-runtime/reference-model/wilson-landis/circular-fixed-crack-a5-h0p5-R30-m4-farstrain-r1/solid.log": "82f23a7874d7474a24fa14c9f52ad73cdc8f46670c2c0ee1d4cb4fe5bd1084f1",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/rectangular_circular_mesh.py": "533969016d687b60853dd6392728442f5eb85b0dc7e5f1580e115f7982f506b0",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/verify_loaded_finite_patch.py": "c34111699d1be0782973f8206bc1fca02170e5e0c2eef581536c75cde7b22838",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/verify_circular_finite_solid.py": "57804af612c44b64aa86fa8d6086cc7d93ee55a0a504a2543667ba475e43bb2a",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/exterior_phase_properties.py": "7c23bafc22b1493e845869da69cd4f9b32c08ae18aa9e6c0371c14cd8680be4c",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/model.py": "800a8ab8b723017ef1f7bc79df5a0ec383c7756217aa466d593c714122ff2bc5",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/input_file.py": "2a981b5a4d908f2407aaad0d946c6f1636154b8b693c18c7703875d210575fd9",
+    "build/reference-model/wilson-landis/circular-fixed-crack-a5-h0p5-R30-m4-farstrain-r1.e": "82a4ef45755c3549776a31dd0a99942c475e5e6d30427ca847649bb3da165c3e",
+    "build/reference-model/wilson-landis/circular-fixed-crack-a5-h0p5-R30-m4-farstrain-r1.csv": "a6f8648f51cb125e00deccfae7a3bcf6b466a33130373b476c14de55fefb5600"
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "scope": "Reproduce a one-ULP endpoint trial and verify precision-aware stopping.\n\nSolve only u_dot=1/tau on the observed late-time grid. This checks numerical\nclock handling, not fracture physics, physical acceptance or temporal accuracy.\n",
+  "passed": true,
+  "source_start": 2033083.9648437498,
+  "target": 2034609.84375,
+  "one_ULP_seconds": 2.3283064365386963e-10,
+  "normalized_endpoint_matching_gate": 1e-12,
+  "corrected_absolute_sync_tolerance": 3.725290298461914e-09,
+  "runs": [
+    {
+      "label": "old_absolute",
+      "exit_code": 1,
+      "command": [
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/damaged-grain-compliance-cohort-r1/moose_app/four_phase_fracture-opt",
+        "--n-threads=1",
+        "-i",
+        ".agent-runtime/reference-model/wilson-landis/KGD-late-time-sync-floor-r1/old_absolute/control.i",
+        "Outputs/file_base=.agent-runtime/reference-model/wilson-landis/KGD-late-time-sync-floor-r1/old_absolute/solution"
+      ],
+      "clock_tolerance": 1e-10,
+      "time_attempts": [
+        {
+          "number": 1,
+          "time": 2034610.0,
+          "dt": 1525.88
+        },
+        {
+          "number": 2,
+          "time": 2034610.0,
+          "dt": 2.32831e-10
+        }
+      ],
+      "accepted_times": [
+        2033083.9648437498,
+        2034609.8437499998
+      ],
+      "maximum_analytic_field_error": 4.336808689942018e-19
+    },
+    {
+      "label": "precision_floor",
+      "exit_code": 0,
+      "command": [
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/damaged-grain-compliance-cohort-r1/moose_app/four_phase_fracture-opt",
+        "--n-threads=1",
+        "-i",
+        ".agent-runtime/reference-model/wilson-landis/KGD-late-time-sync-floor-r1/precision_floor/control.i",
+        "Outputs/file_base=.agent-runtime/reference-model/wilson-landis/KGD-late-time-sync-floor-r1/precision_floor/solution"
+      ],
+      "clock_tolerance": 3.725290298461914e-09,
+      "time_attempts": [
+        {
+          "number": 1,
+          "time": 2034610.0,
+          "dt": 1525.88
+        }
+      ],
+      "accepted_times": [
+        2033083.9648437498,
+        2034609.8437499998
+      ],
+      "maximum_analytic_field_error": 4.336808689942018e-19
+    }
+  ],
+  "old_unintended_microstep_reproduced": true,
+  "corrected_one_physical_step_only": true,
+  "physical_or_nonlinear_acceptance_tolerances_changed": false,
+  "fracture_validation": false,
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/verify_late_time_sync_floor.py": "00dbfbd9b14af86b4688b57eaa5e20e206ac6dd0a0f47eee553f6673c6bc751a",
+    "validation/evidence/reference-model/KGD-native-sync-schedule-analytic-r1.json": "77cd1d49b4d0f23461e1b23b12bbd3b885576b928eaf4cd75704567b61418d6e",
+    "validation/reference_model/wilson_landis/continue_kgd_iteration_budget_r2.py": "b740df721379749b31415b13e37e5787c0b981f79e34642b9deb265f66affadc",
+    ".agent-runtime/moose/framework/src/executioners/TransientBase.C": "6bd288d78d9ea49906879e7e35781bd18cdd1538b0072deec1929d46cf004b98",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/damaged-grain-compliance-cohort-r1/moose_app/four_phase_fracture-opt": "57e4f75b92a5bfb03969808d73a10c0b24f043e1af08ef3246019d127d5c375a",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/damaged-grain-compliance-cohort-r1/moose_app/lib/libfour_phase_fracture-opt.so.0": "f79f04a964e664433c6c673316f7dcf7b783399ac11807743939f6bba34284a5",
+    ".agent-runtime/reference-model/wilson-landis/KGD-late-time-sync-floor-r1/old_absolute/control.i": "bb382a6a9f954268c7a74469dfa43988cfcfe05cf2283cfaf16bbe6490f17dfa",
+    ".agent-runtime/reference-model/wilson-landis/KGD-late-time-sync-floor-r1/old_absolute/control.log": "56f207aa87413dbd347aa979ddbf64c47627b732c91ffb55dba5b59e16382c7e",
+    ".agent-runtime/reference-model/wilson-landis/KGD-late-time-sync-floor-r1/old_absolute/solution.e": "de5e5e8dcc3fee7b6c7d3881c3e4189db721762ec37f830981fd71a76e43fc8b",
+    ".agent-runtime/reference-model/wilson-landis/KGD-late-time-sync-floor-r1/old_absolute/solution.csv": "ade24c3b49009ac8b4c7dd837cf4923587c9b4ed4ceafe64d60e86c92141fa39",
+    ".agent-runtime/reference-model/wilson-landis/KGD-late-time-sync-floor-r1/precision_floor/control.i": "4bd55dc0d7d07cb0b02898679c0570510692edba18b2d47db37baa321594541c",
+    ".agent-runtime/reference-model/wilson-landis/KGD-late-time-sync-floor-r1/precision_floor/control.log": "c91f21d4d510fdf54bab5275b8c6cf71398ece27ee71ff24feb120bcf8952552",
+    ".agent-runtime/reference-model/wilson-landis/KGD-late-time-sync-floor-r1/precision_floor/solution.e": "55dde7eb630a11a84758db6c77586bbc01cbdd1b71ce6050c26fdd15983a45d8",
+    ".agent-runtime/reference-model/wilson-landis/KGD-late-time-sync-floor-r1/precision_floor/solution.csv": "ade24c3b49009ac8b4c7dd837cf4923587c9b4ed4ceafe64d60e86c92141fa39"
+  }
+}

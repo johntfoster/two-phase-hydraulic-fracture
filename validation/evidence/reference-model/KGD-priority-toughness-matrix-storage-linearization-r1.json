@@ -1,0 +1,27 @@
+{
+  "diagnostic_completed": true,
+  "scope": "Compare far-intact water inventory with the finite law's Biot linearization.\n\nThis diagnostic uses solved frozen fields. It does not assert that a prefix\nreproduces KGD or that matrix storage is the sole cause of a discrepancy.\n",
+  "capture": "validation/evidence/reference-model/KGD-priority-toughness-diagnostic-states-r1.json",
+  "regime": "toughness",
+  "reference_storage": 0.014255999999999838,
+  "intact_B": 0.009999999999999898,
+  "equation": "Delta m_w/rho_w0 = B div_X(Delta u) + c Delta p + higher-order terms, in far-intact cells",
+  "selected_cells": 7239,
+  "selected_reference_area": 19579.35724124094,
+  "maximum_corner_damage": 1e-06,
+  "solved_inventory_increment": 0.00018296100997003032,
+  "linear_pressure_increment": 0.0001818271711587247,
+  "linear_strain_increment": 1.1338391551904809e-06,
+  "linear_prediction_increment": 0.00018296101031391515,
+  "integrated_difference": -3.4388482059841515e-13,
+  "sum_absolute_cell_difference_over_absolute_inventory": 5.530527668756327e-09,
+  "selected_inventory_fraction_of_injection": 0.8952628859127226,
+  "KGD_agreement_verified": false,
+  "sole_cause_of_discrepancy_established": false,
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/audit_kgd_matrix_storage.py": "986b9d0ad846e9d467fd771f91752b515abd33e7b6918488627d7d8a05264974",
+    "validation/evidence/reference-model/KGD-priority-toughness-diagnostic-states-r1.json": "b549bea89988d871d2904a1d0665a16cf8ccbb605d69d6d7b4ea6ecf1821a046",
+    "build/reference-model/wilson-landis/KGD-priority-toughness-diagnostic-states-r1/states.npz": "905de2794249044c879e1e11ab7b2facca3f1269c88ca33d94d47c4ef8f2d0a1",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/circular_kgd_fields.py": "119d62f335eec0be4f7ab3dd709559cb5eb7ee26a0bdd961b80c51c824cad520"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "scope": "Independent finite constitutive mass and complete centered physical/pressure-penalty EG water cell ledger; no propagation agreement claim",
+  "case": "merger-printed-fixedband1-h0p5-Eprime-storagewide-mpi2-preflight",
+  "execution_exit_code": 0,
+  "accepted_steps": 1,
+  "final_time": 0.001,
+  "requested_end_time": 0.001,
+  "independent_constitutive_mass_defect": 1.1379786002407855e-15,
+  "maximum_global_mass_defect": 3.239928399352554e-13,
+  "maximum_element_mass_rate_defect": 4.170039765940742e-13,
+  "maximum_numerical_pressure_work": 1.9366386230383787e-08,
+  "time_integrated_numerical_pressure_work": 1.9366386230383786e-11,
+  "execution_receipt_sha256": "5b6a2f1b00aa091f3ddb4a5bf8d7c4d3c34703009ee86442e86fa68bd478be34",
+  "exodus_sha256": "8a6eb77c34736c9a11075d31fa8fce339ed52f565667688421b0ce833e3277e8",
+  "source_rate_basis": "current_volume",
+  "fluid_bulk": 73.31378299120234,
+  "supplied_reference_mass": 0.0002500000475322541,
+  "quadrature_order": "FIFTH",
+  "quadrature_points_per_axis": 3,
+  "quadrature_type": "GAUSS",
+  "integration_rule_sha256": "4b9ea4e1782762858c0b516ff9ad84d96c143a73c25077e7f613f7fd3062a57b",
+  "gauss_points_per_axis": 3,
+  "numerical_flux_work_definition": "Sum of pressure-penalty flux times the chemical-potential jump; incompressible limit is penalty times squared pressure jump",
+  "power_diagnostic": {
+    "scope": "Legacy shear heating and drag, actual finite stored energy and numerical mass-flux work; source energy uses mass rate times fluid chemical potential; the discrete energy defect is measured, not asserted zero",
+    "injected_pressure_work": 3.4847693663386625e-09,
+    "injected_chemical_work": 3.484769697616528e-09,
+    "chemical_potential_definition": "K_w log(1+p_w/K_w), with reference density one; incompressible limit p_w",
+    "physical_dissipation": 3.022609407330119e-09,
+    "numerical_pressure_work": 1.9366386230383786e-11,
+    "stored_energy_increment": 2.0759261536607444e-10,
+    "integrated_energy_balance_defect": 2.3520128868995093e-10,
+    "numerical_work_fraction_of_injected_work": 0.0055574364766859,
+    "maximum_instantaneous_energy_balance_defect": 2.352012886899509e-07,
+    "history": [
+      {
+        "time": 0.001,
+        "pressure_power": 3.4847693663386625e-06,
+        "source_chemical_power": 3.484769697616528e-06,
+        "physical_dissipation": 3.022609407330119e-06,
+        "numerical_pressure_work": 1.9366386230383787e-08,
+        "energy_balance_defect": 2.352012886899509e-07
+      }
+    ]
+  },
+  "driver_sha256": "4a0c81098898e268cab4fbd6d844bede7e76ca225e91445211e3f240831dd689",
+  "driver_unchanged_during_audit": true
+}

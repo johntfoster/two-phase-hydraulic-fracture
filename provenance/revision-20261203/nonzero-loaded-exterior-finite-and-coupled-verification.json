@@ -1,0 +1,150 @@
+{
+  "timestamp": "2026-12-04T22:16:02.604679+00:00",
+  "scope": "Nonzero prescribed exterior pressure/stress: finite pressure-transform work and small-pressure reduction for A/water and A/B/gas/water; three fully coupled closed EG/EV ramps with independent affine-source/exterior work ledger.",
+  "verification_categories": [
+    "implementation_and_analytic_finite_pressure_reference",
+    "small_pressure_limit",
+    "coupled_local_conservation_and_phase_work",
+    "prescribed_exterior_power",
+    "MPI_and_time_sensitivity"
+  ],
+  "app_cohort": ".agent-runtime/loaded-exterior-cohort-r1",
+  "library_sha256": "b2bddf3b31902d868ddffbee0fd128187505707cca8469e7e2f35d7a88c26a38",
+  "verification_cohort": ".agent-runtime/nonzero-loaded-exterior-cohort-r1",
+  "finite_patch_cases": 9,
+  "finite_to_linear_dilation_differences": {
+    "A-water": [
+      0.003934108855456837,
+      0.0019636020196532847,
+      0.0009809413306470375
+    ],
+    "AB-gas-water": [
+      0.004295092270389863,
+      0.0021424737637577955,
+      0.0010699741058968683
+    ]
+  },
+  "maximum_finite_virtual_work_relative_defect": 5.638268033136244e-10,
+  "finite_patch_MPI_field_defect": 8.153200337090993e-17,
+  "coupled_MPI_scaled_field_defect": 7.728396373384017e-16,
+  "maximum_combined_energy_defect": 9.486975007660936e-14,
+  "minimum_omitted_affine_motion_energy_defect": 0.00013620041254378017,
+  "minimum_omitted_remote_stress_energy_defect": 2.15984686111175e-05,
+  "time_total_displacement_modes": {
+    "modal_0": {
+      "coarse": 0.00017214703280606913,
+      "half_step": 0.00017193772436243602,
+      "relative_change": -0.0012158701792374658
+    },
+    "modal_1": {
+      "coarse": 0.0004971369520355028,
+      "half_step": 0.0004726104942407715,
+      "relative_change": -0.049335414907921996
+    },
+    "modal_2": {
+      "coarse": -0.0005187984280807217,
+      "half_step": -0.0004959556624623591,
+      "relative_change": -0.04403013652695258
+    }
+  },
+  "time_perturbation_modes": {
+    "modal_0": {
+      "coarse": -0.0011265260034289,
+      "half_step": -0.0011267353118725,
+      "relative_change": 0.00018579992202836734
+    },
+    "modal_1": {
+      "coarse": -0.00030259567234065,
+      "half_step": -0.00032712213013538,
+      "relative_change": 0.08105356433227207
+    },
+    "modal_2": {
+      "coarse": 0.00028128355739776,
+      "half_step": 0.00030412632301612,
+      "relative_change": 0.08120903272727834
+    }
+  },
+  "temporal_accuracy_established": false,
+  "scope_limits": [
+    "Prescribed-pressure patches have fixed intact damage and no phase-mass solve.",
+    "Coupled ramps use fixed damage0.35; time halving still changes total nonuniform modes4.93%/4.40%.",
+    "Finite-pressure approach to a linear reference does not verify growing-crack Wilson-Landis equivalence.",
+    "Radius/mode/source-loading/crack geometry and independent scientific acceptance remain open."
+  ],
+  "failures_preserved": "First finite-patch driver used a decimal in the case basename and truncated the lookup with Path.with_suffix; simulation exited0, driver failed to read its output. Decimal-free labels corrected; no physical or tolerance change.",
+  "figure_visual_inspection": "R3 two-panel PDF inspected; shortened axis label and spacing, canonical comparison dossier untouched.",
+  "source_figure_adoption": false,
+  "fine_R40_observed_processes": [
+    {
+      "pid": 3833540,
+      "birth": "46121727",
+      "state": "S"
+    },
+    {
+      "pid": 74467,
+      "birth": "46728458",
+      "state": "R"
+    },
+    {
+      "pid": 74468,
+      "birth": "46728458",
+      "state": "R"
+    },
+    {
+      "pid": 74469,
+      "birth": "46728458",
+      "state": "R"
+    },
+    {
+      "pid": 74470,
+      "birth": "46728458",
+      "state": "R"
+    }
+  ],
+  "fine_R40_last_saved_time": 0.000193359375,
+  "bindings": {
+    "validation/evidence/reference-model/loaded-finite-patch-preflight-r2.json": "d305224e43ab089b897e41e402df80b26b319da1f77a88cbdd5f9119d849e809",
+    "validation/evidence/reference-model/loaded-finite-patch-series-r1.json": "876267d30cfb3ea6127c8fff52b472f63e855e11daef634adfd5b2db94eb75f0",
+    "validation/evidence/reference-model/circular-prescribed-exterior-n2-r1.json": "e3a10aec6b5c5ed8992f0d4db7b96014fe61e37b0b471611d865e260e8a37e52",
+    "validation/evidence/reference-model/circular-prescribed-exterior-n2-work-r1.json": "8e8aa5a1c50a45f3a603929262ad5f2bed0f28c44272e9ed8606c6dc018a90d3",
+    "validation/evidence/reference-model/circular-prescribed-exterior-n2-balance-r1.json": "952a91d737a6b8aff7e13be778bcb34fdac796eb3a88ac7a064ece6cb3217b49",
+    "validation/evidence/reference-model/circular-prescribed-exterior-n2-balance-r1-phase.json": "b5af6a976156579f3704813a02c70a8423d6727b4186d83265ec5cda73f1cf31",
+    "validation/evidence/reference-model/circular-prescribed-exterior-n2-mpi2-r1.json": "ba9097d1873bf8130a11ba2e1c99f50f9c0b832285e4dfa1eed89c30c1025493",
+    "validation/evidence/reference-model/circular-prescribed-exterior-n2-mpi2-work-r1.json": "11df1b6480e8af1a4eae47efd8c78047d8b95036b7d0e6dc276f182995f26a1e",
+    "validation/evidence/reference-model/circular-prescribed-exterior-n2-mpi2-balance-r1.json": "39bc4a5b855b98f1276c472b04fad1b46892c2c201c9315e892b8e0c8d1de0a2",
+    "validation/evidence/reference-model/circular-prescribed-exterior-n2-mpi2-balance-r1-phase.json": "77083926700dec73b39f86cce3388e656145c86aa6f8a37a79f853d777179156",
+    "validation/evidence/reference-model/circular-prescribed-exterior-n2-halfstep-r1.json": "8f9e346631734e24e0d851cd461264536184e064e12d70d009fa134063aa2188",
+    "validation/evidence/reference-model/circular-prescribed-exterior-n2-halfstep-work-r1.json": "b96af202dca60665599a86d5a4d0d961cc4bad18246851bc801f1d7f9471a565",
+    "validation/evidence/reference-model/circular-prescribed-exterior-n2-halfstep-balance-r1.json": "fb51452efce9e1db9250b6310b6bb59d74ec73fcffc909a78015cb159a02c5db",
+    "validation/evidence/reference-model/circular-prescribed-exterior-n2-halfstep-balance-r1-phase.json": "409acabda926ddb2d37c7760aa0a516dea885751c45944d3b5ddb6437e9c6737",
+    "validation/evidence/reference-model/loaded-exterior-finite-and-coupled-checks-r3.json": "7afa97471cf72f74d381c931120ee2e2ed02eb696bac08b9ee948a598b624332",
+    "build/reference-model/wilson-landis/loaded-exterior-finite-and-coupled-checks-r3.pdf": "e64a44ae08d4be8d18f6f990ee2f670fa1b8f64c4af65349f3fb900f016f51a5",
+    "build/reference-model/wilson-landis/loaded-exterior-finite-and-coupled-checks-r3-inspection.png": "4e3f866f3e8f150f37669eabe7cc073310700eced805f9a01992f7889f3ffcd9",
+    ".agent-runtime/nonzero-loaded-exterior-cohort-r1/manifest.json": "e05e82c442732b8ae28007efbc20f0a598536738f16c546827f974d5f1e45c3a",
+    "validation/reference_model/wilson_landis/verify_loaded_finite_patch.py": "c34111699d1be0782973f8206bc1fca02170e5e0c2eef581536c75cde7b22838",
+    "validation/reference_model/wilson_landis/circular_prescribed_exterior.py": "5e4e15e986128675aeefd37d3d631bc770fda21eebde1d35f100b4d969fb41da",
+    "validation/reference_model/wilson_landis/verify_prescribed_exterior_work.py": "ccff3f6d7240a5c4e6d4e9bd00593e8005f3d2a01bc926640b648880cc06496b",
+    "validation/reference_model/wilson_landis/verify_prescribed_exterior_balance.py": "fbcb362c464af44141c9a81aac6fe070a4948b42a40e19477fe2473455a9407f",
+    "validation/reference_model/wilson_landis/compare_loaded_exterior_checks.py": "7e8611c59b418cb5789e1101d9e4da02f3f3155396dab4cd69e2a4eeebac1eb2",
+    "validation/reference_model/wilson_landis/exterior_phase_properties.py": "7c23bafc22b1493e845869da69cd4f9b32c08ae18aa9e6c0371c14cd8680be4c",
+    "validation/reference_model/wilson_landis/verify_circular_finite_solid.py": "57804af612c44b64aa86fa8d6086cc7d93ee55a0a504a2543667ba475e43bb2a",
+    "validation/reference_model/wilson_landis/verify_exterior_loaded_reference.py": "de3dfeb1033985640439906224361de2a6954ad3b6645ac7b4cb4da0570145df",
+    "validation/reference_model/wilson_landis/verify_circular_moving_work.py": "2dd55e3162aa8b6e91efabae46b0c86d066018d34147ccbebc178d2c9d368949",
+    "validation/reference_model/wilson_landis/verify_circular_moving_balance.py": "7e606bfb37daa323f88bd43a4e4660a6da797385c77eaaac314e543e3bd45c14",
+    "validation/reference_model/wilson_landis/verify_circular_moving_eg.py": "bade4702d2ff3cae8cc6ef6f4eeb18440cd97db9fc850fe95ad593991ff94616",
+    "validation/reference_model/wilson_landis/circular_moving_two_fluid.py": "16576f58d547c49a64988b7af1a6d7eb66d56ba69d9bb6bb6782e332f3dc2b4e",
+    "validation/reference_model/wilson_landis/circular_mesh.py": "b93ee25666c89977c9bf878dc921084b26c6c168be343f2b7f016c90ccda209f",
+    "validation/reference_model/wilson_landis/compare_circular_moving_controls.py": "fe7609d97377cdffbce6b3ff2c2444f104fb95a43cc8b31d34800b6c6122afad",
+    "validation/reference_model/wilson_landis/compare_circular_two_fluid.py": "826badf208414ba02444b6b6a4afe310ba49a7b22dad973a37e7a2ce6bca9d0c",
+    "validation/reference_model/wilson_landis/LOADED_EXTERIOR.md": "69c06b8008168c91482d26092214ff3535f534d153e4d8fc05013944d2ab4cf8",
+    "validation/reference_model/model.py": "800a8ab8b723017ef1f7bc79df5a0ec383c7756217aa466d593c714122ff2bc5",
+    "validation/reference_model/input_file.py": "2a981b5a4d908f2407aaad0d946c6f1636154b8b693c18c7703875d210575fd9",
+    "moose_app/EQUATION_MAP.md": "03c0cdb8dc936b0f7d4d9f3bf685d0cce9aa2aa8bbaedd16dd4a44fb981803a5",
+    "validation/theory_traceability.yml": "9576a32d945e7436ea3d61ff945bd2dfebaf867230104696621872249ea5fdea",
+    "validation/verification-matrix.md": "892bb6fa04f904afbef553fb5cde07e1d2ee0a1e6f556c5e12c8428b01f152e1",
+    ".agent-runtime/loaded-finite-patch-preflight-r1.log": "ac007aa2af7ebd78f41c141bfefbd3bab45144ca826fac266e801e4962c93d47",
+    ".archive/20261203-previous-work/loaded-finite-patch-first-driver-12db570f75dd70e7.py": "12db570f75dd70e7d8d7b6c56de748ceb9def3c42de7b620a3a4b1d1a6f82fa6",
+    ".archive/20261203-previous-work/loaded-exterior-comparison-before-plot-spacing-26d126c8ca4d97ad.py": "26d126c8ca4d97ad239e945835ef2a2c433d8d4ee4076a86afd4e582a4decd98",
+    ".archive/20261203-previous-work/loaded-exterior-comparison-before-total-trace-7817af760ecc7c8f.py": "7817af760ecc7c8fab37baf4ee0916cb60fa2a29f1cdcb2b472f45bd545db5b9"
+  }
+}

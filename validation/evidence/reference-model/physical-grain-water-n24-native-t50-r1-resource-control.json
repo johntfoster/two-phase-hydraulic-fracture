@@ -1,0 +1,61 @@
+{
+  "scope": "Same audited physical-water history extended from200 to500ms to locate growth stages. Physics, native fields/history and timestep controls retained; coarse mesh is not opening-resolution evidence.",
+  "command": [
+    ".agent/shared/skills/setup-moose-conda/scripts/moose_conda_env.sh",
+    "run",
+    "--",
+    "python3",
+    "validation/reference_model/continue_audited_compliant_water.py",
+    "physical-grain-water-n24-native-t20-r1",
+    "--name",
+    "physical-grain-water-n24-native-t50-r1",
+    "--end",
+    "50",
+    "--mass-gate",
+    "physical-grain-water-n24-t20-mass-r1",
+    "--admissibility-gate",
+    "physical-grain-water-n24-t20-admissibility-r1",
+    "--mechanical-gate",
+    "physical-grain-water-n24-t20-essential-work-r1",
+    "--fluid-gate",
+    "physical-grain-water-n24-t20-fluid-work-r1"
+  ],
+  "process_address_space_limit_bytes": 12884901888,
+  "local_MUMPS_factor_cap_MB": null,
+  "global_memory_floor_bytes": 6442450944,
+  "worker_placements": [
+    {
+      "pid": 3987823,
+      "birth_ticks": 8609578,
+      "rank": 1,
+      "cpu": 15,
+      "limits": "Limit                     Soft Limit           Hard Limit           Units     \nMax cpu time              unlimited            unlimited            seconds   \nMax file size             unlimited            unlimited            bytes     \nMax data size             unlimited            unlimited            bytes     \nMax stack size            8388608              unlimited            bytes     \nMax core file size        0                    unlimited            bytes     \nMax resident set          unlimited            unlimited            bytes     \nMax processes             254756               254756               processes \nMax open files            1048576              1048576              files     \nMax locked memory         8414863360           8414863360           bytes     \nMax address space         12884901888          12884901888          bytes     \nMax file locks            unlimited            unlimited            locks     \nMax pending signals       254756               254756               signals   \nMax msgqueue size         819200               819200               bytes     \nMax nice priority         0                    0                    \nMax realtime priority     0                    0                    \nMax realtime timeout      unlimited            unlimited            us        \n"
+    },
+    {
+      "pid": 3987822,
+      "birth_ticks": 8609578,
+      "rank": 0,
+      "cpu": 14,
+      "limits": "Limit                     Soft Limit           Hard Limit           Units     \nMax cpu time              unlimited            unlimited            seconds   \nMax file size             unlimited            unlimited            bytes     \nMax data size             unlimited            unlimited            bytes     \nMax stack size            8388608              unlimited            bytes     \nMax core file size        0                    unlimited            bytes     \nMax resident set          unlimited            unlimited            bytes     \nMax processes             254756               254756               processes \nMax open files            1048576              1048576              files     \nMax locked memory         8414863360           8414863360           bytes     \nMax address space         12884901888          12884901888          bytes     \nMax file locks            unlimited            unlimited            locks     \nMax pending signals       254756               254756               signals   \nMax msgqueue size         819200               819200               bytes     \nMax nice priority         0                    0                    \nMax realtime priority     0                    0                    \nMax realtime timeout      unlimited            unlimited            us        \n"
+    }
+  ],
+  "started_unix": 1796633776.522293,
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/run-water-n24-native-t50-r1.py": "420de97559502993560811159d8db8d74766f1e188dd5e3d09a993a9986d51e5",
+    "validation/reference_model/continue_audited_compliant_water.py": "7a96e2bba7e060ca69c38b335348a7968daf11ccf8b3d5430e22d86bd31402b7"
+  },
+  "child": {
+    "pid": 3985614,
+    "birth_ticks": 8606122
+  },
+  "observed_unix": 1796666010.9007268,
+  "MemAvailable_bytes": 38730051584,
+  "owned_mpi": {
+    "pid": 3987812,
+    "birth_ticks": 8609571
+  },
+  "stage": "diagnostic_terminal",
+  "wrapper_exit_code": 1,
+  "finished_unix": 1796666011.9026058,
+  "loaded_flow_accepted": false
+}

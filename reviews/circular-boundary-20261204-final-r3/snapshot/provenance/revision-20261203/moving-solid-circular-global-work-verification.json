@@ -1,0 +1,106 @@
+{
+  "timestamp": "2026-12-04T21:08:25.183468+00:00",
+  "scope": "Actual moving finite A/B gas/water disk with closed relative phase boundary and conservative circular exterior. No compiled object change or published-figure adoption.",
+  "verification_category": [
+    "implementation_global_inventories_and_aggregate_weak_work",
+    "material_differential_chemical_conjugacy",
+    "MPI_and_smooth_state_tangent"
+  ],
+  "app_cohort": ".agent-runtime/normal-flow-boundary-cohort-r3",
+  "library_sha256": "5e2fe9ea7ebc9858879ed12768aded234d875c0ce87a55c40e793284580bdd64",
+  "runner_cohort": ".agent-runtime/circular-moving-cohort-r1",
+  "maximum_phase_inventory_defect": 2.1316282072803006e-14,
+  "maximum_aggregate_weak_power_defect": 8.705774816319956e-14,
+  "MPI_maximum_scaled_field_defect": 8.348848007247792e-15,
+  "raw_Jacobian_ratios": [
+    0.0039815,
+    4.48574e-09,
+    4.48166e-09,
+    4.49126e-09,
+    4.48055e-09
+  ],
+  "initial_switch_classical_FD_passes": false,
+  "smooth_state_FD_threshold": 2e-06,
+  "negative_controls": [
+    {
+      "time": 0.01,
+      "omitted_intrinsic_shear_work_defect": 1.940417813951821e-05,
+      "omitted_exterior_work_defect": 2.6238829286945397e-05
+    },
+    {
+      "time": 0.02,
+      "omitted_intrinsic_shear_work_defect": 2.8294406431718898e-05,
+      "omitted_exterior_work_defect": 6.062950792941565e-05
+    }
+  ],
+  "finite_step_chemical_defect": [
+    0.00010452152668703715,
+    0.00011863550940669604
+  ],
+  "reference_corrections": [
+    "Absent INITIAL current_volume PP is not a simulated value; verify it at accepted advances.",
+    "Incorrect independent exterior off-diagonal matrix was corrected to manuscript coefficient, with failed sources/logs retained.",
+    "Saved compiled bulk residual matches independent reconstruction; production equations and tolerances unchanged."
+  ],
+  "open_gates": [
+    "Moving EG cell and continuous mass ledgers, accepted-state detector and numerical chemical-flux work.",
+    "Phase momentum and boundary reaction work with moving skeleton.",
+    "Mesh/time/radius/mode/load convergence and independent scientific review.",
+    "All Wilson-Landis full ranges and final acceptance."
+  ],
+  "fine_R40_observed_processes": [
+    {
+      "pid": 3833540,
+      "birth": "46121727",
+      "state": "S"
+    },
+    {
+      "pid": 74467,
+      "birth": "46728458",
+      "state": "R"
+    },
+    {
+      "pid": 74468,
+      "birth": "46728458",
+      "state": "R"
+    },
+    {
+      "pid": 74469,
+      "birth": "46728458",
+      "state": "R"
+    },
+    {
+      "pid": 74470,
+      "birth": "46728458",
+      "state": "R"
+    }
+  ],
+  "fine_R40_last_saved_time": 0.00019140625,
+  "bindings": {
+    "validation/evidence/reference-model/circular-moving-gas-water-n2-r1.json": "7422d2a94e44b519b4249fdeb7678fdcdbede5be6c622c09a09fe82170128737",
+    "validation/evidence/reference-model/circular-moving-gas-water-n2-mpi2-r1.json": "bdb937ada18ef60bbc0725cd354ae2ebffeaf9e3d123d2f3697a1765e00d82bd",
+    "validation/evidence/reference-model/circular-moving-gas-water-n2-jacobian-r1.json": "4cb10249182c27cfcf4b72a0363913caef25e920b0f36defeb1468cbcd179a03",
+    "validation/evidence/reference-model/circular-moving-gas-water-n2-work-r3.json": "a9aaa6674c88896d44959a8e844d6449b7bb4c63d16c332d78fd9536a86b7b88",
+    "validation/evidence/reference-model/circular-moving-gas-water-n2-mpi2-work-r1.json": "e01d9e6b432362cc91f75f6d2445d4b993ae1e5d9869769d27bbdb4c61194ccf",
+    "validation/evidence/reference-model/circular-moving-gas-water-n2-jacobian-work-r1.json": "77c7a931778f8d11673f65cebe436cea9c41e0c18480010a25bab9a0a0a6a830",
+    "validation/evidence/reference-model/circular-moving-gas-water-n2-chemical-r1.json": "a6dc89eb9beb736bda383f067d2c959218797d99493712d66f383e827ff527f8",
+    "validation/evidence/reference-model/circular-moving-gas-water-controls-r1.json": "1d4b0cf89f51611c594c5dcac8236b31ec37fe23e86de0d8cb52fad06d696466",
+    "validation/reference_model/wilson_landis/circular_moving_two_fluid.py": "16576f58d547c49a64988b7af1a6d7eb66d56ba69d9bb6bb6782e332f3dc2b4e",
+    "validation/reference_model/wilson_landis/verify_circular_moving_work.py": "2dd55e3162aa8b6e91efabae46b0c86d066018d34147ccbebc178d2c9d368949",
+    "validation/reference_model/wilson_landis/verify_circular_moving_chemical.py": "ceeb9fd54f7b75e2e65b25010b9aa5f9668877802043447d347080f87a3efd3e",
+    "validation/reference_model/wilson_landis/compare_circular_moving_controls.py": "fe7609d97377cdffbce6b3ff2c2444f104fb95a43cc8b31d34800b6c6122afad",
+    "validation/reference_model/wilson_landis/compare_circular_two_fluid.py": "826badf208414ba02444b6b6a4afe310ba49a7b22dad973a37e7a2ce6bca9d0c",
+    "validation/reference_model/wilson_landis/circular_mesh.py": "b93ee25666c89977c9bf878dc921084b26c6c168be343f2b7f016c90ccda209f",
+    "validation/reference_model/wilson_landis/CIRCULAR_MOVING_TWO_FLUID.md": "4e28feaf072ae7743002d7a8eac60a6f63881940067c62c3eb0870144eec1d57",
+    "validation/reference_model/model.py": "800a8ab8b723017ef1f7bc79df5a0ec383c7756217aa466d593c714122ff2bc5",
+    "validation/reference_model/input_file.py": "2a981b5a4d908f2407aaad0d946c6f1636154b8b693c18c7703875d210575fd9",
+    ".agent-runtime/circular-moving-cohort-r1/manifest.json": "1b1a96c6cb71d923721b190fb413457c8258ffdf841c21ea6f66e6d86632f8f4",
+    ".agent-runtime/circular-moving-gas-water-n2-work-r1.log": "b2560f35708a327ed80de6e5fd8049355567a80f89c9465c350ac9ba9840002f",
+    ".agent-runtime/circular-moving-gas-water-n2-work-r2.log": "e15bda10dc698c3b07b9e3565aba5d0bd2b54d561ea37368679b6c4887d04611",
+    ".agent-runtime/circular-moving-work-small-step-diagnostic.log": "b61a9f7db96237c2f35d06783040fa225bc70a663c8f2706018c41215b79da4f",
+    ".agent-runtime/circular-moving-save-in-diagnostic.log": "19d93604aaef17b1b03e41748d4707c7b2fd3676eb0f2c99b60f7e7bada7ec15",
+    ".archive/20261203-previous-work/circular-moving-work-wrong-exterior-matrix-90fcbf63a126c518.py": "90fcbf63a126c5188483f99fc105ea97bf656f4f1f8d435e8d781e40cd6af5bd",
+    ".archive/20261203-previous-work/circular-moving-work-first-auditor-e877e9aa65464470.py": "e877e9aa654644709ee434b5ff66c1767389dd01b262d4fb1e2b0686b2a42b3e",
+    ".agent-runtime/reference-model/wilson-landis/circular-moving-save-in-diagnostic-r1/receipt.json": "b62d502d369dbd98dd9c17afbcd1df3e823f1220d08cc3d5abf2f6e270bebdd2"
+  }
+}

@@ -1,0 +1,18 @@
+scope: Convert existing qualified current-section comparisons to SI and retain independent tip evidence
+module: validation/reference_model/report_current_opening_comparison.py
+new_equations_or_MOOSE_objects: none
+protocol: validation/reference_model/wilson_landis/OPENING_RESOLUTION.md
+conversions:
+  phase_mass_per_unit_thickness: nondimensional mass times density_scale times length_scale squared
+  injected_phase_volume_at_reference_density_per_unit_thickness: nondimensional mass over that phase reference intrinsic density times length_scale squared
+  pointwise_velocity_and_relative_volume_flux: length_scale over time_scale
+  line_integrated_volume_flux: length_scale squared over time_scale
+  line_integrated_mass_flux: density_scale times length_scale squared over time_scale
+  physical_line_velocity_L2: length_scale to power three_halves over time_scale
+independent_tip_records:
+  - Damage threshold crossings at each accepted stage
+  - Reference crossing advance and its local cell ratio
+  - Actual current crossing coordinates and current connected arclength
+  - Global and component ridge diagnostics retained separately
+control_scope: Same qualified saved water data; source conversion and zero-error reporting only
+physical_opening_range_verified: null

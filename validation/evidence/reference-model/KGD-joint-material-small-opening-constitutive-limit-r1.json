@@ -1,0 +1,124 @@
+{
+  "passed": true,
+  "scope": "Check an admissible joint material/small-opening benchmark parameter path.\n\nUse the existing finite energy with beta_s=0. The material parameters vary\nalong this path: this is distinct from reducing strain at fixed material data.\nHigh-precision homogeneous constitutive checks do not verify a compiled\nmaterial, coupled KGD propagation, spatial convergence or physical apertures.\n",
+  "precision_decimal_digits": 70,
+  "equations": {
+    "porosity": "0.01 sqrt(eta)",
+    "storage": "0.001 eta",
+    "B": "porosity + 2 K storage / (1-porosity+sqrt((1-porosity)^2-4 K storage))",
+    "K_s": "K/(1-B)",
+    "scaled_volume_limit": "(J phi_w-porosity)/eta -> chi(d) tr(H)",
+    "centered_potential_limit": "(Psi-p J phi_w+p porosity)/eta^2 -> gd Omega+ + Omega- + Ghat gamma - chi p_hat tr(H)"
+  },
+  "data_vary_along_material_path": true,
+  "existing_fixed_material_hydraulic_test_superseded": false,
+  "constitutive_model_changed": false,
+  "beta_s": 0,
+  "expected_leading_error_order": 0.5,
+  "observed_orders": {
+    "maximum_scaled_volume_error": [
+      0.5019755142516971,
+      0.5006202371218497,
+      0.5001956984996612,
+      0.5000618418426548,
+      0.5000195517720081,
+      0.5000061823799239
+    ],
+    "maximum_scaled_energy_error": [
+      0.7683783210102854,
+      0.6369314778509001,
+      0.5541455634162284,
+      0.5186293552052442,
+      0.5060613955622725,
+      0.5019345217757979
+    ]
+  },
+  "rows": [
+    {
+      "eta": 0.01,
+      "reference_porosity": 0.001,
+      "intact_B": 0.0010062562954366693,
+      "K_s": 0.625629543666926,
+      "storage": 1e-05,
+      "maximum_scaled_volume_error": 3.0199735531043533e-05,
+      "maximum_scaled_energy_error": 9.206604361356822e-08,
+      "minimum_sampled_pore_fraction": 0.0007002300550119025,
+      "maximum_mineral_root_residual": 1.5135541741613201e-71
+    },
+    {
+      "eta": 0.001,
+      "reference_porosity": 0.00031622776601683794,
+      "intact_B": 0.00031685296411270775,
+      "K_s": 0.625198095869834,
+      "storage": 1e-06,
+      "maximum_scaled_volume_error": 9.506652635315221e-06,
+      "maximum_scaled_energy_error": 1.5693548700855184e-08,
+      "minimum_sampled_pore_fraction": 0.00028623655305618233,
+      "maximum_mineral_root_residual": 1.6647320319519594e-71
+    },
+    {
+      "eta": 0.0001,
+      "reference_porosity": 0.0001,
+      "intact_B": 0.00010006250625453248,
+      "K_s": 0.6250625453248511,
+      "storage": 1e-07,
+      "maximum_scaled_volume_error": 3.0019771922988833e-06,
+      "maximum_scaled_energy_error": 3.6206761529381732e-09,
+      "minimum_sampled_pore_fraction": 9.700029300068501e-05,
+      "maximum_mineral_root_residual": 1.41845657230847e-71
+    },
+    {
+      "eta": 1e-05,
+      "reference_porosity": 3.1622776601683795e-05,
+      "intact_B": 3.162902679937146e-05,
+      "K_s": 0.6250197687670165,
+      "storage": 1e-08,
+      "maximum_scaled_volume_error": 9.488808672733234e-07,
+      "maximum_scaled_energy_error": 1.0107508568797001e-09,
+      "minimum_sampled_pore_fraction": 3.132278601851897e-05,
+      "maximum_mineral_root_residual": 1.693432179102677e-71
+    },
+    {
+      "eta": 1e-06,
+      "reference_porosity": 1e-05,
+      "intact_B": 1.0000625006250453e-05,
+      "K_s": 0.6250062504531373,
+      "storage": 1e-09,
+      "maximum_scaled_volume_error": 3.0001975218797986e-07,
+      "maximum_scaled_energy_error": 3.062067520840436e-10,
+      "minimum_sampled_pore_fraction": 9.970000299300008e-06,
+      "maximum_mineral_root_residual": 1.987275439243413e-71
+    },
+    {
+      "eta": 1e-07,
+      "reference_porosity": 3.162277660168379e-06,
+      "intact_B": 3.1623401603660264e-06,
+      "K_s": 0.6250019764688505,
+      "storage": 1e-10,
+      "maximum_scaled_volume_error": 9.4870304874231e-08,
+      "maximum_scaled_energy_error": 9.548900487319163e-11,
+      "minimum_sampled_pore_fraction": 3.1592776696482125e-06,
+      "maximum_mineral_root_residual": 1.6088418862106521e-71
+    },
+    {
+      "eta": 1e-08,
+      "reference_porosity": 1e-06,
+      "intact_B": 1.00000625000625e-06,
+      "K_s": 0.6250006250045312,
+      "storage": 1e-11,
+      "maximum_scaled_volume_error": 3.000019750218755e-08,
+      "maximum_scaled_energy_error": 3.006206750217716e-11,
+      "minimum_sampled_pore_fraction": 9.9970000029993e-07,
+      "maximum_mineral_root_residual": 1.5295043270434715e-71
+    }
+  ],
+  "states_per_eta": 32,
+  "compiled_material_verified": false,
+  "coupled_KGD_verified": false,
+  "physical_opening_range_verified": null,
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/check_joint_impermeable_limit.py": "5684c5b29500632290d9d32b52504427018b14781a2197809e0aa5dfb84cfeab",
+    "sections/coupled_theory.tex": "6b459e30d0aa23b8761c6bdf97599e170c4b103664e93089385843b5397ae785",
+    "sections/wl_hydraulic_scaling.tex": "3be185d8116ed983fefa0c88f7e6345dd7377a2516fe33cb7ca3e512adf9c9c1"
+  }
+}

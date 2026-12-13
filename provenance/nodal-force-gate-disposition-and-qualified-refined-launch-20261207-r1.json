@@ -1,0 +1,97 @@
+{
+  "checked_at_utc": "2026-12-07T17:20:30.291616+00:00",
+  "scope": "Stricter nodal force diagnostic and newly qualified refined solver launch; no physical propagation acceptance.",
+  "nodal_constraint_control_negatives_passed": true,
+  "full_nodal_ledger_passed": false,
+  "failed_saved_state_indices": [
+    45,
+    168
+  ],
+  "failed_local_force_checks": [
+    {
+      "passed": false,
+      "primal_tolerance": 1e-12,
+      "relative_force_gate": 2e-06,
+      "maximum_primal_violation": 0.0,
+      "force_scale": 3.841458362188199e-09,
+      "relative_normal_cone_equation_defect": 5.5837978960831135e-05,
+      "relative_complementarity_defect": 0.0,
+      "upper_nodes": 0,
+      "lower_nodes": 38,
+      "free_nodes": 578,
+      "newly_upper_unique_nodes": 0,
+      "upper_endpoint_constraint_work": 0.0,
+      "lower_endpoint_constraint_work": 0.0,
+      "endpoint_normal_cone_work": 0.0,
+      "nodal_damage_row_power": -2.001010246716979e-17,
+      "damage_row_power_plus_constraint_work": -2.001010246716979e-17
+    },
+    {
+      "passed": false,
+      "primal_tolerance": 1e-12,
+      "relative_force_gate": 2e-06,
+      "maximum_primal_violation": 0.0,
+      "force_scale": 9.113915704434804e-07,
+      "relative_normal_cone_equation_defect": 3.0926258391259683e-06,
+      "relative_complementarity_defect": 0.0,
+      "upper_nodes": 0,
+      "lower_nodes": 158,
+      "free_nodes": 458,
+      "newly_upper_unique_nodes": 0,
+      "upper_endpoint_constraint_work": 0.0,
+      "lower_endpoint_constraint_work": 0.0,
+      "endpoint_normal_cone_work": 0.0,
+      "nodal_damage_row_power": 1.900990669739921e-16,
+      "damage_row_power_plus_constraint_work": 1.900990669739921e-16
+    }
+  ],
+  "combined_constrained_mechanical_audit_run": false,
+  "existing_work_or_force_gates_waived": false,
+  "serial_and_MPI2_small_solver_all_gates_passed": true,
+  "refined_trial_live_workers": [
+    {
+      "pid": 1405172,
+      "birth_ticks": 11586257,
+      "rank": 0,
+      "state": "R"
+    },
+    {
+      "pid": 1405173,
+      "birth_ticks": 11586257,
+      "rank": 1,
+      "state": "R"
+    },
+    {
+      "pid": 1405177,
+      "birth_ticks": 11586258,
+      "rank": 2,
+      "state": "R"
+    },
+    {
+      "pid": 1405178,
+      "birth_ticks": 11586258,
+      "rank": 3,
+      "state": "R"
+    }
+  ],
+  "only_refined_fluid_pivot_threshold_changed": true,
+  "physical_compliance_and_viscosities_retained": true,
+  "forced_load_accepted": false,
+  "physical_opening_resolution_verified": false,
+  "item9_complete": false,
+  "item10_complete": false,
+  "first_outstanding": "Compare two independent nodal force deviations with compiled residuals/scaling and VI classification; qualify constrained/essential/fluid work and event timestep refinement. Continue the guarded refined factorization before actual opening8/finer and capillary propagation.",
+  "bindings": {
+    "validation/evidence/reference-model/physical-water-growth-all-state-damage-normal-cone-ledger-r1.json": "aa98dee40a8d90a26384bdd2b3948e4a212875f0d12bd3d96979af6ced114f41",
+    "validation/evidence/reference-model/physical-water-normal8-fluid-pivot0p0001-workspace125-r1-input-and-launch-check-r1.json": "197f7294816a783efff5e9c33d71209b4b5738be2988e465acab587c3d79345c",
+    "provenance/fluid-pivot0p0001-workspace125-small-water-qualification-20261207-r1.json": "6c3982986367368db969b62bdccc86840e084273b31fa612b4bbff5ae7c152cb",
+    "validation/evidence/reference-model/damage-bound-normal-cone-ledger-controls-r1.json": "4f683b5e2dc9111aa9b50396435f6e9ac24337fd55e86eb4701e4a4a1d85f52c",
+    "references/notes/damage-bound-ledger-local-force-check.md": "76c01cb3920258b02b4e93fe5216ce55f854f4106766f985cf8d74c2e6b84f77",
+    "validation/reference_model/audit_constrained_mechanical_work.py": "12962836b9ec61633b2fe1fce5da11cd6d78d335735db2c481b91681c33606f8",
+    ".agent-runtime/run-normal8-fluid-pivot0p0001-workspace125-audits-r1.py": "200530f26c4464735a11d1769f2b9d70376d47bda3933959f2c3f8a5d6a06a7d",
+    ".agent-runtime/petsc-3.24.4-vi-source/vi.c": "acb2f4d9509dbb330f3539e5fa52d6716894939758e7efe9f10c7eb93b8b805d",
+    ".agent-runtime/petsc-3.24.4-vi-source/snes.c": "049f8ef37636e8efba05c38c2d6bb6e2ddd3b9014af4d288de1e0d549b3c8e27",
+    ".agent-runtime/petsc-3.24.4-vi-source/LICENSE": "efc206ebe66fda24a32ebe69e81caa2c5595e093626170e57fbeff522507cc54",
+    ".agent-runtime/petsc-3.24.4-vi-source/source.json": "0b7ccb4a962a456a48b1853527cddd2006a82b36dde940fbacf8c69b1ee3f17e"
+  }
+}

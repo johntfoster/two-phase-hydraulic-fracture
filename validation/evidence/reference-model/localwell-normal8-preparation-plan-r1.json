@@ -1,0 +1,38 @@
+{
+  "scope": "Own mechanical equilibrium on the prepared normal8 candidate mesh; no fluid loading or propagation claim.",
+  "command": [
+    "/home/jfoster/miniconda3/envs/moose/bin/python3",
+    "validation/reference_model/prepare_localwell_opening_refinement.py",
+    "--target",
+    "8",
+    "--name",
+    "localwell-normal8-preparation-r1",
+    "--preflight",
+    "localwell-normal8-preparation-input-r1-input-only"
+  ],
+  "ranks": 4,
+  "cpus": [
+    8,
+    9,
+    10,
+    11
+  ],
+  "wall_limit_seconds": 14400,
+  "address_space_GiB_per_process": 8,
+  "aggregate_RSS_GiB": 16,
+  "available_memory_reserve_GiB": 12,
+  "MUMPS_factor_cap_MB_per_rank": 2048,
+  "physical_beta_s_per_Pa": 3.3333333333333335e-11,
+  "required_checks": [
+    "own independent static force and damage KKT",
+    "own sampled pore and deformation domain"
+  ],
+  "fluid_loading_verified": false,
+  "physical_opening_resolution_verified": false,
+  "bindings": {
+    ".agent-runtime/queue-localwell-normal8-preparation-r1.py": "a38390408d6f83e436e8c69f09092b5eb7c8a37dc2a9bfda6c6ab4a59dd1c9c3",
+    "validation/evidence/reference-model/localwell-normal8-preparation-input-qualification-r1.json": "c8ca222be5dd3342cf8c849776054f4c44b964fe5da4401eda66b3d47047ae05",
+    "validation/reference_model/prepare_localwell_opening_refinement.py": "ef0dd0a434ed3af124fbdca66ab535228916c16a16c2dec42d71e721a5a0545e",
+    "validation/localwell_opening_preparation_traceability.yml": "17d2a55ab71fa55207dd55126054f7a626f0902b4423d57a60f34aa38c8f9486"
+  }
+}

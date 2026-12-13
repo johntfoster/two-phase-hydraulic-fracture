@@ -1,0 +1,99 @@
+{
+  "scope": "Check fresh hydraulic initialization against its own prepared finite state.\n\nMatch exact coordinates without interpolating fields. Keep displacements,\ndamage and every exterior mode; verify zero initial pressure and flux.\nThis initialization check supplies no propagation or convergence evidence.\n",
+  "case": "KGD-eta0p005-matched-schedule-to0p51002-r1",
+  "prepared_case": "KGD-porosity-path-eta0p005-preparation-r1-prepare",
+  "passed": true,
+  "metrics": {
+    "ux": {
+      "maximum_absolute_difference": 1.9387045606711586e-26,
+      "reference_maximum": 6.98589357232451e-11,
+      "relative_difference": 2.7751704783359124e-16,
+      "passed": true
+    },
+    "uy": {
+      "maximum_absolute_difference": 5.169878828456423e-26,
+      "reference_maximum": 6.345356260488084e-11,
+      "relative_difference": 8.147499708800837e-16,
+      "passed": true
+    },
+    "d": {
+      "maximum_absolute_difference": 4.163336342344337e-17,
+      "reference_maximum": 1.0,
+      "relative_difference": 4.163336342344337e-17,
+      "passed": true
+    },
+    "modal_0": {
+      "maximum_absolute_difference": 1.1107161545511846e-27,
+      "reference_maximum": 7.825406995147512e-13,
+      "passed": true
+    },
+    "modal_1": {
+      "maximum_absolute_difference": 6.058451752097371e-27,
+      "reference_maximum": 1.350613987172606e-12,
+      "passed": true
+    },
+    "modal_2": {
+      "maximum_absolute_difference": 8.077935669463161e-28,
+      "reference_maximum": 4.5090489989805083e-13,
+      "passed": true
+    },
+    "modal_3": {
+      "maximum_absolute_difference": 2.8596207814261678e-30,
+      "reference_maximum": 6.427009506522229e-16,
+      "passed": true
+    },
+    "modal_4": {
+      "maximum_absolute_difference": 2.5391460386801317e-30,
+      "reference_maximum": 1.3237050749994254e-16,
+      "passed": true
+    },
+    "modal_5": {
+      "maximum_absolute_difference": 3.0814879110195774e-33,
+      "reference_maximum": 9.49835182520593e-19,
+      "passed": true
+    },
+    "modal_6": {
+      "maximum_absolute_difference": 1.4637067577342992e-32,
+      "reference_maximum": 2.7812824980038854e-18,
+      "passed": true
+    },
+    "modal_7": {
+      "maximum_absolute_difference": 4.237045877651919e-33,
+      "reference_maximum": 4.530818943167458e-19,
+      "passed": true
+    },
+    "modal_8": {
+      "maximum_absolute_difference": 3.75556339155511e-32,
+      "reference_maximum": 1.2491327229879624e-18,
+      "passed": true
+    },
+    "initial_qx": {
+      "maximum_absolute_value": 0.0,
+      "passed": true
+    },
+    "initial_qy": {
+      "maximum_absolute_value": 0.0,
+      "passed": true
+    },
+    "initial_pw": {
+      "maximum_absolute_value": 0.0,
+      "passed": true
+    },
+    "initial_pressure_cell": {
+      "maximum_absolute_value": 0.0,
+      "passed": true
+    }
+  },
+  "exact_coordinate_mapping": true,
+  "solution_values_interpolated": false,
+  "own_prepared_state_used": true,
+  "propagation_or_spatial_convergence_verified": false,
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/verify_prepared_kgd_transfer.py": "5af83fa681f4cfa3fa80f5df14f901fe143661ca8dee260dee432562da3ea5ce",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/verify_unused_gradient_coupled_parity.py": "48e393ab88afdd2a1a98c25885f1b6fad777212315cc60a7b6fc21a435710db2",
+    "validation/evidence/reference-model/KGD-eta0p005-matched-schedule-to0p51002-r1.json": "625f5407898976fedb7d3ba788074ce2a6656e16baf670a8e221601b688b3a9c",
+    "validation/evidence/reference-model/KGD-porosity-path-eta0p005-preparation-r1-prepare.json": "f092a0d1e6290a22735adaf6ea6867e548cb503d1b10bc1bc9fd2c8ed50825e9",
+    "build/reference-model/wilson-landis/KGD-porosity-path-eta0p005-preparation-r1-prepare.e": "6af315ecc1aba97a941bf25d120a9c63ccb0cf1ac2841efaa99a79d44ab5e132",
+    "build/reference-model/wilson-landis/KGD-eta0p005-matched-schedule-to0p51002-r1.e": "3d325145df76237670ad3a0a5b18bb5eadb8772660c6fa68215cd0391c80b8fe"
+  }
+}

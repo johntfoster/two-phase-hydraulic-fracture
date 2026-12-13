@@ -1,0 +1,12 @@
+{
+  "passed": false,
+  "classification": "mesh-label preflight failure; no nonlinear solve executed",
+  "cause": "Imported target uses named domain block 1; source field and source ICs use block 0. Imported mesh requires the same explicit starter-node generator used by its import control.",
+  "correction": "Keep source block 0 for field lookup, use target block domain, and restore the physical starter set at x=2..4,y=3.",
+  "no_physical_material_boundary_data_or_tolerances_changed": true,
+  "bindings": {
+    "validation/reference_model/prepare_moving_water_normal14_r2.py": "ace526d8bac57a5665d5daf8e85871d2e404db9eae4d9054e77fe12e802d18d0",
+    "validation/evidence/reference-model/moving-water-normal14-traction-free-preparation-r2-input-r1.json": "db0d32cd1a46c7d54b4db529098650f73eccdf7fb8d893eb83ab7060f3984c67",
+    ".agent-runtime/reference-model/moving-water-normal14-traction-free-preparation-r2/syntax.log": "3ba47fc078ad73ad601d0b83c68efb7ecf157b0abf09b0885c4bed7a0c062ae8"
+  }
+}

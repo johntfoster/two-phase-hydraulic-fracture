@@ -1,0 +1,32 @@
+{
+  "scope": "Test a reversed Newton trial before the diagonal fallback in the same static energy initializer.",
+  "created_unix": 1797000188.8050885,
+  "physical_model_changed": false,
+  "physical_and_nonlinear_tolerances_changed": false,
+  "observed_original_search_updates": 54,
+  "observed_diagonal_fallback_updates": 51,
+  "observed_initial_scaled_merit": 1.5728084076809224e-05,
+  "observed_latest_scaled_merit": 1.5654565200202717e-05,
+  "hypotheses": [
+    "A feasible reversed Newton direction descends more effectively than the diagonal direction in the coupled static preparation.",
+    "Reversal is inadmissible or ineffective and the original diagonal fallback remains necessary."
+  ],
+  "maximum_reverse_halvings": 8,
+  "required_controls": [
+    "fresh invariant",
+    "nontrivial coarse minimizing steps",
+    "explicit input-sign reversal control",
+    "independent merit/row/domain checks",
+    "restored original static qualification"
+  ],
+  "fine_trial_condition": "Only after controls pass and the current fine owner is terminal without qualifying the preparation.",
+  "no_running_library_or_input_changed": true,
+  "bindings": {
+    "validation/prototypes/static_energy_merit_r4/src/StaticEnergyLineSearch.C": "9434233090eff169f9eddd75917b4a812a546c38e7b79511c310038e9519ecf1",
+    "validation/prototypes/static_energy_merit_r4/src/ADStaticInitializationMerit.C": "1291eee87db14e521e278bfd178c32685411325e49c1c545a378bb3154f3692a",
+    "validation/prototypes/static_energy_merit_r4/include/ADStaticInitializationMerit.h": "361805f8376927e73fffa59cbc2c26389a4c162abc66349e75756c2e881f14ed",
+    "validation/prototypes/static_energy_merit_r4/include/StaticEnergyLineSearch.h": "8fa5f41e34626eaf8ebf43a0990faf9ecd422b6ded08e19d6de401b40984d100",
+    "validation/prototypes/static_energy_merit_r4/TRACEABILITY.md": "292a593f136e02c5316cedfd2c69c27fd088d94aefc207818c176646c8400a05",
+    ".agent-runtime/goal-workers-observation-r95.json": "6ce5ab73476dc6f46a1334062582c6605040c57c5ce932325f11882c2f1edb31"
+  }
+}

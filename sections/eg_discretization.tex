@@ -1,0 +1,410 @@
+\subsection{Conservative enriched Galerkin transport and entropy viscosity}
+\label{sec:active-eg-entropy}
+
+Pressure and gas saturation use continuous linear fields with an elementwise
+constant enrichment. The numerical construction follows the centered shared
+mass flux and accepted-state entropy viscosity of the four-phase formulation
+of \cite{tirmiziFourPhaseEG2026}. Both fluids remain mobile here. We apply the
+stabilization to both phase mass balances using one independent saturation,
+$S_g$, and its complement $S_w=1-S_g$. Write $[a]=a^+-a^-$ on a reference interior face,
+$\{a\}=(a^-+a^+)/2$, and take $\mathbf N^-$ toward the plus element.
+The shared physical phase-mass flux is
+\begin{equation}
+ \widehat{J\mathbf F^{-1}\mathbf w_f}\cdot\mathbf N^-
+ =\{J\mathbf F^{-1}\mathbf w_f\}\cdot\mathbf N^-
+   -\frac{\gamma_p}{h_e}\{\mathbf N^-\cdot\mathbf M_f^h\mathbf N^-\}[\bar p_f].
+ \label{eq:active-eg-phase-flux}
+\end{equation}
+Let $h_{E,p}$ be the minimum reference edge length of element $E$, and
+$h_e$ the smaller adjoining value. Here $\gamma_p>0$ is
+the pressure penalty, and $\mathbf M_f^h$ is its reference mass-mobility
+weight. In the Darcy reduction this weight is
+$J\bar\rho_f\kappa k_{{\rm rel},f}\mathbf F^{-1}\mathbf F^{-T}/(\mu_f^{\rm visc} g_D)$.
+For these numerical examples we specialize the physical phase permeability to
+$\boldsymbol\kappa_f=\kappa k_{{\rm rel},f}\mathbf I$, with positive scalar
+absolute permeability $\kappa$ and positive relative permeability
+$k_{{\rm rel},f}$. The physical flux uses the same reconstructed states as the volume balance.
+Equal and opposite numerical face contributions give elemental conservation.
+
+For the quadratic capillary energy used in the verification cases, we evaluate
+the pressure jumps directly from the constant enrichments. Write
+\begin{equation}
+ \bar p_w=p_h^c+p_h^0,\qquad S_g=S_h^c+S_h^0,
+ \label{eq:active-eg-pressure-decomposition}
+\end{equation}
+where the superscript $c$ denotes the continuous linear part and $0$ denotes
+the elementwise constant part. The continuous traces agree on each conforming
+interior face. Since $\bar p_g-\bar p_w=\gamma'(S_g)$ and $\gamma''$ is
+constant for this capillary specialization,
+\begin{equation}
+ [\bar p_w]=[p_h^0],\qquad
+ [\bar p_g]=[p_h^0]+\gamma''[S_h^0].
+ \label{eq:active-eg-enrichment-jumps}
+\end{equation}
+This evaluation preserves Eq.~\eqref{eq:active-eg-phase-flux} while avoiding
+subtraction of a common continuous pressure offset. It matters when physical
+viscosities give a large pressure-penalty weight in the open region.
+
+Let $R_f(v)$ denote the physical backward-Euler mass residual of fluid $f$,
+including Eq.~\eqref{eq:active-eg-phase-flux}, sources and boundary fluxes.
+For the total-fluid pressure row and gas-saturation row we assemble
+\begin{equation}
+ R_p(v)=R_g(v)+R_w(v)+\mathcal D_g(S_g,v)+\mathcal D_w(S_w,v),\quad
+ R_{S_g}(v)=R_g(v)+\mathcal D_g(S_g,v).
+ \label{eq:active-eg-paired-rows}
+\end{equation}
+Subtracting the gas row from the pressure row gives $R_w(v)+\mathcal D_w(S_w,v)$.
+The scalar mean constraints contribute their measured multipliers to the
+element-indicator balances. The artificial reference volume flux of phase
+$f$ is $-\nu_h\nabla_{\mathbf X}S_f$. The two volume fluxes sum to zero
+because $S_g+S_w=1$. Their mass-flux sum in the volume is
+$-(\bar\rho_g-\bar\rho_w)\nu_h\nabla_{\mathbf X}S_g$. On a face we use
+the corresponding density on each trace before averaging. The symmetric
+interior-penalty form for each phase is
+\begin{equation}
+ \widehat{\mathbf W_f^{\rm ent}}\cdot\mathbf N^-
+ =-\{\bar\rho_f\nu_h\nabla_{\mathbf X}S_f\}\cdot\mathbf N^-
+   -\frac{\gamma_\nu}{h_e}\{\bar\rho_f\nu_h\}[S_f].
+ \label{eq:active-eg-entropy-flux}
+\end{equation}
+\begin{equation}
+ \begin{aligned}
+ \mathcal D_f(S_f,v)
+ &=\sum_E\int_E\bar\rho_f\nu_h\nabla S_f\cdot\nabla v\,dV
+  +\sum_e\int_e\widehat{\mathbf W_f^{\rm ent}}\cdot\mathbf N^-(v^--v^+)\,dA
+  \\
+ &\quad+\sum_e\int_e\{\bar\rho_f\nu_h\nabla v\}\cdot\mathbf N^-[S_f]\,dA.
+ \end{aligned}
+ \label{eq:active-eg-entropy-form}
+\end{equation}
+Here $\gamma_\nu>0$ is the entropy diffusion penalty; the verification
+cases use $\gamma_p=\gamma_\nu=4$. All gradients in this subsection are reference gradients. The adjoint term
+acts on the continuous tests; a constant enrichment test has zero gradient.
+It is retained in both mass rows of Eq.~\eqref{eq:active-eg-paired-rows}.
+
+The sensor uses the complete accepted-state inventory of each phase $f$ and physical
+reference mass flux. An affine, quadrature-weighted fit of that flux gives
+its element divergence. Subtracting the actual reference sources gives
+\begin{equation}
+ r_{f,E}^n=\delta_t(J\rho_f)^n
+       +\nabla_{\mathbf X}\cdot\mathcal P_E(J\mathbf F^{-1}\mathbf w_f)^n
+       -f_f^n.
+ \label{eq:active-eg-volume-detector}
+\end{equation}
+Here $f_f$ is a prescribed reference mass source and $\mathcal P_E$ is the
+affine flux fit. At initialization the inventory rate is zero. For a supplied
+reference transport scale $\mathbf a_f$ and total porosity
+$\phi=\phi_g+\phi_w$, the facet detector is
+\begin{equation}
+ j_{f,E}=\max_{e,\mathbf X\in\mathcal Q_e}
+ \left(\frac{|[J\mathbf F^{-1}\mathbf w_f]\cdot\mathbf N^-|}
+ {h_e\min_\pm(J\phi\bar\rho_f)^\pm}
+ +\frac{\max_\pm|\mathbf a_f^\pm\cdot\mathbf N^-|}{h_e}|[S_f]|\right).
+ \label{eq:active-eg-facet-detector}
+\end{equation}
+The maximum runs over interior faces adjoining $E$ and their quadrature
+points. Thus the detector sees a stationary discontinuity of the physical
+flux even when its fitted volume divergence vanishes.
+
+We use $E(S)=-\ln(S(1-S)+\varepsilon_E)$ on $[0,1]$ and evaluate this
+sensor with the raw total enriched field, clamped only within the entropy
+function. With $N$ equal to the range of element-mean entropies, bounded
+below by $N_{\min}>0$, the coefficients are
+\begin{equation}
+ R_{f,E}=|E'(S_f)|\max\left(\frac{|r_{f,E}|}{J\bar\rho_f\max(\phi,\phi_{\min})},j_{f,E}\right).
+ \label{eq:active-eg-entropy-residual}
+\end{equation}
+\begin{equation}
+ \nu_{f,E}=\Pi_0^E\min\left(\lambda_{\rm Lin}h_{f,E}|\mathbf a_f|,
+                  \lambda_{\rm Ent}h_{f,E}^2R_{f,E}/N\right),\qquad \nu_h\big|_E=\max(\nu_{g,E},\nu_{w,E}).
+ \label{eq:active-eg-viscosity}
+\end{equation}
+Here $\Pi_0^E$ is the quadrature-weighted element mean. Both phases have the
+same entropy spread because $E(1-S)=E(S)$. The maximum is taken after each
+phase estimate has been averaged over the cell.
+The detector uses the parent porosity floor $\phi_{\min}=10^{-3}$ in its
+volume normalization. The element length $h_{f,E}$ is its extent along $\mathbf a_f$, with the minimum
+edge length as fallback at zero speed. All ingredients and $N$ use the same
+accepted state. The element mean is prepared for the next step and frozen
+through its Newton solve. We retain the parent values
+$\lambda_{\rm Ent}=1$, $\lambda_{\rm Lin}=2$, $N_{\min}=10^{-8}$ and
+$\varepsilon_E=10^{-4}$,
+without a viscosity floor. Artificial diffusion is distinct from physical
+Brinkman heating. Neither this detector nor the viscosity cap proves a maximum
+principle; raw traces, phase inventories and refinement require separate checks.
+
+For the nonreacting Darcy core flood with fixed pressure gradient, the
+transport scale follows the saturation sensitivity of the same relative
+permeability used in the physical flux. With
+$\mathbf q_f=\phi_f(\mathbf v_f-\mathbf v_s)$, this scale is
+\begin{equation}
+ \mathbf a_f=\frac{J\mathbf F^{-1}\mathbf q_f}{J\phi}
+       \frac{\partial k_{{\rm rel},f}/\partial S_f}{k_{{\rm rel},f}}.
+ \label{eq:active-eg-darcy-speed}
+\end{equation}
+This is a frozen-pressure-gradient scalar transport scale, rather than a
+characteristic velocity of the complete coupled system. A mixed Brinkman
+calculation requires its transport sensitivity to be specified consistently
+with its independent velocity variables; holding an independent relative
+flux fixed and differentiating it as though it were a Darcy constitutive
+function would give a spurious zero scale.
+
+At a pressure reservoir with prescribed intrinsic pressure $p_{f,\partial}$,
+we use the same phase numerical mass flux in each row containing that phase:
+\begin{equation}
+ \widehat{J\mathbf F^{-1}\mathbf w_f}\cdot\mathbf N
+ =J\mathbf F^{-1}\mathbf w_f\cdot\mathbf N
+  +\frac{\gamma_p}{h_{E,p}}(\mathbf N\cdot\mathbf M_f^h\mathbf N)
+                          (\bar p_f-p_{f,\partial}).
+ \label{eq:active-eg-reservoir-flux}
+\end{equation}
+The phase inventory ledger includes this boundary penalty. Prescribed
+injection instead uses its given phase mass flux directly. The artificial
+entropy flux has homogeneous natural boundary data in the core-flood check.
+
+\subsubsection{Pressure weight and transport scale in the Brinkman region}
+
+The phase pressure penalty must remain finite as the Darcy drag vanishes.
+We determine its scale from the frozen-coefficient principal part of
+Eq.~\eqref{eq:ct-flow-brinkman}. Hold the skeleton motion, deformation,
+porosity and damage fixed, and write
+$\mathbf q_f=\phi_f(\mathbf v_f-\mathbf v_s)$.
+For a local spatial Fourier mode with wave vector $\mathbf k$, the intrinsic
+viscous operator divided by $\phi_f$ has symbol
+$\mu_f^{\rm visc}g_S(|\mathbf k|^2\mathbf I+
+\mathbf k\otimes\mathbf k/3)$. The factor $1/3$ follows from the
+three-dimensional deviatoric stress, including plane strain. Dividing the
+velocity response once more by $\phi_f$ gives the corresponding relative-flux
+resistance. To sample the unresolved reference-element scale, set
+$\mathbf k_i=\mathbf F^{-T}\mathbf e_i/h_{E,p}$, where $\mathbf e_i$ runs over
+the reference mesh dimensions, and define the numerical matrices
+\begin{equation}
+ \mathbf H_E=\sum_i\left(|\mathbf k_i|^2\mathbf I+
+                         \mathbf k_i\otimes\mathbf k_i/3\right),\qquad
+ \mathbf D_f^h=\frac{\mu_f^{\rm visc}g_D}{\kappa k_{{\rm rel},f}}\mathbf I
+                 +\frac{\mu_f^{\rm visc}g_S}{\phi_f}\mathbf H_E.
+ \label{eq:active-eg-brinkman-resistance}
+\end{equation}
+The pressure length $h_{E,p}$ is independent of the flow-direction extent
+$h_{f,E}$ used in the entropy coefficient. These matrices specify a
+numerical pressure scale; the physical momentum equation and its full
+coefficient gradients are unchanged. The reference penalty mobility is
+\begin{equation}
+ \mathbf M_f^h=J\bar\rho_f\mathbf F^{-1}(\mathbf D_f^h)^{-1}\mathbf F^{-T}.
+ \label{eq:active-eg-brinkman-mobility}
+\end{equation}
+For positive phase fraction, viscosity, and at least one positive flow weight,
+$\mathbf D_f^h$ is positive definite. At $g_S=0$, this expression recovers
+the isotropic parent Darcy mobility exactly. At $g_D=0$, it scales as
+$\bar\rho_f\phi_f h_{E,p}^2/\mu_f^{\rm visc}$ in an undeformed element.
+Consequently the pressure-jump coefficient scales as
+$\bar\rho_f\phi_f h_{E,p}/\mu_f^{\rm visc}$ and remains finite.
+The penalty vanishes on continuous phase pressure. Its contribution to
+phase-pressure work is the nonnegative face integral of
+$\gamma_p\{\mathbf N\cdot\mathbf M_f^h\mathbf N\}[\bar p_f]^2/h_e$.
+This is numerical work, distinct from the physical viscous heating.
+
+For each phase detector, differentiate the same frozen-coefficient response
+$\mathbf q_f=-(\mathbf D_f^h)^{-1}\nabla_{\mathbf x}\bar p_f$ at fixed
+pressure gradient and total porosity $\phi=\phi_g+\phi_w$.
+Using $\phi_f=\phi S_f$ gives the supplied reference transport scale
+\begin{equation}
+ \mathbf a_f=\mathbf F^{-1}
+ \left(\mathbf I+\frac{\mu_f^{\rm visc}g_D}{\kappa k_{{\rm rel},f}}
+ (\mathbf D_f^h)^{-1}
+ \left(S_f\frac{\partial\log k_{{\rm rel},f}}{\partial S_f}-1\right)\right)
+ \frac{\mathbf q_f}{\phi_f}.
+ \label{eq:active-eg-brinkman-speed}
+\end{equation}
+This reduces to Eq.~\eqref{eq:active-eg-darcy-speed} when $g_S=0$.
+For $g_D=0$ it is the reference relative intrinsic velocity,
+consistent with the fraction-linear slit flux in
+Eq.~\eqref{eq:ct-flow-plate-limit}. Reconstructing $\mathbf q_f$ from either
+intrinsic velocity or relative flux gives the same scale. It is a local
+principal-part response scale, rather than a characteristic of the complete
+coupled system. It supplies the cap and facet detector without altering the
+physical flux. Verification must check its two limits, finite-deformation
+pullback, fraction dependence, pressure-jump work and transport refinement;
+these scaling arguments alone do not establish a uniform stability theorem.
+
+A prescribed point injection must also enter the entropy detector. For a
+reference point $\mathbf X_*$ with phase mass rate $Q_f(t)$, let
+$\mathcal E_*$ contain all active reference volume elements whose closures contain
+the point. We assign each member the fixed weight
+$\omega_E=1/|\mathcal E_*|$, set $\omega_E=0$ outside this set, and use these
+weights in every mass row containing phase $f$. The physical residual and its cell-mean detector source are
+\begin{equation}
+ R_f^{\rm point}(v)=-Q_f(t)\sum_{E\in\mathcal E_*}\omega_Ev|_E(\mathbf X_*),\qquad
+ f_{f,E}^{\rm point}=\frac{\omega_EQ_f(t)}{|E|}\mathbf1_{E\in\mathcal E_*}.
+ \label{eq:active-eg-point-source}
+\end{equation}
+The detector subtracts this element-mean source in
+Eq.~\eqref{eq:active-eg-volume-detector}. The physical residual retains its
+point evaluations; the projection is used only in the detector. The weights
+sum to one, so continuous tests retain their original point value and the
+sum of constant enrichment loads is exactly the prescribed rate. This
+arithmetic trace is invariant under element renumbering and preserves
+reflection symmetry on a Cartesian patch. It specifies a numerical trace
+convention for irregular patches; it is not an assertion about their geometric
+solid angles. A mesh change requires a new common element set. The named
+single-owner legacy convention instead places unit weight on the member
+with the smallest global identifier; it remains available for reproducing
+its recorded evidence.
+
+If phase volume per unit time is prescribed, the ratio
+$Q_f(t)/\sum_{E\in\mathcal E_*}\omega_E\bar\rho_{f,E}(t,\mathbf X_*)$
+is given. Here $Q_f$ retains its meaning as the total phase mass rate, which
+now varies with the local density traces. The prescribed-volume residual is
+\begin{equation}
+ R_{f,{\rm vol}}^{\rm point}(v)
+ =-\frac{Q_f(t)}{\sum_{E\in\mathcal E_*}\omega_E\bar\rho_{f,E}(t,\mathbf X_*)}
+   \sum_{E\in\mathcal E_*}\omega_E\bar\rho_{f,E}(t,\mathbf X_*)v|_E(\mathbf X_*).
+ \label{eq:active-eg-volume-point-source}
+\end{equation}
+Here $\bar\rho_{f,E}$ is the intrinsic density evaluated from the trace in
+$E$. Its consistent linearization at fixed prescribed volume is
+\begin{equation}
+ \delta R_{f,{\rm vol}}^{\rm point}(v)
+ =-\frac{Q_f(t)}{\sum_{E\in\mathcal E_*}\omega_E\bar\rho_{f,E}(t,\mathbf X_*)}
+   \sum_{E\in\mathcal E_*}\omega_E\delta\bar\rho_{f,E}(t,\mathbf X_*)v|_E(\mathbf X_*).
+ \label{eq:active-eg-volume-source-tangent}
+\end{equation}
+Multiplying the prescribed volume rate by the reference intrinsic density
+$\bar\rho_{f0}$ gives a fixed reference-density mass scale, even while
+$Q_f$ varies. The density and its variation use the same source-element trace. The
+detector source in Eq.~\eqref{eq:active-eg-point-source} then uses each
+cell's converted accepted-state mass rate. Source-work integrals must use
+these same local mass rates. In a single-fluid calculation there is
+no saturation detector. A prescribed mass rate has zero source-state
+derivative, while the prescribed-volume source retains the density tangent.
+
+\subsubsection{Numerical pressure weight for the named legacy flow benchmark}
+
+The named legacy comparison uses the same finite solid energy and
+separate phase inventories. Its retained deviatoric flux-gradient potential uses
+$\nabla_{\mathbf x}\mathbf q_f+
+\phi_f\nabla_{\mathbf x}\mathbf v_s$ in place of the intrinsic
+velocity gradient. Denote its existing opening-dependent apparent viscosity
+by $\mu_{f,{\rm app}}^{\rm visc}$. This is the benchmark's numerical viscosity
+scaling from \cite{wilson2016hydraulic}, rather than a new intrinsic fluid
+property. At fixed phase fraction and skeleton rate, its relative-flux rate
+potential is
+\begin{equation}
+ \frac{g_D\mu_f^{\rm visc}}{2\kappa k_{{\rm rel},f}}|\mathbf q_f|^2
+ +g_S\mu_{f,{\rm app}}^{\rm visc}
+ \left\lVert\dev\operatorname{sym}
+ \left(\nabla_{\mathbf x}\mathbf q_f+
+                 \phi_f\nabla_{\mathbf x}\mathbf v_s\right)
+ \right\rVert^2.
+ \label{eq:legacy-eg-flux-rate}
+\end{equation}
+The stress in the printed Eq.~(2.60) of \cite{wilson2016hydraulic}
+subtracts one third of the combined velocity-gradient trace. The deviatoric
+potential in Eq.~\eqref{eq:legacy-eg-flux-rate} subtracts two thirds in three
+dimensions. A comparison with the printed stress therefore adds the
+nonnegative current-volume rate density
+\begin{equation}
+ \frac{g_S\mu_{f,{\rm app}}^{\rm visc}}6
+ \left(\nabla_{\mathbf x}\cdot\mathbf q_f+
+       \phi_f\nabla_{\mathbf x}\cdot\mathbf v_s\right)^2.
+ \label{eq:printed-wl-bulk-rate}
+\end{equation}
+At fixed state, its contribution to the stress divided by the phase fraction is
+\begin{equation}
+ \frac{g_S\mu_{f,{\rm app}}^{\rm visc}}3
+ \left(\nabla_{\mathbf x}\cdot\mathbf q_f+
+       \phi_f\nabla_{\mathbf x}\cdot\mathbf v_s\right)\mathbf I.
+ \label{eq:printed-wl-bulk-stress}
+\end{equation}
+The positive relative-flux weak residual contracts this tensor, pulled back
+by $J\mathbf F^{-T}$, with $\nabla_{\mathbf X}\delta\mathbf q_f$.
+The skeleton-rate variation has the additional factor $\phi_f$.
+Multiplying the tensor in Eq.~\eqref{eq:printed-wl-bulk-stress} by the phase
+fraction gives the partial fluid stress; its normal component supplies the
+boundary traction. The additional heating is
+\begin{equation}
+ \frac{g_S\mu_{f,{\rm app}}^{\rm visc}}3
+ \left(\nabla_{\mathbf x}\cdot\mathbf q_f+
+       \phi_f\nabla_{\mathbf x}\cdot\mathbf v_s\right)^2\geq0.
+ \label{eq:printed-wl-bulk-heating}
+\end{equation}
+These trace choices agree when the combined gradient has zero trace.
+The retained deviatoric benchmark and the printed-stress comparison must
+be identified separately. The active intrinsic Newtonian potential remains
+Eq.~\eqref{eq:ct-flow-rate-potential}.
+
+The benchmark may select its recorded damage weights $g_D$ and $g_S$; the
+numerical pressure weight must use the coefficients actually selected in this
+rate potential. For the deviatoric benchmark, with the same $\mathbf H_E$ as in
+Eq.~\eqref{eq:active-eg-brinkman-resistance}, its frozen relative-flux resistance
+and reference mass mobility are
+\begin{equation}
+ \mathbf D_{f,{\rm legacy}}^h
+ =\frac{g_D\mu_f^{\rm visc}}{\kappa k_{{\rm rel},f}}\mathbf I
+      +g_S\mu_{f,{\rm app}}^{\rm visc}\mathbf H_E,\qquad
+ \mathbf M_{f,{\rm legacy}}^h
+ =J\bar\rho_f\mathbf F^{-1}(\mathbf D_{f,{\rm legacy}}^h)^{-1}\mathbf F^{-T}.
+ \label{eq:legacy-eg-pressure-weight}
+\end{equation}
+The pressure weight consumes the drag and shear coefficients evaluated by the
+physical benchmark flow operator, including its cutoff or smooth apparent
+viscosity. It retains their state derivatives in the pressure penalty.
+At zero shear it recovers the same Darcy weight. At zero drag its mobility
+scales with $h_{E,p}^2/\mu_{f,{\rm app}}^{\rm visc}$, consistent with the
+fraction-independent open-channel flux of the legacy benchmark.
+For the printed stress, the frozen resistance is instead
+\begin{equation}
+ \mathbf D_{f,{\rm printed}}^h
+ =\mathbf D_{f,{\rm legacy}}^h+
+   \frac{g_S\mu_{f,{\rm app}}^{\rm visc}}3
+                   \sum_i\mathbf k_i\otimes\mathbf k_i.
+ \label{eq:printed-wl-eg-pressure-weight}
+\end{equation}
+Its reference mobility uses the same pullback in
+Eq.~\eqref{eq:legacy-eg-pressure-weight} with this resistance. The
+longitudinal shear symbol changes from $4/3$ to $5/3$ times
+$g_S\mu_{f,{\rm app}}^{\rm visc}|\mathbf k|^2$; the transverse symbol
+is unchanged.
+
+At fixed opening, damage, porosity, pressure gradient and zero skeleton-rate
+forcing, the same local response gives
+\begin{equation}
+ \mathbf a_{f,{\rm legacy}}=\frac{g_D\mu_f^{\rm visc}}{\kappa k_{{\rm rel},f}}
+ \mathbf F^{-1}(\mathbf D_{f,{\rm legacy}}^h)^{-1}\mathbf q_f
+ \frac{\partial\log k_{{\rm rel},f}/\partial S_f}{\phi}.
+ \label{eq:legacy-eg-transport-scale}
+\end{equation}
+It agrees with the parent Darcy scale when shear vanishes. At zero drag it
+vanishes because this legacy flux response is independent of the phase
+fraction, not because an independent flux was held fixed during
+differentiation. The initial hydraulic-fracture comparison uses one active
+fluid with constant saturation, for which the entropy diffusion vanishes. All benchmark mass
+rows use the same centered phase flux and pressure penalty as the active
+method. The active intrinsic pressure weight remains
+Eq.~\eqref{eq:active-eg-brinkman-mobility}.
+
+The viscosity scaling in the published benchmark uses an element aperture
+estimate. For an aligned cracked element, the source's bilinear displacement
+map has constant normal stretch. Quadratic displacement permits variation
+inside the element even when the opening of its faces is fixed. For this
+comparison we also reconstruct a bilinear map through the four corner
+positions of the quadratic element. Denote its deformation determinant by
+$J^{Q1}$, and let $\operatorname{avg}_E$ denote the reference-volume average
+over the reconstructed bilinear cell.
+The Appendix~B estimate of \cite{wilson2016hydraulic} is
+\begin{equation}
+ J_{\rm ele}=0.7\operatorname{avg}_E J^{Q1}
+             +0.3\max_{a\in\operatorname{vertices}(E)}J^{Q1}(\boldsymbol\xi_a).
+ \label{eq:legacy-corner-aperture}
+\end{equation}
+Here $\boldsymbol\xi_a$ is a corner of the reference parameter square.
+The average is the ratio of the current and reference bilinear map
+determinants at the square's center. Positivity of both maps is required at
+every corner. Equation~\eqref{eq:legacy-corner-aperture} supplies a constant
+element estimate to the benchmark's apparent viscosity; its derivatives
+follow the selected corner positions. The physical deformation gradient,
+mineral roots, phase storage, crack energy and stresses retain the complete
+quadratic displacement map. This construction retains the published
+aperture estimator as a numerical comparison option. Its consistency must
+be checked through affine openings, interior quadratic variations, rotations,
+coupled Jacobians and transport refinement.

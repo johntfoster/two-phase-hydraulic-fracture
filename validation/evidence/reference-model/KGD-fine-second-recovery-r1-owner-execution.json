@@ -1,0 +1,31 @@
+{
+  "stage": "stopped_for_inspection",
+  "passed": false,
+  "started_unix": 1796996614.6237671,
+  "stages": [
+    {
+      "label": "new_input_zero_advance",
+      "exit_code": 0
+    },
+    {
+      "label": "ordinary_forward_window",
+      "exit_code": 1
+    }
+  ],
+  "physical_tolerances_unchanged": true,
+  "new_forward_window_started": true,
+  "observed_unix": 1797025930.742086,
+  "diagnostic_terminal_passed": true,
+  "error": "AssertionError(('ordinary_forward_window', 1))",
+  "traceback": "Traceback (most recent call last):\n  File \"/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/queue-KGD-fine-second-recovery-r1.py\", line 42, in <module>\n    run=execute('ordinary_forward_window','continue_partial_kgd_native_seed_step_r3.py',args,case)\n  File \"/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/queue-KGD-fine-second-recovery-r1.py\", line 24, in execute\n    state.pop('active_child');state['stages'].append(dict(label=label,exit_code=code));paths.append(log);save();assert code==0,(label,code)\n                                                                                                                       ^^^^^^^\nAssertionError: ('ordinary_forward_window', 1)\n",
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/queue-KGD-fine-second-recovery-r1.py": "2eae0d2fe6f468e63e095e17407ad825900369b80beb5325a5d7c561a34eed4f",
+    ".agent-runtime/detached-launches/KGD-coupled-quadrature-step-r4-handle.json": "3ff5d24ec4b5dbb407bc9b39c17af739eff433a8644dd7e556bbfb32ed5c50ad",
+    "validation/evidence/reference-model/KGD-fine-second-recovery-r1-plan.json": "821068b8f04b653187b5574f0ca36243f966a574fa34e301f7b84c0e842269b4",
+    "validation/evidence/reference-model/KGD-coupled-quadrature-step-r4-owner-execution.json": "a40f37ae9928cf2f8a4f437475d22750bd9e8e6b8f9551ae87650e0058dfbb6b",
+    ".agent-runtime/detached-launches/KGD-fine-second-recovery-r1-new_input_zero_advance.log": "e48fbe1cdaf6aabd49e6c9d9248153f31099b5edb97bf9347fee31abb99abd68",
+    "validation/evidence/reference-model/KGD-fine-second-recovery-input-zero-r1.json": "a3513c5c53a5acc63ff98ace9d8b1fce189dda4c9e7a61e0d6cd781f84169f5a",
+    ".agent-runtime/detached-launches/KGD-fine-second-recovery-r1-ordinary_forward_window.log": "d7074f38a101d58e00e6dd57c584630e344c19fb62307c84a6eacc60ac3df4ec",
+    ".agent-runtime/detached-launches/KGD-fine-second-recovery-r1-state.json": "d991ab6396f60b23c21f22775dd4e959e9cf9d4675bd566a55fe8d720e864d61"
+  }
+}

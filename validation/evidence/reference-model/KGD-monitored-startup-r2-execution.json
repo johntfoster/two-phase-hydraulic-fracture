@@ -1,0 +1,52 @@
+{
+  "stage": "stopped_for_inspection",
+  "passed": false,
+  "started_unix": 1796776098.6933591,
+  "stages": [
+    {
+      "label": "KGD-h0p5-monitored-large-start-r1",
+      "exit_code": 0,
+      "receipt": "validation/evidence/reference-model/KGD-h0p5-monitored-large-start-r1.json"
+    },
+    {
+      "label": "KGD-h0p5-monitored-large-start-r1-initial-transfer",
+      "exit_code": 0,
+      "receipt": "validation/evidence/reference-model/KGD-h0p5-monitored-large-start-r1-initial-transfer-r1.json"
+    },
+    {
+      "label": "KGD-h0p5-monitored-large-start-r1-physical-audits",
+      "exit_code": 0,
+      "receipt": "validation/evidence/reference-model/KGD-h0p5-monitored-large-start-r1-constraint-audits-r1-execution.json"
+    },
+    {
+      "label": "KGD-h0p2-monitored-large-start-r1",
+      "exit_code": 0,
+      "receipt": "validation/evidence/reference-model/KGD-h0p2-monitored-large-start-r1.json"
+    },
+    {
+      "label": "KGD-h0p2-monitored-large-start-r1-initial-transfer",
+      "exit_code": 0,
+      "receipt": "validation/evidence/reference-model/KGD-h0p2-monitored-large-start-r1-initial-transfer-r1.json"
+    },
+    {
+      "label": "KGD-h0p2-monitored-large-start-r1-physical-audits",
+      "exit_code": 1,
+      "receipt": "validation/evidence/reference-model/KGD-h0p2-monitored-large-start-r1-constraint-audits-r1-execution.json"
+    }
+  ],
+  "full_KGD_agreement_verified": false,
+  "original_fine_control_replaced": false,
+  "observed_unix": 1796781302.1635354,
+  "resource_handoff": "provenance/KGD-priority-equivalent-gauge-supersession-20261208-r1.json",
+  "existing_fine_control_modified": false,
+  "error": "AssertionError()",
+  "traceback": "Traceback (most recent call last):\n  File \"/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/queue-KGD-monitored-startup-r2.py\", line 33, in <module>\n    run(case+'-physical-audits',[py,'validation/reference_model/wilson_landis/audit_kgd_with_constraint_work.py',case],E/(case+'-constraint-audits-r1-execution.json'))\n    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/queue-KGD-monitored-startup-r2.py\", line 18, in run\n    s.pop('active_child');s['stages'].append(dict(label=label,exit_code=code,receipt=str(receipt)));save();assert code==0\n                                                                                                                  ^^^^^^^\nAssertionError\n",
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/queue-KGD-monitored-startup-r2.py": "8a9e951e7230272b3c7600b097b743b9cf34523118041d084c5d14bc27154a28",
+    "validation/evidence/reference-model/KGD-h0p5-monitored-large-start-r1.json": "01f485009f7ad7c362b8fa0602a4b14d11c121b13c6e4998491b1f8a2c206b3c",
+    "validation/evidence/reference-model/KGD-h0p5-monitored-large-start-r1-initial-transfer-r1.json": "636186365ec08d8c9701afbecc2ac2fd7d4583a5c0ec5ea93c01dd0597cb0f8c",
+    "validation/evidence/reference-model/KGD-h0p5-monitored-large-start-r1-constraint-audits-r1-execution.json": "bf79ce9d7633980c5312bb8722d23ca97a8b3f6cfb8b5416c55713dc511d7db8",
+    "validation/evidence/reference-model/KGD-h0p2-monitored-large-start-r1.json": "7b8b98e3e872f6765d6a34baa98fd08e9f027781c45214cc9bb948847471d373",
+    "validation/evidence/reference-model/KGD-h0p2-monitored-large-start-r1-initial-transfer-r1.json": "4508a6e9f1fb0f7f228b4fffd38fbd239d6324ecfba17faa332d4d469e50431a"
+  }
+}

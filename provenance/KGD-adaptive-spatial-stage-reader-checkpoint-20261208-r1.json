@@ -1,0 +1,94 @@
+{
+  "recorded_utc": "2026-12-09T01:20:03.300630+00:00",
+  "previous_goal_turn_classification": "progress: startup manuscript verification and guarded finer propagation handoff",
+  "current_goal_turn_classification": "progress: exact saved-stage selection with positive and rejection controls, current-history prepared-state transfer and full spatial reader same-field regression",
+  "comparison_reader": "validation/reference_model/wilson_landis/compare_kgd_spatial_stages.py",
+  "controls": [
+    "validation/evidence/reference-model/KGD-adaptive-saved-stage-selector-controls-r1.json",
+    "validation/evidence/reference-model/KGD-adaptive-spatial-stage-reader-same-field-r1.json",
+    "validation/evidence/reference-model/KGD-coarse-growth-retained-initial-transfer-r1.json"
+  ],
+  "same_field_control_times": [
+    0,
+    0.05002,
+    0.15002
+  ],
+  "all_comparison_field_differences_exactly_zero": true,
+  "missing_duplicate_nearby_and_nonfinite_stage_rejections_passed": true,
+  "actual_two_mesh_growth_comparison_completed": false,
+  "temporal_interpolation_used": false,
+  "spatial_error_isolated": false,
+  "full_KGD_agreement_verified": false,
+  "temporal_flux_gate_passed": false,
+  "verified_live_workers": [
+    {
+      "pid": 3299117,
+      "birth_ticks": 22819268,
+      "process_state": "R",
+      "cpu_seconds": 3287.34,
+      "affinity": [
+        0
+      ]
+    },
+    {
+      "pid": 3299118,
+      "birth_ticks": 22819268,
+      "process_state": "R",
+      "cpu_seconds": 3288.34,
+      "affinity": [
+        1
+      ]
+    },
+    {
+      "pid": 3299119,
+      "birth_ticks": 22819268,
+      "process_state": "R",
+      "cpu_seconds": 3283.68,
+      "affinity": [
+        4
+      ]
+    },
+    {
+      "pid": 3299120,
+      "birth_ticks": 22819268,
+      "process_state": "R",
+      "cpu_seconds": 3289.34,
+      "affinity": [
+        7
+      ]
+    },
+    {
+      "pid": 3341707,
+      "birth_ticks": 22952240,
+      "process_state": "R",
+      "cpu_seconds": 1959.16,
+      "affinity": [
+        2
+      ]
+    },
+    {
+      "pid": 3341708,
+      "birth_ticks": 22952240,
+      "process_state": "R",
+      "cpu_seconds": 1960.22,
+      "affinity": [
+        3
+      ]
+    }
+  ],
+  "latest_fully_audited_propagation_time": 0.15002,
+  "fine_monitored_first_increment_accepted": false,
+  "canonical_manuscript_manifest": "validation/evidence/reference-model/KGD-first-increment-control-r1-manuscript.json",
+  "canonical_manuscript_unchanged": true,
+  "next_required_action": "Collect fine monitored startup and six physical checks. Compare actual two-mesh startup; finer native growth then runs on its own two-rank checkpoints. At fine0.05002/0.15002 audit retained own initial fields and use the new reader against complete coarse0.15002. Report combined mesh/time sensitivity explicitly.",
+  "bindings": {
+    "validation/evidence/reference-model/KGD-adaptive-saved-stage-selector-controls-r1.json": "cad1822676a8ef99d2ad000ef50ce3f7624cba111a9f7a9292fb140206ed4650",
+    "validation/evidence/reference-model/KGD-adaptive-spatial-stage-reader-same-field-r1.json": "dedc5c0be09be5113c58c14aca8deff0c2803ee4c72d74e995888707fca54555",
+    "validation/evidence/reference-model/KGD-coarse-growth-retained-initial-transfer-r1.json": "fd51ecfde30c6385d653c530c0e3f215ec409b4a3246ae9b7abe84b0370b14aa",
+    "validation/reference_model/wilson_landis/compare_kgd_spatial_stages.py": "c7c3605101c83ed2869e9089bbd8a8acf873b6b697ff16b33f7faad6f6df0b1f",
+    "validation/reference_model/wilson_landis/kgd_saved_stage_selection.py": "ceb8401ccac97fa335b5d3bd75a3589e2796f5160f6f038d872cf859b6af29d0",
+    "agent_workflows/kgd-spatial-stage-comparison.md": "6d975f225109ccc27caec7b5738d2bc308f729515fd66601b58ba701f3695335",
+    "validation/evidence/reference-model/KGD-common-core-nonmatching-polynomial-EG-controls-r1.json": "6d82598dcf43a69dd78fa174034e50880aa6300ae9f1b27e4c61c4eefc94e05d",
+    "validation/evidence/reference-model/KGD-first-increment-control-r1-manuscript.json": "0b613d2a2a84da8ef62cc42e380f233df18d9b72b2a062c5cd68a0c369e30e8e"
+  }
+}

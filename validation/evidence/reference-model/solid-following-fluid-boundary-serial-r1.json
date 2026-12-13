@@ -1,0 +1,254 @@
+{
+  "scope": "Verify discrete moving-solid velocity data and its AD boundary Jacobian.",
+  "passed": true,
+  "mpi_ranks": 1,
+  "records": [
+    {
+      "case": "linear-dt0p1",
+      "passed": true,
+      "expected_wrong_data_rejection": false,
+      "maximum_noninitial_L2_errors": {
+        "ux": 3.4635231212627e-18,
+        "uy": 4.6354564221869e-18,
+        "vwx": 4.5301324094033e-17,
+        "vwy": 3.2946217158005e-17
+      },
+      "saved_states": 4
+    },
+    {
+      "case": "quadratic-dt0p1",
+      "passed": true,
+      "expected_wrong_data_rejection": false,
+      "maximum_noninitial_L2_errors": {
+        "ux": 1.3039986355831e-18,
+        "uy": 1.148233542792e-18,
+        "vwx": 1.1105644257547e-17,
+        "vwy": 1.4189835912077e-17
+      },
+      "saved_states": 4
+    },
+    {
+      "case": "linear-dt0p05",
+      "passed": true,
+      "expected_wrong_data_rejection": false,
+      "maximum_noninitial_L2_errors": {
+        "ux": 3.5440414359761e-18,
+        "uy": 4.1198978063584e-18,
+        "vwx": 1.2768765794869e-16,
+        "vwy": 9.3729584184362e-17
+      },
+      "saved_states": 7
+    },
+    {
+      "case": "quadratic-dt0p05",
+      "passed": true,
+      "expected_wrong_data_rejection": false,
+      "maximum_noninitial_L2_errors": {
+        "ux": 1.2041004931343e-18,
+        "uy": 1.238174797792e-18,
+        "vwx": 2.7861659833173e-17,
+        "vwy": 2.4250536161932e-17
+      },
+      "saved_states": 7
+    },
+    {
+      "case": "zero-motion",
+      "passed": true,
+      "expected_wrong_data_rejection": false,
+      "maximum_noninitial_L2_errors": {
+        "ux": 0.0,
+        "uy": 0.0,
+        "vwx": 0.0,
+        "vwy": 0.0
+      },
+      "saved_states": 4
+    },
+    {
+      "case": "wrong-displacement-data",
+      "passed": true,
+      "expected_wrong_data_rejection": true,
+      "maximum_noninitial_L2_errors": {
+        "ux": 1.2662248282159e-18,
+        "uy": 1.1854825184918e-18,
+        "vwx": 0.027401581462877,
+        "vwy": 0.026277876309423
+      },
+      "saved_states": 4
+    },
+    {
+      "case": "boundary-Jacobian",
+      "passed": true,
+      "intentional_probe_exit": 1,
+      "actions": [
+        {
+          "variable": "ux",
+          "step": 1e-06,
+          "action_norm": 27.662012398740373,
+          "relative_error": 2.866283098350809e-16
+        },
+        {
+          "variable": "ux",
+          "step": 1e-07,
+          "action_norm": 27.662012398740373,
+          "relative_error": 2.521084106582332e-15
+        },
+        {
+          "variable": "uy",
+          "step": 1e-06,
+          "action_norm": 27.330396414574,
+          "relative_error": 3.870866878364002e-16
+        },
+        {
+          "variable": "uy",
+          "step": 1e-07,
+          "action_norm": 27.330396414574,
+          "relative_error": 3.6602080289186e-15
+        }
+      ],
+      "blocks": [
+        {
+          "column": "ux",
+          "row": "ux",
+          "step": 1e-06,
+          "action_norm": 0.12257959535282194,
+          "error_norm": 7.76456124341496e-15
+        },
+        {
+          "column": "ux",
+          "row": "uy",
+          "step": 1e-06,
+          "action_norm": 0.0,
+          "error_norm": 0.0
+        },
+        {
+          "column": "ux",
+          "row": "vwx",
+          "step": 1e-06,
+          "action_norm": 27.661740801888616,
+          "error_norm": 1.6050308076832566e-15
+        },
+        {
+          "column": "ux",
+          "row": "vwy",
+          "step": 1e-06,
+          "action_norm": 0.0,
+          "error_norm": 0.0
+        },
+        {
+          "column": "ux",
+          "row": "ux",
+          "step": 1e-07,
+          "action_norm": 0.12257959535282194,
+          "error_norm": 6.969114111373894e-14
+        },
+        {
+          "column": "ux",
+          "row": "uy",
+          "step": 1e-07,
+          "action_norm": 0.0,
+          "error_norm": 0.0
+        },
+        {
+          "column": "ux",
+          "row": "vwx",
+          "step": 1e-07,
+          "action_norm": 27.661740801888616,
+          "error_norm": 2.5631488888267375e-15
+        },
+        {
+          "column": "ux",
+          "row": "vwy",
+          "step": 1e-07,
+          "action_norm": 0.0,
+          "error_norm": 0.0
+        },
+        {
+          "column": "uy",
+          "row": "ux",
+          "step": 1e-06,
+          "action_norm": 0.0,
+          "error_norm": 0.0
+        },
+        {
+          "column": "uy",
+          "row": "uy",
+          "step": 1e-06,
+          "action_norm": 0.11380242193981166,
+          "error_norm": 1.0429032520846711e-14
+        },
+        {
+          "column": "uy",
+          "row": "vwx",
+          "step": 1e-06,
+          "action_norm": 0.0,
+          "error_norm": 0.0
+        },
+        {
+          "column": "uy",
+          "row": "vwy",
+          "step": 1e-06,
+          "action_norm": 27.33015947971252,
+          "error_norm": 1.7763568394002505e-15
+        },
+        {
+          "column": "uy",
+          "row": "ux",
+          "step": 1e-07,
+          "action_norm": 0.0,
+          "error_norm": 0.0
+        },
+        {
+          "column": "uy",
+          "row": "uy",
+          "step": 1e-07,
+          "action_norm": 0.11380242193981166,
+          "error_norm": 9.999845766414819e-14
+        },
+        {
+          "column": "uy",
+          "row": "vwx",
+          "step": 1e-07,
+          "action_norm": 0.0,
+          "error_norm": 0.0
+        },
+        {
+          "column": "uy",
+          "row": "vwy",
+          "step": 1e-07,
+          "action_norm": 27.33015947971252,
+          "error_norm": 2.7012892057857038e-15
+        }
+      ]
+    }
+  ],
+  "library_sha256": "69d1c7fffe336a6ecc2ad586427a25acd06f4d66d9467c7e2adbe04844fc9235",
+  "nonlinear_history_interpolation": "Quadratic displacement and intrinsic velocity; backward Euler",
+  "no_physical_fracture_or_transport_verification_implied": true,
+  "production_adoption": false,
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/verify_solid_following_fluid_boundary.py": "9652f0b19477669937df575631ba615c54dccf5dc7b9fd22de869323da847365",
+    ".agent-runtime/solid-following-fluid-boundary-cohort-r1/build-execution-r1.json": "922d38a33752d67b9716f2146bc32a5f7199774fe698d23540bb0737d1f3e8c8",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/solid-following-fluid-boundary-cohort-r1/moose_app/lib/libfour_phase_fracture-opt.so.0": "69d1c7fffe336a6ecc2ad586427a25acd06f4d66d9467c7e2adbe04844fc9235",
+    "validation/evidence/reference-model/solid-following-fluid-boundary-serial-r1-linear-dt0p1.json": "0679067383d70a135004277037c13ac9026ad92bfd094d1dcfe7606d5f4f6b30",
+    ".agent-runtime/reference-model/solid-following-fluid-boundary-serial-r1-linear-dt0p1/control.i": "2b0216269759bb1f7d1e685a8b39b8f80ece30c033e59528fe44dc9b0fa5a140",
+    ".agent-runtime/reference-model/solid-following-fluid-boundary-serial-r1-linear-dt0p1/solid-following-fluid-boundary-serial-r1-linear-dt0p1.log": "72cfdc7a548ffb1080ee4ede707ff4f74e86955ce298eda52dd1e8c696e45407",
+    "validation/evidence/reference-model/solid-following-fluid-boundary-serial-r1-quadratic-dt0p1.json": "9e224412cd0c43f85f5479ad77e1c3558e98ee8369f21d75905a31978ffeedf2",
+    ".agent-runtime/reference-model/solid-following-fluid-boundary-serial-r1-quadratic-dt0p1/control.i": "c972b3872bf42e7aa48ac41fd40ea0e9b992ab86f44674a122246360c11937a1",
+    ".agent-runtime/reference-model/solid-following-fluid-boundary-serial-r1-quadratic-dt0p1/solid-following-fluid-boundary-serial-r1-quadratic-dt0p1.log": "dc9c36335ddf5ffc51cce0b260224763770af79f082756f3164c7ab830d20b34",
+    "validation/evidence/reference-model/solid-following-fluid-boundary-serial-r1-linear-dt0p05.json": "9ce8f098131c6c9af40e2a9b6df0fbf31f739c7ef04069870baddbd97d2b43a3",
+    ".agent-runtime/reference-model/solid-following-fluid-boundary-serial-r1-linear-dt0p05/control.i": "d6aa04a0957e6948a9769af8aebb9bba8f6642d37058ddc87ad564e12ad692c3",
+    ".agent-runtime/reference-model/solid-following-fluid-boundary-serial-r1-linear-dt0p05/solid-following-fluid-boundary-serial-r1-linear-dt0p05.log": "a46b7a030e7cb6df472d39baf4ceb45b989f61a09b51fc77242a7234f5a067b5",
+    "validation/evidence/reference-model/solid-following-fluid-boundary-serial-r1-quadratic-dt0p05.json": "bb91b5e734988270849d4a3ca8d0992dea904ee26882188e59ff9efed903ead1",
+    ".agent-runtime/reference-model/solid-following-fluid-boundary-serial-r1-quadratic-dt0p05/control.i": "8a9f9ad10a0729fe321be50d8e6dbc7d8ae5084e15f0f03110a21dd8d04ac117",
+    ".agent-runtime/reference-model/solid-following-fluid-boundary-serial-r1-quadratic-dt0p05/solid-following-fluid-boundary-serial-r1-quadratic-dt0p05.log": "e1f2cbc2ee01cfc91acf16726f94659a8214de8bf879fea568b72a763f9488eb",
+    "validation/evidence/reference-model/solid-following-fluid-boundary-serial-r1-zero-motion.json": "725f717ba54cee64292a75aad04f1e43b4ec3a2917960407508118eabe595461",
+    ".agent-runtime/reference-model/solid-following-fluid-boundary-serial-r1-zero-motion/control.i": "2c19f5d3314ab20c668c11611b5eeb07a95bbe614464d57b762bfabf134e8467",
+    ".agent-runtime/reference-model/solid-following-fluid-boundary-serial-r1-zero-motion/solid-following-fluid-boundary-serial-r1-zero-motion.log": "1f1c0cf85063d2ea3b7060ba7f96fbfc716aef38c61c60dc5ae860aff774930f",
+    "validation/evidence/reference-model/solid-following-fluid-boundary-serial-r1-wrong-displacement-data.json": "f5e5b3cd2083f3ed14b2a94e79aba6f51a0c4556c594d543f5431a93b44d4306",
+    ".agent-runtime/reference-model/solid-following-fluid-boundary-serial-r1-wrong-displacement-data/control.i": "c2cb220dadfcf7b8ea5269aaf6f1d6cdb9cbcbc4ad59918a4f6db719ef73550f",
+    ".agent-runtime/reference-model/solid-following-fluid-boundary-serial-r1-wrong-displacement-data/solid-following-fluid-boundary-serial-r1-wrong-displacement-data.log": "2bf343a1c595ca4df574d8c41ce415a65348834b90c4300854cbd49f74caf040",
+    "validation/evidence/reference-model/solid-following-fluid-boundary-serial-r1-boundary-Jacobian.json": "6190c78c4691ea58ecd1ced43c745778da99b70ceefecb101871ad2383e878c7",
+    ".agent-runtime/reference-model/solid-following-fluid-boundary-serial-r1-boundary-Jacobian/control.i": "4fe03df14e1aa8492e886ab980aa2ab3a68f2ac8aacda1d0ada21d330e9c7fb0",
+    ".agent-runtime/reference-model/solid-following-fluid-boundary-serial-r1-boundary-Jacobian/solid-following-fluid-boundary-serial-r1-boundary-Jacobian.log": "149c7ba142ebe11b002a812cec4d2d4e41efdd4d862178b0ad7732469749b5ce"
+  }
+}

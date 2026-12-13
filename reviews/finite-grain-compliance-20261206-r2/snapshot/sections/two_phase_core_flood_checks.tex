@@ -1,0 +1,87 @@
+\subsubsection{One-solid Buckley--Leverett displacement}
+\label{sec:verification-one-solid-core-flood}
+
+The nondimensional core has unit length, initial porosity $\phi=0.25$,
+total imposed volume flux $Q=0.25$, initial gas saturation $S_g=0.1$ and
+inlet fractional flow corresponding to $S_g=0.9$. Both fluids are
+incompressible, with unit intrinsic densities, viscosities and absolute
+permeability. Capillary pressure is zero and the outlet pressure is zero.
+The solid is fixed at $\mathbf F=\mathbf I$ and $\alpha=0$, with
+$G=0.75$, $K=1.5$, $K_s=10^{14}$ and $\phi_{s0}=0.75$ in the finite
+material, with intrinsic grain compliance $\beta_s=1/K_s=10^{-14}$
+through full damage. Here damage is fixed at zero; this test checks the
+intact flow reduction. Mineral compression changes porosity only at roundoff accuracy
+for this pressure range. The phase relative permeabilities are
+$k_{{\rm rel},g}=S_g^2+10^{-4}$ and
+$k_{{\rm rel},w}=(1-S_g)^2+10^{-4}$.
+
+The independent reference is the entropy solution of
+\begin{equation}
+ \phi\partial_t S_g+Q\partial_x f_g(S_g)=0,\qquad
+ f_g(S)=\frac{S^2+10^{-4}}{S^2+(1-S)^2+2\times10^{-4}}.
+ \label{eq:verification-core-flood-reference}
+\end{equation}
+A rarefaction connects the inlet state to a shock. The shock saturation
+$S_*$ satisfies
+\begin{equation}
+ f_g'(S_*)=\frac{f_g(S_*)-f_g(0.1)}{S_*-0.1},\qquad
+ c_*=(Q/\phi)f_g'(S_*),\qquad t_*=1/c_*=0.719308.
+ \label{eq:verification-core-flood-shock}
+\end{equation}
+The reference pressure is obtained by integrating the reciprocal total
+mobility from each point to the zero-pressure outlet. This construction
+uses neither the numerical saturation nor its fluxes.
+
+The centered conservative EG method uses the accepted-state entropy
+viscosity of Appendix~\ref{sec:active-eg-entropy}. The solid displacement
+field is quadratic and fixed; the phase-flux fields are quadratic.
+Calculations on $N=16$, $32$ and $64$ cells use nominal time steps
+$\Delta t=0.2/N$ and reach $t=1$. Figure~\ref{fig:verification-core-flood}
+compares their saturation, pressure and outlet gas flux with the entropy
+solution. Table~\ref{tab:verification-core-flood} reports decreasing errors
+under joint mesh and time refinement. These results do not isolate a
+spatial convergence order.
+
+\begin{table}[tbp]
+ \centering
+ \caption{One-solid gas--water displacement. Saturation and pressure errors
+ are measured at $t=0.5$; breakthrough is compared with $t_*=0.719308$.}
+ \label{tab:verification-core-flood}
+ \setlength{\tabcolsep}{8pt}
+ \begin{tabular}{rrrr}
+ \toprule
+ Cells & Saturation $L^1$ error & Pressure maximum error & Breakthrough time\\
+ \midrule
+ 16 & $5.3764\times10^{-2}$ & $2.2087\times10^{-2}$ & $0.699332$\\
+ 32 & $3.0280\times10^{-2}$ & $1.3538\times10^{-2}$ & $0.706412$\\
+ 64 & $1.7011\times10^{-2}$ & $7.8545\times10^{-3}$ & $0.711232$\\
+ \bottomrule
+ \end{tabular}
+\end{table}
+
+Independent ledgers include the centered flux, pressure penalty, gas
+entropy-diffusion flux and outlet reservoir penalty. Across all three
+calculations, the largest global phase-mass defect is
+$3.64\times10^{-14}$ and the largest elemental mass-rate defect is
+$9.89\times10^{-12}$. Independent reconstruction also checks the prepared
+entropy viscosity, its cell and facet detector, and its freeze during the
+next solve. The raw enriched saturation ranges from $0.0292$ to $0.9102$
+over the histories, including undershoot below the initial value $0.1$.
+Thus this test verifies admissible saturation and convergence in the stated
+norm, while retaining the method's nonmonotone local traces. Capillary
+matrix flow and moving-solid flow require their own coupled checks.
+
+\begin{figure}[tbp]
+ \centering
+ \includegraphics[width=\textwidth]{build/reference-model/explicit-physical-grain-P0-core-flood-r1-cell-traces.pdf}
+ \caption{One-solid gas--water core flood with centered EG transport and
+ accepted-state entropy viscosity. (a) Gas saturation and
+ (b) water pressure at $t=0.5$. Each segment shows the continuous linear
+ field plus its cellwise constant enrichment. At a shared face, the two
+ traces differ by the jump in enrichment. (c) Numerical outlet gas mass flux and
+ (d) saturation $L^1$ errors under joint mesh and time refinement.
+ Dashed curves show the independent entropy solution in (a)--(c) and an
+ $O(h)$ guide in (d). The gas and water reference densities are one, so mass
+ and volume fluxes have the same numerical values.}
+ \label{fig:verification-core-flood}
+\end{figure}

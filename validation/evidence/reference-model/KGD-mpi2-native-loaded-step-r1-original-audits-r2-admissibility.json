@@ -1,0 +1,143 @@
+{
+  "scope": "Independently sample finite circular KGD states at volume, face and corner points.\n\nThese samples supplement solver-point checks; they do not certify positivity\nat every point of a quadratic cell. No clipping or phase appearance is used.\n",
+  "case": "KGD-mpi2-native-loaded-step-r1",
+  "passed": true,
+  "execution_exit_code": 0,
+  "accepted_steps": 3,
+  "requested_end": 10019.999999999998,
+  "last_accepted_time": 10019.999999999998,
+  "requested_time_reached": true,
+  "diagnostic_scope": "completed_execution",
+  "records": [
+    {
+      "time": 0.0,
+      "minimum_pore_fraction": {
+        "volume": 0.0009999999832376275,
+        "face": 0.0009999998718164928,
+        "corner": 0.0009999998718457667
+      },
+      "minimum_J": 0.9999999998528286,
+      "raw_damage_range": [
+        -5.506764049100001e-22,
+        1.0
+      ],
+      "worst": {
+        "element": 0,
+        "kind": "face",
+        "local_coordinates": [
+          -0.7745966692414834,
+          1.0
+        ],
+        "reference_position": [
+          0.056350832689629135,
+          0.5
+        ],
+        "pore_fraction": 0.0009999998718164928,
+        "J": 0.9999999998528286,
+        "damage": 0.7759051947448093,
+        "pressure": 0.0
+      },
+      "passed": true
+    },
+    {
+      "time": 10.0,
+      "minimum_pore_fraction": {
+        "volume": 0.0009999999093812386,
+        "face": 0.0009999969369919137,
+        "corner": 0.0009999969340165435
+      },
+      "minimum_J": 0.9999999964799063,
+      "raw_damage_range": [
+        -5.506764049100001e-22,
+        1.0
+      ],
+      "worst": {
+        "element": 0,
+        "kind": "corner",
+        "local_coordinates": [
+          -1.0,
+          1.0
+        ],
+        "reference_position": [
+          0.0,
+          0.5
+        ],
+        "pore_fraction": 0.0009999969340165435,
+        "J": 0.9999999964799063,
+        "damage": 0.7759189321890592,
+        "pressure": 1.001668143924338e-09
+      },
+      "passed": true
+    },
+    {
+      "time": 20.0,
+      "minimum_pore_fraction": {
+        "volume": 0.0009999998398396352,
+        "face": 0.000999994028275098,
+        "corner": 0.0009999940250268716
+      },
+      "minimum_J": 0.9999999931400595,
+      "raw_damage_range": [
+        -5.506764049100001e-22,
+        1.0
+      ],
+      "worst": {
+        "element": 0,
+        "kind": "corner",
+        "local_coordinates": [
+          -1.0,
+          1.0
+        ],
+        "reference_position": [
+          0.0,
+          0.5
+        ],
+        "pore_fraction": 0.0009999940250268716,
+        "J": 0.9999999931400595,
+        "damage": 0.7759189864599014,
+        "pressure": 2.0053787279067896e-09
+      },
+      "passed": true
+    },
+    {
+      "time": 10019.999999999998,
+      "minimum_pore_fraction": {
+        "volume": 0.0009999359765186628,
+        "face": 0.000997029087506629,
+        "corner": 0.0009970287910406335
+      },
+      "minimum_J": 0.9999966605823791,
+      "raw_damage_range": [
+        -5.506764049100001e-22,
+        1.0
+      ],
+      "worst": {
+        "element": 0,
+        "kind": "corner",
+        "local_coordinates": [
+          -1.0,
+          1.0
+        ],
+        "reference_position": [
+          0.0,
+          0.5
+        ],
+        "pore_fraction": 0.0009970287910406335,
+        "J": 0.9999966605823791,
+        "damage": 0.7944593984154521,
+        "pressure": 9.531247971216587e-07
+      },
+      "passed": true
+    }
+  ],
+  "points_per_element_per_state": 25,
+  "raw_fields_used_without_clipping": true,
+  "global_polynomial_positivity_certificate": false,
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/verify_circular_kgd_admissibility.py": "799305e53f9436da6a7ddbaae911c1bb490e1652579dfc63c9ba05de509c5138",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/circular_kgd_fields.py": "119d62f335eec0be4f7ab3dd709559cb5eb7ee26a0bdd961b80c51c824cad520",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/batched_pressure_potential.py": "2baa47fcebd1e163fb37d81a18c929f89560c941bcdca8813921f5b8729d6cde",
+    "validation/evidence/reference-model/KGD-mpi2-native-loaded-step-r1.json": "1fbe3fcd7a98e87def7cf817b994a1da4746d01d71ccf001563fb031eeb12a94",
+    "build/reference-model/wilson-landis/KGD-mpi2-native-loaded-step-r1.e": "8f02c3f37b8fb2e666cb462ed88e2f631c02902341c580712cec1ed5df1a160d"
+  }
+}

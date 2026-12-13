@@ -1,0 +1,52 @@
+{
+  "scope": "Compare moving-solid MPI fields and independently audited work controls.",
+  "passed_MPI_and_smooth_strain_controls": true,
+  "comparisons": [
+    {
+      "case": "circular-moving-gas-water-n2-mpi2-r1",
+      "maximum_scaled_field_defect": 8.348848007247792e-15
+    },
+    {
+      "case": "circular-moving-gas-water-n2-jacobian-r1",
+      "maximum_scaled_field_defect": 0.0
+    }
+  ],
+  "raw_Jacobian_Frobenius_ratios": [
+    0.0039815,
+    4.48574e-09,
+    4.48166e-09,
+    4.49126e-09,
+    4.48055e-09
+  ],
+  "initial_identity_switch_ratio": 0.0039815,
+  "smooth_strain_maximum_ratio": 4.49126e-09,
+  "smooth_strain_threshold": 2e-06,
+  "initial_switch_status": "Classical full-matrix finite difference does not pass; generalized derivative requires its own switch interpretation.",
+  "negative_controls": [
+    {
+      "time": 0.01,
+      "omitted_intrinsic_shear_work_defect": 1.940417813951821e-05,
+      "omitted_exterior_work_defect": 2.6238829286945397e-05
+    },
+    {
+      "time": 0.02,
+      "omitted_intrinsic_shear_work_defect": 2.8294406431718898e-05,
+      "omitted_exterior_work_defect": 6.062950792941565e-05
+    }
+  ],
+  "bindings": {
+    "validation/evidence/reference-model/circular-moving-gas-water-n2-r1.json": "7422d2a94e44b519b4249fdeb7678fdcdbede5be6c622c09a09fe82170128737",
+    "validation/evidence/reference-model/circular-moving-gas-water-n2-work-r3.json": "a9aaa6674c88896d44959a8e844d6449b7bb4c63d16c332d78fd9536a86b7b88",
+    "validation/evidence/reference-model/circular-moving-gas-water-n2-mpi2-r1.json": "bdb937ada18ef60bbc0725cd354ae2ebffeaf9e3d123d2f3697a1765e00d82bd",
+    "validation/evidence/reference-model/circular-moving-gas-water-n2-mpi2-work-r1.json": "e01d9e6b432362cc91f75f6d2445d4b993ae1e5d9869769d27bbdb4c61194ccf",
+    "validation/evidence/reference-model/circular-moving-gas-water-n2-jacobian-r1.json": "4cb10249182c27cfcf4b72a0363913caef25e920b0f36defeb1468cbcd179a03",
+    "validation/evidence/reference-model/circular-moving-gas-water-n2-jacobian-work-r1.json": "77c7a931778f8d11673f65cebe436cea9c41e0c18480010a25bab9a0a0a6a830",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/compare_circular_moving_controls.py": "fe7609d97377cdffbce6b3ff2c2444f104fb95a43cc8b31d34800b6c6122afad",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/compare_circular_two_fluid.py": "826badf208414ba02444b6b6a4afe310ba49a7b22dad973a37e7a2ce6bca9d0c"
+  },
+  "limitations": [
+    "Two accepted advances only.",
+    "Cell/continuous ledgers and discrete numerical chemical work remain open for this moving curved fixture.",
+    "Mode/radius/mesh/time and source-exterior loading convergence are not established."
+  ]
+}

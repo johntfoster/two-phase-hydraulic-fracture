@@ -1,0 +1,61 @@
+{
+  "recorded_utc": "2026-12-09T05:16:09.669845+00:00",
+  "previous_goal_turn_classification": "no progress: answered operator-splitting question from existing evidence",
+  "current_goal_turn_classification": "progress: qualified symbolic enrichment cancellation on controls and two histories; running full six-stage audit; guarded coarse continuation and native readback successors launched",
+  "raw_mass_failure_preserved": true,
+  "raw_cell_mass_defect": 3.469532756501448e-16,
+  "corrected_cell_mass_defect": 8.087622777437545e-19,
+  "physical_solution_and_tolerances_unchanged": true,
+  "full_six_stage_current_interval": "running, not yet qualified",
+  "old_main_and_native_queue_terminal": true,
+  "workers": [
+    {
+      "name": "KGD-constraint-profile-range-MPI4-r3",
+      "handle": {
+        "pid": 3724337,
+        "birth_ticks": 24560826,
+        "script": ".agent-runtime/queue-KGD-constraint-profile-range-MPI4-r3.py",
+        "script_sha256": "f8ba58d55b082d21fb2724a15ac6863ea102ca9d900e396678fea85d43b953c0"
+      },
+      "verified_live": true,
+      "stage": "waiting_for_live_six_stage_audit"
+    },
+    {
+      "name": "KGD-target25-prefix-native-qualification-r2",
+      "handle": {
+        "pid": 3724504,
+        "birth_ticks": 24561903,
+        "script": ".agent-runtime/queue-KGD-target25-prefix-native-qualification-r2.py",
+        "script_sha256": "1685a571126e38db3558f444dd6915f2d126d615907a05120d658d1cc32d92f4"
+      },
+      "verified_live": true,
+      "stage": "waiting_for_source_physical_audits"
+    },
+    {
+      "name": "KGD-toughness-target-native-brackets-r2",
+      "handle": {
+        "pid": 3724788,
+        "birth_ticks": 24563429,
+        "script": ".agent-runtime/observe-KGD-toughness-target-native-brackets-r2.py",
+        "script_sha256": "4867ad787670fbc334ba6bf43a2bac17b2933935879278d06c30af43ba779b26"
+      },
+      "verified_live": true,
+      "stage": "observing_existing_producers"
+    }
+  ],
+  "full_KGD_agreement_verified": false,
+  "temporal_flux_gate_passed": false,
+  "physical_opening_range_verified": false,
+  "item10": {
+    "matched_WL_beta_s": 0,
+    "physical_opening_beta_s": "1/K_s",
+    "physical_opening_and_refinement": "outstanding"
+  },
+  "bindings": {
+    "validation/evidence/reference-model/KGD-enrichment-cancellation-controls-r1.json": "0ad78bf6c1f4bd6fc5793c7e2c17074ce6aeb9ee5a316bad3f95ca49064e6d43",
+    "validation/evidence/reference-model/KGD-constraint-profile-range-mpi4-t0p51002-r2-stable-enrichment-mass-r1.json": "122b38d548589ad4a443ce83003462888c141e2615e03f18f3c9b0a95d408bc5",
+    "validation/evidence/reference-model/KGD-constraint-profile-range-mpi4-t0p31002-r1-stable-enrichment-mass-r1.json": "356a5ab3bef9600ca6a2134920f4b56b9a2ce6c76ff2285fad938b3e4bc2148a",
+    "agent_workflows/kgd-enrichment-mass-cancellation.md": "15b09ecb4390c14d7897e4d60841b9ff1fa72443028a991e00dea02a6f2060d6",
+    "validation/reference_model/wilson_landis/audit_kgd_with_constraint_work_r3.py": "ed03b3c6b73b926c8500e37647de67191766851efafd42e7a01d77b2713c0432"
+  }
+}

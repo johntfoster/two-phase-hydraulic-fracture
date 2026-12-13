@@ -1,0 +1,46 @@
+{
+  "reason": "Endpoint-clipped dt inherited then repeatedly halved solely for converged 28-iteration solves; preserve exploratory prefix and restart from audited .31002 with explicit initial .01 and controller40/window8",
+  "handle": {
+    "pid": 3512504,
+    "birth_ticks": 23602594,
+    "command": [
+      "/home/jfoster/miniconda3/envs/moose/bin/mpiexec",
+      "--bind-to",
+      "none",
+      "-n",
+      "4",
+      "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/damaged-grain-compliance-cohort-r1/moose_app/four_phase_fracture-opt",
+      "--n-threads=1",
+      "-i",
+      ".agent-runtime/reference-model/wilson-landis/KGD-constraint-profile-range-mpi4-t0p51002-r1/flow.i",
+      "--recover",
+      "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.archive/KGD-constraint-profile-range-mpi4-t0p51002-r1-native-source/0030",
+      "Outputs/file_base=build/reference-model/wilson-landis/KGD-constraint-profile-range-mpi4-t0p51002-r1"
+    ]
+  },
+  "verified_workers": [
+    {
+      "pid": 3512514,
+      "birth_ticks": 23602597
+    },
+    {
+      "pid": 3512515,
+      "birth_ticks": 23602597
+    },
+    {
+      "pid": 3512516,
+      "birth_ticks": 23602597
+    },
+    {
+      "pid": 3512517,
+      "birth_ticks": 23602597
+    }
+  ],
+  "input_qualification": "validation/evidence/reference-model/KGD-timestep-controller-input-qualification-r1.json",
+  "input_qualification_sha256": "7435e525fefdd5482ce8fce9a47f327df2c7cfb7fdd08ffb254c7550fc3f2bab",
+  "signal": "SIGTERM",
+  "signal_target": 3512504,
+  "time_unix": 1796784630.9143856,
+  "source_audited_checkpoint_unchanged": true,
+  "acceptance_tolerances_unchanged": true
+}

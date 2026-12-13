@@ -1,0 +1,100 @@
+{
+  "scope": "Qualify coefficient directions within the material's existing 32-epsilon interval.\n\nUse raw coefficients below zero and above one, keep them unchanged, and\ncompare the diagnostic direction and actions against independent Q1\nquadrature. A crossing step must still be rejected. No physical gate changes.\n",
+  "passed": true,
+  "records": [
+    {
+      "label": "admissible",
+      "raw_base_coefficients": [
+        -1e-20,
+        0.25,
+        1.0000000000000009,
+        0.75
+      ],
+      "direction": [
+        2.5427308775831555e-14,
+        1.0,
+        2.7169044298214272e-14,
+        0.2211395596401392
+      ],
+      "maximum_action_norm_error": 0.0,
+      "actions": [
+        {
+          "variable": "p",
+          "step": 0.0001,
+          "action_norm": 0.11437386403730125,
+          "fd_norm": 0.11437386409713386,
+          "error_norm": 6.469304319516999e-11,
+          "relative_error": 5.656278533535543e-10
+        },
+        {
+          "variable": "p",
+          "step": 1e-06,
+          "action_norm": 0.11437386403730125,
+          "fd_norm": 0.1143738640344261,
+          "error_norm": 5.046044322396991e-12,
+          "relative_error": 4.4118858489832104e-11
+        },
+        {
+          "variable": "p",
+          "step": 1e-08,
+          "action_norm": 0.11437386403730125,
+          "fd_norm": 0.11437386338028982,
+          "error_norm": 8.488271727030528e-10,
+          "relative_error": 7.421513471173983e-09
+        },
+        {
+          "variable": "a",
+          "step": 0.0001,
+          "action_norm": 2.0,
+          "fd_norm": 1.9999999999997797,
+          "error_norm": 2.2026824808563106e-13,
+          "relative_error": 1.1013412404281553e-13
+        },
+        {
+          "variable": "a",
+          "step": 1e-06,
+          "action_norm": 2.0,
+          "fd_norm": 2.0000000000575113,
+          "error_norm": 5.751132903242251e-11,
+          "relative_error": 2.8755664516211255e-11
+        },
+        {
+          "variable": "a",
+          "step": 1e-08,
+          "action_norm": 2.0,
+          "fd_norm": 2.0000000100495186,
+          "error_norm": 1.0049518550658831e-08,
+          "relative_error": 5.024759275329416e-09
+        }
+      ],
+      "base_coefficients_clipped": false
+    },
+    {
+      "label": "reject",
+      "expected_bound_rejection": true,
+      "exit_code": 1
+    }
+  ],
+  "lower_bound": -7.105427357601002e-15,
+  "upper_bound": 1.000000000000007,
+  "material_roundoff_allowance": 7.105427357601002e-15,
+  "material_allowance_unchanged": true,
+  "action_norm_gate": 1e-13,
+  "relative_FD_gate": 2e-08,
+  "library_sha256": "a903511516e9faca06711f1f37bc8c4bf02a8543b3c09278de71ade2abf3cc6c",
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/verify_roundoff_bounded_direction.py": "20017c887a7d789dbe3d0eb7c61134c67ceb936b1028919627a09b01f0f23bd1",
+    "validation/evidence/reference-model/bounded-late-jacobian-known-states-r2.json": "3a7d5a47c7d3d5af4e1fd171ecc394c513bba2131ed0b0744fb20df87b4ff8a3",
+    ".agent-runtime/reference-model/bounded-late-jacobian-known-states-r2/affine-endpoints.i": "a6aebc499d1797bbf1a036092a9afc8ad8ba35acbfc852e02db76708fa0ff99d",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/bounded-late-jacobian-cohort-r1/moose_app/four_phase_fracture-opt": "1605aeca129caf537fe02e4882d01a480c1a80e9d4ed6739e65294b6fa28b754",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/bounded-late-jacobian-cohort-r1/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "a903511516e9faca06711f1f37bc8c4bf02a8543b3c09278de71ade2abf3cc6c",
+    ".agent-runtime/reference-model/roundoff-bounded-direction-r1/admissible.i": "1e01a137c5416e63540821d7290cb5f23312d40f07f4de43c71dabe82dcf78dc",
+    ".agent-runtime/reference-model/roundoff-bounded-direction-r1/admissible.log": "872a854d506c726f38854160b4962985500f295f29929c923daae4e6090bb9c2",
+    ".agent-runtime/reference-model/roundoff-bounded-direction-r1/admissible-direction.a.0.csv": "6bb0181b4310efa373fe386084f24efd5101ecd844d77f73a7ca55f83b4446ca",
+    ".agent-runtime/reference-model/roundoff-bounded-direction-r1/admissible-direction.p.0.csv": "fc64449394c0b838e8d736e1c592a9b74930cc2626d868a2f5aafe60fcdbc794",
+    ".agent-runtime/reference-model/roundoff-bounded-direction-r1/reject.i": "d56f05a5673d470da56d7f18b5a6132e0530f19363d0dc64ae59d014f920bdca",
+    ".agent-runtime/reference-model/roundoff-bounded-direction-r1/reject.log": "a87e5b0f851ad9cc842cc04f4393f7d3dbd1bc7f143d5765b53553a9e52945e1",
+    ".agent-runtime/reference-model/roundoff-bounded-direction-r1/reject-direction.p.0.csv": "fc64449394c0b838e8d736e1c592a9b74930cc2626d868a2f5aafe60fcdbc794",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/bounded-late-jacobian-cohort-r1/moose_app/src/materials/ADReferenceDamageEnergy.C": "a9f56d4e952264398c3ee19aac789422b365a72501b899a9cbbef323c0c9a581"
+  }
+}

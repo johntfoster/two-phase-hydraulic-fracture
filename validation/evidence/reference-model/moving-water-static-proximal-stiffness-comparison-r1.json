@@ -1,0 +1,58 @@
+{
+  "scope": "Compare numerical proximal stiffnesses using the checked Q1 mass integral.",
+  "diagnostic_completed": true,
+  "original_unit_stiffness_failure_preserved": true,
+  "reference_damage_increment_L2_squared": 8.442135680830107e-10,
+  "comparisons": [
+    {
+      "numerical_dt": 1.0,
+      "damage_mass_stiffness": 1.0,
+      "predicted_selected_curvatures": [
+        -2.4722830762177493e-07,
+        -2.472285822327099e-07,
+        -2.4722867010469557e-07
+      ],
+      "all_selected_curvatures_positive": false
+    },
+    {
+      "numerical_dt": 0.01,
+      "damage_mass_stiffness": 100.0,
+      "predicted_selected_curvatures": [
+        -1.636511643815569e-07,
+        -1.6365143899249184e-07,
+        -1.6365152686447753e-07
+      ],
+      "all_selected_curvatures_positive": false
+    },
+    {
+      "numerical_dt": 0.001,
+      "damage_mass_stiffness": 1000.0,
+      "predicted_selected_curvatures": [
+        5.961410468931528e-07,
+        5.961407722822178e-07,
+        5.961406844102321e-07
+      ],
+      "all_selected_curvatures_positive": true
+    },
+    {
+      "numerical_dt": 0.0001,
+      "damage_mass_stiffness": 10000.0,
+      "predicted_selected_curvatures": [
+        8.19406315964025e-06,
+        8.194062885029313e-06,
+        8.194062797157328e-06
+      ],
+      "all_selected_curvatures_positive": true
+    }
+  ],
+  "proposed_next_numerical_dt": 0.001,
+  "changed_stiffness_needs_fresh_invariant_and_coarse_controls": true,
+  "complete_Hessian_positive": false,
+  "fine_solve_authorized_by_this_alone": false,
+  "physical_initialization_qualified": false,
+  "physical_opening_gate9_qualified": false,
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/compare_static_proximal_stiffness_r1.py": "13366a283ed3017f0195b2ab3c572980d43e24890ca9cd9d3fb6f38e4340f423",
+    "validation/evidence/reference-model/moving-water-static-proximal-selected-curvature-r1.json": "d1cd3915b3233d66d55fb975feb96a29515ac3cb20829f56b490be5703c60805"
+  }
+}

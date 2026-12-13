@@ -1,0 +1,23 @@
+{
+  "stage": "stopped_for_inspection",
+  "passed": false,
+  "started_unix": 1796961242.7243323,
+  "stages": [
+    {
+      "label": "canonical_nonlinear_overlap",
+      "exit_code": 1
+    }
+  ],
+  "production_owner_changed": false,
+  "physical_history_qualified": false,
+  "observed_unix": 1796962399.759661,
+  "error": "AssertionError(('canonical_nonlinear_overlap', 1))",
+  "traceback": "Traceback (most recent call last):\n  File \"/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/queue-KGD-four-rank-overlap-r1.py\", line 58, in <module>\n    comparison = execute('canonical_nonlinear_overlap', [sys.executable,\n        'validation/reference_model/wilson_landis/kgd_four_rank_overlap_r1.py', '--execute'],\n        E / (case + '-comparison.json'))\n  File \"/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/queue-KGD-four-rank-overlap-r1.py\", line 51, in execute\n    assert code == 0, (label, code)\n           ^^^^^^^^^\nAssertionError: ('canonical_nonlinear_overlap', 1)\n",
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/queue-KGD-four-rank-overlap-r1.py": "6364984bb8c6bc66064dedc7a1582272ae0267855d73f88a99c7c5b17af47fb5",
+    "validation/evidence/reference-model/KGD-fine-four-rank-overlap-to0p232743-r1-input.json": "ef34e7f9ddd8fe24a8e42c2663e46bd1cc84df33759a3f456657455bdb268bf8",
+    "validation/evidence/reference-model/KGD-field-based-four-rank-conversion-qualified-r1.json": "28d73a843ca3d7a3b8a6bcb18780c82da34473fc0e0ac2c1ff528274f0a04fba",
+    ".agent-runtime/detached-launches/KGD-four-rank-overlap-r1-canonical_nonlinear_overlap.log": "5eec5dae4f6eecd920560bbbded6560952b48015ceb214d7850ec85e9c4c8363",
+    ".agent-runtime/detached-launches/KGD-four-rank-overlap-r1-state.json": "d20fc22c69fbb1b62a8dfa1dab6f55d2d45e4f6f399f588925d2566afaf00657"
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "stage": "stopped_for_inspection",
+  "passed": false,
+  "started_unix": 1796760625.9095063,
+  "stages": [
+    {
+      "label": "KGD-onset-window-dt0p02-r1",
+      "exit_code": 0,
+      "receipt": "validation/evidence/reference-model/KGD-onset-window-dt0p02-r1.json"
+    }
+  ],
+  "fine_case": "KGD-onset-window-dt0p01-r1",
+  "coarse_case": "KGD-onset-window-dt0p02-r1",
+  "full_KGD_agreement_verified": false,
+  "production_solver_promoted": false,
+  "source_initial_normalized_time": 0.01002,
+  "target_normalized_time": 0.05002,
+  "primary_time_relative_target": 0.005,
+  "absolute_damage_time_target": 0.001,
+  "observed_unix": 1796765733.5324693,
+  "active_producers": [
+    {
+      "case": "KGD-onset-window-dt0p01-r1",
+      "pid": 1997026,
+      "birth_ticks": 21291060,
+      "command": [
+        "/home/jfoster/miniconda3/envs/moose/bin/python3",
+        "validation/reference_model/wilson_landis/continue_verified_milestone_kgd.py",
+        "KGD-startup-fixed-dt1e-2-one-step-r1",
+        "--audit-summary",
+        "KGD-startup-fixed-dt1e-2-original-audits-r1-execution",
+        "--name",
+        "KGD-onset-window-dt0p01-r1",
+        "--comparison-end",
+        ".05002",
+        "--comparison-step",
+        "0.01",
+        "--comparison-step-cap",
+        ".02",
+        "--cpu",
+        "4"
+      ]
+    },
+    {
+      "case": "KGD-onset-window-dt0p02-r1",
+      "pid": 2006920,
+      "birth_ticks": 21299669,
+      "command": [
+        "/home/jfoster/miniconda3/envs/moose/bin/python3",
+        "validation/reference_model/wilson_landis/continue_verified_milestone_kgd.py",
+        "KGD-startup-fixed-dt1e-2-one-step-r1",
+        "--audit-summary",
+        "KGD-startup-fixed-dt1e-2-original-audits-r1-execution",
+        "--name",
+        "KGD-onset-window-dt0p02-r1",
+        "--comparison-end",
+        ".05002",
+        "--comparison-step",
+        "0.02",
+        "--comparison-step-cap",
+        ".02",
+        "--cpu",
+        "1"
+      ]
+    }
+  ],
+  "error": "AssertionError()",
+  "traceback": "Traceback (most recent call last):\n  File \"/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/queue-KGD-onset-milestone-r1.py\", line 26, in <module>\n    r=json.loads(receipt.read_text());assert r['exit_code']==0 and r['all_ranks_library_verified'] and r['library_unchanged']\nAssertionError\n"
+}

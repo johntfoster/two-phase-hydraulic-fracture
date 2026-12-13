@@ -1,0 +1,48 @@
+{
+  "scope": "Three-rank known-step conversion of actual low-storage viscosity material; no production handoff",
+  "source": "KGD-viscosity-target50-accepted-prefix-r1",
+  "source_states": 129,
+  "initial_source_index": 126,
+  "target_source_index": 127,
+  "upper_state128_reserved_for_ordinary_overlap": true,
+  "known_target_guess_only": true,
+  "ordinary_prediction_not_yet_verified": true,
+  "wait_for_actual_diagnostic_owner": {
+    "pid": 759061,
+    "birth_ticks": 46821274,
+    "script": ".agent-runtime/queue-static-frozen-direction-diagnosis-r1.py",
+    "script_sha256": "87006f8d894d0fd6690b57b3ff4e4f81728d577339a9302b448747b173c12c4e",
+    "started_unix": 1797015928.0501661
+  },
+  "cpus": [
+    10,
+    11,
+    4
+  ],
+  "shared_physical_cores_with_matched_coarse": true,
+  "original_serial_producer_unchanged": true,
+  "isolated_performance_comparison": false,
+  "replay_wall_seconds": 1200,
+  "canonical_readback_wall_seconds": 300,
+  "mandatory_gates": [
+    "exact target fields and independent initial DOFs",
+    "six unchanged physical checks",
+    "fresh canonical three-rank native decoding",
+    "separate ordinary-step overlap before any production handoff"
+  ],
+  "syntax_receipt": "validation/evidence/reference-model/KGD-viscosity-target50-three-rank-syntax-r2.json",
+  "previous_failure_preserved": "validation/evidence/reference-model/KGD-viscosity-target50-three-rank-conversion-r1-owner-execution.json",
+  "only_input_change": "Required scale=1 for newly inserted predictor; syntax preflight passed",
+  "bindings": {
+    ".agent-runtime/queue-KGD-viscosity-target50-three-rank-conversion-r2.py": "8042ad868653143a87c131af02d195b47c359ba93c42d718d52f8d23195aaaf1",
+    "validation/evidence/reference-model/KGD-viscosity-target50-saved-state-n3-r2-input.json": "444ab13d5c98f33d0b772db604d4c3990cf61870922f6d73ac75dcae8ae1efa8",
+    "validation/evidence/reference-model/KGD-viscosity-target50-three-rank-syntax-r2.json": "9d9a3af435a42b2e2d537a386ae18aafecb6e2c8de2efa3d72f055614810d4e7",
+    "validation/evidence/reference-model/KGD-viscosity-target50-three-rank-conversion-r1-owner-execution.json": "7aa00147213d8c04a969c93dbe114e09720841269e963531d90cdd8a847b31e1",
+    "validation/evidence/reference-model/KGD-viscosity-target50-prefix-qualification-r1-owner-execution.json": "f51fa3a05e45ed4ab09ad9c640ba682d7ef6e3b8de8d4185b2f53badf568df00",
+    "validation/reference_model/wilson_landis/prepare_kgd_saved_state_replay_r5.py": "7c07b12ae8281f2c1da35fdedd218b0c65081b6ea2479fc8cee104d82532560c",
+    "validation/reference_model/wilson_landis/run_kgd_saved_state_replay_r2.py": "8a6891a2f0db7af698baf62283905a4b5e46712fc4d9b328ce219d815ba1ba08",
+    "validation/reference_model/wilson_landis/assess_kgd_saved_state_replay_r2.py": "305f0d8abbe4afd2c9d0f70c3f209e41bae83bdb2e0e12969ccbb179a930b47e",
+    "validation/reference_model/wilson_landis/run_kgd_replay_audits_on_assigned_cpu_r2.py": "622c456bbc7db1ba87a50bac2a1c062a385d8375b1ff584830624be0ee5f57ae",
+    "validation/reference_model/wilson_landis/replay_kgd_converted_native_r1.py": "eab2d4229c8668ec588360e1cba77db833c3db75d8fb1b80704fe484f13341b6"
+  }
+}

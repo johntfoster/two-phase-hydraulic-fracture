@@ -1,0 +1,157 @@
+{
+  "scope": "Observed MPI execution and exact-input replay of a completed MOOSE case.\n\nRank processes, loaded application libraries, inputs and outputs are recorded.\nA successful replay is an execution control, not propagation convergence.\n",
+  "parameters": {
+    "name": "compliant-water-n24-two-step-zero-r1",
+    "cells": 24,
+    "gas": 0.0,
+    "capillary_curvature": 0.0,
+    "dt": 0.05,
+    "end": 0.1,
+    "rate": 0.01,
+    "water_bulk": 1.8333333333333333,
+    "gas_viscosity": 1.5e-12,
+    "water_viscosity": 8.333333333333333e-11,
+    "well_half_width": 0.75,
+    "source_start_time": 0.05,
+    "mesh_file": null,
+    "preparation_initial_guess": null,
+    "prepare_only": false,
+    "quadrature_order": "SEVENTH",
+    "prepared_from": "compliant-water-n24-two-step-zero-r1-prepare",
+    "app": ".agent-runtime/damaged-grain-compliance-cohort-r1/moose_app/four_phase_fracture-opt",
+    "material_interface": "one_solid_s_g_w",
+    "material": {
+      "G": 1.0,
+      "K": 2.5,
+      "K_s": 25.0,
+      "reference_solid_fraction": 0.8,
+      "reference_density": [
+        2.6,
+        0.0012,
+        1.0
+      ],
+      "toughness": 8.333333333333334e-06,
+      "length": 0.1,
+      "degradation_shape": 1.01,
+      "gas_viscosity": 1.5e-12,
+      "water_viscosity": 8.333333333333333e-11,
+      "permeability": 1e-08,
+      "gas_bulk": 8.333333333333333e-05,
+      "water_bulk": 1.8333333333333333,
+      "damage_viscosity": 8.333333333333334e-08,
+      "capillary_offset": 0.0,
+      "capillary_curvature": 0.0,
+      "beta_s": 0.0
+    },
+    "matched": false,
+    "freeze": false,
+    "condense_solid_velocity": true,
+    "point_trace": "arithmetic",
+    "gas_source_fraction": 0.0,
+    "viscosity_units": "nondimensional_from_explicit_physical_Pa_s",
+    "preparation": "same_finite_material_uniform_pressure_and_saturation_equilibrium_before_fluid_inventory",
+    "stage": "coupled_loading",
+    "gas_bulk": 8.333333333333333e-05,
+    "capillary_offset": 0.0,
+    "damage_viscosity": 8.333333333333334e-08,
+    "physical_case_manifest": ".agent-runtime/reference-model/compliant-water-n24-two-step-zero-r1/physical-case-manifest.json",
+    "physical_case_manifest_sha256": "21d7bbb1f5f33ccc9f59bae187310a19d75eb1a1af635590ea765cb117a1a215",
+    "unit_scales_SI": {
+      "length": 0.001,
+      "pressure": 1200000000.0,
+      "time": 0.01,
+      "density": 1000.0
+    },
+    "automatic_scaling": true,
+    "mpi_entrypoint_source": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/prepared_compliant_fracture.py",
+    "mpi_entrypoint_sha256": "5c549bb4860ca0ccd8bfebbe0680010ef8154be8a5802b0e3285d7bf448e2155",
+    "grain_compliance_choice": "zero",
+    "beta_s": 0.0,
+    "beta_s_units": "inverse nondimensional pressure",
+    "physical_beta_s_per_Pa": 0.0,
+    "compliance_adapter_source": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/prepared_compliant_fracture.py",
+    "compliance_adapter_sha256": "5c549bb4860ca0ccd8bfebbe0680010ef8154be8a5802b0e3285d7bf448e2155",
+    "compliance_equations": [
+      "eq:ct-damaged-grain-compliance",
+      "eq:ct-mineral-pressure-residual"
+    ],
+    "pressure_solver_diagnostics": "VI Newton; direct LU/MUMPS; PETSc line-search monitor; per-step nonlinear/linear iterations",
+    "new_item9_opening_resolution_verified": false,
+    "original_mpi_entrypoint_source": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/prepared_physical_fracture_mpi.py",
+    "grain_compliance_manifest": ".agent-runtime/reference-model/compliant-water-n24-two-step-zero-r1/grain-compliance-manifest.json",
+    "grain_compliance_manifest_sha256": "3701860c1ebf2615d7cf810b0b340886dc90419289b9b07adcf19a1b1a3d8cde",
+    "mpi_ranks": 2
+  },
+  "exit_code": 1,
+  "history": [
+    {
+      "time": "0",
+      "energy": "5.0702661184355e-07",
+      "gas_fraction": "0",
+      "integral_pressure_cell": "0",
+      "linear_iterations": "0",
+      "mass_w": "7.2000005625376",
+      "nonlinear_iterations": "0",
+      "opening_lip": "1.3966494319049e-06",
+      "pressure": "0",
+      "tip_damage": "0.0017317296167739",
+      "pressure_gauge": "0"
+    },
+    {
+      "time": "0.05",
+      "energy": "5.0702661184355e-07",
+      "gas_fraction": "0",
+      "integral_pressure_cell": "0",
+      "linear_iterations": "0",
+      "mass_w": "7.2000005625376",
+      "nonlinear_iterations": "0",
+      "opening_lip": "1.3966494319049e-06",
+      "pressure": "0",
+      "tip_damage": "0.0017317296167739",
+      "pressure_gauge": "0"
+    }
+  ],
+  "input_sha256": "f4f78da5c350d2714d00f149f47305c3ac44377b1b2b5eb3a504c5f416706acf",
+  "library_sha256": "f79f04a964e664433c6c673316f7dcf7b783399ac11807743939f6bba34284a5",
+  "library_unchanged": true,
+  "observed_rank_processes": {
+    "3355117": {
+      "birth_ticks": 56505034,
+      "rank": 0,
+      "libraries": {
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/damaged-grain-compliance-cohort-r1/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "f79f04a964e664433c6c673316f7dcf7b783399ac11807743939f6bba34284a5"
+      }
+    },
+    "3355119": {
+      "birth_ticks": 56505034,
+      "rank": 1,
+      "libraries": {
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/damaged-grain-compliance-cohort-r1/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "f79f04a964e664433c6c673316f7dcf7b783399ac11807743939f6bba34284a5"
+      }
+    }
+  },
+  "all_ranks_library_verified": true,
+  "command": [
+    "mpiexec",
+    "-n",
+    "2",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/damaged-grain-compliance-cohort-r1/moose_app/four_phase_fracture-opt",
+    "--n-threads=1",
+    "-i",
+    ".agent-runtime/reference-model/compliant-water-n24-two-step-zero-r1/flow.i",
+    "Outputs/file_base=build/reference-model/compliant-water-n24-two-step-zero-r1"
+  ],
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/mpi_case_runner.py": "19fb17064d7a7439c5c1cec4bcd59c17c4d58b99b39d60573f80da21ad286d49",
+    ".agent-runtime/reference-model/compliant-water-n24-two-step-zero-r1/flow.i": "f4f78da5c350d2714d00f149f47305c3ac44377b1b2b5eb3a504c5f416706acf",
+    ".agent-runtime/reference-model/compliant-water-n24-two-step-zero-r1/compliant-water-n24-two-step-zero-r1.log": "2072f69c8b70edcfcfbe75259f0447f2ae1a0d934b6d21ced77d306a146ae9d0",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/damaged-grain-compliance-cohort-r1/moose_app/four_phase_fracture-opt": "57e4f75b92a5bfb03969808d73a10c0b24f043e1af08ef3246019d127d5c375a",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/damaged-grain-compliance-cohort-r1/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "f79f04a964e664433c6c673316f7dcf7b783399ac11807743939f6bba34284a5",
+    "build/reference-model/compliant-water-n24-two-step-zero-r1.e": "3298068c430546dc69abddaf785a472c6d61a12891b4948f08f26d757ff80a38",
+    "build/reference-model/compliant-water-n24-two-step-zero-r1.csv": "dc525756e7503d81fd55d643865372f6b6296aa2ff63caa44792f0d26d60da10",
+    ".agent-runtime/reference-model/compliant-water-n24-two-step-zero-r1/physical-case-manifest.json": "21d7bbb1f5f33ccc9f59bae187310a19d75eb1a1af635590ea765cb117a1a215",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/prepared_compliant_fracture.py": "5c549bb4860ca0ccd8bfebbe0680010ef8154be8a5802b0e3285d7bf448e2155",
+    "validation/evidence/reference-model/compliant-water-n24-two-step-zero-r1-prepare.json": "d89b4d2cf5b9752802d2a140605d430b584dfc1c9399e42703c8f78d5da87b02",
+    "build/reference-model/compliant-water-n24-two-step-zero-r1-prepare.e": "f3db8da6954d004172a7afeff009b2aab4207fc5268fca0ffd1e00b347baff2c"
+  }
+}

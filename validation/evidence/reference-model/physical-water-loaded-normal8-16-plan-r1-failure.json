@@ -1,0 +1,56 @@
+{
+  "scope": "Reproduce and preserve thin-cell inverse-map ambiguity in unchanged loaded-map planner.",
+  "application_run": false,
+  "expected_failure_reproduced": true,
+  "error": "MeasurementError('Multiple inverse-map solutions in one current cell.')",
+  "traceback": "Traceback (most recent call last):\n  File \"/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/capture-loaded-plan-geometry-failure-r1.py\", line 13, in <module>\n    try:planner.main();raise AssertionError('Expected historical geometry failure not reproduced')\n        ~~~~~~~~~~~~^^\n  File \"/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/plan_loaded_opening_mesh.py\", line 76, in main\n    factor=choose_factor(sections,8.)\n  File \"/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/plan_loaded_opening_mesh.py\", line 29, in choose_factor\n    while count(high)<target:\n          ~~~~~^^^^^^\n  File \"/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/plan_loaded_opening_mesh.py\", line 27, in count\n    def count(factor):return min(r['effective_current_elements'] for r in predict(sections,factor))\n                                                                          ~~~~~~~^^^^^^^^^^^^^^^^^\n  File \"/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/plan_loaded_opening_mesh.py\", line 21, in predict\n    return [mesh_section(restricted_cells(s['cells'],factor),s['origin'],[0.,1.],s['interval'])\n            ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/opening_geometry.py\", line 167, in mesh_section\n    for lo, hi in cell_chords(nodes, origin, normal):\n                  ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/opening_geometry.py\", line 147, in cell_chords\n    if inverse_map(nodes, midpoint) is not None:\n       ~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n  File \"/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/capture-loaded-plan-geometry-failure-r1.py\", line 7, in observed\n    try:return original(nodes,point,*a,**kw)\n               ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/opening_geometry.py\", line 93, in inverse_map\n    raise MeasurementError('Multiple inverse-map solutions in one current cell.')\nopening_geometry.MeasurementError: Multiple inverse-map solutions in one current cell.\n",
+  "witness": {
+    "current_nodes": [
+      [
+        3.8749916808445057,
+        2.9998997246982277
+      ],
+      [
+        3.937490366210188,
+        2.999900744935484
+      ],
+      [
+        3.9374903600038973,
+        2.999906945296973
+      ],
+      [
+        3.874991679298722,
+        2.999905986666256
+      ],
+      [
+        3.906241171150354,
+        2.999899963759458
+      ],
+      [
+        3.937490363110596,
+        2.9999038450648947
+      ],
+      [
+        3.9062411707030806,
+        2.9999062112379775
+      ],
+      [
+        3.874991680072409,
+        2.999902855594936
+      ],
+      [
+        3.906241170926557,
+        2.9999030874189425
+      ]
+    ],
+    "point": [
+      3.874997251592277,
+      2.9999028556767082
+    ]
+  },
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/capture-loaded-plan-geometry-failure-r1.py": "148a4e02bad6089dbdebb7929abe41f378cfdecd08284701ab333dff4d603ace",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/plan_loaded_opening_mesh.py": "38218155dd6ca7d84e413e14084ab03ba627bb308f7edb1d44933e1dd2772cae",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/opening_geometry.py": "4ad0d1f531b734f1603145da014ba225d06ad646b5a25e8ffdb515f8a06e70b7"
+  }
+}

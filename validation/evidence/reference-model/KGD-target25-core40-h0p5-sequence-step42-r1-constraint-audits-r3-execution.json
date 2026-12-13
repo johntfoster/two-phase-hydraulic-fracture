@@ -1,0 +1,57 @@
+{
+  "scope": "Run the KGD physical suite with discrete damage-cone work accounted for.\n\nPreserve original short-run work results, including failures when nodes first\nreach full damage. Damage, domain and storage checks are unchanged. The mass checker uses\nsymbolic continuous-pressure trace cancellation, matching the actual DG input.\nThe work check adds the independently reconstructed endpoint constraint term\nat the original 2e-6 relative tolerance. This is an explicit audit extension;\nit does not label the original six-check suite as passed.\n",
+  "case": "KGD-target25-core40-h0p5-sequence-step42-r1",
+  "passed": true,
+  "stages": [
+    {
+      "label": "common-damage",
+      "exit_code": 0,
+      "receipt": "validation/evidence/reference-model/KGD-target25-core40-h0p5-sequence-step42-r1-original-audits-r2-common-damage.json"
+    },
+    {
+      "label": "damage-history",
+      "exit_code": 0,
+      "receipt": "validation/evidence/reference-model/KGD-target25-core40-h0p5-sequence-step42-r1-original-audits-r2-damage-history.json"
+    },
+    {
+      "label": "mass",
+      "exit_code": 0,
+      "receipt": "validation/evidence/reference-model/KGD-target25-core40-h0p5-sequence-step42-r1-stable-enrichment-mass-r1.json"
+    },
+    {
+      "label": "admissibility",
+      "exit_code": 0,
+      "receipt": "validation/evidence/reference-model/KGD-target25-core40-h0p5-sequence-step42-r1-original-audits-r2-admissibility.json"
+    },
+    {
+      "label": "work",
+      "exit_code": 0,
+      "receipt": "validation/evidence/reference-model/KGD-target25-core40-h0p5-sequence-step42-r1-stable-enrichment-constraint-work-r1.json"
+    },
+    {
+      "label": "matrix-storage",
+      "exit_code": 0,
+      "receipt": "validation/evidence/reference-model/KGD-target25-core40-h0p5-sequence-step42-r1-original-audits-r2-matrix-storage.json"
+    }
+  ],
+  "original_physical_gates_unchanged": false,
+  "physical_tolerances_unchanged": true,
+  "damage_constraint_work_accounted": true,
+  "continuous_pressure_cancelled_symbolically_on_facets": true,
+  "original_short_run_work": "validation/evidence/reference-model/KGD-target25-core40-h0p5-sequence-step42-r1-stable-enrichment-work-r1.json",
+  "original_short_run_work_passed": false,
+  "full_KGD_agreement_verified": false,
+  "bindings": {
+    "validation/evidence/reference-model/KGD-enrichment-cancellation-controls-r1.json": "0ad78bf6c1f4bd6fc5793c7e2c17074ce6aeb9ee5a316bad3f95ca49064e6d43",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/audit_kgd_stable_enrichment_mass.py": "f437e15e30bf516f8651497d54a454cc0aa935fc01482e5b6d8e73002b79efcb",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/audit_kgd_with_constraint_work_r3.py": "ed03b3c6b73b926c8500e37647de67191766851efafd42e7a01d77b2713c0432",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/verify_kgd_constraint_work_r2.py": "88fb2cfad147abcf3302093f34eb82598c1fdb9ad7119bff7b7aca135c6c6a76",
+    "validation/evidence/reference-model/KGD-target25-core40-h0p5-sequence-step42-r1-stable-enrichment-work-r1.json": "6b9b7e1b69e9648bae53760614b3a361e661c4a108d9ab458185bef4f12ae68c",
+    "validation/evidence/reference-model/KGD-target25-core40-h0p5-sequence-step42-r1-original-audits-r2-common-damage.json": "1bd791d6edc81d40e3ea49ad42f2cd03491dc7ba1a91469c5e3fe5b4b3758b9f",
+    "validation/evidence/reference-model/KGD-target25-core40-h0p5-sequence-step42-r1-original-audits-r2-damage-history.json": "c90c0fc63ad9afbfb723bed5adecf2b0b0295d5fa04ffadee59d987af3296875",
+    "validation/evidence/reference-model/KGD-target25-core40-h0p5-sequence-step42-r1-stable-enrichment-mass-r1.json": "b5e55042cbc02e496d127e8f9339c127615c0bcc1fbc97200ddb520b76b8b287",
+    "validation/evidence/reference-model/KGD-target25-core40-h0p5-sequence-step42-r1-original-audits-r2-admissibility.json": "8300b42f91b5b28c5d2f75c691152dbb2266ace9e7fb79f4c8c3f4456b1fd404",
+    "validation/evidence/reference-model/KGD-target25-core40-h0p5-sequence-step42-r1-stable-enrichment-constraint-work-r1.json": "5f5af3dd0b71e9dcbfea1b44701fc8fbe8faf92e892f226dcea97dc028374db3",
+    "validation/evidence/reference-model/KGD-target25-core40-h0p5-sequence-step42-r1-original-audits-r2-matrix-storage.json": "cd5f197cc6c81fbe06f091138aee0c483dfeaafe8880309726118a576192a727"
+  }
+}

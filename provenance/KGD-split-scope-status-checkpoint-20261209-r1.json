@@ -1,0 +1,37 @@
+{
+  "observed_utc": "2026-12-09T07:32:10.400386+00:00",
+  "previous_turn_classification": "verified_wait",
+  "current_turn_progress": "Corrected the numerical-source note to distinguish implemented flow/mechanics splitting from unqualified pressure/saturation splitting; reverified existing startup and transfer receipts.",
+  "source_note": "references/notes/wheeler-numerical-methods.md",
+  "source_note_sha256": "e2728dd5a6a2a0378fb1eec757cb1682962b68281b29d037647bdaa54f5c1161",
+  "verified_receipts": [
+    {
+      "path": "validation/evidence/reference-model/damage-projected-split-full-mesh-field-comparison-r1.json",
+      "sha256": "0796377b3905debd4a21ed1e54af0368b03f18c79eb6b7dba7ac4d874e4c1c74",
+      "passed": true,
+      "immediate_bindings_verified": true
+    },
+    {
+      "path": "validation/evidence/reference-model/damage-projected-split-full-mesh-direct-r1-original-audits-r2-execution.json",
+      "sha256": "94c01f76aeed49f378701388231b7cd5f09829faa5a43af23b53601ba9acb621",
+      "passed": true,
+      "immediate_bindings_verified": true
+    },
+    {
+      "path": "validation/evidence/reference-model/damage-projected-split-full-mesh-Aitken-r1-original-audits-r2-execution.json",
+      "sha256": "9795a38ba1809c40ff7cdc1f957aa0c8024e7984984183af911e99f61b9e5220",
+      "passed": true,
+      "immediate_bindings_verified": true
+    },
+    {
+      "path": "validation/evidence/reference-model/KGD-loaded-propagation-transfer-qualification-r1.json",
+      "sha256": "39ce2e3dc8e6515a3b69de7d1bb84c472d3e146f533f5706ad49765ae90a17d8",
+      "passed": true,
+      "immediate_bindings_verified": true
+    }
+  ],
+  "production_solver_unchanged": true,
+  "loaded_growth_split_queued": true,
+  "capillary_pressure_saturation_split_verified": false,
+  "KGD_validated": false
+}

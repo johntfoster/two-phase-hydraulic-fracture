@@ -1,0 +1,27 @@
+\section{Verification and implementation scope}
+\label{sec:verification}
+
+Verification applies to the constituent energy
+\eqref{eq:ct-constituent-energy}, its pressure-based reconstruction and the
+selected flow law. The single-solid constitutive checks in
+Appendix~\ref{sec:ct-native-wl-evidence} establish the exact intact reference
+correspondence and convergence to the Wilson--Landis small-opening limit.
+The constituent extension requires additional checks of both mineral roots,
+aggregate stress, shared crack forces and separate fluid storage.
+
+The implementation uses continuous quadratic displacement and enriched
+Galerkin pressure and saturation, comprising continuous linear fields plus
+one constant enrichment on each element. Separate gas and water mass rows
+must conserve their phase masses on each element. Backward Euler storage is
+formed from successive reconstructed phase masses, including their damage,
+deformation, pressure and saturation dependence.
+
+The verification sequence is constitutive derivatives and consistent
+Jacobians; fixed-phase and pure-phase reductions; a rigid gas--water
+Buckley--Leverett core flood with zero capillarity; fixed straight and oblique
+channels; and the published hydraulic-fracture comparisons. Each stage uses
+fresh evidence from this constitutive law. Comparison with Wilson--Landis
+also requires their boundary conditions, degradation data, regularization,
+flow closure and resolution assumptions. Exact agreement of the limiting
+constitutive equations alone does not establish agreement of finite-opening
+propagation histories.

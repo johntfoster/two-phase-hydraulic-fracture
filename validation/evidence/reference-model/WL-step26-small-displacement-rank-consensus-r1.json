@@ -1,0 +1,50 @@
+{
+  "scope": "Verify numerical rank consensus separately from root-only trigger messages.\n\nPreserve the original complete-record comparison failure. This check reads\nits bound logs without replaying the application. It qualifies the numerical\nreporting only; selected directional errors do not certify the full Jacobian.\n",
+  "passed": true,
+  "case": "WL-step26-small-displacement-actions-r1",
+  "numerical_rank_reports_identical": true,
+  "root_only_trigger_calls": [
+    9
+  ],
+  "original_complete_record_comparison": false,
+  "original_failed_driver_report_preserved": true,
+  "global_action_count": 12,
+  "row_block_count": 120,
+  "direction_summary": [
+    {
+      "variable": "ux",
+      "best_global_directional_error": {
+        "variable": "ux",
+        "step": 1e-12,
+        "action_norm": 1383497.268231721,
+        "fd_norm": 1383497.267975454,
+        "error_norm": 0.03356646774085344,
+        "relative_error": 2.4262041213681252e-08
+      },
+      "full_column_certified": false
+    },
+    {
+      "variable": "uy",
+      "best_global_directional_error": {
+        "variable": "uy",
+        "step": 1e-13,
+        "action_norm": 4048258.888911862,
+        "fd_norm": 4048258.8892568634,
+        "error_norm": 0.12192636507814347,
+        "relative_error": 3.011822327176221e-08
+      },
+      "full_column_certified": false
+    }
+  ],
+  "full_jacobian_certified": false,
+  "physical_trajectory_verified": false,
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/verify_rank_action_consensus.py": "bf9bb72c807ab87d02ab5ec000139338647bd123e9595bf1aaf62a2c65b4f6dd",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/recover_late_jacobian_log.py": "6ea36abd861715207fb2bfe270ccc96c300a576103249b8a29846bcd75b6f632",
+    "validation/evidence/reference-model/WL-step26-small-displacement-actions-r1.json": "e45187ba393e07b8138cd8fff7b7187a016d3b534571379cde5231c764f5d0f9",
+    ".agent-runtime/reference-model/wilson-landis/WL-step26-small-displacement-actions-r1/rank-logs/rank0.log": "ce0de8cf5fe0ba57d1ebcf7ee3df3c76be630861759a3890f035be1042be75f9",
+    ".agent-runtime/reference-model/wilson-landis/WL-step26-small-displacement-actions-r1/rank-logs/rank1.log": "c1ff7ccd7b330f61922650b85e2546ee943f7178a3f715809dc3e2d2c91c171c",
+    ".agent-runtime/reference-model/wilson-landis/WL-step26-small-displacement-actions-r1/rank-logs/rank2.log": "c1ff7ccd7b330f61922650b85e2546ee943f7178a3f715809dc3e2d2c91c171c",
+    ".agent-runtime/reference-model/wilson-landis/WL-step26-small-displacement-actions-r1/rank-logs/rank3.log": "c1ff7ccd7b330f61922650b85e2546ee943f7178a3f715809dc3e2d2c91c171c"
+  }
+}

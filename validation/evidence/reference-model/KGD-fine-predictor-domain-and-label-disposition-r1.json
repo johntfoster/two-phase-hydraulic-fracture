@@ -1,0 +1,17 @@
+{
+  "scope": "Preserve initial raw-predictor diagnostic failure and correct projected-field labels",
+  "source_case": "KGD-fine-iteration80-accepted-through0p10002-r1",
+  "raw_check_exit_code": 1,
+  "raw_failure": "Extrapolated damage exceeds upper bound",
+  "raw_prediction_maximum": 1.0920708278831568,
+  "raw_checker": "validation/reference_model/wilson_landis/check_kgd_linear_predictor_state_r2.py",
+  "superseded_diagnostic": "validation/evidence/reference-model/KGD-fine-projected-predictor-state-r1.json",
+  "correction": "r1 raw_damage_maximum/minimum labels described projected data; r2 uses projected_damage labels and explicitly describes initial-guess projection",
+  "replacement": "validation/evidence/reference-model/KGD-fine-projected-predictor-state-r2.json",
+  "accepted_fields_changed": false,
+  "bindings": {
+    "validation/evidence/reference-model/KGD-fine-projected-predictor-state-r1.json": "298460beb1bd9391bed0f329ea3a6da553848f9d2431a9e95aee0b01f0682657",
+    "validation/evidence/reference-model/KGD-fine-projected-predictor-state-r2.json": "38b439616de7f7c84728d1ae81e1519020ee9617a1e31d950fd5218865e8068e",
+    "validation/reference_model/wilson_landis/check_kgd_linear_predictor_state_r2.py": "074865358e983d45dded9caeea382b78a0ca7746509f10600975e81229ee1202"
+  }
+}

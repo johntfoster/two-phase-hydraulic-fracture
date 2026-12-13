@@ -1,0 +1,46 @@
+{
+  "passed": true,
+  "scope": "Check preparation transfer and source-free stationarity before fluid injection.",
+  "case": "physical-stiff-water-low-permeability-n24-two-step-r1",
+  "prepared_from": "physical-stiff-water-low-permeability-n24-preparation-r1-prepare",
+  "source_free_first_step": 0.05,
+  "source_free_last_step": 0.05,
+  "source_free_states_checked": 2,
+  "exact_seed_required": true,
+  "maximum_fixed_seed_damage_error": 0.0,
+  "exact_seed_passed": true,
+  "exact_boundary_required": true,
+  "initial_and_first_step_boundary_displacement_maximum": 0.0,
+  "exact_boundary_passed": true,
+  "errors": {
+    "initial_ux": 1.9058241313221758e-21,
+    "source_free_ux": 0.0,
+    "initial_uy": 2.3226718630828844e-21,
+    "source_free_uy": 0.0,
+    "initial_d": 0.0,
+    "source_free_d": 0.0,
+    "source_free_pressure": 0.0,
+    "source_free_saturation": 0.0,
+    "source_free_fluid_velocity": 0.0
+  },
+  "gates": {
+    "initial_ux": 1e-10,
+    "source_free_ux": 1e-10,
+    "initial_uy": 1e-10,
+    "source_free_uy": 1e-10,
+    "initial_d": 1e-10,
+    "source_free_d": 1e-10,
+    "source_free_pressure": 1e-09,
+    "source_free_saturation": 1e-09,
+    "source_free_fluid_velocity": 1e-10
+  },
+  "raw_non_DOF_damage_output_is_not_the_test": true,
+  "physical_opening_or_propagation_agreement_established": false,
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/verify_prepared_intrinsic_transfer.py": "d127f1edfedc8113d1b8d2d6bb34408767cbb681408643ee5ef290439c296064",
+    "validation/evidence/reference-model/physical-stiff-water-low-permeability-n24-two-step-r1.json": "d3e1f4eb2a85defdb44e90896b5a3d29044df9df7f7b4bbffc216240501df60b",
+    "validation/evidence/reference-model/physical-stiff-water-low-permeability-n24-preparation-r1-prepare.json": "d6639d99b8583f8ce34bde38bca22c38545646688f2e84902a2b1910bdb8ae4d",
+    "build/reference-model/physical-stiff-water-low-permeability-n24-two-step-r1.e": "8d52ecf086b73d47d473ba5eff0fbfbba59d25d3628acddcec618f470a76c5ff",
+    "build/reference-model/physical-stiff-water-low-permeability-n24-preparation-r1-prepare.e": "910678a8b1a65c1fb31d5a1549a6dd5ccce149e1d5cbdfff451b78132909546f"
+  }
+}

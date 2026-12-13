@@ -1,0 +1,1346 @@
+{
+  "scope": "Input check for nine reduced-physics manuscript figures. All 145 bound input records have no independent saturation equation or assembled entropy operator. Prescribed nonuniform phase fractions still enter the momentum and work of the channel tests.",
+  "material_default_source": "moose_app/src/materials/ADReferenceDamageEnergy.C",
+  "figures": {
+    "physical-water-scalar-last-native-three-grid-labeled-r1": {
+      "figure": "fig:water-short-time-refinement",
+      "input_count": 3,
+      "inputs": [
+        {
+          "input": ".agent-runtime/reference-model/physical-water-scalar-last-native-time-grid-factor1-r1/flow.i",
+          "input_sha256": "d763baf8540247758d1017625b65a6b9a56f4cda17ac446474fc13437de3a473",
+          "execution_or_suite": "validation/evidence/reference-model/physical-water-scalar-last-native-time-grid-factor1-r1.json",
+          "nonlinear_fields": [
+            "ux",
+            "uy",
+            "vwx",
+            "vwy",
+            "pw",
+            "pressure_cell",
+            "d",
+            "pressure_gauge"
+          ]
+        },
+        {
+          "input": ".agent-runtime/reference-model/physical-water-scalar-last-native-time-grid-factor2-r1/flow.i",
+          "input_sha256": "6b5252f3075af189506712538abfbd6c878e2f45f0ff76091c4cfa4f36419b6e",
+          "execution_or_suite": "validation/evidence/reference-model/physical-water-scalar-last-native-time-grid-factor2-r1.json",
+          "nonlinear_fields": [
+            "ux",
+            "uy",
+            "vwx",
+            "vwy",
+            "pw",
+            "pressure_cell",
+            "d",
+            "pressure_gauge"
+          ]
+        },
+        {
+          "input": ".agent-runtime/reference-model/physical-water-scalar-last-native-time-grid-factor4-r1/flow.i",
+          "input_sha256": "f04f6e4c432ce0775e4e19c3148150269b88d4f08e66af3603759880f12cf941",
+          "execution_or_suite": "validation/evidence/reference-model/physical-water-scalar-last-native-time-grid-factor4-r1.json",
+          "nonlinear_fields": [
+            "ux",
+            "uy",
+            "vwx",
+            "vwy",
+            "pw",
+            "pressure_cell",
+            "d",
+            "pressure_gauge"
+          ]
+        }
+      ]
+    },
+    "explicit-grain-intrinsic-channel-comparison-r1": {
+      "figure": "fig:intrinsic-channel-compliance",
+      "input_count": 40,
+      "inputs": [
+        {
+          "input": ".agent-runtime/reference-model/explicit-physical-grain-intrinsic-channel-r1/blend.i",
+          "input_sha256": "a0754f65c0f74f222334b4cd9f1b17a94d99ae5c0b786b9f62471424435a0af5",
+          "execution_or_suite": "validation/evidence/reference-model/explicit-physical-grain-intrinsic-channel-r1-blend.json",
+          "nonlinear_fields": [
+            "qw"
+          ]
+        },
+        {
+          "input": ".agent-runtime/reference-model/explicit-physical-grain-intrinsic-channel-r1/gas_fraction_0p25.i",
+          "input_sha256": "e5e0aac490687fa78c613cfd975c7ca885f8932801add7f92b196f604808da71",
+          "execution_or_suite": "validation/evidence/reference-model/explicit-physical-grain-intrinsic-channel-r1-gas_fraction_0p25.json",
+          "nonlinear_fields": [
+            "qg"
+          ]
+        },
+        {
+          "input": ".agent-runtime/reference-model/explicit-physical-grain-intrinsic-channel-r1/gas_fraction_0p75.i",
+          "input_sha256": "5b383db196c963b30f4ee23473ad58ccdfb3af848b9f2f67fdb2f7b4b8ca3ce5",
+          "execution_or_suite": "validation/evidence/reference-model/explicit-physical-grain-intrinsic-channel-r1-gas_fraction_0p75.json",
+          "nonlinear_fields": [
+            "qg"
+          ]
+        },
+        {
+          "input": ".agent-runtime/reference-model/explicit-physical-grain-intrinsic-channel-r1/gas_fraction_1.i",
+          "input_sha256": "7810683f03f25797e2ed081e2a1ed19240236fbf0abd7793b81523e96025ee0f",
+          "execution_or_suite": "validation/evidence/reference-model/explicit-physical-grain-intrinsic-channel-r1-gas_fraction_1.json",
+          "nonlinear_fields": [
+            "qg"
+          ]
+        },
+        {
+          "input": ".agent-runtime/reference-model/explicit-physical-grain-intrinsic-channel-r1/gas_fraction_1e-06.i",
+          "input_sha256": "f436157c857b7264ad80405e24266c97d5e293227fdf8bad4f497ce1525899e0",
+          "execution_or_suite": "validation/evidence/reference-model/explicit-physical-grain-intrinsic-channel-r1-gas_fraction_1e-06.json",
+          "nonlinear_fields": [
+            "qg"
+          ]
+        },
+        {
+          "input": ".agent-runtime/reference-model/explicit-physical-grain-intrinsic-channel-r1/pure_gas.i",
+          "input_sha256": "7810683f03f25797e2ed081e2a1ed19240236fbf0abd7793b81523e96025ee0f",
+          "execution_or_suite": "validation/evidence/reference-model/explicit-physical-grain-intrinsic-channel-r1-pure_gas.json",
+          "nonlinear_fields": [
+            "qg"
+          ]
+        },
+        {
+          "input": ".agent-runtime/reference-model/explicit-physical-grain-intrinsic-channel-r1/two_fluids.i",
+          "input_sha256": "cde3fe7723c9f956092cc5bed05129224385510fd17de7f2d3d9e8a2c9a0379d",
+          "execution_or_suite": "validation/evidence/reference-model/explicit-physical-grain-intrinsic-channel-r1-two_fluids.json",
+          "nonlinear_fields": [
+            "qg",
+            "qw"
+          ]
+        },
+        {
+          "input": ".agent-runtime/reference-model/explicit-physical-grain-intrinsic-channel-r1/variable_fraction_work.i",
+          "input_sha256": "95a823b90ffe1b25c3ac7178c32056ee90a7a0d8d49aeab52e5b047026d282da",
+          "execution_or_suite": "validation/evidence/reference-model/explicit-physical-grain-intrinsic-channel-r1-variable_fraction_work.json",
+          "nonlinear_fields": [
+            "qg",
+            "qw"
+          ]
+        },
+        {
+          "input": ".agent-runtime/reference-model/explicit-physical-grain-intrinsic-channel-r1/water_fraction_0p25.i",
+          "input_sha256": "04a90487e220a462ed6540cde5aa309e9ef4ce9481b19c745a51eef4a008400d",
+          "execution_or_suite": "validation/evidence/reference-model/explicit-physical-grain-intrinsic-channel-r1-water_fraction_0p25.json",
+          "nonlinear_fields": [
+            "qw"
+          ]
+        },
+        {
+          "input": ".agent-runtime/reference-model/explicit-physical-grain-intrinsic-channel-r1/water_fraction_0p75.i",
+          "input_sha256": "a98029d747a3b78086f519fb0d3dd527995b09b57ca776950318c9bb54aa1f52",
+          "execution_or_suite": "validation/evidence/reference-model/explicit-physical-grain-intrinsic-channel-r1-water_fraction_0p75.json",
+          "nonlinear_fields": [
+            "qw"
+          ]
+        },
+        {
+          "input": ".agent-runtime/reference-model/explicit-physical-grain-intrinsic-channel-r1/water_fraction_1.i",
+          "input_sha256": "cb2a91b1d02953576fe95c9b00527a7716cb4c1ff10fe15b0f41666e53fb9371",
+          "execution_or_suite": "validation/evidence/reference-model/explicit-physical-grain-intrinsic-channel-r1-water_fraction_1.json",
+          "nonlinear_fields": [
+            "qw"
+          ]
+        },
+        {
+          "input": ".agent-runtime/reference-model/explicit-physical-grain-intrinsic-channel-r1/water_fraction_1e-06.i",
+          "input_sha256": "4ac5ab2f2850e921c28a0f10527ba4de6c1ff9a7d448d13639786c006e17e98d",
+          "execution_or_suite": "validation/evidence/reference-model/explicit-physical-grain-intrinsic-channel-r1-water_fraction_1e-06.json",
+          "nonlinear_fields": [
+            "qw"
+          ]
+        },
+        {
+          "input": ".agent-runtime/reference-model/explicit-physical-grain-intrinsic-channel-r1/width_double.i",
+          "input_sha256": "5e361e1c6368d350b28b4c4ba3df4d8cd2600222eabb97923754791400807352",
+          "execution_or_suite": "validation/evidence/reference-model/explicit-physical-grain-intrinsic-channel-r1-width_double.json",
+          "nonlinear_fields": [
+            "qw"
+          ]
+        },
+        {
+          "input": ".agent-runtime/reference-model/explicit-physical-grain-intrinsic-channel-r1/width_half.i",
+          "input_sha256": "969faa9f1070cb2c006e6eda0726ec22c3a39a3d93d327a4b885983520dbf4a5",
+          "execution_or_suite": "validation/evidence/reference-model/explicit-physical-grain-intrinsic-channel-r1-width_half.json",
+          "nonlinear_fields": [
+            "qw"
+          ]
+        },
+        {
+          "input": ".agent-runtime/reference-model/explicit-physical-grain-intrinsic-channel-r1/zero_solid_limit_g_0p001.i",
+          "input_sha256": "8551e6daaf8af77e1692b577cb3d7d62a53194b2fdbd43cec2ef7d33e687014c",
+          "execution_or_suite": "validation/evidence/reference-model/explicit-physical-grain-intrinsic-channel-r1-zero_solid_limit_g_0p001.json",
+          "nonlinear_fields": [
+            "qg"
+          ]
+        },
+        {
+          "input": ".agent-runtime/reference-model/explicit-physical-grain-intrinsic-channel-r1/zero_solid_limit_g_1e-06.i",
+          "input_sha256": "bf68946a611cbb46bfe836ec1dc93c314934164d1099cfab7818f48cee94fa6d",
+          "execution_or_suite": "validation/evidence/reference-model/explicit-physical-grain-intrinsic-channel-r1-zero_solid_limit_g_1e-06.json",
+          "nonlinear_fields": [
+            "qg"
+          ]
+        },
+        {
+          "input": ".agent-runtime/reference-model/explicit-physical-grain-intrinsic-channel-r1/zero_solid_limit_g_1e-09.i",
+          "input_sha256": "8ac33109b548ace859d6227c9498300df6cfd60bdf06c152e7105ae601126f05",
+          "execution_or_suite": "validation/evidence/reference-model/explicit-physical-grain-intrinsic-channel-r1-zero_solid_limit_g_1e-09.json",
+          "nonlinear_fields": [
+            "qg"
+          ]
+        },
+        {
+          "input": ".agent-runtime/reference-model/explicit-physical-grain-intrinsic-channel-r1/zero_solid_limit_w_0p001.i",
+          "input_sha256": "9b40da5610f8d97dcaca9946a49f5cbefaf6a18ab7e16da699fe6e445fcd41b2",
+          "execution_or_suite": "validation/evidence/reference-model/explicit-physical-grain-intrinsic-channel-r1-zero_solid_limit_w_0p001.json",
+          "nonlinear_fields": [
+            "qw"
+          ]
+        },
+        {
+          "input": ".agent-runtime/reference-model/explicit-physical-grain-intrinsic-channel-r1/zero_solid_limit_w_1e-06.i",
+          "input_sha256": "26bdc0ff7251ca387e0ff2011ea2e3bc868e4dd8b8c8ff0b457da4342e107eac",
+          "execution_or_suite": "validation/evidence/reference-model/explicit-physical-grain-intrinsic-channel-r1-zero_solid_limit_w_1e-06.json",
+          "nonlinear_fields": [
+            "qw"
+          ]
+        },
+        {
+          "input": ".agent-runtime/reference-model/explicit-physical-grain-intrinsic-channel-r1/zero_solid_limit_w_1e-09.i",
+          "input_sha256": "3d99c650e8453af0ab2d07b83992d9a525f2a2b907b9116ecf2e7067ab5057ae",
+          "execution_or_suite": "validation/evidence/reference-model/explicit-physical-grain-intrinsic-channel-r1-zero_solid_limit_w_1e-09.json",
+          "nonlinear_fields": [
+            "qw"
+          ]
+        },
+        {
+          "input": ".agent-runtime/reference-model/explicit-zero-grain-intrinsic-channel-r1/blend.i",
+          "input_sha256": "7cb3e5e82dc2bf2425da9e0176a8bc7954ae4a1f3a6d39e9d7ca67e609a960c7",
+          "execution_or_suite": "validation/evidence/reference-model/explicit-zero-grain-intrinsic-channel-r1-blend.json",
+          "nonlinear_fields": [
+            "qw"
+          ]
+        },
+        {
+          "input": ".agent-runtime/reference-model/explicit-zero-grain-intrinsic-channel-r1/gas_fraction_0p25.i",
+          "input_sha256": "e12a60820491025c69d607e27492f8394c541b37f09e645a7c9c2e0f8685d78e",
+          "execution_or_suite": "validation/evidence/reference-model/explicit-zero-grain-intrinsic-channel-r1-gas_fraction_0p25.json",
+          "nonlinear_fields": [
+            "qg"
+          ]
+        },
+        {
+          "input": ".agent-runtime/reference-model/explicit-zero-grain-intrinsic-channel-r1/gas_fraction_0p75.i",
+          "input_sha256": "5b89db1b2b9a5e8cadbc1e7d512b5532245e82906368ab1cc3131dd9a3c059b5",
+          "execution_or_suite": "validation/evidence/reference-model/explicit-zero-grain-intrinsic-channel-r1-gas_fraction_0p75.json",
+          "nonlinear_fields": [
+            "qg"
+          ]
+        },
+        {
+          "input": ".agent-runtime/reference-model/explicit-zero-grain-intrinsic-channel-r1/gas_fraction_1.i",
+          "input_sha256": "59b2c36a7f0c1034ea393a97585fca246f5132d1b82cebe8319e47388049c9ea",
+          "execution_or_suite": "validation/evidence/reference-model/explicit-zero-grain-intrinsic-channel-r1-gas_fraction_1.json",
+          "nonlinear_fields": [
+            "qg"
+          ]
+        },
+        {
+          "input": ".agent-runtime/reference-model/explicit-zero-grain-intrinsic-channel-r1/gas_fraction_1e-06.i",
+          "input_sha256": "7d4ce402b5b051e165a73319800ce17b3670e73e29b8f8c5e16b5ac695066f64",
+          "execution_or_suite": "validation/evidence/reference-model/explicit-zero-grain-intrinsic-channel-r1-gas_fraction_1e-06.json",
+          "nonlinear_fields": [
+            "qg"
+          ]
+        },
+        {
+          "input": ".agent-runtime/reference-model/explicit-zero-grain-intrinsic-channel-r1/pure_gas.i",
+          "input_sha256": "59b2c36a7f0c1034ea393a97585fca246f5132d1b82cebe8319e47388049c9ea",
+          "execution_or_suite": "validation/evidence/reference-model/explicit-zero-grain-intrinsic-channel-r1-pure_gas.json",
+          "nonlinear_fields": [
+            "qg"
+          ]
+        },
+        {
+          "input": ".agent-runtime/reference-model/explicit-zero-grain-intrinsic-channel-r1/two_fluids.i",
+          "input_sha256": "5e77d62683e6c1e9d881ab3a3e7bc8b2885384884056166f5bad625beb660b9f",
+          "execution_or_suite": "validation/evidence/reference-model/explicit-zero-grain-intrinsic-channel-r1-two_fluids.json",
+          "nonlinear_fields": [
+            "qg",
+            "qw"
+          ]
+        },
+        {
+          "input": ".agent-runtime/reference-model/explicit-zero-grain-intrinsic-channel-r1/variable_fraction_work.i",
+          "input_sha256": "a3df8e7900a8c1b22c134fe4846dbcff6add63233267c50abfb418dfea2bbbc3",
+          "execution_or_suite": "validation/evidence/reference-model/explicit-zero-grain-intrinsic-channel-r1-variable_fraction_work.json",
+          "nonlinear_fields": [
+            "qg",
+            "qw"
+          ]
+        },
+        {
+          "input": ".agent-runtime/reference-model/explicit-zero-grain-intrinsic-channel-r1/water_fraction_0p25.i",
+          "input_sha256": "9282e5573ea22144765dd2e4906dda7a2d8f75ff024e9b544579d65165f5fc30",
+          "execution_or_suite": "validation/evidence/reference-model/explicit-zero-grain-intrinsic-channel-r1-water_fraction_0p25.json",
+          "nonlinear_fields": [
+            "qw"
+          ]
+        },
+        {
+          "input": ".agent-runtime/reference-model/explicit-zero-grain-intrinsic-channel-r1/water_fraction_0p75.i",
+          "input_sha256": "82c8adf32dbbb81e64ea85003502cb59c36295879bea94b7d1d8844132a371e5",
+          "execution_or_suite": "validation/evidence/reference-model/explicit-zero-grain-intrinsic-channel-r1-water_fraction_0p75.json",
+          "nonlinear_fields": [
+            "qw"
+          ]
+        },
+        {
+          "input": ".agent-runtime/reference-model/explicit-zero-grain-intrinsic-channel-r1/water_fraction_1.i",
+          "input_sha256": "66c0228041b4abe19b8d63a33e011d66b913ef57f716febb6e411fd09138617b",
+          "execution_or_suite": "validation/evidence/reference-model/explicit-zero-grain-intrinsic-channel-r1-water_fraction_1.json",
+          "nonlinear_fields": [
+            "qw"
+          ]
+        },
+        {
+          "input": ".agent-runtime/reference-model/explicit-zero-grain-intrinsic-channel-r1/water_fraction_1e-06.i",
+          "input_sha256": "7620c2149d5f3de1c5cd2b011d6e8798a508bec4295bebc8d4056a40f01eac73",
+          "execution_or_suite": "validation/evidence/reference-model/explicit-zero-grain-intrinsic-channel-r1-water_fraction_1e-06.json",
+          "nonlinear_fields": [
+            "qw"
+          ]
+        },
+        {
+          "input": ".agent-runtime/reference-model/explicit-zero-grain-intrinsic-channel-r1/width_double.i",
+          "input_sha256": "dcd01423055a43fc9d121f60bf28c60c114a187afb5e765a1757ad42d8ef546c",
+          "execution_or_suite": "validation/evidence/reference-model/explicit-zero-grain-intrinsic-channel-r1-width_double.json",
+          "nonlinear_fields": [
+            "qw"
+          ]
+        },
+        {
+          "input": ".agent-runtime/reference-model/explicit-zero-grain-intrinsic-channel-r1/width_half.i",
+          "input_sha256": "bb6d8718d2754d26a4c269e13ddf4a69b56ffd8584c7ad5889cc1c1a474988ca",
+          "execution_or_suite": "validation/evidence/reference-model/explicit-zero-grain-intrinsic-channel-r1-width_half.json",
+          "nonlinear_fields": [
+            "qw"
+          ]
+        },
+        {
+          "input": ".agent-runtime/reference-model/explicit-zero-grain-intrinsic-channel-r1/zero_solid_limit_g_0p001.i",
+          "input_sha256": "d3dc7b23a286ecca4fc716c3a59ea97313721873890bfaff44839cc1992bcb28",
+          "execution_or_suite": "validation/evidence/reference-model/explicit-zero-grain-intrinsic-channel-r1-zero_solid_limit_g_0p001.json",
+          "nonlinear_fields": [
+            "qg"
+          ]
+        },
+        {
+          "input": ".agent-runtime/reference-model/explicit-zero-grain-intrinsic-channel-r1/zero_solid_limit_g_1e-06.i",
+          "input_sha256": "9b98ca4e2fa189f0d1fe971c410a7a5bccd3a33ef0b2c023d92691d593292f81",
+          "execution_or_suite": "validation/evidence/reference-model/explicit-zero-grain-intrinsic-channel-r1-zero_solid_limit_g_1e-06.json",
+          "nonlinear_fields": [
+            "qg"
+          ]
+        },
+        {
+          "input": ".agent-runtime/reference-model/explicit-zero-grain-intrinsic-channel-r1/zero_solid_limit_g_1e-09.i",
+          "input_sha256": "c21ee0de0d1345c35af5fe25dff3fb45aeee2c8b7e2c7cee6089f9921ec0c275",
+          "execution_or_suite": "validation/evidence/reference-model/explicit-zero-grain-intrinsic-channel-r1-zero_solid_limit_g_1e-09.json",
+          "nonlinear_fields": [
+            "qg"
+          ]
+        },
+        {
+          "input": ".agent-runtime/reference-model/explicit-zero-grain-intrinsic-channel-r1/zero_solid_limit_w_0p001.i",
+          "input_sha256": "44e1cca610649b601ed9fd62cc0040e298a9bcfd364311d78e8d6b0d65d8dbfe",
+          "execution_or_suite": "validation/evidence/reference-model/explicit-zero-grain-intrinsic-channel-r1-zero_solid_limit_w_0p001.json",
+          "nonlinear_fields": [
+            "qw"
+          ]
+        },
+        {
+          "input": ".agent-runtime/reference-model/explicit-zero-grain-intrinsic-channel-r1/zero_solid_limit_w_1e-06.i",
+          "input_sha256": "7dcdfecb34269629051eb9fbc1034bd8a1971df48f2ad265170622bc6e9e2823",
+          "execution_or_suite": "validation/evidence/reference-model/explicit-zero-grain-intrinsic-channel-r1-zero_solid_limit_w_1e-06.json",
+          "nonlinear_fields": [
+            "qw"
+          ]
+        },
+        {
+          "input": ".agent-runtime/reference-model/explicit-zero-grain-intrinsic-channel-r1/zero_solid_limit_w_1e-09.i",
+          "input_sha256": "a748af84c6ec533d3a876bd79b8e731f0005365803b61329adbffa0cf642e000",
+          "execution_or_suite": "validation/evidence/reference-model/explicit-zero-grain-intrinsic-channel-r1-zero_solid_limit_w_1e-09.json",
+          "nonlinear_fields": [
+            "qw"
+          ]
+        }
+      ]
+    },
+    "diffuse-brinkman-strip-comparison-r3": {
+      "figure": "fig:verification-diffuse-strip",
+      "input_count": 3,
+      "inputs": [
+        {
+          "input": ".agent-runtime/reference-model/compiled-diffuse-strip-r2/n1024.i",
+          "input_sha256": "4db01853a12c8e05cf534a672da0b8b3f6fa0c40476dd1809b945b0c9a6f4857",
+          "execution_or_suite": "validation/evidence/reference-model/compiled-diffuse-strip-r2-n1024.json",
+          "nonlinear_fields": [
+            "q"
+          ]
+        },
+        {
+          "input": ".agent-runtime/reference-model/compiled-diffuse-strip-r2/n2048.i",
+          "input_sha256": "1290abb43468d327f1ed6714fe8722390863d358386b97a217916872ce44717a",
+          "execution_or_suite": "validation/evidence/reference-model/compiled-diffuse-strip-r2-n2048.json",
+          "nonlinear_fields": [
+            "q"
+          ]
+        },
+        {
+          "input": ".agent-runtime/reference-model/compiled-diffuse-strip-r2/n512.i",
+          "input_sha256": "5f0db5b06a877cb99095d8ce0af4b3567a0340a844a2b921ff68013c1790adc3",
+          "execution_or_suite": "validation/evidence/reference-model/compiled-diffuse-strip-r2-n512.json",
+          "nonlinear_fields": [
+            "q"
+          ]
+        }
+      ]
+    },
+    "circular-small-opening-three-pressure-prefixes-paper-r3": {
+      "figure": "fig:verification-small-opening",
+      "input_count": 6,
+      "inputs": [
+        {
+          "input": ".agent-runtime/reference-model/wilson-landis/circular-crack-preparation-a5-h0p5-R30-m4-eta0p25-r1/solid.i",
+          "input_sha256": "b457ed5c04961dae60210616978d877d71411db4e938b9a1aa9fb1ab7c5ffa44",
+          "execution_or_suite": "validation/evidence/reference-model/circular-crack-preparation-a5-h0p5-R30-m4-eta0p25-r1.json",
+          "nonlinear_fields": [
+            "d",
+            "ux",
+            "uy",
+            "amplitudes"
+          ]
+        },
+        {
+          "input": ".agent-runtime/reference-model/wilson-landis/circular-crack-preparation-a5-h0p5-R30-m4-eta0p5-r1/solid.i",
+          "input_sha256": "ed725b810ab8b20b1eb26d5041c1cf4a5508c16255f44d5e17740924f3d5c9b8",
+          "execution_or_suite": "validation/evidence/reference-model/circular-crack-preparation-a5-h0p5-R30-m4-eta0p5-r1.json",
+          "nonlinear_fields": [
+            "d",
+            "ux",
+            "uy",
+            "amplitudes"
+          ]
+        },
+        {
+          "input": ".agent-runtime/reference-model/wilson-landis/circular-crack-preparation-a5-h0p5-R30-m4-r2/solid.i",
+          "input_sha256": "05925e5d0c260341a9b428a2e0dde5eb346a332664635977167d6c90e7393860",
+          "execution_or_suite": "validation/evidence/reference-model/circular-crack-preparation-a5-h0p5-R30-m4-r2.json",
+          "nonlinear_fields": [
+            "d",
+            "ux",
+            "uy",
+            "amplitudes"
+          ]
+        },
+        {
+          "input": ".agent-runtime/reference-model/wilson-landis/circular-prepared-pressure-a5-h0p5-R30-m4-eta0p25-smoke-r1/solid.i",
+          "input_sha256": "86818357f201658b9c99c6df213c51d833e1b0707a8f193fe467252288792863",
+          "execution_or_suite": "validation/evidence/reference-model/circular-prepared-pressure-a5-h0p5-R30-m4-eta0p25-smoke-r1.json",
+          "nonlinear_fields": [
+            "d",
+            "ux",
+            "uy",
+            "amplitudes"
+          ]
+        },
+        {
+          "input": ".agent-runtime/reference-model/wilson-landis/circular-prepared-pressure-a5-h0p5-R30-m4-eta0p5-smoke-r1/solid.i",
+          "input_sha256": "a7835514d0bb939c7b6bc71c45eace943106da255ab1814f0d495332945ff3f3",
+          "execution_or_suite": "validation/evidence/reference-model/circular-prepared-pressure-a5-h0p5-R30-m4-eta0p5-smoke-r1.json",
+          "nonlinear_fields": [
+            "d",
+            "ux",
+            "uy",
+            "amplitudes"
+          ]
+        },
+        {
+          "input": ".agent-runtime/reference-model/wilson-landis/circular-prepared-pressure-a5-h0p5-R30-m4-smoke-r1/solid.i",
+          "input_sha256": "da01189fdb49bacc87827f60d27b8733aa76515cae76c7ef24ac0155504302ac",
+          "execution_or_suite": "validation/evidence/reference-model/circular-prepared-pressure-a5-h0p5-R30-m4-smoke-r1.json",
+          "nonlinear_fields": [
+            "d",
+            "ux",
+            "uy",
+            "amplitudes"
+          ]
+        }
+      ]
+    },
+    "explicit-grain-WL-figures02-03-labeled-r1": {
+      "figure": "fig:wl-fixed-strip-sweep",
+      "input_count": 80,
+      "inputs": [
+        {
+          "input": ".agent-runtime/reference-model/wilson-landis/explicit-grain-WL-fixed-strip-full-profiles-r1/case000.i",
+          "input_sha256": "651f13549e2df89843736dd24cf08a3130462aa81c09bedb108d4569b68ad37a",
+          "execution_or_suite": "validation/evidence/reference-model/explicit-grain-WL-fixed-strip-full-profiles-r1.json",
+          "nonlinear_fields": [
+            "q"
+          ]
+        },
+        {
+          "input": ".agent-runtime/reference-model/wilson-landis/explicit-grain-WL-fixed-strip-full-profiles-r1/case001.i",
+          "input_sha256": "5df73e750adcb30b7156db22fc1c178756fe3a9f66849d99114dbeee766967e0",
+          "execution_or_suite": "validation/evidence/reference-model/explicit-grain-WL-fixed-strip-full-profiles-r1.json",
+          "nonlinear_fields": [
+            "q"
+          ]
+        },
+        {
+          "input": ".agent-runtime/reference-model/wilson-landis/explicit-grain-WL-fixed-strip-sweep-r1/case000.i",
+          "input_sha256": "becd0d6275375ee3ca310bd2ba0d0195be0f6eb498e98f1bc6c2fc47d116188c",
+          "execution_or_suite": "validation/evidence/reference-model/explicit-grain-WL-fixed-strip-sweep-r1.json",
+          "nonlinear_fields": [
+            "q"
+          ]
+        },
+        {
+          "input": ".agent-runtime/reference-model/wilson-landis/explicit-grain-WL-fixed-strip-sweep-r1/case001.i",
+          "input_sha256": "e9dcbb1d21b935a1f3d20f169fc6e2b94bebe1163c1e1ca06c80dccad448adc0",
+          "execution_or_suite": "validation/evidence/reference-model/explicit-grain-WL-fixed-strip-sweep-r1.json",
+          "nonlinear_fields": [
+            "q"
+          ]
+        },
+        {
+          "input": ".agent-runtime/reference-model/wilson-landis/explicit-grain-WL-fixed-strip-sweep-r1/case002.i",
+          "input_sha256": "040f25b4fd45d6674596fe2e16a62ad286449690094d2636ed826332fbb24e76",
+          "execution_or_suite": "validation/evidence/reference-model/explicit-grain-WL-fixed-strip-sweep-r1.json",
+          "nonlinear_fields": [
+            "q"
+          ]
+        },
+        {
+          "input": ".agent-runtime/reference-model/wilson-landis/explicit-grain-WL-fixed-strip-sweep-r1/case003.i",
+          "input_sha256": "2e2b3c8071ece507d782cf1e33bbf601c32db9e4cc4e1c053281e1380dd145f9",
+          "execution_or_suite": "validation/evidence/reference-model/explicit-grain-WL-fixed-strip-sweep-r1.json",
+          "nonlinear_fields": [
+            "q"
+          ]
+        },
+        {
+          "input": ".agent-runtime/reference-model/wilson-landis/explicit-grain-WL-fixed-strip-sweep-r1/case004.i",
+          "input_sha256": "bd8231c85923804486ebb03606dd57c3975efbb4a37b6f240e092ca034d14af9",
+          "execution_or_suite": "validation/evidence/reference-model/explicit-grain-WL-fixed-strip-sweep-r1.json",
+          "nonlinear_fields": [
+            "q"
+          ]
+        },
+        {
+          "input": ".agent-runtime/reference-model/wilson-landis/explicit-grain-WL-fixed-strip-sweep-r1/case005.i",
+          "input_sha256": "60785d36d8c516e5ab2e457de156556e96a69c566455a9c7f7ece70729590708",
+          "execution_or_suite": "validation/evidence/reference-model/explicit-grain-WL-fixed-strip-sweep-r1.json",
+          "nonlinear_fields": [
+            "q"
+          ]
+        },
+        {
+          "input": ".agent-runtime/reference-model/wilson-landis/explicit-grain-WL-fixed-strip-sweep-r1/case006.i",
+          "input_sha256": "9e7f06c5ff78265b839c4367803d3f23d14982c5fdb5922a70d29d27a6efca99",
+          "execution_or_suite": "validation/evidence/reference-model/explicit-grain-WL-fixed-strip-sweep-r1.json",
+          "nonlinear_fields": [
+            "q"
+          ]
+        },
+        {
+          "input": ".agent-runtime/reference-model/wilson-landis/explicit-grain-WL-fixed-strip-sweep-r1/case007.i",
+          "input_sha256": "e12c20fec7db14a7e2aaf465901ac2d5fee2fd7c3b8198313005fe1c8451e81a",
+          "execution_or_suite": "validation/evidence/reference-model/explicit-grain-WL-fixed-strip-sweep-r1.json",
+          "nonlinear_fields": [
+            "q"
+          ]
+        },
+        {
+          "input": ".agent-runtime/reference-model/wilson-landis/explicit-grain-WL-fixed-strip-sweep-r1/case008.i",
+          "input_sha256": "0d2a0e1581b53be10fcfaf38201a88b119f2e381a483b46308c01c09e577e0de",
+          "execution_or_suite": "validation/evidence/reference-model/explicit-grain-WL-fixed-strip-sweep-r1.json",
+          "nonlinear_fields": [
+            "q"
+          ]
+        },
+        {
+          "input": ".agent-runtime/reference-model/wilson-landis/explicit-grain-WL-fixed-strip-sweep-r1/case009.i",
+          "input_sha256": "ff0e056a37c094c0fcf9fbb8d6dc41fe61aab366e0595e220374ca0fdc95428d",
+          "execution_or_suite": "validation/evidence/reference-model/explicit-grain-WL-fixed-strip-sweep-r1.json",
+          "nonlinear_fields": [
+            "q"
+          ]
+        },
+        {
+          "input": ".agent-runtime/reference-model/wilson-landis/explicit-grain-WL-fixed-strip-sweep-r1/case010.i",
+          "input_sha256": "d1af9d3e2f23470e4fdc9d3ddc20d3c87741fe67576cf85f05bd7f065b6730d2",
+          "execution_or_suite": "validation/evidence/reference-model/explicit-grain-WL-fixed-strip-sweep-r1.json",
+          "nonlinear_fields": [
+            "q"
+          ]
+        },
+        {
+          "input": ".agent-runtime/reference-model/wilson-landis/explicit-grain-WL-fixed-strip-sweep-r1/case011.i",
+          "input_sha256": "a55db6f28e24a1b2d9088e5c2c10206f20f0a57f05e24b766cfa787ca59db38b",
+          "execution_or_suite": "validation/evidence/reference-model/explicit-grain-WL-fixed-strip-sweep-r1.json",
+          "nonlinear_fields": [
+            "q"
+          ]
+        },
+        {
+          "input": ".agent-runtime/reference-model/wilson-landis/explicit-grain-WL-fixed-strip-sweep-r1/case012.i",
+          "input_sha256": "cfcf2af9f0b70cb8839aa4b89759a8eaf86d1368768639be6cd2a5e865d99350",
+          "execution_or_suite": "validation/evidence/reference-model/explicit-grain-WL-fixed-strip-sweep-r1.json",
+          "nonlinear_fields": [
+            "q"
+          ]
+        },
+        {
+          "input": ".agent-runtime/reference-model/wilson-landis/explicit-grain-WL-fixed-strip-sweep-r1/case013.i",
+          "input_sha256": "418d72f05443d6181ed75f92ce54950d6b1046b756c2174d2c2960ab6b605513",
+          "execution_or_suite": "validation/evidence/reference-model/explicit-grain-WL-fixed-strip-sweep-r1.json",
+          "nonlinear_fields": [
+            "q"
+          ]
+        },
+        {
+          "input": ".agent-runtime/reference-model/wilson-landis/explicit-grain-WL-fixed-strip-sweep-r1/case014.i",
+          "input_sha256": "82e79d799e59aef411c22f07707c9df3c887adb6c91feedf876db848e51d8829",
+          "execution_or_suite": "validation/evidence/reference-model/explicit-grain-WL-fixed-strip-sweep-r1.json",
+          "nonlinear_fields": [
+            "q"
+          ]
+        },
+        {
+          "input": ".agent-runtime/reference-model/wilson-landis/explicit-grain-WL-fixed-strip-sweep-r1/case015.i",
+          "input_sha256": "c209f6986271720a12f118b94ec8bd5fcb7aef2d6224296ca1a4c29457f5a8c5",
+          "execution_or_suite": "validation/evidence/reference-model/explicit-grain-WL-fixed-strip-sweep-r1.json",
+          "nonlinear_fields": [
+            "q"
+          ]
+        },
+        {
+          "input": ".agent-runtime/reference-model/wilson-landis/explicit-grain-WL-fixed-strip-sweep-r1/case016.i",
+          "input_sha256": "c48ce20bf67d0811664e09902d813790f5335d64e506750e1407f173e33266cb",
+          "execution_or_suite": "validation/evidence/reference-model/explicit-grain-WL-fixed-strip-sweep-r1.json",
+          "nonlinear_fields": [
+            "q"
+          ]
+        },
+        {
+          "input": ".agent-runtime/reference-model/wilson-landis/explicit-grain-WL-fixed-strip-sweep-r1/case017.i",
+          "input_sha256": "6bb2b38f6be77c28f834fdb2ba190bec8fa9ff047339d9824c4b479db89f05c8",
+          "execution_or_suite": "validation/evidence/reference-model/explicit-grain-WL-fixed-strip-sweep-r1.json",
+          "nonlinear_fields": [
+            "q"
+          ]
+        },
+        {
+          "input": ".agent-runtime/reference-model/wilson-landis/explicit-grain-WL-fixed-strip-sweep-r1/case018.i",
+          "input_sha256": "0be7a12452df926c86f72750e9c3a4b5ec8b706ab64abd032e61643cb0215f7a",
+          "execution_or_suite": "validation/evidence/reference-model/explicit-grain-WL-fixed-strip-sweep-r1.json",
+          "nonlinear_fields": [
+            "q"
+          ]
+        },
+        {
+          "input": ".agent-runtime/reference-model/wilson-landis/explicit-grain-WL-fixed-strip-sweep-r1/case019.i",
+          "input_sha256": "61d06649c9da24cfe2f44f08f011a8b936a61685750d465ef6edaac27937cd11",
+          "execution_or_suite": "validation/evidence/reference-model/explicit-grain-WL-fixed-strip-sweep-r1.json",
+          "nonlinear_fields": [
+            "q"
+          ]
+        },
+        {
+          "input": ".agent-runtime/reference-model/wilson-landis/explicit-grain-WL-fixed-strip-sweep-r1/case020.i",
+          "input_sha256": "b7c547c1020d3af57f9e88ac395d6544c372ee89d61b2fe2648ad3eeb03baec9",
+          "execution_or_suite": "validation/evidence/reference-model/explicit-grain-WL-fixed-strip-sweep-r1.json",
+          "nonlinear_fields": [
+            "q"
+          ]
+        },
+        {
+          "input": ".agent-runtime/reference-model/wilson-landis/explicit-grain-WL-fixed-strip-sweep-r1/case021.i",
+          "input_sha256": "4ee7ecae7cf413d8b1561c2e2ba2017c5b68f81da17ce8a2c60303632f1c5748",
+          "execution_or_suite": "validation/evidence/reference-model/explicit-grain-WL-fixed-strip-sweep-r1.json",
+          "nonlinear_fields": [
+            "q"
+          ]
+        },
+        {
+          "input": ".agent-runtime/reference-model/wilson-landis/explicit-grain-WL-fixed-strip-sweep-r1/case022.i",
+          "input_sha256": "f256795d9c1e573822150ba0641c98e45726409091b99d1eb0bf06976baa069b",
+          "execution_or_suite": "validation/evidence/reference-model/explicit-grain-WL-fixed-strip-sweep-r1.json",
+          "nonlinear_fields": [
+            "q"
+          ]
+        },
+        {
+          "input": ".agent-runtime/reference-model/wilson-landis/explicit-grain-WL-fixed-strip-sweep-r1/case023.i",
+          "input_sha256": "2886a895d2d5dcf3bdca0752c19d9b26dda77821bb3fef86fba74cabd7b7a424",
+          "execution_or_suite": "validation/evidence/reference-model/explicit-grain-WL-fixed-strip-sweep-r1.json",
+          "nonlinear_fields": [
+            "q"
+          ]
+        },
+        {
+          "input": ".agent-runtime/reference-model/wilson-landis/explicit-grain-WL-fixed-strip-sweep-r1/case024.i",
+          "input_sha256": "feb69fd557c0ad8f83a949991ae51a6692f2af0c7d5363d773f43599463f5fd4",
+          "execution_or_suite": "validation/evidence/reference-model/explicit-grain-WL-fixed-strip-sweep-r1.json",
+          "nonlinear_fields": [
+            "q"
+          ]
+        },
+        {
+          "input": ".agent-runtime/reference-model/wilson-landis/explicit-grain-WL-fixed-strip-sweep-r1/case025.i",
+          "input_sha256": "4e01d16bd94e6facfeac40e0c1bc2ba333b785b3f7916989604896002fffaf4b",
+          "execution_or_suite": "validation/evidence/reference-model/explicit-grain-WL-fixed-strip-sweep-r1.json",
+          "nonlinear_fields": [
+            "q"
+          ]
+        },
+        {
+          "input": ".agent-runtime/reference-model/wilson-landis/explicit-grain-WL-fixed-strip-sweep-r1/case026.i",
+          "input_sha256": "62400e152f93c44da36f6550a2a64bc0ff7bf262a192c57e5e57bffb82a57d23",
+          "execution_or_suite": "validation/evidence/reference-model/explicit-grain-WL-fixed-strip-sweep-r1.json",
+          "nonlinear_fields": [
+            "q"
+          ]
+        },
+        {
+          "input": ".agent-runtime/reference-model/wilson-landis/explicit-grain-WL-fixed-strip-sweep-r1/case027.i",
+          "input_sha256": "b44cf14002df84e63b50c7ec44aad955c2732412fc72405d328631e5662ff206",
+          "execution_or_suite": "validation/evidence/reference-model/explicit-grain-WL-fixed-strip-sweep-r1.json",
+          "nonlinear_fields": [
+            "q"
+          ]
+        },
+        {
+          "input": ".agent-runtime/reference-model/wilson-landis/explicit-grain-WL-fixed-strip-sweep-r1/case028.i",
+          "input_sha256": "8a38d0a8f9ede74514edc6c591e4effcd9d797f7ef7dc22a7e0469d12bf18c27",
+          "execution_or_suite": "validation/evidence/reference-model/explicit-grain-WL-fixed-strip-sweep-r1.json",
+          "nonlinear_fields": [
+            "q"
+          ]
+        },
+        {
+          "input": ".agent-runtime/reference-model/wilson-landis/explicit-grain-WL-fixed-strip-sweep-r1/case029.i",
+          "input_sha256": "981b3bfd00906fc0e2a879c416292dc19aaabe332fd7a33e854570aa412ff2ee",
+          "execution_or_suite": "validation/evidence/reference-model/explicit-grain-WL-fixed-strip-sweep-r1.json",
+          "nonlinear_fields": [
+            "q"
+          ]
+        },
+        {
+          "input": ".agent-runtime/reference-model/wilson-landis/explicit-grain-WL-fixed-strip-sweep-r1/case030.i",
+          "input_sha256": "808163bdb69b6fc685089e6073c70b3b4157d350296b705ca1b93751c8adfc34",
+          "execution_or_suite": "validation/evidence/reference-model/explicit-grain-WL-fixed-strip-sweep-r1.json",
+          "nonlinear_fields": [
+            "q"
+          ]
+        },
+        {
+          "input": ".agent-runtime/reference-model/wilson-landis/explicit-grain-WL-fixed-strip-sweep-r1/case031.i",
+          "input_sha256": "b1f11e601f9aaecc8c44f9587e781cd60af51fe946229b6414ac69134e532ed7",
+          "execution_or_suite": "validation/evidence/reference-model/explicit-grain-WL-fixed-strip-sweep-r1.json",
+          "nonlinear_fields": [
+            "q"
+          ]
+        },
+        {
+          "input": ".agent-runtime/reference-model/wilson-landis/explicit-grain-WL-fixed-strip-sweep-r1/case032.i",
+          "input_sha256": "a610c758c1a4305cd7e24e260334e14d2d55d1fb2f860f9ce7849b830ea374bc",
+          "execution_or_suite": "validation/evidence/reference-model/explicit-grain-WL-fixed-strip-sweep-r1.json",
+          "nonlinear_fields": [
+            "q"
+          ]
+        },
+        {
+          "input": ".agent-runtime/reference-model/wilson-landis/explicit-grain-WL-fixed-strip-sweep-r1/case033.i",
+          "input_sha256": "dcdcc0ffa52bd00736c6ffbe3095585bebc678a7be3a629b3346247b8de87630",
+          "execution_or_suite": "validation/evidence/reference-model/explicit-grain-WL-fixed-strip-sweep-r1.json",
+          "nonlinear_fields": [
+            "q"
+          ]
+        },
+        {
+          "input": ".agent-runtime/reference-model/wilson-landis/explicit-grain-WL-fixed-strip-sweep-r1/case034.i",
+          "input_sha256": "66da31aaaef47bab602aba68ea910af1e6411e236712a80a41c75a81f645ac94",
+          "execution_or_suite": "validation/evidence/reference-model/explicit-grain-WL-fixed-strip-sweep-r1.json",
+          "nonlinear_fields": [
+            "q"
+          ]
+        },
+        {
+          "input": ".agent-runtime/reference-model/wilson-landis/explicit-grain-WL-fixed-strip-sweep-r1/case035.i",
+          "input_sha256": "51c053f579a8bedf42532759fd7c754869a3f2c9d05097b29c878778a9e32b48",
+          "execution_or_suite": "validation/evidence/reference-model/explicit-grain-WL-fixed-strip-sweep-r1.json",
+          "nonlinear_fields": [
+            "q"
+          ]
+        },
+        {
+          "input": ".agent-runtime/reference-model/wilson-landis/explicit-grain-WL-fixed-strip-sweep-r1/case036.i",
+          "input_sha256": "3b3a85134d2df90cdd0d5277251bc6aa9b9557651a8d373f73998b708bbf52f3",
+          "execution_or_suite": "validation/evidence/reference-model/explicit-grain-WL-fixed-strip-sweep-r1.json",
+          "nonlinear_fields": [
+            "q"
+          ]
+        },
+        {
+          "input": ".agent-runtime/reference-model/wilson-landis/explicit-grain-WL-fixed-strip-sweep-r1/case037.i",
+          "input_sha256": "23f8e40c8b66b4e0b5fd1a16139b651df4d42a7e66447c7bc59a6d1fd1e3bf8b",
+          "execution_or_suite": "validation/evidence/reference-model/explicit-grain-WL-fixed-strip-sweep-r1.json",
+          "nonlinear_fields": [
+            "q"
+          ]
+        },
+        {
+          "input": ".agent-runtime/reference-model/wilson-landis/explicit-grain-WL-fixed-strip-sweep-r1/case038.i",
+          "input_sha256": "b9907ff4e6ed0e691172f8906d596bdcb8522bcf144d15c2ddf7649ef8bd005e",
+          "execution_or_suite": "validation/evidence/reference-model/explicit-grain-WL-fixed-strip-sweep-r1.json",
+          "nonlinear_fields": [
+            "q"
+          ]
+        },
+        {
+          "input": ".agent-runtime/reference-model/wilson-landis/explicit-grain-WL-fixed-strip-sweep-r1/case039.i",
+          "input_sha256": "e3d002dff4d80c6c89ddd13493055bf7cdeb1e78609a4da2b7824561593a8453",
+          "execution_or_suite": "validation/evidence/reference-model/explicit-grain-WL-fixed-strip-sweep-r1.json",
+          "nonlinear_fields": [
+            "q"
+          ]
+        },
+        {
+          "input": ".agent-runtime/reference-model/wilson-landis/explicit-grain-WL-fixed-strip-sweep-r1/case040.i",
+          "input_sha256": "e43be691bfc4d390b4a91655d329648f6d02b045600941ae2a3b172c8c369e38",
+          "execution_or_suite": "validation/evidence/reference-model/explicit-grain-WL-fixed-strip-sweep-r1.json",
+          "nonlinear_fields": [
+            "q"
+          ]
+        },
+        {
+          "input": ".agent-runtime/reference-model/wilson-landis/explicit-grain-WL-fixed-strip-sweep-r1/case041.i",
+          "input_sha256": "02e485f189ec91621cc56f9b2703af4a6d33facfee6e0ed98bf9344d1c8e0f3c",
+          "execution_or_suite": "validation/evidence/reference-model/explicit-grain-WL-fixed-strip-sweep-r1.json",
+          "nonlinear_fields": [
+            "q"
+          ]
+        },
+        {
+          "input": ".agent-runtime/reference-model/wilson-landis/explicit-grain-WL-fixed-strip-sweep-r1/case042.i",
+          "input_sha256": "8fc34b2f0731d1c2af7e973ab420464aeb2dcf466955dd8fbf508926e5810394",
+          "execution_or_suite": "validation/evidence/reference-model/explicit-grain-WL-fixed-strip-sweep-r1.json",
+          "nonlinear_fields": [
+            "q"
+          ]
+        },
+        {
+          "input": ".agent-runtime/reference-model/wilson-landis/explicit-grain-WL-fixed-strip-sweep-r1/case043.i",
+          "input_sha256": "2d0e40014844c173559ea77916cba02acf5a2a301aa2d229cbf6ad8939b4b564",
+          "execution_or_suite": "validation/evidence/reference-model/explicit-grain-WL-fixed-strip-sweep-r1.json",
+          "nonlinear_fields": [
+            "q"
+          ]
+        },
+        {
+          "input": ".agent-runtime/reference-model/wilson-landis/explicit-grain-WL-fixed-strip-sweep-r1/case044.i",
+          "input_sha256": "8fde1ef7a621581d41a51a1f94e8284d0396ec70b3485ef22f27016b6e849070",
+          "execution_or_suite": "validation/evidence/reference-model/explicit-grain-WL-fixed-strip-sweep-r1.json",
+          "nonlinear_fields": [
+            "q"
+          ]
+        },
+        {
+          "input": ".agent-runtime/reference-model/wilson-landis/explicit-grain-WL-fixed-strip-sweep-r1/case045.i",
+          "input_sha256": "51befba49e2a5ef3c8027484d78fd0fcffa2b1b331fa8f5fadaaa952a1ef6b2f",
+          "execution_or_suite": "validation/evidence/reference-model/explicit-grain-WL-fixed-strip-sweep-r1.json",
+          "nonlinear_fields": [
+            "q"
+          ]
+        },
+        {
+          "input": ".agent-runtime/reference-model/wilson-landis/explicit-grain-WL-fixed-strip-sweep-r1/case046.i",
+          "input_sha256": "bf5eb8ca1eaf7922eb22694c5cec8d487dd6e81c824d63f57c056590489e4d69",
+          "execution_or_suite": "validation/evidence/reference-model/explicit-grain-WL-fixed-strip-sweep-r1.json",
+          "nonlinear_fields": [
+            "q"
+          ]
+        },
+        {
+          "input": ".agent-runtime/reference-model/wilson-landis/explicit-grain-WL-fixed-strip-sweep-r1/case047.i",
+          "input_sha256": "60d67e2cf10b5705944474a1331fd7eafffb2944e176fa9e9a21b3beb5f82e43",
+          "execution_or_suite": "validation/evidence/reference-model/explicit-grain-WL-fixed-strip-sweep-r1.json",
+          "nonlinear_fields": [
+            "q"
+          ]
+        },
+        {
+          "input": ".agent-runtime/reference-model/wilson-landis/explicit-grain-WL-fixed-strip-sweep-r1/case048.i",
+          "input_sha256": "9276c2502a4f5d1ea046bf593633f681c47dcbcd002496477f2392a168dbe8f3",
+          "execution_or_suite": "validation/evidence/reference-model/explicit-grain-WL-fixed-strip-sweep-r1.json",
+          "nonlinear_fields": [
+            "q"
+          ]
+        },
+        {
+          "input": ".agent-runtime/reference-model/wilson-landis/explicit-grain-WL-fixed-strip-sweep-r1/case049.i",
+          "input_sha256": "f79139fb694b9c3c27857b8facca415fc53ed221e9e2a5a15b0054c2ea2088ae",
+          "execution_or_suite": "validation/evidence/reference-model/explicit-grain-WL-fixed-strip-sweep-r1.json",
+          "nonlinear_fields": [
+            "q"
+          ]
+        },
+        {
+          "input": ".agent-runtime/reference-model/wilson-landis/explicit-grain-WL-fixed-strip-sweep-r1/case050.i",
+          "input_sha256": "344c9ab5dcee442a88eb9df049e29304809f6c3394f5e6783150a6d4f6f36f64",
+          "execution_or_suite": "validation/evidence/reference-model/explicit-grain-WL-fixed-strip-sweep-r1.json",
+          "nonlinear_fields": [
+            "q"
+          ]
+        },
+        {
+          "input": ".agent-runtime/reference-model/wilson-landis/explicit-grain-WL-fixed-strip-sweep-r1/case051.i",
+          "input_sha256": "4757aa5f204fc436c8574be90b705e72a3c48f97beecfd50f3d254b8851049c5",
+          "execution_or_suite": "validation/evidence/reference-model/explicit-grain-WL-fixed-strip-sweep-r1.json",
+          "nonlinear_fields": [
+            "q"
+          ]
+        },
+        {
+          "input": ".agent-runtime/reference-model/wilson-landis/explicit-grain-WL-fixed-strip-sweep-r1/case052.i",
+          "input_sha256": "7ee6fd44c0f23721c69c12ff768f13ee8a8274322613a6b2a58da180c2d5e633",
+          "execution_or_suite": "validation/evidence/reference-model/explicit-grain-WL-fixed-strip-sweep-r1.json",
+          "nonlinear_fields": [
+            "q"
+          ]
+        },
+        {
+          "input": ".agent-runtime/reference-model/wilson-landis/explicit-grain-WL-fixed-strip-sweep-r1/case053.i",
+          "input_sha256": "2165a311c93d3311ec898fdbd0f1f7cdc67d359316e5744ca0cd1acec5364dc8",
+          "execution_or_suite": "validation/evidence/reference-model/explicit-grain-WL-fixed-strip-sweep-r1.json",
+          "nonlinear_fields": [
+            "q"
+          ]
+        },
+        {
+          "input": ".agent-runtime/reference-model/wilson-landis/explicit-grain-WL-fixed-strip-sweep-r1/case054.i",
+          "input_sha256": "4038b8aa22e8bbc74b372bf50f25d451d07a402bb8d10a9294fa4be925180e0a",
+          "execution_or_suite": "validation/evidence/reference-model/explicit-grain-WL-fixed-strip-sweep-r1.json",
+          "nonlinear_fields": [
+            "q"
+          ]
+        },
+        {
+          "input": ".agent-runtime/reference-model/wilson-landis/explicit-grain-WL-fixed-strip-sweep-r1/case055.i",
+          "input_sha256": "2087e5a714a9f155d1d2c888cd1fb04dbc2c22c1b418484d99c523cce2c3e230",
+          "execution_or_suite": "validation/evidence/reference-model/explicit-grain-WL-fixed-strip-sweep-r1.json",
+          "nonlinear_fields": [
+            "q"
+          ]
+        },
+        {
+          "input": ".agent-runtime/reference-model/wilson-landis/explicit-grain-WL-fixed-strip-sweep-r1/case056.i",
+          "input_sha256": "838d5c1836919363d3ea8b34d2c59b58c7bc1e1f24a2846c3e545deadb27f248",
+          "execution_or_suite": "validation/evidence/reference-model/explicit-grain-WL-fixed-strip-sweep-r1.json",
+          "nonlinear_fields": [
+            "q"
+          ]
+        },
+        {
+          "input": ".agent-runtime/reference-model/wilson-landis/explicit-grain-WL-fixed-strip-sweep-r1/case057.i",
+          "input_sha256": "a319216616cb9e7b19937694f300f096d33a00404eae9c4bc546c7c47a3c95ad",
+          "execution_or_suite": "validation/evidence/reference-model/explicit-grain-WL-fixed-strip-sweep-r1.json",
+          "nonlinear_fields": [
+            "q"
+          ]
+        },
+        {
+          "input": ".agent-runtime/reference-model/wilson-landis/explicit-grain-WL-fixed-strip-sweep-r1/case058.i",
+          "input_sha256": "da2b23cd277733af60e6ac2ee096ab001abc89298d4bc00c477fe811b1bf0a73",
+          "execution_or_suite": "validation/evidence/reference-model/explicit-grain-WL-fixed-strip-sweep-r1.json",
+          "nonlinear_fields": [
+            "q"
+          ]
+        },
+        {
+          "input": ".agent-runtime/reference-model/wilson-landis/explicit-grain-WL-fixed-strip-sweep-r1/case059.i",
+          "input_sha256": "075a7d66b2461665a7a8d8d34f5e309fe2517972a4a6a616245e32a648bd9f11",
+          "execution_or_suite": "validation/evidence/reference-model/explicit-grain-WL-fixed-strip-sweep-r1.json",
+          "nonlinear_fields": [
+            "q"
+          ]
+        },
+        {
+          "input": ".agent-runtime/reference-model/wilson-landis/explicit-grain-WL-fixed-strip-sweep-r1/case060.i",
+          "input_sha256": "4191bce33bebd72f7b704c188192354b7270be5b99babbcf472dd1eb9469df57",
+          "execution_or_suite": "validation/evidence/reference-model/explicit-grain-WL-fixed-strip-sweep-r1.json",
+          "nonlinear_fields": [
+            "q"
+          ]
+        },
+        {
+          "input": ".agent-runtime/reference-model/wilson-landis/explicit-grain-WL-fixed-strip-sweep-r1/case061.i",
+          "input_sha256": "6b03d72a88396549ab6b5ad4e8c97392a0a7976d3082bbdb4e3df334f63239b5",
+          "execution_or_suite": "validation/evidence/reference-model/explicit-grain-WL-fixed-strip-sweep-r1.json",
+          "nonlinear_fields": [
+            "q"
+          ]
+        },
+        {
+          "input": ".agent-runtime/reference-model/wilson-landis/explicit-grain-WL-fixed-strip-sweep-r1/case062.i",
+          "input_sha256": "65139c3c92f18f2ab6a58a921375665440c7e8a7f77c3767974d249ba855afa9",
+          "execution_or_suite": "validation/evidence/reference-model/explicit-grain-WL-fixed-strip-sweep-r1.json",
+          "nonlinear_fields": [
+            "q"
+          ]
+        },
+        {
+          "input": ".agent-runtime/reference-model/wilson-landis/explicit-grain-WL-fixed-strip-sweep-r1/case063.i",
+          "input_sha256": "0462698358e3ef40f5ef10043ff0ccac9d92211a9d93b68fafe69458479fa36e",
+          "execution_or_suite": "validation/evidence/reference-model/explicit-grain-WL-fixed-strip-sweep-r1.json",
+          "nonlinear_fields": [
+            "q"
+          ]
+        },
+        {
+          "input": ".agent-runtime/reference-model/wilson-landis/explicit-grain-WL-fixed-strip-sweep-r1/case064.i",
+          "input_sha256": "38aee995422216c839ccd666e265e41e5043447849c0d3abc599a6e7f36bbf1c",
+          "execution_or_suite": "validation/evidence/reference-model/explicit-grain-WL-fixed-strip-sweep-r1.json",
+          "nonlinear_fields": [
+            "q"
+          ]
+        },
+        {
+          "input": ".agent-runtime/reference-model/wilson-landis/explicit-grain-WL-fixed-strip-sweep-r1/case065.i",
+          "input_sha256": "af66d069a11cf197dc41d23181d423ff24f92a263598ba9c6d774fe97a6c76a2",
+          "execution_or_suite": "validation/evidence/reference-model/explicit-grain-WL-fixed-strip-sweep-r1.json",
+          "nonlinear_fields": [
+            "q"
+          ]
+        },
+        {
+          "input": ".agent-runtime/reference-model/wilson-landis/explicit-grain-WL-fixed-strip-sweep-r1/case066.i",
+          "input_sha256": "4f0293e60f2dae8f0f011368d56eb51e5c3bca3cd10ecef0fb1229a39deebedf",
+          "execution_or_suite": "validation/evidence/reference-model/explicit-grain-WL-fixed-strip-sweep-r1.json",
+          "nonlinear_fields": [
+            "q"
+          ]
+        },
+        {
+          "input": ".agent-runtime/reference-model/wilson-landis/explicit-grain-WL-fixed-strip-sweep-r1/case067.i",
+          "input_sha256": "51720d859efaedc48fb431e604c02dc3833e6bc21c8ccfa3a833750013cf54bd",
+          "execution_or_suite": "validation/evidence/reference-model/explicit-grain-WL-fixed-strip-sweep-r1.json",
+          "nonlinear_fields": [
+            "q"
+          ]
+        },
+        {
+          "input": ".agent-runtime/reference-model/wilson-landis/explicit-grain-WL-fixed-strip-sweep-r1/case068.i",
+          "input_sha256": "f8cfef802d343ad3bc149a4cc694a933743e371b630328a015024d0fc56e59d9",
+          "execution_or_suite": "validation/evidence/reference-model/explicit-grain-WL-fixed-strip-sweep-r1.json",
+          "nonlinear_fields": [
+            "q"
+          ]
+        },
+        {
+          "input": ".agent-runtime/reference-model/wilson-landis/explicit-grain-WL-fixed-strip-sweep-r1/case069.i",
+          "input_sha256": "83edca15d37b8b619b90e2ab981824d8cb28f765b18cc5746e22e181034144a3",
+          "execution_or_suite": "validation/evidence/reference-model/explicit-grain-WL-fixed-strip-sweep-r1.json",
+          "nonlinear_fields": [
+            "q"
+          ]
+        },
+        {
+          "input": ".agent-runtime/reference-model/wilson-landis/explicit-grain-WL-fixed-strip-sweep-r1/case070.i",
+          "input_sha256": "66a220dda12a11cca2cc9bb5db5d119b2a1c1effd1065f91a8dc37cbf5463968",
+          "execution_or_suite": "validation/evidence/reference-model/explicit-grain-WL-fixed-strip-sweep-r1.json",
+          "nonlinear_fields": [
+            "q"
+          ]
+        },
+        {
+          "input": ".agent-runtime/reference-model/wilson-landis/explicit-grain-WL-fixed-strip-sweep-r1/case071.i",
+          "input_sha256": "7ca9f488eb1e90dc69eb39f102022f7172c400ed314fe79862614b6197c6b1a8",
+          "execution_or_suite": "validation/evidence/reference-model/explicit-grain-WL-fixed-strip-sweep-r1.json",
+          "nonlinear_fields": [
+            "q"
+          ]
+        },
+        {
+          "input": ".agent-runtime/reference-model/wilson-landis/explicit-grain-WL-fixed-strip-sweep-r1/case072.i",
+          "input_sha256": "c216e734cc69ff60877b8816b25d1330b734364b502ab454e99bb0c50c081dc5",
+          "execution_or_suite": "validation/evidence/reference-model/explicit-grain-WL-fixed-strip-sweep-r1.json",
+          "nonlinear_fields": [
+            "q"
+          ]
+        },
+        {
+          "input": ".agent-runtime/reference-model/wilson-landis/explicit-grain-WL-fixed-strip-sweep-r1/case073.i",
+          "input_sha256": "ce59d920b7eafc867862ccbcaacb56d5c6e84dc83a0ad04f58ee68493f8db356",
+          "execution_or_suite": "validation/evidence/reference-model/explicit-grain-WL-fixed-strip-sweep-r1.json",
+          "nonlinear_fields": [
+            "q"
+          ]
+        },
+        {
+          "input": ".agent-runtime/reference-model/wilson-landis/explicit-grain-WL-fixed-strip-sweep-r1/case074.i",
+          "input_sha256": "e7d5f285883e66416f84f26cbb4e3c3f592bf96c93940807cfee059414ae6efa",
+          "execution_or_suite": "validation/evidence/reference-model/explicit-grain-WL-fixed-strip-sweep-r1.json",
+          "nonlinear_fields": [
+            "q"
+          ]
+        },
+        {
+          "input": ".agent-runtime/reference-model/wilson-landis/explicit-grain-WL-fixed-strip-sweep-r1/case075.i",
+          "input_sha256": "693d7ae8f980d7df588c8bba089ea67487e84dcd571708afa4f0b6203184f4f2",
+          "execution_or_suite": "validation/evidence/reference-model/explicit-grain-WL-fixed-strip-sweep-r1.json",
+          "nonlinear_fields": [
+            "q"
+          ]
+        },
+        {
+          "input": ".agent-runtime/reference-model/wilson-landis/explicit-grain-WL-fixed-strip-sweep-r1/case076.i",
+          "input_sha256": "30954093cbdec216f42c590504cb2f66cf60c89719a87cc0528c1e7031120300",
+          "execution_or_suite": "validation/evidence/reference-model/explicit-grain-WL-fixed-strip-sweep-r1.json",
+          "nonlinear_fields": [
+            "q"
+          ]
+        },
+        {
+          "input": ".agent-runtime/reference-model/wilson-landis/explicit-grain-WL-fixed-strip-sweep-r1/case077.i",
+          "input_sha256": "37fc2d43c1e1ee02bcf8d10c2960b7d5284bdd90610cb301b7269258471fd1cf",
+          "execution_or_suite": "validation/evidence/reference-model/explicit-grain-WL-fixed-strip-sweep-r1.json",
+          "nonlinear_fields": [
+            "q"
+          ]
+        }
+      ]
+    },
+    "explicit-grain-WL-figure04-explicit-labeled-r2": {
+      "figure": "fig:wl-consolidation-current",
+      "input_count": 3,
+      "inputs": [
+        {
+          "input": ".agent-runtime/reference-model/explicit-grain-WL-consolidation-n100-t40-r1/flow.i",
+          "input_sha256": "1e6d47e50c62da98e75166ec0e9208ce8c10da44c44d0025814faaf0c53786c4",
+          "execution_or_suite": "validation/evidence/reference-model/explicit-grain-WL-consolidation-n100-t40-r1.json",
+          "nonlinear_fields": [
+            "u",
+            "vs",
+            "q",
+            "pw",
+            "pressure_cell",
+            "pressure_gauge"
+          ]
+        },
+        {
+          "input": ".agent-runtime/reference-model/explicit-grain-WL-consolidation-n200-t80-r1/flow.i",
+          "input_sha256": "8460ad963522101c778479cb7b9f1bd427114baf9c62452ce8d6635035ba7b3a",
+          "execution_or_suite": "validation/evidence/reference-model/explicit-grain-WL-consolidation-n200-t80-r1.json",
+          "nonlinear_fields": [
+            "u",
+            "vs",
+            "q",
+            "pw",
+            "pressure_cell",
+            "pressure_gauge"
+          ]
+        },
+        {
+          "input": ".agent-runtime/reference-model/explicit-grain-WL-consolidation-n400-t160-r1/flow.i",
+          "input_sha256": "fbf5c973e50f8652b8734bebcec135ea110630dcfb756957c12f55b2741ffa2c",
+          "execution_or_suite": "validation/evidence/reference-model/explicit-grain-WL-consolidation-n400-t160-r1.json",
+          "nonlinear_fields": [
+            "u",
+            "vs",
+            "q",
+            "pw",
+            "pressure_cell",
+            "pressure_gauge"
+          ]
+        }
+      ]
+    },
+    "explicit-grain-WL-figure04-diffuse-labeled-r2": {
+      "figure": "fig:wl-diffuse-consolidation-current",
+      "input_count": 4,
+      "inputs": [
+        {
+          "input": ".agent-runtime/reference-model/explicit-grain-WL-reservoir-n1600-t320-r1/flow.i",
+          "input_sha256": "11706c674b5873be021110324dfbc98aba1ee17efa1dc453311a9b0fc8238958",
+          "execution_or_suite": "validation/evidence/reference-model/explicit-grain-WL-reservoir-n1600-t320-r1.json",
+          "nonlinear_fields": [
+            "damage",
+            "u",
+            "vs",
+            "q",
+            "pw",
+            "pressure_cell"
+          ]
+        },
+        {
+          "input": ".agent-runtime/reference-model/explicit-grain-WL-reservoir-n400-t80-r1/flow.i",
+          "input_sha256": "186c40d4fdaa2ff4ad23edfba55412f72ab66f4dd5a55dafb860ff23f130cdd7",
+          "execution_or_suite": "validation/evidence/reference-model/explicit-grain-WL-reservoir-n400-t80-r1.json",
+          "nonlinear_fields": [
+            "damage",
+            "u",
+            "vs",
+            "q",
+            "pw",
+            "pressure_cell"
+          ]
+        },
+        {
+          "input": ".agent-runtime/reference-model/explicit-grain-WL-reservoir-n800-t160-r1/flow.i",
+          "input_sha256": "ab04575083bd52826359c861f6a7b33a1af4103fdc9157c13d602ca64e2d675c",
+          "execution_or_suite": "validation/evidence/reference-model/explicit-grain-WL-reservoir-n800-t160-r1.json",
+          "nonlinear_fields": [
+            "damage",
+            "u",
+            "vs",
+            "q",
+            "pw",
+            "pressure_cell"
+          ]
+        },
+        {
+          "input": ".agent-runtime/reference-model/explicit-grain-WL-reservoir-n800-t320-r1/flow.i",
+          "input_sha256": "0453045649292429fc03f5ff546eb0c884c3258e473a7362c71d2ad0fd1b034d",
+          "execution_or_suite": "validation/evidence/reference-model/explicit-grain-WL-reservoir-n800-t320-r1.json",
+          "nonlinear_fields": [
+            "damage",
+            "u",
+            "vs",
+            "q",
+            "pw",
+            "pressure_cell"
+          ]
+        }
+      ]
+    },
+    "hydraulic-small-opening-coupled-prefix-figure-r4": {
+      "figure": "fig:hydraulic-limit-prefix",
+      "input_count": 6,
+      "inputs": [
+        {
+          "input": ".agent-runtime/reference-model/wilson-landis/circular-kgd-hydraulic-eta0p01-two-step-r1/flow.i",
+          "input_sha256": "b9570c53b08ad3fbe7c957a95823c244e65cb915d941ae0c7ce59d473d58522e",
+          "execution_or_suite": "validation/evidence/reference-model/circular-kgd-hydraulic-eta0p01-two-step-r1.json",
+          "nonlinear_fields": [
+            "ux",
+            "uy",
+            "qx",
+            "qy",
+            "d",
+            "pw",
+            "pressure_cell",
+            "pressure_gauge",
+            "amplitudes",
+            "normal_reaction_w"
+          ]
+        },
+        {
+          "input": ".agent-runtime/reference-model/wilson-landis/circular-kgd-hydraulic-eta0p0625-two-step-r1/flow.i",
+          "input_sha256": "c572414350a621fea8395b74e9493c91e01e8d7cf982aa10206871068d2ecb5f",
+          "execution_or_suite": "validation/evidence/reference-model/circular-kgd-hydraulic-eta0p0625-two-step-r1.json",
+          "nonlinear_fields": [
+            "ux",
+            "uy",
+            "qx",
+            "qy",
+            "d",
+            "pw",
+            "pressure_cell",
+            "pressure_gauge",
+            "amplitudes",
+            "normal_reaction_w"
+          ]
+        },
+        {
+          "input": ".agent-runtime/reference-model/wilson-landis/circular-kgd-hydraulic-eta0p125-two-step-r1/flow.i",
+          "input_sha256": "f24e2c90841ac7a2c71251b4551092ae5fbc1f931a0ed40ae8d42e9839d1d158",
+          "execution_or_suite": "validation/evidence/reference-model/circular-kgd-hydraulic-eta0p125-two-step-r1.json",
+          "nonlinear_fields": [
+            "ux",
+            "uy",
+            "qx",
+            "qy",
+            "d",
+            "pw",
+            "pressure_cell",
+            "pressure_gauge",
+            "amplitudes",
+            "normal_reaction_w"
+          ]
+        },
+        {
+          "input": ".agent-runtime/reference-model/wilson-landis/circular-kgd-hydraulic-eta0p25-two-step-r1/flow.i",
+          "input_sha256": "29fea4371f9d896f3f85ec0e1ba4549ae4eb1682f8992ea7bcd9b4e4d4b867f9",
+          "execution_or_suite": "validation/evidence/reference-model/circular-kgd-hydraulic-eta0p25-two-step-r1.json",
+          "nonlinear_fields": [
+            "ux",
+            "uy",
+            "qx",
+            "qy",
+            "d",
+            "pw",
+            "pressure_cell",
+            "pressure_gauge",
+            "amplitudes",
+            "normal_reaction_w"
+          ]
+        },
+        {
+          "input": ".agent-runtime/reference-model/wilson-landis/circular-kgd-hydraulic-eta0p5-two-step-r1/flow.i",
+          "input_sha256": "c1a551749c4c545006218eadcd6c520c4e91efa77e0f6becff41c249b096b605",
+          "execution_or_suite": "validation/evidence/reference-model/circular-kgd-hydraulic-eta0p5-two-step-r1.json",
+          "nonlinear_fields": [
+            "ux",
+            "uy",
+            "qx",
+            "qy",
+            "d",
+            "pw",
+            "pressure_cell",
+            "pressure_gauge",
+            "amplitudes",
+            "normal_reaction_w"
+          ]
+        },
+        {
+          "input": ".agent-runtime/reference-model/wilson-landis/one-solid-circular-kgd-R30-h0p5-m4-r6/flow.i",
+          "input_sha256": "541946505a972557ef3436188cb8d43cd5d0880ed4897a2fde82a07f7902686f",
+          "execution_or_suite": "validation/evidence/reference-model/one-solid-circular-kgd-R30-h0p5-m4-r6.json",
+          "nonlinear_fields": [
+            "ux",
+            "uy",
+            "qx",
+            "qy",
+            "d",
+            "pw",
+            "pressure_cell",
+            "pressure_gauge",
+            "amplitudes",
+            "normal_reaction_w"
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "scope": "Completed selected damage/scalar actions at accepted benchmark fields with unchanged material roundoff allowance, and source-matched physical tight-matrix linear-accuracy control. Preserve prior failures; no full Jacobian or physical propagation acceptance.",
+  "classification": "progress",
+  "observed_unix": 1796580174.8704593,
+  "checks": {
+    "WL-accepted25-scalar-actions-r1": {
+      "receipt": "validation/evidence/reference-model/WL-accepted25-scalar-actions-r1.json",
+      "sha256": "8eaf1298d25ddf7725cd02520ff0369dddd2decba199cfef89e50ecc408f7dda",
+      "diagnostic_complete_or_qualified": true
+    },
+    "WL-accepted25-roundoff-damage-actions-r1": {
+      "receipt": "validation/evidence/reference-model/WL-accepted25-roundoff-damage-actions-r1.json",
+      "sha256": "b34b49eb2bc27da7a13c0abf8ad5636da91ac72191d00b17ad02fc96414a9c46",
+      "diagnostic_complete_or_qualified": true
+    },
+    "roundoff-bounded-direction-r1": {
+      "receipt": "validation/evidence/reference-model/roundoff-bounded-direction-r1.json",
+      "sha256": "dc77be812b1743737a438ee8bd082678a479b2bff8393022a1d819a37976be65",
+      "diagnostic_complete_or_qualified": true
+    }
+  },
+  "base_fields_clipped": false,
+  "best_damage_global_relative_error": 1.86588027978837e-09,
+  "maximum_scalar_direction_relative_error": 5.000942356565644e-13,
+  "verified_physical_krylov_workers": [
+    {
+      "pid": 968707,
+      "birth_ticks": 3191800,
+      "cpu_ticks": 28770,
+      "libraries": {
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/damaged-grain-compliance-cohort-r1/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "f79f04a964e664433c6c673316f7dcf7b783399ac11807743939f6bba34284a5"
+      }
+    }
+  ],
+  "initial_krylov_recursive_residual": 2.467829871628e-18,
+  "initial_krylov_recomputed_true_residual": 4.48785340524e-11,
+  "initial_true_relative_linear_residual": 3.40781056974e-07,
+  "linear_solver_remedy_adopted": false,
+  "full_Jacobian_certified": false,
+  "bindings": {
+    "validation/reference_model/verify_roundoff_bounded_direction.py": "20017c887a7d789dbe3d0eb7c61134c67ceb936b1028919627a09b01f0f23bd1",
+    "validation/reference_model/wilson_landis/probe_circular_roundoff_damage.py": "8290907e0ab0fc387297024e57488e22275bb65bc871dec967198a014f74d4b1",
+    "validation/reference_model/prepared_compliant_krylov_control.py": "05bc5467339797fa27b8bc443c043a7806ad9eedf2a45c3d76f621cf1df4dbad",
+    "validation/verification-matrix.md": "651f87fabfbdf49aff635bc507bea9c07bd1928d21624b87871a0305f2a45c64",
+    "validation/theory_traceability.yml": "a1c29e98098472ea293a4c7d4700702c643e407c3b7c318fca18e539cbbfce3c",
+    "moose_app/EQUATION_MAP.md": "61643fdbad80c8c2d1843cc0ec41960641449701e083a85106802bbceb6b0811",
+    ".agent-runtime/reference-model/physical-grain-tight-water-n24-krylov-r1/linear-accuracy-input-control.json": "77477abade4c5b342a773529e150f86855c3613eae372fd1be6532f4aa70cc60",
+    ".agent-runtime/detached-launches/physical-grain-tight-water-n24-krylov-r1-pipeline-launch.json": "304832ebea8b96665c34157c866bd9ef0b468b258f52ebdc81379e421fb6123b",
+    ".agent-runtime/detached-launches/WL-accepted25-roundoff-damage-actions-r1.json": "e39a9538965395825c8835a86342cc70c1e652c0cecb86e315a174ae86dc2bfe"
+  }
+}

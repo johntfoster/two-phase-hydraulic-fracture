@@ -1,0 +1,52 @@
+{
+  "scope": "Audit discrete damage-constraint work in a completed KGD history.\n\nEquation trace: ct-irreversibility. For unscaled damage derivative r_i,\nr_i + lambda_i^+ - lambda_i^- = 0. The endpoint cone work in a finite\nbackward-Euler advance is D_c = -sum_active r_i (d_i-d_i_old)/dt.\nIt vanishes for continuous admissible evolution, but can be positive when\nan endpoint first reaches the upper bound. Reconstruct it from the damage\nderivative, independently of the measured aggregate work discrepancy.\nRetain the original weak-work tolerance, all signed material BE remainders,\nand every failed short-run work record.\n",
+  "case": "KGD-viscosity-target50-saved-state-n3-r3",
+  "passed": true,
+  "relative_work_gate": 2e-06,
+  "signed_initial_prescribed_seed_correction_accounted": true,
+  "physical_heat_unchanged": true,
+  "all_noninitial_saved_states_audited": true,
+  "original_short_run_work_gate_passed": false,
+  "original_records_unchanged": true,
+  "boundary_work_and_flux_gates_passed": true,
+  "records": [
+    {
+      "time": 2103859.6507507153,
+      "comparison_time": 2.1038596507507155,
+      "original_short_run_gate_passed": false,
+      "original_relative_weak_work_defect": 0.0001851298365918413,
+      "discrete_constraint_work": 9.034114845241596e-19,
+      "constraint_accounted_absolute_work_defect": 2.443896987349974e-25,
+      "constraint_accounted_relative_work_defect": 5.008106884546931e-11,
+      "wrong_constraint_sign_relative_defect": 0.0003702596231026138,
+      "omitted_seed_correction_relative_defect": 5.008106884546931e-11,
+      "wrong_seed_correction_sign_relative_defect": 5.008106884546931e-11,
+      "passed": true,
+      "fixed_seed_test_power": 0.0,
+      "maximum_fixed_seed_increment": 0.0,
+      "initial_seed_roundoff_correction_accounted": false,
+      "upper_active_vertices": 87,
+      "upper_test_power": -9.034114846699991e-19,
+      "lower_test_power": 1.4583940821977983e-28,
+      "inactive_test_power": -7.193816616019676e-29,
+      "nodal_test_power": -9.034114845960998e-19,
+      "direct_test_power": -9.034114845960864e-19
+    }
+  ],
+  "total_rows": 1,
+  "full_KGD_agreement_verified": false,
+  "physical_opening_resolution_verified": false,
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/verify_kgd_constraint_work_r2.py": "88fb2cfad147abcf3302093f34eb82598c1fdb9ad7119bff7b7aca135c6c6a76",
+    "validation/evidence/reference-model/KGD-viscosity-target50-saved-state-n3-r3-replay-initial-source-work-r1.json": "bce3a4d37363d1cfa523d4d45af0d7edac28439414f2f52311062ce55f40987a",
+    "validation/evidence/reference-model/KGD-viscosity-target50-saved-state-n3-r3-original-audits-r2-damage-history.json": "a7429bc3bfaa7031d62984d7896395ed8676ca752f10179caaeeedee6022a338",
+    "validation/evidence/reference-model/KGD-viscosity-target50-saved-state-n3-r3.json": "a01861b63c45b91c8f4fcf5971f831de3ea8449d3e58212132e551cd9f7b83ca",
+    "build/reference-model/wilson-landis/KGD-viscosity-target50-saved-state-n3-r3.e": "38ba104535791dc9d43704b4cf09d3d595a030b1e857cc6c81dc357a66a16657",
+    ".agent-runtime/reference-model/wilson-landis/KGD-viscosity-target50-saved-state-n3-r3/flow.i": "e7a929ced8e80cf50731f5c721374d8f1e49a5c873340cc2e5439c425f1be760",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/pressure_potential_direction.py": "11e719fbb6a1a5b3d0ee83713572d4ccc026ec8cfac6770d7008ffd6327e355f",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/circular_kgd_fields.py": "119d62f335eec0be4f7ab3dd709559cb5eb7ee26a0bdd961b80c51c824cad520",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/batched_pressure_potential.py": "2baa47fcebd1e163fb37d81a18c929f89560c941bcdca8813921f5b8729d6cde",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/kgd_seed_correction_work.py": "970e340633bb1808fb744ea6b3d023a3013210aaea1fba1245c8d7e0911f5b45",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/kgd_prescribed_seed_equivalence.py": "328e5e9cd92b6b5f1af20635e840828c030aadff8915caee39c1b96600745bc7"
+  }
+}

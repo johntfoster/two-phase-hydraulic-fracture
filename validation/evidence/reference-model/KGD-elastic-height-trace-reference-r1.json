@@ -1,0 +1,596 @@
+{
+  "scope": "Elastic upper-half-plane traces for a uniformly pressurized central crack.\n\nThis analytical reference resolves the difference between crack-surface\nopening and displacement at a documented height. It supplies no alternative\nMOOSE solid and does not identify physical sides in a diffuse crack.\n\nFor the upper surface, uy(x,0)=2p/Eprime sqrt(a^2-x^2) inside the crack.\nFourier transformation of the plane-strain Navier equations with zero shear\ntraction gives uy_hat(k,y)=[1+|k|y/(2(1-nu))] exp(-|k|y) uy_hat(k,0).\nThe Laplace transform of J1(a k)/k evaluates the inverse in closed form.\n",
+  "passed": true,
+  "checks": {
+    "surface_displacement_relative": 1.7746531723547897e-16,
+    "surface_normal_traction_relative": 0.0,
+    "unopened_ligament_displacement_relative": 0.0,
+    "whole_line_zero_shear_relative": 0.0,
+    "full_crack_volume_relative": 1.964833562810283e-16,
+    "analytical_gradient_vs_fourth_order_difference": 3.364751288050543e-12,
+    "normalized_stress_divergence": 4.043468991005487e-11,
+    "closed_form_vs_independent_Fourier_integral": 7.790727426637527e-12
+  },
+  "gates": {
+    "surface_displacement_relative": 1e-08,
+    "surface_normal_traction_relative": 1e-08,
+    "unopened_ligament_displacement_relative": 1e-08,
+    "whole_line_zero_shear_relative": 1e-08,
+    "full_crack_volume_relative": 1e-08,
+    "analytical_gradient_vs_fourth_order_difference": 1e-08,
+    "normalized_stress_divergence": 1e-08,
+    "closed_form_vs_independent_Fourier_integral": 1e-08
+  },
+  "sampling_height_biases": [
+    {
+      "half_length": 5.0,
+      "x_over_half_length": 0.0,
+      "reference_height": 0.1,
+      "trace_over_surface_displacement": 0.9932666999880044,
+      "relative_trace_bias": -0.006733300011995582
+    },
+    {
+      "half_length": 5.0,
+      "x_over_half_length": 0.0,
+      "reference_height": 0.5,
+      "trace_over_surface_displacement": 0.9650206475106894,
+      "relative_trace_bias": -0.034979352489310625
+    },
+    {
+      "half_length": 5.0,
+      "x_over_half_length": 0.0,
+      "reference_height": 1.0,
+      "trace_over_surface_displacement": 0.9269884180334658,
+      "relative_trace_bias": -0.07301158196653422
+    },
+    {
+      "half_length": 5.0,
+      "x_over_half_length": 0.0,
+      "reference_height": 2.0,
+      "trace_over_surface_displacement": 0.8446621143991397,
+      "relative_trace_bias": -0.1553378856008603
+    },
+    {
+      "half_length": 5.0,
+      "x_over_half_length": 0.0,
+      "reference_height": 4.0,
+      "trace_over_surface_displacement": 0.6807874887908767,
+      "relative_trace_bias": -0.3192125112091233
+    },
+    {
+      "half_length": 5.0,
+      "x_over_half_length": 0.5,
+      "reference_height": 0.1,
+      "trace_over_surface_displacement": 0.9921836882889085,
+      "relative_trace_bias": -0.007816311711091517
+    },
+    {
+      "half_length": 5.0,
+      "x_over_half_length": 0.5,
+      "reference_height": 0.5,
+      "trace_over_surface_displacement": 0.9586741319340368,
+      "relative_trace_bias": -0.041325868065963216
+    },
+    {
+      "half_length": 5.0,
+      "x_over_half_length": 0.5,
+      "reference_height": 1.0,
+      "trace_over_surface_displacement": 0.9130101913424825,
+      "relative_trace_bias": -0.0869898086575175
+    },
+    {
+      "half_length": 5.0,
+      "x_over_half_length": 0.5,
+      "reference_height": 2.0,
+      "trace_over_surface_displacement": 0.8200502718283039,
+      "relative_trace_bias": -0.17994972817169608
+    },
+    {
+      "half_length": 5.0,
+      "x_over_half_length": 0.5,
+      "reference_height": 4.0,
+      "trace_over_surface_displacement": 0.6662096941901963,
+      "relative_trace_bias": -0.3337903058098038
+    },
+    {
+      "half_length": 5.0,
+      "x_over_half_length": 0.9,
+      "reference_height": 0.1,
+      "trace_over_surface_displacement": 0.9829634171860514,
+      "relative_trace_bias": -0.01703658281394861
+    },
+    {
+      "half_length": 5.0,
+      "x_over_half_length": 0.9,
+      "reference_height": 0.5,
+      "trace_over_surface_displacement": 0.9119668309344662,
+      "relative_trace_bias": -0.08803316906553386
+    },
+    {
+      "half_length": 5.0,
+      "x_over_half_length": 0.9,
+      "reference_height": 1.0,
+      "trace_over_surface_displacement": 0.877706201675687,
+      "relative_trace_bias": -0.12229379832431302
+    },
+    {
+      "half_length": 5.0,
+      "x_over_half_length": 0.9,
+      "reference_height": 2.0,
+      "trace_over_surface_displacement": 0.8758852375665693,
+      "relative_trace_bias": -0.12411476243343061
+    },
+    {
+      "half_length": 5.0,
+      "x_over_half_length": 0.9,
+      "reference_height": 4.0,
+      "trace_over_surface_displacement": 0.8643613892169683,
+      "relative_trace_bias": -0.13563861078303172
+    },
+    {
+      "half_length": 5.0,
+      "x_over_half_length": 0.99,
+      "reference_height": 0.1,
+      "trace_over_surface_displacement": 0.9897787012251237,
+      "relative_trace_bias": -0.010221298774876342
+    },
+    {
+      "half_length": 5.0,
+      "x_over_half_length": 0.99,
+      "reference_height": 0.5,
+      "trace_over_surface_displacement": 1.4064618747353252,
+      "relative_trace_bias": 0.4064618747353252
+    },
+    {
+      "half_length": 5.0,
+      "x_over_half_length": 0.99,
+      "reference_height": 1.0,
+      "trace_over_surface_displacement": 1.7379613670994167,
+      "relative_trace_bias": 0.7379613670994168
+    },
+    {
+      "half_length": 5.0,
+      "x_over_half_length": 0.99,
+      "reference_height": 2.0,
+      "trace_over_surface_displacement": 2.0961783104529363,
+      "relative_trace_bias": 1.0961783104529366
+    },
+    {
+      "half_length": 5.0,
+      "x_over_half_length": 0.99,
+      "reference_height": 4.0,
+      "trace_over_surface_displacement": 2.3298032974215244,
+      "relative_trace_bias": 1.3298032974215244
+    },
+    {
+      "half_length": 25.0,
+      "x_over_half_length": 0.0,
+      "reference_height": 0.1,
+      "trace_over_surface_displacement": 0.9986640000533324,
+      "relative_trace_bias": -0.001335999946667515
+    },
+    {
+      "half_length": 25.0,
+      "x_over_half_length": 0.0,
+      "reference_height": 0.5,
+      "trace_over_surface_displacement": 0.9932666999880044,
+      "relative_trace_bias": -0.006733300011995581
+    },
+    {
+      "half_length": 25.0,
+      "x_over_half_length": 0.0,
+      "reference_height": 1.0,
+      "trace_over_surface_displacement": 0.986400532566441,
+      "relative_trace_bias": -0.013599467433559003
+    },
+    {
+      "half_length": 25.0,
+      "x_over_half_length": 0.0,
+      "reference_height": 2.0,
+      "trace_over_surface_displacement": 0.9722751511303352,
+      "relative_trace_bias": -0.027724848869664705
+    },
+    {
+      "half_length": 25.0,
+      "x_over_half_length": 0.0,
+      "reference_height": 4.0,
+      "trace_over_surface_displacement": 0.9425334586423946,
+      "relative_trace_bias": -0.05746654135760541
+    },
+    {
+      "half_length": 25.0,
+      "x_over_half_length": 0.5,
+      "reference_height": 0.1,
+      "trace_over_surface_displacement": 0.9984556588785203,
+      "relative_trace_bias": -0.0015443411214797116
+    },
+    {
+      "half_length": 25.0,
+      "x_over_half_length": 0.5,
+      "reference_height": 0.5,
+      "trace_over_surface_displacement": 0.9921836882889085,
+      "relative_trace_bias": -0.007816311711091517
+    },
+    {
+      "half_length": 25.0,
+      "x_over_half_length": 0.5,
+      "reference_height": 1.0,
+      "trace_over_surface_displacement": 0.9841332706352404,
+      "relative_trace_bias": -0.015866729364759618
+    },
+    {
+      "half_length": 25.0,
+      "x_over_half_length": 0.5,
+      "reference_height": 2.0,
+      "trace_over_surface_displacement": 0.9673644139532899,
+      "relative_trace_bias": -0.03263558604671014
+    },
+    {
+      "half_length": 25.0,
+      "x_over_half_length": 0.5,
+      "reference_height": 4.0,
+      "trace_over_surface_displacement": 0.9316210449979108,
+      "relative_trace_bias": -0.06837895500208929
+    },
+    {
+      "half_length": 25.0,
+      "x_over_half_length": 0.9,
+      "reference_height": 0.1,
+      "trace_over_surface_displacement": 0.9968674279256159,
+      "relative_trace_bias": -0.0031325720743840854
+    },
+    {
+      "half_length": 25.0,
+      "x_over_half_length": 0.9,
+      "reference_height": 0.5,
+      "trace_over_surface_displacement": 0.9829634171860511,
+      "relative_trace_bias": -0.017036582813948944
+    },
+    {
+      "half_length": 25.0,
+      "x_over_half_length": 0.9,
+      "reference_height": 1.0,
+      "trace_over_surface_displacement": 0.9635322904429551,
+      "relative_trace_bias": -0.03646770955704493
+    },
+    {
+      "half_length": 25.0,
+      "x_over_half_length": 0.9,
+      "reference_height": 2.0,
+      "trace_over_surface_displacement": 0.9265307530416055,
+      "relative_trace_bias": -0.07346924695839455
+    },
+    {
+      "half_length": 25.0,
+      "x_over_half_length": 0.9,
+      "reference_height": 4.0,
+      "trace_over_surface_displacement": 0.8854044111233815,
+      "relative_trace_bias": -0.1145955888766185
+    },
+    {
+      "half_length": 25.0,
+      "x_over_half_length": 0.99,
+      "reference_height": 0.1,
+      "trace_over_surface_displacement": 0.9852674071448976,
+      "relative_trace_bias": -0.014732592855102391
+    },
+    {
+      "half_length": 25.0,
+      "x_over_half_length": 0.99,
+      "reference_height": 0.5,
+      "trace_over_surface_displacement": 0.989778701225122,
+      "relative_trace_bias": -0.010221298774877978
+    },
+    {
+      "half_length": 25.0,
+      "x_over_half_length": 0.99,
+      "reference_height": 1.0,
+      "trace_over_surface_displacement": 1.100802412711417,
+      "relative_trace_bias": 0.100802412711417
+    },
+    {
+      "half_length": 25.0,
+      "x_over_half_length": 0.99,
+      "reference_height": 2.0,
+      "trace_over_surface_displacement": 1.316250550050257,
+      "relative_trace_bias": 0.31625055005025715
+    },
+    {
+      "half_length": 25.0,
+      "x_over_half_length": 0.99,
+      "reference_height": 4.0,
+      "trace_over_surface_displacement": 1.6243557114469316,
+      "relative_trace_bias": 0.6243557114469315
+    },
+    {
+      "half_length": 50.0,
+      "x_over_half_length": 0.0,
+      "reference_height": 0.1,
+      "trace_over_surface_displacement": 0.99933266667,
+      "relative_trace_bias": -0.0006673333300000194
+    },
+    {
+      "half_length": 50.0,
+      "x_over_half_length": 0.0,
+      "reference_height": 0.5,
+      "trace_over_surface_displacement": 0.9966500020831458,
+      "relative_trace_bias": -0.00334999791685419
+    },
+    {
+      "half_length": 50.0,
+      "x_over_half_length": 0.0,
+      "reference_height": 1.0,
+      "trace_over_surface_displacement": 0.9932666999880044,
+      "relative_trace_bias": -0.006733300011995581
+    },
+    {
+      "half_length": 50.0,
+      "x_over_half_length": 0.0,
+      "reference_height": 2.0,
+      "trace_over_surface_displacement": 0.986400532566441,
+      "relative_trace_bias": -0.013599467433559003
+    },
+    {
+      "half_length": 50.0,
+      "x_over_half_length": 0.0,
+      "reference_height": 4.0,
+      "trace_over_surface_displacement": 0.9722751511303352,
+      "relative_trace_bias": -0.027724848869664705
+    },
+    {
+      "half_length": 50.0,
+      "x_over_half_length": 0.5,
+      "reference_height": 0.1,
+      "trace_over_surface_displacement": 0.9992290144769653,
+      "relative_trace_bias": -0.0007709855230347048
+    },
+    {
+      "half_length": 50.0,
+      "x_over_half_length": 0.5,
+      "reference_height": 0.5,
+      "trace_over_surface_displacement": 0.9961213817397584,
+      "relative_trace_bias": -0.0038786182602416437
+    },
+    {
+      "half_length": 50.0,
+      "x_over_half_length": 0.5,
+      "reference_height": 1.0,
+      "trace_over_surface_displacement": 0.9921836882889085,
+      "relative_trace_bias": -0.007816311711091517
+    },
+    {
+      "half_length": 50.0,
+      "x_over_half_length": 0.5,
+      "reference_height": 2.0,
+      "trace_over_surface_displacement": 0.9841332706352404,
+      "relative_trace_bias": -0.015866729364759618
+    },
+    {
+      "half_length": 50.0,
+      "x_over_half_length": 0.5,
+      "reference_height": 4.0,
+      "trace_over_surface_displacement": 0.9673644139532899,
+      "relative_trace_bias": -0.03263558604671014
+    },
+    {
+      "half_length": 50.0,
+      "x_over_half_length": 0.9,
+      "reference_height": 0.1,
+      "trace_over_surface_displacement": 0.9984521053944571,
+      "relative_trace_bias": -0.0015478946055429346
+    },
+    {
+      "half_length": 50.0,
+      "x_over_half_length": 0.9,
+      "reference_height": 0.5,
+      "trace_over_surface_displacement": 0.9918978434257568,
+      "relative_trace_bias": -0.008102156574243173
+    },
+    {
+      "half_length": 50.0,
+      "x_over_half_length": 0.9,
+      "reference_height": 1.0,
+      "trace_over_surface_displacement": 0.9829634171860511,
+      "relative_trace_bias": -0.017036582813948944
+    },
+    {
+      "half_length": 50.0,
+      "x_over_half_length": 0.9,
+      "reference_height": 2.0,
+      "trace_over_surface_displacement": 0.9635322904429551,
+      "relative_trace_bias": -0.03646770955704493
+    },
+    {
+      "half_length": 50.0,
+      "x_over_half_length": 0.9,
+      "reference_height": 4.0,
+      "trace_over_surface_displacement": 0.9265307530416055,
+      "relative_trace_bias": -0.07346924695839455
+    },
+    {
+      "half_length": 50.0,
+      "x_over_half_length": 0.99,
+      "reference_height": 0.1,
+      "trace_over_surface_displacement": 0.993691440326259,
+      "relative_trace_bias": -0.0063085596737410005
+    },
+    {
+      "half_length": 50.0,
+      "x_over_half_length": 0.99,
+      "reference_height": 0.5,
+      "trace_over_surface_displacement": 0.9675180304535981,
+      "relative_trace_bias": -0.03248196954640191
+    },
+    {
+      "half_length": 50.0,
+      "x_over_half_length": 0.99,
+      "reference_height": 1.0,
+      "trace_over_surface_displacement": 0.989778701225122,
+      "relative_trace_bias": -0.010221298774877978
+    },
+    {
+      "half_length": 50.0,
+      "x_over_half_length": 0.99,
+      "reference_height": 2.0,
+      "trace_over_surface_displacement": 1.100802412711417,
+      "relative_trace_bias": 0.100802412711417
+    },
+    {
+      "half_length": 50.0,
+      "x_over_half_length": 0.99,
+      "reference_height": 4.0,
+      "trace_over_surface_displacement": 1.316250550050257,
+      "relative_trace_bias": 0.31625055005025715
+    },
+    {
+      "half_length": 75.0,
+      "x_over_half_length": 0.0,
+      "reference_height": 0.1,
+      "trace_over_surface_displacement": 0.9995552592599178,
+      "relative_trace_bias": -0.0004447407400821808
+    },
+    {
+      "half_length": 75.0,
+      "x_over_half_length": 0.0,
+      "reference_height": 0.5,
+      "trace_over_surface_displacement": 0.9977703707818765,
+      "relative_trace_bias": -0.002229629218123484
+    },
+    {
+      "half_length": 75.0,
+      "x_over_half_length": 0.0,
+      "reference_height": 1.0,
+      "trace_over_surface_displacement": 0.9955259325092349,
+      "relative_trace_bias": -0.004474067490765065
+    },
+    {
+      "half_length": 75.0,
+      "x_over_half_length": 0.0,
+      "reference_height": 2.0,
+      "trace_over_surface_displacement": 0.9909926978750062,
+      "relative_trace_bias": -0.009007302124993828
+    },
+    {
+      "half_length": 75.0,
+      "x_over_half_length": 0.0,
+      "reference_height": 4.0,
+      "trace_over_surface_displacement": 0.9817498294407805,
+      "relative_trace_bias": -0.018250170559219518
+    },
+    {
+      "half_length": 75.0,
+      "x_over_half_length": 0.5,
+      "reference_height": 0.1,
+      "trace_over_surface_displacement": 0.999486273015911,
+      "relative_trace_bias": -0.0005137269840890461
+    },
+    {
+      "half_length": 75.0,
+      "x_over_half_length": 0.5,
+      "reference_height": 0.5,
+      "trace_over_surface_displacement": 0.9974208326801349,
+      "relative_trace_bias": -0.002579167319865018
+    },
+    {
+      "half_length": 75.0,
+      "x_over_half_length": 0.5,
+      "reference_height": 1.0,
+      "trace_over_surface_displacement": 0.9948153643031362,
+      "relative_trace_bias": -0.005184635696863752
+    },
+    {
+      "half_length": 75.0,
+      "x_over_half_length": 0.5,
+      "reference_height": 2.0,
+      "trace_over_surface_displacement": 0.9895259598403346,
+      "relative_trace_bias": -0.010474040159665363
+    },
+    {
+      "half_length": 75.0,
+      "x_over_half_length": 0.5,
+      "reference_height": 4.0,
+      "trace_over_surface_displacement": 0.9786397387246839,
+      "relative_trace_bias": -0.02136026127531606
+    },
+    {
+      "half_length": 75.0,
+      "x_over_half_length": 0.9,
+      "reference_height": 0.1,
+      "trace_over_surface_displacement": 0.9989721690043618,
+      "relative_trace_bias": -0.0010278309956382348
+    },
+    {
+      "half_length": 75.0,
+      "x_over_half_length": 0.9,
+      "reference_height": 0.5,
+      "trace_over_surface_displacement": 0.9946980145660129,
+      "relative_trace_bias": -0.005301985433987059
+    },
+    {
+      "half_length": 75.0,
+      "x_over_half_length": 0.9,
+      "reference_height": 1.0,
+      "trace_over_surface_displacement": 0.9890040502150996,
+      "relative_trace_bias": -0.010995949784900353
+    },
+    {
+      "half_length": 75.0,
+      "x_over_half_length": 0.9,
+      "reference_height": 2.0,
+      "trace_over_surface_displacement": 0.9766457038065957,
+      "relative_trace_bias": -0.023354296193404345
+    },
+    {
+      "half_length": 75.0,
+      "x_over_half_length": 0.9,
+      "reference_height": 4.0,
+      "trace_over_surface_displacement": 0.9504056433081057,
+      "relative_trace_bias": -0.04959435669189422
+    },
+    {
+      "half_length": 75.0,
+      "x_over_half_length": 0.99,
+      "reference_height": 0.1,
+      "trace_over_surface_displacement": 0.996121530191554,
+      "relative_trace_bias": -0.0038784698084459992
+    },
+    {
+      "half_length": 75.0,
+      "x_over_half_length": 0.99,
+      "reference_height": 0.5,
+      "trace_over_surface_displacement": 0.974608356566007,
+      "relative_trace_bias": -0.025391643433993003
+    },
+    {
+      "half_length": 75.0,
+      "x_over_half_length": 0.99,
+      "reference_height": 1.0,
+      "trace_over_surface_displacement": 0.9688447938849469,
+      "relative_trace_bias": -0.031155206115053072
+    },
+    {
+      "half_length": 75.0,
+      "x_over_half_length": 0.99,
+      "reference_height": 2.0,
+      "trace_over_surface_displacement": 1.0232858046369029,
+      "relative_trace_bias": 0.02328580463690288
+    },
+    {
+      "half_length": 75.0,
+      "x_over_half_length": 0.99,
+      "reference_height": 4.0,
+      "trace_over_surface_displacement": 1.1777859769603964,
+      "relative_trace_bias": 0.17778597696039639
+    }
+  ],
+  "material": "infinite-domain isotropic linear plane strain",
+  "loading": "uniform pressure on sharp crack faces; no matrix storage or hydraulic solve",
+  "derivative_difference_step": 0.00022999999999999998,
+  "physical_surface_identification_verified": false,
+  "diffuse_fracture_or_KGD_propagation_verified": false,
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/kgd_elastic_trace_reference.py": "d0019d96530d4ceb19031034dff99dbd15c4da846e2db5a5a4ec258b639c9339",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/kgd_reference.py": "4e655a1e3e5ef8bc01483fa775be672afb51d2a76742fc2396d2905a9afedacc",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/FULL_KGD_SEQUENCE.md": "decfa11f7e7c027f532f1af2d2fbdf8dd702400d45e6fbdd5282e7e1ce26ace1"
+  }
+}

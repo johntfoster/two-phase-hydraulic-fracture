@@ -1,0 +1,56 @@
+{
+  "scope": "Retire the unexecuted scalar-copy variant after exact source inspection.",
+  "retired_owner_handle": {
+    "pid": 3345713,
+    "birth_ticks": 40963844,
+    "owner": ".agent-runtime/queue-KGD-fine-exodus-initialization-r3.py",
+    "owner_sha256": "1a0e7a4f3ba6c570a5f095e6c3cf6cdd0b13c3a2aab3e1d13639e3fb3e41f8e3",
+    "launched_unix": 1796957353.745419
+  },
+  "retired_state": {
+    "stage": "waiting_for_verified_static_workers",
+    "passed": false,
+    "physical_advance_qualified": false,
+    "native_checkpoint_reader_used": false,
+    "started_unix": 1796957354.0325472,
+    "stages": [],
+    "actual_live_dependencies": [
+      {
+        "pid": 3314728,
+        "birth_ticks": 40829802,
+        "owner": ".agent-runtime/queue-moving-water-secant-r1.py",
+        "owner_sha256": "86faf0c182307be734d458fe83f6ca74e752cf6d1b4349b2cc2a274a2f2b4919",
+        "launched_unix": 1796956013.3294184
+      },
+      {
+        "pid": 3318186,
+        "birth_ticks": 40845438
+      }
+    ],
+    "actual_live_static_ranks": [
+      {
+        "pid": 3318301,
+        "birth_ticks": 40845903
+      },
+      {
+        "pid": 3318302,
+        "birth_ticks": 40845903
+      },
+      {
+        "pid": 3318303,
+        "birth_ticks": 40845903
+      },
+      {
+        "pid": 3318304,
+        "birth_ticks": 40845904
+      }
+    ],
+    "observed_unix": 1796957665.3907647
+  },
+  "application_started_by_retired_owner": false,
+  "reason": "copy_scalar_solution reads the requested unsuffixed global name and assigns SCALAR_dofs[0]; the saved exterior field has amplitudes_0 through amplitudes_8.",
+  "source_manifest": ".agent-runtime/libmesh-scalar-copy-source-f8a1758-r1/source-manifest.json",
+  "source_manifest_sha256": "b91816e56cd0226b03369b5703465d73c330e88b3993b4e100974bc9447989be",
+  "native_rank_guard_changed": false,
+  "created_unix": 1796957666.549025
+}

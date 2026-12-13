@@ -1,0 +1,64 @@
+{
+  "recorded_utc": "2026-12-09T19:17:46.430292+00:00",
+  "scope": "Conditional continuum point-source flux-norm derivation and unchanged-data exterior diagnostics.",
+  "analytical_assumptions": [
+    "Nonzero point volume rate at the reference wedge corner",
+    "Impermeable straight wedge sides away from the source",
+    "Locally integrable reference-volume storage rate",
+    "Reference flux with normal traces on almost every inlet-centered arc"
+  ],
+  "current_flux_equivalence_condition": "F/J and its inverse locally bounded",
+  "witness_quadrature_verified": true,
+  "measured_exterior_mesh_differences": [
+    {
+      "localization": "KGD-spatial-matched-step02-flux-localization-r1",
+      "actual_normalized_times": [
+        0.02002,
+        0.02002
+      ],
+      "reference_x": [
+        1.0,
+        40.0
+      ],
+      "reference_y": [
+        0.0,
+        4.0
+      ],
+      "squared_flux_difference": 9.49060672347857e-20,
+      "fine_squared_flux_norm": 4.502442672276565e-18,
+      "relative_flux_L2_difference": 0.14518538237255593
+    },
+    {
+      "localization": "KGD-spatial-matched-step03-flux-localization-r1",
+      "actual_normalized_times": [
+        0.030019999999999995,
+        0.030019999999999995
+      ],
+      "reference_x": [
+        1.0,
+        40.0
+      ],
+      "reference_y": [
+        0.0,
+        4.0
+      ],
+      "squared_flux_difference": 6.024532550531092e-19,
+      "fine_squared_flux_norm": 5.776319535720906e-18,
+      "relative_flux_L2_difference": 0.32295058293566564
+    }
+  ],
+  "finite_EG_physical_arc_flux_equals_point_rate_claimed": false,
+  "finite_mesh_discrepancy_cause_proved": false,
+  "fixed_mesh_temporal_gate_waived": false,
+  "acceptance_gates_changed": false,
+  "manuscript_changed": false,
+  "full_KGD_recovery_verified": false,
+  "next_action": "Continue matched spatial and temporal histories. Preserve full-core diagnostics; use fixed exterior-region and section-flux discrepancies to assess inlet localization without selecting a passing cutoff.",
+  "bindings": {
+    "validation/evidence/reference-model/KGD-point-inlet-norm-and-exterior-errors-r1.json": "4548e91607a81e365dc5eaeb6f36327a7a6b3a839277a94eb4663be607afc6d5",
+    "agent_workflows/kgd-point-inlet-norm.md": "b3e2c018ae64405fce79a6d5b0c389d7ab972809499efe31c67c8e934277587e",
+    "sections/coupled_theory.tex": "6b459e30d0aa23b8761c6bdf97599e170c4b103664e93089385843b5397ae785",
+    "sections/eg_discretization.tex": "dc59224cc8132d9318bc8145f951baf6f483533cae68ad6134cc9ac78d14ff1f",
+    "validation/reference_model/wilson_landis/verify_point_inlet_flux_norm.py": "58492c93ca05bc57fd26709a3c52b9250b3439359974f40c297baf1423592499"
+  }
+}

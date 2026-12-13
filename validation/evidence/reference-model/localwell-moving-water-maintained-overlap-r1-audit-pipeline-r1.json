@@ -1,0 +1,170 @@
+{
+  "stage": "maintained_app_overlap_physically_qualified",
+  "case": "localwell-moving-water-maintained-overlap-r1",
+  "passed": true,
+  "stages": [
+    {
+      "label": "field-parity",
+      "exit_code": 0,
+      "command": [
+        "/home/jfoster/miniconda3/envs/moose/bin/python",
+        "validation/reference_model/run_audit_on_assigned_cpu.py",
+        "--cpu",
+        "0",
+        "validation/reference_model/verify_moving_water_maintained_overlap_fields_r1.py"
+      ]
+    },
+    {
+      "label": "domain",
+      "exit_code": 0,
+      "command": [
+        "/home/jfoster/miniconda3/envs/moose/bin/python",
+        "validation/reference_model/run_audit_on_assigned_cpu.py",
+        "--cpu",
+        "0",
+        "validation/reference_model/audit_qualified_compliant_domain.py",
+        "localwell-moving-water-maintained-overlap-r1",
+        "--name",
+        "localwell-moving-water-maintained-overlap-r1-domain-r1"
+      ]
+    },
+    {
+      "label": "mass",
+      "exit_code": 0,
+      "command": [
+        "/home/jfoster/miniconda3/envs/moose/bin/python",
+        "validation/reference_model/run_audit_on_assigned_cpu.py",
+        "--cpu",
+        "0",
+        "validation/reference_model/audit_batched_compliant_mass_r2.py",
+        "localwell-moving-water-maintained-overlap-r1",
+        "--name",
+        "localwell-moving-water-maintained-overlap-r1-mass-r1"
+      ]
+    },
+    {
+      "label": "raw-mechanical",
+      "exit_code": 1,
+      "command": [
+        "/home/jfoster/miniconda3/envs/moose/bin/python",
+        "validation/reference_model/run_audit_on_assigned_cpu.py",
+        "--cpu",
+        "0",
+        "validation/reference_model/audit_scalar_root_batched_mechanical.py",
+        "localwell-moving-water-maintained-overlap-r1",
+        "--name",
+        "localwell-moving-water-maintained-overlap-r1-raw-mechanical-r1"
+      ]
+    },
+    {
+      "label": "damage-ledger",
+      "exit_code": 0,
+      "command": [
+        "/home/jfoster/miniconda3/envs/moose/bin/python",
+        "validation/reference_model/run_audit_on_assigned_cpu.py",
+        "--cpu",
+        "0",
+        "validation/reference_model/measure_damage_bound_work_r2.py",
+        "localwell-moving-water-maintained-overlap-r1",
+        "--mechanical",
+        "localwell-moving-water-maintained-overlap-r1-raw-mechanical-r1",
+        "--states",
+        "1",
+        "--name",
+        "localwell-moving-water-maintained-overlap-r1-damage-ledger-r1"
+      ]
+    },
+    {
+      "label": "mechanical",
+      "exit_code": 0,
+      "command": [
+        "/home/jfoster/miniconda3/envs/moose/bin/python",
+        "validation/reference_model/run_audit_on_assigned_cpu.py",
+        "--cpu",
+        "0",
+        "validation/reference_model/audit_moving_boundary_pressure_gradient_mechanical.py",
+        "localwell-moving-water-maintained-overlap-r1",
+        "--raw-mechanical",
+        "localwell-moving-water-maintained-overlap-r1-raw-mechanical-r1",
+        "--nodal-ledger",
+        "localwell-moving-water-maintained-overlap-r1-damage-ledger-r1",
+        "--domain-gate",
+        "localwell-moving-water-maintained-overlap-r1-domain-r1",
+        "--pressure-reader-qualification",
+        "intrinsic-pressure-compiled-work-pairing-r1",
+        "--name",
+        "localwell-moving-water-maintained-overlap-r1-mechanical-r1"
+      ]
+    },
+    {
+      "label": "fluid",
+      "exit_code": 0,
+      "command": [
+        "/home/jfoster/miniconda3/envs/moose/bin/python",
+        "validation/reference_model/run_audit_on_assigned_cpu.py",
+        "--cpu",
+        "0",
+        "validation/reference_model/audit_moving_boundary_pressure_gradient_fluid.py",
+        "localwell-moving-water-maintained-overlap-r1",
+        "--mechanical",
+        "localwell-moving-water-maintained-overlap-r1-mechanical-r1",
+        "--domain-gate",
+        "localwell-moving-water-maintained-overlap-r1-domain-r1",
+        "--name",
+        "localwell-moving-water-maintained-overlap-r1-fluid-work-r1"
+      ]
+    },
+    {
+      "label": "fluid-constraint-work",
+      "exit_code": 0,
+      "command": [
+        "/home/jfoster/miniconda3/envs/moose/bin/python",
+        "validation/reference_model/run_audit_on_assigned_cpu.py",
+        "--cpu",
+        "0",
+        "validation/reference_model/audit_fluid_damage_constraint_work.py",
+        "localwell-moving-water-maintained-overlap-r1",
+        "--fluid",
+        "localwell-moving-water-maintained-overlap-r1-fluid-work-r1",
+        "--mechanical",
+        "localwell-moving-water-maintained-overlap-r1-mechanical-r1",
+        "--name",
+        "localwell-moving-water-maintained-overlap-r1-fluid-constraint-work-r1"
+      ]
+    }
+  ],
+  "started_unix": 1796932737.986279,
+  "physical_propagation_verified": false,
+  "opening_resolution_verified": false,
+  "observed_unix": 1796932801.471901,
+  "qualification": "validation/evidence/reference-model/localwell-moving-water-maintained-overlap-r1-native-qualified-r1.json",
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/audit_moving_water_maintained_overlap_r1.py": "ad34a0ebdf9c252f0c97d6898f28cce992c04510c211c5ed2733b8d9a8570ff0",
+    "validation/evidence/reference-model/localwell-moving-water-maintained-overlap-r1.json": "39676c3919870e2229412f8f7b38472f45e4d88adcb0c88f8f89e9ec3c5e040f",
+    "validation/evidence/reference-model/localwell-moving-water-through1s-qualified-chain-r1.json": "91039592c1e911540834b720c4de3ab710348f754416a8ac7e7836e2a124a252",
+    "validation/evidence/reference-model/moving-water-maintained-transfer-source-provenance-r1.json": "180e4aff5f55f641ca0c92bad316a72184e92a7133a9539377678b4d877e7220",
+    ".agent-runtime/detached-launches/localwell-moving-water-maintained-overlap-r1-field-parity-audit.log": "d1007d0ee569660c3c3cc7865d0896747dda4b7fd998426a32d205009ad4d0b6",
+    "validation/evidence/reference-model/localwell-moving-water-maintained-overlap-r1-field-gate-r1.json": "86ec22b718018732b2c75ba5bed45a30a4e657f8e8f51361ab40ec5292efcba9",
+    ".agent-runtime/detached-launches/localwell-moving-water-maintained-overlap-r1-domain-audit.log": "339d718fa434dd05304768563499ac428e33821c284765ebf351112d510905e0",
+    ".agent-runtime/detached-launches/localwell-moving-water-maintained-overlap-r1-mass-audit.log": "2146382c01f6af7247dfeaae8796c9e604f3b803c38dd0d5d217dd645179829d",
+    ".agent-runtime/detached-launches/localwell-moving-water-maintained-overlap-r1-raw-mechanical-audit.log": "e4e3605a57dfbd33cb032d97b64f0cc31d114dc5ac67c6ec600a188832a5f076",
+    ".agent-runtime/detached-launches/localwell-moving-water-maintained-overlap-r1-damage-ledger-audit.log": "b326bc4a77e528d92c96359ced47e4dfb9d404866be2b3191c94652c19a8e92b",
+    ".agent-runtime/detached-launches/localwell-moving-water-maintained-overlap-r1-mechanical-audit.log": "5944681985809268bcf39c3cb128525ea9aaa655c7ea052d58820e601f434f6b",
+    ".agent-runtime/detached-launches/localwell-moving-water-maintained-overlap-r1-fluid-audit.log": "f0ac1d46b36f80d7e658c73f2782641b39774b0df8aca443ac0d56c5fd21c79d",
+    ".agent-runtime/detached-launches/localwell-moving-water-maintained-overlap-r1-fluid-constraint-work-audit.log": "ff5d40c7f408dcf800815512652dc6101bf971aae3647db217bac883cf8ba07f",
+    "validation/evidence/reference-model/localwell-moving-water-maintained-overlap-r1-domain-r1.json": "7243bd96ed79f762c0a2db231421cdd4515a49491174b8bdf81c7154e072ae62",
+    "validation/evidence/reference-model/localwell-moving-water-maintained-overlap-r1-mass-r1.json": "af62f7705fd603e8e0c3077a75c4fe991ba92659c46df17ed10df70c75bc3d11",
+    "validation/evidence/reference-model/localwell-moving-water-maintained-overlap-r1-damage-ledger-r1.json": "888a990f1d911e7d5070c25f8448236443d1f56c32904ab89b3c0092fa42fcb3",
+    "validation/evidence/reference-model/localwell-moving-water-maintained-overlap-r1-mechanical-r1.json": "f233451c229c43f25fe3239800af1c0a73a0670181c079862366bc0144433137",
+    "validation/evidence/reference-model/localwell-moving-water-maintained-overlap-r1-fluid-work-r1.json": "7cdab1874ce6ac433efbfc1475ede8f6b4492ba7eb8206082dabd03a43dcc8c7",
+    "validation/evidence/reference-model/localwell-moving-water-maintained-overlap-r1-fluid-constraint-work-r1.json": "2b5ac256eb6a7f18cd5a471b01a7446b2634005b14d156c87f0f64808b37c16e",
+    "build/reference-model/localwell-moving-water-maintained-overlap-r1_cp/0001-mesh.cpa.gz/1/split-1-0.gz": "8220e9a14c318eedf6f411d1275ee0100971348c8ecf6109276fe45e37601fa4",
+    "build/reference-model/localwell-moving-water-maintained-overlap-r1_cp/0001-mesh.cpa.gz/1/header.gz": "6d14d126e301ac9560aa051dc1b9ab89a6b8ce883860b2724525524dc3e57bd3",
+    "build/reference-model/localwell-moving-water-maintained-overlap-r1_cp/0001-mesh.cpa.gz/meta_data_mesh.rd/data": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "build/reference-model/localwell-moving-water-maintained-overlap-r1_cp/0001-mesh.cpa.gz/meta_data_mesh.rd/header": "c163a910625e340d8ef23bacac17fe23a6f11c7967e7367f7b1377576475114e",
+    "build/reference-model/localwell-moving-water-maintained-overlap-r1_cp/0001-restart-0.rd/data": "ba74a779282bb433484e984cfa86e129dab9a42cdf7b695548a8b7f4ca5186d7",
+    "build/reference-model/localwell-moving-water-maintained-overlap-r1_cp/0001-restart-0.rd/header": "6f91b5a629f4f6e2f896ab0788f45875f8ef3ac04052964a8652cb126b898387",
+    "validation/evidence/reference-model/localwell-moving-water-maintained-overlap-r1-native-qualified-r1.json": "7d4b1ac3aab7812311e094810482f03977f09169a88be2965b53568579edd66c",
+    ".agent-runtime/detached-launches/localwell-moving-water-maintained-overlap-r1-audit-state.json": "8e29d24bfcfe5aa68605ff3768ded5a31f4bde5cbfbbfc804065e35fc5aea405"
+  }
+}

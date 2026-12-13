@@ -1,0 +1,87 @@
+\subsubsection{Flow localization in a prescribed diffuse strip}
+\label{sec:verification-diffuse-strip}
+
+A fixed-state strip separates the length scale introduced by the drag and
+shear weights from the displacement opening. Let $y$ denote current distance
+normal to the strip and $v_w(y)$ the along-strip intrinsic water velocity.
+The skeleton is stationary, $\phi_w$ is uniform, and the prescribed damage
+is $\alpha(y)=\exp(-|y|/\ell_s)$. With constant pressure-gradient magnitude
+$\mathcal G_p=-\partial_\parallel\bar p_w>0$ and isotropic phase permeability
+$\kappa_w=\kappa k_{{\rm rel},w}$, Eq.~\eqref{eq:ct-flow-brinkman} becomes
+\begin{equation}
+ -\frac{d}{dy}\left(g_S\frac{dv_w}{dy}\right)
+ +\frac{\phi_w g_D}{\kappa_w}v_w
+ =\frac{\mathcal G_p}{\mu_w^{\rm visc}}.
+ \label{eq:verification-diffuse-strip}
+\end{equation}
+The one-solid weights satisfy $g_S=1-g_D$. Near the center, the degradation
+function in Eq.~\eqref{eq:ct-wl-degradation}, with shape parameter $1.01$,
+gives
+\begin{equation}
+ g_D=\beta_D(y/\ell_s)^2+O(|y/\ell_s|^3),\qquad
+ \beta_D=1.01\log101.
+ \label{eq:verification-diffuse-strip-drag}
+\end{equation}
+Balancing the two terms on the left of
+Eq.~\eqref{eq:verification-diffuse-strip} defines an inner flow scale:
+\begin{equation}
+ \delta_w=\left(\frac{\kappa_w\ell_s^2}{\beta_D\phi_w}\right)^{1/4},
+ \qquad z=y/\delta_w,\qquad
+ v_w=\frac{\mathcal G_p\delta_w^2}{\mu_w^{\rm visc}}U(z).
+ \label{eq:verification-diffuse-strip-scale}
+\end{equation}
+For $\delta_w/\ell_s\to0$, the symmetric inner problem is
+\begin{equation}
+ -U''+z^2U=1,\qquad U'(0)=0,\qquad U(z)\sim z^{-2}.
+ \label{eq:verification-diffuse-strip-inner}
+\end{equation}
+Let $Q_{\rm ex}$ denote the integrated relative volume flux above the
+homogeneous Darcy contribution $2H\kappa_w\mathcal G_p/\mu_w^{\rm visc}$
+in a strip of half-width $H$. The leading inner contribution is
+\begin{equation}
+ Q_{\rm ex}\sim\frac{2C_0\phi_w\mathcal G_p\delta_w^3}{\mu_w^{\rm visc}},
+ \qquad C_0=\int_0^\infty U(z)\,dz\simeq2.32374.
+ \label{eq:verification-diffuse-strip-excess}
+\end{equation}
+Thus this prescribed damage profile supports a localized flow governed by
+permeability, damage length and phase fraction. Its definition requires no
+displacement opening.
+
+The independent boundary-value calculation uses symmetry at $y=0$ and the
+local Darcy velocity at $H=5\ell_s$. Uniform-weight Poiseuille and Brinkman
+limits verify the reference solver. Two independently truncated inner
+domains, including their algebraic tails, give $C_0$ within
+$2.7\times10^{-12}$ relative to $\pi\Gamma(1/4)/(4\Gamma(3/4))$,
+where $\Gamma$ is the Euler gamma function. For
+$\kappa=10^{-14}\,\mathrm{m^2}$, $k_{{\rm rel},w}=1.0001$,
+$\ell_s=10^{-4}\,\mathrm m$, $\phi_w=0.2$,
+$\mu_w^{\rm visc}=10^{-3}\,\mathrm{Pa\,s}$ and
+$\mathcal G_p=10^6\,\mathrm{Pa\,m^{-1}}$, the inner scale is
+$3.218\,\mathrm{\mu m}$ and the full-profile excess flux is
+$3.2024\times10^{-8}\,\mathrm{m^2\,s^{-1}}$.
+
+The compiled phase-momentum row uses quadratic velocity elements with
+the current fraction and continuous weight functions prescribed at
+quadrature. On $512$, $1024$ and $2048$ elements, its integrated flux errors
+decrease from $8.20\times10^{-5}$ to $5.25\times10^{-6}$ and
+$3.30\times10^{-7}$. The finest relative velocity-profile error is
+$8.82\times10^{-7}$, and the maximum relative weak-work defect, including
+the exterior traction work, is $1.70\times10^{-14}$.
+Figure~\ref{fig:verification-diffuse-strip} shows the profiles, refinement
+and permeability dependence. Deformation, damage evolution and phase masses
+are held fixed in this check. A propagating-crack conductance comparison
+additionally requires the independently measured displacement opening and
+current flow localization.
+
+\begin{figure}[tbp]
+ \centering
+ \includegraphics[width=\textwidth]{build/reference-model/diffuse-brinkman-strip-comparison-r3.pdf}
+ \caption{Prescribed diffuse-strip flow: (a) intrinsic water velocity,
+ (b) phase-momentum refinement against an independent boundary-value solution,
+ and (c) excess flux per pressure gradient compared with the inner limit.
+ The skeleton is stationary, the current water fraction is $0.2$ and
+ the exponential damage profile is prescribed. Permeability varies in
+ panel~(c); the other data are those stated in the text. These are
+ fixed-state flow checks.}
+ \label{fig:verification-diffuse-strip}
+\end{figure}

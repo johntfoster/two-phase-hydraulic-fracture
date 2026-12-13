@@ -1,0 +1,108 @@
+{
+  "recorded_utc": "2026-12-08T21:59:31.637018+00:00",
+  "goal_status": "active",
+  "previous_turn_classification": "progress: matched-interval flux evidence and four-rank cold qualification",
+  "this_turn_classification": "progress: four-rank loaded physical and field qualification complete; finer timestep cohort launched; labeled current KGD render and source-footprint qualification produced",
+  "rank_results": [
+    {
+      "ranks": 2,
+      "rank_cpus": [
+        0,
+        7
+      ],
+      "cold_case": "KGD-exact-input-mpi2-r1",
+      "native_case": "KGD-mpi2-native-loaded-step-r1",
+      "cold_application_seconds": 782.86,
+      "native_application_seconds": 522.56,
+      "serial_cold_application_seconds": 1886.44,
+      "serial_native_application_seconds": 1054.15,
+      "original_physics_and_fields_passed": true,
+      "native_MPI_continuation_qualified": true,
+      "full_KGD_verified": false,
+      "observed_cold_serial_over_MPI_cost_ratio": 2.409677336944026,
+      "observed_native_serial_over_MPI_cost_ratio": 2.017280312308635
+    },
+    {
+      "ranks": 4,
+      "rank_cpus": [
+        0,
+        1,
+        4,
+        7
+      ],
+      "cold_case": "KGD-exact-input-mpi4-r1",
+      "native_case": "KGD-mpi4-native-loaded-step-r1",
+      "cold_application_seconds": 426.61,
+      "native_application_seconds": 237.61,
+      "serial_cold_application_seconds": 1886.44,
+      "serial_native_application_seconds": 1054.15,
+      "original_physics_and_fields_passed": true,
+      "native_MPI_continuation_qualified": true,
+      "full_KGD_verified": false,
+      "observed_cold_serial_over_MPI_cost_ratio": 4.421931037715947,
+      "observed_native_serial_over_MPI_cost_ratio": 4.436471528976053
+    }
+  ],
+  "coupled_four_rank_solver_qualified_on_tested_controls": true,
+  "repeatable_speedup_established": false,
+  "active_finer_stage": "KGD-onset-mpi4-dt0p01-r1",
+  "verified_live_finer_child": {
+    "pid": 2810023,
+    "birth_ticks": 21936650,
+    "command": [
+      "/home/jfoster/miniconda3/envs/moose/bin/python3",
+      "validation/reference_model/wilson_landis/continue_verified_mpi_kgd_r2.py",
+      "KGD-mpi4-native-loaded-step-r1",
+      "--audit-summary",
+      "KGD-mpi4-native-loaded-step-r1-original-audits-r2-execution",
+      "--name",
+      "KGD-onset-mpi4-dt0p01-r1",
+      "--comparison-end",
+      ".05002",
+      "--comparison-step",
+      ".01",
+      "--comparison-step-cap",
+      ".02",
+      "--cpus",
+      "0",
+      "1",
+      "4",
+      "7"
+    ]
+  },
+  "verified_live_controllers": [
+    {
+      "name": "KGD-onset-refined-MPI4-r1",
+      "pid": 2682623,
+      "birth_ticks": 21834920
+    },
+    {
+      "name": "KGD-first-profile-MPI4-r1",
+      "pid": 2745941,
+      "birth_ticks": 21887919
+    }
+  ],
+  "canonical_manuscript_manifest": "validation/evidence/reference-model/KGD-onset-window-r1-manuscript.json",
+  "canonical_manuscript_unchanged": true,
+  "labeled_progress_pdf": "build/reference-model/wilson-landis/KGD-onset-progress-panels-r2.pdf",
+  "published_startup_midpoint_error_score_qualified": false,
+  "full_KGD_agreement_verified": false,
+  "item9": {
+    "verified_physical_opening_range": null,
+    "near_tip_resolution_limit": null,
+    "approximately8_finer_gate": "outstanding"
+  },
+  "item10": {
+    "matched_beta_s": 0,
+    "physical_Ks_Pa": 30000000000.0,
+    "first_outstanding": "resolved physical-viscosity propagating opening followed by capillary gas-water counterpart"
+  },
+  "full_goal_completed": false,
+  "bindings": {
+    "validation/evidence/reference-model/KGD-MPI-scaling-campaign-r1-execution.json": "58bc909b0e7f1cc50cbd5104a51a693a7ab36118a944403869c20dd88eb26cce",
+    "validation/evidence/reference-model/KGD-mpi4-native-loaded-step-parity-r1.json": "80de2a971ce22986708072d17c0deccd84c50682ebbd11884465efe702a71c5a",
+    "validation/evidence/reference-model/KGD-mpi4-native-loaded-step-r1-original-audits-r2-execution.json": "785a3a3ad2ca360027d89b9c505986a60a51b0f035407a0976fd28032533037c",
+    "validation/evidence/reference-model/KGD-onset-progress-panels-r2.json": "683d6a5e7a9084397842e9127670b34b6d5dbd5b05bf171f1568026a07c5ad4d",
+    "validation/evidence/reference-model/WL-figure6-startup-footprint-r1.json": "d448120f2fa9682fc2d0e36743dae50e4ec386c25ce410192c318aa313e3abfa"
+  }
+}

@@ -1,0 +1,229 @@
+{
+  "scope": "Measure frozen Newton, reversed and diagonal directions without accepting updates.",
+  "passed": true,
+  "exit_code": 1,
+  "elapsed_seconds": 174.86876821517944,
+  "command": [
+    "/usr/bin/timeout",
+    "--signal=TERM",
+    "--kill-after=10s",
+    "600",
+    "/home/jfoster/miniconda3/envs/moose/bin/mpiexec",
+    "--bind-to",
+    "none",
+    "-n",
+    "1",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/static-energy-direction-probe-source-r2/moose_app/four_phase_fracture-opt",
+    "--n-threads=1",
+    "-i",
+    ".agent-runtime/reference-model/static-frozen-direction-coarse-r1/probe.i",
+    "Outputs/file_base=build/reference-model/static-frozen-direction-coarse-r1"
+  ],
+  "input_only_enables_frozen_probe": true,
+  "source_original_initial_state": true,
+  "terminal_unsaved_Newton_state_reconstructed": false,
+  "initial": [
+    {
+      "merit": 1.586807988620419e-05,
+      "scale": 0.0009999999999999998
+    }
+  ],
+  "directions": [
+    {
+      "candidate": 0.0,
+      "raw_work": -6.848177853649625e-08,
+      "raw_curvature": 6.848177853649601e-08,
+      "norm": 0.025256959248381367
+    },
+    {
+      "candidate": 1.0,
+      "raw_work": 6.848177853649625e-08,
+      "raw_curvature": 6.848177853649601e-08,
+      "norm": 0.025256959248381367
+    },
+    {
+      "candidate": 2.0,
+      "raw_work": -1.1682110559475291e-07,
+      "raw_curvature": 2.5173446948963767e-07,
+      "norm": 0.002966421004633543
+    }
+  ],
+  "trials": [
+    {
+      "candidate": 0.0,
+      "step": 1.0,
+      "work": -6.848177853649629e-08,
+      "curvature": 6.848177853649653e-08,
+      "norm": 0.02525695924838136,
+      "merit": 1.5829896409993394e-05,
+      "domain_admissible": true,
+      "energy_change": -3.818347621079569e-08,
+      "linear_prediction_error": 3.02983023257006e-08,
+      "relative_work_error": 0.44242867187734614
+    },
+    {
+      "candidate": 0.0,
+      "step": 0.01,
+      "work": -6.848177853649832e-10,
+      "curvature": 6.848177853650001e-12,
+      "norm": 0.0002525695924838125,
+      "merit": 1.5867398486629615e-05,
+      "domain_admissible": true,
+      "energy_change": -6.813995745752932e-10,
+      "linear_prediction_error": 3.418210789689957e-12,
+      "relative_work_error": 0.0049914164946346625
+    },
+    {
+      "candidate": 0.0,
+      "step": 0.0001,
+      "work": -6.84817785364682e-12,
+      "curvature": 6.848177853643956e-16,
+      "norm": 2.525695924838527e-06,
+      "merit": 1.5868073038368676e-05,
+      "domain_admissible": true,
+      "energy_change": -6.847835514102061e-12,
+      "linear_prediction_error": 3.423395447590843e-16,
+      "relative_work_error": 4.998987352187125e-05
+    },
+    {
+      "candidate": 0.0,
+      "step": 1e-06,
+      "work": -6.848177855313663e-14,
+      "curvature": 6.84817785697763e-20,
+      "norm": 2.5256959249385326e-08,
+      "merit": 1.586807981772227e-05,
+      "domain_admissible": true,
+      "energy_change": -6.848191921849343e-14,
+      "linear_prediction_error": -1.4066535680407206e-19,
+      "relative_work_error": 2.054055250549991e-06
+    },
+    {
+      "candidate": 1.0,
+      "step": 1.0,
+      "work": 6.848177853649628e-08,
+      "curvature": 6.848177853649653e-08,
+      "norm": 0.02525695924838136,
+      "merit": 1.5988300131853693e-05,
+      "domain_admissible": true,
+      "energy_change": 1.2022024564950295e-07,
+      "linear_prediction_error": 5.173846711300667e-08,
+      "relative_work_error": 0.7555070592308504
+    },
+    {
+      "candidate": 1.0,
+      "step": 0.01,
+      "work": 6.848177853649832e-10,
+      "curvature": 6.8481778536500015e-12,
+      "norm": 0.0002525695924838125,
+      "merit": 1.5868768337285628e-05,
+      "domain_admissible": true,
+      "energy_change": 6.884510814383871e-10,
+      "linear_prediction_error": 3.633296073403963e-12,
+      "relative_work_error": 0.005305493156062743
+    },
+    {
+      "candidate": 1.0,
+      "step": 0.0001,
+      "work": 6.84817785364682e-12,
+      "curvature": 6.848177853643956e-16,
+      "norm": 2.525695924838527e-06,
+      "merit": 1.5868086734724456e-05,
+      "domain_admissible": true,
+      "energy_change": 6.848520265701017e-12,
+      "linear_prediction_error": 3.4241205419665916e-16,
+      "relative_work_error": 5.0000461657741036e-05
+    },
+    {
+      "candidate": 1.0,
+      "step": 1e-06,
+      "work": 6.848177855313663e-14,
+      "curvature": 6.84817785697763e-20,
+      "norm": 2.5256959249385326e-08,
+      "merit": 1.5868079954685835e-05,
+      "domain_admissible": true,
+      "energy_change": 6.848164477981852e-14,
+      "linear_prediction_error": -1.3377331810632125e-19,
+      "relative_work_error": 1.9534147759104034e-06
+    },
+    {
+      "candidate": 2.0,
+      "step": 1.0,
+      "work": -1.1682110559475282e-07,
+      "curvature": 2.5173446948963767e-07,
+      "norm": 0.0029664210046335335,
+      "merit": 1.5855538741613525e-05,
+      "domain_admissible": true,
+      "energy_change": -1.2541144590664502e-08,
+      "linear_prediction_error": 1.0427996100408832e-07,
+      "relative_work_error": 0.8926465853339107
+    },
+    {
+      "candidate": 2.0,
+      "step": 0.01,
+      "work": -1.1682110559475344e-09,
+      "curvature": 2.517344694896425e-11,
+      "norm": 2.9664210046349345e-05,
+      "merit": 1.5866924202883904e-05,
+      "domain_admissible": true,
+      "energy_change": -1.1556833202855529e-09,
+      "linear_prediction_error": 1.252773566198158e-11,
+      "relative_work_error": 0.01072386329353847
+    },
+    {
+      "candidate": 2.0,
+      "step": 0.0001,
+      "work": -1.1682110559487951e-11,
+      "curvature": 2.5173446949006015e-15,
+      "norm": 2.9664210047845057e-07,
+      "merit": 1.586806820535221e-05,
+      "domain_admissible": true,
+      "energy_change": -1.1680851981331212e-11,
+      "linear_prediction_error": 1.258578156739647e-15,
+      "relative_work_error": 0.00010773551151828961
+    },
+    {
+      "candidate": 2.0,
+      "step": 1e-06,
+      "work": -1.168211055765128e-13,
+      "curvature": 2.5173446936520525e-19,
+      "norm": 2.9664210004462876e-09,
+      "merit": 1.586807976938321e-05,
+      "domain_admissible": true,
+      "energy_change": -1.1682097821106956e-13,
+      "linear_prediction_error": 1.2736544324353372e-19,
+      "relative_work_error": 1.0902605536472589e-06
+    }
+  ],
+  "restored": [
+    {
+      "restored": 1.586807988620419e-05,
+      "no_update": 1.0
+    }
+  ],
+  "no_update_accepted": true,
+  "diagnostic_termination_expected": true,
+  "observed_processes": {
+    "767405": {
+      "birth_ticks": 46835121,
+      "libraries": {
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/static-energy-direction-probe-source-r2/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "e22f6b19abea421546a0f8f7faf6aea69379d64bf61451689638bbf6c5668d8d"
+      }
+    }
+  },
+  "loaded_library_verified": true,
+  "physical_equilibrium_verified": false,
+  "physical_opening_resolution_verified": false,
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/probe_static_frozen_directions_r1.py": "d82a36d6b91ed12b1e5e562e1aad8f2730799b4eb0dac6c98ef8b5f607cf86d3",
+    "validation/evidence/reference-model/static-energy-merit-r4-reverse-control-r1-input-r1.json": "bdc15621b292b296edb2a479f08c4b470317f780ab7a25acb645100cd2a252ba",
+    ".agent-runtime/reference-model/static-energy-merit-r4-reverse-control-r1/prepare.i": "984fc7bfaf27730adc4f83ee98b9f7692a99e453e77730dd93df2af0d87f9c09",
+    "validation/evidence/reference-model/static-energy-direction-probe-source-r2-build-r1.json": "2d194b766d556eb1bbb4210383cf3a39b180f75efba4b9ac812d136ebd2f126d",
+    ".agent-runtime/reference-model/static-frozen-direction-coarse-r1/probe.i": "95f43a107086c5a7109805e6bd754e7d523d78f6968332065fb56ceed26a171c",
+    ".agent-runtime/reference-model/static-frozen-direction-coarse-r1/probe.log": "9bda669db4e8c385c9ace13214adcc512fbdc66d54b3ec90a350068424daafe5",
+    ".agent-runtime/reference-model/static-frozen-direction-coarse-r1/handle.json": "71c2f34075cc8e2c53d6bfcaa12870b0ab0399bad00e6d083dbe9b093aea1c4e",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/static-energy-direction-probe-source-r2/moose_app/four_phase_fracture-opt": "50e60d68c49f9475b86a55786d9565abc2f71a91ef898419e8b2ed345db5eff1",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/static-energy-direction-probe-source-r2/moose_app/lib/libfour_phase_fracture-opt.so.0": "e22f6b19abea421546a0f8f7faf6aea69379d64bf61451689638bbf6c5668d8d",
+    "build/reference-model/static-frozen-direction-coarse-r1.e": "69af67c4f492cb4bfbd93b36ea48233776fe7237517339bfdcc2fd2c03265fea",
+    "build/reference-model/static-frozen-direction-coarse-r1.csv": "19ee6819d20458107ca3af26074d025df795f54e212e6d9b1338e1cd5a3ac768"
+  }
+}

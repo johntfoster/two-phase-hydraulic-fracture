@@ -1,0 +1,409 @@
+{
+  "scope": "Fresh one-solid explicit-surface consolidation with the current material.\n\nUse the preserved finite-material generator only as an input template. Adapt\nits one-solid interface and require explicit zero damaged-grain compliance.\nThe intact pressure-only benchmark retains centered EG and Q2 displacement;\nit does not test saturation transport, shock stabilization or fracture growth.\n",
+  "case": "explicit-grain-WL-consolidation-n100-t40-r1",
+  "parameters": {
+    "G": 1.0,
+    "K": 1.452380952380952,
+    "Ku": 1.75,
+    "Ks": 2.64069264069264,
+    "storage": 0.6803999999999994,
+    "Kfluid": 0.18252871086853764,
+    "B": 0.45,
+    "porosity": 0.1,
+    "Cd": 2.7857142857142856,
+    "diffusivity": 1.3278584707156145,
+    "L": 200.0,
+    "pressure_load": 0.0001,
+    "initial_stretch": 0.9999675691047641,
+    "initial_pressure": 2.1451054541057517e-05,
+    "initial_displacement": 0.006486179047171525,
+    "cells": 100,
+    "steps": 40,
+    "beta_s": 0.0,
+    "material_interface": "one_solid_s_g_w",
+    "grain_compliance_choice": "explicit_zero",
+    "source_generator_sha256": "31af7bc4749cf2a0ec6ce8362f60bd046f7bfe99222d64d7ba7c60c4a31984e0",
+    "input_port_changes": "one-solid material interface and explicit beta_s only",
+    "name": "explicit-grain-WL-consolidation-n100-t40-r1",
+    "app": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/damaged-grain-compliance-cohort-r1/moose_app/four_phase_fracture-opt",
+    "mpi_entrypoint_source": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/consolidation_explicit_grain.py"
+  },
+  "records": [
+    {
+      "tau": 1.0000000000000072e-05,
+      "settlement": 0.9974141609335453,
+      "reference_settlement": 0.9972079220028411,
+      "pressure": 0.21451054811283,
+      "reference_pressure": 0.21450021450021461,
+      "settlement_error": 0.00020623893070415011,
+      "pressure_error": 1.0333612615376353e-05
+    },
+    {
+      "tau": 1.3433993325988688e-05,
+      "settlement": 0.9968914004150945,
+      "reference_settlement": 0.9967638390704172,
+      "pressure": 0.21451054811283,
+      "reference_pressure": 0.21450021450021506,
+      "settlement_error": 0.00012756134467728497,
+      "pressure_error": 1.0333612614932264e-05
+    },
+    {
+      "tau": 1.8047217668272043e-05,
+      "settlement": 0.9963468171048913,
+      "reference_settlement": 0.9962491242820526,
+      "pressure": 0.21451054811283,
+      "reference_pressure": 0.2145002145002144,
+      "settlement_error": 9.769282283866865e-05,
+      "pressure_error": 1.0333612615598398e-05
+    },
+    {
+      "tau": 2.4244620170823262e-05,
+      "settlement": 0.9957362627283962,
+      "reference_settlement": 0.9956525435670159,
+      "pressure": 0.21451054811283,
+      "reference_pressure": 0.21450021450021473,
+      "settlement_error": 8.371916138028013e-05,
+      "pressure_error": 1.033361261526533e-05
+    },
+    {
+      "tau": 3.25702065565975e-05,
+      "settlement": 0.9950395535322212,
+      "reference_settlement": 0.9949610760638483,
+      "pressure": 0.21451054811283,
+      "reference_pressure": 0.21450021450021461,
+      "settlement_error": 7.847746837286174e-05,
+      "pressure_error": 1.0333612615376353e-05
+    },
+    {
+      "tau": 4.375479375074153e-05,
+      "settlement": 0.9942396932744825,
+      "reference_settlement": 0.9941596299294263,
+      "pressure": 0.21451054811283,
+      "reference_pressure": 0.21450021450021473,
+      "settlement_error": 8.006334505616941e-05,
+      "pressure_error": 1.033361261526533e-05
+    },
+    {
+      "tau": 5.878016072274932e-05,
+      "settlement": 0.9933182195604536,
+      "reference_settlement": 0.9932307129471571,
+      "pressure": 0.21451054811283,
+      "reference_pressure": 0.21450021450021473,
+      "settlement_error": 8.750661329648413e-05,
+      "pressure_error": 1.033361261526533e-05
+    },
+    {
+      "tau": 7.896522868499762e-05,
+      "settlement": 0.9922542082103678,
+      "reference_settlement": 0.9921540507450608,
+      "pressure": 0.21451054811283,
+      "reference_pressure": 0.2145002145002144,
+      "settlement_error": 0.00010015746530700476,
+      "pressure_error": 1.0333612615598398e-05
+    },
+    {
+      "tau": 0.00010608183551394323,
+      "settlement": 0.9910237930834995,
+      "reference_settlement": 0.9909061442910407,
+      "pressure": 0.21451054811283,
+      "reference_pressure": 0.2145002145002144,
+      "settlement_error": 0.00011764879245879101,
+      "pressure_error": 1.0333612615598398e-05
+    },
+    {
+      "tau": 0.0001425102670302976,
+      "settlement": 0.9895996364584073,
+      "reference_settlement": 0.9894597570073101,
+      "pressure": 0.21451054811283,
+      "reference_pressure": 0.2145002145002144,
+      "settlement_error": 0.00013987945109716904,
+      "pressure_error": 1.0333612615598398e-05
+    },
+    {
+      "tau": 0.00019144819761699914,
+      "settlement": 0.9879503042450607,
+      "reference_settlement": 0.9877833203098333,
+      "pressure": 0.21451054811283,
+      "reference_pressure": 0.21450021450021428,
+      "settlement_error": 0.00016698393522740496,
+      "pressure_error": 1.033361261570942e-05
+    },
+    {
+      "tau": 0.00025719138090593097,
+      "settlement": 0.9860395490986157,
+      "reference_settlement": 0.9858402445981902,
+      "pressure": 0.21451054811283,
+      "reference_pressure": 0.21450021450021473,
+      "settlement_error": 0.00019930450042549008,
+      "pressure_error": 1.033361261526533e-05
+    },
+    {
+      "tau": 0.0003455107294592248,
+      "settlement": 0.9838254929123245,
+      "reference_settlement": 0.9835881206576556,
+      "pressure": 0.21451054811283998,
+      "reference_pressure": 0.21450021450021428,
+      "settlement_error": 0.00023737225466891054,
+      "pressure_error": 1.0333612625701427e-05
+    },
+    {
+      "tau": 0.0004641588833612806,
+      "settlement": 0.9812596919855558,
+      "reference_settlement": 0.9809777940434449,
+      "pressure": 0.21451054811283998,
+      "reference_pressure": 0.21450021450021461,
+      "settlement_error": 0.00028189794211097574,
+      "pressure_error": 1.033361262536836e-05
+    },
+    {
+      "tau": 0.0006235507341273938,
+      "settlement": 0.9782860639084936,
+      "reference_settlement": 0.9779522922448008,
+      "pressure": 0.21451054811283998,
+      "reference_pressure": 0.21450021450021484,
+      "settlement_error": 0.00033377166369275013,
+      "pressure_error": 1.0333612625146316e-05
+    },
+    {
+      "tau": 0.0008376776400682576,
+      "settlement": 0.9748396518585228,
+      "reference_settlement": 0.9744455812134057,
+      "pressure": 0.21451054811296,
+      "reference_pressure": 0.21450021450021461,
+      "settlement_error": 0.000394070645117095,
+      "pressure_error": 1.033361274538347e-05
+    },
+    {
+      "tau": 0.0011253355826007457,
+      "settlement": 0.9708451984605115,
+      "reference_settlement": 0.9703811241163304,
+      "pressure": 0.21451054812635997,
+      "reference_pressure": 0.21450021450021461,
+      "settlement_error": 0.00046407434418116456,
+      "pressure_error": 1.0333626145359043e-05
+    },
+    {
+      "tau": 0.0015117750706156294,
+      "settlement": 0.966215497303689,
+      "reference_settlement": 0.9656702108571362,
+      "pressure": 0.21451054886699,
+      "reference_pressure": 0.21450021450021461,
+      "settlement_error": 0.0005452864465528284,
+      "pressure_error": 1.033436677538857e-05
+    },
+    {
+      "tau": 0.0020309176209047453,
+      "settlement": 0.9608494854844687,
+      "reference_settlement": 0.960210021905548,
+      "pressure": 0.21451057191022999,
+      "reference_pressure": 0.21450021450022128,
+      "settlement_error": 0.0006394635789206404,
+      "pressure_error": 1.0357410008710044e-05
+    },
+    {
+      "tau": 0.002728333376486782,
+      "settlement": 0.9546300350274384,
+      "reference_settlement": 0.9538813841772152,
+      "pressure": 0.21451100472858,
+      "reference_pressure": 0.21450021452062662,
+      "settlement_error": 0.0007486508502231315,
+      "pressure_error": 1.0790207953387254e-05
+    },
+    {
+      "tau": 0.00366524123707964,
+      "settlement": 0.9474213945890108,
+      "reference_settlement": 0.9465461699837886,
+      "pressure": 0.21451621853189998,
+      "reference_pressure": 0.2145002227070022,
+      "settlement_error": 0.000875224605222158,
+      "pressure_error": 1.5995824897779842e-05
+    },
+    {
+      "tau": 0.004923882631706774,
+      "settlement": 0.9390662253218262,
+      "reference_settlement": 0.9380442822832858,
+      "pressure": 0.21455867405420997,
+      "reference_pressure": 0.21450095160902904,
+      "settlement_error": 0.0010219430385403072,
+      "pressure_error": 5.772244518092995e-05
+    },
+    {
+      "tau": 0.006614740641230177,
+      "settlement": 0.9293821660857258,
+      "reference_settlement": 0.9281901604313665,
+      "pressure": 0.2148034563736,
+      "reference_pressure": 0.21452188735759536,
+      "settlement_error": 0.001192005654359285,
+      "pressure_error": 0.0002815690160046236
+    },
+    {
+      "tau": 0.008886238162743235,
+      "settlement": 0.918157855254927,
+      "reference_settlement": 0.9167687301686832,
+      "pressure": 0.21584504050540998,
+      "reference_pressure": 0.21477740260164846,
+      "settlement_error": 0.001389125086243781,
+      "pressure_error": 0.0010676379037615202
+    },
+    {
+      "tau": 0.011937766417144067,
+      "settlement": 0.905148361426457,
+      "reference_settlement": 0.9035307094529289,
+      "pressure": 0.21924115000786998,
+      "reference_pressure": 0.21640528708426954,
+      "settlement_error": 0.0016176519735281447,
+      "pressure_error": 0.0028358629236004407
+    },
+    {
+      "tau": 0.016037187437513672,
+      "settlement": 0.8900703247027149,
+      "reference_settlement": 0.8881871687733176,
+      "pressure": 0.22802241067499998,
+      "reference_pressure": 0.22273364574148546,
+      "settlement_error": 0.001883155929397251,
+      "pressure_error": 0.005288764933514517
+    },
+    {
+      "tau": 0.02154434690031921,
+      "settlement": 0.8725993034171399,
+      "reference_settlement": 0.8704033104540446,
+      "pressure": 0.24660632551861997,
+      "reference_pressure": 0.23964890589445098,
+      "settlement_error": 0.00219599296309525,
+      "pressure_error": 0.006957419624168987
+    },
+    {
+      "tau": 0.028942661247167722,
+      "settlement": 0.8523800701782467,
+      "reference_settlement": 0.8497933758620981,
+      "pressure": 0.27974448895235,
+      "reference_pressure": 0.27371375066622794,
+      "settlement_error": 0.0025866943161485523,
+      "pressure_error": 0.00603073828612205
+    },
+    {
+      "tau": 0.03888155180308066,
+      "settlement": 0.8290783826211403,
+      "reference_settlement": 0.8259359018482759,
+      "pressure": 0.33086467522387997,
+      "reference_pressure": 0.32913749883964494,
+      "settlement_error": 0.0031424807728643867,
+      "pressure_error": 0.0017271763842350296
+    },
+    {
+      "tau": 0.052233450742668594,
+      "settlement": 0.8025177066811799,
+      "reference_settlement": 0.7984853066898502,
+      "pressure": 0.40069279695757,
+      "reference_pressure": 0.4059549151407007,
+      "settlement_error": 0.00403239999132976,
+      "pressure_error": 0.005262118183130715
+    },
+    {
+      "tau": 0.07017038286703832,
+      "settlement": 0.7729203213029224,
+      "reference_settlement": 0.7674872932503802,
+      "pressure": 0.48676555196189003,
+      "reference_pressure": 0.5002931542069013,
+      "settlement_error": 0.005433028052542199,
+      "pressure_error": 0.013527602245011316
+    },
+    {
+      "tau": 0.09426684551179246,
+      "settlement": 0.7411871202911379,
+      "reference_settlement": 0.7338452185387171,
+      "pressure": 0.58372906565826,
+      "reference_pressure": 0.6056207560208595,
+      "settlement_error": 0.007341901752420776,
+      "pressure_error": 0.021891690362599525
+    },
+    {
+      "tau": 0.12663801734674351,
+      "settlement": 0.7090496910336054,
+      "reference_settlement": 0.6996315204461284,
+      "pressure": 0.6840071841098,
+      "reference_pressure": 0.713424399618799,
+      "settlement_error": 0.00941817058747696,
+      "pressure_error": 0.029417215508999006
+    },
+    {
+      "tau": 0.17012542798526215,
+      "settlement": 0.6789025650617571,
+      "reference_settlement": 0.6679197997428468,
+      "pressure": 0.77879162753156,
+      "reference_pressure": 0.8134286950388614,
+      "settlement_error": 0.010982765318910293,
+      "pressure_error": 0.034637067507301444
+    },
+    {
+      "tau": 0.22854638641350103,
+      "settlement": 0.65323335204072,
+      "reference_settlement": 0.6419968552369759,
+      "pressure": 0.85968622147662,
+      "reference_pressure": 0.8951823437001747,
+      "settlement_error": 0.011236496803744056,
+      "pressure_error": 0.035496122223554694
+    },
+    {
+      "tau": 0.3070290629757808,
+      "settlement": 0.6338075889668571,
+      "reference_settlement": 0.6240789473249765,
+      "pressure": 0.9209428380726599,
+      "reference_pressure": 0.9516904497588334,
+      "settlement_error": 0.009728641641880587,
+      "pressure_error": 0.03074761168617357
+    },
+    {
+      "tau": 0.4124626382901348,
+      "settlement": 0.6210219934601866,
+      "reference_settlement": 0.6141718147945708,
+      "pressure": 0.96126553706389,
+      "reference_pressure": 0.9829347950928392,
+      "settlement_error": 0.006850178665615769,
+      "pressure_error": 0.021669258028949256
+    },
+    {
+      "tau": 0.5541020330009458,
+      "settlement": 0.6138608633375429,
+      "reference_settlement": 0.6100978242106146,
+      "pressure": 0.98385051499513,
+      "reference_pressure": 0.995783030271338,
+      "settlement_error": 0.0037630391269282137,
+      "pressure_error": 0.011932515276207978
+    },
+    {
+      "tau": 0.744380301325172,
+      "settlement": 0.6105190449276287,
+      "reference_settlement": 0.6089651325214862,
+      "pressure": 0.99439006682487,
+      "reference_pressure": 0.9993552253726142,
+      "settlement_error": 0.0015539124061424436,
+      "pressure_error": 0.004965158547744264
+    },
+    {
+      "tau": 1.000000000000007,
+      "settlement": 0.6092450566086496,
+      "reference_settlement": 0.6087770865611865,
+      "pressure": 0.99840802185872,
+      "reference_pressure": 0.9999482701213704,
+      "settlement_error": 0.00046797004746312876,
+      "pressure_error": 0.0015402482626504232
+    }
+  ],
+  "maximum_global_water_mass_defect": 6.762764135151422e-09,
+  "mass_gate": 1e-07,
+  "expected_loaded_states": 40,
+  "initial_mass_error": 0.0,
+  "maximum_settlement_series_error": 0.011236496803744056,
+  "maximum_pressure_series_error": 0.035496122223554694,
+  "passed": true,
+  "acceptance_scope": "execution, complete history and global inventory only; series discrepancies reported",
+  "figure4_all_panels_recovered": false,
+  "propagation_verified": false,
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/consolidation_explicit_grain.py": "d8f09c10edaa90c5dc59cf150cca0f01b672f72cf0710e2dd197574d40bd0c2a",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/consolidation.py": "31af7bc4749cf2a0ec6ce8362f60bd046f7bfe99222d64d7ba7c60c4a31984e0",
+    "validation/evidence/reference-model/explicit-grain-WL-consolidation-n100-t40-r1.json": "2dbab4f280ac58594d2d86df6f268e88fcf96b4f38b235ef6d15caab13b5c60a",
+    "build/reference-model/explicit-grain-WL-consolidation-n100-t40-r1.csv": "dfce6a6202bdc646f05e393839460b5cb54a0fa7884620f22f721994d53f9829"
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "scope": "Disposition of the bounded fine physical-water numerical initializer; no physical loading or opening acceptance.",
+  "created_unix": 1796981258.0973027,
+  "source_exit_code": 124,
+  "requested_numerical_steps": 5,
+  "accepted_numerical_steps": 1,
+  "numerical_equations_and_pore_domain_passed": true,
+  "numerical_energy_plus_penalty_descent_passed": false,
+  "physical_stored_energy_change": -4.505778385809e-06,
+  "numerical_energy_plus_penalty_increase": 4.236408338059e-06,
+  "original_static_damage_KKT": 0.005323749565426968,
+  "original_static_damage_gate": 0.0001,
+  "original_static_equilibrium_qualified": false,
+  "projected_derivative_controls_passed_at_steps": [
+    0.0001,
+    5e-05,
+    2e-05
+  ],
+  "projected_numerical_Hessian_positive": true,
+  "complete_Hessian_certified": false,
+  "coarser_difference_failures_preserved": true,
+  "conclusion": "The accepted numerical root does not satisfy the proximal minimizing-movement criterion and has not reached the original static equilibrium. A positive two-direction curvature projection does not explain the later stalled solve or certify other directions. Increasing the damage-only coefficient is not justified by this projection.",
+  "next_discriminating_action": "Test an energy-globalized or block-minimization initializer on qualified invariant and nontrivial coarse controls before another fine initialization. Any temporary numerical term must be removed before original static acceptance. The frozen accepted prefix may only serve as an explicitly unqualified initial guess.",
+  "physical_model_changed": false,
+  "physical_beta_s": 3.3333333333333335e-05,
+  "physical_opening_gate9_qualified": false,
+  "bindings": {
+    "validation/evidence/reference-model/moving-water-normal8-proximal-tau1em3-r1.json": "44950f4f77d0c34fa4de566f6e61843d505b39dd3dc96e6e66eb0e93bdea13f6",
+    "validation/evidence/reference-model/moving-water-normal8-proximal-tau1em3-r1-owner-execution.json": "da2be381f064d1e782e7b2cb0d4564a98c3e59df574434b6dfc84f894a41275d",
+    "validation/evidence/reference-model/moving-water-proximal-live-prefix-snapshot-r1.json": "aabd37c6d494a42541ba73fd0e2d3fda68a38ab9568ebc0324467369978d64e4",
+    "validation/evidence/reference-model/moving-water-proximal-live-prefix-audit-r1.json": "130b9d2890b2b6c8ad2950eea0d393c5cce891b2079cb36820df0f7437252485",
+    "validation/evidence/reference-model/moving-water-proximal-projected-curvature-fine-r1.json": "7d95393c175647be33d895cb4a2a584eeb431779acbb0df6446200bbc1eb4c4e",
+    "validation/evidence/reference-model/moving-water-proximal-projected-curvature-fine-r2.json": "a8c5798338fd66279e2faa3903d5dc7be59e929eb5696ff136ae1d632312154d",
+    "validation/evidence/reference-model/moving-water-proximal-projected-curvature-fine-r3.json": "c215b730ae32356312476491ba817436a290c5d54bf7b746febd6c5f170f0fb8",
+    "validation/evidence/reference-model/moving-water-proximal-projected-curvature-control-r2.json": "2dd54827470beff5200d48c587bbb57f41639a0b824b94371180ebbea3ba71d8"
+  }
+}

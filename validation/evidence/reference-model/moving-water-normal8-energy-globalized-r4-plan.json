@@ -1,0 +1,59 @@
+{
+  "scope": "Conditionally test the same fine physical-water preparation with the fourth numerical search after the actual prior disposition.",
+  "cpus": [
+    2,
+    3,
+    4
+  ],
+  "prior_owner_handle": {
+    "pid": 4114010,
+    "birth_ticks": 44157078,
+    "script": ".agent-runtime/queue-moving-water-normal8-energy-globalized-r1.py",
+    "script_sha256": "ce7cc2a07389cec7ebf515ed31c1f962bfee522c4cf1de8f10470b21321a0f08",
+    "command": [
+      "/home/jfoster/miniconda3/envs/moose/bin/python",
+      ".agent-runtime/queue-moving-water-normal8-energy-globalized-r1.py"
+    ],
+    "started_unix": 1796989286.085726
+  },
+  "required_controls": [
+    "static-energy-merit-r4-unchanged-gradient-inheritance-r1",
+    "static-energy-merit-r4-reverse-control-r1-reversal-coverage-r1",
+    "static-energy-merit-r4-reverse-control-r1-original-energy-transition-r1"
+  ],
+  "build_receipt": "validation/evidence/reference-model/static-energy-merit-source-r4-build-r1.json",
+  "invariant_case": "static-energy-merit-r4-mpi3-invariant-r1",
+  "invariant_config": "moving-water-normal14-traction-free-preparation-r3-input-r1",
+  "invariant_source": "moving-water-normal14-traction-free-preparation-r3-prepare",
+  "invariant_equilibrium": "moving-water-normal14-traction-free-preparation-r3-equilibrium-r1",
+  "fine_case": "moving-water-normal8-energy-globalized-r4",
+  "fine_config": "moving-water-normal8-via-bridge-traction-free-preparation-r1-input-r1",
+  "fine_source": "moving-water-normal8-second-sweep-mechanics-r1",
+  "source_beta_s": 3.3333333333333335e-05,
+  "beta_s_units": "inverse nondimensional pressure",
+  "source_physical_beta_s_per_Pa": 3.3333333333333335e-11,
+  "numerical_pseudo_dt": 0.001,
+  "numerical_steps": 5,
+  "control_direction_flip_for_fine": false,
+  "all_original_static_gates_required": true,
+  "physical_model_or_tolerances_changed": false,
+  "stop_for_assessment_if_prior_has_any_accepted_numerical_step": true,
+  "do_not_run_if_prior_preparation_qualified": true,
+  "required_free_physical_cores": [
+    2,
+    3,
+    4
+  ],
+  "minimum_available_memory_GiB": 24,
+  "maximum_fine_wall_seconds": 14400,
+  "maximum_polish_wall_seconds": 7200,
+  "bindings": {
+    ".agent-runtime/queue-moving-water-normal8-energy-globalized-r4.py": "c66f6405bcf816345f5aad455fdcdebff4fdbfdd6ec8f7d62f92491d72b2e9c2",
+    ".agent-runtime/detached-launches/moving-water-normal8-energy-globalized-r1-handle.json": "3a6dec561b213464131ae95ce454863a5c41df57b4fa3fc623004826f8261827",
+    "validation/reference_model/prepare_static_energy_merit_initializer_r7.py": "69991cf3c383022222991998ac07ac38b179e57cd04a2377055d229950b54d53",
+    "validation/reference_model/verify_static_polish_energy_r1.py": "6f5b36d77b2a6b05631ec89a78e26ea53e36ce32106c086e41568eb6651a70f4",
+    "validation/evidence/reference-model/static-energy-merit-r4-unchanged-gradient-inheritance-r1.json": "cbc696d14e193fd65c34c1b6a593c2e7c44baf8aa37f723aa215100577430639",
+    "validation/evidence/reference-model/static-energy-merit-r4-reverse-control-r1-reversal-coverage-r1.json": "a1b0d27f2b91085ac66e036d722e005f51c46a40c4551b1647d9c528ddea0aed",
+    "validation/evidence/reference-model/static-energy-merit-r4-reverse-control-r1-original-energy-transition-r1.json": "8807bc94c06b9eb9a8529dfaa4d2d9cc0f52fd2f5d3a8b2d9f18117d60db75ea"
+  }
+}

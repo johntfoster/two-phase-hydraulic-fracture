@@ -1,0 +1,45 @@
+{
+  "case": "WL-native-gradient-probe-r1-default",
+  "scope": "Audit the completed current-material viscosity prefix before profile extraction.",
+  "stage": "all_independent_prefix_gates_passed",
+  "passed": true,
+  "stages": [
+    {
+      "stage": "endpoint-damage",
+      "exit_code": 0,
+      "receipt": "validation/evidence/reference-model/WL-native-gradient-probe-r1-default-common-damage-r1.json"
+    },
+    {
+      "stage": "all-state-damage",
+      "exit_code": 0,
+      "receipt": "validation/evidence/reference-model/WL-native-gradient-probe-r1-default-damage-history-r1.json"
+    },
+    {
+      "stage": "sampled-domain",
+      "exit_code": 0,
+      "receipt": "validation/evidence/reference-model/WL-native-gradient-probe-r1-default-domain-r1.json"
+    },
+    {
+      "stage": "mass",
+      "exit_code": 0,
+      "receipt": "validation/evidence/reference-model/WL-native-gradient-probe-r1-default-mass-standard-r1.json"
+    },
+    {
+      "stage": "work",
+      "exit_code": 0,
+      "receipt": "validation/evidence/reference-model/WL-native-gradient-probe-r1-default-work-standard-r1.json"
+    }
+  ],
+  "started_unix": 1796701137.4225392,
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/audit-WL-native-gradient-probe-r1-default.py": "7d2169f8125f7f7ecec1d9cc28907fbbe7b1f82f3b4be12f4f8c21b1fb2de7ac",
+    "validation/evidence/reference-model/WL-native-gradient-probe-r1-default.json": "62263b330de58f9e2c24372ffb03908a0b12500be580d25a118eb74762461f31",
+    "validation/reference_model/wilson_landis/verify_saved_damage_kkt_blockwise.py": "77fe3d39bf7486bdbe34beabaaee3b7a67e8031b4066e7112f7bb707c0875c30",
+    "validation/reference_model/wilson_landis/verify_saved_damage_history.py": "58089ecb8ae2d35852a5112802fc5964e91f8415b4f6eb17729fa65080acf184",
+    "validation/reference_model/wilson_landis/verify_circular_kgd_admissibility.py": "799305e53f9436da6a7ddbaae911c1bb490e1652579dfc63c9ba05de509c5138",
+    "validation/reference_model/wilson_landis/verify_circular_kgd_mass.py": "ecc0b9344a8b29943a77ee7d618a47143002b89011ad6ffdf941bdd2aec9b6ac",
+    "validation/reference_model/wilson_landis/verify_circular_kgd_work.py": "c78cd9f71d1b22b77db79743b440c99fe995bf04bfca5ac3c550216a323ae32b"
+  },
+  "full_figure_agreement_verified": false,
+  "physical_opening_resolution_verified": false
+}

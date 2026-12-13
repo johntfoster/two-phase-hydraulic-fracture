@@ -1,0 +1,175 @@
+{
+  "scope": "Completed source-bound 100ms physical-water work audits in the paper; physical damage assembly and failed replay controls; preserved interrupted fine WL checkpoint. New solver controls remain experiments.",
+  "created_utc": "2026-12-06T15:38:11.840112+00:00",
+  "receipts": {
+    "physical-grain-water-n24-t10-mass-r1": {
+      "receipt": "validation/evidence/reference-model/physical-grain-water-n24-t10-mass-r1.json",
+      "sha256": "cdd5b072aa0ade53e960ab8d6d9b5ab1b976d0845ce605bdf2e85d31e420fb4e",
+      "passed": true,
+      "all_recorded_bindings_match": true
+    },
+    "physical-grain-water-n24-t10-admissibility-r1": {
+      "receipt": "validation/evidence/reference-model/physical-grain-water-n24-t10-admissibility-r1.json",
+      "sha256": "fed4e12757d2282b53daae541d67cbeb1dfb8881d2d53e3f8b262326eab875c3",
+      "passed": true,
+      "all_recorded_bindings_match": true
+    },
+    "physical-grain-water-n24-t10-mechanical-r1": {
+      "receipt": "validation/evidence/reference-model/physical-grain-water-n24-t10-mechanical-r1.json",
+      "sha256": "e2297f610988e89bd21644a260e7e6fe6bd94113fb0bb7aaa2aea51d38a3b491",
+      "passed": false,
+      "all_recorded_bindings_match": true
+    },
+    "physical-grain-water-n24-t10-essential-work-r1": {
+      "receipt": "validation/evidence/reference-model/physical-grain-water-n24-t10-essential-work-r1.json",
+      "sha256": "8fa4fbe29fc318a4ec9f97848a014e0c029ffbb850b31fd15261a11a7c6849ad",
+      "passed": true,
+      "all_recorded_bindings_match": true
+    },
+    "physical-grain-water-n24-t10-fluid-work-r1": {
+      "receipt": "validation/evidence/reference-model/physical-grain-water-n24-t10-fluid-work-r1.json",
+      "sha256": "62102e2c2f808895f1aa9affd7645d082d889ecef7fd0f38b1503d69c92b8bcf",
+      "passed": true,
+      "all_recorded_bindings_match": true
+    },
+    "physical-water-fine-baseline-nodal-damage-r1": {
+      "receipt": "validation/evidence/reference-model/physical-water-fine-baseline-nodal-damage-r1.json",
+      "sha256": "7de2b1a02c59945b8cdc8ce979bb26428afda9dfb63d23cec9dad928c4edfb3f",
+      "passed": true,
+      "all_recorded_bindings_match": true
+    },
+    "physical-water-fine-output-only-nodal-damage-r1": {
+      "receipt": "validation/evidence/reference-model/physical-water-fine-output-only-nodal-damage-r1.json",
+      "sha256": "57df335d8f6b90504976c516c9024ac9d374d1993647aeb210906a99fe4eb59d",
+      "passed": true,
+      "all_recorded_bindings_match": true
+    },
+    "physical-water-mpi1-versus-mpi4-overlap-r1": {
+      "receipt": "validation/evidence/reference-model/physical-water-mpi1-versus-mpi4-overlap-r1.json",
+      "sha256": "fee179a5e66f8a6f6b48c2ce1825f6ff1bbf3cf6254f24b8f78e51c96d5482b6",
+      "passed": false,
+      "all_recorded_bindings_match": true
+    },
+    "viscosity-prefix-common-damage-r1": {
+      "receipt": "validation/evidence/reference-model/viscosity-prefix-common-damage-r1.json",
+      "sha256": "7fe3556b36aeade2fcd7acbb5c9eb744a3c675827809a028efd42f98da992ee2",
+      "passed": false,
+      "all_recorded_bindings_match": true
+    }
+  },
+  "physical_compliance": "beta_s=1/K_s",
+  "matched_WL_compliance": "beta_s=0, same energy, published flow correction retained",
+  "water100ms": {
+    "saved_states": 181,
+    "final_mean_pressure_Pa": 24116101.37,
+    "mechanical_relative_work_defect": 6.318671229670557e-11,
+    "chemical_mass_relative_work_defect": 1.3851079037239366e-10,
+    "propagation": false,
+    "opening_resolution": false
+  },
+  "paper": {
+    "pages": 49,
+    "canonical_build_passed": true,
+    "rendered_page_inspected": 17
+  },
+  "process_observations": [
+    {
+      "case": "WL-step24-grain-energy-scaling-r1",
+      "wrapper_pid": 689314,
+      "wrapper_birth_ticks": 2364486,
+      "wrapper_live": true,
+      "actual_mapped_app_processes": [
+        {
+          "pid": 690244,
+          "birth_ticks": 2365504,
+          "cpu_ticks": 10430,
+          "libraries": {
+            "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/damaged-grain-compliance-cohort-r1/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "f79f04a964e664433c6c673316f7dcf7b783399ac11807743939f6bba34284a5"
+          }
+        },
+        {
+          "pid": 690245,
+          "birth_ticks": 2365504,
+          "cpu_ticks": 12028,
+          "libraries": {
+            "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/damaged-grain-compliance-cohort-r1/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "f79f04a964e664433c6c673316f7dcf7b783399ac11807743939f6bba34284a5"
+          }
+        },
+        {
+          "pid": 690247,
+          "birth_ticks": 2365504,
+          "cpu_ticks": 12029,
+          "libraries": {
+            "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/damaged-grain-compliance-cohort-r1/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "f79f04a964e664433c6c673316f7dcf7b783399ac11807743939f6bba34284a5"
+          }
+        },
+        {
+          "pid": 690246,
+          "birth_ticks": 2365504,
+          "cpu_ticks": 12026,
+          "libraries": {
+            "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/damaged-grain-compliance-cohort-r1/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "f79f04a964e664433c6c673316f7dcf7b783399ac11807743939f6bba34284a5"
+          }
+        }
+      ],
+      "terminal_receipt_present": false,
+      "observed_unix": 1796571491.8157172
+    },
+    {
+      "case": "physical-grain-water-n96-mpi1-output-checkpoint-r1",
+      "wrapper_pid": 687801,
+      "wrapper_birth_ticks": 2361437,
+      "wrapper_live": true,
+      "actual_mapped_app_processes": [
+        {
+          "pid": 688522,
+          "birth_ticks": 2362452,
+          "cpu_ticks": 13472,
+          "libraries": {
+            "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/damaged-grain-compliance-cohort-r1/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "f79f04a964e664433c6c673316f7dcf7b783399ac11807743939f6bba34284a5"
+          }
+        }
+      ],
+      "terminal_receipt_present": false,
+      "observed_unix": 1796571491.824234
+    },
+    {
+      "case": "physical-grain-water-n24-native-t20-r1",
+      "wrapper_pid": 692668,
+      "wrapper_birth_ticks": 2371717,
+      "wrapper_live": true,
+      "actual_mapped_app_processes": [
+        {
+          "pid": 693394,
+          "birth_ticks": 2372692,
+          "cpu_ticks": 3164,
+          "libraries": {
+            "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/damaged-grain-compliance-cohort-r1/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "f79f04a964e664433c6c673316f7dcf7b783399ac11807743939f6bba34284a5"
+          }
+        },
+        {
+          "pid": 693395,
+          "birth_ticks": 2372692,
+          "cpu_ticks": 4846,
+          "libraries": {
+            "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/damaged-grain-compliance-cohort-r1/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "f79f04a964e664433c6c673316f7dcf7b783399ac11807743939f6bba34284a5"
+          }
+        }
+      ],
+      "terminal_receipt_present": false,
+      "observed_unix": 1796571491.8400273
+    }
+  ],
+  "item9_complete": false,
+  "item10_complete": false,
+  "full_WL_figures_complete": false,
+  "bindings": {
+    "sections/two_phase_grain_compliance_checks.tex": "41f4eea1d381ff21e528e6816f389ed2e88253962b7606c16fc82122201ccd66",
+    "validation/verification-matrix.md": "c29dfbb8c1f978d77b1d2588cd6e7d11ea46cd5510629561a549faca33e81407",
+    "moose_app/EQUATION_MAP.md": "755bf33ec19db161b2872498e60030c1735f94492768b484c1f31d4dfc4f3a67",
+    "build/main.pdf": "7e497596da84b0b365944772a32b0840203d08c4bc6f3531b818d2a310dd78a1",
+    "build/water100ms-audited-page17-r1.png": "bba7603b45dcff4691d7d6df89d0b9c40f733da8ddae5a301eb3d3bf4e3588fb",
+    ".agent-runtime/water100ms-audited-paper-build-r1.log": "3e1eac10a7116dfc13fdf8d6e7ab522ef4fa79aa45e8c7274300395b64dedf2a",
+    "provenance/WL-fine-interrupted-native-state-20261206-r1.json": "50e71641cafac714fefa1c6905c9a0925916a39f63ab6d4e19df2b8150ab4e17"
+  }
+}

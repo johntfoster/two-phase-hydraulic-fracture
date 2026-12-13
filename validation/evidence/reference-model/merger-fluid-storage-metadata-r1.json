@@ -1,0 +1,654 @@
+{
+  "scope": "Reference-state sealed single-solid/water finite-law tangent and metadata-only correction; no propagation, convergence or figure-match claim.",
+  "equations": "Wilson-Landis Eqs2.53 and2.65; active constituent mineral law and fluid EOS at intact reference state.",
+  "app": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/active-property-cohort/moose_app/four_phase_fracture-opt",
+  "app_sha256": "7ac436fb61aabde7950da0afb253c1204dbb400ac2e36f334ba610dfeaabf373",
+  "library": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/active-property-cohort/moose_app/lib/libfour_phase_fracture-opt.so.0",
+  "library_sha256": "e1f8610c7c62ba565a6dcfdc9d613d666e52389e140c59ea8917c980d3d15fda",
+  "baseline": ".archive/20261203-previous-work/merger-fluid-storage-metadata/baseline.json",
+  "baseline_sha256": "127f2b2e21e683fcecb164ee5aac8114807483cc2e1725b554e9971e47e3becd",
+  "cases": [
+    {
+      "unit": "Eprime",
+      "expected": {
+        "reference_storage": 0.308,
+        "fluid_reference_storage": 0.0013639999999999998,
+        "total_reference_storage": 0.309364,
+        "undrained_bulk": 1.2795687281002315,
+        "undrained_nu": 0.36650706636932917,
+        "undrained_Eprime": 1.1839121798906338
+      },
+      "measured_bulk": 1.27956872826333,
+      "relative_bulk_defect": 1.274635952341896e-10,
+      "probes": [
+        {
+          "sign": -1,
+          "pressure": 1.4546173829586163e-05,
+          "mean_cauchy_stress": -1.2795859853565848e-05,
+          "compiled_scalar_defect": 5.065913508996156e-13,
+          "mass_defect": 2.7755575615628914e-17,
+          "input": ".agent-runtime/reference-model/wilson-landis/merger-fluid-storage-metadata-r1/Eprime-minus.i",
+          "input_sha256": "6296b1a201abdf39ba8146b785386ee9232204292b70a20016ee04e8ace93adf",
+          "command": [
+            "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/active-property-cohort/moose_app/four_phase_fracture-opt",
+            "--n-threads=1",
+            "-i",
+            ".agent-runtime/reference-model/wilson-landis/merger-fluid-storage-metadata-r1/Eprime-minus.i",
+            "Outputs/file_base=build/reference-model/wilson-landis/merger-fluid-storage-metadata-r1/Eprime-minus"
+          ],
+          "exit_code": 0,
+          "actual_libraries": [
+            "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/active-property-cohort/moose_app/lib/libfour_phase_fracture-opt.so.0"
+          ],
+          "csv": "build/reference-model/wilson-landis/merger-fluid-storage-metadata-r1/Eprime-minus.csv",
+          "csv_sha256": "f612b9110d1691a7818ef93bf7317143cc2b16c8990eb7d6f0dd3c1b06d9b4b8",
+          "log": ".agent-runtime/reference-model/wilson-landis/merger-fluid-storage-metadata-r1/Eprime-minus.log",
+          "log_sha256": "c57dce8994d16c2ba72cce7ed90c64d6615e0181289c75f6fa6749628cd19116"
+        },
+        {
+          "sign": 1,
+          "pressure": -1.4545769645396614e-05,
+          "mean_cauchy_stress": 1.279551471170075e-05,
+          "compiled_scalar_defect": 5.091470000733464e-13,
+          "mass_defect": 2.7755575615628914e-17,
+          "input": ".agent-runtime/reference-model/wilson-landis/merger-fluid-storage-metadata-r1/Eprime-plus.i",
+          "input_sha256": "57b4b34570200c71c2d7a993bc0d8b01faa0779908d37d392b8a56952b138afa",
+          "command": [
+            "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/active-property-cohort/moose_app/four_phase_fracture-opt",
+            "--n-threads=1",
+            "-i",
+            ".agent-runtime/reference-model/wilson-landis/merger-fluid-storage-metadata-r1/Eprime-plus.i",
+            "Outputs/file_base=build/reference-model/wilson-landis/merger-fluid-storage-metadata-r1/Eprime-plus"
+          ],
+          "exit_code": 0,
+          "actual_libraries": [
+            "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/active-property-cohort/moose_app/lib/libfour_phase_fracture-opt.so.0"
+          ],
+          "csv": "build/reference-model/wilson-landis/merger-fluid-storage-metadata-r1/Eprime-plus.csv",
+          "csv_sha256": "b7fe2617ffb3dd6983e3cea0482c5f61c2b48bb2e8619e4e535df2faf7134f3a",
+          "log": ".agent-runtime/reference-model/wilson-landis/merger-fluid-storage-metadata-r1/Eprime-plus.log",
+          "log_sha256": "4992523f0778f617afc8b13ae731202a918c2a132e87412eb1a9019e64fe5e09"
+        }
+      ],
+      "generated_input_unchanged": true
+    },
+    {
+      "unit": "sigma0",
+      "expected": {
+        "reference_storage": 0.308,
+        "fluid_reference_storage": 1.4087331424605107,
+        "total_reference_storage": 1.7167331424605108,
+        "undrained_bulk": 0.7429565973251768,
+        "undrained_nu": 0.2839753732181682,
+        "undrained_Eprime": 1.0474500065324153
+      },
+      "measured_bulk": 0.7429565974520129,
+      "relative_bulk_defect": 1.7071810631819062e-10,
+      "probes": [
+        {
+          "sign": -1,
+          "pressure": 2.6213285617622928e-06,
+          "mean_cauchy_stress": -7.429666456619926e-06,
+          "compiled_scalar_defect": 5.071709162531154e-13,
+          "mass_defect": 2.7755575615628914e-17,
+          "input": ".agent-runtime/reference-model/wilson-landis/merger-fluid-storage-metadata-r1/sigma0-minus.i",
+          "input_sha256": "b902d9369a8b63391bd36e2813fdace733a332c1e7a88f8c8b8b2648939ec832",
+          "command": [
+            "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/active-property-cohort/moose_app/four_phase_fracture-opt",
+            "--n-threads=1",
+            "-i",
+            ".agent-runtime/reference-model/wilson-landis/merger-fluid-storage-metadata-r1/sigma0-minus.i",
+            "Outputs/file_base=build/reference-model/wilson-landis/merger-fluid-storage-metadata-r1/sigma0-minus"
+          ],
+          "exit_code": 0,
+          "actual_libraries": [
+            "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/active-property-cohort/moose_app/lib/libfour_phase_fracture-opt.so.0"
+          ],
+          "csv": "build/reference-model/wilson-landis/merger-fluid-storage-metadata-r1/sigma0-minus.csv",
+          "csv_sha256": "9d637373a676a22f8e6ac69db2cde5c8b53f21d276475ed4f7a7f0a8c08ea429",
+          "log": ".agent-runtime/reference-model/wilson-landis/merger-fluid-storage-metadata-r1/sigma0-minus.log",
+          "log_sha256": "0c3347e5337e191bde9a7e4b4d113c39e9c1bfc05059e37b8e984489d7cb68bb"
+        },
+        {
+          "sign": 1,
+          "pressure": -2.6211868784184042e-06,
+          "mean_cauchy_stress": 7.429465492420334e-06,
+          "compiled_scalar_defect": 5.076263607866564e-13,
+          "mass_defect": 9.71445146547012e-16,
+          "input": ".agent-runtime/reference-model/wilson-landis/merger-fluid-storage-metadata-r1/sigma0-plus.i",
+          "input_sha256": "6b5dc21a6d473ca4553141dcad369748ceaddc88ddaa4ba470d721d5ca4f112b",
+          "command": [
+            "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/active-property-cohort/moose_app/four_phase_fracture-opt",
+            "--n-threads=1",
+            "-i",
+            ".agent-runtime/reference-model/wilson-landis/merger-fluid-storage-metadata-r1/sigma0-plus.i",
+            "Outputs/file_base=build/reference-model/wilson-landis/merger-fluid-storage-metadata-r1/sigma0-plus"
+          ],
+          "exit_code": 0,
+          "actual_libraries": [
+            "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/active-property-cohort/moose_app/lib/libfour_phase_fracture-opt.so.0"
+          ],
+          "csv": "build/reference-model/wilson-landis/merger-fluid-storage-metadata-r1/sigma0-plus.csv",
+          "csv_sha256": "9e51e40a7d179df4151aa4d298ac7bb89793e6e6fceea3c1d01d1af4c775eb95",
+          "log": ".agent-runtime/reference-model/wilson-landis/merger-fluid-storage-metadata-r1/sigma0-plus.log",
+          "log_sha256": "caf8b609f850c0287cd346fcd0ad767ba001f614f6151267fb24dc7c13fddfc3"
+        }
+      ],
+      "generated_input_unchanged": true
+    },
+    {
+      "unit": "incompressible_control",
+      "expected": {
+        "reference_storage": 0.308,
+        "fluid_reference_storage": 0.0,
+        "total_reference_storage": 0.308,
+        "undrained_bulk": 1.2824675324675323,
+        "undrained_nu": 0.3667820069204152,
+        "undrained_Eprime": 1.1844262295081964
+      },
+      "measured_bulk": 1.2824675326327815,
+      "relative_bulk_defect": 1.2885248423799567e-10,
+      "probes": [
+        {
+          "sign": -1,
+          "pressure": 1.4610594338133654e-05,
+          "mean_cauchy_stress": -1.2824849298155157e-05,
+          "compiled_scalar_defect": 5.064155712342696e-13,
+          "mass_defect": 2.7755575615628914e-17,
+          "input": ".agent-runtime/reference-model/wilson-landis/merger-fluid-storage-metadata-r1/incompressible_control-minus.i",
+          "input_sha256": "71ad1c8289a4c85384e6996c8ab17aa95908d3ad9b403ef301c2551efda2255f",
+          "command": [
+            "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/active-property-cohort/moose_app/four_phase_fracture-opt",
+            "--n-threads=1",
+            "-i",
+            ".agent-runtime/reference-model/wilson-landis/merger-fluid-storage-metadata-r1/incompressible_control-minus.i",
+            "Outputs/file_base=build/reference-model/wilson-landis/merger-fluid-storage-metadata-r1/incompressible_control-minus"
+          ],
+          "exit_code": 0,
+          "actual_libraries": [
+            "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/active-property-cohort/moose_app/lib/libfour_phase_fracture-opt.so.0"
+          ],
+          "csv": "build/reference-model/wilson-landis/merger-fluid-storage-metadata-r1/incompressible_control-minus.csv",
+          "csv_sha256": "b5bd6e8a580c4bd9117d8c611e2c6e67f5cda87f54326692ba1f4c32e864130a",
+          "log": ".agent-runtime/reference-model/wilson-landis/merger-fluid-storage-metadata-r1/incompressible_control-minus.log",
+          "log_sha256": "e313b71c3426f898e85a18a1630d66c2902fd683680d400bb47786f367f4d076"
+        },
+        {
+          "sign": 1,
+          "pressure": -1.4610184886565231e-05,
+          "mean_cauchy_stress": 1.2824501354500475e-05,
+          "compiled_scalar_defect": 5.063896232269634e-13,
+          "mass_defect": 2.7755575615628914e-17,
+          "input": ".agent-runtime/reference-model/wilson-landis/merger-fluid-storage-metadata-r1/incompressible_control-plus.i",
+          "input_sha256": "a4c0f7fe1810f5abf0695a0b3e05d04cacb5e1c738fa52a440778ee9be2bea32",
+          "command": [
+            "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/active-property-cohort/moose_app/four_phase_fracture-opt",
+            "--n-threads=1",
+            "-i",
+            ".agent-runtime/reference-model/wilson-landis/merger-fluid-storage-metadata-r1/incompressible_control-plus.i",
+            "Outputs/file_base=build/reference-model/wilson-landis/merger-fluid-storage-metadata-r1/incompressible_control-plus"
+          ],
+          "exit_code": 0,
+          "actual_libraries": [
+            "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/active-property-cohort/moose_app/lib/libfour_phase_fracture-opt.so.0"
+          ],
+          "csv": "build/reference-model/wilson-landis/merger-fluid-storage-metadata-r1/incompressible_control-plus.csv",
+          "csv_sha256": "6470c41171b1ffea7f40bae6a00b5bb2715e5d5c2f881ebd43077c7cd8b1c615",
+          "log": ".agent-runtime/reference-model/wilson-landis/merger-fluid-storage-metadata-r1/incompressible_control-plus.log",
+          "log_sha256": "ac0d92c0be1c5f5a4c351c00d8e8a8b8a811c88a9bb4ea5d21fa1d83f6433c6a"
+        }
+      ],
+      "generated_input_unchanged": false
+    }
+  ],
+  "historical_metadata_sidecars": [
+    {
+      "receipt": "validation/evidence/reference-model/merger-printed-fixedband1-h0p5-Eprime-storagewide-mpi2-preflight.json",
+      "receipt_sha256": "5b6a2f1b00aa091f3ddb4a5bf8d7c4d3c34703009ee86442e86fa68bd478be34",
+      "recorded": {
+        "reference_storage": 0.308,
+        "fluid_reference_storage": null,
+        "total_reference_storage": null,
+        "undrained_bulk": 1.2824675324675325,
+        "undrained_nu": 0.36678200692041524,
+        "undrained_Eprime": 1.1844262295081969
+      },
+      "corrected": {
+        "reference_storage": 0.308,
+        "fluid_reference_storage": 0.0013639999999999998,
+        "total_reference_storage": 0.309364,
+        "undrained_bulk": 1.2795687281002315,
+        "undrained_nu": 0.36650706636932917,
+        "undrained_Eprime": 1.1839121798906338
+      }
+    },
+    {
+      "receipt": "validation/evidence/reference-model/merger-printed-fixedband1-h1-Eprime-storagewide-serial-preflight.json",
+      "receipt_sha256": "60db846cf969b3091fac750516dbfda377c9442e452f47dc373c03a1babca563",
+      "recorded": {
+        "reference_storage": 0.308,
+        "fluid_reference_storage": null,
+        "total_reference_storage": null,
+        "undrained_bulk": 1.2824675324675325,
+        "undrained_nu": 0.36678200692041524,
+        "undrained_Eprime": 1.1844262295081969
+      },
+      "corrected": {
+        "reference_storage": 0.308,
+        "fluid_reference_storage": 0.0013639999999999998,
+        "total_reference_storage": 0.309364,
+        "undrained_bulk": 1.2795687281002315,
+        "undrained_nu": 0.36650706636932917,
+        "undrained_Eprime": 1.1839121798906338
+      }
+    },
+    {
+      "receipt": "validation/evidence/reference-model/merger-printed-fixedband1-h2-Eprime-storagewide-serial-preflight.json",
+      "receipt_sha256": "60cf522093da8199c0dfbf5c2daf38dd386d05c87fc8c2005f5bdaad70b7c07f",
+      "recorded": {
+        "reference_storage": 0.308,
+        "fluid_reference_storage": null,
+        "total_reference_storage": null,
+        "undrained_bulk": 1.2824675324675325,
+        "undrained_nu": 0.36678200692041524,
+        "undrained_Eprime": 1.1844262295081969
+      },
+      "corrected": {
+        "reference_storage": 0.308,
+        "fluid_reference_storage": 0.0013639999999999998,
+        "total_reference_storage": 0.309364,
+        "undrained_bulk": 1.2795687281002315,
+        "undrained_nu": 0.36650706636932917,
+        "undrained_Eprime": 1.1839121798906338
+      }
+    },
+    {
+      "receipt": "validation/evidence/reference-model/merger-printed-spectralfix-h2-Eprime-mpi4-t0p1-compressible-inventory.json",
+      "receipt_sha256": "736d7dcbf96f110b351d81ca5e47fb10b2557fd968e4b7e4d42e75d455035646",
+      "recorded": {
+        "reference_storage": 0.308,
+        "fluid_reference_storage": null,
+        "total_reference_storage": null,
+        "undrained_bulk": 1.2824675324675325,
+        "undrained_nu": 0.36678200692041524,
+        "undrained_Eprime": 1.1844262295081969
+      },
+      "corrected": {
+        "reference_storage": 0.308,
+        "fluid_reference_storage": 0.0013639999999999998,
+        "total_reference_storage": 0.309364,
+        "undrained_bulk": 1.2795687281002315,
+        "undrained_nu": 0.36650706636932917,
+        "undrained_Eprime": 1.1839121798906338
+      }
+    },
+    {
+      "receipt": "validation/evidence/reference-model/merger-printed-spectralfix-h2-Eprime-mpi4-t0p1.json",
+      "receipt_sha256": "db945b854a89e788b4e4b2d7be97549ac118d5169af932f5ff682e94534e93b7",
+      "recorded": {
+        "reference_storage": 0.308,
+        "fluid_reference_storage": null,
+        "total_reference_storage": null,
+        "undrained_bulk": 1.2824675324675325,
+        "undrained_nu": 0.36678200692041524,
+        "undrained_Eprime": 1.1844262295081969
+      },
+      "corrected": {
+        "reference_storage": 0.308,
+        "fluid_reference_storage": 0.0013639999999999998,
+        "total_reference_storage": 0.309364,
+        "undrained_bulk": 1.2795687281002315,
+        "undrained_nu": 0.36650706636932917,
+        "undrained_Eprime": 1.1839121798906338
+      }
+    },
+    {
+      "receipt": "validation/evidence/reference-model/merger-printed-spectralfix-h2-sigma0-mpi4-t0p85.json",
+      "receipt_sha256": "a86920ac51f462831f4954c1e73dbe46079c2586d8b7b9d6295609ad02515648",
+      "recorded": {
+        "reference_storage": 0.308,
+        "fluid_reference_storage": null,
+        "total_reference_storage": null,
+        "undrained_bulk": 1.2824675324675325,
+        "undrained_nu": 0.36678200692041524,
+        "undrained_Eprime": 1.1844262295081969
+      },
+      "corrected": {
+        "reference_storage": 0.308,
+        "fluid_reference_storage": 1.4087331424605107,
+        "total_reference_storage": 1.7167331424605108,
+        "undrained_bulk": 0.7429565973251768,
+        "undrained_nu": 0.2839753732181682,
+        "undrained_Eprime": 1.0474500065324153
+      }
+    },
+    {
+      "receipt": "validation/evidence/reference-model/merger-printed-storagewide-h1-Eprime-mpi2-preflight.json",
+      "receipt_sha256": "1287d558e9bca17d0267a19b148f78c03697780a25d73611f0562d2934dadd71",
+      "recorded": {
+        "reference_storage": 0.308,
+        "fluid_reference_storage": null,
+        "total_reference_storage": null,
+        "undrained_bulk": 1.2824675324675325,
+        "undrained_nu": 0.36678200692041524,
+        "undrained_Eprime": 1.1844262295081969
+      },
+      "corrected": {
+        "reference_storage": 0.308,
+        "fluid_reference_storage": 0.0013639999999999998,
+        "total_reference_storage": 0.309364,
+        "undrained_bulk": 1.2795687281002315,
+        "undrained_nu": 0.36650706636932917,
+        "undrained_Eprime": 1.1839121798906338
+      }
+    },
+    {
+      "receipt": "validation/evidence/reference-model/merger-printed-storagewide-h1-sigma0-mpi2-preflight.json",
+      "receipt_sha256": "bfa2602528c92883f0ffed390c2f110de4cb1f51d058ba460e9c5e30fc6f1eac",
+      "recorded": {
+        "reference_storage": 0.308,
+        "fluid_reference_storage": null,
+        "total_reference_storage": null,
+        "undrained_bulk": 1.2824675324675325,
+        "undrained_nu": 0.36678200692041524,
+        "undrained_Eprime": 1.1844262295081969
+      },
+      "corrected": {
+        "reference_storage": 0.308,
+        "fluid_reference_storage": 1.4087331424605107,
+        "total_reference_storage": 1.7167331424605108,
+        "undrained_bulk": 0.7429565973251768,
+        "undrained_nu": 0.2839753732181682,
+        "undrained_Eprime": 1.0474500065324153
+      }
+    },
+    {
+      "receipt": "validation/evidence/reference-model/merger-printed-tight-h2-Eprime-mpi4-preflight.json",
+      "receipt_sha256": "fda34fef6426898a795a858d9a1608b61798baad8ed1785326d2e16316a75971",
+      "recorded": {
+        "reference_storage": 0.308,
+        "fluid_reference_storage": null,
+        "total_reference_storage": null,
+        "undrained_bulk": 1.2824675324675325,
+        "undrained_nu": 0.36678200692041524,
+        "undrained_Eprime": 1.1844262295081969
+      },
+      "corrected": {
+        "reference_storage": 0.308,
+        "fluid_reference_storage": 0.0013639999999999998,
+        "total_reference_storage": 0.309364,
+        "undrained_bulk": 1.2795687281002315,
+        "undrained_nu": 0.36650706636932917,
+        "undrained_Eprime": 1.1839121798906338
+      }
+    },
+    {
+      "receipt": "validation/evidence/reference-model/merger-printed-tight-h2-sigma0-mpi4-preflight.json",
+      "receipt_sha256": "5f52450d311c27e220d212cd288be3badfc625a37e19bcdbecbec7c92e38648d",
+      "recorded": {
+        "reference_storage": 0.308,
+        "fluid_reference_storage": null,
+        "total_reference_storage": null,
+        "undrained_bulk": 1.2824675324675325,
+        "undrained_nu": 0.36678200692041524,
+        "undrained_Eprime": 1.1844262295081969
+      },
+      "corrected": {
+        "reference_storage": 0.308,
+        "fluid_reference_storage": 1.4087331424605107,
+        "total_reference_storage": 1.7167331424605108,
+        "undrained_bulk": 0.7429565973251768,
+        "undrained_nu": 0.2839753732181682,
+        "undrained_Eprime": 1.0474500065324153
+      }
+    },
+    {
+      "receipt": "validation/evidence/reference-model/merger-printed-tight-h2-sigma0-mpi4-t0p1-compressible-inventory.json",
+      "receipt_sha256": "7dc1d5edde979baa2f6e4e73bce0f3656702dd6b210a109978feea57b1317cd0",
+      "recorded": {
+        "reference_storage": 0.308,
+        "fluid_reference_storage": null,
+        "total_reference_storage": null,
+        "undrained_bulk": 1.2824675324675325,
+        "undrained_nu": 0.36678200692041524,
+        "undrained_Eprime": 1.1844262295081969
+      },
+      "corrected": {
+        "reference_storage": 0.308,
+        "fluid_reference_storage": 1.4087331424605107,
+        "total_reference_storage": 1.7167331424605108,
+        "undrained_bulk": 0.7429565973251768,
+        "undrained_nu": 0.2839753732181682,
+        "undrained_Eprime": 1.0474500065324153
+      }
+    },
+    {
+      "receipt": "validation/evidence/reference-model/merger-printed-tight-h2-sigma0-mpi4-t0p1.json",
+      "receipt_sha256": "8399142d6401704d62c76263bdce8f99bd87c79ed0f665f173f0f2a4412f0f39",
+      "recorded": {
+        "reference_storage": 0.308,
+        "fluid_reference_storage": null,
+        "total_reference_storage": null,
+        "undrained_bulk": 1.2824675324675325,
+        "undrained_nu": 0.36678200692041524,
+        "undrained_Eprime": 1.1844262295081969
+      },
+      "corrected": {
+        "reference_storage": 0.308,
+        "fluid_reference_storage": 1.4087331424605107,
+        "total_reference_storage": 1.7167331424605108,
+        "undrained_bulk": 0.7429565973251768,
+        "undrained_nu": 0.2839753732181682,
+        "undrained_Eprime": 1.0474500065324153
+      }
+    },
+    {
+      "receipt": "validation/evidence/reference-model/merger-sigma0-step81-tolerance-original.json",
+      "receipt_sha256": "e07603a0a1cb360fb8c77ac606546dc7e1ff8202fe0041d19e005cd6f19b36ae",
+      "recorded": {
+        "reference_storage": 0.308,
+        "fluid_reference_storage": null,
+        "total_reference_storage": null,
+        "undrained_bulk": 1.2824675324675325,
+        "undrained_nu": 0.36678200692041524,
+        "undrained_Eprime": 1.1844262295081969
+      },
+      "corrected": {
+        "reference_storage": 0.308,
+        "fluid_reference_storage": 1.4087331424605107,
+        "total_reference_storage": 1.7167331424605108,
+        "undrained_bulk": 0.7429565973251768,
+        "undrained_nu": 0.2839753732181682,
+        "undrained_Eprime": 1.0474500065324153
+      }
+    },
+    {
+      "receipt": "validation/evidence/reference-model/merger-sigma0-step81-tolerance-tight.json",
+      "receipt_sha256": "a616b47894612ff31180224ae9ad146ea38cf7fe59d623b36fc9fb86dd52d726",
+      "recorded": {
+        "reference_storage": 0.308,
+        "fluid_reference_storage": null,
+        "total_reference_storage": null,
+        "undrained_bulk": 1.2824675324675325,
+        "undrained_nu": 0.36678200692041524,
+        "undrained_Eprime": 1.1844262295081969
+      },
+      "corrected": {
+        "reference_storage": 0.308,
+        "fluid_reference_storage": 1.4087331424605107,
+        "total_reference_storage": 1.7167331424605108,
+        "undrained_bulk": 0.7429565973251768,
+        "undrained_nu": 0.2839753732181682,
+        "undrained_Eprime": 1.0474500065324153
+      }
+    },
+    {
+      "receipt": "validation/evidence/reference-model/merger-volume-h2-Eprime-mpi4-preflight.json",
+      "receipt_sha256": "525656966f24a754db4a2a59ae0a8ed0b198be48cd5cc0100d5d5b2cf8db5a5d",
+      "recorded": {
+        "reference_storage": 0.308,
+        "fluid_reference_storage": null,
+        "total_reference_storage": null,
+        "undrained_bulk": 1.2824675324675325,
+        "undrained_nu": 0.36678200692041524,
+        "undrained_Eprime": 1.1844262295081969
+      },
+      "corrected": {
+        "reference_storage": 0.308,
+        "fluid_reference_storage": 0.0013639999999999998,
+        "total_reference_storage": 0.309364,
+        "undrained_bulk": 1.2795687281002315,
+        "undrained_nu": 0.36650706636932917,
+        "undrained_Eprime": 1.1839121798906338
+      }
+    },
+    {
+      "receipt": "validation/evidence/reference-model/merger-volume-h2-Eprime-mpi4-t3p5-interrupted-prefix.json",
+      "receipt_sha256": "17e01c7707e8dfeab798c8a67d4c1e103bea68d71d6fcc395b8eb360e6402c1b",
+      "recorded": {
+        "reference_storage": 0.308,
+        "fluid_reference_storage": null,
+        "total_reference_storage": null,
+        "undrained_bulk": 1.2824675324675325,
+        "undrained_nu": 0.36678200692041524,
+        "undrained_Eprime": 1.1844262295081969
+      },
+      "corrected": {
+        "reference_storage": 0.308,
+        "fluid_reference_storage": 0.0013639999999999998,
+        "total_reference_storage": 0.309364,
+        "undrained_bulk": 1.2795687281002315,
+        "undrained_nu": 0.36650706636932917,
+        "undrained_Eprime": 1.1839121798906338
+      }
+    },
+    {
+      "receipt": "validation/evidence/reference-model/merger-volume-h2-Eprime-preflight-v2.json",
+      "receipt_sha256": "82f47544ddb7d9e78f15ce53b5f4caaa40b37d4a2c7d076a0ca5a7197b4434f5",
+      "recorded": {
+        "reference_storage": 0.308,
+        "fluid_reference_storage": null,
+        "total_reference_storage": null,
+        "undrained_bulk": 1.2824675324675325,
+        "undrained_nu": 0.36678200692041524,
+        "undrained_Eprime": 1.1844262295081969
+      },
+      "corrected": {
+        "reference_storage": 0.308,
+        "fluid_reference_storage": 0.0013639999999999998,
+        "total_reference_storage": 0.309364,
+        "undrained_bulk": 1.2795687281002315,
+        "undrained_nu": 0.36650706636932917,
+        "undrained_Eprime": 1.1839121798906338
+      }
+    },
+    {
+      "receipt": "validation/evidence/reference-model/merger-volume-h2-Eprime-roundoff-preflight.json",
+      "receipt_sha256": "533a8ea2cf2c71d5772ddd175487bf44810088cb71414e3c14a5f7dadd4632f8",
+      "recorded": {
+        "reference_storage": 0.308,
+        "fluid_reference_storage": null,
+        "total_reference_storage": null,
+        "undrained_bulk": 1.2824675324675325,
+        "undrained_nu": 0.36678200692041524,
+        "undrained_Eprime": 1.1844262295081969
+      },
+      "corrected": {
+        "reference_storage": 0.308,
+        "fluid_reference_storage": 0.0013639999999999998,
+        "total_reference_storage": 0.309364,
+        "undrained_bulk": 1.2795687281002315,
+        "undrained_nu": 0.36650706636932917,
+        "undrained_Eprime": 1.1839121798906338
+      }
+    },
+    {
+      "receipt": "validation/evidence/reference-model/merger-volume-h2-Eprime-state-witness.json",
+      "receipt_sha256": "d7cc43552a66f0b9d38ac66a3e3241e8dc02be82432fca9c44b3853b3329e47b",
+      "recorded": {
+        "reference_storage": 0.308,
+        "fluid_reference_storage": null,
+        "total_reference_storage": null,
+        "undrained_bulk": 1.2824675324675325,
+        "undrained_nu": 0.36678200692041524,
+        "undrained_Eprime": 1.1844262295081969
+      },
+      "corrected": {
+        "reference_storage": 0.308,
+        "fluid_reference_storage": 0.0013639999999999998,
+        "total_reference_storage": 0.309364,
+        "undrained_bulk": 1.2795687281002315,
+        "undrained_nu": 0.36650706636932917,
+        "undrained_Eprime": 1.1839121798906338
+      }
+    },
+    {
+      "receipt": "validation/evidence/reference-model/merger-volume-h2-sigma0-mpi4-preflight.json",
+      "receipt_sha256": "c7f8f4aa125246746f20a59ee1457fc66420856c5436dfa1c246bcb606702774",
+      "recorded": {
+        "reference_storage": 0.308,
+        "fluid_reference_storage": null,
+        "total_reference_storage": null,
+        "undrained_bulk": 1.2824675324675325,
+        "undrained_nu": 0.36678200692041524,
+        "undrained_Eprime": 1.1844262295081969
+      },
+      "corrected": {
+        "reference_storage": 0.308,
+        "fluid_reference_storage": 1.4087331424605107,
+        "total_reference_storage": 1.7167331424605108,
+        "undrained_bulk": 0.7429565973251768,
+        "undrained_nu": 0.2839753732181682,
+        "undrained_Eprime": 1.0474500065324153
+      }
+    },
+    {
+      "receipt": "validation/evidence/reference-model/merger-volume-h2-sigma0-mpi4-t3p5-interrupted-prefix.json",
+      "receipt_sha256": "381400547c0a7f95d411265779d3c729e84e9df4de9a74c2f34700eceee5bfec",
+      "recorded": {
+        "reference_storage": 0.308,
+        "fluid_reference_storage": null,
+        "total_reference_storage": null,
+        "undrained_bulk": 1.2824675324675325,
+        "undrained_nu": 0.36678200692041524,
+        "undrained_Eprime": 1.1844262295081969
+      },
+      "corrected": {
+        "reference_storage": 0.308,
+        "fluid_reference_storage": 1.4087331424605107,
+        "total_reference_storage": 1.7167331424605108,
+        "undrained_bulk": 0.7429565973251768,
+        "undrained_nu": 0.2839753732181682,
+        "undrained_Eprime": 1.0474500065324153
+      }
+    },
+    {
+      "receipt": "validation/evidence/reference-model/merger-volume-h2-sigma0-roundoff-preflight.json",
+      "receipt_sha256": "503f1b70b71d34b9b1ce1ef57dbaad359464b07d9974097b90a729ca48571680",
+      "recorded": {
+        "reference_storage": 0.308,
+        "fluid_reference_storage": null,
+        "total_reference_storage": null,
+        "undrained_bulk": 1.2824675324675325,
+        "undrained_nu": 0.36678200692041524,
+        "undrained_Eprime": 1.1844262295081969
+      },
+      "corrected": {
+        "reference_storage": 0.308,
+        "fluid_reference_storage": 1.4087331424605107,
+        "total_reference_storage": 1.7167331424605108,
+        "undrained_bulk": 0.7429565973251768,
+        "undrained_nu": 0.2839753732181682,
+        "undrained_Eprime": 1.0474500065324153
+      }
+    }
+  ],
+  "historical_receipts_unchanged": true,
+  "source_sha256": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/verify_merger_undrained_metadata.py": "15555d74173fac39d45e3d1108d38421b70d4364d7839a97149cae2aa5ee8b37",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/merger.py": "6d89d358a4f5fe21b3297fea343bd3a9618854ec15e831c4b0735b120a874e91",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/kgd.py": "a32ae1bc23e5faaf642b674740a2639c659179d761c46a6a282219bec0f8e576",
+    "validation/reference_model/model.py": "800a8ab8b723017ef1f7bc79df5a0ec383c7756217aa466d593c714122ff2bc5",
+    "validation/reference_model/generate_material_probe.py": "a30d20ec25b3a2bfcadc840e1a4e39019d8058d926bcf3b5a586f2f2718b6a8a"
+  }
+}

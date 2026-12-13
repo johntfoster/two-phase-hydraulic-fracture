@@ -1,0 +1,35 @@
+{
+  "scope": "One live fine-grid Newton iteration: actual line-search reduction and residual history",
+  "passed": true,
+  "case": "KGD-fine-predictor-hash-reuse-long-r1",
+  "sampled_rank": 0,
+  "iteration": 22,
+  "configured_damping": 1.0,
+  "accepted_line_search_step_length": 0.1,
+  "preceding_reported_reduced_residual": 1.632949e-06,
+  "following_reported_reduced_residual": 1.468874e-06,
+  "residual_ratio": 0.8995222753435655,
+  "line_search_reason": "SNES_LINESEARCH_SUCCEEDED",
+  "first_probe_disposition": "No line-search value was read: GDB convenience-variable conversion failed before sampling. Inferior detached and remained live. Original failed record preserved.",
+  "corrected_probe": "r2 verifies monitor function symbol instead of unavailable convenience variable and casts its address explicitly.",
+  "supports": "The observed approximately10percent residual reduction coincides with a one-tenth Newton step at this iteration.",
+  "does_not_establish": [
+    "Why the full step was rejected",
+    "A constant step length at other iterations",
+    "Failure or success of the bounded fine increment",
+    "A physical model defect",
+    "A split-solver speedup",
+    "Mesh convergence"
+  ],
+  "physical_or_solver_settings_changed": false,
+  "accepted_solution_fields_changed_by_probe": false,
+  "debugger_timing_perturbation_recorded": true,
+  "next_action": "Retain the active fine attempt and original physical audits. Inspect its completed line-search/nonlinear outcome before designing another solver variant.",
+  "observed_unix": 1796925323.4371536,
+  "bindings": {
+    "validation/evidence/reference-model/KGD-fine-live-linesearch-r1.json": "6afc47c42094dc3e9658f877738b93fcefaa0a24a665dc14b5e9d65358ad9c45",
+    "validation/evidence/reference-model/KGD-fine-live-linesearch-r2.json": "fd8d53a087821ff123744822d132ac672f54a4eaba4081172d3465d180e23b74",
+    ".archive/KGD-fine-line-search-observation-20261210-r1/KGD-fine-predictor-hash-reuse-long-r1.log": "050b42efa4e601f16a539f3a78b96a1891b8892641d0a4f8d0ccc2c19fd24c79",
+    "/home/jfoster/miniconda3/envs/moose/petsc/include/petscsnes.h": "4cdd11081efa993ef89929021116a0b1c2673262743fb0b03718d1726a8c1bf3"
+  }
+}

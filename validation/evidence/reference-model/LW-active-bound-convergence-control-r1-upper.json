@@ -1,0 +1,54 @@
+{
+  "scope": "Observed MPI execution and exact-input replay of a completed MOOSE case.\n\nRank processes, loaded application libraries, inputs and outputs are recorded.\nA successful replay is an execution control, not propagation convergence.\n",
+  "parameters": {
+    "app": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/lee-wheeler-extrapolated-momentum-cohort-r1/moose_app/four_phase_fracture-opt",
+    "stage": "active-bound stopping-norm diagnostic",
+    "mpi_entrypoint_source": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/verify_lw_active_bound_norm.py",
+    "mpi_ranks": 1
+  },
+  "exit_code": 1,
+  "history": [
+    {
+      "time": "0",
+      "d_mean": "0",
+      "p_mean": "0"
+    }
+  ],
+  "input_sha256": "84dcc5d755726736c4a259a7294c8cc4d0e6739f32015e316b897e9ca747d7d9",
+  "library_sha256": "3f2bd82f28fb80ad7bffd87bcdf13647d3c573166299f23e24da778146ca6f93",
+  "library_unchanged": true,
+  "observed_rank_processes": {
+    "108316": {
+      "birth_ticks": 33708741,
+      "rank": 0,
+      "libraries": {
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/lee-wheeler-extrapolated-momentum-cohort-r1/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "3f2bd82f28fb80ad7bffd87bcdf13647d3c573166299f23e24da778146ca6f93"
+      }
+    }
+  },
+  "all_ranks_library_verified": true,
+  "command": [
+    "/usr/bin/timeout",
+    "60",
+    "/home/jfoster/miniconda3/envs/moose/bin/mpiexec",
+    "--bind-to",
+    "none",
+    "-n",
+    "1",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/lee-wheeler-extrapolated-momentum-cohort-r1/moose_app/four_phase_fracture-opt",
+    "--n-threads=1",
+    "-i",
+    ".agent-runtime/reference-model/wilson-landis/LW-active-bound-convergence-control-r1-upper/control.i",
+    "Outputs/file_base=.agent-runtime/reference-model/wilson-landis/LW-active-bound-convergence-control-r1-upper/result"
+  ],
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/mpi_case_runner.py": "19fb17064d7a7439c5c1cec4bcd59c17c4d58b99b39d60573f80da21ad286d49",
+    ".agent-runtime/reference-model/wilson-landis/LW-active-bound-convergence-control-r1-upper/control.i": "84dcc5d755726736c4a259a7294c8cc4d0e6739f32015e316b897e9ca747d7d9",
+    ".agent-runtime/reference-model/wilson-landis/LW-active-bound-convergence-control-r1-upper/LW-active-bound-convergence-control-r1-upper.log": "6e37e1c848ef52ef9bb5d688cef2f721c1bb2a4dfa536352c5a199b5f9372d53",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/lee-wheeler-extrapolated-momentum-cohort-r1/moose_app/four_phase_fracture-opt": "050212d34d90a15b23ffe1e94abb5735a359d3b9382c114b18b9020a6a1ecd2d",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/lee-wheeler-extrapolated-momentum-cohort-r1/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "3f2bd82f28fb80ad7bffd87bcdf13647d3c573166299f23e24da778146ca6f93",
+    ".agent-runtime/reference-model/wilson-landis/LW-active-bound-convergence-control-r1-upper/result.e": "8f2e9850ca43fb9c3fe0c5c6db91e9d17ad3aca50a112a8b615889f083d5b3d6",
+    ".agent-runtime/reference-model/wilson-landis/LW-active-bound-convergence-control-r1-upper/result.csv": "6d58b68dfefa18982c74ee0cd648449d4c6ea17529cf0df3fecbfd40b64d1c2d",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/verify_lw_active_bound_norm.py": "f2047c885508fed934920988210cfb29f0c940dcea74439a77686972380b9663"
+  }
+}

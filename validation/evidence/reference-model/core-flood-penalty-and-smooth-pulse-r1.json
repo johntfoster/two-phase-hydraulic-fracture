@@ -1,0 +1,584 @@
+{
+  "source_receipt": "validation/evidence/reference-model/explicit-physical-grain-P0-core-flood-r1.json",
+  "source_sha256": "a1c5f38d566c063a35a3af76e874f9d04262f2c644536c152c3f8b4ec7391b3b",
+  "fixed_model": "Figure 1 one-solid intact core flood, same Darcy reductions, reservoir and MOOSE executable as source receipt.",
+  "interior_penalties": "gamma_nu multiplies mean(rho_g nu)/h times the left-minus-right total saturation jump. gamma_p multiplies mean(phase mobility)/h times the pressure jump. Reservoir pressure penalty is 4 in every run.",
+  "verification": "Spatial L1 integral of the absolute reconstructed CG1+P0 saturation error, integrated per element, splitting at exact transitions. Each saved-step numerical outflow agrees within 1e-11 with its reconstruction. Both phase cell balances and the continuous gas mass tests meet the 5e-8 residual tolerance. Sign-flip metrics evaluate deliberately reversed facet terms on the same accepted states.",
+  "shock": {
+    "comparison_time": 0.5,
+    "shock_position": 0.6951124519463966,
+    "outlet_reference_breakthrough": 0.7193080754055566,
+    "smooth_fan_jump_interval": [
+      0.25,
+      0.5
+    ],
+    "rise_time_definition": "Time between 10 and 90 percent of the analytic flux jump, linearly interpolated between first upward crossings."
+  },
+  "smooth_pulse": {
+    "initial_saturation": "0.9 - 0.15 sin(pi*(x-0.2)/0.6)^4 for 0.2 < x < 0.8, and 0.9 elsewhere.",
+    "reference": "Solve x = xi + t f_g'(S0(xi)) for the characteristic foot. S(x,t) = S0(xi). Q/phi = 1; inlet fractional flow corresponds to S = 0.9.",
+    "time": 0.0625,
+    "nominal_dt": "4 h^2",
+    "pre_shock_check": "On 0.75 <= S <= 0.9, put u=2S-1 and C=1.0004. Then |f_g''|=8u(3C-u^2)/(C+u^2)^3 < 9.83. The maximum |S0'| is pi*3*sqrt(3)/16 < 1.021. Thus 1+t f_g'' S0' > 0.37 at all earlier times.",
+    "cell_average_metric": "Sum over cells of absolute signed integrated errors; the computed cell mean is the mean of its two total-field traces."
+  },
+  "families": {
+    "shock_original": [
+      "base16",
+      "base32",
+      "base64"
+    ],
+    "shock_saturation_penalty_16": [
+      "sat16_n16",
+      "sat16",
+      "sat16_n64"
+    ],
+    "pulse_original": [
+      "smooth16",
+      "smooth32",
+      "smooth64"
+    ],
+    "pulse_saturation_penalty_16": [
+      "smooth_sat16_n16",
+      "smooth_sat16_n32",
+      "smooth_sat16_n64"
+    ]
+  },
+  "pairwise_refinement_rates": {
+    "shock_original": {
+      "gas_saturation_L1": [
+        0.8282868138134512,
+        0.8318704639918727
+      ]
+    },
+    "shock_saturation_penalty_16": {
+      "gas_saturation_L1": [
+        0.8515816942789758,
+        0.8530080939509415
+      ]
+    },
+    "pulse_original": {
+      "gas_saturation_L1": [
+        1.6387924531121099,
+        1.4499551628186709
+      ],
+      "cell_average_saturation_L1": [
+        1.866315860575781,
+        1.9903214361990356
+      ]
+    },
+    "pulse_saturation_penalty_16": {
+      "gas_saturation_L1": [
+        1.841889530373312,
+        1.6454276569957322
+      ],
+      "cell_average_saturation_L1": [
+        1.9774014398526454,
+        2.0375479805524166
+      ]
+    }
+  },
+  "measurements": {
+    "base16": {
+      "cells": 16,
+      "median_dt": 0.012500000000000011,
+      "time": 0.5,
+      "gas_saturation_L1": 0.05376361773226437,
+      "max_saturation_jump": 0.02808605013138843,
+      "max_pressure_jump": 0.00019621873550110247,
+      "max_jump_x": 0.625,
+      "max_jump_in_smooth_fan": 0.0170275581739604,
+      "error_within_point1_of_shock_fraction": 0.5847283032992762,
+      "gas_cell_defect_saturation_penalty_sign_flipped": 0.10394093111476431,
+      "g_max_cell_rate_defect": 2.7433749716365696e-12,
+      "g_outlet_reconstruction_error": 4.746203430272544e-15,
+      "w_max_cell_rate_defect": 4.088715477301719e-12,
+      "w_outlet_reconstruction_error": 4.801714581503802e-15,
+      "gas_continuous_row_defect": 9.924540030938067e-14,
+      "gas_continuous_row_defect_adjoint_sign_flipped": 0.02057963495750153,
+      "outlet_flux_10_to_90_rise_time": 0.12948962918691742
+    },
+    "base32": {
+      "cells": 32,
+      "median_dt": 0.006249999999999978,
+      "time": 0.5,
+      "gas_saturation_L1": 0.030279542467165892,
+      "max_saturation_jump": 0.03108375598962765,
+      "max_pressure_jump": 0.00010515896199787822,
+      "max_jump_x": 0.71875,
+      "max_jump_in_smooth_fan": 0.010222156862550569,
+      "error_within_point1_of_shock_fraction": 0.6898906624620906,
+      "gas_cell_defect_saturation_penalty_sign_flipped": 0.10354188121340926,
+      "g_max_cell_rate_defect": 7.085304565279671e-12,
+      "g_outlet_reconstruction_error": 4.9404924595819466e-15,
+      "w_max_cell_rate_defect": 9.886508278711403e-12,
+      "w_outlet_reconstruction_error": 4.9404924595819466e-15,
+      "gas_continuous_row_defect": 1.2693178213177365e-12,
+      "gas_continuous_row_defect_adjoint_sign_flipped": 0.020579634957501737,
+      "outlet_flux_10_to_90_rise_time": 0.06837946865587385
+    },
+    "base64": {
+      "cells": 64,
+      "median_dt": 0.003124999999999989,
+      "time": 0.5,
+      "gas_saturation_L1": 0.017011058825048223,
+      "max_saturation_jump": 0.03750787498465019,
+      "max_pressure_jump": 4.307572020249839e-05,
+      "max_jump_x": 0.703125,
+      "max_jump_in_smooth_fan": 0.0055745801518289895,
+      "error_within_point1_of_shock_fraction": 0.7199319012684106,
+      "gas_cell_defect_saturation_penalty_sign_flipped": 0.10354188121340843,
+      "g_max_cell_rate_defect": 7.460115858393124e-12,
+      "g_outlet_reconstruction_error": 4.9960036108132044e-15,
+      "w_max_cell_rate_defect": 6.16255657615028e-12,
+      "w_outlet_reconstruction_error": 4.9960036108132044e-15,
+      "gas_continuous_row_defect": 4.969535093502357e-12,
+      "gas_continuous_row_defect_adjoint_sign_flipped": 0.020579634957501605,
+      "outlet_flux_10_to_90_rise_time": 0.03568078578737233
+    },
+    "sat16": {
+      "cells": 32,
+      "median_dt": 0.006249999999999978,
+      "time": 0.5,
+      "gas_saturation_L1": 0.029722315060552378,
+      "max_saturation_jump": 0.01661428996063674,
+      "max_pressure_jump": 0.00021446771741187587,
+      "max_jump_x": 0.6875,
+      "max_jump_in_smooth_fan": 0.002595398792695214,
+      "error_within_point1_of_shock_fraction": 0.7049314415160676,
+      "gas_cell_defect_saturation_penalty_sign_flipped": 0.13356648854079245,
+      "g_max_cell_rate_defect": 6.31844576659546e-12,
+      "g_outlet_reconstruction_error": 4.90059381963448e-17,
+      "w_max_cell_rate_defect": 1.0430309393960613e-11,
+      "w_outlet_reconstruction_error": 4.551914400963142e-15,
+      "gas_continuous_row_defect": 7.216449660063518e-16,
+      "gas_continuous_row_defect_adjoint_sign_flipped": 0.005229715583518679,
+      "run": {
+        "argv": [
+          "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/damaged-grain-compliance-cohort-r1/moose_app/four_phase_fracture-opt",
+          "--n-threads=1",
+          "-i",
+          "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/core-flood-penalty-check-20261207/sat16.i",
+          "Outputs/file_base=/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/core-flood-penalty-check-20261207/sat16",
+          "Executioner/end_time=0.5",
+          "Executioner/dt=0.00625",
+          "DGKernels/pressure_entropy/penalty=16",
+          "DGKernels/pressure_cell_entropy/penalty=16",
+          "DGKernels/saturation_entropy/penalty=16",
+          "DGKernels/saturation_cell_entropy/penalty=16"
+        ],
+        "exit": 0,
+        "deck_sha256": "997649208ccf1724b30fe551e76bf5e18d5e64edc5c11f3c741c5ad37e393097",
+        "library_sha256": "f79f04a964e664433c6c673316f7dcf7b783399ac11807743939f6bba34284a5"
+      },
+      "outputs_sha256": {
+        ".agent-runtime/core-flood-penalty-check-20261207/sat16.csv": "f81ace46ae7b3b0ac538dd1c0d62c952da7201d64eb65674034df47f6800400e",
+        ".agent-runtime/core-flood-penalty-check-20261207/sat16.e": "4a480ec943042e7f81b2ccf71ad863dee553138848b8f7692a619411cbeb335e",
+        ".agent-runtime/core-flood-penalty-check-20261207/sat16.log": "bd7eb9c8e26b1b4834c47e9e084bcea0a6ff0ee1dacb4335c01d7f3d41904c6e"
+      }
+    },
+    "pres16": {
+      "cells": 32,
+      "median_dt": 0.006249999999999978,
+      "time": 0.5,
+      "gas_saturation_L1": 0.030299458023160218,
+      "max_saturation_jump": 0.03192172280892713,
+      "max_pressure_jump": 4.04199542913819e-05,
+      "max_jump_x": 0.71875,
+      "max_jump_in_smooth_fan": 0.010292995616708156,
+      "error_within_point1_of_shock_fraction": 0.6874436794155707,
+      "gas_cell_defect_saturation_penalty_sign_flipped": 0.11351420467527816,
+      "g_max_cell_rate_defect": 8.342909696423817e-13,
+      "g_outlet_reconstruction_error": 4.683753385137379e-17,
+      "w_max_cell_rate_defect": 2.2174762026594408e-12,
+      "w_outlet_reconstruction_error": 4.773959005888173e-15,
+      "gas_continuous_row_defect": 9.71445146547012e-16,
+      "gas_continuous_row_defect_adjoint_sign_flipped": 0.020586904855434324,
+      "run": {
+        "argv": [
+          "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/damaged-grain-compliance-cohort-r1/moose_app/four_phase_fracture-opt",
+          "--n-threads=1",
+          "-i",
+          "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/core-flood-penalty-check-20261207/pres16.i",
+          "Outputs/file_base=/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/core-flood-penalty-check-20261207/pres16",
+          "Executioner/end_time=0.5",
+          "Executioner/dt=0.00625",
+          "DGKernels/pressure_g/penalty=16",
+          "DGKernels/pressure_w/penalty=16",
+          "DGKernels/saturation_g/penalty=16"
+        ],
+        "exit": 0,
+        "deck_sha256": "997649208ccf1724b30fe551e76bf5e18d5e64edc5c11f3c741c5ad37e393097",
+        "library_sha256": "f79f04a964e664433c6c673316f7dcf7b783399ac11807743939f6bba34284a5"
+      },
+      "outputs_sha256": {
+        ".agent-runtime/core-flood-penalty-check-20261207/pres16.csv": "401576daf8263adf7858d9c004789b11e0865e29137e24740a320ba08594cb82",
+        ".agent-runtime/core-flood-penalty-check-20261207/pres16.e": "298aad325312223d75e1869833225d26e66d1816b27456131865d47bea391e13",
+        ".agent-runtime/core-flood-penalty-check-20261207/pres16.log": "99e65fdded0d5a4aa522f243cd837fe1268e0090108489527a13eef5fa82d829"
+      }
+    },
+    "halfdt": {
+      "cells": 32,
+      "median_dt": 0.003124999999999989,
+      "time": 0.5,
+      "gas_saturation_L1": 0.02719519645709058,
+      "max_saturation_jump": 0.02914402059534965,
+      "max_pressure_jump": 0.00011706705163042064,
+      "max_jump_x": 0.71875,
+      "max_jump_in_smooth_fan": 0.010225186933371377,
+      "error_within_point1_of_shock_fraction": 0.6941635792186607,
+      "gas_cell_defect_saturation_penalty_sign_flipped": 0.20082314045906435,
+      "g_max_cell_rate_defect": 9.264297662348042e-12,
+      "g_outlet_reconstruction_error": 4.90059381963448e-17,
+      "w_max_cell_rate_defect": 6.825304210700267e-12,
+      "w_outlet_reconstruction_error": 4.884981308350689e-15,
+      "gas_continuous_row_defect": 9.159339953157541e-16,
+      "gas_continuous_row_defect_adjoint_sign_flipped": 0.02458631243929142,
+      "run": {
+        "argv": [
+          "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/damaged-grain-compliance-cohort-r1/moose_app/four_phase_fracture-opt",
+          "--n-threads=1",
+          "-i",
+          "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/core-flood-penalty-check-20261207/halfdt.i",
+          "Outputs/file_base=/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/core-flood-penalty-check-20261207/halfdt",
+          "Executioner/end_time=0.5",
+          "Executioner/dt=0.003125"
+        ],
+        "exit": 0,
+        "deck_sha256": "997649208ccf1724b30fe551e76bf5e18d5e64edc5c11f3c741c5ad37e393097",
+        "library_sha256": "f79f04a964e664433c6c673316f7dcf7b783399ac11807743939f6bba34284a5"
+      },
+      "outputs_sha256": {
+        ".agent-runtime/core-flood-penalty-check-20261207/halfdt.csv": "20342974eb2dad4f57654866291600ae4f101b6af165559dc480da52283330c9",
+        ".agent-runtime/core-flood-penalty-check-20261207/halfdt.e": "b2b4416f6a07d52b72577f124ff3718545dd34d3cbda0e0a3f018818af7f7e3f",
+        ".agent-runtime/core-flood-penalty-check-20261207/halfdt.log": "4f08629833291c21a57d4e02ed8fa3aabfebd5938bda42ff68277ead68ccf59a"
+      }
+    },
+    "smooth16": {
+      "cells": 16,
+      "median_dt": 0.015625,
+      "time": 0.0625,
+      "gas_saturation_L1": 0.0025925577920974234,
+      "max_saturation_jump": 0.011206864260980942,
+      "max_pressure_jump": 0.00012754633100948987,
+      "max_jump_x": 0.5,
+      "sampled_min_characteristic_map_derivative": 0.6872032132188768,
+      "cell_average_saturation_L1": 0.00217231814008427,
+      "gas_cell_defect_saturation_penalty_sign_flipped": 0.021282957633009775,
+      "g_max_cell_rate_defect": 1.6114887202434147e-13,
+      "g_outlet_reconstruction_error": 4.440892098500626e-15,
+      "w_max_cell_rate_defect": 3.3301486568326766e-14,
+      "w_outlet_reconstruction_error": 4.5536491244391186e-17,
+      "gas_continuous_row_defect": 4.4807017029693925e-15,
+      "gas_continuous_row_defect_adjoint_sign_flipped": 0.003629438739493479,
+      "run": {
+        "argv": [
+          "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/damaged-grain-compliance-cohort-r1/moose_app/four_phase_fracture-opt",
+          "--n-threads=1",
+          "-i",
+          "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/core-flood-penalty-check-20261207/smooth16.i",
+          "Outputs/file_base=/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/core-flood-penalty-check-20261207/smooth16",
+          "Executioner/end_time=0.0625",
+          "Executioner/dt=0.015625"
+        ],
+        "exit": 0,
+        "deck_sha256": "e68f1ef737dbd4e650233e5d16d8b159a4161399045523e6f8d43449f72ab83e",
+        "library_sha256": "f79f04a964e664433c6c673316f7dcf7b783399ac11807743939f6bba34284a5"
+      },
+      "outputs_sha256": {
+        ".agent-runtime/core-flood-penalty-check-20261207/smooth16.csv": "35a4468a9642c4cfa7a2115f7e8e9e7f55c354607d1c452636ba894658b93ef4",
+        ".agent-runtime/core-flood-penalty-check-20261207/smooth16.e": "cc1388c820d4cbdcded9db8cdfd9c9f86e0b0ab262152dac6579224a16ad4f95",
+        ".agent-runtime/core-flood-penalty-check-20261207/smooth16.log": "eb13638bde81943a03cdca541d3e46be7c4fba92d1d9edc4b61fc337c08d3073"
+      }
+    },
+    "smooth32": {
+      "cells": 32,
+      "median_dt": 0.00390625,
+      "time": 0.0625,
+      "gas_saturation_L1": 0.0008325354999194897,
+      "max_saturation_jump": 0.006420060794510851,
+      "max_pressure_jump": 1.584132129517357e-05,
+      "max_jump_x": 0.65625,
+      "sampled_min_characteristic_map_derivative": 0.6872032132188768,
+      "cell_average_saturation_L1": 0.0005958080591976396,
+      "gas_cell_defect_saturation_penalty_sign_flipped": 0.002999260643896523,
+      "g_max_cell_rate_defect": 2.1199708655217364e-13,
+      "g_outlet_reconstruction_error": 4.6074255521944e-15,
+      "w_max_cell_rate_defect": 6.638786742563241e-14,
+      "w_outlet_reconstruction_error": 4.640385298237959e-17,
+      "gas_continuous_row_defect": 4.662918268175697e-15,
+      "gas_continuous_row_defect_adjoint_sign_flipped": 0.0006755889575093266,
+      "run": {
+        "argv": [
+          "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/damaged-grain-compliance-cohort-r1/moose_app/four_phase_fracture-opt",
+          "--n-threads=1",
+          "-i",
+          "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/core-flood-penalty-check-20261207/smooth32.i",
+          "Outputs/file_base=/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/core-flood-penalty-check-20261207/smooth32",
+          "Executioner/end_time=0.0625",
+          "Executioner/dt=0.00390625"
+        ],
+        "exit": 0,
+        "deck_sha256": "a775f625deb9ada7540954fbbd0f380d2d51ca8e5e3e94e1c400833beb40c7d6",
+        "library_sha256": "f79f04a964e664433c6c673316f7dcf7b783399ac11807743939f6bba34284a5"
+      },
+      "outputs_sha256": {
+        ".agent-runtime/core-flood-penalty-check-20261207/smooth32.csv": "6cebae9bf3163b2f86837585df12f55ae22becade37a46cb9c3565e3d1ea01b1",
+        ".agent-runtime/core-flood-penalty-check-20261207/smooth32.e": "3467ffb11a07f316a5b414b0cc47da8b816cda317393946f644977f0b9d96a77",
+        ".agent-runtime/core-flood-penalty-check-20261207/smooth32.log": "eadd2da3b31d1c8e475137694846c75675346e36b5846d3567b15e067f38b51d"
+      }
+    },
+    "smooth64": {
+      "cells": 64,
+      "median_dt": 0.0009765625,
+      "time": 0.0625,
+      "gas_saturation_L1": 0.00030473529984961935,
+      "max_saturation_jump": 0.0031733870833874356,
+      "max_pressure_jump": 2.396288224029708e-06,
+      "max_jump_x": 0.640625,
+      "sampled_min_characteristic_map_derivative": 0.6872032132188768,
+      "cell_average_saturation_L1": 0.0001499546439883443,
+      "gas_cell_defect_saturation_penalty_sign_flipped": 0.0004468850442085892,
+      "g_max_cell_rate_defect": 2.0899948438568572e-14,
+      "g_outlet_reconstruction_error": 2.4702462297909733e-15,
+      "w_max_cell_rate_defect": 1.1796119636642288e-15,
+      "w_outlet_reconstruction_error": 4.683753385137379e-17,
+      "gas_continuous_row_defect": 2.6090241078691127e-15,
+      "gas_continuous_row_defect_adjoint_sign_flipped": 0.00010011344378454967,
+      "run": {
+        "argv": [
+          "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/damaged-grain-compliance-cohort-r1/moose_app/four_phase_fracture-opt",
+          "--n-threads=1",
+          "-i",
+          "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/core-flood-penalty-check-20261207/smooth64.i",
+          "Outputs/file_base=/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/core-flood-penalty-check-20261207/smooth64",
+          "Executioner/end_time=0.0625",
+          "Executioner/dt=0.0009765625"
+        ],
+        "exit": 0,
+        "deck_sha256": "b7c2c538d9594eccc9bd408eebb526002fe8637aea94162402bf68cabedf093c",
+        "library_sha256": "f79f04a964e664433c6c673316f7dcf7b783399ac11807743939f6bba34284a5"
+      },
+      "outputs_sha256": {
+        ".agent-runtime/core-flood-penalty-check-20261207/smooth64.csv": "99f9dcb67a1f63d168dd61ab52e98295cb978249e05284fe88a1b7e5da5a9377",
+        ".agent-runtime/core-flood-penalty-check-20261207/smooth64.e": "235567c4dd6e45882851c685778ff23741898dc27a150f164890ae6f3ae66c73",
+        ".agent-runtime/core-flood-penalty-check-20261207/smooth64.log": "556c3a6f7023de921f9f5ded520918184c27ddabae1ed1dcd7e218a510b661b6"
+      }
+    },
+    "sat16_n16": {
+      "cells": 16,
+      "median_dt": 0.012500000000000011,
+      "time": 0.5,
+      "gas_saturation_L1": 0.05363326884482762,
+      "max_saturation_jump": 0.01610029134625479,
+      "max_pressure_jump": 0.0003389750893609267,
+      "max_jump_x": 0.625,
+      "max_jump_in_smooth_fan": 0.004392800563933763,
+      "error_within_point1_of_shock_fraction": 0.5938131947258494,
+      "gas_cell_defect_saturation_penalty_sign_flipped": 0.13356648856504366,
+      "g_max_cell_rate_defect": 2.1191381982532675e-12,
+      "g_outlet_reconstruction_error": 4.90059381963448e-17,
+      "w_max_cell_rate_defect": 3.688563343651197e-12,
+      "w_outlet_reconstruction_error": 4.829470157119431e-15,
+      "gas_continuous_row_defect": 6.38378239159465e-16,
+      "gas_continuous_row_defect_adjoint_sign_flipped": 0.005229715584889623,
+      "run": {
+        "argv": [
+          "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/damaged-grain-compliance-cohort-r1/moose_app/four_phase_fracture-opt",
+          "--n-threads=1",
+          "-i",
+          "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/core-flood-penalty-check-20261207/sat16_n16.i",
+          "Outputs/file_base=/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/core-flood-penalty-check-20261207/sat16_n16",
+          "Executioner/end_time=0.5",
+          "Executioner/dt=0.0125",
+          "DGKernels/pressure_entropy/penalty=16",
+          "DGKernels/pressure_cell_entropy/penalty=16",
+          "DGKernels/saturation_entropy/penalty=16",
+          "DGKernels/saturation_cell_entropy/penalty=16"
+        ],
+        "exit": 0,
+        "deck_sha256": "7bdc8a880babc343ca609bd357037c69c6f0e861804bd2406b01bdff1c96d148",
+        "library_sha256": "f79f04a964e664433c6c673316f7dcf7b783399ac11807743939f6bba34284a5"
+      },
+      "outputs_sha256": {
+        ".agent-runtime/core-flood-penalty-check-20261207/sat16_n16.csv": "774a52c80fa3b4be381c5f23adbdb40495c9c9031ad324065ed5ffed6ada3904",
+        ".agent-runtime/core-flood-penalty-check-20261207/sat16_n16.e": "2ea53c81c1297cd67670a6f461ac39c9711b3ce30f1f0298e361608e6a1db845",
+        ".agent-runtime/core-flood-penalty-check-20261207/sat16_n16.log": "3ee5522c6c9d3ee0a04f01b20e01c7a5c9e178fb556debd1df688882a5256c28"
+      }
+    },
+    "smooth_sat16_n16": {
+      "cells": 16,
+      "median_dt": 0.015625,
+      "time": 0.0625,
+      "gas_saturation_L1": 0.002531696868388386,
+      "max_saturation_jump": 0.005704411762199824,
+      "max_pressure_jump": 0.00016465473426510724,
+      "max_jump_x": 0.5,
+      "sampled_min_characteristic_map_derivative": 0.6872032132188768,
+      "cell_average_saturation_L1": 0.002392130923498631,
+      "gas_cell_defect_saturation_penalty_sign_flipped": 0.048080475384936455,
+      "g_max_cell_rate_defect": 3.1896707497480747e-13,
+      "g_outlet_reconstruction_error": 4.829470157119431e-15,
+      "w_max_cell_rate_defect": 7.363554210826351e-14,
+      "w_outlet_reconstruction_error": 1.8214596497756474e-17,
+      "gas_continuous_row_defect": 4.841068222234352e-15,
+      "gas_continuous_row_defect_adjoint_sign_flipped": 0.002650143209663308,
+      "run": {
+        "argv": [
+          "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/damaged-grain-compliance-cohort-r1/moose_app/four_phase_fracture-opt",
+          "--n-threads=1",
+          "-i",
+          "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/core-flood-penalty-check-20261207/smooth_sat16_n16.i",
+          "Outputs/file_base=/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/core-flood-penalty-check-20261207/smooth_sat16_n16",
+          "Executioner/end_time=0.0625",
+          "Executioner/dt=0.015625",
+          "DGKernels/pressure_entropy/penalty=16",
+          "DGKernels/pressure_cell_entropy/penalty=16",
+          "DGKernels/saturation_entropy/penalty=16",
+          "DGKernels/saturation_cell_entropy/penalty=16"
+        ],
+        "exit": 0,
+        "deck_sha256": "e68f1ef737dbd4e650233e5d16d8b159a4161399045523e6f8d43449f72ab83e",
+        "library_sha256": "f79f04a964e664433c6c673316f7dcf7b783399ac11807743939f6bba34284a5"
+      },
+      "outputs_sha256": {
+        ".agent-runtime/core-flood-penalty-check-20261207/smooth_sat16_n16.csv": "80cd42d5d3f2bde3d3ffc69d81ec572bce4d7156459b7d6dbdebcc30874b06c7",
+        ".agent-runtime/core-flood-penalty-check-20261207/smooth_sat16_n16.e": "12be29cfd23104ddfd79ec687ac734f24cbad2ec672a42e0c6ae1899bb20d261",
+        ".agent-runtime/core-flood-penalty-check-20261207/smooth_sat16_n16.log": "4c248bb26d554275f6ccf91baeb45f99bec8c3aedb6fd390260928732ebb3276"
+      }
+    },
+    "smooth_sat16_n32": {
+      "cells": 32,
+      "median_dt": 0.00390625,
+      "time": 0.0625,
+      "gas_saturation_L1": 0.0007062325124279543,
+      "max_saturation_jump": 0.004185514620552944,
+      "max_pressure_jump": 2.1058306275092975e-05,
+      "max_jump_x": 0.65625,
+      "sampled_min_characteristic_map_derivative": 0.6872032132188768,
+      "cell_average_saturation_L1": 0.0006074741449814819,
+      "gas_cell_defect_saturation_penalty_sign_flipped": 0.00746509300776782,
+      "g_max_cell_rate_defect": 2.1199708655217364e-13,
+      "g_outlet_reconstruction_error": 4.746203430272544e-15,
+      "w_max_cell_rate_defect": 6.638786742563241e-14,
+      "w_outlet_reconstruction_error": 4.7271214720367993e-17,
+      "gas_continuous_row_defect": 4.72180802804135e-15,
+      "gas_continuous_row_defect_adjoint_sign_flipped": 0.00038098795267349495,
+      "run": {
+        "argv": [
+          "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/damaged-grain-compliance-cohort-r1/moose_app/four_phase_fracture-opt",
+          "--n-threads=1",
+          "-i",
+          "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/core-flood-penalty-check-20261207/smooth_sat16_n32.i",
+          "Outputs/file_base=/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/core-flood-penalty-check-20261207/smooth_sat16_n32",
+          "Executioner/end_time=0.0625",
+          "Executioner/dt=0.00390625",
+          "DGKernels/pressure_entropy/penalty=16",
+          "DGKernels/pressure_cell_entropy/penalty=16",
+          "DGKernels/saturation_entropy/penalty=16",
+          "DGKernels/saturation_cell_entropy/penalty=16"
+        ],
+        "exit": 0,
+        "deck_sha256": "a775f625deb9ada7540954fbbd0f380d2d51ca8e5e3e94e1c400833beb40c7d6",
+        "library_sha256": "f79f04a964e664433c6c673316f7dcf7b783399ac11807743939f6bba34284a5"
+      },
+      "outputs_sha256": {
+        ".agent-runtime/core-flood-penalty-check-20261207/smooth_sat16_n32.csv": "fe487135fa167cc6c98e9871e7f0d3178ab104122efc69f7d49b3c39aef5116a",
+        ".agent-runtime/core-flood-penalty-check-20261207/smooth_sat16_n32.e": "d5bed9d608fd6ac2da5246345565f9495df5b2a79646d6fb7a055fcfeb437d67",
+        ".agent-runtime/core-flood-penalty-check-20261207/smooth_sat16_n32.log": "8f456260d981c7fcf4f277fba75879ff4ea1b36a9e51f6c5adb7a60c45b38c28"
+      }
+    },
+    "smooth_sat16_n64": {
+      "cells": 64,
+      "median_dt": 0.0009765625,
+      "time": 0.0625,
+      "gas_saturation_L1": 0.00022574837176843958,
+      "max_saturation_jump": 0.0020153124387118915,
+      "max_pressure_jump": 2.248684001629475e-06,
+      "max_jump_x": 0.546875,
+      "sampled_min_characteristic_map_derivative": 0.6872032132188768,
+      "cell_average_saturation_L1": 0.00014796695571396568,
+      "gas_cell_defect_saturation_penalty_sign_flipped": 0.0007622015740448851,
+      "g_max_cell_rate_defect": 2.0733414984874798e-14,
+      "g_outlet_reconstruction_error": 2.581268532253489e-15,
+      "w_max_cell_rate_defect": 1.2073675392798577e-15,
+      "w_outlet_reconstruction_error": 4.597017211338539e-17,
+      "gas_continuous_row_defect": 2.553512956637859e-15,
+      "gas_continuous_row_defect_adjoint_sign_flipped": 5.334084423821994e-05,
+      "run": {
+        "argv": [
+          "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/damaged-grain-compliance-cohort-r1/moose_app/four_phase_fracture-opt",
+          "--n-threads=1",
+          "-i",
+          "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/core-flood-penalty-check-20261207/smooth_sat16_n64.i",
+          "Outputs/file_base=/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/core-flood-penalty-check-20261207/smooth_sat16_n64",
+          "Executioner/end_time=0.0625",
+          "Executioner/dt=0.0009765625",
+          "DGKernels/pressure_entropy/penalty=16",
+          "DGKernels/pressure_cell_entropy/penalty=16",
+          "DGKernels/saturation_entropy/penalty=16",
+          "DGKernels/saturation_cell_entropy/penalty=16"
+        ],
+        "exit": 0,
+        "deck_sha256": "b7c2c538d9594eccc9bd408eebb526002fe8637aea94162402bf68cabedf093c",
+        "library_sha256": "f79f04a964e664433c6c673316f7dcf7b783399ac11807743939f6bba34284a5"
+      },
+      "outputs_sha256": {
+        ".agent-runtime/core-flood-penalty-check-20261207/smooth_sat16_n64.csv": "56e39d0b472517e532560595c1e8c93fdd37753d2a3731c20175b225fbace6ca",
+        ".agent-runtime/core-flood-penalty-check-20261207/smooth_sat16_n64.e": "ac97906cf6347259625d16149af514f7bf6a1b1e827c006a7d2045d971e1f1a3",
+        ".agent-runtime/core-flood-penalty-check-20261207/smooth_sat16_n64.log": "77a645005ec17694fcd0b642dc647fc82f5126688e2328893ff181912a211d35"
+      }
+    },
+    "sat16_n64": {
+      "cells": 64,
+      "median_dt": 0.003124999999999989,
+      "time": 0.5,
+      "gas_saturation_L1": 0.016455141099191627,
+      "max_saturation_jump": 0.024746153965397588,
+      "max_pressure_jump": 8.589894371287266e-05,
+      "max_jump_x": 0.6875,
+      "max_jump_in_smooth_fan": 0.0012700231663863581,
+      "error_within_point1_of_shock_fraction": 0.7338399643883953,
+      "gas_cell_defect_saturation_penalty_sign_flipped": 0.13356648854078973,
+      "g_max_cell_rate_defect": 6.71395924967122e-12,
+      "g_outlet_reconstruction_error": 3.252606517456513e-17,
+      "w_max_cell_rate_defect": 1.4076975696220018e-11,
+      "w_outlet_reconstruction_error": 4.912736883966318e-15,
+      "gas_continuous_row_defect": 1.2212453270876722e-15,
+      "gas_continuous_row_defect_adjoint_sign_flipped": 0.0052297155835185315,
+      "run": {
+        "argv": [
+          "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/damaged-grain-compliance-cohort-r1/moose_app/four_phase_fracture-opt",
+          "--n-threads=1",
+          "-i",
+          "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/core-flood-penalty-check-20261207/sat16_n64.i",
+          "Outputs/file_base=/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/core-flood-penalty-check-20261207/sat16_n64",
+          "Executioner/end_time=0.5",
+          "Executioner/dt=0.003125",
+          "DGKernels/pressure_entropy/penalty=16",
+          "DGKernels/pressure_cell_entropy/penalty=16",
+          "DGKernels/saturation_entropy/penalty=16",
+          "DGKernels/saturation_cell_entropy/penalty=16"
+        ],
+        "exit": 0,
+        "deck_sha256": "03af9734cef523d9cf9e8da1a2a3638f0dc3e3d844fa20bf90a4aad5d27ac64d",
+        "library_sha256": "f79f04a964e664433c6c673316f7dcf7b783399ac11807743939f6bba34284a5"
+      },
+      "outputs_sha256": {
+        ".agent-runtime/core-flood-penalty-check-20261207/sat16_n64.csv": "49df845bf66e98f1c12e6d00e4c1fcb0a71294c7753c59e66c87518048ccb021",
+        ".agent-runtime/core-flood-penalty-check-20261207/sat16_n64.e": "5643ff7fc553b25f2d7d93a2d0e6d4cdde0ee774c8935c3497e71a344c6255a0",
+        ".agent-runtime/core-flood-penalty-check-20261207/sat16_n64.log": "cafa926ebc3f92394ad4e1b75daeb493ca975b4b4430498d62fbaca3588e3e20"
+      }
+    }
+  },
+  "figure": "build/reference-model/core-flood-saturation-penalty-comparison.pdf",
+  "figure_sha256": "95646b7ca0e0807ff3b6df5358dda6e85e24d8cc96fc5623fc5085813f3a523a",
+  "local_analysis_scripts": {
+    ".agent-runtime/core-flood-penalty-check-20261207/analyze.py": "a12b4eb91341b62e0c94b5c7e7493eef8066074d6ac3586cd81eaf476f6ce91d",
+    ".agent-runtime/core-flood-penalty-check-20261207/plot.py": "88d266e35732082d499f6b4cef2a1ac1f980cdf8af4b7a4845e53f1a6907353a",
+    ".agent-runtime/core-flood-penalty-check-20261207/run.py": "389193a3492d055033470757098fc38ca325c398c939dcd35e05c9f81e62f5ce",
+    ".agent-runtime/core-flood-penalty-check-20261207/run_penalty_refinement.py": "6b9840a0cfe5a0c37211e47696ddbe182f5910614b0ef40a0c03a7893f00da81",
+    ".agent-runtime/core-flood-penalty-check-20261207/run_smooth_penalty.py": "353437325ec1453e92b77c712f01de59b97892aec6ea4443c9be95a908f43fa6",
+    ".agent-runtime/core-flood-penalty-check-20261207/save_evidence.py": "6811c6ce178bec5d3b4d45fbf5a708d17ead5154e11898ffdf6ac55ac8dbf7ba"
+  }
+}

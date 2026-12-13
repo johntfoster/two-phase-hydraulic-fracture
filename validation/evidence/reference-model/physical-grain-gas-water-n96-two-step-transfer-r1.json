@@ -1,0 +1,46 @@
+{
+  "passed": true,
+  "scope": "Check preparation transfer and source-free stationarity before fluid injection.",
+  "case": "physical-grain-gas-water-source-aligned-n96-two-step-r1",
+  "prepared_from": "physical-grain-gas-water-source-aligned-n96-r1-prepare",
+  "source_free_first_step": 0.05,
+  "source_free_last_step": 0.05,
+  "source_free_states_checked": 2,
+  "exact_seed_required": true,
+  "maximum_fixed_seed_damage_error": 0.0,
+  "exact_seed_passed": true,
+  "exact_boundary_required": true,
+  "initial_and_first_step_boundary_displacement_maximum": 0.0,
+  "exact_boundary_passed": true,
+  "errors": {
+    "initial_ux": 9.33430307874239e-19,
+    "source_free_ux": 0.0,
+    "initial_uy": 2.635900910526079e-17,
+    "source_free_uy": 0.0,
+    "initial_d": 1.887379141862766e-14,
+    "source_free_d": 0.0,
+    "source_free_pressure": 0.0,
+    "source_free_saturation": 0.0,
+    "source_free_fluid_velocity": 0.0
+  },
+  "gates": {
+    "initial_ux": 1e-10,
+    "source_free_ux": 1e-10,
+    "initial_uy": 1e-10,
+    "source_free_uy": 1e-10,
+    "initial_d": 1e-10,
+    "source_free_d": 1e-10,
+    "source_free_pressure": 1e-09,
+    "source_free_saturation": 1e-09,
+    "source_free_fluid_velocity": 1e-10
+  },
+  "raw_non_DOF_damage_output_is_not_the_test": true,
+  "physical_opening_or_propagation_agreement_established": false,
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/verify_prepared_intrinsic_transfer.py": "d127f1edfedc8113d1b8d2d6bb34408767cbb681408643ee5ef290439c296064",
+    "validation/evidence/reference-model/physical-grain-gas-water-source-aligned-n96-two-step-r1.json": "c051dbc6143469544896887143c54d73661182ea9d8a03779fde636124ba2605",
+    "validation/evidence/reference-model/physical-grain-gas-water-source-aligned-n96-r1-prepare.json": "6da1f220372d11c75641bedbad13b8faca4643c6ae2b8be45b573853eb18f4b7",
+    "build/reference-model/physical-grain-gas-water-source-aligned-n96-two-step-r1.e": "9b5e3b680e59f320700e330ff6feb3610d244976dd9b4546e13ee5d34ee7d06b",
+    "build/reference-model/physical-grain-gas-water-source-aligned-n96-r1-prepare.e": "1c39793a5f1e720146e70dc20a056a7c9e741499179104396b6cfbd58b5dab9c"
+  }
+}

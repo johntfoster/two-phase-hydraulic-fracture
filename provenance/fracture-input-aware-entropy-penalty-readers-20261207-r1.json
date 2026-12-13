@@ -1,0 +1,37 @@
+{
+  "scope": "Input-aware entropy penalty readers qualified at baseline4; new penalty100 matched fracture control launched with all physical gates pending.",
+  "passed_reader_controls": true,
+  "reader_numeric_regression": {
+    "mass": {
+      "passed": true,
+      "compared_numbers": 19,
+      "maximum_absolute_difference": 0.0
+    },
+    "fluid-work": {
+      "passed": true,
+      "compared_numbers": 89,
+      "maximum_absolute_difference": 0.0
+    }
+  },
+  "tested_fixed_state_entropy_penalties": [
+    4,
+    100,
+    1000
+  ],
+  "pressure_penalty": 4,
+  "constrained_core_variant_unchanged": true,
+  "pure_water_openings_unchanged": true,
+  "fracture_sensitivity_PDE_verified": false,
+  "propagation_or_opening_resolution_verified": false,
+  "bindings": {
+    "validation/evidence/reference-model/fracture-input-penalty-readers-qualified-r1.json": "68d7e6fd72671fdbfbecf6db8668ed534e220ab89326e96eee56249440f9076f",
+    "validation/evidence/reference-model/fracture-entropy-penalty-input-controls-r1.json": "15dc202b82023722345fc7fe38335778de43aa2eb2ae1553158ac83b652da9d6",
+    "validation/reference_model/prepared_fracture_entropy_penalty.py": "5aa38b8d1c09bc0f82c3e775a41ef3af75b1f3b1bc967e1d29a2912033609d1a",
+    "agent_workflows/fracture-entropy-penalty-sensitivity.md": "3f66aeb66d0ca52469c3ca66754114fc9221f8788a62321d80adc0cba171ff72",
+    ".agent-runtime/run-fracture-entropy100-r1.py": "0de28c7172d439e17c3044b949653f6f394f98e53db2d64315b76e54a68cfd18",
+    ".agent-runtime/audit-fracture-entropy100-r1.py": "a8e5b7c1c568b45eb2ba9baf16530f5c4a436d5c0d1c186ccd323e676f348a91",
+    ".agent-runtime/detached-launches/both-phase-ev-gas-water-n24-entropy100-r1-supervisor.json": "12312efda6d934a889df0aad34f47cbfdedec0d7d92f53c0cc126707c0534cff",
+    ".agent-runtime/detached-launches/both-phase-ev-gas-water-n24-entropy100-r1-audits-r1-launch.json": "5c9109d3dd9c4d182ef9920d8e6d65c4dfe8ab6ea9d321ebc544c1bd4be1945e"
+  },
+  "created_unix": 1796689414.1600387
+}

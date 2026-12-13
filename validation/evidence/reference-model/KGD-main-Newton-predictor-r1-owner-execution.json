@@ -1,0 +1,50 @@
+{
+  "stage": "stopped_for_inspection",
+  "passed": false,
+  "started_unix": 1796912006.268785,
+  "stages": [
+    {
+      "label": "native-readback",
+      "exit_code": 0,
+      "receipt": "validation/evidence/reference-model/KGD-main-predictor-native-readback-r1.json"
+    },
+    {
+      "label": "prepare-input",
+      "exit_code": 0,
+      "receipt": null
+    },
+    {
+      "label": "syntax",
+      "exit_code": 0,
+      "receipt": null
+    },
+    {
+      "label": "advance",
+      "exit_code": 0,
+      "receipt": "validation/evidence/reference-model/KGD-main-predictor-one-step-r1.json"
+    },
+    {
+      "label": "audits",
+      "exit_code": 1,
+      "receipt": "validation/evidence/reference-model/KGD-main-predictor-one-step-r1-constraint-audits-r3-execution.json"
+    }
+  ],
+  "production_adoption_verified": false,
+  "physical_equations_changed": false,
+  "observed_unix": 1796913572.9905233,
+  "error": "AssertionError(('audits', 1))",
+  "traceback": "Traceback (most recent call last):\n  File \"/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/queue-KGD-main-Newton-predictor-r1.py\", line 40, in <module>\n    audit=execute('audits',[sys.executable,'validation/reference_model/wilson_landis/run_kgd_audits_on_assigned_cpu.py',case,'--cpu','8'],E/(case+'-constraint-audits-r3-execution.json'))\n  File \"/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/queue-KGD-main-Newton-predictor-r1.py\", line 20, in execute\n    state.pop('active_child');state['stages'].append(dict(label=label,exit_code=code,receipt=str(receipt) if receipt else None));save();assert code==0,(label,code)\n                                                                                                                                               ^^^^^^^\nAssertionError: ('audits', 1)\n",
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/queue-KGD-main-Newton-predictor-r1.py": "a1a6685b7cb90ad34cf70b35f672606e4bbc2a51997309e256ef0cd22cfb6f5f",
+    "validation/evidence/reference-model/KGD-main-Newton-predictor-control-r1-plan.json": "b375e6fecaa04bdb542841c8c04db35d482b36e2e13b05e1a2a1d5c52d39a4f2",
+    ".agent-runtime/detached-launches/KGD-main-Newton-predictor-r1-native-readback.log": "d27c02e7095faea89c2b1ec8b48aecd84cfde58a2508b7939cb73f2382d340ca",
+    "validation/evidence/reference-model/KGD-main-predictor-native-readback-r1.json": "1f1a0fa145687fd957f225c15d12e27a6aae0737e6388faf71223a1efbd334ed",
+    ".agent-runtime/detached-launches/KGD-main-Newton-predictor-r1-prepare-input.log": "f00db8a453998e3fc6f6c81ff49f2829a00a74148a01ea82ca7d93b6b1660a85",
+    ".agent-runtime/reference-model/wilson-landis/KGD-main-predictor-one-step-r1-input-r1/input-only.json": "c7484f9f7604af93b1cfa304b57a50c95c19b21ecf37329e00fff610717e49f8",
+    ".agent-runtime/detached-launches/KGD-main-Newton-predictor-r1-syntax.log": "8dc1329626ed250c53dcfdd2fea5c582bca3191b15f66a51986cbef2456342d7",
+    ".agent-runtime/detached-launches/KGD-main-Newton-predictor-r1-advance.log": "3ecac3ba993e0172c908de49a5d38c3b3acaeaf3d4f4c90491b21cebf9353579",
+    "validation/evidence/reference-model/KGD-main-predictor-one-step-r1.json": "936ed8fe6b5438951e22490d3a3e5ce923f67ac3960b26955ea38b628cf52ee3",
+    ".agent-runtime/detached-launches/KGD-main-Newton-predictor-r1-audits.log": "659efcea32ca1a45db105259285f801e84c2ce32a4bc12499734594bff300e59",
+    ".agent-runtime/detached-launches/KGD-main-Newton-predictor-r1-state.json": "d0d3f8a9ba073ccb4bdc025a324526deb7754e757ecc0e1f477a6a1b69f75492"
+  }
+}

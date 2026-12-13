@@ -1,0 +1,59 @@
+{
+  "scope": "Coarse finite-material opening-controlled pressure-peak candidate; zero-compliance Wilson-Landis mechanical comparison. No physical-flow or mesh-convergence acceptance.",
+  "command": [
+    ".agent/shared/skills/setup-moose-conda/scripts/moose_conda_env.sh",
+    "run",
+    "--",
+    "python3",
+    "validation/reference_model/wilson_landis/load_adaptive_circular_opening_r2.py",
+    "circular-energy-normalized-preparation-r2",
+    "--name",
+    "circular-opening-peak-a5-target55-r1",
+    "--equilibrium-gate",
+    "circular-energy-normalized-preparation-equilibrium-r1",
+    "--domain-gate",
+    "circular-energy-normalized-preparation-domain-r1",
+    "--continuation-gate",
+    "circular-energy-normalized-opening-continuation-gate-r1",
+    "--opening-rate",
+    "4.242640687119286e-5",
+    "--duration",
+    "1",
+    "--dt",
+    ".01",
+    "--dtmax",
+    ".01",
+    "--iteration-target",
+    "55"
+  ],
+  "process_address_space_limit_bytes": 8589934592,
+  "global_memory_floor_bytes": 6442450944,
+  "worker_placements": [
+    {
+      "pid": 244380,
+      "birth_ticks": 9829436,
+      "rank": 0,
+      "cpu": 4,
+      "limits": "Limit                     Soft Limit           Hard Limit           Units     \nMax cpu time              unlimited            unlimited            seconds   \nMax file size             unlimited            unlimited            bytes     \nMax data size             unlimited            unlimited            bytes     \nMax stack size            8388608              unlimited            bytes     \nMax core file size        0                    unlimited            bytes     \nMax resident set          unlimited            unlimited            bytes     \nMax processes             254756               254756               processes \nMax open files            1048576              1048576              files     \nMax locked memory         8414863360           8414863360           bytes     \nMax address space         8589934592           8589934592           bytes     \nMax file locks            unlimited            unlimited            locks     \nMax pending signals       254756               254756               signals   \nMax msgqueue size         819200               819200               bytes     \nMax nice priority         0                    0                    \nMax realtime priority     0                    0                    \nMax realtime timeout      unlimited            unlimited            us        \n"
+    }
+  ],
+  "started_unix": 1796645973.184925,
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/run-circular-opening-peak-a5-target55-r1.py": "5494414d107f5e4e40ad9cac6d2814a357a1fe9504e2eb29c24db2c4adf7bb22",
+    "validation/reference_model/wilson_landis/load_adaptive_circular_opening_r2.py": "7d6b71126d1bdc440617565bd61f4c672bca33f866a1e69f07917b29ad18e37f"
+  },
+  "child": {
+    "pid": 242491,
+    "birth_ticks": 9825788
+  },
+  "observed_unix": 1796768828.129734,
+  "MemAvailable_bytes": 44520443904,
+  "owned_mpi": {
+    "pid": 244372,
+    "birth_ticks": 9829429
+  },
+  "stage": "opening_history_terminal",
+  "wrapper_exit_code": 1,
+  "finished_unix": 1796768829.1316035,
+  "source_figure_agreement_verified": false
+}

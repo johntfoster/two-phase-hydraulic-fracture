@@ -1,0 +1,110 @@
+{
+  "passed": true,
+  "scope": "Compare fully audited same-library trajectories under two pressure evaluations.\n\nVerify the complete generated-input contract and compare all saved fields\nat identical stages. Iteration counts are reported separately. The existing\nabsolute field gate is retained; finite-quadrature differences are recorded.\n",
+  "original_case": "pressure-work-gas-water-n8-original-r1",
+  "gradient_case": "pressure-work-gas-water-n8-gradient-r1",
+  "maximum_absolute_field_difference": 6.1149973973329e-12,
+  "absolute_field_gate": 5e-11,
+  "errors": {
+    "nodal/bounds_dummy": 0.0,
+    "nodal/d": 0.0,
+    "nodal/pw": 9.565119556869187e-18,
+    "nodal/sg": 7.87148124459236e-14,
+    "nodal/ux": 1.0488650167172391e-19,
+    "nodal/uy": 9.943637405173452e-19,
+    "nodal/vgx": 8.827522046672698e-13,
+    "nodal/vgy": 1.2097814069966795e-12,
+    "nodal/vwx": 3.432670814262906e-14,
+    "nodal/vwy": 5.037994760953568e-14,
+    "cell/entropy_residual": 9.69131025430059e-13,
+    "cell/entropy_residual_w": 1.02365338428001e-12,
+    "cell/entropy_viscosity": 6.114990458438996e-12,
+    "cell/entropy_viscosity_g": 6.1149973973329e-12,
+    "cell/entropy_viscosity_w": 5.2001805639356746e-14,
+    "cell/gas_fraction_cell": 2.0747292772682613e-15,
+    "cell/gas_mass_cell": 2.588532686809142e-18,
+    "cell/linear_viscosity": 3.5214886562329184e-13,
+    "cell/linear_viscosity_w": 5.2001805639356746e-14,
+    "cell/pressure_cell": 2.015786213232525e-18,
+    "cell/saturation_cell": 9.94689255278975e-15,
+    "cell/transport_speed": 7.684824998577255e-14,
+    "cell/transport_speed_w": 2.804614179785503e-14,
+    "cell/water_fraction_cell": 2.1094237467877974e-15,
+    "cell/water_mass_cell": 2.0816681711721685e-15,
+    "glob/energy": 2.117582368135751e-22,
+    "glob/entropy_spread": 2.9976021664879227e-14,
+    "glob/gas_fraction": 1.3877787807814457e-17,
+    "glob/integral_pressure_cell": 4.0777419259450036e-23,
+    "glob/integral_saturation_cell": 1.1350241493207625e-19,
+    "glob/mass_g": 8.673617379884035e-19,
+    "glob/mass_w": 1.7763568394002505e-15,
+    "glob/opening_lip": 1.0044751963251934e-18,
+    "glob/pressure": 2.8322664173815668e-21,
+    "glob/tip_damage": 0.0,
+    "glob/pressure_gauge": 5.818266621827005e-20,
+    "glob/saturation_gauge": 5.693297418669098e-22
+  },
+  "iteration_histories": {
+    "nonlinear_iterations": {
+      "original": [
+        0.0,
+        0.0,
+        3.0,
+        3.0,
+        2.0
+      ],
+      "gradient": [
+        0.0,
+        0.0,
+        3.0,
+        3.0,
+        2.0
+      ]
+    },
+    "linear_iterations": {
+      "original": [
+        0.0,
+        0.0,
+        3.0,
+        3.0,
+        2.0
+      ],
+      "gradient": [
+        0.0,
+        0.0,
+        3.0,
+        3.0,
+        2.0
+      ]
+    }
+  },
+  "library_sha256": "47a1935953292f7330f20eb6d1237ceb8739600a6343a0f740ff537a8b158e24",
+  "complete_input_contract_verified": true,
+  "both_histories_passed_independent_actual_operator_mass_and_work": true,
+  "native_restart_or_performance_verified": false,
+  "physical_opening_resolution_verified": false,
+  "bindings": {
+    "validation/evidence/reference-model/pressure-work-gas-water-n8-original-r1.json": "5535390c9761d805214ef8f89a01f2aa6051c9a62d639e2a950127db86ebe2e1",
+    "validation/evidence/reference-model/pressure-work-gas-water-n8-original-r1-domain-r1.json": "b487d1504025a1ec6d83d2c30f9f163c864a43225f8de59d5f21278ec747e2ab",
+    "validation/evidence/reference-model/pressure-work-gas-water-n8-original-r1-mass-r1.json": "b0b5a8b4a130369e69889cc6f7cb0fe4fe0330adf5fefa5401c57d5412d3392d",
+    "validation/evidence/reference-model/pressure-work-gas-water-n8-original-r1-damage-ledger-r1.json": "06dc0dcfaf6083309c0cc1acb7c5e79ff478cbb80fb7b3e63e2825a2805ec4de",
+    "validation/evidence/reference-model/pressure-work-gas-water-n8-original-r1-constrained-work-r1.json": "e429a0deb012339b6d58432c30af74557c2f435b6d6fcf961d2eed4f4153e525",
+    "validation/evidence/reference-model/pressure-work-gas-water-n8-original-r1-fluid-work-r1.json": "f77608cc547f58a76bf4333921ace00978d663b0b66bc22990af1c9867ec45da",
+    "validation/evidence/reference-model/pressure-work-gas-water-n8-original-r1-fluid-constraint-work-r1.json": "30f34f6565e160e8866c758cde984c2139b7455cc9896d6bf0daaa7123d3b160",
+    "validation/evidence/reference-model/pressure-work-gas-water-n8-gradient-r1.json": "722471ebd223a6f676ed82c1f0875fd4b81a24a57b9653440d6aec9283526a93",
+    "validation/evidence/reference-model/pressure-work-gas-water-n8-gradient-r1-domain-r1.json": "68f4fbe926c78c03c5246c17f921a2fb237af3de8689e10635c0c06466420213",
+    "validation/evidence/reference-model/pressure-work-gas-water-n8-gradient-r1-mass-r1.json": "9d7c55aad9fd8dead39fe13c3f6810d0ebe1deec1641a9e8d401cdb1176b1d4c",
+    "validation/evidence/reference-model/pressure-work-gas-water-n8-gradient-r1-damage-ledger-r1.json": "5a203c85078ebb685bfc2f74b5182105d6105991ef8ddf982c28b609e1eeed88",
+    "validation/evidence/reference-model/pressure-work-gas-water-n8-gradient-r1-constrained-work-r1.json": "3abada05bead8d4e0b8bb4949b4c1c1c33e38c9e6c1f257fa503265617affff6",
+    "validation/evidence/reference-model/pressure-work-gas-water-n8-gradient-r1-fluid-work-r1.json": "ef80f439027c04dd9bf413cdb5e12c90542debfe10e3be6acedc156b509356a3",
+    "validation/evidence/reference-model/pressure-work-gas-water-n8-gradient-r1-fluid-constraint-work-r1.json": "d1f674c01e079b5ccfd481a2efc9204575ce5dc14ea57f6d4730e71c76168119",
+    ".agent-runtime/reference-model/pressure-work-gas-water-n8-original-r1/flow.i": "486cc8c5a22f9fb72dd5fed7d91df8d962c59794e919bcac0c040b7a88ff26ef",
+    ".agent-runtime/reference-model/pressure-work-gas-water-n8-gradient-r1/flow.i": "aef3e604c23819d0895545e0e64903c7a95171ac549a03d453ac79e6ca824a5f",
+    "build/reference-model/pressure-work-gas-water-n8-original-r1.e": "513e6fb89d4d68f28080572fd405fc6dad217ae8bb04e4dbd03a3dfa92e284ec",
+    "build/reference-model/pressure-work-gas-water-n8-gradient-r1.e": "736837671796a30862fbd363b228d05aca36164608321bfeead69aec90fb0339",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/compare_intrinsic_pressure_evaluations_r2.py": "22d7106dc02f623c50fa93b5c79d917f88fc006b2132be58cd90bf3d75ac3f67",
+    "validation/reference_model/prepared_intrinsic_pressure_gradient.py": "7903aa3d07f29ff185fb78657fc97191464d4dec1464203425c2affcf5e035de",
+    "validation/reference_model/compare_qualified_pressure_gauge_histories.py": "fc12f1e5a7efeb7aa4c014ab27912e9d22214144ce845ebea45ca70b07044765",
+    "validation/reference_model/verify_intrinsic_pressure_input.py": "41fd429f12e2d1ec3b9be564ab0e5354f94ae15a626428b32e97b8ccf5d25f64"
+  }
+}

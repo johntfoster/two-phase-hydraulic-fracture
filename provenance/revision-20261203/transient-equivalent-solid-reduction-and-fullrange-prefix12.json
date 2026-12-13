@@ -1,0 +1,242 @@
+{
+  "created_at": "2026-12-04T17:20:55.285012+00:00",
+  "previous_goal_turn_classification": "progress: completed h1 startup comparison and45-page dossier; queued frozen fine restart",
+  "current_goal_turn_classification": "progress",
+  "completed": [
+    "Four new actual-loader-bound coupled transient solid-relabelling runs complete: single versus equivalent A/B for water-only and gas/water",
+    "All saved fields and independent constituent scalar energies/inventories plus complete phase/cell mass ledgers pass",
+    "New labeled full-aperture prefix comparison has12 audited cases and was visually inspected"
+  ],
+  "maximum_saved_field_difference": 3.6804110106758436e-14,
+  "maximum_actual_constituent_inventory_defect": 3.608224830031759e-16,
+  "maximum_global_phase_mass_defect": 3.549075909461269e-13,
+  "maximum_element_phase_mass_rate_defect": 1.734973283879384e-11,
+  "scope": "Same finite material, intrinsic shear, capillarity, EG/EV and Q2 displacement. Startup displacement/pressure evolve but damage does not grow. Neither source figure matching nor convergence follows.",
+  "bindings": {
+    "validation/evidence/reference-model/transient-equivalent-solid-reduction-r2.json": "a4fd65424b389e81c6ccde89db28de7a65c0cff9817a8d46ee8d9c88898bdb54",
+    "validation/evidence/reference-model/figure-11-fullrange-progress-v2-labeled.json": "e41ec8cfc55eb429db331551608208bd1eb11ae648194765957a0f0886d341f4",
+    "build/reference-model/wilson-landis/figure-11-fullrange-progress-v2-labeled.pdf": "d0596f8d815d41b16faaea4ce4d2a0a9920fbbce3af8c713a1f72fbce931e5f3",
+    ".agent-runtime/figure11-fullrange-progress-v2-inspection.png": "a350c73d776853d25e76e349d865278d1289847e77b168d1fb28bd62ddeb4ea6",
+    "references/notes/transient-equivalent-solid-reduction.md": "603a8eb750e060ef9228e5d0cfe59c21799fd8699e85fbbdf4e865b7f5bf17d6",
+    "validation/README.md": "8cf1965366c756c58d295579dd31b73314a716daa563551210ab241a1b16d9ce",
+    "validation/verification-matrix.md": "46f151b8268e5979c49fe130dc3cd250f63e10a5541c744a317973d2e872fd11",
+    ".agent-runtime/transient-equivalent-solid-reduction-r2.log": "ee82f8450ace458e3ba8fce4f31dfc095dfbf3fd6e2e4f927b260ab883c5627e"
+  },
+  "application_sources_unchanged_against_frozen9e_manifest": true,
+  "library_sha256": "9e02c91a7ef6b58d54ad990141b363f37bd6f8049a18937ad7f1ce1b39a4e8a1",
+  "controllers": {
+    "3550153": {
+      "present": true,
+      "state": "S",
+      "birth": "45755051"
+    },
+    "3561896": {
+      "present": true,
+      "state": "S",
+      "birth": "45774533"
+    },
+    "3620439": {
+      "present": true,
+      "state": "S",
+      "birth": "45848506"
+    },
+    "3793637": {
+      "present": true,
+      "state": "R",
+      "birth": "46047599"
+    },
+    "3833540": {
+      "present": true,
+      "state": "S",
+      "birth": "46121727"
+    },
+    "3443277": {
+      "present": true,
+      "state": "R",
+      "birth": "45562837"
+    },
+    "2972454": {
+      "present": true,
+      "state": "S",
+      "birth": "44539555"
+    },
+    "3110899": {
+      "present": true,
+      "state": "S",
+      "birth": "44929760"
+    }
+  },
+  "fullrange_state": {
+    "status": "running_flow",
+    "pid": 3793637,
+    "completed": [
+      "orientation-fullrange-v1-k00-p1q0",
+      "orientation-fullrange-v1-k00-p2q1",
+      "orientation-fullrange-v1-k00-p1q1",
+      "orientation-fullrange-v1-k01-p1q0",
+      "orientation-fullrange-v1-k01-p2q1",
+      "orientation-fullrange-v1-k01-p1q1",
+      "orientation-fullrange-v1-k02-p1q0",
+      "orientation-fullrange-v1-k02-p2q1",
+      "orientation-fullrange-v1-k02-p1q1",
+      "orientation-fullrange-v1-k03-p1q0",
+      "orientation-fullrange-v1-k03-p2q1",
+      "orientation-fullrange-v1-k03-p1q1"
+    ],
+    "plan_sha256": "623de52b28e3efbce16d220038ac36682890424c3612f4541c5598a50d636325",
+    "updated_at": "2026-12-04T17:19:47.482823+00:00",
+    "case": "orientation-fullrange-v1-k04-p1q0",
+    "child_pid": 3870789,
+    "command": [
+      ".agent/shared/skills/setup-moose-conda/scripts/moose_conda_env.sh",
+      "run",
+      "--",
+      "python3",
+      ".agent-runtime/orientation-fullrange-cohort-v1/validation/reference_model/wilson_landis/orientation.py",
+      "--name",
+      "orientation-fullrange-v1-k04-p1q0",
+      "--p",
+      "1",
+      "--q",
+      "0",
+      "--opening",
+      "0.00032",
+      "--spacing",
+      ".25",
+      "--half-width",
+      "4",
+      "--repeat",
+      "96",
+      "--printed-trace",
+      "--app",
+      "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/wide-storage-cohort/moose_app/four_phase_fracture-opt"
+    ],
+    "log": ".agent-runtime/orientation-fullrange-v1-k04-p1q0-flow.log"
+  },
+  "fine_restart_state": {
+    "status": "verified_wait_for_four_workers",
+    "pid": 3833540,
+    "case": "kgd-printed-viscosity-R40-h0p2-L7-recovered-fields-storagewide-t0p001",
+    "updated_at": "2026-12-04T17:20:54.132334+00:00",
+    "staging_sha256": "b6456cc81b48a1acf42567b776316ee228275d9d64d172f8e08dba1636a0e50d",
+    "actual_app_workers": [
+      {
+        "pid": 2360163,
+        "state": "R",
+        "birth": "42882967"
+      },
+      {
+        "pid": 2360164,
+        "state": "R",
+        "birth": "42882968"
+      },
+      {
+        "pid": 3407413,
+        "state": "R",
+        "birth": "45482444"
+      },
+      {
+        "pid": 3407414,
+        "state": "R",
+        "birth": "45482444"
+      },
+      {
+        "pid": 3407415,
+        "state": "R",
+        "birth": "45482444"
+      },
+      {
+        "pid": 3407416,
+        "state": "R",
+        "birth": "45482444"
+      },
+      {
+        "pid": 3540820,
+        "state": "R",
+        "birth": "45743207"
+      },
+      {
+        "pid": 3542261,
+        "state": "R",
+        "birth": "45744084"
+      },
+      {
+        "pid": 3553153,
+        "state": "R",
+        "birth": "45761028"
+      },
+      {
+        "pid": 3553154,
+        "state": "R",
+        "birth": "45761028"
+      },
+      {
+        "pid": 3553155,
+        "state": "R",
+        "birth": "45761028"
+      },
+      {
+        "pid": 3553156,
+        "state": "R",
+        "birth": "45761028"
+      },
+      {
+        "pid": 3563240,
+        "state": "R",
+        "birth": "45776088"
+      },
+      {
+        "pid": 3563241,
+        "state": "R",
+        "birth": "45776088"
+      },
+      {
+        "pid": 3836580,
+        "state": "R",
+        "birth": "46125317"
+      },
+      {
+        "pid": 3836581,
+        "state": "R",
+        "birth": "46125317"
+      },
+      {
+        "pid": 3871820,
+        "state": "R",
+        "birth": "46193211"
+      }
+    ],
+    "required_workers": 4,
+    "reserved_orientation_worker": 1
+  },
+  "latest_saved_states": {
+    "kgd-printed-viscosity-R400-h0p5-storage-adaptive-restart1-t0p1": {
+      "path": "build/reference-model/wilson-landis/kgd-printed-viscosity-R400-h0p5-storage-adaptive-restart1-t0p1.csv",
+      "states": 17,
+      "last_time": 0.054359375
+    },
+    "finite-well-gas-water-n16-dt0p005-fixedstart-mpi2-t3p2": {
+      "path": "build/reference-model/finite-well-gas-water-n16-dt0p005-fixedstart-mpi2-t3p2.csv",
+      "states": 173,
+      "last_time": 0.86
+    },
+    "merger-printed-storagewide-h1-sigma0-mpi2-preflight": {
+      "path": "build/reference-model/wilson-landis/merger-printed-storagewide-h1-sigma0-mpi2-preflight.csv",
+      "states": 2,
+      "last_time": 0.001
+    },
+    "figure5-a5-h0p2-lobatto9-through-peak": {
+      "path": "build/reference-model/wilson-landis/figure5-a5-h0p2-lobatto9-through-peak.csv",
+      "states": 34,
+      "last_time": 0.45625
+    },
+    "figure5-a10-h0p2-lobatto7-stable-storage-through-peak": {
+      "path": "build/reference-model/wilson-landis/figure5-a10-h0p2-lobatto7-stable-storage-through-peak.csv",
+      "states": 19,
+      "last_time": 0.1125
+    }
+  },
+  "first_launch_failure_archive": ".archive/20261203-previous-work/transient-solid-reduction-driver-versions/r1",
+  "dossier_remains45_pages": true,
+  "remaining": "Full ranges and matched geometry, growing crack and mesh/time/source convergence, converged gas effects and final scientific/editorial acceptance remain open"
+}

@@ -1,0 +1,53 @@
+{
+  "scope": "Solver diagnostic only; two Newton iterations intentionally insufficient for convergence. Free-damage norm inferred from VI norm and the four unbounded-variable norms at console precision; raw damage norm includes active bound rows.",
+  "execution_exit_code": 1,
+  "new_accepted_steps": 0,
+  "iterations": [
+    {
+      "iteration": 0,
+      "VI_residual_norm": 1.875e-05,
+      "raw_variable_norms": {
+        "ux": 9.1798e-14,
+        "uy": 7.8015e-14,
+        "d": 1.94319e-08,
+        "p": 4.26337e-15,
+        "pressure_load": 1.875e-05
+      },
+      "inferred_free_damage_norm": 0.0,
+      "inferred_damage_fraction_of_VI_norm": 0.0
+    },
+    {
+      "iteration": 1,
+      "VI_residual_norm": 7.557959e-09,
+      "raw_variable_norms": {
+        "ux": 3.90538e-10,
+        "uy": 5.08373e-10,
+        "d": 2.08263e-08,
+        "p": 1.2141e-17,
+        "pressure_load": 0.0
+      },
+      "inferred_free_damage_norm": 7.530722489184422e-09,
+      "inferred_damage_fraction_of_VI_norm": 0.9963963140292798
+    },
+    {
+      "iteration": 2,
+      "VI_residual_norm": 7.480104e-09,
+      "raw_variable_norms": {
+        "ux": 9.55876e-10,
+        "uy": 1.07453e-09,
+        "d": 2.07539e-08,
+        "p": 1.40315e-17,
+        "pressure_load": 0.0
+      },
+      "inferred_free_damage_norm": 7.340547813517735e-09,
+      "inferred_damage_fraction_of_VI_norm": 0.9813430152198065
+    }
+  ],
+  "reported_backtracking_step_lengths": [
+    0.05,
+    0.025
+  ],
+  "interpretation": "After the load constraint is satisfied, damage dominates the remaining free residual; backtracking reduces the second trial step to.025. The projected basic-search continuation uses the same physical equations and remains a separate solver experiment.",
+  "receipt_sha256": "6f55a2996c63c95cf565f686e6a9e68750ab424c42f9ca9d79b01925efe28c17",
+  "log_sha256": "f573677389e2536e6f58e6c5fdcc6fd22527fc1482e8fcc36dfb13a42fdbcc70"
+}

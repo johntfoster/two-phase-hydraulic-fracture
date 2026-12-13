@@ -1,0 +1,45 @@
+{
+  "stage": "stopped_for_inspection",
+  "passed": false,
+  "started_unix": 1796702724.3705473,
+  "stages": [
+    {
+      "stage": "own_preparation",
+      "command": [
+        "/home/jfoster/miniconda3/envs/moose/bin/python3",
+        ".agent-runtime/run-pressure-work-low-permeability-capillary-gas-water-n24-r1-preparation.py"
+      ],
+      "exit_code": 0
+    },
+    {
+      "stage": "independent_preparation_equilibrium",
+      "command": [
+        "/home/jfoster/miniconda3/envs/moose/bin/python3",
+        "validation/reference_model/verify_compliant_preparation_equilibrium.py",
+        "pressure-work-low-permeability-capillary-gas-water-n24-r1-preparation-prepare",
+        "--name",
+        "pressure-work-low-permeability-capillary-gas-water-n24-r1-preparation-equilibrium-r1"
+      ],
+      "exit_code": 0
+    },
+    {
+      "stage": "own_short_loading",
+      "command": [
+        "/home/jfoster/miniconda3/envs/moose/bin/python3",
+        ".agent-runtime/run-pressure-work-low-permeability-capillary-gas-water-n24-r1.py"
+      ],
+      "exit_code": 0
+    },
+    {
+      "stage": "all_paired_mass_damage_and_actual_pressure_work_audits",
+      "command": [
+        "/home/jfoster/miniconda3/envs/moose/bin/python3",
+        ".agent-runtime/audit-pressure-work-low-permeability-capillary-gas-water-n24-r1.py"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "observed_unix": 1796703803.7002401,
+  "error": "AssertionError()",
+  "traceback": "Traceback (most recent call last):\n  File \"/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/qualify-pressure-work-low-permeability-capillary-gas-water-n24-r1.py\", line 24, in <module>\n    assert json.loads((E/(base+'-audits-r1-execution.json')).read_text())['passed']\n           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^\nAssertionError\n"
+}

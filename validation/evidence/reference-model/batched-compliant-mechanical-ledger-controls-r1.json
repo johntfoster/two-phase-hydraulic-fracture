@@ -1,0 +1,90 @@
+{
+  "scope": "Cross-check complete batched mechanical ledgers against scalar histories.\n\nCover physical and zero grain compliance, water and capillary gas--water,\nuniform and graded meshes. Keep original work/trace/root gates and require\nthe fraction-gradient omission control to fail those physical work gates.\n",
+  "passed": true,
+  "comparisons": [
+    {
+      "case": "solid-fluid-a11-water-n24-mpi2-r1",
+      "beta_s": 0.04,
+      "intervals": 2,
+      "maximum_absolute_power_difference": 3.3881317890172014e-21,
+      "maximum_normalized_power_difference": 2.647021837574637e-14,
+      "maximum_relative_work_defect_difference": 2.6470218375746154e-14,
+      "batched_wall_seconds": 7.015667226005462,
+      "batched_cpu_seconds": 3.2855202109999997
+    },
+    {
+      "case": "solid-fluid-a11-zero-water-n24-mpi2-r1",
+      "beta_s": 0.0,
+      "intervals": 2,
+      "maximum_absolute_power_difference": 3.7232611061362195e-21,
+      "maximum_normalized_power_difference": 2.8883838425042575e-14,
+      "maximum_relative_work_defect_difference": 2.3409200953650948e-14,
+      "batched_wall_seconds": 6.662003769000876,
+      "batched_cpu_seconds": 3.149726404
+    },
+    {
+      "case": "gas-water-n24-four-step-EV-ledger-control-r1",
+      "beta_s": 0.04,
+      "intervals": 4,
+      "maximum_absolute_power_difference": 7.659692472241036e-22,
+      "maximum_normalized_power_difference": 1.3426411808377716e-13,
+      "maximum_relative_work_defect_difference": 1.3426411808377713e-13,
+      "batched_wall_seconds": 10.426197007996961,
+      "batched_cpu_seconds": 4.560978723
+    },
+    {
+      "case": "scalar-last-zero-gas-water-n24-direct-r1",
+      "beta_s": 0.0,
+      "intervals": 2,
+      "maximum_absolute_power_difference": 1.9769616640017361e-22,
+      "maximum_normalized_power_difference": 1.0868085931179162e-13,
+      "maximum_relative_work_defect_difference": 1.0083673871292798e-13,
+      "batched_wall_seconds": 6.788449671992566,
+      "batched_cpu_seconds": 3.3180324999999993
+    },
+    {
+      "case": "explicit-physical-grain-graded-water-six-step-r1-audit-view",
+      "beta_s": 0.3333333333333333,
+      "intervals": 6,
+      "maximum_absolute_power_difference": 1.7618285302889447e-19,
+      "maximum_normalized_power_difference": 2.5814978959116816e-15,
+      "maximum_relative_work_defect_difference": 2.335553146209757e-15,
+      "batched_wall_seconds": 9.802945976000046,
+      "batched_cpu_seconds": 4.215190522
+    },
+    {
+      "case": "explicit-zero-grain-graded-water-six-step-r1-audit-view",
+      "beta_s": 0.0,
+      "intervals": 6,
+      "maximum_absolute_power_difference": 3.3881317890172014e-19,
+      "maximum_normalized_power_difference": 2.8751876899633623e-15,
+      "maximum_relative_work_defect_difference": 2.333169885599895e-15,
+      "batched_wall_seconds": 8.484856784998556,
+      "batched_cpu_seconds": 4.119490758000001
+    }
+  ],
+  "normalized_comparison_gate": 1e-10,
+  "relative_work_difference_gate": 1e-10,
+  "original_physical_work_gate": 2e-06,
+  "physical_gates_unchanged": true,
+  "omitted_fraction_gradient_rejected": true,
+  "omitted_fraction_gradient_maximum_relative_work_defect": 0.36303244580804156,
+  "physical_propagating_opening_verified": false,
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/verify_batched_compliant_mechanical.py": "9cf7218e41d6feff6ccefe58db0539c7dc038a785ab4be42a742aa4f30c88217",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/audit_batched_compliant_mechanical.py": "1aa1f5584be544d65fa8e69325511f5b8a692787871b983557f8b74122d4510c",
+    "validation/evidence/reference-model/solid-fluid-a11-water-n24-mechanical-r1.json": "4e46832e3ac6fbc9fbe2c4658847fd438d6872e0e0f3fc694b0a8662fdef6d93",
+    "validation/evidence/reference-model/batched-compliant-mechanical-ledger-controls-r1-case0.json": "a2a6a86e6e769995cb68ca43bccc265cc8abf3f45007495cba95db4735ba2649",
+    "validation/evidence/reference-model/solid-fluid-a11-zero-water-n24-mechanical-r1.json": "c23a1f51f7b6f5b3ee46702a32190b01c1b38ae73a54580778077d8ec1ec1a01",
+    "validation/evidence/reference-model/batched-compliant-mechanical-ledger-controls-r1-case1.json": "8cd8e1d1de7fed92927ed57c95885864a151dcd9788a50f35bc9aab5b0ed28e2",
+    "validation/evidence/reference-model/gas-water-n24-four-step-mechanical-r1.json": "316d12ceeebc5509bea88ffc71abd0200d3b38bfe3ce627db6c5114ea437be9b",
+    "validation/evidence/reference-model/batched-mechanical-capillary-active-entropy-control-r1.json": "678649d3b447b1c8df704b5b42847da24a46a6adc0d7a42a97d86a7a30f3ae2d",
+    "validation/evidence/reference-model/scalar-last-zero-gas-water-n24-mechanical-r1.json": "959937e7defec6ae7727413a6cfec63f5cdf9b83aef0ce8c185d1e23e38c1cd5",
+    "validation/evidence/reference-model/batched-compliant-mechanical-ledger-controls-r1-case3.json": "56e984eb8d71176a0ef2f75465d45489142cdd4c718c1e83f83a6cc2bb57a36e",
+    "validation/evidence/reference-model/explicit-physical-grain-graded-water-audit-mechanical-r1.json": "04dd814bad9e215e0b96e089d8dac075d3f144d3ada22f2c94d4760e162ce960",
+    "validation/evidence/reference-model/batched-compliant-mechanical-ledger-controls-r1-case4.json": "43a656719212b5dc50cbc0c99f142cae7addb2e670c49b2af0a2f70725447531",
+    "validation/evidence/reference-model/explicit-zero-grain-graded-water-audit-mechanical-r1.json": "e97d97176c8e97dfb32beb2e0d12821e8f086f5e37e3d34555d211e718a13459",
+    "validation/evidence/reference-model/batched-compliant-mechanical-ledger-controls-r1-case5.json": "0290748509469df1f23b78cf67ded1c98f76b532c2a5671928a26e618ebc878a",
+    "validation/evidence/reference-model/batched-mechanical-omitted-fraction-gradient-control-r1.json": "63ac5c65fe37d9ab50881b1798e45e003571b656e0bc417a9afab7d75cfd67bc"
+  }
+}

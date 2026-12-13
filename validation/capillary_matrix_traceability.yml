@@ -1,0 +1,54 @@
+schema: reference-model-capillary-matrix-verification-v1
+case: closed_capillary_matrix_redistribution
+authority:
+  - eq:ct-current-mass
+  - eq:ct-reference-mass
+  - eq:ct-capillary-chain
+  - eq:ct-flow-brinkman
+  - eq:active-eg-phase-flux
+  - eq:active-eg-enrichment-jumps
+  - eq:verification-capillary-diffusion
+  - eq:verification-capillary-diffusion-solution
+new_application_objects: none
+material: ADReferenceDamageEnergy
+configuration: fixed_reference_equals_current_unit_interval
+solid:
+  constituents: 1
+  displacement: quadratic_fixed_zero
+  damage: fixed_zero
+  K_s: 1.0e14
+  beta_s: 1.0e-14
+  reference_fraction: 0.75
+fluids:
+  phases: [gas, water]
+  storage: separate_constituent_mass_rates_with_implicit_mineral_root
+  density: incompressible_unit_intrinsic_density
+  viscosity: unit
+  permeability: unit_constant_for_both_phases
+  capillary_pressure: 0.2_times_gas_saturation
+  rate_unknowns: quadratic_relative_volume_fluxes
+  appearance_or_conversion: excluded
+discretization:
+  pressure: continuous_linear_plus_cellwise_constant
+  saturation: continuous_linear_plus_cellwise_constant
+  mass_facets: centered_shared_phase_flux_with_each_phase_pressure_penalty
+  gas_pressure_jump: pressure_enrichment_plus_0.2_saturation_enrichment
+  stabilization: parent_accepted_state_entropy_viscosity_with_cell_and_facet_detector
+  viscosity_in_this_limit: zero_transport_speed_cap_at_constant_mobilities
+boundary: zero_gas_and_water_flux_at_both_ends
+reference:
+  limit: rigid_incompressible_grain
+  solution: gas_saturation_0.5_plus_0.1_cos_pi_x_exp_minus_0.4_pi_squared_t
+  pressure_comparison: spatial_mean_removed
+  pressure_datum_accuracy: not_verified_by_incompressible_reference
+implementation: reference_model/capillary_matrix_redistribution.py
+audits:
+  - reference_model/audit_capillary_matrix_redistribution_r2.py
+  - reference_model/audit_capillary_matrix_material.py
+  - reference_model/audit_capillary_matrix_grain_work.py
+summary: evidence/reference-model/physical-grain-capillary-matrix-refinement-r3.json
+scope: spatial_capillarity_in_rigid_nearly_incompressible_matrix
+does_not_verify:
+  - compressible_spatial_capillary_transport
+  - deformation_or_damage_evolution
+  - physical_viscosity_propagating_crack_resolution

@@ -1,0 +1,65 @@
+{
+  "scope": "Record the completed predictor solve's strict field-comparison discrepancy.\n\nIndependent physical audits are separate and may still be running. A small\nobservable difference does not override the predeclared field gate. Record its\nlocation and relation to the inherited lower bound before deciding the next\nprecision experiment. No field, bound or tolerance is changed.\n",
+  "cases": [
+    "KGD-main-iteration80-accepted-step-r1",
+    "KGD-main-predictor-one-step-r1"
+  ],
+  "solves_completed": true,
+  "strict_absolute_field_gate": 5e-11,
+  "strict_field_gate_passed": false,
+  "maximum_absolute_field_difference": 9.89813494517517e-09,
+  "field_differences": {
+    "nodal/bounds_dummy": 0.0,
+    "nodal/d": 9.89813494517517e-09,
+    "nodal/pw": 2.1587587572841505e-17,
+    "nodal/qx": 3.4215635177008385e-16,
+    "nodal/qy": 1.174513377077076e-16,
+    "nodal/ux": 1.0911007476211224e-14,
+    "nodal/uy": 1.057465408098833e-14,
+    "cell/cell_h@eb1": 0.0,
+    "cell/pressure_cell@eb1": 1.5576497971085238e-21,
+    "cell/water_mass_cell@eb1": 2.6732088764802597e-14,
+    "cell/normal_reaction_w@eb2": 1.2983416038501108e-21
+  },
+  "maximum_damage_difference": {
+    "node": 26057,
+    "reference_position": [
+      24.041655786882,
+      96.166623147528
+    ],
+    "baseline": 2.3608658792206956e-05,
+    "predictor": 2.359876065726178e-05,
+    "inherited_lower_bound": 2.359876065726178e-05,
+    "baseline_increment": 9.89813494517517e-09,
+    "predictor_increment": 0.0
+  },
+  "observables": [
+    {
+      "case": "KGD-main-iteration80-accepted-step-r1",
+      "normalized_pressure": 0.07793769619219644,
+      "reference_half_damage_tip": 67.9022664362383
+    },
+    {
+      "case": "KGD-main-predictor-one-step-r1",
+      "normalized_pressure": 0.07793769619442024,
+      "reference_half_damage_tip": 67.90226643534845
+    }
+  ],
+  "pressure_difference": 2.223804473899804e-12,
+  "tip_difference": -8.898553005565191e-10,
+  "physical_audit_completion_established_by_this_diagnostic": false,
+  "production_adoption_verified": false,
+  "gate_relaxed": false,
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/diagnose_kgd_predictor_field_difference_r1.py": "6bcba87de7cd1f58f14ed611faf097aa27600f04dc83ac37afc45ae3093d0b36",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/verify_unused_gradient_coupled_parity.py": "48e393ab88afdd2a1a98c25885f1b6fad777212315cc60a7b6fc21a435710db2",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/circular_kgd_fields.py": "119d62f335eec0be4f7ab3dd709559cb5eb7ee26a0bdd961b80c51c824cad520",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/extract_graded_circular_kgd_profiles.py": "1c3b01324f6c0a21da7f1ccf1c6afd281786b55f384d9ef03d42a73234164ec0",
+    "validation/evidence/reference-model/KGD-main-iteration80-accepted-step-r1.json": "442fb1ac0682ded484dc11e76d216a8b23a355aff710fa9d6d57a7636f0f2449",
+    "build/reference-model/wilson-landis/KGD-main-iteration80-accepted-step-r1.e": "806b2b382d49f960c54ac2b94e50af7f401c3c147ffd6ae244c818e811ba4630",
+    "validation/evidence/reference-model/KGD-main-predictor-one-step-r1.json": "936ed8fe6b5438951e22490d3a3e5ce923f67ac3960b26955ea38b628cf52ee3",
+    "build/reference-model/wilson-landis/KGD-main-predictor-one-step-r1.e": "1cc805de887b5cee60e6494133aedae71589265b7cc09ca40f9337c106cf1257",
+    "build/reference-model/wilson-landis/KGD-main-accepted-through2p03308-r1.e": "4e33e600cdbb2bbb3336a5cd66c884116d24d158ca4e6f66c55a0f03c3d89450",
+    "validation/evidence/reference-model/KGD-main-accepted-through2p03308-r1.json": "2892325d4eb2a286974c9d55b51ee8936d1ade5daf5ba01a01d7aee89fdb6bef"
+  }
+}

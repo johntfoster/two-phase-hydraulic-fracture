@@ -1,0 +1,60 @@
+\subsubsection{Constant-pressure quadrature checks}
+\label{sec:verification-pressure-quadrature}
+
+At fixed deformation and fractions, constant fluid pressure contributes
+boundary traction but no interior pressure-gradient force. We test this
+cancellation in the active intrinsic-velocity form on the unit interval,
+with quadratic normal velocity, zero end velocities and a stationary
+skeleton. The prescribed nondimensional data are $\mathbf F=\mathbf I$,
+$\bar p_w=1$, $\mu_w^{\rm visc}=1$, $\kappa_w=0.3$, $g_D=0.4$ and
+$g_S=0.6$. For $\phi_w=0.4+0.1\sin(2\pi x)$ and a velocity test
+$\eta_v$ that vanishes at both ends, the paired pressure contribution is
+\begin{equation}
+ R_p(\eta_v)=-\bar p_w\int_0^1
+ \left(\phi_w\eta_v'+\phi_w'\eta_v\right)\,dx=0.
+ \label{eq:verification-constant-pressure-cancellation}
+\end{equation}
+The exact velocity is zero. Table~\ref{tab:verification-pressure-quadrature}
+reports the numerical velocity errors. An independent assembly of the
+same finite-element integrals reproduces every computed field within
+$4.4\times10^{-16}$ in maximum nodal difference. Refinement and higher
+quadrature reduce the nonpolynomial integration error. The uniform-fraction
+control gives a computed zero field.
+
+\begin{table}[tbp]
+ \centering
+ \caption{Maximum velocity error in the prescribed constant-pressure test.
+ Columns denote Gauss points per element. The nonlinear absolute stopping
+ tolerance is $10^{-14}$; zero denotes a computed zero field at that tolerance.
+ Pressure, fraction and deformation are prescribed, and no phase mass or
+ solid equilibrium equation is solved.}
+ \label{tab:verification-pressure-quadrature}
+ \begin{tabular}{rrrr}
+ \toprule
+ Elements & $3$ points & $4$ points & $5$ points\\
+ \midrule
+ $4$  & $1.05\times10^{-5}$ & $4.93\times10^{-8}$  & $1.29\times10^{-10}$\\
+ $8$  & $1.83\times10^{-7}$ & $2.18\times10^{-10}$ & $1.44\times10^{-13}$\\
+ $16$ & $2.89\times10^{-9}$ & $8.66\times10^{-13}$ & $1.55\times10^{-16}$\\
+ $32$ & $4.50\times10^{-11}$& $3.35\times10^{-15}$ & $0$\\
+ \bottomrule
+ \end{tabular}
+\end{table}
+
+A separate cellwise-constant fraction test places $\phi_w=0.3$ and $0.6$
+on opposite halves of the interval. The compiled pressure-fraction facet
+term preserves the zero velocity exactly at the stopping tolerance.
+Omitting that term alone gives maximum velocity $0.195$. Both contributions
+are required for this discrete pressure balance.
+
+We also isolate the constant reference-mean pressure component of the
+phase-momentum work at the unchanged first-injection state of the
+$11520$-element physical-water calculation. Its nondimensional mean
+pressure is $1.00941\times10^{-4}$. The constant-pressure work contribution
+evaluated with $3$, $4$ and $5$ Gauss points per direction is respectively
+$3.60\times10^{-13}$, $-4.89\times10^{-17}$ and $8.75\times10^{-19}$.
+This is a quadrature diagnostic with the saved material state held fixed.
+Coupled quadrature comparisons require separately equilibrated initial
+states and their corresponding fluid inventories. These comparisons test
+integration sensitivity within the same pressure coupling and centered
+conservative EG transport formulation.

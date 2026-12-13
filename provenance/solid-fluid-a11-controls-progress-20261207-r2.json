@@ -1,0 +1,127 @@
+{
+  "scope": "Live refined water execution and capillary/zero-compliance small solver control progress. Completed executions do not replace pending independent audits.",
+  "created_unix": 1796632031.146441,
+  "progress_verified": true,
+  "observations": {
+    "physical-water-normal8-solid-fluid-a11-budget-r1": {
+      "verified_live_workers": [
+        {
+          "pid": 3888705,
+          "birth_ticks": 8391190,
+          "rank": 1,
+          "cpu": [
+            5
+          ],
+          "cpu_ticks": 26958,
+          "rss_bytes": 1919840256
+        },
+        {
+          "pid": 3888709,
+          "birth_ticks": 8391190,
+          "rank": 2,
+          "cpu": [
+            6
+          ],
+          "cpu_ticks": 27231,
+          "rss_bytes": 1928065024
+        },
+        {
+          "pid": 3888710,
+          "birth_ticks": 8391191,
+          "rank": 3,
+          "cpu": [
+            7
+          ],
+          "cpu_ticks": 26880,
+          "rss_bytes": 1935527936
+        },
+        {
+          "pid": 3888702,
+          "birth_ticks": 8391190,
+          "rank": 0,
+          "cpu": [
+            4
+          ],
+          "cpu_ticks": 25412,
+          "rss_bytes": 1935347712
+        }
+      ],
+      "terminal_exit_code": null,
+      "terminal_receipt": null,
+      "last_accepted_state": null
+    },
+    "solid-fluid-a11-gas-water-n24-mpi2-r1": {
+      "verified_live_workers": [],
+      "terminal_exit_code": 0,
+      "terminal_receipt": "validation/evidence/reference-model/solid-fluid-a11-gas-water-n24-mpi2-r1.json",
+      "last_accepted_state": {
+        "time": "0.1",
+        "energy": "1.1484033061299e-06",
+        "entropy_spread": "0.0080513534675273",
+        "gas_fraction": "0.049986141187738",
+        "integral_pressure_cell": "-1.7876471636522e-24",
+        "integral_saturation_cell": "-7.4198100946007e-22",
+        "linear_iterations": "8",
+        "mass_g": "0.0027000013868085",
+        "mass_w": "5.4005027736169",
+        "nonlinear_iterations": "3",
+        "opening_lip": "1.5042907936219e-06",
+        "pressure": "3.4858419557319e-08",
+        "tip_damage": "0.0017317296668134",
+        "pressure_gauge": "-5.7231520046191e-21",
+        "saturation_gauge": "1.3979590939471e-23"
+      }
+    },
+    "solid-fluid-a11-gas-water-n24-mpi1-r1": {
+      "verified_live_workers": [
+        {
+          "pid": 3897003,
+          "birth_ticks": 8406919,
+          "rank": 0,
+          "cpu": [
+            12
+          ],
+          "cpu_ticks": 14006,
+          "rss_bytes": 485019648
+        }
+      ],
+      "terminal_exit_code": null,
+      "terminal_receipt": null,
+      "last_accepted_state": null
+    },
+    "solid-fluid-a11-zero-water-n24-mpi2-r1": {
+      "verified_live_workers": [],
+      "terminal_exit_code": 0,
+      "terminal_receipt": "validation/evidence/reference-model/solid-fluid-a11-zero-water-n24-mpi2-r1.json",
+      "last_accepted_state": {
+        "time": "0.1",
+        "energy": "5.0773517626182e-07",
+        "gas_fraction": "0",
+        "integral_pressure_cell": "3.5607540430994e-23",
+        "linear_iterations": "17",
+        "mass_w": "7.2005005625376",
+        "nonlinear_iterations": "4",
+        "opening_lip": "3.933980835821e-06",
+        "pressure": "0.00010150649612509",
+        "tip_damage": "0.0017317306179011",
+        "pressure_gauge": "1.0123975352014e-20"
+      }
+    }
+  },
+  "capillary_MPI2_execution_passed": true,
+  "capillary_all_scientific_gates_passed": false,
+  "zero_water_MPI2_execution_passed": true,
+  "paired_water_all_scientific_gates_passed": false,
+  "water_iteration_observation": "Both physical and zero:17 linear /4 Newton; comparison provisional until zero independent ledgers pass.",
+  "item9_complete": false,
+  "item10_complete": false,
+  "bindings": {
+    "validation/reference_model/compare_same_compliance_checkpoint_fields.py": "8b0364d5770a4b7f831c12de81b8042102b4d62a49b2a4e6768309a6d566a795",
+    "validation/evidence/reference-model/same-compliance-field-reader-controls-r1.json": "dc70de19f07ccc640e0caacbda24e197c51e06f0834e4a5f15f7d1b9bfbc310e",
+    "validation/evidence/reference-model/solid-fluid-a11-gas-water-n24-mpi2-r1.json": "a034ffb34a4e96d7f66eb860ce7e8d79d40d110f76ac45759c11faa2dca9cede",
+    "validation/evidence/reference-model/solid-fluid-a11-zero-water-n24-mpi2-r1.json": "4d820570bc8a7793940cca070239509459a556b589f859ef074d397cafc5d1e5",
+    ".agent-runtime/run-solid-fluid-a11-capillary-audits-r1.py": "970dc9770826900965d5d4bf12d2c07bba39ddc7b711b10c22dbe590b12db23a",
+    ".agent-runtime/run-solid-fluid-a11-zero-water-audits-r1.py": "9cae9edfe89016f590638b367b13bbcfbcec778ff45b48326c3d079845a01a05",
+    ".agent-runtime/finish-a11-controls-r1.py": "2d4efa9331dd8d9e20f011191235c0a7086963708d473f1c4bc37c70d53c1a8e"
+  }
+}

@@ -1,0 +1,129 @@
+{
+  "recorded_utc": "2026-12-08T17:10:59.251642+00:00",
+  "goal_status": "active",
+  "previous_goal_turn_classification": "progress: analytical sampling-height reference and actual-field comparison controls verified; postprocessing queue launched",
+  "this_goal_turn_classification": "progress: new accepted viscosity/toughness prefixes frozen and endpoint damage/raw pore samples checked; superseded high-storage eta0.1 calibration archived and retired; joint eta0.005 preparation passed original equilibrium/domain and coupled startup launched",
+  "viscosity": {
+    "captured_time": 52478.56797988473,
+    "comparison_volume": 0.052478567979884726,
+    "latest_captured_damage_l2": 9.465111362018496e-14,
+    "latest_captured_pore_minimum": 0.0009768844652945801,
+    "source_running": true,
+    "full_history_or_KGD_acceptance": false
+  },
+  "preserved_porosity_toughness": {
+    "captured_time": 32.0,
+    "comparison_volume": 3.2e-05,
+    "latest_captured_damage_l2": 6.241836020222143e-13,
+    "latest_captured_pore_minimum": 0.0009999905340223715,
+    "initially_intact_matrix_fraction_of_injected_volume": 0.009061841076116676,
+    "full_history_or_KGD_acceptance": false
+  },
+  "second_joint_scale": {
+    "eta": 0.005,
+    "porosity": 0.0007071067811865482,
+    "storage": 4.994968749988358e-06,
+    "intact_B": 0.0007102308554692412,
+    "parameters_scaled_from_actual_eta0p01_calibration": true,
+    "porosity_exponent": 0.5,
+    "storage_exponent": 1,
+    "static_equilibrium_and_domain_passed": true,
+    "coupled_startup": "live two-step qualification; all six original physical audits queued",
+    "queue_launch": ".agent-runtime/detached-launches/KGD-joint-eta0p005-startup-gates-r1-launch.json",
+    "full_propagation_or_scale_convergence_verified": false
+  },
+  "retired_eta0p1": {
+    "case": "WL-toughness-h0p5-R160-eta0p1-energy-scale-r2",
+    "disposition": "superseded high-storage benchmark calibration; not a solver or constitutive failure",
+    "last_accepted_time": 1.542308795288029,
+    "all_source_outputs_and_checkpoints_preserved": true,
+    "proof": "provenance/KGD-superseded-storage-eta0p1-retirement-20261208-r2.json"
+  },
+  "verified_live_cases": [
+    {
+      "case": "KGD-preserved-porosity-pressure-rows-full-toughness-r1",
+      "workers": [
+        {
+          "pid": 257779,
+          "birth_ticks": 20088479,
+          "state": "R",
+          "cpu_affinity": [
+            1
+          ],
+          "library_sha256": "f79f04a964e664433c6c673316f7dcf7b783399ac11807743939f6bba34284a5"
+        }
+      ],
+      "last_logged_trial": "Time Step 4, time = 46.4, dt = 14.4"
+    },
+    {
+      "case": "WL-viscosity-qualified-unused-gradient-target12-t6-r2",
+      "workers": [
+        {
+          "pid": 1961700,
+          "birth_ticks": 16994351,
+          "state": "R",
+          "cpu_affinity": [
+            6
+          ],
+          "library_sha256": "c9da357938612ff358132c3dc45de695a745f98daf73c3b662e35a6c8ddc1358"
+        }
+      ],
+      "last_logged_trial": "Time Step 104, time = 53153.5, dt = 224.965"
+    },
+    {
+      "case": "KGD-joint-eta0p005-pressure-rows-short-r1",
+      "workers": [
+        {
+          "pid": 370186,
+          "birth_ticks": 20201616,
+          "state": "R",
+          "cpu_affinity": [
+            4
+          ],
+          "library_sha256": "f79f04a964e664433c6c673316f7dcf7b783399ac11807743939f6bba34284a5"
+        }
+      ],
+      "last_logged_trial": "Time Step 1, time = 80, dt = 80"
+    }
+  ],
+  "item9": {
+    "verified_physical_opening_range": null,
+    "near_tip_limit": null,
+    "propagating8_finer": "outstanding"
+  },
+  "item10": {
+    "benchmark_beta_s": 0,
+    "physical_mineral_compliance_retained": true,
+    "physical_mineral_Ks_Pa": 30000000000.0,
+    "first_outstanding": "Accepted physical-water propagation and measured-opening8/finer comparison, then capillary gas-water with physical mineral compliance and viscosities."
+  },
+  "scientific_model_changed": false,
+  "independent_gates_weakened": false,
+  "canonical_manuscript_changed": false,
+  "user_core_flood_scope_untouched": true,
+  "gas_water_fracture_production_deferred": true,
+  "next": "Keep full low-storage KGD and viscosity forward solves running; collect eta0.005 original startup gates. After full KGD physical qualification, execute queued profiles/source comparisons, then spatial/time/exterior and opening-scale convergence.",
+  "bindings": {
+    "validation/evidence/reference-model/KGD-priority-viscosity-latest-diagnostic-states-r2.json": "e691aecf7dbe707294e437113e49c53831eb893ae3793a2caafdaf4f4942fa21",
+    "validation/evidence/reference-model/KGD-priority-viscosity-latest-inventory-and-profiles-r2.json": "026fcf49f679cd16050fc8bf7374b67036abf22547e18cdff1e3dd3ce7175fa7",
+    "validation/evidence/reference-model/KGD-priority-viscosity-captured-endpoint-damage-r3.json": "9dd497fc9dc79d24ea87d730e1693b319be4a7441169d7626f42132d314c7969",
+    "validation/evidence/reference-model/KGD-priority-viscosity-captured-pore-samples-r1.json": "820dbac584ea1b7fbf4ec264f10ab39cfb768b4ac1c9d061fe7228f223325bd2",
+    "validation/evidence/reference-model/KGD-priority-preserved-porosity-latest-diagnostic-states-r1.json": "737144893cd4eca527906fcc218fe10243f2f53603725d773d99ef346e5e7ffc",
+    "validation/evidence/reference-model/KGD-priority-preserved-porosity-latest-inventory-and-profiles-r1.json": "5e6d1f8f2faa322aa134ffe031cd90e224fb6b1b2ca1021b9145c6d2b7274963",
+    "validation/evidence/reference-model/KGD-priority-preserved-porosity-captured-endpoint-damage-r1.json": "1fa58e5ae1c6641ca0fdb171f53be1ac1b175c2afb5fe4307a098581fc044609",
+    "validation/evidence/reference-model/KGD-priority-preserved-porosity-captured-pore-samples-r1.json": "a3e7d28b9f4ab10946b7733060ad002ae168cad365bc182b4ae515bc1a913180",
+    "validation/evidence/reference-model/KGD-joint-eta0p005-preparation-equilibrium-r1.json": "1009ae29a7aa887d879bb0cc44f0b0eba10a749f6a3123d048197e254e70e95b",
+    "validation/evidence/reference-model/KGD-joint-eta0p005-preparation-domain-r1.json": "81a98fc8629ad8b1660a7814390c367b400060e9bc5943236cc6ff67ba316bb2",
+    ".agent-runtime/KGD-current-prefix-and-second-scale-preparation-20261208-r1/KGD-preserved-porosity-pressure-rows-full-toughness-r1.log": "8a18dd31f4e0d094123aca8f30d61758db01a44acc959fa883f120dd4d265eab",
+    ".agent-runtime/KGD-current-prefix-and-second-scale-preparation-20261208-r1/WL-viscosity-qualified-unused-gradient-target12-t6-r2.log": "5074e5d17aec870d69a0120d83f13ddb63b9b2c4fbcd3e8dc4b7193b6b78df6a",
+    ".agent-runtime/KGD-current-prefix-and-second-scale-preparation-20261208-r1/KGD-joint-eta0p005-pressure-rows-short-r1.log": "65e78e1215c9926e022aea00f26cced41eb2768afcc63176e210fbb780785f66",
+    ".agent-runtime/KGD-current-prefix-and-second-scale-preparation-20261208-r1/KGD-joint-eta0p005-startup-gates-r1-state.json": "5976ca97da2a506d3462d97ab6e06a75111954e43150a6a12187e783729a8945",
+    ".agent-runtime/KGD-current-prefix-and-second-scale-preparation-20261208-r1/KGD-joint-eta0p005-low-storage-preparation-r1-launch.json": "811949d8553389049cbdb597b25fb242d0a2e2922321bae77577b6ddee1193c3",
+    ".agent-runtime/KGD-current-prefix-and-second-scale-preparation-20261208-r1/KGD-joint-eta0p005-startup-gates-r1-launch.json": "12d29f203829a34717dc5b0560b6fd8652a264bc21ad6649af46d76cda2cb947",
+    "provenance/KGD-superseded-storage-eta0p1-retirement-20261208-r2.json": "276df969d066bb40fd2b114927bad2c8564af8a08c6f37516ecd8e5d6bdee069",
+    "validation/reference_model/wilson_landis/audit_captured_damage_inequality.py": "ebc7c1a7a34e3a6c5c1e5e40c149cad7700ff08117b9b28019849b6cd85481cd",
+    "validation/reference_model/wilson_landis/audit_captured_pore_samples.py": "7714be1a5c8490a107015050fea45b9e187dfb63ec304fa8d81c36f50a84b6a2",
+    "validation/reference_model/wilson_landis/pinned_mpi_recipe.py": "ca608b7dd35e0c589a3679bae9a5aea8ac6b13d69486ddfa3e498c6d69562576",
+    ".agent-runtime/queue-KGD-joint-eta0p005-startup-gates-r1.py": "a3c10a72fd95c605e3a83c36736e1bcadb96ab977c55aacf43d9d9d8c711b2a4"
+  }
+}

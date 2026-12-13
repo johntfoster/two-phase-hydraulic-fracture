@@ -1,0 +1,334 @@
+\section{Governing equations}
+\label{sec:governing}
+
+The stored energy~\eqref{eq:stored-energy} determines the reversible forces
+that act when a phase changes volume, when the phases move, and when the crack
+advances. We obtain them from a Hamilton--d'Alembert statement with
+constraints that the phase volumes fill the mixture and that each phase
+volume agrees with its mass and intrinsic density. The variation follows the
+parent theory~\cite{parent2026} and is given in
+Appendix~\ref{app:variation}; this section states the results and adds the
+dissipative closures. Appendix~\ref{app:thermo} shows that the resulting
+system satisfies the first law and the entropy inequality.
+
+\subsection{Pressure equilibrium and capillarity}
+\label{sec:pressure-equilibrium}
+
+Varying the volume fractions at fixed phase masses exchanges volume among the
+phases. Stationarity requires one equivalent pore pressure $\bar p_E$ to act
+on the solid, while each fluid pressure differs from it by the capillary
+derivative:
+\begin{equation}
+ \bar p_s=\bar p_E,\qquad
+ \bar p_f=\bar p_E+\gamma_f,\qquad
+ \bar p_E=\sum_fS_f\bar p_f-\gamma .
+ \label{eq:pressure-equilibrium}
+\end{equation}
+The last expression follows from Euler's identity in
+Eq.~\eqref{eq:capillary-derivatives}. The equivalent pore pressure is the
+saturation-weighted fluid pressure less the interfacial energy per unit pore
+volume, the form identified by Coussy for unsaturated
+poromechanics~\cite{coussy2004}. Subtracting the two fluid equations gives the
+capillary pressure
+\begin{equation}
+ \bar p_g-\bar p_w=\gamma_g-\gamma_w
+ =\frac{\partial\gamma}{\partial S_g}(S_g,\alpha).
+ \label{eq:capillary-pressure}
+\end{equation}
+The computations use the water pressure and gas saturation as primary
+variables. Then $\bar p_g=\bar p_w+\gamma'(S_g)$ and
+$\bar p_E=\bar p_w-\gamma+S_g\gamma'$. With the quadratic
+energy~\eqref{eq:crack-capillary-quadratic}, $\bar p_g=\bar p_w+c(\alpha)S_g$:
+at a given saturation the capillary pressure falls from its matrix to its
+crack value across the damage band. Equilibrium across the band therefore
+requires the saturation to change, the capillary end effect familiar from
+fractured reservoirs.
+
+The intrinsic solid pressure includes the crack energy, because $h_s$ is
+stored per unit current solid volume. Setting it equal to $\bar p_E$ is the
+mineral equation of the damaged solid, which follows from
+$\partial W/\partial\bar J=-\phi_{s0}\bar p_E$:
+\begin{equation}
+ \phi_{s0}\ln\bar J-\frac K{K_s}\big(1-m(\alpha)\big)\ln J
+ +C(\alpha)\left(\bar p_E+h_s\right)\bar J=0 .
+ \label{eq:mineral-equation}
+\end{equation}
+For $\bar p_E+h_s\geq0$ the left side increases strictly from $-\infty$ to
+$+\infty$ as $\bar J$ ranges over positive values, so the root is unique.
+Under suction we follow the root connected to the reference state, which
+requires $\phi_{s0}+C(\alpha)(\bar p_E+h_s)\bar J>0$. The root determines the
+solid volume and, through Eq.~\eqref{eq:pore-volume}, the pore volume and
+fluid contents~\eqref{eq:fluid-content}. At $\alpha=0$ and $h_s=0$ it is the
+intact mineral equation~\eqref{eq:intact-mineral}.
+
+\paragraph{The fully broken solid.}
+At $\alpha=1$ the coupling factor vanishes and the mineral equation becomes
+\begin{equation}
+ \ln\bar J+\beta_s\left(\bar p_E+h_s\right)\bar J=0 .
+ \label{eq:broken-mineral}
+\end{equation}
+The grain volume then depends only on the pressure acting on it, not on the
+bulk deformation, and the porosity $\phi=1-\phi_{s0}\bar J/J$ approaches one
+as the crack opens. For $\beta_s=0$ the grains keep their reference volume,
+$\bar J=1$, and the pore volume is $J\phi=J-\phi_{s0}$. This is the
+Wilson--Landis fully damaged state. Its storage vanishes, so an
+incompressible fluid in a fully broken region can only be accommodated by
+opening. With the physical compliance $\beta_s=1/K_s$, a change of pressure
+at fixed deformation changes the pore volume by
+$\partial(J\phi)/\partial\bar p_E=\phi_{s0}\beta_s$ at the reference grain
+state: the grains shrink under pressure and supply storage even when the
+fluid is incompressible. Positive porosity in either case requires the
+mixture volume to exceed the grain volume, $J>\phi_{s0}\bar J$.
+
+\subsection{Stress and momentum}
+\label{sec:momentum}
+
+The total first Piola stress is the deformation derivative of the solid energy
+at fixed mineral volume and reference crack gradient, together with the
+equivalent pore pressure,
+\begin{equation}
+ \mathbf P=\left.\frac{\partial W}{\partial\mathbf F}\right|_{\bar J,\alpha,
+                 \nabla_{\mathbf X}\alpha}-J\bar p_E\mathbf F^{-T}
+ \label{eq:total-stress}
+\end{equation}
+evaluated at the root of Eq.~\eqref{eq:mineral-equation}. Carrying out the
+derivative of Eq.~\eqref{eq:solid-energy} and using the mineral equation to
+replace the bracket gives the explicit form
+\begin{equation}
+ \mathbf P=g(\alpha)\frac{\partial W''_+}{\partial\mathbf F}
+          +\frac{\partial W''_-}{\partial\mathbf F}
+ +\frac K{K_s}\big(1-m(\alpha)\big)\left(\bar p_E+h_s\right)\bar J\,
+                  \mathbf F^{-T}
+ -J\left(\nabla_{\mathbf x}\alpha\otimes\boldsymbol\xi_\alpha
+                   +\bar p_E\mathbf I\right)\mathbf F^{-T},
+ \label{eq:total-stress-explicit}
+\end{equation}
+with the microstress
+\begin{equation}
+ \boldsymbol\xi_\alpha=2\phi_sG_{cs}\ell_0\nabla_{\mathbf x}\alpha .
+ \label{eq:microstress}
+\end{equation}
+The first two terms are the degraded drained stress. The third is the part of
+the pore pressure carried by the grains; it vanishes in a broken region,
+where the pore pressure acts on the whole mixture through the last term. The
+crack-gradient term arises because stretching the solid at fixed reference
+gradient changes the spatial gradient in the crack energy. It is absent from
+small-strain theories and is of higher order in the limit of
+Section~\ref{sec:wl-limit}.
+
+The capillary energy does not appear separately in the total stress. The
+phase pressure forces on the solid and fluids include the reversible
+interaction forces $\bar p_f\nabla_{\mathbf x}\phi_f$ arising from gradients
+of the volume fractions. These sum to zero over the phases, and Euler's
+identity removes the capillary contribution from their sum. The aggregate
+quasistatic momentum balance is therefore
+\begin{equation}
+ \nabla_{\mathbf X}\cdot\mathbf P+J\rho\,\mathbf g=\mathbf 0,
+ \qquad \rho=\sum_\xi\rho_\xi,
+ \label{eq:total-momentum}
+\end{equation}
+where $\mathbf g$ is gravitational acceleration. Each fluid also satisfies its
+own momentum balance, which the flow closure of
+Section~\ref{sec:flow-closure} completes. The fraction-gradient forces act on
+phases that move at different velocities, so their power appears in the
+energy balance even though their sum vanishes.
+
+\subsection{Crack evolution}
+\label{sec:crack-evolution}
+
+The crack field satisfies a microforce balance. Per unit reference volume,
+the energetic driving force and the reference microstress are
+\begin{equation}
+ Y_0=\left.\frac{\partial\big(W+J\phi\gamma\big)}{\partial\alpha}
+     \right|_{\mathbf F,\bar J,\nabla_{\mathbf X}\alpha,S_g},\qquad
+ \boldsymbol\Xi_\alpha=\frac{\partial W}{\partial\nabla_{\mathbf X}\alpha}
+ =J\mathbf F^{-1}\boldsymbol\xi_\alpha .
+ \label{eq:damage-force-definition}
+\end{equation}
+Using the mineral equation as for the stress gives
+\begin{equation}
+\begin{split}
+ Y_0={}&g'(\alpha)W''_+
+ -\frac K{K_s}m'(\alpha)\left(\bar p_E+h_s\right)\bar J\ln J
+ -\frac12\left(\bar p_E+h_s\right)^2\bar J^2C'(\alpha)\\
+ &+\frac{\phi_{s0}\bar JG_{cs}}{2\ell_0}\alpha
+ +J\phi\,m'(\alpha)\big[\gamma_F(S_g)-\gamma_R(S_g)\big] .
+\end{split}
+ \label{eq:damage-force}
+\end{equation}
+The first term releases tensile drained energy. The second and third account
+for the transfer of pressure coupling and storage from the skeleton to the
+mixture as the solid breaks; they are the finite-deformation counterparts of
+the pressure-driven damage forces of Wilson and Landis. The fourth term is
+the local part of the crack energy. The last term is the interfacial energy
+released when pore space becomes crack; it is negative for $\gamma_F<\gamma_R$
+and so assists growth where two fluids are present, but only inside the
+damage band, because $m'$ vanishes at $\alpha=0$ and $\alpha=1$. It has no
+counterpart in single-fluid models or in models with a single-phase matrix.
+
+The microforce balance and its natural boundary condition are
+\begin{equation}
+ Y_0+JR_\alpha-\nabla_{\mathbf X}\cdot\boldsymbol\Xi_\alpha=0
+ \quad\text{in }\mathcal B_0,\qquad
+ \boldsymbol\Xi_\alpha\cdot\mathbf N=0
+ \quad\text{on }\partial\mathcal B_0 ,
+ \label{eq:microforce-balance}
+\end{equation}
+where $R_\alpha$ is the dissipative resistance per unit current volume. We
+take crack growth to be irreversible and rate independent, with the upper
+bound $\alpha\leq1$:
+\begin{equation}
+ R_\alpha\in N_{[0,\infty)}(\dot\alpha)+N_{(-\infty,1]}(\alpha).
+ \label{eq:irreversibility}
+\end{equation}
+Here $N_I$ is the normal cone of the interval $I$. The inclusion gives
+$\dot\alpha\geq0$ and $\alpha\leq1$ and does no work along an admissible
+evolution. A viscous term $\eta_\alpha\dot\alpha$ with $\eta_\alpha\geq0$ may
+be added to $R_\alpha$. The KGD calculations use $\eta_\alpha=0$; the
+gas--water calculations use a small value to regularize the onset of
+growth (Section~\ref{sec:two-phase-fracture}). In a
+time-discrete setting, Eq.~\eqref{eq:irreversibility} becomes the bound
+constraint $\alpha^{n-1}\leq\alpha^n\leq1$.
+
+\subsection{Flow through the matrix and the crack}
+\label{sec:flow-closure}
+
+In the intact matrix the fluids move through pores and are resisted by drag
+against the solid. In an open crack they move freely and are resisted by
+their own viscosity. Following the Darcy--Stokes transition of Wilson and
+Landis~\cite[Sec.~2.7]{wilson2016hydraulic}, we combine both mechanisms in one
+rate potential per unit current volume,
+\begin{equation}
+ \mathcal R=\sum_f\left[
+ \frac{g_D\,\phi_f^2\mu_f}{2}
+ (\mathbf v_f-\mathbf v_s)\cdot\boldsymbol\kappa_f^{-1}
+ (\mathbf v_f-\mathbf v_s)
+ +g_S\,\phi_f\mu_f
+ \left\lVert\dev\operatorname{sym}\nabla_{\mathbf x}\mathbf v_f\right\rVert^2
+ \right].
+ \label{eq:rate-potential}
+\end{equation}
+Here $\mu_f$ is the dynamic viscosity of fluid $f$ and $\boldsymbol\kappa_f$
+is its effective permeability, which includes the relative permeability. The
+first term is Darcy drag; its factor $\phi_f^2$ makes the relative volume
+flux $\mathbf q_f=\phi_f(\mathbf v_f-\mathbf v_s)$ obey Darcy's law in intact
+material. The second term is Newtonian shear dissipation per unit fluid
+volume, weighted by the fluid fraction.
+
+The weights $g_D$ and $g_S$ set the transition between the two mechanisms.
+We use the indicator functions of Wilson and
+Landis~\cite[Eq.~(2.62)]{wilson2016hydraulic},
+\begin{equation}
+ g_D=(1-\alpha)^n,\qquad g_S=\alpha^2,\qquad n=8.
+ \label{eq:flow-weights}
+\end{equation}
+The drag weight is one in intact material and zero in a fully broken region,
+and the shear weight does the opposite. These weights are a constitutive
+choice; the entropy inequality requires only that both be nonnegative. The
+drag weight must, however, vanish quickly as $\alpha\to1$. The ratio of
+drag to shear resistance in a crack of opening $w$ is of order
+$g_D\,w^2/\kappa$, which is very large in tight rock unless $g_D$ is very
+small. The regularized crack has $\alpha=1$ only on its centerline, so a
+weight that vanishes slowly leaves the drag of the partly damaged band in
+place and the crack carries little flow. A weight tied to the elastic
+degradation, $g_D=g(\alpha)\approx4.6(1-\alpha)^2$ for $\omega=1.01$,
+reduced the conductance of the cracks in Section~\ref{sec:two-phase-fracture}
+below the cubic law by about three orders of magnitude; with $n=8$ the
+in-crack flow follows the cubic law.
+
+Differentiating $\mathcal R$ with respect to the fluid velocities gives the
+drag force and the viscous partial stress
+\begin{equation}
+ \mathbf b_f=-g_D\phi_f^2\mu_f\boldsymbol\kappa_f^{-1}(\mathbf v_f-\mathbf v_s),
+ \qquad
+ \boldsymbol\sigma_f^{\rm v}=2g_S\phi_f\mu_f
+ \dev\operatorname{sym}\nabla_{\mathbf x}\mathbf v_f .
+ \label{eq:viscous-stress}
+\end{equation}
+Neglecting fluid inertia, the momentum balance of each fluid is the
+Brinkman-type equation
+\begin{equation}
+ \mathbf 0=\nabla_{\mathbf x}\cdot\boldsymbol\sigma_f^{\rm v}
+ -\phi_f\nabla_{\mathbf x}\bar p_f+\rho_f\mathbf g
+ -g_D\phi_f^2\mu_f\boldsymbol\kappa_f^{-1}(\mathbf v_f-\mathbf v_s).
+ \label{eq:brinkman}
+\end{equation}
+The viscous stresses enter the aggregate balance~\eqref{eq:total-momentum} as
+$\nabla_{\mathbf x}\cdot\sum_f\boldsymbol\sigma_f^{\rm v}$. In intact
+material Eq.~\eqref{eq:brinkman} reduces to Darcy's law,
+$\mathbf q_f=-\boldsymbol\kappa_f(\nabla_{\mathbf x}\bar p_f-\bar\rho_f\mathbf g)/\mu_f$.
+In a fully broken region filled with one incompressible fluid it reduces to
+the Stokes equations.
+
+\paragraph{Flow through an open slit.}
+For a stationary, fully broken channel of aperture $w$ with uniform fluid
+fractions, fully developed creeping flow and no slip at the walls,
+Eq.~\eqref{eq:brinkman} gives
+$\phi_f\mu_f\,\partial^2v_{f,1}/\partial x_2^2=\phi_f\,\partial\bar p_f/\partial x_1$.
+The phase volume flow per unit out-of-plane width is
+\begin{equation}
+ \int_{-w/2}^{w/2}\phi_fv_{f,1}\,dx_2
+ =-\frac{\phi_fw^3}{12\mu_f}\frac{\partial\bar p_f}{\partial x_1}.
+ \label{eq:cubic-law}
+\end{equation}
+Each phase obeys the cubic law weighted by its own volume fraction, and the
+single-fluid limit $\phi_f\to1$ recovers the parallel-plate result. Wilson
+and Landis measure shear by the gradient of the relative volume flux rather
+than the intrinsic velocity. The two shear measures coincide for a single
+fluid filling the crack, and since the weights~\eqref{eq:flow-weights} are
+theirs, the two closures then agree. For two fluids, the flux-gradient form gives a flux
+independent of $\phi_f$, while the intrinsic form~\eqref{eq:rate-potential}
+gives the fraction-weighted flux~\eqref{eq:cubic-law}, which vanishes as
+$\phi_f\to0$. This difference is the reason we adopt the intrinsic form for
+multiphase flow.
+
+\paragraph{Two fluids sharing a slit.}
+The fraction-weighted law treats each fluid as if it filled its own share of
+the aperture without touching the other. In a crack the wetting fluid coats
+the walls and the other fluid fills the core, where it slides on the wall
+layers. Two-layer Poiseuille flow with water on the walls, gas in the core
+and a common pressure gradient gives the phase flows
+$-k_f\,w^3/(12\mu_f)\,\partial\bar p_f/\partial x_1$ with
+\begin{equation}
+ k_w=\tfrac12S_w^2(3-S_w),\qquad
+ k_g=S_g^3+\tfrac32\frac{\mu_g}{\mu_w}S_g\big(1-S_g^2\big).
+ \label{eq:slit-relperm}
+\end{equation}
+For equal viscosities these are the slit relative permeabilities derived by
+Lee and co-workers~\cite{leeMikelicWheelerWick2018TwoPhase} and used
+in~\cite{leeWheeler2021Natural,wheelerWickLee2020IPACS}; then
+$k_w+k_g=1$. For gas and water, $\mu_g/\mu_w\approx0.02$ and the gas core is
+held back by the viscous wall layers: $k_g$ is well below $S_g$ until the gas
+fills most of the aperture. We build Eq.~\eqref{eq:slit-relperm} into the
+rate potential by multiplying the shear term of each phase by
+\begin{equation}
+ r_f=\frac{S_f+\epsilon_k}{k_f+\epsilon_k},
+ \label{eq:slit-multiplier}
+\end{equation}
+with $\epsilon_k=10^{-4}$ bounding the multiplier where a phase vanishes. In
+the slit, Eq.~\eqref{eq:brinkman} then gives the flow
+$-\phi k_f w^3/(12\mu_f)\,\partial\bar p_f/\partial x_1$, so the fraction-weighted
+law~\eqref{eq:cubic-law} is the special case $r_f=1$. The multiplier is
+positive, so each term of $\mathcal R$ stays nonnegative and the dissipation
+inequality is unaffected. In intact rock the drag term dominates and the
+matrix relative permeabilities in $\boldsymbol\kappa_f$ apply; the two sets of
+relative permeabilities are therefore switched by the flow
+weights~\eqref{eq:flow-weights}, without a separate interpolation.
+
+\paragraph{Energy balance.}
+For a closed region without external loads or gravity, the stored plus
+kinetic energy decays at the rate of dissipation,
+\begin{equation}
+ \frac{d}{dt}\left(\mathcal U+\mathcal K\right)
+ =-\int_{\mathcal B}\left[\sum_f\left(g_D\phi_f^2\mu_f
+   (\mathbf v_f-\mathbf v_s)\cdot\boldsymbol\kappa_f^{-1}
+   (\mathbf v_f-\mathbf v_s)
+   +\boldsymbol\sigma_f^{\rm v}:\nabla_{\mathbf x}\mathbf v_f\right)
+   +R_\alpha\dot\alpha\right]dv\leq0,
+ \label{eq:energy-balance}
+\end{equation}
+where $\mathcal K$ is the kinetic energy. The viscous term equals
+$2g_S\phi_f\mu_f\lVert\dev\operatorname{sym}\nabla_{\mathbf x}\mathbf v_f\rVert^2$
+and is nonnegative. Appendix~\ref{app:thermo} derives
+Eq.~\eqref{eq:energy-balance} from the separate free-energy and
+kinetic-energy identities, in which the fraction-gradient powers cancel.

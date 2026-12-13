@@ -1,0 +1,51 @@
+{
+  "scope": "Verify the active fixed-state Brinkman operator, its coefficient-driven transverse scale and positive weak work; no propagation or physical-aperture claim.",
+  "permeabilities": [
+    0.0001,
+    1e-06,
+    1e-08
+  ],
+  "phase": "w",
+  "gas_saturation": 0.0,
+  "solid_reference_fraction": 0.8,
+  "viscosity": 1.0,
+  "fixed_F": "identity",
+  "prescribed_damage": "exp(-y/ell)",
+  "ell": 1.0,
+  "height": 8.0,
+  "toughness": 0.0,
+  "beta_s": 3.3333333333333335e-05,
+  "normal_cells_per_delta": [
+    8,
+    16
+  ],
+  "cpu": 10,
+  "shared_with_physical_initializer": true,
+  "per_case_wall_seconds": 180,
+  "main_KGD_runs_unchanged": true,
+  "reference_relative_refinement_gate": 2e-05,
+  "fine_relative_flux_and_profile_gate": 0.001,
+  "absolute_work_gate": 2e-10,
+  "relative_work_gate": 2e-07,
+  "universal_integral_relative_gate": 2e-07,
+  "scalar_pressure_and_saturation_prescribed": true,
+  "entropy_stabilization_contribution": 0.0,
+  "physical_opening_gate9_verified": false,
+  "equations": [
+    "eq:ct-flow-degradation-weights",
+    "eq:ct-flow-relative-weak",
+    "eq:ct-flow-viscous-dissipation"
+  ],
+  "hypothesis": "At this fixed state the near-core balance has delta=(kappa ell^2/(phi c))^(1/4); excess conductance approaches phi delta^3/mu times pi Gamma(1/4)/(2 Gamma(3/4)).",
+  "bindings": {
+    "validation/reference_model/verify_intrinsic_damage_layer_r2.py": "13b22086b9a93f604277d46ca74d3a41830512147325d0aa84ee611c90c52179",
+    "validation/reference_model/intrinsic_damage_layer_reference_r1.py": "e236191e0bf172986c72f64b88883e3b32a4fd75bab044e0700bf8af7e82e868",
+    "validation/evidence/reference-model/intrinsic-damage-layer-localization-r1.json": "eea5867310ca71315d8b37923536ac608314019502f7163002f0079b33605b6d",
+    "validation/evidence/reference-model/intrinsic-damage-layer-localization-r1-plan.json": "cacbec515e22d75ee995f148fb47619cd5c92cb6f89d3a8550914e474cd9e575",
+    "moose_app/src/materials/ADFractureFluidBalance.C": "d81656a26866638b1ff536abbc57ef0896e8f3a152caaad735fa46a46d39b6da",
+    "moose_app/src/materials/ADReferenceDamageEnergy.C": "06aa3d9ae7549f501717fc116466329da7c7614a7ac12faee040263acecc6e18",
+    "sections/crack_flow.tex": "66fdd1eee8324ab955bf3656d1a0cf7442b1712939d3ca3b11147f0f69600b6a"
+  },
+  "correction": "Enable the phase-fraction gradient requested by the conservative relative-flux momentum consumer. All physical coefficients and acceptance gates are unchanged.",
+  "failed_setup_preserved": "validation/evidence/reference-model/intrinsic-damage-layer-localization-r1.json"
+}

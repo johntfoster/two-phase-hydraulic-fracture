@@ -1,0 +1,58 @@
+{
+  "scope": "Finite Q2 prescribed-pressure center-crack diagnostic with a time-extrapolated Newton initial guess; equations and convergence tolerances unchanged",
+  "parameters": {
+    "half_length": 10.0,
+    "spacing": 0.2,
+    "radius": 120.0,
+    "pressure_max": 0.0006,
+    "small_opening_scale": 1.0,
+    "G": 0.375,
+    "K": 0.625,
+    "K_s": 0.6313131313131313,
+    "calibration_solid_fraction": 0.999,
+    "intact_B": 0.01,
+    "Gc_reference": 9.374999999999999e-07,
+    "sqrt_toughness_ratio": 0.001,
+    "caption_sqrt_toughness_ratio": 0.001,
+    "ell0": 1.0,
+    "ell_s": 2.0,
+    "damage_frozen": false,
+    "null_pivot_solver": true,
+    "maximum_nonlinear_iterations": 80,
+    "stop_tip_damage": 0.999,
+    "analytic_initial_guess": true,
+    "null_pivot_tolerance": 1e-12,
+    "starter_band_half_width": 0.1,
+    "seed_damage": 1.0,
+    "target_half_opening": 0.006,
+    "outer_boundary": "clamped finite square quarter domain",
+    "flow": "prescribed uniform pressure; single water, gas and solid B absent",
+    "published_boundary_difference": "published circular infinite-domain DtN not implemented in this fixture",
+    "newton_increment_limits": {
+      "ux": 1e-05,
+      "uy": 1e-05,
+      "d": 0.05
+    },
+    "solver_line_search": "PETSc backtracking",
+    "solver_prediction": "MOOSE SimplePredictor, scale1; initial guess only"
+  },
+  "exit_code": 1,
+  "history": [
+    {
+      "time": "0",
+      "opening_at_half_crack": "0.00023702711904984",
+      "opening_at_length": "0.0002741427917916",
+      "pressure": "0",
+      "propagation_damage": "0.60653065971263",
+      "tip_damage": "0.90483741803596",
+      "pressure_load": "0"
+    }
+  ],
+  "input_sha256": "fe323e9c125ebd0ee51c92c80ba36b5eecee63357582688918cd391ff1d01de0",
+  "library_sha256": "27bb551f4fbdd9ddfb197998dbef87aa308ebb3753d0120f9c12bf1658ecb79e",
+  "library_unchanged_during_run": true,
+  "app_sha256": "7ac436fb61aabde7950da0afb253c1204dbb400ac2e36f334ba610dfeaabf373",
+  "wrapper_sha256": "8c3f5a8364df21e80bff44829e7ab0f815140eb117afa90b42a1568a03662e3e",
+  "wrapper_unchanged_during_run": true,
+  "generator_manifest_sha256": "883c02ea679dae13b806c54a2110b84e5ecf4f6130d2b8f407cb3c6fe8bb958c"
+}

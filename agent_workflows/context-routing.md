@@ -9,10 +9,10 @@ first matching rule. For a request with distinct tasks, route each separately.
 
 | Task category | Start here |
 | --- | --- |
-| New derivation or source fidelity | Read the pinned parent's [main.tex](../references/parent-theory/main.tex), [defs.tex](../references/parent-theory/defs.tex), and every include. Confirm the revision and file hashes in [parent provenance](../provenance/parent-theory.json). Then read the [specialization contract](../references/notes/source-specialization-contract.md), [constituent scope](../references/notes/constituent-scope-contract.md), and applicable audit dispositions. |
-| Manuscript or notation | Follow [main.tex](../main.tex) into the active sections and use [defs.tex](../defs.tex) and [all.bib](../all.bib). Adopt parent notation and normalizations. Use the active treatment of separate A and B fracture energies and one damage field. |
+| New derivation or source fidelity | Read the pinned parent's [main.tex](../references/parent-theory/main.tex), [defs.tex](../references/parent-theory/defs.tex), and every include. Confirm the revision and file hashes in [parent provenance](../provenance/parent-theory.json). Then read the [active model contract](../references/notes/active-model-contract.md), GOAL.md and the constituent energy included by main.tex. Earlier specialization contracts are historical. |
+| Manuscript or notation | Follow [main.tex](../main.tex) into the active sections and use [defs.tex](../defs.tex) and [all.bib](../all.bib). Adopt the reference notation and normalizations for one solid, gas and water. The [two-phase refocus](two-phase-refocus.md) supersedes the earlier A/B scientific scope. |
 | Reference intake or citation | Start at [literature routing](../references/notes/literature-routing.md). Keep original PDFs in `references/pdfs/`, versioned related source in `references/sources/`, and notes in `references/notes/`. Record provenance and verify claims in the source. |
-| MOOSE implementation or residual traceability | Start with the [equation map](../moose_app/EQUATION_MAP.md) and the [app runbook](../moose_app/README.md). Establish the active equation and its reference measures before changing objects. Use `model = 1` for the active formulation. |
+| MOOSE implementation or residual traceability | Start with the [equation map](../moose_app/EQUATION_MAP.md) and the [app runbook](../moose_app/README.md). Establish the active equation and its reference measures before changing objects. Use only the active reference-model damage law described in GOAL.md; do not select historical model branches. |
 | Verification or benchmark design | Use the [verification runbook](../validation/README.md) and [matrix](../validation/verification-matrix.md). Route numerical comparisons to independent references and keep new runs and evidence separate from recorded results. |
 | Scientific acceptance or editorial review | Use the pinned [acceptance workflow](../.agent/shared/skills/manuscript-acceptance-cycle/SKILL.md) with the stricter threshold, fresh final review, and snapshot preservation rules in AGENTS.md. The [review archive index](../reviews/README.md) leads with the accepted separate-solid revision and links earlier rounds. |
 | Resume ongoing work | Use [continuation.md](continuation.md) to reconcile owners and state. |
@@ -23,7 +23,7 @@ thermal corrections. Use the active manuscript and audit dispositions when
 applying them.
 
 The exact parent snapshot controls mixture theory and notation. The active
-manuscript controls the four-phase specialization, including its documented
+manuscript controls the one-solid/two-fluid specialization, including its documented
 accounting corrections. Earlier derivations, the common-solid implementation
 branch, Talha's code, and old review snapshots provide comparison material in
 their recorded scope. The [Wilson–Landis notes](../references/notes/wilson-landis-2016-hydraulic-fracture.md)
@@ -50,3 +50,10 @@ null repository URL by design. Use `agentctl check` for the local workflow
 installation and the source manifests for provenance checks. Before relying
 on a historical review, check the snapshot manifest against the local files
 and consult the recorded delivery if the expanded snapshot is incomplete.
+
+For completion item 11, use the [both-phase entropy-viscosity handoff](both-phase-entropy-viscosity.md).
+
+## Companion website
+
+Read `SITE_GOAL.md` and follow `agent_local/skills/paper-website-update`.
+Site work touches only `site/`, `examples/`, `SITE_GOAL.md` and `.github/workflows/pages.yml`.

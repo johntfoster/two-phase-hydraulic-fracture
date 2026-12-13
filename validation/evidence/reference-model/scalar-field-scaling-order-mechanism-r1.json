@@ -1,0 +1,66 @@
+{
+  "scope": "Check the scalar/field scaling permutation against recorded factors.\n\nThe pinned scaling code consumes a vector in spatial-field-then-scalar order,\nwhile its flattened factors use system variable numbers. The recorded input\nputs the pressure gauge before damage. Use the first reported scale pair to\npredict both later pairs under that permutation. The tolerance accounts only\nfor six-significant-digit printed factors; physical field gates are unchanged.\n",
+  "passed": true,
+  "system_declaration_order": [
+    "ux",
+    "uy",
+    "vwx",
+    "vwy",
+    "pw",
+    "pressure_cell",
+    "pressure_gauge",
+    "d"
+  ],
+  "field_then_scalar_order": [
+    "ux",
+    "uy",
+    "vwx",
+    "vwy",
+    "pw",
+    "pressure_cell",
+    "d",
+    "pressure_gauge"
+  ],
+  "predictions": [
+    {
+      "predicted": {
+        "d": 3.674332605583836e-06,
+        "pressure_gauge": 1587583.609969112
+      },
+      "observed": {
+        "d": 3.67432e-06,
+        "pressure_gauge": 1587590.0
+      },
+      "relative_printed_factor_errors": {
+        "d": 3.430725640655283e-06,
+        "pressure_gauge": 4.024988119041587e-06
+      }
+    },
+    {
+      "predicted": {
+        "d": 6.428897013460653e-14,
+        "pressure_gauge": 90735785780770.31
+      },
+      "observed": {
+        "d": 6.42888e-14,
+        "pressure_gauge": 90736100000000.0
+      },
+      "relative_printed_factor_errors": {
+        "d": 2.6464112961639526e-06,
+        "pressure_gauge": 3.4630012716823843e-06
+      }
+    }
+  ],
+  "maximum_relative_printed_factor_error": 4.024988119041587e-06,
+  "printed_factor_gate": 2e-05,
+  "physical_field_gate_unchanged": 5e-11,
+  "corrected_order_coupled_qualification_pending": true,
+  "full_cause_of_original_large_residual_established": false,
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/verify_scalar_scaling_order.py": "b0757d8a774596076e08cd5cb98314e3b03fe8da3f18f7696a6473afe66cbd35",
+    "validation/evidence/reference-model/physical-water-halfstep-zero-update-cutbacks-r1-analysis-r1.json": "b49c8481f20ebd3790d7490304c3ed78c480bd3b833519ecdc4cafed566949f4",
+    ".agent-runtime/reference-model/physical-water-halfstep-zero-update-cutbacks-r1/flow.i": "7fe20971e9fe699436c920652a4b26990f90530d07cf7e083b876d2eff7bd9a7",
+    ".agent-runtime/moose/framework/src/systems/SystemBase.C": "bdd886e0857a7d71a114d146a809726fc25cbfe15f39b47d648fd853a2c55725",
+    ".agent-runtime/moose/framework/src/systems/NonlinearSystemBase.C": "1a3cc3bf0b597b7fcb09b119e48362d2054ffc22d2ca10492984565840e74fbf"
+  }
+}

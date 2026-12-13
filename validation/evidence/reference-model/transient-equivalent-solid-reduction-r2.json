@@ -1,0 +1,417 @@
+{
+  "scope": "Coupled transient one-solid versus equivalent A/B reduction with water-only and gas/water families, intrinsic shear, capillarity, EG/EV and Q2 displacement; sixteen-cell startup verification, not mesh convergence or published-figure agreement",
+  "library_sha256": "9e02c91a7ef6b58d54ad990141b363f37bd6f8049a18937ad7f1ce1b39a4e8a1",
+  "cases": [
+    {
+      "case": "transient-solid-reduction-r2-water-AB",
+      "split_solids": true,
+      "gas": 0.0,
+      "ledger": {
+        "case": "transient-solid-reduction-r2-water-AB",
+        "source_integral": 1.0000000000000004,
+        "nonzero_source_cells": 4,
+        "parameters": {
+          "cells": 4,
+          "gas": 0.0,
+          "matched": false,
+          "dt": 0.005,
+          "end": 0.03,
+          "rate": 0.01,
+          "freeze": false,
+          "water_bulk": 5.0,
+          "gas_source_fraction": 0.0,
+          "capillary_curvature": 0.02,
+          "condensed": true,
+          "limited_newton": false,
+          "well_half_width": 1.5,
+          "point_trace": "arithmetic",
+          "source_start_time": 0.005,
+          "condense_solid_velocity": true,
+          "solid_reduction": "equivalent AB"
+        },
+        "steps": 6,
+        "final_time": 0.03,
+        "execution_exit_code": 0,
+        "raw_saturation_bounds": [
+          0.0,
+          0.0
+        ],
+        "global_phase_mass_defects": {
+          "w": 2.7236524667573203e-13
+        },
+        "maximum_element_phase_mass_rate_defects": {
+          "w": 1.1268892491976008e-11
+        },
+        "independent_constitutive_mass_defect": 1.6653345369377348e-16,
+        "maximum_numerical_pressure_work": 1.6932261055973027e-11,
+        "time_integrated_numerical_pressure_work": 4.609766822221896e-13,
+        "library_sha256": "9e02c91a7ef6b58d54ad990141b363f37bd6f8049a18937ad7f1ce1b39a4e8a1",
+        "input_sha256": "866e4efc67bb1299ed492a165f614738146f440bbae93da12dd0fcc29a50e3a0",
+        "execution_receipt_sha256": "d0b65cc304ab0ad089fbe9d124134e2a6fc4b93217d3636219a00fc0ff18e592",
+        "exodus_sha256": "f763e8ff4c2efc1bb8d81a83cdccd9d19eef4d39c9449bddce0bbcba573a93ab"
+      },
+      "actual_constituent_scalar_inventory_defect": 3.608224830031759e-16,
+      "minimum_volume_pore_fraction": 0.19998748114464304,
+      "minimum_volume_J": 0.9999597721130536,
+      "independent_reference_energy": [
+        0.004870341779416101,
+        0.0048703230498358925,
+        0.004870319336279029,
+        0.004870319492030727,
+        0.004870322257746243,
+        0.004870327056049937,
+        0.004870333550573566
+      ]
+    },
+    {
+      "case": "transient-solid-reduction-r2-water-A",
+      "split_solids": false,
+      "gas": 0.0,
+      "ledger": {
+        "case": "transient-solid-reduction-r2-water-A",
+        "source_integral": 1.0000000000000004,
+        "nonzero_source_cells": 4,
+        "parameters": {
+          "cells": 4,
+          "gas": 0.0,
+          "matched": false,
+          "dt": 0.005,
+          "end": 0.03,
+          "rate": 0.01,
+          "freeze": false,
+          "water_bulk": 5.0,
+          "gas_source_fraction": 0.0,
+          "capillary_curvature": 0.02,
+          "condensed": true,
+          "limited_newton": false,
+          "well_half_width": 1.5,
+          "point_trace": "arithmetic",
+          "source_start_time": 0.005,
+          "condense_solid_velocity": true,
+          "solid_reduction": "single A"
+        },
+        "steps": 6,
+        "final_time": 0.03,
+        "execution_exit_code": 0,
+        "raw_saturation_bounds": [
+          0.0,
+          0.0
+        ],
+        "global_phase_mass_defects": {
+          "w": 2.7236524667573203e-13
+        },
+        "maximum_element_phase_mass_rate_defects": {
+          "w": 1.1268891954209395e-11
+        },
+        "independent_constitutive_mass_defect": 1.3877787807814457e-16,
+        "maximum_numerical_pressure_work": 1.6932261055973027e-11,
+        "time_integrated_numerical_pressure_work": 4.609766822221896e-13,
+        "library_sha256": "9e02c91a7ef6b58d54ad990141b363f37bd6f8049a18937ad7f1ce1b39a4e8a1",
+        "input_sha256": "c0a811124effa7f032e8fcf13f830675cd06a4114b43994f65f1d7173822f90f",
+        "execution_receipt_sha256": "c54beb3c40b784949b445cad253e7bef33e55b8b4485ac186ac78de1b7384ba5",
+        "exodus_sha256": "c0c5c84cb0e185b531c0df8b2ce28c566a69bc78404e043b212e573f33827759"
+      },
+      "actual_constituent_scalar_inventory_defect": 3.608224830031759e-16,
+      "minimum_volume_pore_fraction": 0.19998748114464304,
+      "minimum_volume_J": 0.9999597721130536,
+      "independent_reference_energy": [
+        0.004870341779416101,
+        0.0048703230498358925,
+        0.004870319336279029,
+        0.004870319492030727,
+        0.004870322257746243,
+        0.004870327056049937,
+        0.004870333550573566
+      ]
+    },
+    {
+      "case": "transient-solid-reduction-r2-gas-water-AB",
+      "split_solids": true,
+      "gas": 0.1,
+      "ledger": {
+        "case": "transient-solid-reduction-r2-gas-water-AB",
+        "source_integral": 1.0000000000000004,
+        "nonzero_source_cells": 4,
+        "parameters": {
+          "cells": 4,
+          "gas": 0.1,
+          "matched": false,
+          "dt": 0.005,
+          "end": 0.03,
+          "rate": 0.01,
+          "freeze": false,
+          "water_bulk": 5.0,
+          "gas_source_fraction": 0.1,
+          "capillary_curvature": 0.02,
+          "condensed": true,
+          "limited_newton": false,
+          "well_half_width": 1.5,
+          "point_trace": "arithmetic",
+          "source_start_time": 0.005,
+          "condense_solid_velocity": true,
+          "solid_reduction": "equivalent AB"
+        },
+        "steps": 6,
+        "final_time": 0.03,
+        "execution_exit_code": 0,
+        "raw_saturation_bounds": [
+          0.09997092502168828,
+          0.10000902992653647
+        ],
+        "global_phase_mass_defects": {
+          "g": 3.460037567874427e-13,
+          "w": 3.549075909461269e-13
+        },
+        "maximum_element_phase_mass_rate_defects": {
+          "g": 1.4609451663612685e-11,
+          "w": 1.734973283879384e-11
+        },
+        "independent_constitutive_mass_defect": 1.1102230246251565e-16,
+        "maximum_numerical_pressure_work": 1.2516743176687308e-11,
+        "time_integrated_numerical_pressure_work": 3.4309335100004815e-13,
+        "library_sha256": "9e02c91a7ef6b58d54ad990141b363f37bd6f8049a18937ad7f1ce1b39a4e8a1",
+        "input_sha256": "c851a63098c5e51365b54cc8a98732cf8604952cc94cf673fbae8a320b47ebbd",
+        "execution_receipt_sha256": "61fff72dc8e0e2e1a4e68a080c0d69882fc24dd1e3b3d5f83718f8f67ecc242e",
+        "exodus_sha256": "85eba714664672a597fb86a12721a4ffc249496ff5bb1833b0c4a935240f853d"
+      },
+      "actual_constituent_scalar_inventory_defect": 1.1102230246251565e-16,
+      "minimum_volume_pore_fraction": 0.2000006102506735,
+      "minimum_volume_J": 0.999959472421954,
+      "independent_reference_energy": [
+        0.005591886200543455,
+        0.005591866504434933,
+        0.005591871457608306,
+        0.005591880400412612,
+        0.005591891985857412,
+        0.005591905588086362,
+        0.005591920840695334
+      ]
+    },
+    {
+      "case": "transient-solid-reduction-r2-gas-water-A",
+      "split_solids": false,
+      "gas": 0.1,
+      "ledger": {
+        "case": "transient-solid-reduction-r2-gas-water-A",
+        "source_integral": 1.0000000000000004,
+        "nonzero_source_cells": 4,
+        "parameters": {
+          "cells": 4,
+          "gas": 0.1,
+          "matched": false,
+          "dt": 0.005,
+          "end": 0.03,
+          "rate": 0.01,
+          "freeze": false,
+          "water_bulk": 5.0,
+          "gas_source_fraction": 0.1,
+          "capillary_curvature": 0.02,
+          "condensed": true,
+          "limited_newton": false,
+          "well_half_width": 1.5,
+          "point_trace": "arithmetic",
+          "source_start_time": 0.005,
+          "condense_solid_velocity": true,
+          "solid_reduction": "single A"
+        },
+        "steps": 6,
+        "final_time": 0.03,
+        "execution_exit_code": 0,
+        "raw_saturation_bounds": [
+          0.09997092502168828,
+          0.10000902992653647
+        ],
+        "global_phase_mass_defects": {
+          "g": 3.458927344849802e-13,
+          "w": 3.5401941252642677e-13
+        },
+        "maximum_element_phase_mass_rate_defects": {
+          "g": 1.4612227161661922e-11,
+          "w": 1.734973281687348e-11
+        },
+        "independent_constitutive_mass_defect": 1.1102230246251565e-16,
+        "maximum_numerical_pressure_work": 1.2516743176687313e-11,
+        "time_integrated_numerical_pressure_work": 3.430933510000482e-13,
+        "library_sha256": "9e02c91a7ef6b58d54ad990141b363f37bd6f8049a18937ad7f1ce1b39a4e8a1",
+        "input_sha256": "8d738663b70d9fc85d0475163fc6c3ec1ece7b8aca536ff2042f25fffa24b9a1",
+        "execution_receipt_sha256": "25ae6c1690b147533ff76e127e33f93a30199682cc3e7b6072f4d925dfd1578b",
+        "exodus_sha256": "3b23e41017ae0e31ef3d39047e09e0fb5cb5f4de575c84bf542becec4337f95b"
+      },
+      "actual_constituent_scalar_inventory_defect": 1.1102230246251565e-16,
+      "minimum_volume_pore_fraction": 0.2000006102506735,
+      "minimum_volume_J": 0.999959472421954,
+      "independent_reference_energy": [
+        0.005591886200543455,
+        0.005591866504434933,
+        0.005591871457608306,
+        0.005591880400412612,
+        0.005591891985857412,
+        0.005591905588086362,
+        0.005591920840695334
+      ]
+    }
+  ],
+  "pairs": [
+    {
+      "gas": 0.0,
+      "field_differences": {
+        "nod:bounds_dummy": {
+          "absolute": 0.0,
+          "relative_to_max": 0.0
+        },
+        "nod:d": {
+          "absolute": 0.0,
+          "relative_to_max": 0.0
+        },
+        "nod:pw": {
+          "absolute": 1.0842021724855044e-19,
+          "relative_to_max": 2.0586840162511056e-16
+        },
+        "nod:sg": {
+          "absolute": 0.0,
+          "relative_to_max": 0.0
+        },
+        "nod:ux": {
+          "absolute": 2.201658756293735e-20,
+          "relative_to_max": 6.082576458387819e-16
+        },
+        "nod:uy": {
+          "absolute": 1.5246593050577406e-20,
+          "relative_to_max": 2.729158388469018e-16
+        },
+        "nod:vwx": {
+          "absolute": 3.544868250971357e-18,
+          "relative_to_max": 8.171327219330166e-16
+        },
+        "nod:vwy": {
+          "absolute": 4.445228907190568e-18,
+          "relative_to_max": 8.95033475011623e-16
+        },
+        "elem:pressure_cell": {
+          "absolute": 4.743384504624082e-20,
+          "relative_to_max": 7.195391442753391e-16
+        },
+        "elem:water_fraction_cell": {
+          "absolute": 8.326672684688674e-17,
+          "relative_to_max": 4.16218433911814e-16
+        },
+        "elem:water_mass_cell": {
+          "absolute": 5.551115123125783e-17,
+          "relative_to_max": 2.7746734653315554e-16
+        }
+      },
+      "scalar_reference_energy_defect": 0.0
+    },
+    {
+      "gas": 0.1,
+      "field_differences": {
+        "nod:bounds_dummy": {
+          "absolute": 0.0,
+          "relative_to_max": 0.0
+        },
+        "nod:d": {
+          "absolute": 0.0,
+          "relative_to_max": 0.0
+        },
+        "nod:pw": {
+          "absolute": 6.776263578034403e-20,
+          "relative_to_max": 1.4690208125220272e-16
+        },
+        "nod:sg": {
+          "absolute": 0.0,
+          "relative_to_max": 0.0
+        },
+        "nod:ux": {
+          "absolute": 2.710505431213761e-20,
+          "relative_to_max": 7.254730450536413e-16
+        },
+        "nod:uy": {
+          "absolute": 3.3881317890172014e-20,
+          "relative_to_max": 5.948332549783022e-16
+        },
+        "nod:vgx": {
+          "absolute": 3.2526065174565133e-18,
+          "relative_to_max": 7.491599041535536e-16
+        },
+        "nod:vgy": {
+          "absolute": 6.5052130349130266e-18,
+          "relative_to_max": 1.2144469626970872e-15
+        },
+        "nod:vwx": {
+          "absolute": 3.3610267347050637e-18,
+          "relative_to_max": 7.74110342190686e-16
+        },
+        "nod:vwy": {
+          "absolute": 6.288372600415926e-18,
+          "relative_to_max": 1.1740492012839044e-15
+        },
+        "elem:entropy_residual": {
+          "absolute": 3.6804110106758436e-14,
+          "relative_to_max": 6.479465592355576e-12
+        },
+        "elem:entropy_viscosity": {
+          "absolute": 2.687212025164268e-18,
+          "relative_to_max": 8.832777516011093e-12
+        },
+        "elem:gas_fraction_cell": {
+          "absolute": 6.938893903907228e-18,
+          "relative_to_max": 3.4684883324834853e-16
+        },
+        "elem:gas_mass_cell": {
+          "absolute": 6.938893903907228e-18,
+          "relative_to_max": 3.461265048833445e-16
+        },
+        "elem:linear_viscosity": {
+          "absolute": 2.687212025164268e-18,
+          "relative_to_max": 8.832777516011093e-12
+        },
+        "elem:pressure_cell": {
+          "absolute": 6.098637220230962e-20,
+          "relative_to_max": 9.915406635231388e-16
+        },
+        "elem:saturation_cell": {
+          "absolute": 7.30565917006834e-21,
+          "relative_to_max": 1.6565759953141082e-15
+        },
+        "elem:transport_speed": {
+          "absolute": 5.380909146330951e-19,
+          "relative_to_max": 6.269463347514014e-12
+        },
+        "elem:water_fraction_cell": {
+          "absolute": 5.551115123125783e-17,
+          "relative_to_max": 3.0829545196438167e-16
+        },
+        "elem:water_mass_cell": {
+          "absolute": 5.551115123125783e-17,
+          "relative_to_max": 3.0828325462576987e-16
+        }
+      },
+      "scalar_reference_energy_defect": 0.0
+    }
+  ],
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/verify_transient_solid_reduction.py": "f23ecded761c77166b55a7abaa8915403ce2f52f26f75e93c98d2fc606a9e2e4",
+    "validation/reference_model/fracture_injection.py": "7e7c47d8e9bfac76dcdc61a154f6226ecf47130fa081b3c6e7b8273117c65480",
+    "validation/reference_model/input_file.py": "2a981b5a4d908f2407aaad0d946c6f1636154b8b693c18c7703875d210575fd9",
+    "validation/reference_model/model.py": "800a8ab8b723017ef1f7bc79df5a0ec383c7756217aa466d593c714122ff2bc5",
+    "validation/reference_model/verify_fracture_transport.py": "ff18befa8e4fef525e804d0be8f8c25c298f841477e06af57af27c2690a385e6",
+    "validation/reference_model/verify_fixed_start_finite_well_transport.py": "82a1fcef57f98f024c0a4d897f6266f57d973b9ec3d7617e1a5703d1936fe96e",
+    "validation/evidence/reference-model/transient-solid-reduction-r2-water-AB.json": "d0b65cc304ab0ad089fbe9d124134e2a6fc4b93217d3636219a00fc0ff18e592",
+    ".agent-runtime/reference-model/transient-solid-reduction-r2-water-AB.i": "866e4efc67bb1299ed492a165f614738146f440bbae93da12dd0fcc29a50e3a0",
+    ".agent-runtime/reference-model/transient-solid-reduction-r2-water-AB.log": "462d217958046d810ea5750948f1273b3c9c2b205b86df9fbbb6bb0af2999034",
+    "build/reference-model/transient-solid-reduction-r2-water-AB.e": "f763e8ff4c2efc1bb8d81a83cdccd9d19eef4d39c9449bddce0bbcba573a93ab",
+    "validation/evidence/reference-model/transient-solid-reduction-r2-water-A.json": "c54beb3c40b784949b445cad253e7bef33e55b8b4485ac186ac78de1b7384ba5",
+    ".agent-runtime/reference-model/transient-solid-reduction-r2-water-A.i": "c0a811124effa7f032e8fcf13f830675cd06a4114b43994f65f1d7173822f90f",
+    ".agent-runtime/reference-model/transient-solid-reduction-r2-water-A.log": "b442940728fc42d6dcb57bfcc30eeff8dbe5f594fe379747fbf1508aa03f8e1a",
+    "build/reference-model/transient-solid-reduction-r2-water-A.e": "c0c5c84cb0e185b531c0df8b2ce28c566a69bc78404e043b212e573f33827759",
+    "validation/evidence/reference-model/transient-solid-reduction-r2-gas-water-AB.json": "61fff72dc8e0e2e1a4e68a080c0d69882fc24dd1e3b3d5f83718f8f67ecc242e",
+    ".agent-runtime/reference-model/transient-solid-reduction-r2-gas-water-AB.i": "c851a63098c5e51365b54cc8a98732cf8604952cc94cf673fbae8a320b47ebbd",
+    ".agent-runtime/reference-model/transient-solid-reduction-r2-gas-water-AB.log": "63e37cdcb3096edb0194be1cef48cd2cac75c96865765bd5c957dfec17326585",
+    "build/reference-model/transient-solid-reduction-r2-gas-water-AB.e": "85eba714664672a597fb86a12721a4ffc249496ff5bb1833b0c4a935240f853d",
+    "validation/evidence/reference-model/transient-solid-reduction-r2-gas-water-A.json": "25ae6c1690b147533ff76e127e33f93a30199682cc3e7b6072f4d925dfd1578b",
+    ".agent-runtime/reference-model/transient-solid-reduction-r2-gas-water-A.i": "8d738663b70d9fc85d0475163fc6c3ec1ece7b8aca536ff2042f25fffa24b9a1",
+    ".agent-runtime/reference-model/transient-solid-reduction-r2-gas-water-A.log": "69539882ef1a28b8a037014a8e1ccef1c3af1c89c2c7699ca465b7afcf9a1fba",
+    "build/reference-model/transient-solid-reduction-r2-gas-water-A.e": "3b23e41017ae0e31ef3d39047e09e0fb5cb5f4de575c84bf542becec4337f95b"
+  },
+  "algebra": "Each equal solid uses half the reference fraction and half the reference-volume G,K; common intrinsic K_s,rho,Gc,length and degradation shape. The mineral equation scales uniformly, so aggregate energy, stress, pore volume and fluid masses are unchanged."
+}

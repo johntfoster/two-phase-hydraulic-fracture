@@ -1,0 +1,38 @@
+{
+  "scope": "new finite-material prescribed-pressure center crack; preliminary benchmark, not a claim of figure reproduction",
+  "parameters": {
+    "half_length": 10.0,
+    "spacing": 0.5,
+    "radius": 60.0,
+    "pressure_max": 6e-05,
+    "small_opening_scale": 0.01,
+    "G": 0.375,
+    "K": 0.625,
+    "K_s": 0.6313131313131313,
+    "calibration_solid_fraction": 0.999,
+    "intact_B": 0.01,
+    "Gc_reference": 9.375e-08,
+    "ell0": 1.0,
+    "ell_s": 2.0,
+    "damage_frozen": true,
+    "starter_band_half_width": 0.25,
+    "seed_damage": 0.999,
+    "target_half_opening": null,
+    "outer_boundary": "analytic stationary-crack Dirichlet, finite square quarter domain",
+    "flow": "prescribed uniform pressure; single water, gas and solid B absent",
+    "published_boundary_difference": "published circular infinite-domain DtN not implemented in this fixture"
+  },
+  "exit_code": 1,
+  "history": [
+    {
+      "time": "0",
+      "opening_at_half_crack": "0",
+      "opening_at_length": "0",
+      "pressure": "0",
+      "propagation_damage": "0.60592412905292",
+      "tip_damage": "0.77802198228833"
+    }
+  ],
+  "input_sha256": "8df715714cf0530edaa4f0907da6f65789fcace11ca93dea85a47d3b17df09df",
+  "library_sha256": "b191eed8928a70857972c2c958a419c31ccab6c1d2c3407025a47e37bdf45760"
+}

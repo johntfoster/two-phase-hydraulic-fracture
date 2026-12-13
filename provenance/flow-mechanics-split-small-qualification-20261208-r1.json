@@ -1,0 +1,81 @@
+{
+  "recorded_utc": "2026-12-08T19:30:26.878224+00:00",
+  "goal_status": "active",
+  "this_goal_turn_classification": "progress: implemented separate finite-law flow/mechanics split, built, verified direct/split saved fields and all6original physical checks on both controls; measured first unaccelerated cost and retained failures",
+  "source_reference": "Lee, Mikelic, Wheeler and Wick, ICES16-03, Section4.2/Algorithm2",
+  "scientific_theory_changed": false,
+  "one_mesh_and_EG_preserved": true,
+  "prototype_app": ".agent-runtime/flow-mechanics-split-cohort-r2/moose_app/four_phase_fracture-opt",
+  "library_sha256": "bb600018b01ce7e9e028cbbcbe9141379d1da095927cf467266295441840d4e4",
+  "direct_case": "flow-mechanics-split-KGD-small-direct-r2",
+  "split_case": "flow-mechanics-split-KGD-small-stabilized-forcing-r4",
+  "both_original_six_gate_histories_passed": true,
+  "largest_saved_field_absolute_difference": 2.886579864025407e-14,
+  "combined_original_residual": 9.63248e-13,
+  "coupled_residual_target": 1e-12,
+  "mechanics_inner_absolute_tolerance": 1e-16,
+  "flow_inner_absolute_tolerance": 1e-13,
+  "observed_costs": [
+    {
+      "case": "flow-mechanics-split-KGD-small-direct-r2",
+      "elapsed_seconds": 9.97,
+      "original_coupled_residual_checks": 0,
+      "final_original_coupled_residual": null,
+      "nonlinear_iterations": 7
+    },
+    {
+      "case": "flow-mechanics-split-KGD-small-stabilized-forcing-r4",
+      "elapsed_seconds": 110.58,
+      "original_coupled_residual_checks": 85,
+      "final_original_coupled_residual": 9.63248e-13,
+      "nonlinear_iterations": 394
+    }
+  ],
+  "unaccelerated_split_faster_on_this_fixture": false,
+  "production_solver_promoted": false,
+  "failures_preserved": [
+    "initial const-cast compilation",
+    "first prototype solver-prefix issue",
+    "uniform inner tolerance stalled above original coupled target",
+    "unsupported vector tolerance input",
+    "overly strong1e-17 mechanical stopping at1.41e-17 arithmetic floor",
+    "lower0.4stabilization failed mechanics and pore-domain trials",
+    "original mass wrapper rejected stronger1e-13 damage-gate metadata before audit; separate adapter accepts stronger gates without changing mass/work arithmetic"
+  ],
+  "next": "Accelerate the qualified outer iteration and measure the actual KGD case before production adoption; full KGD propagation and opening-resolution gates remain mandatory.",
+  "full_KGD_agreement_verified": false,
+  "item9": {
+    "verified_physical_opening_range": null,
+    "near_tip_resolution_limit": null,
+    "approximately8_finer_gate": "outstanding"
+  },
+  "item10": {
+    "physical_mineral_Ks_Pa": 30000000000.0,
+    "matched_WL_beta_s": 0
+  },
+  "canonical_manuscript_manifest": "validation/evidence/reference-model/coupled-porosity-path-startup-r1-manuscript.json",
+  "user_core_flood_scope_untouched": true,
+  "full_goal_completed": false,
+  "bindings": {
+    "validation/evidence/reference-model/flow-mechanics-split-KGD-small-direct-r2-original-audits-r2-execution.json": "cd9a310b8112267ea90eb31e31400efc4964719b3e4facf6a42bf518c4cbb90e",
+    "validation/evidence/reference-model/flow-mechanics-split-KGD-small-direct-r2-original-audits-r2-common-damage.json": "63c40d4d05a5b3be5f3c38d61f20fefbdcf0d0062e81592067332531673cbb00",
+    "validation/evidence/reference-model/flow-mechanics-split-KGD-small-direct-r2-original-audits-r2-damage-history.json": "48085a240a3716c12bd34d1f6d2116e1eecb0827c6f9eed053481d4db28619c8",
+    "validation/evidence/reference-model/flow-mechanics-split-KGD-small-direct-r2-original-audits-r2-mass.json": "d8c72945e4e15ab4dc1a35b09d976d7945c1abfa172644093e057d16aa940ad4",
+    "validation/evidence/reference-model/flow-mechanics-split-KGD-small-direct-r2-original-audits-r2-admissibility.json": "37e2081263dc5f06d21aca56500ab27ce5dc48425a731a3821cf48b94139b1e4",
+    "validation/evidence/reference-model/flow-mechanics-split-KGD-small-direct-r2-original-audits-r2-work.json": "e09909410ccfb35eea8e0aff0ea04e70a3808c5855277f1b7e0ff71a6cdca79f",
+    "validation/evidence/reference-model/flow-mechanics-split-KGD-small-direct-r2-original-audits-r2-matrix-storage.json": "d547ed01304cc21d4c114e3923df9d47c7c31c64b3de6198c3d17c8c31dfa520",
+    "validation/evidence/reference-model/flow-mechanics-split-KGD-small-stabilized-forcing-r4-original-audits-r2-execution.json": "f983d5cdb7f33484d8c33dc4488382b1211bb427226ad97ca8226b5b42729baa",
+    "validation/evidence/reference-model/flow-mechanics-split-KGD-small-stabilized-forcing-r4-original-audits-r2-common-damage.json": "8ac58f1cb06f1c3c235ebc4685c5110c8b1e816168d757ce180f919794b80367",
+    "validation/evidence/reference-model/flow-mechanics-split-KGD-small-stabilized-forcing-r4-original-audits-r2-damage-history.json": "1a8801f60e1a8e4b1d6c8829b9edaa3cdbd75467133807bcad0be601f3f55ee7",
+    "validation/evidence/reference-model/flow-mechanics-split-KGD-small-stabilized-forcing-r4-original-audits-r2-mass.json": "55fd03ad95824af08bb57d899efdf5b3cca5aae08fbc6e1be60e26ecf0503c90",
+    "validation/evidence/reference-model/flow-mechanics-split-KGD-small-stabilized-forcing-r4-original-audits-r2-admissibility.json": "2bddcb62477d9ff6651015083c415b84a3d1b6b26c103a7e40269b9df605de5b",
+    "validation/evidence/reference-model/flow-mechanics-split-KGD-small-stabilized-forcing-r4-original-audits-r2-work.json": "7d3746e44afd80c56e306db5e3982b9b3a015d7168442ce194125648b21d9448",
+    "validation/evidence/reference-model/flow-mechanics-split-KGD-small-stabilized-forcing-r4-original-audits-r2-matrix-storage.json": "801d5037d8096f0ab0bea785b6b434fb1343ee9fb7577f3053c7dc8bcc1bcb2d",
+    "validation/evidence/reference-model/flow-mechanics-split-KGD-small-field-comparison-r1.json": "fd0d7b0d5645b658c73c04782c59321ce8abf44718f26e23706fd746462102b6",
+    ".agent-runtime/flow-mechanics-split-cohort-r2/qualified-source-manifest-r1.json": "32914610babda1137dc7c90f80667059b9684a44da6fe2c64d2fb27664ed46d9",
+    "validation/flow_mechanics_split_traceability.yml": "dda1292e752ab0872190404afa738c903306593cf1566105076aad0f1498dde3",
+    "agent_workflows/lee-wheeler-flow-mechanics-split.md": "78b8fded84480935424952898f18a606d89e4385ee17db022c4f83742de2c79f",
+    "provenance/KGD-lag2-priority-supersession-20261208-r1.json": "00118eceacaff7d9258503609164c12e791dd96ad89709a3080099b296e748b4",
+    ".agent-runtime/flow-mechanics-split-small-qualification-20261208-r1/goal-checkpoint-before.json": "e8186ae5fce52bc8be147e710f5e088c234381c0a86bdfd63ab0430033661805"
+  }
+}

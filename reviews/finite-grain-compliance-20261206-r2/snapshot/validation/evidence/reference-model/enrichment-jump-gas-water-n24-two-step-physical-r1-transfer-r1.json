@@ -1,0 +1,46 @@
+{
+  "passed": true,
+  "scope": "Check preparation transfer and source-free stationarity before fluid injection.",
+  "case": "enrichment-jump-gas-water-n24-two-step-physical-r1",
+  "prepared_from": "compliant-gas-water-n24-two-step-physical-r1-prepare",
+  "source_free_first_step": 0.05,
+  "source_free_last_step": 0.05,
+  "source_free_states_checked": 2,
+  "exact_seed_required": true,
+  "maximum_fixed_seed_damage_error": 0.0,
+  "exact_seed_passed": true,
+  "exact_boundary_required": true,
+  "initial_and_first_step_boundary_displacement_maximum": 0.0,
+  "exact_boundary_passed": true,
+  "errors": {
+    "initial_ux": 1.4823076576950256e-21,
+    "source_free_ux": 0.0,
+    "initial_uy": 2.3763391188943096e-21,
+    "source_free_uy": 0.0,
+    "initial_d": 0.0,
+    "source_free_d": 0.0,
+    "source_free_pressure": 0.0,
+    "source_free_saturation": 0.0,
+    "source_free_fluid_velocity": 0.0
+  },
+  "gates": {
+    "initial_ux": 1e-10,
+    "source_free_ux": 1e-10,
+    "initial_uy": 1e-10,
+    "source_free_uy": 1e-10,
+    "initial_d": 1e-10,
+    "source_free_d": 1e-10,
+    "source_free_pressure": 1e-09,
+    "source_free_saturation": 1e-09,
+    "source_free_fluid_velocity": 1e-10
+  },
+  "raw_non_DOF_damage_output_is_not_the_test": true,
+  "physical_opening_or_propagation_agreement_established": false,
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/verify_prepared_intrinsic_transfer.py": "d127f1edfedc8113d1b8d2d6bb34408767cbb681408643ee5ef290439c296064",
+    "validation/evidence/reference-model/enrichment-jump-gas-water-n24-two-step-physical-r1.json": "6416f6050239b2bbdea03e701341906818839e3a34b10f5933503934321d34d6",
+    "validation/evidence/reference-model/compliant-gas-water-n24-two-step-physical-r1-prepare.json": "6e0a579fa27ab7d64ccdf5946d49d3d685ab373f593bcbb9422d0b5d48dc174d",
+    "build/reference-model/enrichment-jump-gas-water-n24-two-step-physical-r1.e": "f9bc438560aeda6f449740327a8ea3c2bfd9ed5f88581307476722307b26f32d",
+    "build/reference-model/compliant-gas-water-n24-two-step-physical-r1-prepare.e": "ee971ba8921f74885d7ed847850bfd123bdce2afbcf5d3b731851e7c3ac29f2b"
+  }
+}

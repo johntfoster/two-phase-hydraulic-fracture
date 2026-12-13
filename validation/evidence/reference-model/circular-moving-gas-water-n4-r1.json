@@ -1,0 +1,44 @@
+{
+  "scope": "Moving finite A/B gas/water disk with conservative mechanical exterior.\n\nFixed damage, distinct compressible A/B data, parent centered EG/EV, and\nseparate intrinsic-fluid momenta and closed relative normal phase fluxes.\nThis extends circular_two_fluid.py as a new fixture; old receipts stay fixed.\nA finite traction ramp drives actual aggregate equilibrium. Independent\nphase/work verification is required before this fixture can establish a gate.\n",
+  "parameters": {
+    "name": "circular-moving-gas-water-n4-r1",
+    "cells": 4,
+    "dt": 0.01,
+    "end": 0.02,
+    "amplitude": 0.0,
+    "incompressible": false,
+    "jacobian": false,
+    "ranks": 1,
+    "app": ".agent-runtime/normal-flow-boundary-cohort-r3/moose_app/four_phase_fracture-opt",
+    "damage": 0.35,
+    "initial_pressure": -0.002485418246977124
+  },
+  "exit_code": 0,
+  "command": [
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/normal-flow-boundary-cohort-r3/moose_app/four_phase_fracture-opt",
+    "--n-threads=1",
+    "-i",
+    ".agent-runtime/reference-model/wilson-landis/circular-moving-gas-water-n4-r1/flow.i",
+    "Outputs/file_base=build/reference-model/wilson-landis/circular-moving-gas-water-n4-r1"
+  ],
+  "library_sha256": "5e2fe9ea7ebc9858879ed12768aded234d875c0ce87a55c40e793284580bdd64",
+  "observed_processes": {
+    "515884": {
+      "birth": "47591491",
+      "libraries": {
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/normal-flow-boundary-cohort-r3/moose_app/lib/libfour_phase_fracture-opt.so.0": "5e2fe9ea7ebc9858879ed12768aded234d875c0ce87a55c40e793284580bdd64"
+      }
+    }
+  },
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/circular_moving_two_fluid.py": "16576f58d547c49a64988b7af1a6d7eb66d56ba69d9bb6bb6782e332f3dc2b4e",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/circular_mesh.py": "b93ee25666c89977c9bf878dc921084b26c6c168be343f2b7f016c90ccda209f",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/input_file.py": "2a981b5a4d908f2407aaad0d946c6f1636154b8b693c18c7703875d210575fd9",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/model.py": "800a8ab8b723017ef1f7bc79df5a0ec383c7756217aa466d593c714122ff2bc5",
+    ".agent-runtime/reference-model/wilson-landis/circular-moving-gas-water-n4-r1/disk.msh": "2ab636cfbd82067df0c5f4f7a7241786d7ca1eafe71a127e6af3aacb6a7c232c",
+    ".agent-runtime/reference-model/wilson-landis/circular-moving-gas-water-n4-r1/flow.i": "0efc484d1939a1e80a7b44b2dc63071736399c2ae61aab9babb3dd8f6e146843",
+    ".agent-runtime/reference-model/wilson-landis/circular-moving-gas-water-n4-r1/flow.log": "bf86324793770eb8ed63c8134623654e8660b8e07c7f33b9bf4455c573f6bd0f",
+    "build/reference-model/wilson-landis/circular-moving-gas-water-n4-r1.e": "2befca414a9199769d814836818bc8de4620e0d87032a8032d0388aa40e1c6c9",
+    "build/reference-model/wilson-landis/circular-moving-gas-water-n4-r1.csv": "579461128f378f031fb37f8c03cfecf05ddc49de2fb27ce46773edd0f48df4d6"
+  }
+}

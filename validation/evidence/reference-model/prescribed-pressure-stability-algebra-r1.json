@@ -1,0 +1,29 @@
+{
+  "scope": "Check the prescribed exterior's pressure conjugate and fixed-pressure Hessian.\n\nThese exact finite-dimensional controls verify the stability protocol's algebra.\nThey do not test a fracture eigenmode or identify a propagation pressure.\n",
+  "passed": true,
+  "exact_checks": {
+    "pressure_conjugate": "0",
+    "fixed_pressure_modal_direction": "[0, 0]",
+    "moving_background_correction": "[0, 0]",
+    "exterior_displacement_hessian": "[0, 0, 0, 0]"
+  },
+  "stable_example": {
+    "hessian_eigenvalues": [
+      2,
+      2
+    ],
+    "load_conjugate_slope": "-1/2"
+  },
+  "positive_single_direction_is_not_stability_certificate": true,
+  "propagation_threshold_established": false,
+  "authority": [
+    "eq:active-exterior-modal-norm",
+    "eq:active-exterior-energy",
+    "eq:active-exterior-particular-displacement"
+  ],
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/verify_prescribed_pressure_stability_algebra.py": "6678bf4cd89cb8a91dffac9c3bb35796492ef9d78493bb4d1f768d8a3f0ba9b0",
+    "references/notes/pressure-controlled-propagation-criterion.md": "7c1e1c9d550c9326dfb18f80b13ffdcf028f65f1a4a255de42733c0de7c93e2e",
+    "sections/reference_equations.tex": "620ff75d835bd6cd9a42962904505abb46ff8e53042b1903461ee95cc3f22253"
+  }
+}

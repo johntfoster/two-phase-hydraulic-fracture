@@ -1,0 +1,39 @@
+{
+  "scope": "Rejected numerical scaling experiment; do not adopt despite field parity and energy-work checks.",
+  "accepted": false,
+  "case": "circular-opening-load-normalized-replay-r1",
+  "load_row_scale": 103279.55589886445,
+  "previous_load_row_scale": 100.0,
+  "force_gate": 1e-12,
+  "scaled_inactive_damage_l2": [
+    1.9870645964543655e-12,
+    2.0612350849970603e-12
+  ],
+  "nonlinear_cost": [
+    {
+      "step": "1, time = 1.01, dt = 0.01",
+      "Newton": 25,
+      "initial_norm": 3.639772e-07,
+      "final_norm": 1.986425e-12,
+      "effective_solver_gate": 1e-12
+    },
+    {
+      "step": "2, time = 1.02, dt = 0.01",
+      "Newton": 18,
+      "initial_norm": 1.113386e-06,
+      "final_norm": 2.058967e-12,
+      "effective_solver_gate": 1e-12
+    }
+  ],
+  "reason": "Relative nonlinear stopping criterion permits a residual above the unchanged independent force gate after the scalar equation is rescaled.",
+  "production_load_row_scale": 100,
+  "bindings": {
+    "validation/evidence/reference-model/circular-opening-load-normalized-replay-r1-work-r1.json": "d9fd770253e64e46702d7c3126d1cf4cf3a43b24cd91914dd316bf638a5983b5",
+    "validation/evidence/reference-model/circular-opening-load-normalized-replay-r1-history-r1.json": "d151c43caf940378b63edb7481c448c4b6cdc917068023067dba1f1687cf713e",
+    "validation/evidence/reference-model/circular-opening-load-normalized-replay-r1-domain-r1.json": "a29cbd3bc17e3de3420363772f3aa9feb164c145db202d7ba4cdd1ba231760a4",
+    "validation/evidence/reference-model/circular-opening-load-normalized-replay-r1.json": "94554075383bb1cd26c902be07fac5f3153692065eab7262ec141aca789042e5",
+    ".agent-runtime/reference-model/circular-opening-load-normalized-replay-r1/circular-opening-load-normalized-replay-r1.log": "65fec5f6ce3f585bcf4dad1e0b052cb495cdfbb7f65e33c63c190a5412cbb428",
+    "validation/reference_model/wilson_landis/load_normalized_circular_opening_control.py": "30c120f8ca6ce37830dcb69f118768c5ac0133fb517600b2597170878db0278c",
+    "validation/evidence/reference-model/circular-opening-audit-routing-correction-r1.json": "206d751b98aff1aed11bfb5bd3e17e07ed0786e8d6e4e82d13a0c94d99f47902"
+  }
+}

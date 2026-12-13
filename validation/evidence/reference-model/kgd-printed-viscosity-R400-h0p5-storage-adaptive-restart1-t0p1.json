@@ -1,0 +1,503 @@
+{
+  "scope": "Same finite solid law and matched printed benchmark flow; native continuation of an audited finite-domain KGD field with adaptive backward Euler steps. Temporal and source-boundary convergence remain unproved.",
+  "parameters": {
+    "regime": "viscosity",
+    "E": 0.9375,
+    "nu": 0.25,
+    "Eprime": 1.0,
+    "G": 0.375,
+    "K": 0.625,
+    "Gc": 9.374999999999999e-07,
+    "ell0": 1.0,
+    "ell_s": 2.0,
+    "printed_sqrt_toughness_ratio": 0.001,
+    "sigma0": 0.0009682458365518542,
+    "KIc": 0.0009682458365518542,
+    "initial_half_length": 5.0,
+    "reference_solid_fraction": 0.99,
+    "K_s": 0.6377551020408163,
+    "intact_B": 0.02,
+    "calibration_margin": 0.01,
+    "reference_storage": 0.01568,
+    "undrained_bulk": 0.6505102040816326,
+    "undrained_nu": 0.2582236842105263,
+    "undrained_Eprime": 1.0110864745011088,
+    "water_bulk": 0.0,
+    "Q_full_per_unit_height": 1.0,
+    "viscosity": 7.745966692414835e-12,
+    "permeability": 1e-12,
+    "viscosity_rate_group": 8e-09,
+    "dimensionless_toughness": 0.99522544975778,
+    "printed_dimensionless_toughness": 0.9714,
+    "cutoff_stretch": 1.002,
+    "darcy_exponent": 8,
+    "spacing": 0.5,
+    "radius": 400.0,
+    "boundary": "finite quarter square, clamped outer displacement and zero normal flux; no circular infinite-domain DtN",
+    "fluid": "incompressible water; gas and solid B absent; positive mineral storage and recorded undrained moduli",
+    "refined_crack_axis_extent": 120.0,
+    "printed_trace": true,
+    "apparent_viscosity_geometry": "source_Q1_vertex_reconstruction",
+    "mumps_workspace_percent": 400,
+    "dt": 0.002,
+    "end": 0.1,
+    "starter_band_half_width": 0.25,
+    "source_quarter_rate": 0.25,
+    "line_search": "basic",
+    "mpi_ranks": 4,
+    "restart_from": "kgd-printed-viscosity-R400-h0p5-storage-adaptive-t0p1",
+    "restart_time": 0.022359375,
+    "time_stepper": "IterationAdaptiveDT",
+    "maximum_dt": 0.002,
+    "optimal_iterations": 8,
+    "iteration_window": 2,
+    "growth_factor": 1.5,
+    "cutback_factor": 0.5,
+    "restart_receipt_sha256": "118dd674147970d3df0b05f5d7a5ae86a4225d34c713888ac7c78273226899f7",
+    "restart_checkpoint_sha256": {
+      "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/build/reference-model/wilson-landis/kgd-printed-viscosity-R400-h0p5-storage-adaptive-t0p1_cp/0010-mesh.cpa.gz/1/header.gz": "c977260c2de73a09a5fe744d804c7ecdacb71821a649ae070bea8c8c72db6a83",
+      "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/build/reference-model/wilson-landis/kgd-printed-viscosity-R400-h0p5-storage-adaptive-t0p1_cp/0010-mesh.cpa.gz/1/split-1-0.gz": "70f2db2a94eaf6af6677b7df0f4f5ad5be8ffee0ee982f04ecea205c477154c7",
+      "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/build/reference-model/wilson-landis/kgd-printed-viscosity-R400-h0p5-storage-adaptive-t0p1_cp/0010-mesh.cpa.gz/meta_data_mesh.rd/data": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/build/reference-model/wilson-landis/kgd-printed-viscosity-R400-h0p5-storage-adaptive-t0p1_cp/0010-mesh.cpa.gz/meta_data_mesh.rd/header": "cd4949de555a87fbb1b71eb4560e7188af2cc180f6e560eae71ffe486e62f2ee",
+      "build/reference-model/wilson-landis/kgd-printed-viscosity-R400-h0p5-storage-adaptive-t0p1_cp/0010-restart-0.rd/data": "c299a0599cdfd69729e141278fd3872c6dd29c0a40ad3c64ffd9e1d215a90011",
+      "build/reference-model/wilson-landis/kgd-printed-viscosity-R400-h0p5-storage-adaptive-t0p1_cp/0010-restart-0.rd/header": "e798e2cc9ddbdacaaacd7e0c507f5fa5721a30de350544c2ca1fd30ab0c5a0ff",
+      "build/reference-model/wilson-landis/kgd-printed-viscosity-R400-h0p5-storage-adaptive-t0p1_cp/0010-restart-1.rd/data": "051290fb2ec5653dd333fe27cb973c792ec1c694e83444549261d92f339b74a6",
+      "build/reference-model/wilson-landis/kgd-printed-viscosity-R400-h0p5-storage-adaptive-t0p1_cp/0010-restart-1.rd/header": "6f69775b1854565ec36058e0da63c964abafa18d78330f3de2e7732f98af4143",
+      "build/reference-model/wilson-landis/kgd-printed-viscosity-R400-h0p5-storage-adaptive-t0p1_cp/0010-restart-2.rd/data": "e2445696cba4f2289a45a1a5934ef8460ff62a01fab562d24e569abfc0dfcd2e",
+      "build/reference-model/wilson-landis/kgd-printed-viscosity-R400-h0p5-storage-adaptive-t0p1_cp/0010-restart-2.rd/header": "8331ebdf06119012c6551ee61502495c40febf0231fc3080422b6977e8ce042e",
+      "build/reference-model/wilson-landis/kgd-printed-viscosity-R400-h0p5-storage-adaptive-t0p1_cp/0010-restart-3.rd/data": "4071ee7dc0e8e1aa553fa90e0b9f74c61b98b42a38631f5b9b6a0afe554b91bf",
+      "build/reference-model/wilson-landis/kgd-printed-viscosity-R400-h0p5-storage-adaptive-t0p1_cp/0010-restart-3.rd/header": "e8456bb4b9c1288a758d1a196b349bb5ecd4e55e71d2ef92c907605e7e9b380c"
+    }
+  },
+  "exit_code": 0,
+  "history": [
+    {
+      "time": "0.022359375",
+      "half_opening": "0.0021501020357928",
+      "integral_pressure_cell": "-3.3881317890172e-20",
+      "pressure_continuous": "0.0010718256221487",
+      "pressure_enrichment": "2.944241464847e-06",
+      "tip_damage": "0.78039899084732",
+      "water_mass": "1600.0055898621",
+      "pressure_gauge": "-3.4310344140046e-22"
+    },
+    {
+      "time": "0.024359375",
+      "half_opening": "0.0022250447896296",
+      "integral_pressure_cell": "-4.7433845046241e-20",
+      "pressure_continuous": "0.0010215108760755",
+      "pressure_enrichment": "2.15712225399e-06",
+      "tip_damage": "0.78102164293602",
+      "water_mass": "1600.0060898621",
+      "pressure_gauge": "-8.5770443919576e-25"
+    },
+    {
+      "time": "0.026359375",
+      "half_opening": "0.0023017644317167",
+      "integral_pressure_cell": "1.3552527156069e-20",
+      "pressure_continuous": "0.00097602958309438",
+      "pressure_enrichment": "1.782141116736e-06",
+      "tip_damage": "0.78175883895777",
+      "water_mass": "1600.0065898621",
+      "pressure_gauge": "2.9307089425791e-22"
+    },
+    {
+      "time": "0.028359375",
+      "half_opening": "0.002378759141445",
+      "integral_pressure_cell": "-2.7105054312138e-20",
+      "pressure_continuous": "0.00093417383103963",
+      "pressure_enrichment": "1.5662559502491e-06",
+      "tip_damage": "0.78261391195482",
+      "water_mass": "1600.0070898621",
+      "pressure_gauge": "-5.7385121215106e-22"
+    },
+    {
+      "time": "0.030359375",
+      "half_opening": "0.0024561577611839",
+      "integral_pressure_cell": "4.0657581468206e-20",
+      "pressure_continuous": "0.00089598184425772",
+      "pressure_enrichment": "1.2423907107456e-06",
+      "tip_damage": "0.78358935836166",
+      "water_mass": "1600.0075898621",
+      "pressure_gauge": "1.0634226823014e-22"
+    },
+    {
+      "time": "0.032359375",
+      "half_opening": "0.0025337069944304",
+      "integral_pressure_cell": "1.4230153513872e-19",
+      "pressure_continuous": "0.00086114778304689",
+      "pressure_enrichment": "8.1913870738646e-07",
+      "tip_damage": "0.78468787494558",
+      "water_mass": "1600.0080898621",
+      "pressure_gauge": "5.9974047014797e-23"
+    },
+    {
+      "time": "0.034359375",
+      "half_opening": "0.0026110727064375",
+      "integral_pressure_cell": "1.2197274440462e-19",
+      "pressure_continuous": "0.00082955795279409",
+      "pressure_enrichment": "3.8177215692369e-07",
+      "tip_damage": "0.78591379835939",
+      "water_mass": "1600.0085898621",
+      "pressure_gauge": "1.3140875657656e-22"
+    },
+    {
+      "time": "0.036359375",
+      "half_opening": "0.0026883083136726",
+      "integral_pressure_cell": "-1.1519648082658e-19",
+      "pressure_continuous": "0.00080109509860335",
+      "pressure_enrichment": "-3.6555013915248e-08",
+      "tip_damage": "0.78727325539107",
+      "water_mass": "1600.0090898621",
+      "pressure_gauge": "7.2903361399514e-24"
+    },
+    {
+      "time": "0.038359375",
+      "half_opening": "0.002765542141792",
+      "integral_pressure_cell": "-7.4538899358378e-20",
+      "pressure_continuous": "0.00077548765955827",
+      "pressure_enrichment": "-4.2199003149674e-07",
+      "tip_damage": "0.78877394732015",
+      "water_mass": "1600.0095898621",
+      "pressure_gauge": "2.0599546435789e-22"
+    },
+    {
+      "time": "0.040359375",
+      "half_opening": "0.0028427828364019",
+      "integral_pressure_cell": "-2.5749801596531e-19",
+      "pressure_continuous": "0.0007524373121185",
+      "pressure_enrichment": "-7.1551528987727e-07",
+      "tip_damage": "0.79042585362059",
+      "water_mass": "1600.0100898621",
+      "pressure_gauge": "3.0146625032698e-22"
+    },
+    {
+      "time": "0.042359375",
+      "half_opening": "0.002919791456566",
+      "integral_pressure_cell": "-1.2874900798265e-19",
+      "pressure_continuous": "0.00073176129425047",
+      "pressure_enrichment": "-9.1563577675961e-07",
+      "tip_damage": "0.79224141448675",
+      "water_mass": "1600.0105898621",
+      "pressure_gauge": "1.7224849990471e-22"
+    },
+    {
+      "time": "0.044359375",
+      "half_opening": "0.0029965773686136",
+      "integral_pressure_cell": "-8.8091426514447e-20",
+      "pressure_continuous": "0.00071317423045347",
+      "pressure_enrichment": "-1.0168150059838e-06",
+      "tip_damage": "0.79440684496375",
+      "water_mass": "1600.0110898621",
+      "pressure_gauge": "-1.4037250610747e-23"
+    },
+    {
+      "time": "0.046359375",
+      "half_opening": "0.0030733827333856",
+      "integral_pressure_cell": "-1.5585406229479e-19",
+      "pressure_continuous": "0.00069640312299552",
+      "pressure_enrichment": "-1.0417283005522e-06",
+      "tip_damage": "0.79712168174722",
+      "water_mass": "1600.0115898621",
+      "pressure_gauge": "5.0545638720355e-22"
+    },
+    {
+      "time": "0.048359375",
+      "half_opening": "0.0031498402959764",
+      "integral_pressure_cell": "9.4867690092482e-20",
+      "pressure_continuous": "0.0006813549395013",
+      "pressure_enrichment": "-9.8724064191763e-07",
+      "tip_damage": "0.80243669199497",
+      "water_mass": "1600.0120898621",
+      "pressure_gauge": "-3.5399386583753e-22"
+    },
+    {
+      "time": "0.050359375",
+      "half_opening": "0.0032258129956907",
+      "integral_pressure_cell": "4.0657581468206e-20",
+      "pressure_continuous": "0.00066786324535459",
+      "pressure_enrichment": "-8.5599142295474e-07",
+      "tip_damage": "0.81109501545673",
+      "water_mass": "1600.0125898621",
+      "pressure_gauge": "2.7507585978921e-22"
+    },
+    {
+      "time": "0.052359375",
+      "half_opening": "0.0033015013440182",
+      "integral_pressure_cell": "1.5585406229479e-19",
+      "pressure_continuous": "0.00065567085819901",
+      "pressure_enrichment": "-6.6491863592898e-07",
+      "tip_damage": "0.82092471908574",
+      "water_mass": "1600.0130898621",
+      "pressure_gauge": "2.5538150503183e-22"
+    },
+    {
+      "time": "0.054359375",
+      "half_opening": "0.0033766910566362",
+      "integral_pressure_cell": "2.7105054312138e-20",
+      "pressure_continuous": "0.00064454523539086",
+      "pressure_enrichment": "-4.4762281384208e-07",
+      "tip_damage": "0.83224906388667",
+      "water_mass": "1600.0135898621",
+      "pressure_gauge": "-3.2934342509878e-22"
+    },
+    {
+      "time": "0.056359375",
+      "half_opening": "0.0034512393984904",
+      "integral_pressure_cell": "7.4538899358378e-20",
+      "pressure_continuous": "0.00063422223024662",
+      "pressure_enrichment": "-2.2516279175022e-07",
+      "tip_damage": "0.84552109468428",
+      "water_mass": "1600.0140898621",
+      "pressure_gauge": "1.8387579991757e-22"
+    },
+    {
+      "time": "0.058359375",
+      "half_opening": "0.0035248177816939",
+      "integral_pressure_cell": "-2.1006417091907e-19",
+      "pressure_continuous": "0.00062478058563246",
+      "pressure_enrichment": "-2.958090081095e-09",
+      "tip_damage": "0.86082627208178",
+      "water_mass": "1600.0145898621",
+      "pressure_gauge": "-2.035332017112e-22"
+    },
+    {
+      "time": "0.060359375",
+      "half_opening": "0.0035971759309237",
+      "integral_pressure_cell": "-6.7762635780344e-20",
+      "pressure_continuous": "0.00061630377901965",
+      "pressure_enrichment": "1.9211646241567e-07",
+      "tip_damage": "0.87741779501091",
+      "water_mass": "1600.0150898621",
+      "pressure_gauge": "1.7822994923714e-22"
+    },
+    {
+      "time": "0.062359375",
+      "half_opening": "0.003666846470671",
+      "integral_pressure_cell": "-1.3552527156069e-20",
+      "pressure_continuous": "0.00060891079630472",
+      "pressure_enrichment": "3.3818161065484e-07",
+      "tip_damage": "0.89507703578125",
+      "water_mass": "1600.0155898621",
+      "pressure_gauge": "-4.0170600077813e-22"
+    },
+    {
+      "time": "0.064359375",
+      "half_opening": "0.0037354280512812",
+      "integral_pressure_cell": "-3.6591823321386e-19",
+      "pressure_continuous": "0.00060235333338874",
+      "pressure_enrichment": "4.6978545847749e-07",
+      "tip_damage": "0.91303978211908",
+      "water_mass": "1600.0160898621",
+      "pressure_gauge": "3.4956723280186e-22"
+    },
+    {
+      "time": "0.066359375",
+      "half_opening": "0.003802562753801",
+      "integral_pressure_cell": "-4.0657581468206e-19",
+      "pressure_continuous": "0.00059632554107683",
+      "pressure_enrichment": "5.8498739813713e-07",
+      "tip_damage": "0.93057934207616",
+      "water_mass": "1600.0165898621",
+      "pressure_gauge": "-1.5211676366917e-22"
+    },
+    {
+      "time": "0.068359375",
+      "half_opening": "0.0038681838548908",
+      "integral_pressure_cell": "9.4867690092482e-20",
+      "pressure_continuous": "0.00059064897641551",
+      "pressure_enrichment": "6.8034428257431e-07",
+      "tip_damage": "0.94695255188997",
+      "water_mass": "1600.0170898621",
+      "pressure_gauge": "6.864629269392e-22"
+    },
+    {
+      "time": "0.070359375",
+      "half_opening": "0.003932144436566",
+      "integral_pressure_cell": "1.6263032587283e-19",
+      "pressure_continuous": "0.00058528805895971",
+      "pressure_enrichment": "7.6551125185035e-07",
+      "tip_damage": "0.96148562059461",
+      "water_mass": "1600.0175898621",
+      "pressure_gauge": "-2.6072892429903e-23"
+    },
+    {
+      "time": "0.072359375",
+      "half_opening": "0.0039941828159716",
+      "integral_pressure_cell": "1.6263032587283e-19",
+      "pressure_continuous": "0.00058022301825649",
+      "pressure_enrichment": "8.3339119277992e-07",
+      "tip_damage": "0.97370774075295",
+      "water_mass": "1600.0180898621",
+      "pressure_gauge": "6.1436177607804e-22"
+    },
+    {
+      "time": "0.074359375",
+      "half_opening": "0.0040542785080272",
+      "integral_pressure_cell": "4.336808689942e-19",
+      "pressure_continuous": "0.00057540118587239",
+      "pressure_enrichment": "8.8970844573385e-07",
+      "tip_damage": "0.98340440927394",
+      "water_mass": "1600.0185898621",
+      "pressure_gauge": "1.2996877632257e-22"
+    },
+    {
+      "time": "0.076359375",
+      "half_opening": "0.0041125555408724",
+      "integral_pressure_cell": "-2.7105054312138e-20",
+      "pressure_continuous": "0.00057076913593256",
+      "pressure_enrichment": "9.2822545976825e-07",
+      "tip_damage": "0.99063203759662",
+      "water_mass": "1600.0190898621",
+      "pressure_gauge": "-4.4031266334926e-23"
+    },
+    {
+      "time": "0.078359375",
+      "half_opening": "0.0041691941221621",
+      "integral_pressure_cell": "1.6263032587283e-19",
+      "pressure_continuous": "0.00056627085730318",
+      "pressure_enrichment": "9.7985845950816e-07",
+      "tip_damage": "0.99567103224717",
+      "water_mass": "1600.0195898621",
+      "pressure_gauge": "-4.0721145328935e-22"
+    },
+    {
+      "time": "0.080359375",
+      "half_opening": "0.0042241807510061",
+      "integral_pressure_cell": "1.3552527156069e-19",
+      "pressure_continuous": "0.00056189621524793",
+      "pressure_enrichment": "1.0480405523869e-06",
+      "tip_damage": "0.99894172768592",
+      "water_mass": "1600.0200898621",
+      "pressure_gauge": "-5.7526807035436e-23"
+    },
+    {
+      "time": "0.082359375",
+      "half_opening": "0.0042775860546636",
+      "integral_pressure_cell": "-5.4210108624275e-20",
+      "pressure_continuous": "0.00055762627555934",
+      "pressure_enrichment": "1.1308159499511e-06",
+      "tip_damage": "1",
+      "water_mass": "1600.0205898621",
+      "pressure_gauge": "4.004609236083e-22"
+    },
+    {
+      "time": "0.084359375",
+      "half_opening": "0.0043295645556205",
+      "integral_pressure_cell": "3.5236570605779e-19",
+      "pressure_continuous": "0.00055348337007492",
+      "pressure_enrichment": "1.1957291608419e-06",
+      "tip_damage": "1",
+      "water_mass": "1600.0210898621",
+      "pressure_gauge": "-2.0462441893504e-22"
+    },
+    {
+      "time": "0.086359375",
+      "half_opening": "0.0043801751238027",
+      "integral_pressure_cell": "8.1315162936413e-20",
+      "pressure_continuous": "0.00054945697479024",
+      "pressure_enrichment": "1.2274838481636e-06",
+      "tip_damage": "1",
+      "water_mass": "1600.0215898621",
+      "pressure_gauge": "3.3250550009017e-22"
+    },
+    {
+      "time": "0.088359375",
+      "half_opening": "0.0044294685146272",
+      "integral_pressure_cell": "1.0842021724855e-19",
+      "pressure_continuous": "0.00054556490351713",
+      "pressure_enrichment": "1.236515682846e-06",
+      "tip_damage": "1",
+      "water_mass": "1600.0220898621",
+      "pressure_gauge": "-1.4710800611055e-23"
+    },
+    {
+      "time": "0.090359375",
+      "half_opening": "0.0044775315962967",
+      "integral_pressure_cell": "2.9815559743351e-19",
+      "pressure_continuous": "0.00054176956246702",
+      "pressure_enrichment": "1.2511848078679e-06",
+      "tip_damage": "1",
+      "water_mass": "1600.0225898621",
+      "pressure_gauge": "3.0018213258499e-22"
+    },
+    {
+      "time": "0.092359375",
+      "half_opening": "0.0045244582298318",
+      "integral_pressure_cell": "-7.0473141211558e-19",
+      "pressure_continuous": "0.00053802278712072",
+      "pressure_enrichment": "1.3132877060102e-06",
+      "tip_damage": "1",
+      "water_mass": "1600.0230898621",
+      "pressure_gauge": "2.9757060960838e-23"
+    },
+    {
+      "time": "0.094359375",
+      "half_opening": "0.0045703312868955",
+      "integral_pressure_cell": "-6.2341624917917e-19",
+      "pressure_continuous": "0.00053435201457646",
+      "pressure_enrichment": "1.3903275872266e-06",
+      "tip_damage": "1",
+      "water_mass": "1600.0235898621",
+      "pressure_gauge": "1.2917040435132e-22"
+    },
+    {
+      "time": "0.096359375",
+      "half_opening": "0.0046152360992727",
+      "integral_pressure_cell": "-2.168404344971e-19",
+      "pressure_continuous": "0.00053078091741215",
+      "pressure_enrichment": "1.4552206885855e-06",
+      "tip_damage": "1",
+      "water_mass": "1600.0240898622",
+      "pressure_gauge": "-1.753299632526e-22"
+    },
+    {
+      "time": "0.098359375",
+      "half_opening": "0.0046592994508953",
+      "integral_pressure_cell": "-4.336808689942e-19",
+      "pressure_continuous": "0.00052732830224239",
+      "pressure_enrichment": "1.4709472964391e-06",
+      "tip_damage": "1",
+      "water_mass": "1600.0245898622",
+      "pressure_gauge": "8.7680586550693e-22"
+    },
+    {
+      "time": "0.1",
+      "half_opening": "0.0046948498662011",
+      "integral_pressure_cell": "2.7105054312138e-19",
+      "pressure_continuous": "0.00052458690835775",
+      "pressure_enrichment": "1.4598796932255e-06",
+      "tip_damage": "1",
+      "water_mass": "1600.0250000184",
+      "pressure_gauge": "2.1840206870792e-22"
+    }
+  ],
+  "input_sha256": "77f97bdec0428973a277b81f6d269da5f11eaf89251cb4a06f7fdebe36f01611",
+  "library_sha256": "b385311a0e65a10232fee91d103e045fcf9009256fd953be882966d9dd10f221",
+  "library_unchanged_during_run": true,
+  "driver_sha256": "79db17e33482e76a20a643feb6bb1a707b2a7f39e3d4deb8b63487f568e5118e",
+  "driver_unchanged_during_run": true,
+  "all_rank_library_bindings_validated": true,
+  "rank_library_bindings": {
+    "3553153": {
+      "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/stable-storage-cohort/moose_app/lib/libfour_phase_fracture-opt.so.0": "b385311a0e65a10232fee91d103e045fcf9009256fd953be882966d9dd10f221"
+    },
+    "3553154": {
+      "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/stable-storage-cohort/moose_app/lib/libfour_phase_fracture-opt.so.0": "b385311a0e65a10232fee91d103e045fcf9009256fd953be882966d9dd10f221"
+    },
+    "3553155": {
+      "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/stable-storage-cohort/moose_app/lib/libfour_phase_fracture-opt.so.0": "b385311a0e65a10232fee91d103e045fcf9009256fd953be882966d9dd10f221"
+    },
+    "3553156": {
+      "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/stable-storage-cohort/moose_app/lib/libfour_phase_fracture-opt.so.0": "b385311a0e65a10232fee91d103e045fcf9009256fd953be882966d9dd10f221"
+    }
+  },
+  "source_checkpoint_unchanged": true,
+  "source_sha256": {
+    "validation/evidence/reference-model/kgd-printed-viscosity-R400-h0p5-storage-adaptive-t0p1-verified-prefix-restart-gate.json": "c8af878eea81fa8c681a6d3e2d54f1904f9a3b816caefa62277fd5134e85cb3c",
+    "validation/evidence/reference-model/kgd-printed-viscosity-R400-h0p5-storage-adaptive-t0p1-interrupted-prefix.json": "118dd674147970d3df0b05f5d7a5ae86a4225d34c713888ac7c78273226899f7",
+    ".agent-runtime/reference-model/wilson-landis/kgd-printed-viscosity-R400-h0p5-storage-adaptive-restart1-t0p1.i": "77f97bdec0428973a277b81f6d269da5f11eaf89251cb4a06f7fdebe36f01611",
+    ".agent-runtime/stable-storage-cohort/manifest.json": "88ac59b0033deb889781379e7c499281a889a2baee763c5b69a305095c062ac5",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/restart_interrupted_kgd.py": "79db17e33482e76a20a643feb6bb1a707b2a7f39e3d4deb8b63487f568e5118e"
+  }
+}

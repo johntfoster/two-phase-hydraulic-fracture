@@ -1,0 +1,125 @@
+{
+  "case": "KGD-fine-profile-range-mpi2-t0p05002-r3",
+  "signal": "SIGTERM",
+  "reason": "Recover from confirmed successful-solve timestep shrink feedback and a subsequent40-iteration capped failure; preserve original tolerances and all accepted fields.",
+  "accepted_times": [
+    0.0,
+    10019.999999999998,
+    20019.999999999996,
+    30019.999999999993,
+    35019.99999999999,
+    40019.99999999999,
+    42519.99999999999,
+    45019.99999999999,
+    46269.99999999999,
+    46894.99999999999,
+    47207.49999999999
+  ],
+  "handle": {
+    "pid": 3572811,
+    "birth_ticks": 23900717,
+    "command": [
+      "/home/jfoster/miniconda3/envs/moose/bin/mpiexec",
+      "--bind-to",
+      "none",
+      "-n",
+      "2",
+      "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/damaged-grain-compliance-cohort-r1/moose_app/four_phase_fracture-opt",
+      "--n-threads=1",
+      "-i",
+      ".agent-runtime/reference-model/wilson-landis/KGD-fine-profile-range-mpi2-t0p05002-r3/flow.i",
+      "--recover",
+      "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.archive/KGD-fine-profile-range-mpi2-t0p05002-r3-native-source/0001",
+      "Outputs/file_base=build/reference-model/wilson-landis/KGD-fine-profile-range-mpi2-t0p05002-r3"
+    ]
+  },
+  "workers": [
+    {
+      "pid": 3572821,
+      "birth_ticks": 23900720
+    },
+    {
+      "pid": 3572822,
+      "birth_ticks": 23900720
+    }
+  ],
+  "files": [
+    {
+      "source": "build/reference-model/wilson-landis/KGD-fine-profile-range-mpi2-t0p05002-r3.e",
+      "copy": ".archive/KGD-fine-controller-recovery-20261209-r1/before-stop/build/reference-model/wilson-landis/KGD-fine-profile-range-mpi2-t0p05002-r3.e",
+      "sha256": "c1072e57212b23afb42997d4048ff956258e19311962414a3c0115a474082a7c"
+    },
+    {
+      "source": "build/reference-model/wilson-landis/KGD-fine-profile-range-mpi2-t0p05002-r3.csv",
+      "copy": ".archive/KGD-fine-controller-recovery-20261209-r1/before-stop/build/reference-model/wilson-landis/KGD-fine-profile-range-mpi2-t0p05002-r3.csv",
+      "sha256": "efae381e6171369ddea80c98e83c07e633fa51bed0ad839e0e14e7aad8b1c904"
+    },
+    {
+      "source": ".agent-runtime/reference-model/wilson-landis/KGD-fine-profile-range-mpi2-t0p05002-r3/flow.i",
+      "copy": ".archive/KGD-fine-controller-recovery-20261209-r1/before-stop/.agent-runtime/reference-model/wilson-landis/KGD-fine-profile-range-mpi2-t0p05002-r3/flow.i",
+      "sha256": "dc2c9546bf53951669fa1df753e2b8bbf3f94fd2af614eb9358a5e6f58c3e4ea"
+    },
+    {
+      "source": ".agent-runtime/reference-model/wilson-landis/KGD-fine-profile-range-mpi2-t0p05002-r3/input-control.json",
+      "copy": ".archive/KGD-fine-controller-recovery-20261209-r1/before-stop/.agent-runtime/reference-model/wilson-landis/KGD-fine-profile-range-mpi2-t0p05002-r3/input-control.json",
+      "sha256": "547b0a216ae33e42daef7d81d459f3ab0547d9d732cc0c941d7d21b9e5dbdb6e"
+    },
+    {
+      "source": ".agent-runtime/reference-model/wilson-landis/KGD-fine-profile-range-mpi2-t0p05002-r3/handle.json",
+      "copy": ".archive/KGD-fine-controller-recovery-20261209-r1/before-stop/.agent-runtime/reference-model/wilson-landis/KGD-fine-profile-range-mpi2-t0p05002-r3/handle.json",
+      "sha256": "3babcba43fda37b8eea7572dfcacd5b44de040d7fc73ab20b1c4fe3829602e44"
+    },
+    {
+      "source": ".agent-runtime/reference-model/wilson-landis/KGD-fine-profile-range-mpi2-t0p05002-r3/KGD-fine-profile-range-mpi2-t0p05002-r3.log",
+      "copy": ".archive/KGD-fine-controller-recovery-20261209-r1/before-stop/.agent-runtime/reference-model/wilson-landis/KGD-fine-profile-range-mpi2-t0p05002-r3/KGD-fine-profile-range-mpi2-t0p05002-r3.log",
+      "sha256": "2298568b12cc0e175f1d624fa691b936af9452412c0c967d7b0b2dd2024fff41"
+    },
+    {
+      "source": "build/reference-model/wilson-landis/KGD-fine-profile-range-mpi2-t0p05002-r3_cp/0010-restart-0.rd/data",
+      "copy": ".archive/KGD-fine-controller-recovery-20261209-r1/before-stop/build/reference-model/wilson-landis/KGD-fine-profile-range-mpi2-t0p05002-r3_cp/0010-restart-0.rd/data",
+      "sha256": "e5a75f72e7cf0e89a8377f7110e7f7254b5100d18532eaba9cc7ca50254bb80a"
+    },
+    {
+      "source": "build/reference-model/wilson-landis/KGD-fine-profile-range-mpi2-t0p05002-r3_cp/0010-restart-0.rd/header",
+      "copy": ".archive/KGD-fine-controller-recovery-20261209-r1/before-stop/build/reference-model/wilson-landis/KGD-fine-profile-range-mpi2-t0p05002-r3_cp/0010-restart-0.rd/header",
+      "sha256": "147e4ed5d599afe6d6a0b6578d805aafd56a7100306307287602a8bdb83b4b31"
+    },
+    {
+      "source": "build/reference-model/wilson-landis/KGD-fine-profile-range-mpi2-t0p05002-r3_cp/0010-mesh.cpa.gz/1/split-1-0.gz",
+      "copy": ".archive/KGD-fine-controller-recovery-20261209-r1/before-stop/build/reference-model/wilson-landis/KGD-fine-profile-range-mpi2-t0p05002-r3_cp/0010-mesh.cpa.gz/1/split-1-0.gz",
+      "sha256": "dbed818f5085de4d6352d65b564b33761674fb7a6c9252c24b605dd3cbe67ee9"
+    },
+    {
+      "source": "build/reference-model/wilson-landis/KGD-fine-profile-range-mpi2-t0p05002-r3_cp/0010-mesh.cpa.gz/1/header.gz",
+      "copy": ".archive/KGD-fine-controller-recovery-20261209-r1/before-stop/build/reference-model/wilson-landis/KGD-fine-profile-range-mpi2-t0p05002-r3_cp/0010-mesh.cpa.gz/1/header.gz",
+      "sha256": "2af46d1e78dc69163785c104be5661a20456ec91eb59f15fbe9fb73254d81c0b"
+    },
+    {
+      "source": "build/reference-model/wilson-landis/KGD-fine-profile-range-mpi2-t0p05002-r3_cp/0010-mesh.cpa.gz/meta_data_mesh.rd/data",
+      "copy": ".archive/KGD-fine-controller-recovery-20261209-r1/before-stop/build/reference-model/wilson-landis/KGD-fine-profile-range-mpi2-t0p05002-r3_cp/0010-mesh.cpa.gz/meta_data_mesh.rd/data",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "source": "build/reference-model/wilson-landis/KGD-fine-profile-range-mpi2-t0p05002-r3_cp/0010-mesh.cpa.gz/meta_data_mesh.rd/header",
+      "copy": ".archive/KGD-fine-controller-recovery-20261209-r1/before-stop/build/reference-model/wilson-landis/KGD-fine-profile-range-mpi2-t0p05002-r3_cp/0010-mesh.cpa.gz/meta_data_mesh.rd/header",
+      "sha256": "70e855853010fe14d9c70093dcebe8d3a822efa3818ec930873f36ca16db23c1"
+    },
+    {
+      "source": "build/reference-model/wilson-landis/KGD-fine-profile-range-mpi2-t0p05002-r3_cp/0010-restart-1.rd/data",
+      "copy": ".archive/KGD-fine-controller-recovery-20261209-r1/before-stop/build/reference-model/wilson-landis/KGD-fine-profile-range-mpi2-t0p05002-r3_cp/0010-restart-1.rd/data",
+      "sha256": "b903496482ee7473d409d8ab6a69ad56e126d617da4082b05121ab75e5a3c9d5"
+    },
+    {
+      "source": "build/reference-model/wilson-landis/KGD-fine-profile-range-mpi2-t0p05002-r3_cp/0010-restart-1.rd/header",
+      "copy": ".archive/KGD-fine-controller-recovery-20261209-r1/before-stop/build/reference-model/wilson-landis/KGD-fine-profile-range-mpi2-t0p05002-r3_cp/0010-restart-1.rd/header",
+      "sha256": "6fd7c21d024dede1ff1463af264fcd4f0087e0b4c2823533a4389f7a1d3e93b4"
+    }
+  ],
+  "failed_attempt": {
+    "step": 11,
+    "dt": 156.25,
+    "iterations": 40,
+    "last_residual": 1.254977e-11
+  },
+  "physical_acceptance_claim": false
+}

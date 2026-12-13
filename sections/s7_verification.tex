@@ -1,0 +1,290 @@
+\section{Verification}
+\label{sec:verification}
+
+We verify the model in the order in which its parts are assembled. The
+constitutive reduction of Section~\ref{sec:wl-limit} is checked first,
+independently of any discretization. Two-phase transport and capillarity
+are then tested in intact material against independent solutions. Flow
+through prescribed openings tests the crack-flow closure, with and without
+the sub-element correction. A fixed crack in a two-fluid medium tests the
+damage-dependent capillary energy. Consolidation tests the coupling of
+deformation and flow. Finally, the KGD calculations test propagation driven
+by a single injected fluid against the self-similar plane-strain solution.
+Unless stated otherwise, all quantities are nondimensional.
+
+\subsection{Constitutive reduction}
+\label{sec:reduction-check}
+
+Section~\ref{sec:wl-limit} shows that the finite energy reduces to the
+Wilson--Landis poro-enthalpy as $\eta\to0$. We check this reduction both
+symbolically and numerically. A symbolic calculation confirms that the
+intact energy~\eqref{eq:intact-energy} and its mineral
+equation~\eqref{eq:intact-mineral} are recovered at $\alpha=0$, that the
+damaged Biot coefficient and storage coefficient follow
+Eq.~\eqref{eq:damaged-biot}, that the leading pressure terms equal those of
+Eq.~\eqref{eq:wl-limit-energy}, and that the finite split~\eqref{eq:finite-split}
+partitions the drained energy. All ten symbolic differences vanish
+identically.
+
+The numerical check makes no linearization. For each state it solves the
+mineral equation~\eqref{eq:mineral-equation} by a bracketed root search and
+forms the stress, fluid content, damage force and microstress by centered
+differences of the finite energy. These are then scaled by the appropriate
+power of $\eta$ and compared with the linear coefficients obtained by
+differentiating Eq.~\eqref{eq:wl-limit-energy}. The data are $K=8$, $G=3$,
+$K_s=8/0.3$, $\phi_{s0}=0.8$, $\widehat G_{cs}=0.04$, $\ell_0=0.3$ and
+$\omega=1.01$, with $\alpha=0.2$ and $0.65$ and
+$\nabla_{\mathbf X}\alpha=(0.1,-0.07,0.02)$. The displacement gradients are
+$\pm\operatorname{diag}(0.8,0.4,0.2)$, a mixed tension--compression state
+and an infinitesimal rotation, each with $\widehat p=0.3$.
+Table~\ref{tab:reduction} shows that the differences decrease in proportion
+to $\eta$, as expected for an expansion whose first neglected term is
+$O(\eta)$ relative to the retained term. The intact finite energy, the damage
+independence of the compressive energy and frame indifference under a finite
+rotation are reproduced to $1.4\times10^{-15}$ or better.
+
+\begin{table}[htbp]
+ \centering
+ \caption{Maximum absolute differences between the finite constitutive
+ response and the Wilson--Landis limit, over the eight states of
+ Section~\ref{sec:reduction-check}. Energy, damage force and microstress are
+ divided by $\eta^2$; stress and fluid content are divided by $\eta$.}
+ \label{tab:reduction}
+ \begin{tabular}{lrrr}
+  \toprule
+  Quantity & $\eta=10^{-2}$ & $\eta=10^{-3}$ & $\eta=10^{-4}$\\
+  \midrule
+  Energy & $5.17\times10^{-2}$ & $5.19\times10^{-3}$ & $5.20\times10^{-4}$\\
+  Stress & $1.47\times10^{-1}$ & $1.45\times10^{-2}$ & $1.45\times10^{-3}$\\
+  Fluid content & $5.90\times10^{-3}$ & $5.89\times10^{-4}$ & $5.89\times10^{-5}$\\
+  Damage force & $9.69\times10^{-2}$ & $9.74\times10^{-3}$ & $9.75\times10^{-4}$\\
+  Microstress & $2.82\times10^{-5}$ & $2.79\times10^{-6}$ & $2.79\times10^{-7}$\\
+  \bottomrule
+ \end{tabular}
+\end{table}
+
+\subsection{Two-phase flow in intact material}
+\label{sec:matrix-flow}
+
+\paragraph{Compression with two compressible fluids.}
+A closed box tests finite deformation, both compressible fluids and
+capillary work together. The data are $G=3$, $K=8$, $K_s=8/0.3$,
+$\phi_{s0}=0.8$, intrinsic densities $2$, $0.8$ and $1.2$ for solid, gas and
+water, fluid moduli $4$ and $8$, and $\gamma=0.05+0.1S_g^2$. Damage is held
+at $\alpha=0.35$. Starting from $\bar p_w=0.3$ and $S_g=0.25$, we prescribe
+$\mathbf F=\operatorname{diag}(0.99-0.01t,\,0.98,\,1)$ for $0\leq t\leq0.3$
+with both fluid masses fixed, for $\beta_s=0$ and $\beta_s=1/K_s$. An
+independent calculation solves the two mass constraints and the mineral
+equation for pressure and saturation at each deformation. The coupled
+solution agrees with it to $2.7\times10^{-15}$ in every field, the phase
+masses are conserved to $3.5\times10^{-15}$, and the mechanical power equals
+the rate of stored energy plus viscous heating to $6.8\times10^{-13}$. The
+assembled Jacobian agrees with finite differences to a relative
+$5.9\times10^{-8}$.
+
+\paragraph{Displacement front.}
+A unit core with porosity $0.25$, initially at gas saturation $S_g=0.1$, is
+flooded at total volume flux $0.25$ with inlet fractional flow corresponding
+to $S_g=0.9$. Both fluids are incompressible with unit densities,
+viscosities and permeability; capillary pressure is zero; and the relative
+permeabilities are $S_g^2+10^{-4}$ and $(1-S_g)^2+10^{-4}$. The solid is
+held at $\mathbf F=\mathbf I$ and $\alpha=0$ with nearly rigid grains
+($K_s=10^{14}$), so the reference is the Buckley--Leverett entropy
+solution~\cite{buckley1942}: a rarefaction followed by a shock that reaches
+the outlet at $t_*=0.719308$. The reference pressure follows by integrating
+the reciprocal total mobility. For this test we impose continuity of the
+saturation trace at interior faces with a Lagrange multiplier; the
+multiplier corrects the gas flux and the water flux by equal and opposite
+amounts, so total mass is unchanged.
+Table~\ref{tab:matrix-flow} shows that saturation and pressure errors
+decrease under joint refinement of mesh and time step and that the
+breakthrough time approaches $t_*$. The entropy viscosity holds the shock
+to a few cells without oscillation. A smooth saturation pulse transported
+by the same flux converges at rates $2.06$ and $2.63$ in $L^2$. Global
+phase-mass defects are below $10^{-13}$.
+
+\paragraph{Capillary redistribution.}
+A closed unit core with the same solid and constant unit mobilities starts
+from $S_g=0.5+0.1\cos(\pi x)$. With capillary energy $\gamma=cS_g^2/2$ and
+$c=0.2$, the capillary pressure is $\bar p_g-\bar p_w=cS_g$. In the rigid,
+incompressible limit the total volume flux vanishes and saturation obeys a
+linear diffusion equation with diffusivity $c/(2\phi)=0.4$, so
+\begin{equation}
+ S_g=0.5+0.1\cos(\pi x)\,e^{-0.4\pi^2t},\qquad
+ \bar p_w-\langle\bar p_w\rangle=-\tfrac{c}{2}\left(S_g-0.5\right).
+ \label{eq:capillary-diffusion}
+\end{equation}
+The gas and water fluxes are equal and opposite. The calculation retains
+the finite mineral equation and both fluid inventories. We then repeat it
+with a compliant mineral, $K_s=25$ and $\beta_s=1/K_s$. Redistribution
+now changes the mean pressure through the closed inventories, and the
+reference is an independent finite-volume solution of the coupled pore-
+and gas-volume balances on 512 cells. Table~\ref{tab:matrix-flow} reports
+both comparisons, including the absolute water pressure for the compliant
+mineral. The errors decrease at first order. In every case the phase-mass
+defects are below $5\times10^{-15}$, and the energy ledger closes to
+$10^{-10}$ relative to the dissipation. Figure~\ref{fig:matrix-flow} shows
+the fields.
+
+\begin{table}[htbp]
+ \centering
+ \caption{Two-phase flow in intact material under joint refinement of mesh
+ and time step. Displacement: saturation $L^1$ and pressure maximum errors at
+ $t=0.5$ and breakthrough time ($t_*=0.719308$). Capillary redistribution:
+ saturation $L^1$ and water pressure $L^2$ errors at $t=0.2$ for rigid and
+ compliant ($K_s=25$) mineral; the rigid pressure error is mean-free.}
+ \label{tab:matrix-flow}
+ \setlength{\tabcolsep}{5pt}
+ \begin{tabular}{rrrrrrrr}
+  \toprule
+  & \multicolumn{3}{c}{Displacement front} & \multicolumn{2}{c}{Rigid mineral}
+  & \multicolumn{2}{c}{Compliant mineral}\\
+  \cmidrule(lr){2-4}\cmidrule(lr){5-6}\cmidrule(lr){7-8}
+  Cells & $S_g$ & $\bar p$ & $t_b$ & $S_g$ & $\bar p_w$ & $S_g$ & $\bar p_w$\\
+  \midrule
+  16 & $6.81\times10^{-2}$ & $3.94\times10^{-2}$ & $0.6902$
+     & $4.56\times10^{-4}$ & $5.08\times10^{-5}$
+     & $4.53\times10^{-4}$ & $5.10\times10^{-5}$\\
+  32 & $3.78\times10^{-2}$ & $2.19\times10^{-2}$ & $0.7016$
+     & $2.55\times10^{-4}$ & $2.83\times10^{-5}$
+     & $2.54\times10^{-4}$ & $2.83\times10^{-5}$\\
+  64 & $2.07\times10^{-2}$ & $1.19\times10^{-2}$ & $0.7091$
+     & $1.34\times10^{-4}$ & $1.49\times10^{-5}$
+     & $1.34\times10^{-4}$ & $1.49\times10^{-5}$\\
+  \bottomrule
+ \end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+ \centering
+ \includegraphics[width=0.62\textwidth]{build/reference-model/continuous-core-flood-r1-cell-traces.pdf}\\[4pt]
+ \includegraphics[width=\textwidth]{build/application/capillary-finite-grain.pdf}
+ \caption{Two-phase flow in intact material. Top: gas displacement on 16,
+ 32 and 64 cells compared with the Buckley--Leverett entropy solution
+ (dashed): (a) saturation and (b) pressure at $t=0.5$, (c) outlet gas flux
+ and (d) errors under refinement, including the smooth pulse. Bottom: capillary
+ redistribution with a compliant mineral at $t=0.2$; saturation, absolute
+ water pressure and opposing phase fluxes compared with the independent
+ reference (dashed).}
+ \label{fig:matrix-flow}
+\end{figure}
+
+\subsection{Flow through prescribed openings}
+\label{sec:slit-flow}
+
+\paragraph{Resolved openings.}
+We first test the closure~\eqref{eq:rate-potential} in channels resolved by
+the mesh. A fully damaged strip of width $w$ at $\mathbf F=\mathbf I$
+contains gas and water at prescribed fractions, and a unit mean pressure
+gradient drives flow along it. Forty cases combine gas and water at fraction
+ratios $\phi_f/\phi=10^{-6}$, $0.25$, $0.75$ and $1$, widths $0.5$, $1$ and $2$,
+residual solid fractions down to $10^{-9}$, an intermediate-damage
+Darcy--Brinkman channel, and both $\beta_s=0$ and $\beta_s=1/K_s$. The
+largest relative difference from the fraction-weighted cubic
+law~\eqref{eq:cubic-law} is $5.9\times10^{-9}$. A second test prescribes
+phase fractions that vary across the channel and checks that fluid and
+solid test powers sum to the viscous heating; the largest weak-work defect
+is $9\times10^{-15}$. Figure~\ref{fig:slit-flow} shows both.
+
+\begin{figure}[htbp]
+ \centering
+ \includegraphics[width=\textwidth]{build/application/slit-channel-comparison.pdf}
+ \caption{Flow through resolved openings. (a) Phase volume flow against
+ phase fraction: each fluid follows the fraction-weighted cubic law for both
+ grain compliances. (b) Variable-fraction channel: fluid and solid test
+ powers sum to the viscous heating.}
+ \label{fig:slit-flow}
+\end{figure}
+
+\paragraph{Openings narrower than an element.}
+\input{sections/s7_slit_subelement}
+
+\subsection{Capillary equilibrium across a crack}
+\label{sec:capillary-band}
+
+The damage-dependent interfacial energy~\eqref{eq:crack-capillary-quadratic}
+has a simple equilibrium that tests it independently of fracture growth.
+When both phase pressures are uniform, so is the capillary pressure
+$c(\alpha)S_g=P$, and the saturation must follow $S_g=P/c(\alpha)$. Because
+the crack curvature is smaller than that of the matrix, the nonwetting gas
+collects in the crack and the matrix around it gives some up. This is the
+capillary trapping that Lee and co-workers obtain by switching the capillary
+curve with an indicator of the phase
+field~\cite{leeMikelicWheelerWick2018TwoPhase}; here it follows from the
+stored energy alone.
+
+A $6\times6$ domain contains a seed crack of half-length $1$ whose damage
+profile is held fixed. The solid is rigid, and the
+domain is closed. The data are $G=1$, $K=2.5$, $K_s=25$, $\phi_{s0}=0.8$,
+$K_g=K_w=10$, $\mu_g=\mu_w=1$, $\kappa=10$, $c_R=0.1$ and $c_F=0.05$, with a
+uniform initial saturation $S_g=0.3$. The cells are $0.1$ wide in a band
+$|y-3|\le0.75$ around the crack. Under the fixed damage only flow and
+capillarity act, so the gas mass is conserved and the stored energy can only
+decrease.
+
+Figure~\ref{fig:capillary-band} shows the relaxation. Gas moves into the
+crack, where the saturation rises from $0.30$ to $0.55$, and the matrix
+saturation away from the crack falls to $0.29$. At $t=400$ the nodal
+saturation across the crack centre differs from $P/c(\alpha)$ by at most
+$0.65\%$, and the spread of $c(\alpha)S_g$ over the cells has fallen from
+$0.52$ to $0.012$. The energy decreases at every step, and the gas mass
+changes by at most $9.6\times10^{-5}$ of its initial value.
+
+\begin{figure}[htbp]
+ \centering
+ \includegraphics[width=\textwidth]{build/application/capillary-band.pdf}
+ \caption{Capillary equilibrium across a fixed crack with
+ $c_R=0.1$ and $c_F=0.05$. (a) Gas saturation across the crack centre at
+ $t=400$ against the equilibrium $P/c(\alpha)$. (b) Relative spread of the
+ capillary pressure over the cells.}
+ \label{fig:capillary-band}
+\end{figure}
+
+\subsection{Consolidation}
+\label{sec:consolidation}
+
+The consolidation problem of \cite[Section~4.2]{wilson2016hydraulic} tests
+the coupling of deformation and single-fluid flow. A layer of thickness
+$L=200$ is loaded at $X=0$ by a fluid reservoir at pressure $p_0=10^{-4}$;
+the far face is fixed and impermeable. The data $G=1$, $\nu=0.22$,
+$\nu_u=0.26$, $B_0=0.45$, $\varphi_0=0.1$ and $\kappa=\mu_w=1$ give
+$K=1.452381$, $K_s=2.640693$ and water modulus $K_w=0.182529$. At this load
+the finite material is in its small-strain regime, and the reference is the
+classical series solution for settlement and pressure. Damage is zero, so
+$g_D=1$ and $g_S=0$ and the flow closure reduces to Darcy's law.
+Table~\ref{tab:consolidation} shows first-order decrease of the maximum
+settlement and pressure errors when the cell and time-step counts double
+together. The finest solution differs from the digitized curves of
+Wilson and Landis by at most $1.7\times10^{-3}$ in settlement and
+$2.8\times10^{-3}$ in pressure (Fig.~\ref{fig:consolidation}).
+Each cell's water mass balance closes to $1.2\times10^{-13}$.
+
+\begin{table}[htbp]
+ \centering
+ \caption{Maximum normalized errors of the finite-material consolidation
+ solution against the linear series solution.}
+ \label{tab:consolidation}
+ \begin{tabular}{rrrr}
+  \toprule
+  Cells & Time steps & Settlement & Pressure\\
+  \midrule
+  100 & 40 & $1.12\times10^{-2}$ & $3.55\times10^{-2}$\\
+  200 & 80 & $5.86\times10^{-3}$ & $1.86\times10^{-2}$\\
+  400 & 160 & $2.97\times10^{-3}$ & $9.42\times10^{-3}$\\
+  \bottomrule
+ \end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+ \centering
+ \includegraphics[width=\linewidth]{build/application/wl-consolidation.pdf}
+ \caption{Consolidation of a layer loaded through a reservoir surface:
+ (a) settlement and (b) far-face pressure. Solid curves are the present
+ calculations, dashed curves the series solution and dotted curves the
+ results of Wilson and Landis~\cite[Fig.~4]{wilson2016hydraulic}.}
+ \label{fig:consolidation}
+\end{figure}
+
+\subsection{Hydraulic fracture propagation}
+\label{sec:benchmarks}
+\input{sections/s7_kgd}

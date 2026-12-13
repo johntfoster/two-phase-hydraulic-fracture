@@ -1,0 +1,265 @@
+{
+  "created_at": "2026-12-04T17:30:34.121878+00:00",
+  "previous_goal_turn_classification": "progress: coupled equivalent-solid startup reduction and twelve-case aperture prefix",
+  "current_goal_turn_classification": "progress",
+  "completed": [
+    "Four coupled active-damage reduction cases complete with single A versus equivalent A/B: water and gas/water",
+    "Exact equality of saved damage histories; monotonicity/bounds, actual constituent scalar inventories and full phase/cell mass ledgers pass",
+    "Material-aware independent auditor regresses four previous complete saved cases with zero difference; wrong toughness rejected at inventory error3.56e-5 against2e-10 tolerance"
+  ],
+  "scope": "Same finite theory, app9e, intrinsic shear, parent EG/EV and Q2 displacement. Verification data use rate1 and Gc2.5e-5; no source fit. Small nonzero damage growth, not resolved crack propagation or mesh/time convergence.",
+  "bindings": {
+    "validation/evidence/reference-model/transient-growing-damage-solid-reduction-r2.json": "72eae688c9edff98d1bd5960efaf7c21af17e30b4dfd9e819b77f385953ab648",
+    "validation/evidence/reference-model/growing-damage-solid-reduction-history-and-negative-control-r2.json": "71c6c80117009db12bcdfc86b8e0ebaf9321704f40047e91e1248a97fc0e0729",
+    "validation/evidence/reference-model/configured-finite-well-auditor-regression-r2.json": "f21dbb331d79a41f6026666fc4860d3ffa334e64abc6ee2f8cdba7f13668ad2a",
+    ".agent-runtime/transient-growing-damage-solid-reduction-r2.log": "01be95773b09e8bbfd8c53cf3fdeb976c4f8b3bdda5bd19293c92b49925d0735",
+    "references/notes/transient-equivalent-solid-reduction.md": "012d0d4ff29a329191a475bebcba00a35143fbdc30f1cbe0dd3dedece33458ef",
+    "validation/README.md": "03d934cff93cdafa88603cbaeedc4ecc961fd192276ea63e1b91f6d11e0f1b52",
+    "validation/verification-matrix.md": "561fb7b7af84d003089626df5ca84ba88f2b4ade08cec0c09cc802f4ebfffd29",
+    "validation/reference_model/verify_growing_damage_solid_reduction.py": "e66bd88697ce9057fa59456d45cc801593eea3df2d8b96694b3badf8da2772f8",
+    "validation/reference_model/verify_configured_finite_well_transport.py": "587b4487657ef88c45bf59ec41adc2ab3225fc247a61416bd4f24b5ba3943237",
+    "validation/reference_model/verify_configured_finite_well_auditor.py": "906a9eb27a44290785586945f589a79e0cd854c6ac1734cdc01acde49766ff90",
+    "validation/reference_model/verify_growing_solid_history.py": "b70a7ba26bebc41a99abd34b99c2ae6c73af3024731e7fbe55d4824366b4d239"
+  },
+  "damage_growths": [
+    {
+      "case": "transient-growing-solid-reduction-r2-water-AB",
+      "growth": 4.5467135921732627e-05
+    },
+    {
+      "case": "transient-growing-solid-reduction-r2-water-A",
+      "growth": 4.5467135921732627e-05
+    },
+    {
+      "case": "transient-growing-solid-reduction-r2-gas-water-AB",
+      "growth": 3.631964697811685e-05
+    },
+    {
+      "case": "transient-growing-solid-reduction-r2-gas-water-A",
+      "growth": 3.631964697811685e-05
+    }
+  ],
+  "maximum_saved_field_difference": 6.945138908420745e-14,
+  "maximum_damage_history_difference": 0.0,
+  "maximum_scalar_energy_difference": 4.336808689942018e-19,
+  "maximum_constituent_inventory_defect": 4.163336342344337e-16,
+  "maximum_global_phase_mass_defect": 6.560711002245867e-11,
+  "maximum_element_phase_mass_rate_defect": 1.3574700214530633e-09,
+  "minimum_volume_pore_fraction": 0.19995096038294857,
+  "negative_control": {
+    "case": "transient-growing-solid-reduction-r2-water-AB",
+    "rejected": true,
+    "wrong_reference_toughness": 0.0025,
+    "actual_toughness": 2.5e-05,
+    "failed_assertion": "assert inventory_defect < 2e-10",
+    "independent_inventory_defect": 3.561608423288676e-05,
+    "required_inventory_tolerance": 2e-10,
+    "scope": "Material-data mismatch in the independent reconstruction is rejected; no simulation was modified"
+  },
+  "controllers": {
+    "3550153": {
+      "present": true,
+      "state": "S",
+      "birth": "45755051"
+    },
+    "3561896": {
+      "present": true,
+      "state": "S",
+      "birth": "45774533"
+    },
+    "3620439": {
+      "present": true,
+      "state": "S",
+      "birth": "45848506"
+    },
+    "3793637": {
+      "present": true,
+      "state": "S",
+      "birth": "46047599"
+    },
+    "3833540": {
+      "present": true,
+      "state": "S",
+      "birth": "46121727"
+    },
+    "3443277": {
+      "present": true,
+      "state": "R",
+      "birth": "45562837"
+    },
+    "2972454": {
+      "present": true,
+      "state": "S",
+      "birth": "44539555"
+    },
+    "3110899": {
+      "present": true,
+      "state": "S",
+      "birth": "44929760"
+    }
+  },
+  "fullrange_state": {
+    "status": "running_flow",
+    "pid": 3793637,
+    "completed": [
+      "orientation-fullrange-v1-k00-p1q0",
+      "orientation-fullrange-v1-k00-p2q1",
+      "orientation-fullrange-v1-k00-p1q1",
+      "orientation-fullrange-v1-k01-p1q0",
+      "orientation-fullrange-v1-k01-p2q1",
+      "orientation-fullrange-v1-k01-p1q1",
+      "orientation-fullrange-v1-k02-p1q0",
+      "orientation-fullrange-v1-k02-p2q1",
+      "orientation-fullrange-v1-k02-p1q1",
+      "orientation-fullrange-v1-k03-p1q0",
+      "orientation-fullrange-v1-k03-p2q1",
+      "orientation-fullrange-v1-k03-p1q1",
+      "orientation-fullrange-v1-k04-p1q0",
+      "orientation-fullrange-v1-k04-p2q1",
+      "orientation-fullrange-v1-k04-p1q1",
+      "orientation-fullrange-v1-k05-p1q0",
+      "orientation-fullrange-v1-k05-p2q1",
+      "orientation-fullrange-v1-k05-p1q1"
+    ],
+    "plan_sha256": "623de52b28e3efbce16d220038ac36682890424c3612f4541c5598a50d636325",
+    "updated_at": "2026-12-04T17:30:17.196967+00:00",
+    "case": "orientation-fullrange-v1-k06-p1q0",
+    "child_pid": 3903348,
+    "command": [
+      ".agent/shared/skills/setup-moose-conda/scripts/moose_conda_env.sh",
+      "run",
+      "--",
+      "python3",
+      ".agent-runtime/orientation-fullrange-cohort-v1/validation/reference_model/wilson_landis/orientation.py",
+      "--name",
+      "orientation-fullrange-v1-k06-p1q0",
+      "--p",
+      "1",
+      "--q",
+      "0",
+      "--opening",
+      "0.00128",
+      "--spacing",
+      ".25",
+      "--half-width",
+      "4",
+      "--repeat",
+      "96",
+      "--printed-trace",
+      "--app",
+      "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/wide-storage-cohort/moose_app/four_phase_fracture-opt"
+    ],
+    "log": ".agent-runtime/orientation-fullrange-v1-k06-p1q0-flow.log"
+  },
+  "fine_restart_state": {
+    "status": "verified_wait_for_four_workers",
+    "pid": 3833540,
+    "case": "kgd-printed-viscosity-R40-h0p2-L7-recovered-fields-storagewide-t0p001",
+    "updated_at": "2026-12-04T17:30:32.039594+00:00",
+    "staging_sha256": "b6456cc81b48a1acf42567b776316ee228275d9d64d172f8e08dba1636a0e50d",
+    "actual_app_workers": [
+      {
+        "pid": 3407413,
+        "state": "R",
+        "birth": "45482444"
+      },
+      {
+        "pid": 3407414,
+        "state": "R",
+        "birth": "45482444"
+      },
+      {
+        "pid": 3407415,
+        "state": "R",
+        "birth": "45482444"
+      },
+      {
+        "pid": 3407416,
+        "state": "R",
+        "birth": "45482444"
+      },
+      {
+        "pid": 3540820,
+        "state": "R",
+        "birth": "45743207"
+      },
+      {
+        "pid": 3542261,
+        "state": "R",
+        "birth": "45744084"
+      },
+      {
+        "pid": 3553153,
+        "state": "R",
+        "birth": "45761028"
+      },
+      {
+        "pid": 3553154,
+        "state": "R",
+        "birth": "45761028"
+      },
+      {
+        "pid": 3553155,
+        "state": "R",
+        "birth": "45761028"
+      },
+      {
+        "pid": 3553156,
+        "state": "R",
+        "birth": "45761028"
+      },
+      {
+        "pid": 3563240,
+        "state": "R",
+        "birth": "45776088"
+      },
+      {
+        "pid": 3563241,
+        "state": "R",
+        "birth": "45776088"
+      },
+      {
+        "pid": 3836580,
+        "state": "R",
+        "birth": "46125317"
+      },
+      {
+        "pid": 3836581,
+        "state": "R",
+        "birth": "46125317"
+      }
+    ],
+    "required_workers": 4,
+    "reserved_orientation_worker": 1
+  },
+  "latest_saved_states": {
+    "kgd-printed-viscosity-R400-h0p5-storage-adaptive-restart1-t0p1": {
+      "path": "build/reference-model/wilson-landis/kgd-printed-viscosity-R400-h0p5-storage-adaptive-restart1-t0p1.csv",
+      "states": 20,
+      "last_time": 0.060359375
+    },
+    "finite-well-gas-water-n16-dt0p005-fixedstart-mpi2-t3p2": {
+      "path": "build/reference-model/finite-well-gas-water-n16-dt0p005-fixedstart-mpi2-t3p2.csv",
+      "states": 202,
+      "last_time": 1.005
+    },
+    "merger-printed-storagewide-h1-sigma0-mpi2-preflight": {
+      "path": "build/reference-model/wilson-landis/merger-printed-storagewide-h1-sigma0-mpi2-preflight.csv",
+      "states": 4,
+      "last_time": 0.003
+    },
+    "figure5-a5-h0p2-lobatto9-through-peak": {
+      "path": "build/reference-model/wilson-landis/figure5-a5-h0p2-lobatto9-through-peak.csv",
+      "states": 38,
+      "last_time": 0.48125
+    },
+    "figure5-a10-h0p2-lobatto7-stable-storage-through-peak": {
+      "path": "build/reference-model/wilson-landis/figure5-a10-h0p2-lobatto7-stable-storage-through-peak.csv",
+      "states": 25,
+      "last_time": 0.15
+    }
+  },
+  "dossier_remains45_pages": true,
+  "original_nonactivating_high_rate_case_preserved": ".archive/20261203-previous-work/growing-solid-reduction-driver-versions/r1",
+  "remaining": "Full published ranges, source geometry/domain and convergence, gas time/spatial convergence and final scientific/editorial acceptance remain open"
+}

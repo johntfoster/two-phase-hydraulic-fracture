@@ -1,0 +1,41 @@
+{
+  "stage": "all_historical_native_compatibility_gates_passed",
+  "passed": true,
+  "source_handle": {
+    "pid": 974761,
+    "birth_ticks": 15367794
+  },
+  "started_unix": 1796701527.8219924,
+  "stages": [
+    {
+      "stage": "source_physics_audits",
+      "command": [
+        "/home/jfoster/miniconda3/envs/moose/bin/python3",
+        ".agent-runtime/audit-WL-native-historical-source-r1.py"
+      ],
+      "exit_code": 0
+    },
+    {
+      "stage": "three_native_executions",
+      "command": [
+        "/home/jfoster/miniconda3/envs/moose/bin/python3",
+        "validation/reference_model/wilson_landis/probe_unused_gradient_historical_native.py",
+        "WL-native-historical-source-r1",
+        "--source-audit",
+        "WL-native-historical-source-r1-audit-pipeline-r1",
+        "--name",
+        "WL-native-historical-probe-r1"
+      ],
+      "exit_code": 0
+    },
+    {
+      "stage": "native_physics_and_field_audits",
+      "command": [
+        "/home/jfoster/miniconda3/envs/moose/bin/python3",
+        ".agent-runtime/audit-WL-native-historical-probe-r1-all.py"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "observed_unix": 1796701939.0867834
+}

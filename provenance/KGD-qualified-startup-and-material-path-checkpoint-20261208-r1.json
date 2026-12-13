@@ -1,0 +1,209 @@
+{
+  "recorded_utc": "2026-12-08T18:29:02.637298+00:00",
+  "goal_status": "active",
+  "previous_goal_turn_classification": "verified wait: actual KGD and material-path workers inspected alive",
+  "this_goal_turn_classification": "progress: verified corrected temporal comparison, reconciled live workers and recorded evidence in matrix and checkpoint",
+  "startup_timestep": {
+    "comparison": "validation/evidence/reference-model/KGD-startup-fixed-step-comparison-r3.json",
+    "passed": true,
+    "both_complete_startup_histories_pass_all_six_original_gates": true,
+    "comparison_endpoint": 0.00102,
+    "comparison_steps": [
+      0.001,
+      0.0005
+    ],
+    "field_relative_L2": {
+      "pressure": 1.1363936871177674e-07,
+      "displacement_increment": 1.4236093573742006e-08,
+      "relative_volume_flux": 1.0809050731226612e-05,
+      "damage": 2.443146465560514e-09
+    },
+    "maximum_absolute_damage_difference": 1.8603410974796859e-09,
+    "targets_unchanged": true,
+    "temporal_order_established": false,
+    "propagation_time_convergence_verified": false,
+    "metadata_disposition": "validation/evidence/reference-model/KGD-startup-timestep-metadata-disposition-r1.json"
+  },
+  "verified_live_cases": [
+    {
+      "case": "KGD-time-qualified-adaptive-prefix-r2",
+      "worker_pid": 1113144,
+      "mpi_pid": 1113130,
+      "birth_ticks": 20642101,
+      "state": "R",
+      "user_ticks": 28589,
+      "system_ticks": 11753,
+      "tracer_pid": 0,
+      "affinity": [
+        0
+      ],
+      "command": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/damaged-grain-compliance-cohort-r1/moose_app/four_phase_fracture-opt --n-threads=1 -i .agent-runtime/reference-model/wilson-landis/KGD-time-qualified-adaptive-prefix-r2/flow.i --recover /home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.archive/KGD-time-qualified-adaptive-prefix-r2-native-source/0004 Outputs/file_base=build/reference-model/wilson-landis/KGD-time-qualified-adaptive-prefix-r2 ",
+      "loaded_library_sha256": {
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/damaged-grain-compliance-cohort-r1/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "f79f04a964e664433c6c673316f7dcf7b783399ac11807743939f6bba34284a5"
+      },
+      "last_saved_Exodus_time": 1020.0,
+      "saved_frames": 5,
+      "last_logged_trial_step": [
+        "5",
+        "1520",
+        "500"
+      ],
+      "last_completed_jacobian_seconds": 69.72,
+      "frozen_log": ".agent-runtime/KGD-qualified-startup-and-material-path-checkpoint-20261208-r1/KGD-time-qualified-adaptive-prefix-r2.log",
+      "complete_history_qualified": false
+    },
+    {
+      "case": "KGD-porosity-path-eta0p005-pressure-rows-short-r1",
+      "worker_pid": 1090724,
+      "mpi_pid": 1090697,
+      "birth_ticks": 20629054,
+      "state": "R",
+      "user_ticks": 40257,
+      "system_ticks": 12259,
+      "tracer_pid": 0,
+      "affinity": [
+        4
+      ],
+      "command": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/damaged-grain-compliance-cohort-r1/moose_app/four_phase_fracture-opt --n-threads=1 -i .agent-runtime/reference-model/wilson-landis/KGD-porosity-path-eta0p005-pressure-rows-short-r1/flow.i Outputs/file_base=build/reference-model/wilson-landis/KGD-porosity-path-eta0p005-pressure-rows-short-r1 ",
+      "loaded_library_sha256": {
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/damaged-grain-compliance-cohort-r1/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "f79f04a964e664433c6c673316f7dcf7b783399ac11807743939f6bba34284a5"
+      },
+      "last_saved_Exodus_time": 0.0,
+      "saved_frames": 1,
+      "last_logged_trial_step": [
+        "1",
+        "80",
+        "80"
+      ],
+      "last_completed_jacobian_seconds": 73.03,
+      "frozen_log": ".agent-runtime/KGD-qualified-startup-and-material-path-checkpoint-20261208-r1/KGD-porosity-path-eta0p005-pressure-rows-short-r1.log",
+      "complete_history_qualified": false
+    },
+    {
+      "case": "KGD-preserved-porosity-pressure-rows-full-toughness-r1",
+      "worker_pid": 257779,
+      "mpi_pid": 257765,
+      "birth_ticks": 20088479,
+      "state": "R",
+      "user_ticks": 578022,
+      "system_ticks": 13463,
+      "tracer_pid": 0,
+      "affinity": [
+        1
+      ],
+      "command": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/damaged-grain-compliance-cohort-r1/moose_app/four_phase_fracture-opt --n-threads=1 -i .agent-runtime/reference-model/wilson-landis/KGD-preserved-porosity-pressure-rows-full-toughness-r1/flow.i --recover /home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.archive/KGD-preserved-porosity-pressure-rows-full-toughness-r1-native-source/0002 Outputs/file_base=build/reference-model/wilson-landis/KGD-preserved-porosity-pressure-rows-full-toughness-r1 ",
+      "loaded_library_sha256": {
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/damaged-grain-compliance-cohort-r1/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "f79f04a964e664433c6c673316f7dcf7b783399ac11807743939f6bba34284a5"
+      },
+      "last_saved_Exodus_time": 174.99084799999997,
+      "saved_frames": 10,
+      "last_logged_trial_step": [
+        "10",
+        "217.989",
+        "42.9982"
+      ],
+      "last_completed_jacobian_seconds": 70.16,
+      "frozen_log": ".agent-runtime/KGD-qualified-startup-and-material-path-checkpoint-20261208-r1/KGD-preserved-porosity-pressure-rows-full-toughness-r1.log",
+      "complete_history_qualified": false
+    },
+    {
+      "case": "WL-viscosity-qualified-unused-gradient-target12-t6-r2",
+      "worker_pid": 1961700,
+      "mpi_pid": 1961689,
+      "birth_ticks": 16994351,
+      "state": "R",
+      "user_ticks": 3452714,
+      "system_ticks": 31200,
+      "tracer_pid": 0,
+      "affinity": [
+        6
+      ],
+      "command": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/fraction-gradient-elision-cohort-r2/moose_app/four_phase_fracture-opt --n-threads=1 -i .agent-runtime/reference-model/wilson-landis/WL-viscosity-qualified-unused-gradient-target12-t6-r2/flow.i --recover /home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.archive/WL-viscosity-qualified-unused-gradient-target12-t6-r2-native-source/0072 Outputs/file_base=build/reference-model/wilson-landis/WL-viscosity-qualified-unused-gradient-target12-t6-r2 ",
+      "loaded_library_sha256": {
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/fraction-gradient-elision-cohort-r2/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "c9da357938612ff358132c3dc45de695a745f98daf73c3b662e35a6c8ddc1358"
+      },
+      "last_saved_Exodus_time": 53322.187439154586,
+      "saved_frames": 107,
+      "last_logged_trial_step": [
+        "107",
+        "53350.3",
+        "28.1206"
+      ],
+      "last_completed_jacobian_seconds": 62.05,
+      "frozen_log": ".agent-runtime/KGD-qualified-startup-and-material-path-checkpoint-20261208-r1/WL-viscosity-qualified-unused-gradient-target12-t6-r2.log",
+      "complete_history_qualified": false
+    }
+  ],
+  "queues": [
+    {
+      "queue": "KGD-time-qualified-adaptive-forward-r2",
+      "stage": "adaptive_prefix",
+      "frozen_state": ".agent-runtime/KGD-qualified-startup-and-material-path-checkpoint-20261208-r1/KGD-time-qualified-adaptive-forward-r2-state.json"
+    },
+    {
+      "queue": "KGD-porosity-path-startup-r1",
+      "stage": "fresh_coupled_startup",
+      "frozen_state": ".agent-runtime/KGD-qualified-startup-and-material-path-checkpoint-20261208-r1/KGD-porosity-path-startup-r1-state.json"
+    }
+  ],
+  "material_path": {
+    "B0_to_porosity_fixed": true,
+    "revised_eta0p005_coupled_startup": "live; physical gates pending",
+    "shared_eta0p01_baseline_unchanged": true,
+    "propagated_material_limit_verified": false
+  },
+  "canonical_manuscript": {
+    "pages": 66,
+    "manifest": "validation/evidence/reference-model/joint-undrained-limit-r1-manuscript.json",
+    "all12figure_artifacts_and_page_bindings_unchanged": true
+  },
+  "item9": {
+    "verified_physical_opening_range": null,
+    "near_tip_resolution_limit": null,
+    "propagating_approximately8_finer_gate": "outstanding"
+  },
+  "item10": {
+    "matched_WL_beta_s": 0,
+    "physical_mineral_Ks_Pa": 30000000000.0,
+    "physical_mineral_compliance_retained": true
+  },
+  "user_core_flood_scope_untouched": true,
+  "gas_water_fracture_production_deferred": true,
+  "full_KGD_agreement_verified": false,
+  "full_goal_completed": false,
+  "next": [
+    "Complete adaptive prefix and unchanged original six physical gates before full continuation.",
+    "Complete revised material-path startup and compare matched injected-volume states.",
+    "Full KGD opening/pressure/length comparisons, propagation convergence and physical opening-resolution tests remain outstanding."
+  ],
+  "bindings": {
+    "validation/evidence/reference-model/KGD-startup-fixed-step-comparison-r3.json": "714d07beb9e39b49213d556c6980c2cdeba3433e486b18d878fa9f7c049d081d",
+    "validation/evidence/reference-model/KGD-startup-fixed-dt1e-3-original-audits-r1-execution.json": "4d05c959ac6d7372612d392b3482011fc3e1d94bdfff11933b2737a9a534b5d5",
+    "validation/evidence/reference-model/KGD-startup-fixed-dt1e-3-original-audits-r1-common-damage.json": "604c9e9f367bff2c2742da0b1c600fec5031f278a0c171985f87bc1ec418d9c5",
+    "validation/evidence/reference-model/KGD-startup-fixed-dt1e-3-original-audits-r1-damage-history.json": "83595fa8aa0c99f419b606fbf95f31d2dbcdbad9f410a5f8f6c97067f037e7ee",
+    "validation/evidence/reference-model/KGD-startup-fixed-dt1e-3-original-audits-r1-mass.json": "aa6e6b31d2f8b3c1ba59202f5af5c2f6fe7f35a6c9e356e2c215a8c3d1397733",
+    "validation/evidence/reference-model/KGD-startup-fixed-dt1e-3-original-audits-r1-admissibility.json": "bbda9b9fa882d768fae60842086d2e47d8c6ebfc3fc24653955187376e280034",
+    "validation/evidence/reference-model/KGD-startup-fixed-dt1e-3-original-audits-r1-work.json": "b83d74c7be95098e197d14e8ee8d92ec78eebde0d06eadf26f78fce5542f5b4a",
+    "validation/evidence/reference-model/KGD-startup-fixed-dt1e-3-original-audits-r1-matrix-storage.json": "ecc13f9b5497ee3a045c73e846b28ff397687d99bac4476e51d3ad5df095e65e",
+    "validation/evidence/reference-model/KGD-startup-fixed-dt5e-4-original-audits-r1-execution.json": "9aa08a2cf232f58361c70f319caf677faf278785a3778167a7d1167691106389",
+    "validation/evidence/reference-model/KGD-startup-fixed-dt5e-4-original-audits-r1-common-damage.json": "7a15449a7a6b11450fb7bdc8337d21dccca1a9cd5475e8ab3c1ed5cd4b4bb4cf",
+    "validation/evidence/reference-model/KGD-startup-fixed-dt5e-4-original-audits-r1-damage-history.json": "d6f70e18608ba38b1b92fc213304c11a7e4f92801f4673a66c32286cae8011a1",
+    "validation/evidence/reference-model/KGD-startup-fixed-dt5e-4-original-audits-r1-mass.json": "1af0628d4a7b247e74007f13912b6f6faac16f8d9849b969db9832bc44bf4900",
+    "validation/evidence/reference-model/KGD-startup-fixed-dt5e-4-original-audits-r1-admissibility.json": "6a0050b3c6cdf7be4ee21aac0a3bb0d0bc40a185e465ba283294cadb76de218c",
+    "validation/evidence/reference-model/KGD-startup-fixed-dt5e-4-original-audits-r1-work.json": "531cbd95b98f21074daec153dd2b9412a28fbab4c1376c17d2fe042e61ae2e46",
+    "validation/evidence/reference-model/KGD-startup-fixed-dt5e-4-original-audits-r1-matrix-storage.json": "33a0e3284c08e1c23e35d205355e36138d5d6c74946dafc4212c21899f0a8dbf",
+    ".agent-runtime/KGD-qualified-startup-and-material-path-checkpoint-20261208-r1/KGD-time-qualified-adaptive-prefix-r2.log": "0eb8adb044dca625ead12060f16bfac2f7f37642de16d8f79d8f7b3cf6e0cc36",
+    ".agent-runtime/KGD-qualified-startup-and-material-path-checkpoint-20261208-r1/KGD-porosity-path-eta0p005-pressure-rows-short-r1.log": "f7ba576530b173870e6dc078e40483b13eae8748b375705b74726a2c8618e6ec",
+    ".agent-runtime/KGD-qualified-startup-and-material-path-checkpoint-20261208-r1/KGD-preserved-porosity-pressure-rows-full-toughness-r1.log": "03cbdca681cea5d3ddf4088bb6b131c637c447ed6aa10a277c18471c61f598be",
+    ".agent-runtime/KGD-qualified-startup-and-material-path-checkpoint-20261208-r1/WL-viscosity-qualified-unused-gradient-target12-t6-r2.log": "4d4ac3cb344b77bba2ed675070e24467f77f493b5be885942a8bafe8fac88633",
+    ".agent-runtime/KGD-qualified-startup-and-material-path-checkpoint-20261208-r1/KGD-time-qualified-adaptive-forward-r2-state.json": "976f3e46ca0a41bcd4233bdf638403bf97f37c9fcb67f515ef2e7fd704be927c",
+    ".agent-runtime/KGD-qualified-startup-and-material-path-checkpoint-20261208-r1/KGD-porosity-path-startup-r1-state.json": "fe12dcd1c3dd533edcf1a48605450a406e60086e5fc7340bb6f1d2e291788a8e",
+    ".agent-runtime/KGD-qualified-startup-and-material-path-checkpoint-20261208-r1/goal-checkpoint-before.json": "50f1279dc0d58d5887b824cfd294615b336c08d7174870db6c671a10cffc37cd",
+    ".agent-runtime/KGD-qualified-startup-and-material-path-checkpoint-20261208-r1/verification-matrix.md-before": "f29e8cfefb87a2c2b93677a6f88c1be169a901f0376e2fc26580b7857574ea61",
+    ".agent-runtime/KGD-qualified-startup-and-material-path-checkpoint-20261208-r1/active-work-now.md-before": "816c79a4c95f612b7a2263e7f75acf4c8c5ba879468b1316e288f896fce96a3c",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/record-KGD-qualified-startup-checkpoint-20261208-r1.py": "a55a7b7704e18cf4d11022d4595eaa71e84c07ea38df41e6b95c875e98e22c53",
+    "validation/evidence/reference-model/KGD-startup-timestep-metadata-disposition-r1.json": "a24a3a6abdee4cf3b8a0eb0192c5ba3bfa9a59decaf37f89be4c2c45554a21e8",
+    "validation/evidence/reference-model/joint-undrained-limit-r1-manuscript.json": "bde08a7ec052e176dbdd8b5785d7b3373adad6ab74af1e3c4455df0d6b05ea11",
+    "agent_workflows/kgd-startup-time-qualification.md": "cb95770fd635ab83fc165da38b098fe32a48ccf4c53b949715c52dcaec45ba1e"
+  }
+}

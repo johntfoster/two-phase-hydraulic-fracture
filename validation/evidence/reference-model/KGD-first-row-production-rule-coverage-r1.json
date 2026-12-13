@@ -1,0 +1,96 @@
+{
+  "scope": "Measure whether the production Gauss sites sample normal compression.\n\nUse the qualified fixed field from the existing integration study. Distinguish\nthe first-element normal displacement trace from physical crack aperture.\nThis diagnostic does not establish the effect on solved inlet pressure.\n",
+  "passed": true,
+  "source_case": "KGD-coarse-temporal-dt0p005-to0p292743-r1",
+  "production_quadrature_order": "FIFTH",
+  "production_points_per_axis": 3,
+  "aligned_normal_direction": "reference/current y; F_yy is measured directly",
+  "first_element_symmetry_edge_gradient_zero_fraction": 0.897938398938399,
+  "first_element_trace_is_not_physical_aperture": true,
+  "production_last_normal_site_precedes_trace_gradient_zero": true,
+  "records": [
+    {
+      "points_per_axis": 3,
+      "maximum_normal_reference_coordinate_fraction": 0.8872983346207417,
+      "selected_cells": 40,
+      "minimum_normal_stretch": 1.00000104043341,
+      "normal_compression_sample_count": 0,
+      "cells_with_sampled_normal_compression": 0,
+      "sampled_compressed_reference_area": 0.0,
+      "first_cell_minimum_normal_stretch": 1.0000026654060843,
+      "first_cell_compression_sample_count": 0
+    },
+    {
+      "points_per_axis": 5,
+      "maximum_normal_reference_coordinate_fraction": 0.9530899229693319,
+      "selected_cells": 40,
+      "minimum_normal_stretch": 0.9999861792449971,
+      "normal_compression_sample_count": 183,
+      "cells_with_sampled_normal_compression": 37,
+      "sampled_compressed_reference_area": 1.085190946580973,
+      "first_cell_minimum_normal_stretch": 0.9999861792449971,
+      "first_cell_compression_sample_count": 5
+    },
+    {
+      "points_per_axis": 12,
+      "maximum_normal_reference_coordinate_fraction": 0.9907803171233596,
+      "selected_cells": 40,
+      "minimum_normal_stretch": 0.9999767341694346,
+      "normal_compression_sample_count": 881,
+      "cells_with_sampled_normal_compression": 37,
+      "sampled_compressed_reference_area": 0.7073074310233245,
+      "first_cell_minimum_normal_stretch": 0.9999767341694346,
+      "first_cell_compression_sample_count": 24
+    }
+  ],
+  "first_element_edge_records": [
+    {
+      "points_per_axis": 3,
+      "normal_stretches": [
+        1.0001967773282494,
+        1.0000997218438776,
+        1.0000026663595059
+      ],
+      "any_normal_compression_sampled": false
+    },
+    {
+      "points_per_axis": 5,
+      "normal_stretches": [
+        1.0002132644491688,
+        1.0001671910207885,
+        1.0000997218438776,
+        1.0000322526669667,
+        0.9999861792385865
+      ],
+      "any_normal_compression_sampled": true
+    },
+    {
+      "points_per_axis": 12,
+      "normal_stretches": [
+        1.000222709518083,
+        1.0002130060106325,
+        1.0001961891796285,
+        1.000173311662679,
+        1.0001458104287118,
+        1.0001154133509615,
+        1.0000840303367937,
+        1.0000536332590437,
+        1.0000261320250763,
+        1.000003254508127,
+        0.9999864376771229,
+        0.9999767341696724
+      ],
+      "any_normal_compression_sampled": true
+    }
+  ],
+  "coupled_pressure_effect_verified": false,
+  "full_quadrature_convergence_verified": false,
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/check_first_row_rule_coverage_r1.py": "f4a4756de6d518d2bbb009cbf49b953b81b10e147831972327acea42d3768b0f",
+    "validation/evidence/reference-model/KGD-first-row-split-quadrature-r1.json": "7241e84e1014d030489a1bf9bcfabaf2b4f6145792dcbcca2604c44b8ea75d69",
+    "validation/evidence/reference-model/KGD-coarse-temporal-dt0p005-to0p292743-r1.json": "047cbd45d651faca29943c8adb87c3930f13e2c2c371b0a29d0275a34d26b4da",
+    "build/reference-model/wilson-landis/KGD-coarse-temporal-dt0p005-to0p292743-r1.e": "befd16c04c5a13a65b503e05ff3de681f678385ab2368bd8337931ce7f959675",
+    ".agent-runtime/reference-model/wilson-landis/KGD-coarse-temporal-dt0p005-to0p292743-r1/flow.i": "bf65f1014c4c4746f32bb175afaf64cbc593eaf986bea62c54da6b258a6b85b4",
+    "validation/evidence/reference-model/KGD-first-row-production-rule-coverage-r1-plan.json": "8780a67ae721623430a9f523b58ab27e9971a119db8177870b6c0bf361981a8a"
+  }
+}

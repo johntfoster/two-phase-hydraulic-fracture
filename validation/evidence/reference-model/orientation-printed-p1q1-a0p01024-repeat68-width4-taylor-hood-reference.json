@@ -1,0 +1,47 @@
+{
+  "scope": "Independent finite prescribed-geometry Taylor\u2013Hood Q2/Q1 flow reference; no production discretization or solid-law change",
+  "case": "orientation-printed-p1q1-a0p01024-repeat68-width4",
+  "pressure_space": "Continuous Q1 without constant enrichment or EG numerical flux; pressure multiplier of current divergence",
+  "boundary": "Same closed far walls and prescribed reservoir pressure traction. Natural velocity trace supplies the continuous mass boundary term; no additional pressure-penalty boundary flux.",
+  "parameters": {
+    "lattice_p": 1,
+    "lattice_q": 1,
+    "angle_degrees": 45.0,
+    "opening": 0.01024,
+    "spacing": 0.25,
+    "half_width": 4.0,
+    "repeat": 68,
+    "length": 24.041630560342615,
+    "fully_damaged_band": [
+      -0.2651650429449553,
+      0.2651650429449553
+    ],
+    "critical_stretch": 1.0001,
+    "damage_decay_length": 2.0,
+    "nominal_pressure_gradient": -1.0,
+    "mineral_bulk": 100000000000000.0,
+    "displacement": "Q1 step interpolated exactly into continuous Q2; full Q2 physical deformation",
+    "boundary": "Finite reservoirs p=-x, pressure-only fluid traction; closed far walls; no periodic identification",
+    "closure": "Named legacy comparison with corner aperture; sole active finite solid material",
+    "linear_solver": "MUMPS with ICNTL14=400 workspace allowance",
+    "pressure_penalty": 4.0,
+    "printed_trace": true
+  },
+  "reference_mean_flow": 1.000488365581391e-07,
+  "moose_EG_mean_flow": 9.966211013959423e-08,
+  "poiseuille": 8.947848533333335e-08,
+  "reference_relative_poiseuille_error": 0.11813288060731142,
+  "EG_relative_reference_difference": -0.0038653764686222836,
+  "relative_algebraic_residual": 4.4453559169108665e-15,
+  "maximum_Q1_continuity_residual": 5.382747767451709e-15,
+  "physical_power": 2.405337185257373e-06,
+  "reservoir_power": 2.4053369643039873e-06,
+  "relative_power_defect": 9.185963912213428e-08,
+  "reference_has_elementwise_mass_ledger": false,
+  "bindings": {
+    "validation/evidence/reference-model/orientation-printed-p1q1-a0p01024-repeat68-width4.json": "42610a8eb0b9ebebcc8a6c7368450b8830d06c5844caf7fbfc3fe9945677a3e2",
+    "validation/evidence/reference-model/orientation-printed-p1q1-a0p01024-repeat68-width4-mass-work.json": "6e9e566963f7355c15240469d016c60c8d5b23da3f8a41bb88b6978eefd7b369",
+    "build/reference-model/wilson-landis/orientation/orientation-printed-p1q1-a0p01024-repeat68-width4.e": "e311a1fdc56f94918a5d94dff7ca771eb5437600f2ba9c5109deae9bf0e6d91d"
+  },
+  "driver_sha256": "e10f7f8d72383aef408636de8b31ccbbe00b8a7558ae1679ac96e21d08039b1d"
+}

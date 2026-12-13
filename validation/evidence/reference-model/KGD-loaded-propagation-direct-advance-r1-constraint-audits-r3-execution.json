@@ -1,0 +1,57 @@
+{
+  "scope": "Run the KGD physical suite with discrete damage-cone work accounted for.\n\nPreserve original short-run work results, including failures when nodes first\nreach full damage. Damage, domain and storage checks are unchanged. The mass checker uses\nsymbolic continuous-pressure trace cancellation, matching the actual DG input.\nThe work check adds the independently reconstructed endpoint constraint term\nat the original 2e-6 relative tolerance. This is an explicit audit extension;\nit does not label the original six-check suite as passed.\n",
+  "case": "KGD-loaded-propagation-direct-advance-r1",
+  "passed": true,
+  "stages": [
+    {
+      "label": "common-damage",
+      "exit_code": 0,
+      "receipt": "validation/evidence/reference-model/KGD-loaded-propagation-direct-advance-r1-original-audits-r2-common-damage.json"
+    },
+    {
+      "label": "damage-history",
+      "exit_code": 0,
+      "receipt": "validation/evidence/reference-model/KGD-loaded-propagation-direct-advance-r1-original-audits-r2-damage-history.json"
+    },
+    {
+      "label": "mass",
+      "exit_code": 0,
+      "receipt": "validation/evidence/reference-model/KGD-loaded-propagation-direct-advance-r1-stable-enrichment-mass-r1.json"
+    },
+    {
+      "label": "admissibility",
+      "exit_code": 0,
+      "receipt": "validation/evidence/reference-model/KGD-loaded-propagation-direct-advance-r1-original-audits-r2-admissibility.json"
+    },
+    {
+      "label": "work",
+      "exit_code": 0,
+      "receipt": "validation/evidence/reference-model/KGD-loaded-propagation-direct-advance-r1-stable-enrichment-constraint-work-r1.json"
+    },
+    {
+      "label": "matrix-storage",
+      "exit_code": 0,
+      "receipt": "validation/evidence/reference-model/KGD-loaded-propagation-direct-advance-r1-original-audits-r2-matrix-storage.json"
+    }
+  ],
+  "original_physical_gates_unchanged": false,
+  "physical_tolerances_unchanged": true,
+  "damage_constraint_work_accounted": true,
+  "continuous_pressure_cancelled_symbolically_on_facets": true,
+  "original_short_run_work": "validation/evidence/reference-model/KGD-loaded-propagation-direct-advance-r1-stable-enrichment-work-r1.json",
+  "original_short_run_work_passed": true,
+  "full_KGD_agreement_verified": false,
+  "bindings": {
+    "validation/evidence/reference-model/KGD-enrichment-cancellation-controls-r1.json": "0ad78bf6c1f4bd6fc5793c7e2c17074ce6aeb9ee5a316bad3f95ca49064e6d43",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/audit_kgd_stable_enrichment_mass.py": "f437e15e30bf516f8651497d54a454cc0aa935fc01482e5b6d8e73002b79efcb",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/audit_kgd_with_constraint_work_r3.py": "ed03b3c6b73b926c8500e37647de67191766851efafd42e7a01d77b2713c0432",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/verify_kgd_constraint_work_r2.py": "88fb2cfad147abcf3302093f34eb82598c1fdb9ad7119bff7b7aca135c6c6a76",
+    "validation/evidence/reference-model/KGD-loaded-propagation-direct-advance-r1-stable-enrichment-work-r1.json": "a9c762b5df85e1d2297d8bee653309f0c7e0ff14364c00a812f9d7bd49cde3a1",
+    "validation/evidence/reference-model/KGD-loaded-propagation-direct-advance-r1-original-audits-r2-common-damage.json": "8587c4deaa030bb09acbe1d9d3e57c62b953945674c08c6b9db35ccc9356d0ea",
+    "validation/evidence/reference-model/KGD-loaded-propagation-direct-advance-r1-original-audits-r2-damage-history.json": "e144fc9b88af5709704b38dfcb8e6433226ed359bb6a76585a622c83c7e6d77f",
+    "validation/evidence/reference-model/KGD-loaded-propagation-direct-advance-r1-stable-enrichment-mass-r1.json": "99b3be147edf34ae9fdb449e161c2f65c0b77e1e86fbf0e30eabb0f3e78610bb",
+    "validation/evidence/reference-model/KGD-loaded-propagation-direct-advance-r1-original-audits-r2-admissibility.json": "e0a78f0d4943337dfe84676690ba49051aee16f0800d5ec451be996f40418877",
+    "validation/evidence/reference-model/KGD-loaded-propagation-direct-advance-r1-stable-enrichment-constraint-work-r1.json": "679393dc32a6b344714aa651eed626cab6717a9078f95790639f01f037a7ac41",
+    "validation/evidence/reference-model/KGD-loaded-propagation-direct-advance-r1-original-audits-r2-matrix-storage.json": "fb39a0bc0870104938d7253e8632fec35f737709ca3dbdbc265e46f4e64b3a38"
+  }
+}

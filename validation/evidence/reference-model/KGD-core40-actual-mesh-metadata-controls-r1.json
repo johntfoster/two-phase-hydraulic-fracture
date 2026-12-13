@@ -1,0 +1,95 @@
+{
+  "scope": "Mesh metadata counted from actual QUAD9 files, with actual core-edge and prepared-field size checks. No new PDE solution or hydraulic accuracy claim.",
+  "passed": true,
+  "records": [
+    {
+      "source": "validation/evidence/reference-model/KGD-target25-core40-h0p5-preparation-r1-input.json",
+      "parameters": {
+        "bulk_cells": 2752,
+        "mesh_nodes": 11233,
+        "core_elements": 640,
+        "reference_mesh_sha256": "c7177442bc91d6c2dff56010481cc5d3d435cc9ffdd089b3cfea841447fc102c",
+        "mesh_counts_measured_from_file": true
+      },
+      "inherited_bulk_cells": 7872,
+      "inherited_count_agreed": false,
+      "declared_core_edges_verified": true,
+      "prepared_field_counts_verified": false,
+      "physical_input_bytes_changed": false
+    },
+    {
+      "source": "validation/evidence/reference-model/KGD-target25-core40-h0p2-preparation-r1-input.json",
+      "parameters": {
+        "bulk_cells": 9280,
+        "mesh_nodes": 37609,
+        "core_elements": 4000,
+        "reference_mesh_sha256": "12307e488708e5b22ce48c5adba5dcc549fea84555bf2c046b93707bbceeda28",
+        "mesh_counts_measured_from_file": true
+      },
+      "inherited_bulk_cells": 7872,
+      "inherited_count_agreed": false,
+      "declared_core_edges_verified": true,
+      "prepared_field_counts_verified": false,
+      "physical_input_bytes_changed": false
+    },
+    {
+      "source": "validation/evidence/reference-model/KGD-h0p5-monitored-large-start-r1.json",
+      "parameters": {
+        "bulk_cells": 7872,
+        "mesh_nodes": 32033,
+        "core_elements": 1920,
+        "reference_mesh_sha256": "029ccfec2a39ae16ab6d9016bd99bf7f561c8d48519f785bd1d4a7e8e76528e6",
+        "mesh_counts_measured_from_file": true
+      },
+      "inherited_bulk_cells": 7872,
+      "inherited_count_agreed": true,
+      "declared_core_edges_verified": true,
+      "prepared_field_counts_verified": false,
+      "physical_input_bytes_changed": false
+    },
+    {
+      "source": "validation/evidence/reference-model/KGD-h0p2-prescribed-seed-start-r1.json",
+      "parameters": {
+        "bulk_cells": 26880,
+        "mesh_nodes": 108809,
+        "core_elements": 12000,
+        "reference_mesh_sha256": "9d93ab46bff966e035fd5772880b50dcdf53d63064ebadf289e195dc7132e09f",
+        "mesh_counts_measured_from_file": true
+      },
+      "inherited_bulk_cells": 7872,
+      "inherited_count_agreed": false,
+      "declared_core_edges_verified": true,
+      "prepared_field_counts_verified": false,
+      "physical_input_bytes_changed": false
+    }
+  ],
+  "four_inconsistent_core_extents_rejected": true,
+  "source_bulk_count_mismatch_exposed": true,
+  "corrected_loading_deck_byte_identical": true,
+  "application_executed": false,
+  "expected_candidate_bulk_cells": [
+    2752,
+    9280
+  ],
+  "source_fine_actual_bulk_cells": 26880,
+  "physical_tolerances_and_equations_changed": false,
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/kgd_actual_mesh_metadata.py": "1f1dc0428e8465fd7f14f57b75c73bf50bb0da2976b1b4c409127bc2d954fe3a",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/quad9_reference_lookup.py": "8061953487d2517f3c835694676dcc731d0a1795977d216658548b855a459285",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/rectangular_core_lookup.py": "73afa79a68e4753c1ac3704dd57df696ee717b8457ab66bb760f9d7e45fe656c",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/transverse_mesh.py": "d440872463d02f556df91c0045d0a16d53552f768c5dbd7f19a0a9271114bc85",
+    "validation/evidence/reference-model/KGD-target25-core40-h0p5-preparation-r1-input.json": "e1ad56aa9841b6be4c49ab37c34a45978b03a398e0be2f86c2a8f16adef05ee1",
+    ".agent-runtime/reference-model/wilson-landis/KGD-target25-core40-h0p5-geometry-plan-r1/disk.msh": "c7177442bc91d6c2dff56010481cc5d3d435cc9ffdd089b3cfea841447fc102c",
+    "validation/evidence/reference-model/KGD-target25-core40-h0p2-preparation-r1-input.json": "79bc672d672a734a8087065a430a596fa5bc3fd41e0a059e38e0028e80028709",
+    ".agent-runtime/reference-model/wilson-landis/KGD-target25-core40-h0p2-geometry-plan-r1/disk.msh": "12307e488708e5b22ce48c5adba5dcc549fea84555bf2c046b93707bbceeda28",
+    "validation/evidence/reference-model/KGD-h0p5-monitored-large-start-r1.json": "01f485009f7ad7c362b8fa0602a4b14d11c121b13c6e4998491b1f8a2c206b3c",
+    ".agent-runtime/reference-model/wilson-landis/KGD-preserved-porosity-pressure-rows-short-r1/disk.msh": "029ccfec2a39ae16ab6d9016bd99bf7f561c8d48519f785bd1d4a7e8e76528e6",
+    "validation/evidence/reference-model/KGD-h0p2-prescribed-seed-start-r1.json": "f148e8cc0e8a189342aed66ebb171181ef04b65fd4e4e3fc33c85cbee54baff4",
+    ".agent-runtime/reference-model/wilson-landis/KGD-source-resolution-h0p2-preparation-r1/disk.msh": "9d93ab46bff966e035fd5772880b50dcdf53d63064ebadf289e195dc7132e09f",
+    "validation/evidence/reference-model/KGD-extent-loading-actual-mesh-metadata-control-r1-input.json": "be86554d6f36d73f0b8e45638cca5621d6e99e8c14f9844c6b31a8e69c7e55a1",
+    ".agent-runtime/reference-model/wilson-landis/KGD-extent-loading-actual-mesh-metadata-control-r1/flow.i": "531fa0fa4760f1bbfeb9297354948e00ec6e849e7b3a7a97a94eb94543660bdd",
+    ".agent-runtime/reference-model/wilson-landis/KGD-h0p2-prescribed-seed-start-r1/flow.i": "531fa0fa4760f1bbfeb9297354948e00ec6e849e7b3a7a97a94eb94543660bdd",
+    "validation/reference_model/wilson_landis/run_kgd_spatial_preparation_r2.py": "b3af7167677e952e26e44ae7c986e322e89b0cd2b662e7bed8a2fd65dfb0fb79",
+    "validation/reference_model/wilson_landis/prepare_kgd_extent_loading_r2.py": "e8b0670429e1803e423bac2e1ce52511304d71bf663e98c902ef3a1727c3f966"
+  }
+}

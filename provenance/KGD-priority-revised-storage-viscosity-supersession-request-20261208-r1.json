@@ -1,0 +1,38 @@
+{
+  "recorded_utc": "2026-12-09T01:29:31.586728+00:00",
+  "case": "WL-viscosity-qualified-unused-gradient-target12-t6-r2",
+  "reason": "Prioritize full KGD verification on the revised low-storage joint material path. The older viscosity sensitivity uses materially different storage and has advanced to only normalized time about0.054 toward6 after17hours. Preserve all histories and native checkpoints; release its core for a fresh viscosity-regime startup with the revised coefficients.",
+  "owned_mpi": {
+    "pid": 1961689,
+    "birth_ticks": 16994347
+  },
+  "owned_worker": {
+    "pid": 1961700,
+    "birth_ticks": 16994351,
+    "affinity": [
+      6
+    ],
+    "loaded_library": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/fraction-gradient-elision-cohort-r2/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0",
+    "library_sha256": "c9da357938612ff358132c3dc45de695a745f98daf73c3b662e35a6c8ddc1358"
+  },
+  "old_parameters": {
+    "K_s": 0.6313131313131313,
+    "reference_storage": 0.014256000000000003,
+    "reference_solid_fraction": 0.999,
+    "viscosity": 7.745966692414835e-12,
+    "end": 5999999.999999999,
+    "time_scale": 999999.9999999999
+  },
+  "revised_parameters": {
+    "K_s": 0.6256295397243476,
+    "reference_storage": 9.989937499976717e-06,
+    "reference_solid_fraction": 0.999
+  },
+  "storage_ratio": 1427.0359549329742,
+  "signal": "SIGTERM",
+  "source_files_sha256": {
+    ".agent-runtime/reference-model/wilson-landis/WL-viscosity-qualified-unused-gradient-target12-t6-r2/flow.i": "61a77febcc58b454fafe0218d5f6c57d093673859e9a4f242c73aa098cd5a011",
+    ".agent-runtime/reference-model/wilson-landis/WL-viscosity-qualified-unused-gradient-target12-t6-r2/input-control.json": "4a9ef87014b32185c01c3dfa449bb8d3f1f5bdfaac17bb373ddfcd89a0a21ca5"
+  },
+  "accepted_history_and_native_checkpoints_will_be_archived_after_terminal": true
+}

@@ -1,0 +1,53 @@
+{
+  "scope": "Retain finite-step damage-constraint work in the fluid-energy ledger.\n\nTrace ct-irreversibility, ct-damage-weak and ct-total-energy-integral.\nThe endpoint cone work is an algorithmic remainder, separate from heat.\nThis postprocessor requires independently accepted nodal and mechanical work.\n",
+  "case": "localwell-moving-water-maintained-overlap-r1",
+  "passed": true,
+  "records": [
+    {
+      "time": 1.0,
+      "energy_rate": 0.000845960416681895,
+      "physical_dissipation": 0.0006537469512968441,
+      "chemical_source_power": 0.0015291358500958655,
+      "EG_test_source_power": 0.0015291371023100748,
+      "source_projection_work": -1.2522142092772498e-09,
+      "physical_mass_facet_work": 1.8658962790501936e-05,
+      "pressure_penalty_chemical_work": 1.3115301355635696e-05,
+      "entropy_volume_work": 0.0,
+      "entropy_flux_work": 0.0,
+      "entropy_adjoint_work": 0.0,
+      "gauge_work": -1.0709996383954536e-25,
+      "combined_temporal_chain_remainder": -1.6313634687009334e-05,
+      "chemical_EG_projection_work": -1.218558245966348e-10,
+      "pressure_transport_discrepancy": 1.865828635763385e-05,
+      "mechanical_weak_residual": -1.951563910473908e-18,
+      "essential_test_work": 0.0,
+      "chemical_mass_weak_residual": 8.673617379884035e-19,
+      "relative_chemical_mass_residual": 5.672230022265996e-16,
+      "energy_balance_before_remainders": 2.345782029011283e-06,
+      "energy_balance_reconstruction_defect": 3.1712913545201005e-18,
+      "passed": true,
+      "damage_constraint_endpoint_work": 0.0,
+      "mechanical_residual_with_constraint": -1.951563910473908e-18,
+      "energy_balance_with_endpoint_constraint_work": 2.345782029011283e-06,
+      "reconstructed_balance_with_endpoint_constraint_work": 2.3457820290081116e-06,
+      "constraint_accounted_reconstruction_defect": 3.1712913545201005e-18,
+      "relative_constraint_accounted_reconstruction_defect": 2.073910800221762e-15,
+      "relative_independent_mechanical_row_difference": 0.0
+    }
+  ],
+  "constraint_work_is_not_physical_heating": true,
+  "original_chemical_mass_gate": 2e-06,
+  "original_mechanical_work_gate": 2e-06,
+  "reconstruction_comparison_gate": 1e-11,
+  "nonzero_constraint_intervals": 0,
+  "newly_upper_damage_nodes": 0,
+  "time_step_convergence_verified": false,
+  "physical_opening_resolution_verified": false,
+  "bindings": {
+    "validation/evidence/reference-model/localwell-moving-water-maintained-overlap-r1.json": "39676c3919870e2229412f8f7b38472f45e4d88adcb0c88f8f89e9ec3c5e040f",
+    "validation/evidence/reference-model/localwell-moving-water-maintained-overlap-r1-fluid-work-r1.json": "7cdab1874ce6ac433efbfc1475ede8f6b4492ba7eb8206082dabd03a43dcc8c7",
+    "validation/evidence/reference-model/localwell-moving-water-maintained-overlap-r1-mechanical-r1.json": "f233451c229c43f25fe3239800af1c0a73a0670181c079862366bc0144433137",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/audit_fluid_damage_constraint_work.py": "cdfa60b7b0e4f5eff4935503771aebe04d281c673b368a156a6f378dbd1fafc0",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/damage_bound_ledger.py": "458ae5f18e5417deefbd8bfd8a8ad9c4ac685d5e0f3ddc394cdf8b2d1aa2c642"
+  }
+}

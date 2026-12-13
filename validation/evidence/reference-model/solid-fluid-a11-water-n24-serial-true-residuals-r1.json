@@ -1,0 +1,74 @@
+{
+  "scope": "Check completed outer solves using their monitored true residuals.\n\nUse the declared relative and absolute tolerances without accepting the\nrecursive Krylov estimate as a substitute. A successful application exit\nalone does not pass this gate. Optionally require the reduced-field partition\ndiagnostic from the application-local preconditioner.\n",
+  "case": "solid-fluid-a11-water-n24-mpi1-r1",
+  "passed": true,
+  "relative_gate": 1e-11,
+  "absolute_gate": 1e-16,
+  "solves": [
+    {
+      "iterations": 6,
+      "initial_true_residual": 0.0001316931593878,
+      "final_true_residual": 4.555428005925e-16,
+      "applicable_gate": 1.316931593878e-15,
+      "true_residual_over_gate": 0.3459122726724569,
+      "final_recursive_residual": 1.479374539419e-17,
+      "reported_reason": "Linear solve converged due to CONVERGED_RTOL iterations 6",
+      "passed": true
+    },
+    {
+      "iterations": 5,
+      "initial_true_residual": 4.075232061747e-08,
+      "final_true_residual": 6.711564239763e-19,
+      "applicable_gate": 1e-16,
+      "true_residual_over_gate": 0.006711564239763001,
+      "final_recursive_residual": 6.16192711731e-19,
+      "reported_reason": "Linear solve converged due to CONVERGED_ATOL iterations 5",
+      "passed": true
+    },
+    {
+      "iterations": 4,
+      "initial_true_residual": 5.198055876681e-10,
+      "final_true_residual": 1.612195956395e-18,
+      "applicable_gate": 1e-16,
+      "true_residual_over_gate": 0.01612195956395,
+      "final_recursive_residual": 1.612311243444e-18,
+      "reported_reason": "Linear solve converged due to CONVERGED_ATOL iterations 4",
+      "passed": true
+    },
+    {
+      "iterations": 2,
+      "initial_true_residual": 3.137269463363e-13,
+      "final_true_residual": 8.027849899542e-18,
+      "applicable_gate": 1e-16,
+      "true_residual_over_gate": 0.08027849899542,
+      "final_recursive_residual": 8.027849791961e-18,
+      "reported_reason": "Linear solve converged due to CONVERGED_ATOL iterations 2",
+      "passed": true
+    }
+  ],
+  "reduced_partitions": [
+    {
+      "full": 11431,
+      "inactive": 11111,
+      "fields": 2
+    },
+    {
+      "full": 11431,
+      "inactive": 11187,
+      "fields": 2
+    },
+    {
+      "full": 11431,
+      "inactive": 11183,
+      "fields": 2
+    }
+  ],
+  "reduced_partition_required": true,
+  "maximum_true_residual_over_gate": 0.3459122726724569,
+  "independent_field_and_balance_gates_established": false,
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/verify_true_linear_residuals.py": "716985938b700ba7295939d24062475fbb4c936bbabc1673b73138d43cc13ea9",
+    "validation/evidence/reference-model/solid-fluid-a11-water-n24-mpi1-r1.json": "2181dd110e61b5215f571e23d1f0ee8d7258b654ea916c5cb98d82fe1bf3d997",
+    ".agent-runtime/reference-model/solid-fluid-a11-water-n24-mpi1-r1/solid-fluid-a11-water-n24-mpi1-r1.log": "b61140a5c869afbf6168616a24c2ead049111c215fc4310e99a7c3ebc8193b3e"
+  }
+}

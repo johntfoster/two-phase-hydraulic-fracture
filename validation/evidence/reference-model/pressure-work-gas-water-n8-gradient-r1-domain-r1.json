@@ -1,0 +1,130 @@
+{
+  "case": "pressure-work-gas-water-n8-gradient-r1",
+  "passed": true,
+  "history": [
+    {
+      "time": 0.0,
+      "minimum_J": 0.9999996347589586,
+      "minimum_pore_by_entity": {
+        "volume": 0.1999999040986007,
+        "facet": 0.1999998976595886,
+        "corner": 0.19999990223378739
+      },
+      "minimum_density_ratio": 1.0,
+      "raw_saturation_bounds": [
+        0.24999999999999994,
+        0.25
+      ],
+      "raw_damage_bounds": [
+        0.0,
+        1.0
+      ],
+      "passed": true
+    },
+    {
+      "time": 0.05,
+      "minimum_J": 0.9999996347589586,
+      "minimum_pore_by_entity": {
+        "volume": 0.1999999040986007,
+        "facet": 0.1999998976595886,
+        "corner": 0.19999990223378739
+      },
+      "minimum_density_ratio": 1.0,
+      "raw_saturation_bounds": [
+        0.24999999999999994,
+        0.25
+      ],
+      "raw_damage_bounds": [
+        0.0,
+        1.0
+      ],
+      "passed": true
+    },
+    {
+      "time": 0.1,
+      "minimum_J": 0.9999997318361431,
+      "minimum_pore_by_entity": {
+        "volume": 0.19999990654428468,
+        "facet": 0.19999990162447467,
+        "corner": 0.19999991755810487
+      },
+      "minimum_density_ratio": 0.9996928660370705,
+      "raw_saturation_bounds": [
+        0.24548441505563032,
+        0.250099747078503
+      ],
+      "raw_damage_bounds": [
+        0.0,
+        1.0
+      ],
+      "passed": true
+    },
+    {
+      "time": 0.15000000000000002,
+      "minimum_J": 0.9999998182957985,
+      "minimum_pore_by_entity": {
+        "volume": 0.1999999170593123,
+        "facet": 0.19999990095282782,
+        "corner": 0.19999992880265904
+      },
+      "minimum_density_ratio": 0.9994999168319014,
+      "raw_saturation_bounds": [
+        0.24264003484959254,
+        0.2501113870438432
+      ],
+      "raw_damage_bounds": [
+        0.0,
+        1.0
+      ],
+      "passed": true
+    },
+    {
+      "time": 0.2,
+      "minimum_J": 0.9999997949435742,
+      "minimum_pore_by_entity": {
+        "volume": 0.1999999174951963,
+        "facet": 0.19999988869098684,
+        "corner": 0.19999992062193417
+      },
+      "minimum_density_ratio": 0.999462260719149,
+      "raw_saturation_bounds": [
+        0.24075273781853243,
+        0.25028714377397654
+      ],
+      "raw_damage_bounds": [
+        0.0,
+        1.0
+      ],
+      "passed": true
+    }
+  ],
+  "every_saved_state": true,
+  "phase_field_storage": {
+    "pw": "nodal_CG1",
+    "sg": "nodal_CG1"
+  },
+  "polynomial_positivity_certificate": false,
+  "points_per_element": 36,
+  "samples_per_entity": {
+    "volume": 5120,
+    "facet": 5120,
+    "corner": 1280
+  },
+  "scope": "Run the complete batched domain audit after source-bound qualification.\n\nThe scalar comparison covers every saved state and each entity class in five\ncompleted histories. Preserve its original physical bounds and every current\nsample. This reader does not replace mass, work or opening-resolution gates.\n",
+  "beta_s": 0.04,
+  "grain_compliance_choice": "physical",
+  "elapsed_seconds": 0.3668268019973766,
+  "bound_tolerance": 7.105427357601002e-15,
+  "scalar_history_equivalence_qualified": true,
+  "qualification": "validation/evidence/reference-model/compliant-domain-batch-full-history-qualification-r1.json",
+  "original_scalar_audits_unchanged": true,
+  "opening_resolution_item9": "outstanding",
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/audit_qualified_compliant_domain.py": "80d96b5efa10c22bd05e94752ffff458b4dbc368306259e6dc0a7198b474ef61",
+    "validation/evidence/reference-model/pressure-work-gas-water-n8-gradient-r1.json": "722471ebd223a6f676ed82c1f0875fd4b81a24a57b9653440d6aec9283526a93",
+    "validation/evidence/reference-model/compliant-domain-batch-full-history-qualification-r1.json": "909ae31228badc8f29ccbffa090fca496bc51396a1e6cce0a45b18ee626e0e87",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/diagnose_compliant_admissibility_batched.py": "2702c0fe2530c976cf35cb30fdc01c36d4743261a0761a1a0dbb5fff69a26d47",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/damaged_grain_field_reference.py": "aa25527946fc578eea6ad57527803521a32dfd19c3229f3e9dc69aebd104e95f",
+    "build/reference-model/pressure-work-gas-water-n8-gradient-r1.e": "736837671796a30862fbd363b228d05aca36164608321bfeead69aec90fb0339"
+  }
+}

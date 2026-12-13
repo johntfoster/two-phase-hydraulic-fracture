@@ -1,0 +1,72 @@
+{
+  "recorded_utc": "2026-12-09T14:15:47.070040+00:00",
+  "classification": "progress",
+  "original_source_files_unchanged": 83,
+  "analytic_Q2_mass_matrix_control_passed": true,
+  "actual_initial_fields_exact": true,
+  "original_runtime_solver_type_verified": "vinewtonrsls",
+  "complete_action_reports": 12,
+  "complete_variable_row_reports": 48,
+  "best_global_errors": {
+    "ux": {
+      "variable": "ux",
+      "step": 1e-09,
+      "action_norm": 551681.6879795672,
+      "fd_norm": 551681.799745712,
+      "error_norm": 62.71043492247313,
+      "relative_error": 0.00011367140923625464
+    },
+    "uy": {
+      "variable": "uy",
+      "step": 1e-09,
+      "action_norm": 1607760.8627876274,
+      "fd_norm": 1607760.8874376733,
+      "error_norm": 11.968521592978474,
+      "relative_error": 7.444217526371907e-06
+    },
+    "d": {
+      "variable": "d",
+      "step": 1e-05,
+      "action_norm": 0.0009665219053820272,
+      "fd_norm": 0.0009665219053223607,
+      "error_norm": 2.827855526165213e-13,
+      "relative_error": 2.925805934059483e-10
+    },
+    "amplitudes": {
+      "variable": "amplitudes",
+      "step": 1e-05,
+      "action_norm": 796.33267869192,
+      "fd_norm": 796.33267869192,
+      "error_norm": 9.058167478319843e-14,
+      "relative_error": 1.1374853400715716e-16
+    }
+  },
+  "full_matrix_certified": false,
+  "displacement_dependent_rows_fully_qualified": false,
+  "physical_energy_curvature_certified": false,
+  "accepted_physical_advances": 0,
+  "production_solver_changed": false,
+  "live_refined_displacement_probe": {
+    "pid": 478650,
+    "birth_ticks": 27790866,
+    "script": "validation/reference_model/wilson_landis/probe_loaded_split_tangent_refined.py",
+    "script_sha256": "4cb3e50755ce313f188910f0883d07219802cb75ba2615763c03e8b060066d7d",
+    "started_unix": 1796825623.9735394
+  },
+  "requested_refined_steps": [
+    1e-10,
+    1e-11,
+    1e-12
+  ],
+  "full_KGD_agreement_verified": false,
+  "physical_opening_range_verified": false,
+  "bindings": {
+    "validation/evidence/reference-model/KGD-loaded-split-tangent-r1.json": "f6ef5ab3b97a08402f1eb4fbdf43c3c2b343a439be0393ac762c6bd617435977",
+    "validation/evidence/reference-model/KGD-loaded-split-frozen-tangent-summary-r1.json": "0a7dabcc6a8f7bc0211d2bd9206bfea04c5f4868e29006977e6933015c8ba1ff",
+    "validation/evidence/reference-model/KGD-loaded-split-tangent-initial-parity-r1.json": "a9002fdf8fe6bd571d432a8b5b97d31a67977eded9c3ef091bc901693699cd4d",
+    "validation/evidence/reference-model/KGD-split-tangent-linear-control-r2.json": "408c9935f922b50059f090603ab2c06ec309af78d9c3659b3138b6193889a46d",
+    ".agent-runtime/split-postflow-tangent-cohort-r1/build-qualification-r1.json": "fb99b7fe7557c6be8c1530c41f2e1768761eae769024acd3b71f00427e170d82",
+    "validation/split_postflow_tangent_traceability.yml": "fb11060e4d183d2677987c749a57330b5566f2adec28e24b3dd9d821be73694a",
+    "agent_workflows/split-frozen-postflow-tangent.md": "30c3f6009b78805b7d761ee2fded14c424615cca5fe72e9bbd1b80d21e4aaa5d"
+  }
+}

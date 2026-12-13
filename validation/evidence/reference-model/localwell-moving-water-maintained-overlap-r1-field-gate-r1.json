@@ -1,0 +1,55 @@
+{
+  "scope": "Verify both endpoints and gauges of the maintained-app water overlap.",
+  "passed": true,
+  "case": "localwell-moving-water-maintained-overlap-r1",
+  "source_case": "localwell-n48-moving-water-native-to1-r1",
+  "errors": {
+    "initial": {
+      "vals_nod_var1": 0.0,
+      "vals_nod_var2": 0.0,
+      "vals_nod_var3": 0.0,
+      "vals_nod_var4": 0.0,
+      "vals_nod_var5": 0.0,
+      "vals_nod_var6": 0.0,
+      "vals_nod_var7": 0.0,
+      "vals_nod_var8": 0.0,
+      "vals_elem_var1eb1": 0.0,
+      "vals_elem_var2eb1": 0.0,
+      "vals_elem_var3eb1": 0.0,
+      "global_pressure_gauge": 0.0
+    },
+    "loaded_overlap": {
+      "vals_nod_var1": 0.0,
+      "vals_nod_var2": 1.1102230246251565e-16,
+      "vals_nod_var3": 1.3877787807814457e-16,
+      "vals_nod_var4": 0.0,
+      "vals_nod_var5": 2.5587171270657905e-17,
+      "vals_nod_var6": 1.2549640146519714e-17,
+      "vals_nod_var7": 5.273559366969494e-16,
+      "vals_nod_var8": 2.509928029303943e-16,
+      "vals_elem_var1eb1": 9.540979117872439e-17,
+      "vals_elem_var2eb1": 8.326672684688674e-17,
+      "vals_elem_var3eb1": 1.1102230246251565e-16,
+      "global_pressure_gauge": 1.5035438743111446e-19
+    }
+  },
+  "maximum_absolute_field_difference": 5.273559366969494e-16,
+  "absolute_gate": 5e-11,
+  "pressure_and_saturation_gauges_included": true,
+  "overlap_times": [
+    0.9500000000000003,
+    1.0
+  ],
+  "independent_mass_and_work_qualified": false,
+  "physical_propagation_verified": false,
+  "opening_resolution_verified": false,
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/verify_moving_water_maintained_overlap_fields_r1.py": "b11b8a503b346a1ab01873a4c4b2399c1b1a723f85ab91f505ed6c36fba38896",
+    "validation/evidence/reference-model/localwell-moving-water-maintained-overlap-r1.json": "39676c3919870e2229412f8f7b38472f45e4d88adcb0c88f8f89e9ec3c5e040f",
+    "validation/evidence/reference-model/localwell-moving-water-maintained-zero-readback-r1-inventory.json": "ec75589611c725d9a0362c800ebb4d08ae9821b5845809d2bca708655a86016c",
+    "build/reference-model/localwell-n48-moving-water-native-to1-r1.e": "c95f75180468a560ea1f00a93e908886ee34488d7172a2abe28884f6630ebcac",
+    "build/reference-model/localwell-moving-water-maintained-overlap-r1.e": "fcd19dde2f6c87a556d9c88da9b990539031b2d5e4029e91ada299bf55c3acfe",
+    "validation/reference_model/verify_captured_native_replay.py": "94ad2c2e17af097a6434c0235956ea30eadd5fbbe1cc7299e06b1ebff316af75",
+    "validation/reference_model/verify_live_native_initial_fields.py": "917104a0899c509ac98cf2fa5d785939a92ca7afbc8d1479d67acd4eeedac456"
+  }
+}

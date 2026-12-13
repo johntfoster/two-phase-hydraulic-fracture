@@ -1,0 +1,125 @@
+{
+  "recorded_utc": "2026-12-08T18:46:09.901143+00:00",
+  "goal_status": "active",
+  "previous_goal_turn_classification": "progress: larger paired timestep inputs verified and queue prepared",
+  "this_goal_turn_classification": "progress: terminal physical-water source collected; restart/domain/mass pass; full work audits started and centerline completed; larger KGD timestep test now running on released core",
+  "completed_physical_water": {
+    "case": "pressure-work-stiff-water-low-permeability-n24-t2-r1",
+    "execution_exit_code": 0,
+    "final_nondimensional_time": 2.0,
+    "final_physical_time_s": 0.02,
+    "native_initial_maximum_field_difference": 0.0,
+    "all_saved_domain_passed": true,
+    "phase_mass_passed": true,
+    "global_phase_mass_defects": {
+      "w": 2.2690183065776637e-15
+    },
+    "work_accounting": "running; unaccepted pending original gates",
+    "source_controller_reconciliation": "Original continuation controller absent before postprocessing; terminal source result checked. Started only unstarted audits; no flow rerun.",
+    "physical_mineral_Ks_Pa": 30000000000.0,
+    "physical_beta_s_per_Pa": 3.3333333333333335e-11
+  },
+  "centerline": {
+    "saved_states": 75,
+    "endpoint_threshold_advances": [
+      {
+        "threshold": 0.25,
+        "reference_advance_mm": 0.028638782973872345,
+        "advance_over_local_cell": 0.11455513189548938,
+        "normal_ridge_passed": true
+      },
+      {
+        "threshold": 0.5,
+        "reference_advance_mm": 0.019092521982581268,
+        "advance_over_local_cell": 0.07637008793032507,
+        "normal_ridge_passed": true
+      },
+      {
+        "threshold": 0.75,
+        "reference_advance_mm": 0.009546260991291078,
+        "advance_over_local_cell": 0.03818504396516431,
+        "normal_ridge_passed": true
+      }
+    ],
+    "resolved_propagation_verified": false
+  },
+  "timestep_queue": {
+    "superseded": "r1 pending CPU4 controller deliberately terminated before any application child launched; preserved original source and records",
+    "replacement": "r2 CPU7; identical planned timestep cases and numerical inputs",
+    "coarse_trial_worker": {
+      "pid": 1287249,
+      "birth_ticks": 20765510,
+      "state": "R",
+      "affinity": [
+        7
+      ],
+      "loaded_library_sha256": {
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/damaged-grain-compliance-cohort-r1/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "f79f04a964e664433c6c673316f7dcf7b783399ac11807743939f6bba34284a5"
+      }
+    },
+    "paired_temporal_targets_unchanged": true,
+    "larger_step_qualification_passed": false
+  },
+  "verified_live_postprocessors_and_controllers": [
+    {
+      "name": "KGD-startup-time-ladder-r2",
+      "pid": 1285524,
+      "birth_ticks": 20764392,
+      "state": "S",
+      "affinity": [
+        7
+      ]
+    },
+    {
+      "name": "pressure-work-stiff-water-low-permeability-n24-t2-r1-audits-r1",
+      "pid": 1290373,
+      "birth_ticks": 20767829,
+      "state": "S",
+      "affinity": [
+        15
+      ]
+    },
+    {
+      "name": "pressure-work-stiff-water-low-permeability-n24-t2-r1-current-sections-r1",
+      "pid": 1301403,
+      "birth_ticks": 20777605,
+      "state": "S",
+      "affinity": [
+        13
+      ]
+    }
+  ],
+  "item9": {
+    "physical_opening_range": null,
+    "near_tip_resolution_limit": null,
+    "approximately8_finer": "outstanding",
+    "current_sections": "queued after original loading gates; completed-history centerline available"
+  },
+  "item10": {
+    "physical_mineral_compliance_retained": true,
+    "matched_WL_beta_s": 0
+  },
+  "canonical_manuscript_manifest": "validation/evidence/reference-model/joint-undrained-limit-r1-manuscript.json",
+  "user_core_flood_scope_untouched": true,
+  "full_KGD_agreement_verified": false,
+  "full_goal_completed": false,
+  "preflight_disposition": "r1 checkpoint observation stopped when centerline reader finished between observations. Completed output checked in r2; no simulation or reader restart.",
+  "bindings": {
+    "validation/evidence/reference-model/pressure-work-stiff-water-low-permeability-n24-t2-r1.json": "56670cd4c6c661490cd058d41f1ec623f9960c01700f06d15a4f7a2d25f749e8",
+    "validation/evidence/reference-model/pressure-work-stiff-water-low-permeability-n24-t2-r1-fields-r1.json": "3654a6d8089ed866885bbf2c7dd97cdbdceea7b8a4868b759fff739bd7fb9395",
+    "validation/evidence/reference-model/pressure-work-stiff-water-low-permeability-n24-t2-r1-domain-r1.json": "f8877cfb67418fa917ff08d4912771f42ac3a7c1c049993cf942234f2a04fcc1",
+    "validation/evidence/reference-model/pressure-work-stiff-water-low-permeability-n24-t2-r1-mass-r1.json": "3672ecbab30e6eb06575dc90ca6e1a87b2f445a87d9a0fd3cd8deb848d64d053",
+    "validation/evidence/reference-model/pressure-work-stiff-water-low-permeability-n24-t2-r1-centerline-r1.json": "ea712a9615da9e1266df4133be94400868f66d99db5da95eb7dae02df97c633d",
+    "validation/evidence/reference-model/KGD-startup-time-ladder-r1-execution.json": "6ce4dfcf79c0cccc2116c92ed02ede04bdc0c207be8bbf5a842a840f0835bcb7",
+    ".agent-runtime/detached-launches/KGD-startup-time-ladder-r2-launch.json": "dbae7ef1c27c57257ffe1eead7814b0a3b176203722e40ab9c0e6aea5a6f8348",
+    ".agent-runtime/KGD-released-core-and-completed-physical-water-checkpoint-20261208-r2/KGD-startup-time-ladder-r2-state.json": "28a0dae469536cd81411605891cd3c9ce77adac84f2f0595fa818a51abd28281",
+    ".agent-runtime/detached-launches/pressure-work-stiff-water-low-permeability-n24-t2-r1-audits-r1-launch.json": "2bbbbbc341d93d1607833ddaf9cd93ee6598464187814c30aa28db71e0ef6670",
+    ".agent-runtime/KGD-released-core-and-completed-physical-water-checkpoint-20261208-r2/pressure-work-stiff-water-low-permeability-n24-t2-r1-audits-r1-state.json": "02494e3732cb5d74b420b92aa5b51e599d264ca52dfb4beb381fa16c31f9bca8",
+    ".agent-runtime/detached-launches/pressure-work-stiff-water-low-permeability-n24-t2-r1-current-sections-r1-launch.json": "caa002a927e15a91ad55f18e199c0bb4a0edab85493edc694fbfa00fbfb0644d",
+    ".agent-runtime/KGD-released-core-and-completed-physical-water-checkpoint-20261208-r2/pressure-work-stiff-water-low-permeability-n24-t2-r1-current-sections-r1-state.json": "f391d920aae7ec366358be94f696644e1cccab78485fcff4e20d85cf4539c538",
+    ".agent-runtime/queue-KGD-startup-time-ladder-r2.py": "b6f84378587e1cc7e03721a8b2bcd90275711f9bc68175c187c1477fe801bcdb",
+    ".agent-runtime/audit-pressure-work-stiff-water-low-permeability-n24-t2-r1.py": "b6dff2669a7dcaabb7d1779ed3666eca4b025819f10a5fb0c3d14574cbbddfb8",
+    ".agent-runtime/queue-stiff-water-t2-current-sections-r1.py": "e3dd29df2d26df3be98954ca5b9178b1971ce76fd5e9b1606889cebfdd6ed140",
+    ".agent-runtime/KGD-released-core-and-completed-physical-water-checkpoint-20261208-r2/goal-checkpoint-before.json": "92327e397d651a21178776ee2c07f7c893a941716c4dadd352742f747ee9a763"
+  }
+}

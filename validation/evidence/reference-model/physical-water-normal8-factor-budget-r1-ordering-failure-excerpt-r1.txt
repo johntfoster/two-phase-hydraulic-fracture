@@ -1,0 +1,31 @@
+Entering DMUMPS 5.8.1 from C interface with JOB, N =   1     1286780
+      executing #MPI =      4 and #OMP =      1
+
+Advanced settings:
+   KEEP(370) Static mapping              =         1
+   KEEP(371) Advanced optimizations      =         0
+
+ =================================================
+ MUMPS compiled with option -Dmetis
+ MUMPS compiled with option -Dparmetis
+ MUMPS compiled with option -Dpord
+ MUMPS compiled with option -Dptscotch
+ MUMPS compiled with option -Dscotch
+ =================================================
+L U Solver for unsymmetric matrices
+Type of parallelism: Working host
+
+ ****** ANALYSIS STEP ********
+
+ ** Maximum transversal (ICNTL(6)) not allowed because matrix is distributed
+ Processing a graph of size:   1286780 with     199935516 edges
+ Ordering based on METIS
+   Current memory used:  1569261996 bytes
+   Maximum memory used:  1583094076 bytes
+***Memory allocation failed for SetupCoarseGraph: adjncy. Requested size: 350582336 bytes
+ ELAPSED TIME SPENT IN METIS reordering  =      4.5070
+ SYMBOLIC based on column counts 
+--------------------------------------------------------------------------
+prterun noticed that process rank 0 with PID 2366788 on node pge-894801 exited on
+signal 11 (Segmentation fault).
+--------------------------------------------------------------------------

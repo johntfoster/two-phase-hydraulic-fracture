@@ -1,0 +1,68 @@
+{
+  "scope": "Compare all saved physical fields in same-material checkpoint controls.\n\nSolver iteration counters are reported separately. The unchanged absolute\nfield gate is the prior native-restart gate. Equivalence of fields does not\nreplace independent mass/work ledgers or establish propagating resolution.\n",
+  "passed": true,
+  "reference": "scalar-last-water-n24-direct-r1",
+  "case": "solid-fluid-a11-water-n24-mpi2-r1",
+  "times": [
+    0.0,
+    0.05,
+    0.1
+  ],
+  "maximum_absolute_field_difference": 6.341663067030631e-15,
+  "field_errors": {
+    "vals_nod_var1": 0.0,
+    "vals_nod_var2": 3.469446951953614e-18,
+    "vals_nod_var3": 1.328147661294743e-18,
+    "vals_nod_var4": 0.0,
+    "vals_nod_var5": 7.411538288475128e-20,
+    "vals_nod_var6": 2.3166351107405114e-19,
+    "vals_nod_var7": 6.300515664747763e-15,
+    "vals_nod_var8": 6.341663067030631e-15,
+    "vals_elem_var1eb1": 3.296728331330092e-20,
+    "vals_elem_var2eb1": 2.7755575615628914e-17,
+    "vals_elem_var3eb1": 2.7755575615628914e-17,
+    "global_energy": 0.0,
+    "global_gas_fraction": 0.0,
+    "global_integral_pressure_cell": 2.5358255653578755e-23,
+    "global_mass_w": 0.0,
+    "global_opening_lip": 1.1943164556285635e-19,
+    "global_pressure": 2.303929616531697e-19,
+    "global_tip_damage": 0.0,
+    "global_pressure_gauge": 1.0514919683431805e-20
+  },
+  "absolute_gate": 5e-11,
+  "solver_counters": {
+    "linear_iterations": {
+      "reference": [
+        0.0,
+        0.0,
+        4.0
+      ],
+      "current": [
+        0.0,
+        0.0,
+        17.0
+      ]
+    },
+    "nonlinear_iterations": {
+      "reference": [
+        0.0,
+        0.0,
+        4.0
+      ],
+      "current": [
+        0.0,
+        0.0,
+        4.0
+      ]
+    }
+  },
+  "full_mass_work_and_opening_gates_established": false,
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/compare_compliant_checkpoint_fields.py": "32787da5ad15fb8050f224fa3ad1dbc0d33ac828710ca7e1f07d8b1690c166c2",
+    "validation/evidence/reference-model/scalar-last-water-n24-direct-r1.json": "7ed11cd88b3a196045f77cbd61c4167af8b7c091074ba11705762aae8d7aadcd",
+    "validation/evidence/reference-model/solid-fluid-a11-water-n24-mpi2-r1.json": "6b724b298e1a4c5af1ec4918baac622472f90e1e007bed14c9db8c520311eabc",
+    "build/reference-model/scalar-last-water-n24-direct-r1.e": "784a4f787992608b7dece3ca77b5a71a9480fde055e627ed11dc11d30f033960",
+    "build/reference-model/solid-fluid-a11-water-n24-mpi2-r1.e": "78e524d6ab49c2463f9ed920a89180fbf659971068c5ee348145f1d823b7331b"
+  }
+}

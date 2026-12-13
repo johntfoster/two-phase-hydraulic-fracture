@@ -1,0 +1,177 @@
+{
+  "recorded_utc": "2026-12-09T00:06:05.888718+00:00",
+  "previous_goal_turn_classification": "progress: discrete constraint-work manuscript integration and verified live producers",
+  "current_goal_turn_classification": "progress: zero-advance exact closure of preserved fine history; independent fifteen-interval physical audits; matched bound-event endpoint and integrated-flux comparison; reader regression; manuscript integration",
+  "fine_closure": "validation/evidence/reference-model/KGD-bound-event-dt0p005-accepted-closure-r1.json",
+  "fine_original_execution_exit_code": 1,
+  "closure_zero_new_advances_and_all_saved_variables_identical": true,
+  "fine_complete_constraint_suite": "validation/evidence/reference-model/KGD-bound-event-dt0p005-accepted-closure-r1-constraint-audits-r1-execution.json",
+  "comparison": "validation/evidence/reference-model/KGD-bound-event-dt0p02-vs0p005-comparison-r1.json",
+  "comparison_metrics": {
+    "pressure": {
+      "absolute_reference_volume_L2_difference": 1.3976550178551905e-10,
+      "fine_reference_volume_L2_norm": 0.0003310460224019253,
+      "relative_L2_difference": 4.221935692549381e-07,
+      "maximum_absolute_difference": 1.1540226718465875e-12
+    },
+    "damage": {
+      "absolute_reference_volume_L2_difference": 9.730011162060705e-07,
+      "fine_reference_volume_L2_norm": 3.1311331810661702,
+      "relative_L2_difference": 3.1075047273292847e-07,
+      "maximum_absolute_difference": 6.637860051520833e-07
+    },
+    "displacement_increment": {
+      "absolute_reference_volume_L2_difference": 7.273780543691412e-12,
+      "fine_reference_volume_L2_norm": 0.00031952415637985667,
+      "relative_L2_difference": 2.2764415141884287e-08,
+      "maximum_absolute_difference": 2.1470415383430285e-12
+    },
+    "relative_volume_flux": {
+      "absolute_reference_volume_L2_difference": 4.79875416951808e-10,
+      "fine_reference_volume_L2_norm": 5.906170023714354e-09,
+      "relative_L2_difference": 0.08124984804450607,
+      "maximum_absolute_difference": 6.908052811508759e-10
+    }
+  },
+  "comparison_working_checks": {
+    "pressure": true,
+    "displacement_increment": true,
+    "relative_volume_flux": false,
+    "maximum_absolute_damage_difference": true,
+    "inlet_pressure": true,
+    "upper_offset_displacement_increment": true
+  },
+  "integrated_flux_comparison": "validation/evidence/reference-model/KGD-bound-event-matched-interval-flux-r1.json",
+  "integrated_flux_relative_difference": 0.03015180579745457,
+  "accumulated_discrete_constraint_work": [
+    7.482550305224166e-12,
+    2.143829694836484e-13
+  ],
+  "canonical_manuscript_manifest": "validation/evidence/reference-model/KGD-bound-event-time-r1-manuscript.json",
+  "canonical_pages": 68,
+  "all_twelve_figure_paths_hashes_placements_preserved": true,
+  "live_jobs": [
+    {
+      "controller": "KGD-constraint-profile-range-MPI4-r1",
+      "stage": "KGD-constraint-profile-range-mpi4-t0p15002-r1",
+      "error": null,
+      "child": {
+        "pid": 3221304,
+        "birth_ticks": 22598685,
+        "command": [
+          "/home/jfoster/miniconda3/envs/moose/bin/python3",
+          "validation/reference_model/wilson_landis/continue_kgd_constraint_profile_range.py",
+          "KGD-profile-range-mpi4-t0p07002-r2",
+          "--audit-summary",
+          "KGD-profile-range-mpi4-t0p07002-r2-constraint-audits-r1-execution",
+          "--name",
+          "KGD-constraint-profile-range-mpi4-t0p15002-r1",
+          "--comparison-end",
+          ".15002",
+          "--comparison-step",
+          ".02",
+          "--comparison-step-cap",
+          ".02",
+          "--keep-adaptive-dt",
+          "--cpus",
+          "0",
+          "1",
+          "4",
+          "7"
+        ]
+      },
+      "producer_confirmed_live": true
+    },
+    {
+      "controller": "KGD-spatial-cold-r1",
+      "stage": "short-refined-hydraulic-control",
+      "error": null,
+      "child": {
+        "pid": 3107938,
+        "birth_ticks": 22264137,
+        "command": [
+          "/home/jfoster/miniconda3/envs/moose/bin/python3",
+          "validation/reference_model/wilson_landis/run_kgd_spatial_loading.py",
+          "validation/evidence/reference-model/KGD-source-resolution-h0p2-cold-r1-input.json",
+          "--cpu",
+          "5"
+        ]
+      },
+      "producer_confirmed_live": true
+    }
+  ],
+  "verified_live_workers": [
+    {
+      "pid": 3107964,
+      "birth_ticks": 22264153,
+      "cpu_seconds": 4391.99,
+      "state": "R",
+      "deck": ".agent-runtime/reference-model/wilson-landis/KGD-source-resolution-h0p2-cold-r1/flow.i",
+      "libraries": {
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/damaged-grain-compliance-cohort-r1/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "f79f04a964e664433c6c673316f7dcf7b783399ac11807743939f6bba34284a5"
+      }
+    },
+    {
+      "pid": 3221430,
+      "birth_ticks": 22598910,
+      "cpu_seconds": 1055.05,
+      "state": "R",
+      "deck": ".agent-runtime/reference-model/wilson-landis/KGD-constraint-profile-range-mpi4-t0p15002-r1/flow.i",
+      "libraries": {
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/damaged-grain-compliance-cohort-r1/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "f79f04a964e664433c6c673316f7dcf7b783399ac11807743939f6bba34284a5"
+      }
+    },
+    {
+      "pid": 3221431,
+      "birth_ticks": 22598910,
+      "cpu_seconds": 1054.23,
+      "state": "R",
+      "deck": ".agent-runtime/reference-model/wilson-landis/KGD-constraint-profile-range-mpi4-t0p15002-r1/flow.i",
+      "libraries": {
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/damaged-grain-compliance-cohort-r1/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "f79f04a964e664433c6c673316f7dcf7b783399ac11807743939f6bba34284a5"
+      }
+    },
+    {
+      "pid": 3221432,
+      "birth_ticks": 22598910,
+      "cpu_seconds": 1054.73,
+      "state": "R",
+      "deck": ".agent-runtime/reference-model/wilson-landis/KGD-constraint-profile-range-mpi4-t0p15002-r1/flow.i",
+      "libraries": {
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/damaged-grain-compliance-cohort-r1/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "f79f04a964e664433c6c673316f7dcf7b783399ac11807743939f6bba34284a5"
+      }
+    },
+    {
+      "pid": 3221433,
+      "birth_ticks": 22598910,
+      "cpu_seconds": 1054.51,
+      "state": "R",
+      "deck": ".agent-runtime/reference-model/wilson-landis/KGD-constraint-profile-range-mpi4-t0p15002-r1/flow.i",
+      "libraries": {
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/damaged-grain-compliance-cohort-r1/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "f79f04a964e664433c6c673316f7dcf7b783399ac11807743939f6bba34284a5"
+      }
+    }
+  ],
+  "temporal_flux_gate_passed": false,
+  "full_KGD_agreement_verified": false,
+  "goal_completed": false,
+  "item9": {
+    "verified_physical_opening_range": null,
+    "near_tip_resolution_limit": null,
+    "approximately_eight_and_finer_gate": "outstanding"
+  },
+  "item10": {
+    "matched_KGD_beta_s": 0,
+    "physical_opening_mineral_Ks_Pa": 30000000000.0,
+    "first_outstanding": "resolved physical-viscosity propagating water opening and capillary gas-water counterpart"
+  },
+  "bindings": {
+    "validation/evidence/reference-model/KGD-bound-event-dt0p005-accepted-closure-r1.json": "112160a7b908a22226d415c6a6f5c65d91383cabf7c238825f185e23907e0a52",
+    "validation/evidence/reference-model/KGD-bound-event-dt0p02-vs0p005-comparison-r1.json": "209408cb65ca3be8ddfdae8897305cd1077ec16b03a2abd9958036920174c8f1",
+    "validation/evidence/reference-model/KGD-bound-event-matched-interval-flux-r1.json": "035350a7553c2c5fda5c7da68c198d3f7d2a7f558b87a433eab271e787d4ff39",
+    "validation/evidence/reference-model/KGD-bound-event-dt0p005-accepted-closure-r1-constraint-audits-r1-execution.json": "6048ccb6733fa268a177d6495f6daa6cadd4b75f0d4da71a00b70114a5facf91",
+    "validation/evidence/reference-model/KGD-bound-event-time-r1-manuscript.json": "7c747482dd361673cccdfadd9a01ef4e27f6060356b9c54a5f27e97a3dc04cd5",
+    "validation/evidence/reference-model/KGD-matched-interval-reader-r2-regression-check-r1.json": "df7a3f9b6650a32b9b61e221905b1c4d2ac360760e4c6c194c62ed9fa8516c60",
+    "agent_workflows/kgd-bound-event-time-comparison.md": "047805e16bf7a1fc7abed7b9cc122254d41e3f366518228fbb278110f737bc53"
+  }
+}

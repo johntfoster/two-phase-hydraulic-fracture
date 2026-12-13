@@ -1,0 +1,35 @@
+{
+  "scope": "Repeat the selected coupled-curvature diagnostic using quadrature read from both recorded decks",
+  "cases": [
+    "moving-water-normal8-staggered-mechanics-r1",
+    "moving-water-normal8-second-sweep-mechanics-r1"
+  ],
+  "cpu": 4,
+  "amplitudes": [
+    0.0,
+    0.4,
+    0.45,
+    0.49,
+    0.5,
+    0.51,
+    0.55,
+    0.6,
+    1.0
+  ],
+  "difference_steps": [
+    0.1,
+    0.05,
+    0.01
+  ],
+  "only_diagnostic_no_new_solve": true,
+  "ensemble": "fixed p_w=0",
+  "original_physical_acceptance_unchanged": true,
+  "bindings": {
+    "validation/evidence/reference-model/moving-water-normal8-split-full-row-diagnostic-r1.json": "e00ca24552998895cb10c6b0de8f69ff629403cbe8e4df54055f8228f343e18e",
+    "validation/evidence/reference-model/moving-water-normal8-second-sweep-full-rows-r1.json": "c2cd565e7fc31b87330251285f4ed664d28282272fd7244cf5b25cd7e599de0e",
+    "validation/reference_model/check_static_coupled_sweep_curvature_r1.py": "740a82c45937770c1bffd82593f52716d605c7828ecf7f5b0c65ec1984be3552",
+    "validation/reference_model/check_static_coupled_sweep_curvature_r2.py": "a6d4448e627413da8bcf57c22688f3d8aca15bdf362c7184d9b763448e1cb99f",
+    ".agent-runtime/moving-water-static-coupled-sweep-curvature-r1.log": "91e961e5d364ff5c348abc3cf6a039008f62d4f6834d89ef55bcbc8c7ec7018d"
+  },
+  "superseded_attempt_reason": "Three-point quadrature failed the compiled endpoint energy check; no curvature result was emitted."
+}

@@ -1,0 +1,47 @@
+{
+  "stage": "all_reservoir_execution_and_field_gates_passed",
+  "started_unix": 1796604972.1308184,
+  "records": [
+    {
+      "stage": "explicit-grain-WL-reservoir-n800-t320-r1",
+      "exit_code": 0,
+      "receipt": "validation/evidence/reference-model/explicit-grain-WL-reservoir-n800-t320-r1.json"
+    },
+    {
+      "stage": "explicit-grain-WL-reservoir-n800-t320-r1-fields",
+      "exit_code": 0,
+      "receipt": "validation/evidence/reference-model/explicit-grain-WL-reservoir-n800-t320-r1-mass-reservoir.json"
+    }
+  ],
+  "worker_placements": [
+    {
+      "stage": "explicit-grain-WL-reservoir-n800-t320-r1",
+      "pid": 2238146,
+      "birth_ticks": 5726608,
+      "cpu": 10,
+      "tasks": [
+        {
+          "tid": 2238146,
+          "before": [
+            0,
+            8
+          ],
+          "after": [
+            10
+          ]
+        }
+      ]
+    }
+  ],
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/run-explicit-reservoir-separated-refinement-r1.py": "781bcc67584501ff50a8b712bbdf99ce7170d851e46ede9e66f8068af76a8851",
+    "validation/reference_model/wilson_landis/reservoir_explicit_grain.py": "29a05b674ca412681f09ad59578a1508865f406b664efd1b15366dfa1e0c4955",
+    "validation/reference_model/wilson_landis/verify_explicit_reservoir_fields.py": "5b184822819b0766df85bb825e62449255716b6863408d24a15a3cf90776b78e",
+    "validation/reference_model/wilson_landis/reservoir_consolidation.py": "c62bc8c624f2fb30cd0d99ef9242bc09bd27e15675788028b3040db02e256a97",
+    "validation/reference_model/wilson_landis/evolving_consolidation.py": "9dce74c6e1a1dcc8576bae8d5d588bfc356cf01ecb29da57ec9dea86af423a6b",
+    "validation/reference_model/wilson_landis/diffuse_consolidation.py": "bf2ca311f1e3c19b921716e2588997b6173bf8377df2c4b90caed930105e3a83",
+    "validation/reference_model/wilson_landis/consolidation.py": "31af7bc4749cf2a0ec6ce8362f60bd046f7bfe99222d64d7ba7c60c4a31984e0"
+  },
+  "observed_unix": 1796606495.0742626,
+  "passed": true
+}

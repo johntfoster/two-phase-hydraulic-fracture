@@ -1,0 +1,44 @@
+{
+  "passed": true,
+  "negative_controls": [
+    {
+      "label": "missing-bridge",
+      "exit_code": 1,
+      "rejected_before_output": true,
+      "command": [
+        "/home/jfoster/miniconda3/envs/moose/bin/python3",
+        "validation/reference_model/wilson_landis/verify_inherited_kgd_initial_state.py",
+        "KGD-fine-maintained-profile-growth-t0p09002-r1",
+        "--source",
+        "KGD-fine-profile-growth-t0p07002-r1",
+        "--source-transfer-proof",
+        "KGD-fine-profile-growth-t0p07002-r1-initial-transfer-r1",
+        "--name",
+        "KGD-maintained-initialization-missing-bridge-r1"
+      ]
+    },
+    {
+      "label": "wrong-source-proof",
+      "exit_code": 1,
+      "rejected_before_output": true,
+      "command": [
+        "/home/jfoster/miniconda3/envs/moose/bin/python3",
+        "validation/reference_model/wilson_landis/verify_inherited_kgd_initial_state.py",
+        "KGD-fine-maintained-profile-growth-t0p09002-r1",
+        "--source",
+        "KGD-fine-profile-growth-t0p07002-r1",
+        "--source-transfer-proof",
+        "KGD-fine-controller-growth-t0p05002-r1-initial-transfer-r1",
+        "--name",
+        "KGD-maintained-initialization-wrong-source-proof-r1",
+        "--native-bridge",
+        "KGD-fine-through0p07002-maintained-native-r1"
+      ]
+    }
+  ],
+  "bindings": {
+    "validation/reference_model/wilson_landis/verify_inherited_kgd_initial_state.py": "d47e3fe4744a710861d35cb16267f4087fd785e05b45992eeb36f7edd00831cb",
+    ".agent-runtime/LW-maintained-initialization-controls-r1/missing-bridge.log": "72e6cd1b49a9464d515a65f535214462dd8413a67ba9dd5856e2a76a16995db1",
+    ".agent-runtime/LW-maintained-initialization-controls-r1/wrong-source-proof.log": "b1e8c6aec78a3b7fd766278742b78fe1d4762d4973b9566bc18c5ea1097b706e"
+  }
+}

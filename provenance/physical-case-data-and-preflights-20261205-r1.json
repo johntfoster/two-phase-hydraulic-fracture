@@ -1,0 +1,796 @@
+{
+  "timestamp": "2026-12-05T18:08:37.232304+00:00",
+  "scope": "Explicit physical case data, units, compiled material covariance and coarse water solver preflights; no physical opening/propagation acceptance.",
+  "scalar_states": 18,
+  "default_decks_byte_identical": 4,
+  "compiled_SI_normalized_pairs": 6,
+  "maximum_compiled_relative_covariance_defect": 3.86735266848792e-12,
+  "water_viscosity_Pa_s": 0.001,
+  "gas_viscosity_Pa_s": 1.8e-05,
+  "physical_data": "illustrative prescribed; not calibrated",
+  "first_water_mass_admissibility_transfer_passed": true,
+  "first_water_work_failed": true,
+  "second_water_injection_work_passed": true,
+  "second_water_sourcefree_work_failed": true,
+  "preparation_and_flow_tighter_retry": "physical-water-prepared-coarse-tight-r3 running",
+  "fine_new_library_static_equilibrium_passed": true,
+  "failed_auditors_and_zero_gradient_qualification_preserved": true,
+  "constitutive_equations_and_work_gate_unchanged": true,
+  "item9": "outstanding",
+  "objects": [
+    {
+      "path": "validation/evidence/reference-model/physical-case-unit-covariance-r1-bootstrap.json",
+      "resolved_source": "validation/evidence/reference-model/physical-case-unit-covariance-r1-bootstrap.json",
+      "sha256": "cc74919360f10245b0946937bf7bd3b91e7d05cbc364f2c7703f3b685c66badf",
+      "archive": ".archive/physical-case-data-and-preflights-20261205-r1/objects/cc74919360f10245b0946937bf7bd3b91e7d05cbc364f2c7703f3b685c66badf"
+    },
+    {
+      "path": "validation/evidence/reference-model/physical-case-unit-covariance-r2.json",
+      "resolved_source": "validation/evidence/reference-model/physical-case-unit-covariance-r2.json",
+      "sha256": "d631de831040cd9c5e8536b373acdd0ef4787ea8f0a5e4910cc474973d233774",
+      "archive": ".archive/physical-case-data-and-preflights-20261205-r1/objects/d631de831040cd9c5e8536b373acdd0ef4787ea8f0a5e4910cc474973d233774"
+    },
+    {
+      "path": ".agent-runtime/reference-model/physical-case-unit-covariance-r2/baseline-0.0-False.i",
+      "resolved_source": ".agent-runtime/reference-model/physical-case-unit-covariance-r2/baseline-0.0-False.i",
+      "sha256": "08d5b44e6f773209ef87e4b1b135a2925e26fd4230436c660c9533e5aa06893f",
+      "archive": ".archive/physical-case-data-and-preflights-20261205-r1/objects/08d5b44e6f773209ef87e4b1b135a2925e26fd4230436c660c9533e5aa06893f"
+    },
+    {
+      "path": ".agent-runtime/reference-model/physical-case-unit-covariance-r2/default-0.0-False.i",
+      "resolved_source": ".agent-runtime/reference-model/physical-case-unit-covariance-r2/default-0.0-False.i",
+      "sha256": "08d5b44e6f773209ef87e4b1b135a2925e26fd4230436c660c9533e5aa06893f",
+      "archive": ".archive/physical-case-data-and-preflights-20261205-r1/objects/08d5b44e6f773209ef87e4b1b135a2925e26fd4230436c660c9533e5aa06893f"
+    },
+    {
+      "path": ".agent-runtime/reference-model/physical-case-unit-covariance-r2/baseline-0.0-True.i",
+      "resolved_source": ".agent-runtime/reference-model/physical-case-unit-covariance-r2/baseline-0.0-True.i",
+      "sha256": "62e77f38e18350d847f6c775968473dce95c83db3d3cbd79422e1e18175afcbd",
+      "archive": ".archive/physical-case-data-and-preflights-20261205-r1/objects/62e77f38e18350d847f6c775968473dce95c83db3d3cbd79422e1e18175afcbd"
+    },
+    {
+      "path": ".agent-runtime/reference-model/physical-case-unit-covariance-r2/default-0.0-True.i",
+      "resolved_source": ".agent-runtime/reference-model/physical-case-unit-covariance-r2/default-0.0-True.i",
+      "sha256": "62e77f38e18350d847f6c775968473dce95c83db3d3cbd79422e1e18175afcbd",
+      "archive": ".archive/physical-case-data-and-preflights-20261205-r1/objects/62e77f38e18350d847f6c775968473dce95c83db3d3cbd79422e1e18175afcbd"
+    },
+    {
+      "path": ".agent-runtime/reference-model/physical-case-unit-covariance-r2/baseline-0.25-False.i",
+      "resolved_source": ".agent-runtime/reference-model/physical-case-unit-covariance-r2/baseline-0.25-False.i",
+      "sha256": "1f6aa87f0158ac9aa1c00f162d0bf886a6113792a78638a5759b7bb3c6f8576a",
+      "archive": ".archive/physical-case-data-and-preflights-20261205-r1/objects/1f6aa87f0158ac9aa1c00f162d0bf886a6113792a78638a5759b7bb3c6f8576a"
+    },
+    {
+      "path": ".agent-runtime/reference-model/physical-case-unit-covariance-r2/default-0.25-False.i",
+      "resolved_source": ".agent-runtime/reference-model/physical-case-unit-covariance-r2/default-0.25-False.i",
+      "sha256": "1f6aa87f0158ac9aa1c00f162d0bf886a6113792a78638a5759b7bb3c6f8576a",
+      "archive": ".archive/physical-case-data-and-preflights-20261205-r1/objects/1f6aa87f0158ac9aa1c00f162d0bf886a6113792a78638a5759b7bb3c6f8576a"
+    },
+    {
+      "path": ".agent-runtime/reference-model/physical-case-unit-covariance-r2/baseline-0.25-True.i",
+      "resolved_source": ".agent-runtime/reference-model/physical-case-unit-covariance-r2/baseline-0.25-True.i",
+      "sha256": "c49d32ab9c0d13f3ceffeb4d356b6aa6f0b7eea8672123804d79b8547e79df79",
+      "archive": ".archive/physical-case-data-and-preflights-20261205-r1/objects/c49d32ab9c0d13f3ceffeb4d356b6aa6f0b7eea8672123804d79b8547e79df79"
+    },
+    {
+      "path": ".agent-runtime/reference-model/physical-case-unit-covariance-r2/default-0.25-True.i",
+      "resolved_source": ".agent-runtime/reference-model/physical-case-unit-covariance-r2/default-0.25-True.i",
+      "sha256": "c49d32ab9c0d13f3ceffeb4d356b6aa6f0b7eea8672123804d79b8547e79df79",
+      "archive": ".archive/physical-case-data-and-preflights-20261205-r1/objects/c49d32ab9c0d13f3ceffeb4d356b6aa6f0b7eea8672123804d79b8547e79df79"
+    },
+    {
+      "path": ".agent-runtime/reference-model/physical-case-unit-covariance-r2/physical-nondimensional.i",
+      "resolved_source": ".agent-runtime/reference-model/physical-case-unit-covariance-r2/physical-nondimensional.i",
+      "sha256": "3a0a7d8989d4d34127b0253173f236b2793b9875c3925f9c6ac68b4d131790b2",
+      "archive": ".archive/physical-case-data-and-preflights-20261205-r1/objects/3a0a7d8989d4d34127b0253173f236b2793b9875c3925f9c6ac68b4d131790b2"
+    },
+    {
+      "path": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/verify_physical_case_units.py",
+      "resolved_source": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/verify_physical_case_units.py",
+      "sha256": "716744310abbd1d7553ca3d181875b8d6f199be2873aad835c935286c327fc7b",
+      "archive": ".archive/physical-case-data-and-preflights-20261205-r1/objects/716744310abbd1d7553ca3d181875b8d6f199be2873aad835c935286c327fc7b"
+    },
+    {
+      "path": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/fracture_case_data.py",
+      "resolved_source": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/fracture_case_data.py",
+      "sha256": "0b13341c6bb3e6598637e5cc889ee674bdbc18522ecc9d6cdee8fbf2437b8766",
+      "archive": ".archive/physical-case-data-and-preflights-20261205-r1/objects/0b13341c6bb3e6598637e5cc889ee674bdbc18522ecc9d6cdee8fbf2437b8766"
+    },
+    {
+      "path": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/fracture_injection.py",
+      "resolved_source": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/fracture_injection.py",
+      "sha256": "2b08edbe32f741fe2863857a575500d0ce0a5042b4691c2354a3888e17e7005b",
+      "archive": ".archive/physical-case-data-and-preflights-20261205-r1/objects/2b08edbe32f741fe2863857a575500d0ce0a5042b4691c2354a3888e17e7005b"
+    },
+    {
+      "path": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/model.py",
+      "resolved_source": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/model.py",
+      "sha256": "800a8ab8b723017ef1f7bc79df5a0ec383c7756217aa466d593c714122ff2bc5",
+      "archive": ".archive/physical-case-data-and-preflights-20261205-r1/objects/800a8ab8b723017ef1f7bc79df5a0ec383c7756217aa466d593c714122ff2bc5"
+    },
+    {
+      "path": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/intrinsic_fraction_gradient.py",
+      "resolved_source": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/intrinsic_fraction_gradient.py",
+      "sha256": "bdf39ac44ee8f6b9f9625473ff2b31b08575bbe0fd237bed8d0c7e44d8ea9b94",
+      "archive": ".archive/physical-case-data-and-preflights-20261205-r1/objects/bdf39ac44ee8f6b9f9625473ff2b31b08575bbe0fd237bed8d0c7e44d8ea9b94"
+    },
+    {
+      "path": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/input_file.py",
+      "resolved_source": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/input_file.py",
+      "sha256": "2a981b5a4d908f2407aaad0d946c6f1636154b8b693c18c7703875d210575fd9",
+      "archive": ".archive/physical-case-data-and-preflights-20261205-r1/objects/2a981b5a4d908f2407aaad0d946c6f1636154b8b693c18c7703875d210575fd9"
+    },
+    {
+      "path": "validation/evidence/reference-model/physical-case-unit-covariance-r3.json",
+      "resolved_source": "validation/evidence/reference-model/physical-case-unit-covariance-r3.json",
+      "sha256": "3ccdb598f50bbdd095193cabc750b35e6c2e37ade4854eb1e2265797a1b04531",
+      "archive": ".archive/physical-case-data-and-preflights-20261205-r1/objects/3ccdb598f50bbdd095193cabc750b35e6c2e37ade4854eb1e2265797a1b04531"
+    },
+    {
+      "path": ".agent-runtime/reference-model/physical-case-unit-covariance-r3/baseline-0.0-False.i",
+      "resolved_source": ".agent-runtime/reference-model/physical-case-unit-covariance-r3/baseline-0.0-False.i",
+      "sha256": "08d5b44e6f773209ef87e4b1b135a2925e26fd4230436c660c9533e5aa06893f",
+      "archive": ".archive/physical-case-data-and-preflights-20261205-r1/objects/08d5b44e6f773209ef87e4b1b135a2925e26fd4230436c660c9533e5aa06893f"
+    },
+    {
+      "path": ".agent-runtime/reference-model/physical-case-unit-covariance-r3/default-0.0-False.i",
+      "resolved_source": ".agent-runtime/reference-model/physical-case-unit-covariance-r3/default-0.0-False.i",
+      "sha256": "08d5b44e6f773209ef87e4b1b135a2925e26fd4230436c660c9533e5aa06893f",
+      "archive": ".archive/physical-case-data-and-preflights-20261205-r1/objects/08d5b44e6f773209ef87e4b1b135a2925e26fd4230436c660c9533e5aa06893f"
+    },
+    {
+      "path": ".agent-runtime/reference-model/physical-case-unit-covariance-r3/baseline-0.0-True.i",
+      "resolved_source": ".agent-runtime/reference-model/physical-case-unit-covariance-r3/baseline-0.0-True.i",
+      "sha256": "62e77f38e18350d847f6c775968473dce95c83db3d3cbd79422e1e18175afcbd",
+      "archive": ".archive/physical-case-data-and-preflights-20261205-r1/objects/62e77f38e18350d847f6c775968473dce95c83db3d3cbd79422e1e18175afcbd"
+    },
+    {
+      "path": ".agent-runtime/reference-model/physical-case-unit-covariance-r3/default-0.0-True.i",
+      "resolved_source": ".agent-runtime/reference-model/physical-case-unit-covariance-r3/default-0.0-True.i",
+      "sha256": "62e77f38e18350d847f6c775968473dce95c83db3d3cbd79422e1e18175afcbd",
+      "archive": ".archive/physical-case-data-and-preflights-20261205-r1/objects/62e77f38e18350d847f6c775968473dce95c83db3d3cbd79422e1e18175afcbd"
+    },
+    {
+      "path": ".agent-runtime/reference-model/physical-case-unit-covariance-r3/baseline-0.25-False.i",
+      "resolved_source": ".agent-runtime/reference-model/physical-case-unit-covariance-r3/baseline-0.25-False.i",
+      "sha256": "1f6aa87f0158ac9aa1c00f162d0bf886a6113792a78638a5759b7bb3c6f8576a",
+      "archive": ".archive/physical-case-data-and-preflights-20261205-r1/objects/1f6aa87f0158ac9aa1c00f162d0bf886a6113792a78638a5759b7bb3c6f8576a"
+    },
+    {
+      "path": ".agent-runtime/reference-model/physical-case-unit-covariance-r3/default-0.25-False.i",
+      "resolved_source": ".agent-runtime/reference-model/physical-case-unit-covariance-r3/default-0.25-False.i",
+      "sha256": "1f6aa87f0158ac9aa1c00f162d0bf886a6113792a78638a5759b7bb3c6f8576a",
+      "archive": ".archive/physical-case-data-and-preflights-20261205-r1/objects/1f6aa87f0158ac9aa1c00f162d0bf886a6113792a78638a5759b7bb3c6f8576a"
+    },
+    {
+      "path": ".agent-runtime/reference-model/physical-case-unit-covariance-r3/baseline-0.25-True.i",
+      "resolved_source": ".agent-runtime/reference-model/physical-case-unit-covariance-r3/baseline-0.25-True.i",
+      "sha256": "c49d32ab9c0d13f3ceffeb4d356b6aa6f0b7eea8672123804d79b8547e79df79",
+      "archive": ".archive/physical-case-data-and-preflights-20261205-r1/objects/c49d32ab9c0d13f3ceffeb4d356b6aa6f0b7eea8672123804d79b8547e79df79"
+    },
+    {
+      "path": ".agent-runtime/reference-model/physical-case-unit-covariance-r3/default-0.25-True.i",
+      "resolved_source": ".agent-runtime/reference-model/physical-case-unit-covariance-r3/default-0.25-True.i",
+      "sha256": "c49d32ab9c0d13f3ceffeb4d356b6aa6f0b7eea8672123804d79b8547e79df79",
+      "archive": ".archive/physical-case-data-and-preflights-20261205-r1/objects/c49d32ab9c0d13f3ceffeb4d356b6aa6f0b7eea8672123804d79b8547e79df79"
+    },
+    {
+      "path": ".agent-runtime/reference-model/physical-case-unit-covariance-r3/physical-nondimensional.i",
+      "resolved_source": ".agent-runtime/reference-model/physical-case-unit-covariance-r3/physical-nondimensional.i",
+      "sha256": "3a0a7d8989d4d34127b0253173f236b2793b9875c3925f9c6ac68b4d131790b2",
+      "archive": ".archive/physical-case-data-and-preflights-20261205-r1/objects/3a0a7d8989d4d34127b0253173f236b2793b9875c3925f9c6ac68b4d131790b2"
+    },
+    {
+      "path": "validation/evidence/reference-model/physical-material-unit-covariance-r1-bootstrap.json",
+      "resolved_source": "validation/evidence/reference-model/physical-material-unit-covariance-r1-bootstrap.json",
+      "sha256": "da2073d38348927f409a7f646d3b62c5d40d06c9c6e91cd4e4616a7cb0b7d0a1",
+      "archive": ".archive/physical-case-data-and-preflights-20261205-r1/objects/da2073d38348927f409a7f646d3b62c5d40d06c9c6e91cd4e4616a7cb0b7d0a1"
+    },
+    {
+      "path": "validation/evidence/reference-model/physical-material-unit-covariance-r2-failure.json",
+      "resolved_source": "validation/evidence/reference-model/physical-material-unit-covariance-r2-failure.json",
+      "sha256": "c0e324ba289d27f59fa3a436afbd8af065512423e04f5514c67b0f3e9f8252c7",
+      "archive": ".archive/physical-case-data-and-preflights-20261205-r1/objects/c0e324ba289d27f59fa3a436afbd8af065512423e04f5514c67b0f3e9f8252c7"
+    },
+    {
+      "path": "validation/evidence/reference-model/physical-material-unit-covariance-r3-failure.json",
+      "resolved_source": "validation/evidence/reference-model/physical-material-unit-covariance-r3-failure.json",
+      "sha256": "cd007ec7e401180806398dea0338d4bf7d4388612f00e629bb2d3c2cec18db8c",
+      "archive": ".archive/physical-case-data-and-preflights-20261205-r1/objects/cd007ec7e401180806398dea0338d4bf7d4388612f00e629bb2d3c2cec18db8c"
+    },
+    {
+      "path": "validation/evidence/reference-model/physical-material-unit-covariance-r4-bootstrap.json",
+      "resolved_source": "validation/evidence/reference-model/physical-material-unit-covariance-r4-bootstrap.json",
+      "sha256": "36f924f6aa874c187c116c0ac1ed7637299095b4a96cc5deeaec9e64dbd5489e",
+      "archive": ".archive/physical-case-data-and-preflights-20261205-r1/objects/36f924f6aa874c187c116c0ac1ed7637299095b4a96cc5deeaec9e64dbd5489e"
+    },
+    {
+      "path": "validation/evidence/reference-model/physical-material-unit-covariance-r5.json",
+      "resolved_source": "validation/evidence/reference-model/physical-material-unit-covariance-r5.json",
+      "sha256": "6263ffd89b0d4b7d94b3f8ebcfcd99eee1ab0dcdf5ac6f72462309c1067493d6",
+      "archive": ".archive/physical-case-data-and-preflights-20261205-r1/objects/6263ffd89b0d4b7d94b3f8ebcfcd99eee1ab0dcdf5ac6f72462309c1067493d6"
+    },
+    {
+      "path": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/verify_physical_material_units.py",
+      "resolved_source": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/verify_physical_material_units.py",
+      "sha256": "8eeaf071cc750a2c37af49c7482108f73848a30b1bb3d5ac2111f287e30937e5",
+      "archive": ".archive/physical-case-data-and-preflights-20261205-r1/objects/8eeaf071cc750a2c37af49c7482108f73848a30b1bb3d5ac2111f287e30937e5"
+    },
+    {
+      "path": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/generate_one_solid_probe.py",
+      "resolved_source": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/generate_one_solid_probe.py",
+      "sha256": "11325fcf92332d7ec9aa57e6651c4a2b0678a3ee118e366109613cdecabe19ad",
+      "archive": ".archive/physical-case-data-and-preflights-20261205-r1/objects/11325fcf92332d7ec9aa57e6651c4a2b0678a3ee118e366109613cdecabe19ad"
+    },
+    {
+      "path": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/generate_material_probe.py",
+      "resolved_source": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/generate_material_probe.py",
+      "sha256": "a30d20ec25b3a2bfcadc840e1a4e39019d8058d926bcf3b5a586f2f2718b6a8a",
+      "archive": ".archive/physical-case-data-and-preflights-20261205-r1/objects/a30d20ec25b3a2bfcadc840e1a4e39019d8058d926bcf3b5a586f2f2718b6a8a"
+    },
+    {
+      "path": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/conforming-reference-face-cohort-r1/moose_app/four_phase_fracture-opt",
+      "resolved_source": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/conforming-reference-face-cohort-r1/moose_app/four_phase_fracture-opt",
+      "sha256": "d4fc3c4a5949ff49cca7e0b1cad0ffbf1298c2df8c5d0fec6e7ad2fe2648b333",
+      "archive": ".archive/physical-case-data-and-preflights-20261205-r1/objects/d4fc3c4a5949ff49cca7e0b1cad0ffbf1298c2df8c5d0fec6e7ad2fe2648b333"
+    },
+    {
+      "path": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/conforming-reference-face-cohort-r1/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0",
+      "resolved_source": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/conforming-reference-face-cohort-r1/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0",
+      "sha256": "ba4524ccaa019a63e8605dd67be225d6ac912ab6fbea426bcb403d9bfbb27112",
+      "archive": ".archive/physical-case-data-and-preflights-20261205-r1/objects/ba4524ccaa019a63e8605dd67be225d6ac912ab6fbea426bcb403d9bfbb27112"
+    },
+    {
+      "path": ".agent-runtime/reference-model/physical-material-unit-covariance-r5/SI-d0p0-S0p0.i",
+      "resolved_source": ".agent-runtime/reference-model/physical-material-unit-covariance-r5/SI-d0p0-S0p0.i",
+      "sha256": "f9a850ff595454a3bf2e740e080159c1d193d1ccb5e44460c76f0abd90fee0ec",
+      "archive": ".archive/physical-case-data-and-preflights-20261205-r1/objects/f9a850ff595454a3bf2e740e080159c1d193d1ccb5e44460c76f0abd90fee0ec"
+    },
+    {
+      "path": ".agent-runtime/reference-model/physical-material-unit-covariance-r5/SI-d0p0-S0p0.log",
+      "resolved_source": ".agent-runtime/reference-model/physical-material-unit-covariance-r5/SI-d0p0-S0p0.log",
+      "sha256": "de53960a08f9ecefc420002b62855cffd8240271116d1e92121b87475deb3e8a",
+      "archive": ".archive/physical-case-data-and-preflights-20261205-r1/objects/de53960a08f9ecefc420002b62855cffd8240271116d1e92121b87475deb3e8a"
+    },
+    {
+      "path": "build/reference-model/physical-material-unit-covariance-r5/SI-d0p0-S0p0.csv",
+      "resolved_source": "build/reference-model/physical-material-unit-covariance-r5/SI-d0p0-S0p0.csv",
+      "sha256": "7bacd0659736d52c91ab876dff6de1d4e47cb57f22e56e3d4da0b24e6ce38834",
+      "archive": ".archive/physical-case-data-and-preflights-20261205-r1/objects/7bacd0659736d52c91ab876dff6de1d4e47cb57f22e56e3d4da0b24e6ce38834"
+    },
+    {
+      "path": ".agent-runtime/reference-model/physical-material-unit-covariance-r5/normalized-d0p0-S0p0.i",
+      "resolved_source": ".agent-runtime/reference-model/physical-material-unit-covariance-r5/normalized-d0p0-S0p0.i",
+      "sha256": "42723a6f1364750b7cf60f5fd2d2e8f330c22ef0efbd7a10a4ffb4384a427a51",
+      "archive": ".archive/physical-case-data-and-preflights-20261205-r1/objects/42723a6f1364750b7cf60f5fd2d2e8f330c22ef0efbd7a10a4ffb4384a427a51"
+    },
+    {
+      "path": ".agent-runtime/reference-model/physical-material-unit-covariance-r5/normalized-d0p0-S0p0.log",
+      "resolved_source": ".agent-runtime/reference-model/physical-material-unit-covariance-r5/normalized-d0p0-S0p0.log",
+      "sha256": "d44acd3c2c5581b9b10a907050bb4de8d3d0eb66f8b95ee322623c22eb908179",
+      "archive": ".archive/physical-case-data-and-preflights-20261205-r1/objects/d44acd3c2c5581b9b10a907050bb4de8d3d0eb66f8b95ee322623c22eb908179"
+    },
+    {
+      "path": "build/reference-model/physical-material-unit-covariance-r5/normalized-d0p0-S0p0.csv",
+      "resolved_source": "build/reference-model/physical-material-unit-covariance-r5/normalized-d0p0-S0p0.csv",
+      "sha256": "f3b280ae531348cea2cdb89d3d8958bfc16a50a661ef00e2df62f3ce1b4f3120",
+      "archive": ".archive/physical-case-data-and-preflights-20261205-r1/objects/f3b280ae531348cea2cdb89d3d8958bfc16a50a661ef00e2df62f3ce1b4f3120"
+    },
+    {
+      "path": ".agent-runtime/reference-model/physical-material-unit-covariance-r5/SI-d0p0-S0p25.i",
+      "resolved_source": ".agent-runtime/reference-model/physical-material-unit-covariance-r5/SI-d0p0-S0p25.i",
+      "sha256": "456512b11acf1115ea7537523a359349fca7bccb6b7447d5faaaf1e88f8590cc",
+      "archive": ".archive/physical-case-data-and-preflights-20261205-r1/objects/456512b11acf1115ea7537523a359349fca7bccb6b7447d5faaaf1e88f8590cc"
+    },
+    {
+      "path": ".agent-runtime/reference-model/physical-material-unit-covariance-r5/SI-d0p0-S0p25.log",
+      "resolved_source": ".agent-runtime/reference-model/physical-material-unit-covariance-r5/SI-d0p0-S0p25.log",
+      "sha256": "534772508c019c8c7e51e11068e170e5111c4aa8aa07e25ee64ab2af17419584",
+      "archive": ".archive/physical-case-data-and-preflights-20261205-r1/objects/534772508c019c8c7e51e11068e170e5111c4aa8aa07e25ee64ab2af17419584"
+    },
+    {
+      "path": "build/reference-model/physical-material-unit-covariance-r5/SI-d0p0-S0p25.csv",
+      "resolved_source": "build/reference-model/physical-material-unit-covariance-r5/SI-d0p0-S0p25.csv",
+      "sha256": "381cbcf34ed381a7199b634b08a97430ed43c3bfc19ede4fcad722ebce85e165",
+      "archive": ".archive/physical-case-data-and-preflights-20261205-r1/objects/381cbcf34ed381a7199b634b08a97430ed43c3bfc19ede4fcad722ebce85e165"
+    },
+    {
+      "path": ".agent-runtime/reference-model/physical-material-unit-covariance-r5/normalized-d0p0-S0p25.i",
+      "resolved_source": ".agent-runtime/reference-model/physical-material-unit-covariance-r5/normalized-d0p0-S0p25.i",
+      "sha256": "a8628ab6a2a06a789ba4332c7f247bd66b24df4efe90ac098dcf5bcfd8055c65",
+      "archive": ".archive/physical-case-data-and-preflights-20261205-r1/objects/a8628ab6a2a06a789ba4332c7f247bd66b24df4efe90ac098dcf5bcfd8055c65"
+    },
+    {
+      "path": ".agent-runtime/reference-model/physical-material-unit-covariance-r5/normalized-d0p0-S0p25.log",
+      "resolved_source": ".agent-runtime/reference-model/physical-material-unit-covariance-r5/normalized-d0p0-S0p25.log",
+      "sha256": "bc1ad9e1f2c0f650bf1eab0c6bbe82672d72f0f1cb1df580e457692d36dc2db8",
+      "archive": ".archive/physical-case-data-and-preflights-20261205-r1/objects/bc1ad9e1f2c0f650bf1eab0c6bbe82672d72f0f1cb1df580e457692d36dc2db8"
+    },
+    {
+      "path": "build/reference-model/physical-material-unit-covariance-r5/normalized-d0p0-S0p25.csv",
+      "resolved_source": "build/reference-model/physical-material-unit-covariance-r5/normalized-d0p0-S0p25.csv",
+      "sha256": "1bfcb11ad73f8e351d3d68135552ab51bba3fb64822c0fff860bd00f600e9208",
+      "archive": ".archive/physical-case-data-and-preflights-20261205-r1/objects/1bfcb11ad73f8e351d3d68135552ab51bba3fb64822c0fff860bd00f600e9208"
+    },
+    {
+      "path": ".agent-runtime/reference-model/physical-material-unit-covariance-r5/SI-d0p45-S0p0.i",
+      "resolved_source": ".agent-runtime/reference-model/physical-material-unit-covariance-r5/SI-d0p45-S0p0.i",
+      "sha256": "3b8b6226a4159637d9b4ae1bf8ac4d26f26887265eeb67e35c47038dfab8f338",
+      "archive": ".archive/physical-case-data-and-preflights-20261205-r1/objects/3b8b6226a4159637d9b4ae1bf8ac4d26f26887265eeb67e35c47038dfab8f338"
+    },
+    {
+      "path": ".agent-runtime/reference-model/physical-material-unit-covariance-r5/SI-d0p45-S0p0.log",
+      "resolved_source": ".agent-runtime/reference-model/physical-material-unit-covariance-r5/SI-d0p45-S0p0.log",
+      "sha256": "70b7a80c26987f531fc874ba524c55d84d38fe4152133e2404760b3f3c9e5706",
+      "archive": ".archive/physical-case-data-and-preflights-20261205-r1/objects/70b7a80c26987f531fc874ba524c55d84d38fe4152133e2404760b3f3c9e5706"
+    },
+    {
+      "path": "build/reference-model/physical-material-unit-covariance-r5/SI-d0p45-S0p0.csv",
+      "resolved_source": "build/reference-model/physical-material-unit-covariance-r5/SI-d0p45-S0p0.csv",
+      "sha256": "caaf4c612e79d2ef41c616e12bbc571ca0eb65de8db0476e79ba53ee25ad2883",
+      "archive": ".archive/physical-case-data-and-preflights-20261205-r1/objects/caaf4c612e79d2ef41c616e12bbc571ca0eb65de8db0476e79ba53ee25ad2883"
+    },
+    {
+      "path": ".agent-runtime/reference-model/physical-material-unit-covariance-r5/normalized-d0p45-S0p0.i",
+      "resolved_source": ".agent-runtime/reference-model/physical-material-unit-covariance-r5/normalized-d0p45-S0p0.i",
+      "sha256": "86e08490488eb25ffa22bd2a72aa5cc0362bb0084284fa1e95bc02fb817a0490",
+      "archive": ".archive/physical-case-data-and-preflights-20261205-r1/objects/86e08490488eb25ffa22bd2a72aa5cc0362bb0084284fa1e95bc02fb817a0490"
+    },
+    {
+      "path": ".agent-runtime/reference-model/physical-material-unit-covariance-r5/normalized-d0p45-S0p0.log",
+      "resolved_source": ".agent-runtime/reference-model/physical-material-unit-covariance-r5/normalized-d0p45-S0p0.log",
+      "sha256": "fd1eead6e65bd3392310c9f6491679a0d2bf869e67eaf70f08ff0ea013667080",
+      "archive": ".archive/physical-case-data-and-preflights-20261205-r1/objects/fd1eead6e65bd3392310c9f6491679a0d2bf869e67eaf70f08ff0ea013667080"
+    },
+    {
+      "path": "build/reference-model/physical-material-unit-covariance-r5/normalized-d0p45-S0p0.csv",
+      "resolved_source": "build/reference-model/physical-material-unit-covariance-r5/normalized-d0p45-S0p0.csv",
+      "sha256": "97146bd2c2fe1730cac8a12e73bbf28ce7516a11e9167874c2063843bb9eb6d2",
+      "archive": ".archive/physical-case-data-and-preflights-20261205-r1/objects/97146bd2c2fe1730cac8a12e73bbf28ce7516a11e9167874c2063843bb9eb6d2"
+    },
+    {
+      "path": ".agent-runtime/reference-model/physical-material-unit-covariance-r5/SI-d0p45-S0p25.i",
+      "resolved_source": ".agent-runtime/reference-model/physical-material-unit-covariance-r5/SI-d0p45-S0p25.i",
+      "sha256": "9f34f90c47e846340b2d12b2915b87a98114e907c4cbf8c8982814a0e4958c97",
+      "archive": ".archive/physical-case-data-and-preflights-20261205-r1/objects/9f34f90c47e846340b2d12b2915b87a98114e907c4cbf8c8982814a0e4958c97"
+    },
+    {
+      "path": ".agent-runtime/reference-model/physical-material-unit-covariance-r5/SI-d0p45-S0p25.log",
+      "resolved_source": ".agent-runtime/reference-model/physical-material-unit-covariance-r5/SI-d0p45-S0p25.log",
+      "sha256": "add0c5dcd1664466c7c3ddc4013153536dd725a7135969267fe13f8c9338b211",
+      "archive": ".archive/physical-case-data-and-preflights-20261205-r1/objects/add0c5dcd1664466c7c3ddc4013153536dd725a7135969267fe13f8c9338b211"
+    },
+    {
+      "path": "build/reference-model/physical-material-unit-covariance-r5/SI-d0p45-S0p25.csv",
+      "resolved_source": "build/reference-model/physical-material-unit-covariance-r5/SI-d0p45-S0p25.csv",
+      "sha256": "8e3120a9fe58694b5f78b9f973fe8eb58c541f142d14de273ac59505847ba1a0",
+      "archive": ".archive/physical-case-data-and-preflights-20261205-r1/objects/8e3120a9fe58694b5f78b9f973fe8eb58c541f142d14de273ac59505847ba1a0"
+    },
+    {
+      "path": ".agent-runtime/reference-model/physical-material-unit-covariance-r5/normalized-d0p45-S0p25.i",
+      "resolved_source": ".agent-runtime/reference-model/physical-material-unit-covariance-r5/normalized-d0p45-S0p25.i",
+      "sha256": "b453b4e954f7a9d59cb644b02d953a9cc9ed1ba4fd6a6d0d13f9a9f91c4e66fb",
+      "archive": ".archive/physical-case-data-and-preflights-20261205-r1/objects/b453b4e954f7a9d59cb644b02d953a9cc9ed1ba4fd6a6d0d13f9a9f91c4e66fb"
+    },
+    {
+      "path": ".agent-runtime/reference-model/physical-material-unit-covariance-r5/normalized-d0p45-S0p25.log",
+      "resolved_source": ".agent-runtime/reference-model/physical-material-unit-covariance-r5/normalized-d0p45-S0p25.log",
+      "sha256": "0a43cb8a614d55ce051932a74a7de7b17dda4b8bc974e735e538e8abb5e006ae",
+      "archive": ".archive/physical-case-data-and-preflights-20261205-r1/objects/0a43cb8a614d55ce051932a74a7de7b17dda4b8bc974e735e538e8abb5e006ae"
+    },
+    {
+      "path": "build/reference-model/physical-material-unit-covariance-r5/normalized-d0p45-S0p25.csv",
+      "resolved_source": "build/reference-model/physical-material-unit-covariance-r5/normalized-d0p45-S0p25.csv",
+      "sha256": "f5246c42ccaa509236b87073aacdf15e598a904f4d43e2be58fc7ba81b98939f",
+      "archive": ".archive/physical-case-data-and-preflights-20261205-r1/objects/f5246c42ccaa509236b87073aacdf15e598a904f4d43e2be58fc7ba81b98939f"
+    },
+    {
+      "path": ".agent-runtime/reference-model/physical-material-unit-covariance-r5/SI-d1p0-S0p0.i",
+      "resolved_source": ".agent-runtime/reference-model/physical-material-unit-covariance-r5/SI-d1p0-S0p0.i",
+      "sha256": "a45a90a53c6836f768a17b96e7e5534fe421b088947a45de63473a793b4c01dd",
+      "archive": ".archive/physical-case-data-and-preflights-20261205-r1/objects/a45a90a53c6836f768a17b96e7e5534fe421b088947a45de63473a793b4c01dd"
+    },
+    {
+      "path": ".agent-runtime/reference-model/physical-material-unit-covariance-r5/SI-d1p0-S0p0.log",
+      "resolved_source": ".agent-runtime/reference-model/physical-material-unit-covariance-r5/SI-d1p0-S0p0.log",
+      "sha256": "ccd5f1d79f0866ff388f28f00bea2516d5f76c9001fd35c1b43ab882a9cf5681",
+      "archive": ".archive/physical-case-data-and-preflights-20261205-r1/objects/ccd5f1d79f0866ff388f28f00bea2516d5f76c9001fd35c1b43ab882a9cf5681"
+    },
+    {
+      "path": "build/reference-model/physical-material-unit-covariance-r5/SI-d1p0-S0p0.csv",
+      "resolved_source": "build/reference-model/physical-material-unit-covariance-r5/SI-d1p0-S0p0.csv",
+      "sha256": "a316491ee7664a4c6f4b5f37cec7fd8bf6bfda04db0a8174b63edec46cb8bade",
+      "archive": ".archive/physical-case-data-and-preflights-20261205-r1/objects/a316491ee7664a4c6f4b5f37cec7fd8bf6bfda04db0a8174b63edec46cb8bade"
+    },
+    {
+      "path": ".agent-runtime/reference-model/physical-material-unit-covariance-r5/normalized-d1p0-S0p0.i",
+      "resolved_source": ".agent-runtime/reference-model/physical-material-unit-covariance-r5/normalized-d1p0-S0p0.i",
+      "sha256": "f9c28a6f123597204d44021d89c972c84a97421a73a79c2bf8bd801d325a60a1",
+      "archive": ".archive/physical-case-data-and-preflights-20261205-r1/objects/f9c28a6f123597204d44021d89c972c84a97421a73a79c2bf8bd801d325a60a1"
+    },
+    {
+      "path": ".agent-runtime/reference-model/physical-material-unit-covariance-r5/normalized-d1p0-S0p0.log",
+      "resolved_source": ".agent-runtime/reference-model/physical-material-unit-covariance-r5/normalized-d1p0-S0p0.log",
+      "sha256": "12aec6ae18f3a25afdf02128497f7a1b561fc26725e8bd532e44f0b6eb932868",
+      "archive": ".archive/physical-case-data-and-preflights-20261205-r1/objects/12aec6ae18f3a25afdf02128497f7a1b561fc26725e8bd532e44f0b6eb932868"
+    },
+    {
+      "path": "build/reference-model/physical-material-unit-covariance-r5/normalized-d1p0-S0p0.csv",
+      "resolved_source": "build/reference-model/physical-material-unit-covariance-r5/normalized-d1p0-S0p0.csv",
+      "sha256": "a65dc4a4e442912cd027bcd9b5176856cc02ff1786ee99f274330bda9692e9ba",
+      "archive": ".archive/physical-case-data-and-preflights-20261205-r1/objects/a65dc4a4e442912cd027bcd9b5176856cc02ff1786ee99f274330bda9692e9ba"
+    },
+    {
+      "path": ".agent-runtime/reference-model/physical-material-unit-covariance-r5/SI-d1p0-S0p25.i",
+      "resolved_source": ".agent-runtime/reference-model/physical-material-unit-covariance-r5/SI-d1p0-S0p25.i",
+      "sha256": "94b453655efcb28288dd2ea278606d765d2374ee1ae843fadb79dc5dcda40e6e",
+      "archive": ".archive/physical-case-data-and-preflights-20261205-r1/objects/94b453655efcb28288dd2ea278606d765d2374ee1ae843fadb79dc5dcda40e6e"
+    },
+    {
+      "path": ".agent-runtime/reference-model/physical-material-unit-covariance-r5/SI-d1p0-S0p25.log",
+      "resolved_source": ".agent-runtime/reference-model/physical-material-unit-covariance-r5/SI-d1p0-S0p25.log",
+      "sha256": "86685ab3cbf5b2d61fb595689019b58d319e71e8e6045b1ecd6bd2f62470282e",
+      "archive": ".archive/physical-case-data-and-preflights-20261205-r1/objects/86685ab3cbf5b2d61fb595689019b58d319e71e8e6045b1ecd6bd2f62470282e"
+    },
+    {
+      "path": "build/reference-model/physical-material-unit-covariance-r5/SI-d1p0-S0p25.csv",
+      "resolved_source": "build/reference-model/physical-material-unit-covariance-r5/SI-d1p0-S0p25.csv",
+      "sha256": "d2a024a1e28ce1bc8e373dbd7e3bafbd77eb9b6061e1c2403327a740d0a670fe",
+      "archive": ".archive/physical-case-data-and-preflights-20261205-r1/objects/d2a024a1e28ce1bc8e373dbd7e3bafbd77eb9b6061e1c2403327a740d0a670fe"
+    },
+    {
+      "path": ".agent-runtime/reference-model/physical-material-unit-covariance-r5/normalized-d1p0-S0p25.i",
+      "resolved_source": ".agent-runtime/reference-model/physical-material-unit-covariance-r5/normalized-d1p0-S0p25.i",
+      "sha256": "f7e9eadb3f70c6552e1186f34b71bac87bedc1149136e61b73c64ddb7d018ca6",
+      "archive": ".archive/physical-case-data-and-preflights-20261205-r1/objects/f7e9eadb3f70c6552e1186f34b71bac87bedc1149136e61b73c64ddb7d018ca6"
+    },
+    {
+      "path": ".agent-runtime/reference-model/physical-material-unit-covariance-r5/normalized-d1p0-S0p25.log",
+      "resolved_source": ".agent-runtime/reference-model/physical-material-unit-covariance-r5/normalized-d1p0-S0p25.log",
+      "sha256": "53eaf3abc4da2e342082b0d1ab890ec0504d81623e4bd3ed076ca61470dc376d",
+      "archive": ".archive/physical-case-data-and-preflights-20261205-r1/objects/53eaf3abc4da2e342082b0d1ab890ec0504d81623e4bd3ed076ca61470dc376d"
+    },
+    {
+      "path": "build/reference-model/physical-material-unit-covariance-r5/normalized-d1p0-S0p25.csv",
+      "resolved_source": "build/reference-model/physical-material-unit-covariance-r5/normalized-d1p0-S0p25.csv",
+      "sha256": "ebc0d2529614a3c529b8d1dcf6d342c35867ab334ec1d82c7c9f18d85f6c5f7d",
+      "archive": ".archive/physical-case-data-and-preflights-20261205-r1/objects/ebc0d2529614a3c529b8d1dcf6d342c35867ab334ec1d82c7c9f18d85f6c5f7d"
+    },
+    {
+      "path": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/pressure_potential_direction.py",
+      "resolved_source": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/pressure_potential_direction.py",
+      "sha256": "11e719fbb6a1a5b3d0ee83713572d4ccc026ec8cfac6770d7008ffd6327e355f",
+      "archive": ".archive/physical-case-data-and-preflights-20261205-r1/objects/11e719fbb6a1a5b3d0ee83713572d4ccc026ec8cfac6770d7008ffd6327e355f"
+    },
+    {
+      "path": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/batched_pressure_potential.py",
+      "resolved_source": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/batched_pressure_potential.py",
+      "sha256": "2baa47fcebd1e163fb37d81a18c929f89560c941bcdca8813921f5b8729d6cde",
+      "archive": ".archive/physical-case-data-and-preflights-20261205-r1/objects/2baa47fcebd1e163fb37d81a18c929f89560c941bcdca8813921f5b8729d6cde"
+    },
+    {
+      "path": "validation/evidence/reference-model/physical-water-prepared-coarse-preflight-r1-prepare.json",
+      "resolved_source": "validation/evidence/reference-model/physical-water-prepared-coarse-preflight-r1-prepare.json",
+      "sha256": "51d1edbc372f09a475d39c18d3e1f581c98d4e579dd79e6612ecec8bd9000a42",
+      "archive": ".archive/physical-case-data-and-preflights-20261205-r1/objects/51d1edbc372f09a475d39c18d3e1f581c98d4e579dd79e6612ecec8bd9000a42"
+    },
+    {
+      "path": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/prepared_intrinsic_fracture.py",
+      "resolved_source": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/prepared_intrinsic_fracture.py",
+      "sha256": "865c665eb302f739bd4b089a09d4cfa2f009218dc8f59e11714349841062ecd6",
+      "archive": ".archive/physical-case-data-and-preflights-20261205-r1/objects/865c665eb302f739bd4b089a09d4cfa2f009218dc8f59e11714349841062ecd6"
+    },
+    {
+      "path": ".agent-runtime/reference-model/physical-water-prepared-coarse-preflight-r1/prepare.i",
+      "resolved_source": ".agent-runtime/reference-model/physical-water-prepared-coarse-preflight-r1/prepare.i",
+      "sha256": "36496e50aa8bcf03cdb5d39ee1d4000eabebf5168a06e55270f41abd67f89cbd",
+      "archive": ".archive/physical-case-data-and-preflights-20261205-r1/objects/36496e50aa8bcf03cdb5d39ee1d4000eabebf5168a06e55270f41abd67f89cbd"
+    },
+    {
+      "path": ".agent-runtime/reference-model/physical-water-prepared-coarse-preflight-r1/physical-water-prepared-coarse-preflight-r1-prepare.log",
+      "resolved_source": ".agent-runtime/reference-model/physical-water-prepared-coarse-preflight-r1/physical-water-prepared-coarse-preflight-r1-prepare.log",
+      "sha256": "77e012d963a6850b746816ce1f027123fba0d4edbf4fb36c978bdc71baa1c846",
+      "archive": ".archive/physical-case-data-and-preflights-20261205-r1/objects/77e012d963a6850b746816ce1f027123fba0d4edbf4fb36c978bdc71baa1c846"
+    },
+    {
+      "path": "build/reference-model/physical-water-prepared-coarse-preflight-r1-prepare.e",
+      "resolved_source": "build/reference-model/physical-water-prepared-coarse-preflight-r1-prepare.e",
+      "sha256": "058926af221f4947734598a660ebe0ee38bec0d4adc643fe714625ed0a6125d2",
+      "archive": ".archive/physical-case-data-and-preflights-20261205-r1/objects/058926af221f4947734598a660ebe0ee38bec0d4adc643fe714625ed0a6125d2"
+    },
+    {
+      "path": "build/reference-model/physical-water-prepared-coarse-preflight-r1-prepare.csv",
+      "resolved_source": "build/reference-model/physical-water-prepared-coarse-preflight-r1-prepare.csv",
+      "sha256": "3292677fc7692f01949bf5be651b2ab68b0b5f0853770ddf1bc4a7806c55145b",
+      "archive": ".archive/physical-case-data-and-preflights-20261205-r1/objects/3292677fc7692f01949bf5be651b2ab68b0b5f0853770ddf1bc4a7806c55145b"
+    },
+    {
+      "path": "validation/evidence/reference-model/physical-water-prepared-coarse-preflight-r1.json",
+      "resolved_source": "validation/evidence/reference-model/physical-water-prepared-coarse-preflight-r1.json",
+      "sha256": "f6c0883b5d5503dc384ba3f79141571cfb0eb83dc3bfbbce5103bf75cdf6361c",
+      "archive": ".archive/physical-case-data-and-preflights-20261205-r1/objects/f6c0883b5d5503dc384ba3f79141571cfb0eb83dc3bfbbce5103bf75cdf6361c"
+    },
+    {
+      "path": ".agent-runtime/reference-model/physical-water-prepared-coarse-preflight-r1/flow.i",
+      "resolved_source": ".agent-runtime/reference-model/physical-water-prepared-coarse-preflight-r1/flow.i",
+      "sha256": "648cfa60cd30db31a631570707ed1e0ab1c625a3cf515f8e1d690442cfb946a8",
+      "archive": ".archive/physical-case-data-and-preflights-20261205-r1/objects/648cfa60cd30db31a631570707ed1e0ab1c625a3cf515f8e1d690442cfb946a8"
+    },
+    {
+      "path": ".agent-runtime/reference-model/physical-water-prepared-coarse-preflight-r1/physical-water-prepared-coarse-preflight-r1.log",
+      "resolved_source": ".agent-runtime/reference-model/physical-water-prepared-coarse-preflight-r1/physical-water-prepared-coarse-preflight-r1.log",
+      "sha256": "f0a0cb47f24d0b775d3304bff57133d86b4bacf15e7d071f24500a36d9a2b773",
+      "archive": ".archive/physical-case-data-and-preflights-20261205-r1/objects/f0a0cb47f24d0b775d3304bff57133d86b4bacf15e7d071f24500a36d9a2b773"
+    },
+    {
+      "path": "build/reference-model/physical-water-prepared-coarse-preflight-r1.e",
+      "resolved_source": "build/reference-model/physical-water-prepared-coarse-preflight-r1.e",
+      "sha256": "36ac010427babbb3eaf5c87c96e844b5aed9c81987ee22a72ac9f0dbba8272fd",
+      "archive": ".archive/physical-case-data-and-preflights-20261205-r1/objects/36ac010427babbb3eaf5c87c96e844b5aed9c81987ee22a72ac9f0dbba8272fd"
+    },
+    {
+      "path": "build/reference-model/physical-water-prepared-coarse-preflight-r1.csv",
+      "resolved_source": "build/reference-model/physical-water-prepared-coarse-preflight-r1.csv",
+      "sha256": "3c8da65d3e41167221d143e2d865b388a91c14091976060a1f4a48354323498b",
+      "archive": ".archive/physical-case-data-and-preflights-20261205-r1/objects/3c8da65d3e41167221d143e2d865b388a91c14091976060a1f4a48354323498b"
+    },
+    {
+      "path": "validation/evidence/reference-model/physical-water-coarse-strict-transfer-r1.json",
+      "resolved_source": "validation/evidence/reference-model/physical-water-coarse-strict-transfer-r1.json",
+      "sha256": "a5ee02fc89934a515b7e5df2bf01a80280c046336d6e2adc01f7dc3672549355",
+      "archive": ".archive/physical-case-data-and-preflights-20261205-r1/objects/a5ee02fc89934a515b7e5df2bf01a80280c046336d6e2adc01f7dc3672549355"
+    },
+    {
+      "path": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/verify_prepared_intrinsic_transfer.py",
+      "resolved_source": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/verify_prepared_intrinsic_transfer.py",
+      "sha256": "d127f1edfedc8113d1b8d2d6bb34408767cbb681408643ee5ef290439c296064",
+      "archive": ".archive/physical-case-data-and-preflights-20261205-r1/objects/d127f1edfedc8113d1b8d2d6bb34408767cbb681408643ee5ef290439c296064"
+    },
+    {
+      "path": "validation/evidence/reference-model/physical-water-coarse-admissibility-r1.json",
+      "resolved_source": "validation/evidence/reference-model/physical-water-coarse-admissibility-r1.json",
+      "sha256": "5886d5bfe3c9d90f606c357d613af8b38cb3745fa8bad2bafeda5846bcc4a7e0",
+      "archive": ".archive/physical-case-data-and-preflights-20261205-r1/objects/5886d5bfe3c9d90f606c357d613af8b38cb3745fa8bad2bafeda5846bcc4a7e0"
+    },
+    {
+      "path": "validation/evidence/reference-model/physical-water-coarse-phase-ledgers-r1.json",
+      "resolved_source": "validation/evidence/reference-model/physical-water-coarse-phase-ledgers-r1.json",
+      "sha256": "a4b5294edef545f4b9efaa7340d914d5bcfc46cf552ada4af0af188b61624ad5",
+      "archive": ".archive/physical-case-data-and-preflights-20261205-r1/objects/a4b5294edef545f4b9efaa7340d914d5bcfc46cf552ada4af0af188b61624ad5"
+    },
+    {
+      "path": "validation/evidence/reference-model/physical-water-coarse-mechanical-work-r1.json",
+      "resolved_source": "validation/evidence/reference-model/physical-water-coarse-mechanical-work-r1.json",
+      "sha256": "67e544170a065a5235798162bb2d2c23b1db33e515ea56b9c442a5d62b64a5ab",
+      "archive": ".archive/physical-case-data-and-preflights-20261205-r1/objects/67e544170a065a5235798162bb2d2c23b1db33e515ea56b9c442a5d62b64a5ab"
+    },
+    {
+      "path": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/verify_intrinsic_fracture_mechanical_work.py",
+      "resolved_source": ".archive/20261205-before-explicit-case-auditor-data/verify_intrinsic_fracture_mechanical_work.py",
+      "sha256": "12cc22bf9e6c228abdb45b68fbb49a07fe5e235e410ce7ce91e5288edb1675e9",
+      "archive": ".archive/physical-case-data-and-preflights-20261205-r1/objects/12cc22bf9e6c228abdb45b68fbb49a07fe5e235e410ce7ce91e5288edb1675e9"
+    },
+    {
+      "path": "validation/evidence/reference-model/intrinsic-analytic-fraction-gradient-controls-r2.json",
+      "resolved_source": "validation/evidence/reference-model/intrinsic-analytic-fraction-gradient-controls-r2.json",
+      "sha256": "aeae7fc402505bd1a55027c72e418871ff14000a9744fd205d556fff675f8817",
+      "archive": ".archive/physical-case-data-and-preflights-20261205-r1/objects/aeae7fc402505bd1a55027c72e418871ff14000a9744fd205d556fff675f8817"
+    },
+    {
+      "path": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/verify_weighted_fracture_transport.py",
+      "resolved_source": ".archive/20261205-before-explicit-case-auditor-data/verify_weighted_fracture_transport.py",
+      "sha256": "918aacc9719cf8624214e0024ea2475dd035df1823dbcaf38eb864829f422367",
+      "archive": ".archive/physical-case-data-and-preflights-20261205-r1/objects/918aacc9719cf8624214e0024ea2475dd035df1823dbcaf38eb864829f422367"
+    },
+    {
+      "path": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/transverse_mesh.py",
+      "resolved_source": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/transverse_mesh.py",
+      "sha256": "d440872463d02f556df91c0045d0a16d53552f768c5dbd7f19a0a9271114bc85",
+      "archive": ".archive/physical-case-data-and-preflights-20261205-r1/objects/d440872463d02f556df91c0045d0a16d53552f768c5dbd7f19a0a9271114bc85"
+    },
+    {
+      "path": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/circular_mesh.py",
+      "resolved_source": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/circular_mesh.py",
+      "sha256": "b93ee25666c89977c9bf878dc921084b26c6c168be343f2b7f016c90ccda209f",
+      "archive": ".archive/physical-case-data-and-preflights-20261205-r1/objects/b93ee25666c89977c9bf878dc921084b26c6c168be343f2b7f016c90ccda209f"
+    },
+    {
+      "path": "validation/evidence/reference-model/physical-water-prepared-coarse-tight-r2.json",
+      "resolved_source": "validation/evidence/reference-model/physical-water-prepared-coarse-tight-r2.json",
+      "sha256": "a76f2b3f2db9f750ad9ea01ab7e9ab4aafe4828c22de4afaca4924488923da9f",
+      "archive": ".archive/physical-case-data-and-preflights-20261205-r1/objects/a76f2b3f2db9f750ad9ea01ab7e9ab4aafe4828c22de4afaca4924488923da9f"
+    },
+    {
+      "path": ".agent-runtime/reference-model/physical-water-prepared-coarse-tight-r2/flow.i",
+      "resolved_source": ".agent-runtime/reference-model/physical-water-prepared-coarse-tight-r2/flow.i",
+      "sha256": "eef070f407fbee66228c46ee6ae03d6f0eb99647a768eb6986a8d00b07bfd95b",
+      "archive": ".archive/physical-case-data-and-preflights-20261205-r1/objects/eef070f407fbee66228c46ee6ae03d6f0eb99647a768eb6986a8d00b07bfd95b"
+    },
+    {
+      "path": ".agent-runtime/reference-model/physical-water-prepared-coarse-tight-r2/physical-water-prepared-coarse-tight-r2.log",
+      "resolved_source": ".agent-runtime/reference-model/physical-water-prepared-coarse-tight-r2/physical-water-prepared-coarse-tight-r2.log",
+      "sha256": "4a8bf1d4ecb842727aae6ad05aa956f140292301049932d1ea2bfb32bf5cf7c2",
+      "archive": ".archive/physical-case-data-and-preflights-20261205-r1/objects/4a8bf1d4ecb842727aae6ad05aa956f140292301049932d1ea2bfb32bf5cf7c2"
+    },
+    {
+      "path": "build/reference-model/physical-water-prepared-coarse-tight-r2.e",
+      "resolved_source": "build/reference-model/physical-water-prepared-coarse-tight-r2.e",
+      "sha256": "dab3649c24ec4755178810d1798c469670657fd53ede9c90d8b90893b8f1110f",
+      "archive": ".archive/physical-case-data-and-preflights-20261205-r1/objects/dab3649c24ec4755178810d1798c469670657fd53ede9c90d8b90893b8f1110f"
+    },
+    {
+      "path": "build/reference-model/physical-water-prepared-coarse-tight-r2.csv",
+      "resolved_source": "build/reference-model/physical-water-prepared-coarse-tight-r2.csv",
+      "sha256": "573412e72bb2a860e1c9b321b9d675a0caeb5aff61ce83c5a8997ef23dcd7705",
+      "archive": ".archive/physical-case-data-and-preflights-20261205-r1/objects/573412e72bb2a860e1c9b321b9d675a0caeb5aff61ce83c5a8997ef23dcd7705"
+    },
+    {
+      "path": "validation/evidence/reference-model/physical-water-coarse-tight-mechanical-work-r2.json",
+      "resolved_source": "validation/evidence/reference-model/physical-water-coarse-tight-mechanical-work-r2.json",
+      "sha256": "c71b8587818a089127aac9591ab58d5c13834acfca1a00bcbd54673f4c26cdc6",
+      "archive": ".archive/physical-case-data-and-preflights-20261205-r1/objects/c71b8587818a089127aac9591ab58d5c13834acfca1a00bcbd54673f4c26cdc6"
+    },
+    {
+      "path": "validation/evidence/reference-model/physical-water-coarse-tight-phase-ledgers-r2.json",
+      "resolved_source": "validation/evidence/reference-model/physical-water-coarse-tight-phase-ledgers-r2.json",
+      "sha256": "d2c882d2acfff803fb4e8a73c92e7ec2edc5c124dfc72190da8d570882a52001",
+      "archive": ".archive/physical-case-data-and-preflights-20261205-r1/objects/d2c882d2acfff803fb4e8a73c92e7ec2edc5c124dfc72190da8d570882a52001"
+    },
+    {
+      "path": "validation/evidence/reference-model/physical-water-coarse-tight-admissibility-r2.json",
+      "resolved_source": "validation/evidence/reference-model/physical-water-coarse-tight-admissibility-r2.json",
+      "sha256": "5bf30fdc5c3310915761ec1396031bcbdade68175effb347de46fd2953993505",
+      "archive": ".archive/physical-case-data-and-preflights-20261205-r1/objects/5bf30fdc5c3310915761ec1396031bcbdade68175effb347de46fd2953993505"
+    },
+    {
+      "path": "validation/evidence/reference-model/conforming-face-initialization-admissibility-r1.json",
+      "resolved_source": "validation/evidence/reference-model/conforming-face-initialization-admissibility-r1.json",
+      "sha256": "846e08d462909ed47f75b1d5e0559ef3ce69f255e107ebbde232684eab79d1ee",
+      "archive": ".archive/physical-case-data-and-preflights-20261205-r1/objects/846e08d462909ed47f75b1d5e0559ef3ce69f255e107ebbde232684eab79d1ee"
+    },
+    {
+      "path": "validation/evidence/reference-model/conforming-face-initialization-mechanical-work-r1.json",
+      "resolved_source": "validation/evidence/reference-model/conforming-face-initialization-mechanical-work-r1.json",
+      "sha256": "2823bd406183396156979b5bd09d5d88be854be6313af372e30af66988996de2",
+      "archive": ".archive/physical-case-data-and-preflights-20261205-r1/objects/2823bd406183396156979b5bd09d5d88be854be6313af372e30af66988996de2"
+    },
+    {
+      "path": "validation/evidence/reference-model/conforming-reference-face-initialization-r2-on.json",
+      "resolved_source": "validation/evidence/reference-model/conforming-reference-face-initialization-r2-on.json",
+      "sha256": "955fa26640f94407531f623a45712c872637c46f152ac5d8e3bb25d1fa365c33",
+      "archive": ".archive/physical-case-data-and-preflights-20261205-r1/objects/955fa26640f94407531f623a45712c872637c46f152ac5d8e3bb25d1fa365c33"
+    },
+    {
+      "path": "build/reference-model/conforming-reference-face-initialization-r2-on.e",
+      "resolved_source": "build/reference-model/conforming-reference-face-initialization-r2-on.e",
+      "sha256": "9951f3454136b395cf7b9ce7e532d27ec054f8a5fadcf3248f08cae5c00bfc87",
+      "archive": ".archive/physical-case-data-and-preflights-20261205-r1/objects/9951f3454136b395cf7b9ce7e532d27ec054f8a5fadcf3248f08cae5c00bfc87"
+    },
+    {
+      "path": "validation/evidence/reference-model/conforming-face-nested8-fresh-six-step-r1-prepare.json",
+      "resolved_source": "validation/evidence/reference-model/conforming-face-nested8-fresh-six-step-r1-prepare.json",
+      "sha256": "51e75ad39c310d9041c1ba960383f04600a81a6d707f335046bd069e7db18523",
+      "archive": ".archive/physical-case-data-and-preflights-20261205-r1/objects/51e75ad39c310d9041c1ba960383f04600a81a6d707f335046bd069e7db18523"
+    },
+    {
+      "path": ".agent-runtime/reference-model/conforming-face-nested8-fresh-six-step-r1/prepare.i",
+      "resolved_source": ".agent-runtime/reference-model/conforming-face-nested8-fresh-six-step-r1/prepare.i",
+      "sha256": "eb88d011bd9996a7f559680179023a62a2244d4b17dc6463af9139dd0d799295",
+      "archive": ".archive/physical-case-data-and-preflights-20261205-r1/objects/eb88d011bd9996a7f559680179023a62a2244d4b17dc6463af9139dd0d799295"
+    },
+    {
+      "path": ".agent-runtime/reference-model/conforming-face-nested8-fresh-six-step-r1/conforming-face-nested8-fresh-six-step-r1-prepare.log",
+      "resolved_source": ".agent-runtime/reference-model/conforming-face-nested8-fresh-six-step-r1/conforming-face-nested8-fresh-six-step-r1-prepare.log",
+      "sha256": "324249eef5b74133f2dd94ad7959cdfca7d68c88479aa0c114d63023eaa3e9df",
+      "archive": ".archive/physical-case-data-and-preflights-20261205-r1/objects/324249eef5b74133f2dd94ad7959cdfca7d68c88479aa0c114d63023eaa3e9df"
+    },
+    {
+      "path": "build/reference-model/conforming-face-nested8-fresh-six-step-r1-prepare.e",
+      "resolved_source": "build/reference-model/conforming-face-nested8-fresh-six-step-r1-prepare.e",
+      "sha256": "06161f8e2e0bed4ff5f226a3fe6ea405dbc3e70bbb3a45283de71cce194e88b5",
+      "archive": ".archive/physical-case-data-and-preflights-20261205-r1/objects/06161f8e2e0bed4ff5f226a3fe6ea405dbc3e70bbb3a45283de71cce194e88b5"
+    },
+    {
+      "path": "build/reference-model/conforming-face-nested8-fresh-six-step-r1-prepare.csv",
+      "resolved_source": "build/reference-model/conforming-face-nested8-fresh-six-step-r1-prepare.csv",
+      "sha256": "e8b163141a1ad6f16f2e0665f9afccf2a1ad10202a7e6ce241f230ebb58aa8d1",
+      "archive": ".archive/physical-case-data-and-preflights-20261205-r1/objects/e8b163141a1ad6f16f2e0665f9afccf2a1ad10202a7e6ce241f230ebb58aa8d1"
+    },
+    {
+      "path": ".agent-runtime/reference-meshes/7cc6262c643d0da12d69be6a9757ceb16c0ac2890d66269a0ca97a6ca0b5310c.msh",
+      "resolved_source": ".agent-runtime/reference-meshes/7cc6262c643d0da12d69be6a9757ceb16c0ac2890d66269a0ca97a6ca0b5310c.msh",
+      "sha256": "7cc6262c643d0da12d69be6a9757ceb16c0ac2890d66269a0ca97a6ca0b5310c",
+      "archive": ".archive/physical-case-data-and-preflights-20261205-r1/objects/7cc6262c643d0da12d69be6a9757ceb16c0ac2890d66269a0ca97a6ca0b5310c"
+    },
+    {
+      "path": "validation/evidence/reference-model/conforming-face-nested8-fresh-static-equilibrium-r1.json",
+      "resolved_source": "validation/evidence/reference-model/conforming-face-nested8-fresh-static-equilibrium-r1.json",
+      "sha256": "5776d1619e2383ccfebeb5155669fff961a3ea5bf68b3b12d613788d127fe533",
+      "archive": ".archive/physical-case-data-and-preflights-20261205-r1/objects/5776d1619e2383ccfebeb5155669fff961a3ea5bf68b3b12d613788d127fe533"
+    },
+    {
+      "path": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/verify_static_fracture_preparation.py",
+      "resolved_source": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/verify_static_fracture_preparation.py",
+      "sha256": "fb57d5186b74e35e956ff97b5f448f4da3598f136d2b1a7cea0de43919204a2a",
+      "archive": ".archive/physical-case-data-and-preflights-20261205-r1/objects/fb57d5186b74e35e956ff97b5f448f4da3598f136d2b1a7cea0de43919204a2a"
+    },
+    {
+      "path": ".agent-runtime/reference-model/physical-water-prepared-coarse-preflight-r1/physical-case-manifest.json",
+      "resolved_source": ".agent-runtime/reference-model/physical-water-prepared-coarse-preflight-r1/physical-case-manifest.json",
+      "sha256": "9e57c0fe6c6e2d747eae454b3810c3fe431f90133292c4d76f1da38aae078ea9",
+      "archive": ".archive/physical-case-data-and-preflights-20261205-r1/objects/9e57c0fe6c6e2d747eae454b3810c3fe431f90133292c4d76f1da38aae078ea9"
+    },
+    {
+      "path": "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/prepared_physical_fracture.py",
+      "resolved_source": ".archive/20261205-before-physical-preparation-tolerance/prepared_physical_fracture.py",
+      "sha256": "2b37cf8d93dc90a1dc2ab7e59a7ddeab86ddf6ed9d6a7da07e0305f590a36b72",
+      "archive": ".archive/physical-case-data-and-preflights-20261205-r1/objects/2b37cf8d93dc90a1dc2ab7e59a7ddeab86ddf6ed9d6a7da07e0305f590a36b72"
+    },
+    {
+      "path": ".agent-runtime/reference-model/physical-water-prepared-coarse-tight-r2/physical-case-manifest.json",
+      "resolved_source": ".agent-runtime/reference-model/physical-water-prepared-coarse-tight-r2/physical-case-manifest.json",
+      "sha256": "aca95443b1f2f4ccf94588c02f8096d45a41250ee1eb53b6c802619a4d6cd61e",
+      "archive": ".archive/physical-case-data-and-preflights-20261205-r1/objects/aca95443b1f2f4ccf94588c02f8096d45a41250ee1eb53b6c802619a4d6cd61e"
+    },
+    {
+      "path": "validation/reference_model/fracture_case_data.py",
+      "resolved_source": "validation/reference_model/fracture_case_data.py",
+      "sha256": "0b13341c6bb3e6598637e5cc889ee674bdbc18522ecc9d6cdee8fbf2437b8766",
+      "archive": ".archive/physical-case-data-and-preflights-20261205-r1/objects/0b13341c6bb3e6598637e5cc889ee674bdbc18522ecc9d6cdee8fbf2437b8766"
+    },
+    {
+      "path": "validation/reference_model/prepared_physical_fracture.py",
+      "resolved_source": "validation/reference_model/prepared_physical_fracture.py",
+      "sha256": "c2fd53be883a9506aea2b1ef1cbaa8b776ff72671f3e53d87e850d0283a1134f",
+      "archive": ".archive/physical-case-data-and-preflights-20261205-r1/objects/c2fd53be883a9506aea2b1ef1cbaa8b776ff72671f3e53d87e850d0283a1134f"
+    },
+    {
+      "path": "validation/reference_model/verify_physical_case_units.py",
+      "resolved_source": "validation/reference_model/verify_physical_case_units.py",
+      "sha256": "716744310abbd1d7553ca3d181875b8d6f199be2873aad835c935286c327fc7b",
+      "archive": ".archive/physical-case-data-and-preflights-20261205-r1/objects/716744310abbd1d7553ca3d181875b8d6f199be2873aad835c935286c327fc7b"
+    },
+    {
+      "path": "validation/reference_model/verify_physical_material_units.py",
+      "resolved_source": "validation/reference_model/verify_physical_material_units.py",
+      "sha256": "8eeaf071cc750a2c37af49c7482108f73848a30b1bb3d5ac2111f287e30937e5",
+      "archive": ".archive/physical-case-data-and-preflights-20261205-r1/objects/8eeaf071cc750a2c37af49c7482108f73848a30b1bb3d5ac2111f287e30937e5"
+    },
+    {
+      "path": ".archive/20261205-physical-units-bootstrap-r1/verify_physical_case_units.py",
+      "resolved_source": ".archive/20261205-physical-units-bootstrap-r1/verify_physical_case_units.py",
+      "sha256": "d4e52e08d7d728cacdf20ebf200c214144611e67981df4059354874acfbbd083",
+      "archive": ".archive/physical-case-data-and-preflights-20261205-r1/objects/d4e52e08d7d728cacdf20ebf200c214144611e67981df4059354874acfbbd083"
+    },
+    {
+      "path": ".archive/20261205-physical-units-r2-source/verify_physical_case_units.py",
+      "resolved_source": ".archive/20261205-physical-units-r2-source/verify_physical_case_units.py",
+      "sha256": "a017df0c41e6721a6fa62888a38612675b70bda056b1ecb61a3df137ca58c730",
+      "archive": ".archive/physical-case-data-and-preflights-20261205-r1/objects/a017df0c41e6721a6fa62888a38612675b70bda056b1ecb61a3df137ca58c730"
+    },
+    {
+      "path": ".archive/20261205-physical-material-bootstrap-r1/verify_physical_material_units.py",
+      "resolved_source": ".archive/20261205-physical-material-bootstrap-r1/verify_physical_material_units.py",
+      "sha256": "ea3a05a495b44e6fad32bb459e82e646edf47df073afe71befbe7b1f91441351",
+      "archive": ".archive/physical-case-data-and-preflights-20261205-r1/objects/ea3a05a495b44e6fad32bb459e82e646edf47df073afe71befbe7b1f91441351"
+    },
+    {
+      "path": ".archive/20261205-physical-material-zero-gradient-r2/verify_physical_material_units.py",
+      "resolved_source": ".archive/20261205-physical-material-zero-gradient-r2/verify_physical_material_units.py",
+      "sha256": "3f0ac2ab086022c19e30496ab5ccb86790c78ef6995b725fcaad1324aabd43b1",
+      "archive": ".archive/physical-case-data-and-preflights-20261205-r1/objects/3f0ac2ab086022c19e30496ab5ccb86790c78ef6995b725fcaad1324aabd43b1"
+    },
+    {
+      "path": ".archive/20261205-physical-material-fd-r3/verify_physical_material_units.py",
+      "resolved_source": ".archive/20261205-physical-material-fd-r3/verify_physical_material_units.py",
+      "sha256": "f0a16ed0063c085c6115b8585179a8a8f8dcf46e404e43381cc1da8aa4a7296a",
+      "archive": ".archive/physical-case-data-and-preflights-20261205-r1/objects/f0a16ed0063c085c6115b8585179a8a8f8dcf46e404e43381cc1da8aa4a7296a"
+    },
+    {
+      "path": ".archive/20261205-physical-material-envelope-bootstrap-r4/verify_physical_material_units.py",
+      "resolved_source": ".archive/20261205-physical-material-envelope-bootstrap-r4/verify_physical_material_units.py",
+      "sha256": "6dfe425fd24228cfe69813e30f60354f79674558553ace8ab65f468bac28b872",
+      "archive": ".archive/physical-case-data-and-preflights-20261205-r1/objects/6dfe425fd24228cfe69813e30f60354f79674558553ace8ab65f468bac28b872"
+    }
+  ]
+}

@@ -1,0 +1,110 @@
+{
+  "scope": "Item10 matched confined-cell solver cost reported explicitly in the manuscript, including physical compliance requiring more Newton iterations.",
+  "observed_unix": 1796519856.0300524,
+  "solver": "serial direct LU/MUMPS, matched settings",
+  "counts": [
+    {
+      "case": "zero-n1",
+      "beta_s": 0.0,
+      "cells_per_axis": 1,
+      "loaded_steps": [
+        {
+          "time": 0.1,
+          "nonlinear_iterations": 1.0,
+          "linear_iterations": 1.0
+        },
+        {
+          "time": 0.2,
+          "nonlinear_iterations": 1.0,
+          "linear_iterations": 1.0
+        }
+      ]
+    },
+    {
+      "case": "zero-n2",
+      "beta_s": 0.0,
+      "cells_per_axis": 2,
+      "loaded_steps": [
+        {
+          "time": 0.1,
+          "nonlinear_iterations": 1.0,
+          "linear_iterations": 1.0
+        },
+        {
+          "time": 0.2,
+          "nonlinear_iterations": 1.0,
+          "linear_iterations": 1.0
+        }
+      ]
+    },
+    {
+      "case": "physical-n1",
+      "beta_s": 0.0375,
+      "cells_per_axis": 1,
+      "loaded_steps": [
+        {
+          "time": 0.1,
+          "nonlinear_iterations": 2.0,
+          "linear_iterations": 2.0
+        },
+        {
+          "time": 0.2,
+          "nonlinear_iterations": 2.0,
+          "linear_iterations": 2.0
+        }
+      ]
+    },
+    {
+      "case": "physical-n2",
+      "beta_s": 0.0375,
+      "cells_per_axis": 2,
+      "loaded_steps": [
+        {
+          "time": 0.1,
+          "nonlinear_iterations": 2.0,
+          "linear_iterations": 2.0
+        },
+        {
+          "time": 0.2,
+          "nonlinear_iterations": 2.0,
+          "linear_iterations": 2.0
+        }
+      ]
+    }
+  ],
+  "all_source_bindings_verified": true,
+  "manuscript_build": {
+    "command": "latexmk -lualatex -outdir=build main.tex",
+    "exit_code": 0,
+    "pages": 48,
+    "rendered_page_inspected": 15
+  },
+  "files": {
+    "validation/evidence/reference-model/finite-grain-compliance-confined-cell-audit-r1.json": {
+      "sha256": "3df0537638d943385d65a087d4e06f7ebbfd408efb7773fc99999f4b8adac7dc",
+      "archived": ".archive/grain-compliance-confined-solver-cost-in-paper-20261205-r1/validation/evidence/reference-model/finite-grain-compliance-confined-cell-audit-r1.json"
+    },
+    "sections/two_phase_grain_compliance_checks.tex": {
+      "sha256": "2f2de975c4173a151e1388617a8f52ce86a48353d9320f0390f1cb51658404f5",
+      "archived": ".archive/grain-compliance-confined-solver-cost-in-paper-20261205-r1/sections/two_phase_grain_compliance_checks.tex"
+    },
+    "build/main.pdf": {
+      "sha256": "0a9c5684d9c3d91880a4dd2e966bc151ec70dad64df3adc33b20a6787dd38656",
+      "archived": ".archive/grain-compliance-confined-solver-cost-in-paper-20261205-r1/build/main.pdf"
+    },
+    "build/main.log": {
+      "sha256": "47752c1a09b4771e556e59661d64923ca727fd56bb46d3ecb4823fa5c6040202",
+      "archived": ".archive/grain-compliance-confined-solver-cost-in-paper-20261205-r1/build/main.log"
+    },
+    "build/grain-compliance-iterations-build.log": {
+      "sha256": "2de6d84b1acf51267be16fc77b160710112329019fd9dffe51156629258a14ff",
+      "archived": ".archive/grain-compliance-confined-solver-cost-in-paper-20261205-r1/build/grain-compliance-iterations-build.log"
+    },
+    "build/grain-compliance-iterations-page15.png": {
+      "sha256": "076d14d09abd16b2d108249070a5cff6447c266edce400cf59b7547cc647ba7e",
+      "archived": ".archive/grain-compliance-confined-solver-cost-in-paper-20261205-r1/build/grain-compliance-iterations-page15.png"
+    }
+  },
+  "pressure_conditioning_improvement_claim": false,
+  "physical_propagation_or_opening_resolution_verified": false
+}

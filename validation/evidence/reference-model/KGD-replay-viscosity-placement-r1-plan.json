@@ -1,0 +1,83 @@
+{
+  "scope": "Reversible CPU-placement trial for owned live KGD jobs.\n\nOnly a process/thread affinity mask changes. No signal, field, input,\nconstitutive law, nonlinear tolerance or numerical acceptance gate changes.\nShared workload timings are operational observations, not isolated speedups.\n",
+  "target": {
+    "pid": 407844,
+    "birth_ticks": 34661383
+  },
+  "partners": [
+    {
+      "pid": 1445182,
+      "birth_ticks": 37888687
+    },
+    {
+      "pid": 1445183,
+      "birth_ticks": 37888687
+    }
+  ],
+  "original_task_affinities": {
+    "407844": [
+      6
+    ],
+    "407854": [
+      6
+    ],
+    "407862": [
+      6
+    ],
+    "407900": [
+      6
+    ]
+  },
+  "new_affinity": [
+    14,
+    15
+  ],
+  "nice_unchanged": 0,
+  "trial_seconds": 180,
+  "baseline_last_three_jacobian_wall_seconds": {
+    "KGD-coarse-fine-history-through0p09002-r2": [
+      46.15,
+      46.97,
+      46.73
+    ],
+    "KGD-low-storage-viscosity-profile-t2p51002-r1": [
+      109.55,
+      109.49,
+      109.88
+    ]
+  },
+  "competing_hypotheses": [
+    "Moving the serial work across the two replay CPUs reduces imbalance from sharing only one physical core.",
+    "Time sharing and cache migration erase or reverse the expected benefit."
+  ],
+  "decision": "Discard first newly completed mixed-placement Jacobian on each job; retain temporarily only if replay median drops at least10% and viscosity median rises no more than10%, with one full new observation per job. Otherwise restore.",
+  "restore_after": "All three matched replay/comparison/wake owners terminate, or target process terminates; also restore on any trial error.",
+  "numerical_parameters_changed": false,
+  "physical_gates_unchanged": true,
+  "dependencies": [
+    {
+      "pid": 1444845,
+      "birth_ticks": 37887473,
+      "owner": ".agent-runtime/queue-KGD-coarse-fine-history-r2.py",
+      "owner_sha256": "d450e25706e4a6afde1ff9d912aa6b01435ea9af5e78a2ed36753d904cb4da8e",
+      "launched_unix": 1796926590.0418775
+    },
+    {
+      "pid": 1444846,
+      "birth_ticks": 37887474,
+      "owner": ".agent-runtime/queue-KGD-matched-mesh-comparison-r2.py",
+      "owner_sha256": "c11356580dcf82bbbd3130ec9a4437db730209eeaf04087d980445ead1c9211d",
+      "launched_unix": 1796926590.0446389
+    },
+    {
+      "pid": 1444847,
+      "birth_ticks": 37887474,
+      "owner": ".agent-runtime/queue-KGD-matched-mesh-damage-wakes-r2.py",
+      "owner_sha256": "c4f9715745e256396efc3daaac9de2c28041ce8c0af58b4b980f8cb172118c28",
+      "launched_unix": 1796926590.047591
+    }
+  ],
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/check_kgd_cpu_placement_r1.py": "12d2894b75444f7b6f56ba70a1f13b100deaa073836e140dc2e93eab6ea3ee8a"
+  }
+}

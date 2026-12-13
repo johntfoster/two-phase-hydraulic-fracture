@@ -1,0 +1,40 @@
+{
+  "stage": "both_refinement_preparations_and_domains_passed",
+  "started_unix": 1796596307.8573706,
+  "stages": [
+    {
+      "stage": "normal8-preparation",
+      "exit_code": 0,
+      "receipt": "validation/evidence/reference-model/physical-water-normal8-preparation-r1-prepare.json"
+    },
+    {
+      "stage": "normal8-domain",
+      "exit_code": 0,
+      "receipt": "validation/evidence/reference-model/physical-water-normal8-preparation-domain-r1.json"
+    },
+    {
+      "stage": "normal16-preparation",
+      "exit_code": 0,
+      "receipt": "validation/evidence/reference-model/physical-water-normal16-preparation-r1-prepare.json"
+    },
+    {
+      "stage": "normal16-domain",
+      "exit_code": 0,
+      "receipt": "validation/evidence/reference-model/physical-water-normal16-preparation-domain-r1.json"
+    }
+  ],
+  "scope": "Prepare the two checked normal-refinement meshes using the same finite solid.\n\nEach target solves its own equilibrium and passes the qualified domain audit.\nA preceding equilibrium supplies only a nodal initial guess. No fluid loading,\nphase inventory, opening-resolution or propagation acceptance is inferred.\n",
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/prepare-loaded-normal-refinements-r1.py": "5a7da4f7950a20d8f303b026ac35947faccb999fcb7c66132436f61a49c20725",
+    "validation/evidence/reference-model/physical-water-loaded-normal8-16-plan-r2.json": "cbf6cfd50bc3afde923a344fd01ebbfe0b71a6c9bcaf696e9fcf6fbb529347c7",
+    "validation/evidence/reference-model/physical-water-loaded-normal8-16-import-r1.json": "552d4d6959b478db0655d7919400ab7450805d0decb0c4cd24eb411be65a2dc8",
+    "validation/evidence/reference-model/physical-grain-water-source-aligned-n96-r1-prepare.json": "ee8191ff46ebcda1d46a59ad2c0716f7e7a7f2bc447ca93afb8f8eb6044a98ff"
+  },
+  "physical_grain_compliance": true,
+  "physical_viscosities_retained": true,
+  "fluid_loading_verified": false,
+  "propagation_verified": false,
+  "opening_resolution_verified": false,
+  "observed_unix": 1796603130.6745548,
+  "passed": true
+}

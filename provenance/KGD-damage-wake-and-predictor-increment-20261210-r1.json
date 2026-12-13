@@ -1,0 +1,53 @@
+{
+  "scope": "KGD coupled-solver starting guess and diffuse-wake energy evidence",
+  "observed_unix": 1796912853.6266181,
+  "goal_turn_classification": "progress",
+  "predictor_increment_converged": true,
+  "predictor_Newton_updates": 3,
+  "ordinary_Newton_updates": 45,
+  "strict_pointwise_field_comparison_passed": false,
+  "unchanged_physical_audits_running": true,
+  "pressure_gap_cause_proven": false,
+  "damage_wake_partition_completed": true,
+  "workers": [
+    {
+      "name": "KGD-main-Newton-predictor-r1",
+      "owner_verified_live": true,
+      "stage": "audits",
+      "pid": 838385,
+      "birth_ticks": 36429023,
+      "active_child_verified_live": true
+    },
+    {
+      "name": "KGD-coarse-fine-history-r1",
+      "owner_verified_live": true,
+      "stage": "solve",
+      "pid": 832766,
+      "birth_ticks": 36398665,
+      "active_child_verified_live": true
+    },
+    {
+      "name": "KGD-matched-mesh-comparison-r1",
+      "owner_verified_live": true,
+      "stage": "waiting_for_exact_history_and_physical_audits",
+      "pid": 839522,
+      "birth_ticks": 36432834
+    }
+  ],
+  "canonical_manuscript_changed": false,
+  "full_goal_complete": false,
+  "bindings": {
+    "validation/evidence/reference-model/KGD-main-damage-energy-partition-r1.json": "837e05c215e9e1c77671a06dc0a635d003e10613c750d106145d6609a658c39a",
+    "validation/evidence/reference-model/KGD-main-damage-wake-interpretation-r1.json": "7dcc6546eb11b213a0770256bb163686a0318d9f0d71a45542476882b9c9671f",
+    "validation/evidence/reference-model/KGD-main-predictor-field-difference-diagnostic-r1.json": "5a4a598a4266beda031a5a4313bc9966dba5d29cbe493794596a8eb693bccc15",
+    "validation/evidence/reference-model/KGD-main-predictor-one-step-r1.json": "936ed8fe6b5438951e22490d3a3e5ce923f67ac3960b26955ea38b628cf52ee3",
+    "agent_workflows/kgd-damage-wake-diagnostic.md": "f29ea82a6e5b739f728c3fd69bffddf2130ee7d5a7bec40a8b81d2e95b63aa4b",
+    ".archive/KGD-damage-wake-checkpoint-20261210-r1/goal-checkpoint-after.json": "f7fc666b219fbe4cdc9bcef18cb0a63f602b735608d7f93dd6b53556f5fa64bc",
+    ".agent-runtime/detached-launches/KGD-main-Newton-predictor-r1-handle.json": "8c7b2b21fecf8d2e7655654dd524cd546291d96847671964e450c0db5006639d",
+    ".agent-runtime/queue-KGD-main-Newton-predictor-r1.py": "a1a6685b7cb90ad34cf70b35f672606e4bbc2a51997309e256ef0cd22cfb6f5f",
+    ".agent-runtime/detached-launches/KGD-coarse-fine-history-r1-handle.json": "75a90a3ce22431839580caa4ac5e37dbce599ab70d5b0d2589da5d062e08ed87",
+    ".agent-runtime/queue-KGD-coarse-fine-history-r1.py": "0539bfe4f6709ff597f54d731cbc847db1731c97cbd706e61dff68b72f7ec5ad",
+    ".agent-runtime/detached-launches/KGD-matched-mesh-comparison-r1-handle.json": "f9770281e0f283d7ee42a5588b0f65907776d68501265df8c0d6a15cced68afb",
+    ".agent-runtime/queue-KGD-matched-mesh-comparison-r1.py": "678b51c8990a7133f00588299cea2be029e3f8f70ba6e92cbf486a9af35077d5"
+  }
+}

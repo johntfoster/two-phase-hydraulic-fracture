@@ -1,0 +1,63 @@
+{
+  "scope": "Independent opening-controlled mechanics, damage and pressure/exterior work.\n\nUse the qualified finite-material envelope derivative and actual reference\nquadrature. Signed finite-step energy remainders are measured, not asserted\nto be dissipation. This mechanical bath solves no fluid mass transport.\n",
+  "case": "circular-opening-load-normalized-replay-r1",
+  "passed": false,
+  "records": [
+    {
+      "time": 1.01,
+      "passed": false,
+      "normalized_mechanical_max": 2.1031352392018453e-14,
+      "normalized_modal_max": 1.0841195513594772e-21,
+      "damage_KKT_divided_by_Gc": 7.87379277186971e-13,
+      "common_scaled_inactive_damage_l2": 1.9870645964543655e-12,
+      "relative_energy_error": 4.50463065347667e-15,
+      "relative_weak_work_defect": 1.0345356375476043e-09,
+      "relative_combined_energy_defect": 1.7410211082996272e-11,
+      "relative_exterior_identity_defect": 1.1306331087439787e-18,
+      "water_pressure_work": 5.581728673043074e-12,
+      "prescribed_far_motion_power": 1.945554299739517e-14,
+      "exterior_field_power": 9.393479341159081e-14,
+      "endpoint_pressure_transform_work": -9.393479331441192e-14,
+      "signed_material_backward_Euler_remainder": 2.7437825681558326e-12,
+      "exterior_backward_Euler_remainder": 3.720160794874271e-14
+    },
+    {
+      "time": 1.02,
+      "passed": false,
+      "normalized_mechanical_max": 1.9923054663485485e-14,
+      "normalized_modal_max": 3.1763735522036266e-21,
+      "damage_KKT_divided_by_Gc": 9.278103667695023e-13,
+      "common_scaled_inactive_damage_l2": 2.0612350849970603e-12,
+      "relative_energy_error": 1.1348411927226525e-14,
+      "relative_weak_work_defect": 1.3415159336790764e-09,
+      "relative_combined_energy_defect": 2.2571373330484417e-11,
+      "relative_exterior_identity_defect": 8.476200973237146e-18,
+      "water_pressure_work": 1.1168129321781355e-11,
+      "prescribed_far_motion_power": 3.890602097934259e-14,
+      "exterior_field_power": 1.8790705817952e-13,
+      "endpoint_pressure_transform_work": -1.879070584316003e-13,
+      "signed_material_backward_Euler_remainder": 2.7447889018254004e-12,
+      "exterior_backward_Euler_remainder": 3.724112181061475e-14
+    }
+  ],
+  "relative_work_gate": 2e-06,
+  "relative_exterior_identity_gate": 2e-08,
+  "propagation_or_source_figure_recovery": false,
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/audit_normalized_circular_opening.py": "63a80da8765a806c9051a927dbd6695f4d8f03c0d2f5e6fb132ba4aadf8f8424",
+    "validation/evidence/reference-model/circular-opening-load-normalized-replay-r1.json": "94554075383bb1cd26c902be07fac5f3153692065eab7262ec141aca789042e5",
+    "build/reference-model/wilson-landis/circular-opening-load-normalized-replay-r1.e": "50052261cb5e1aaf3a45fc47e2df7d95aecf11298f87f8901ace3ece12d0e7ff",
+    "validation/evidence/reference-model/current-pressurized-equilibrium-assembly-controls-r1.json": "96791543f4c8190883cf3b18e29cd3d58165b681dd7d5767f73ea7bf53cda3af",
+    "validation/evidence/reference-model/circular-opening-load-normalized-replay-r1-history-r1.json": "d151c43caf940378b63edb7481c448c4b6cdc917068023067dba1f1687cf713e",
+    "validation/evidence/reference-model/circular-opening-load-normalized-replay-r1-domain-r1.json": "a29cbd3bc17e3de3420363772f3aa9feb164c145db202d7ba4cdd1ba231760a4",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/verify_explicit_circular_native_history.py": "4293fac44ee107cd466f3edd02b860a933001fa2c365907e33073eada118b76f",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/audit_explicit_pressurized_equilibrium.py": "997af81f9497f8c4d933342f5dcd4f3580bc7566013f9d0b6d77c3ad5b64237f",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/circular_kgd_fields.py": "119d62f335eec0be4f7ab3dd709559cb5eb7ee26a0bdd961b80c51c824cad520",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/batched_pressure_potential.py": "2baa47fcebd1e163fb37d81a18c929f89560c941bcdca8813921f5b8729d6cde",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/pressure_potential_direction.py": "11e719fbb6a1a5b3d0ee83713572d4ccc026ec8cfac6770d7008ffd6327e355f",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/verify_exterior_loaded_reference.py": "de3dfeb1033985640439906224361de2a6954ad3b6645ac7b4cb4da0570145df",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/model.py": "800a8ab8b723017ef1f7bc79df5a0ec383c7756217aa466d593c714122ff2bc5",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/damaged_grain_field_reference.py": "aa25527946fc578eea6ad57527803521a32dfd19c3229f3e9dc69aebd104e95f",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/integration_rule.py": "4b9ea4e1782762858c0b516ff9ad84d96c143a73c25077e7f613f7fd3062a57b"
+  }
+}

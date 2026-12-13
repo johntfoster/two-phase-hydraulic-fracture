@@ -1,0 +1,74 @@
+{
+  "scope": "Evaluate independent physical rows on a saved or reconstructed static state.\n\nA captured nonlinear iterate is diagnostic only. Preserve the original force,\ndamage and sampled-domain limits; no successful application exit or compiled\nenergy comparison is invented for that iterate.\n",
+  "diagnostic_completed": true,
+  "case": "moving-water-normal8-late-tangent-r1",
+  "original_equilibrium_control_exact": false,
+  "actual_iterate_reconstruction": {
+    "initial_vector_field_errors": {
+      "ux": 0.0,
+      "uy": 0.0,
+      "d": 0.0
+    },
+    "monitored_vectors": 5,
+    "bounded_damage_direction_identifies_last_vector": true
+  },
+  "independent_state": {
+    "free_displacement_residual_divided_by_G": 7.428495281903417e-05,
+    "damage_KKT_divided_by_reference_effective_Gc": 2.774088403208141e-07,
+    "energy": 0.01573126519391277,
+    "omission_controls": {
+      "without_gradient": 0.01450873041657017,
+      "without_local": 0.014508730416567108
+    },
+    "damage_bounds_passed": true,
+    "fixed_seed_error": 0.0,
+    "maximum_pin_displacement_error": 0.0,
+    "sampled_domain": {
+      "volume": {
+        "minimum_J": 0.9952293661283848,
+        "minimum_reference_pore_volume": 0.1952298110955908,
+        "passed": true
+      },
+      "facet": {
+        "minimum_J": 0.9221888956588091,
+        "minimum_reference_pore_volume": 0.12219064224485743,
+        "passed": true
+      },
+      "corner": {
+        "minimum_J": 0.9208137582151217,
+        "minimum_reference_pore_volume": 0.12081550588055867,
+        "passed": true
+      }
+    },
+    "force_gate": 1e-10,
+    "damage_KKT_gate": 0.0001,
+    "force_gate_passed": false,
+    "damage_KKT_gate_passed": true
+  },
+  "compiled_energy_at_captured_iterate_available": false,
+  "captured_iterate_is_not_a_converged_application": true,
+  "full_equilibrium_qualified": false,
+  "propagation_or_opening_verified": false,
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/evaluate_preparation_snapshot_r1.py": "105a5109432c8a16c3a49c829d12d699fdbbd25e264e9596c2d60310e7203ca8",
+    "validation/evidence/reference-model/moving-water-normal8-late-tangent-r1.json": "1ed4a25d4b4bb7c4c63068e7b8a68e6c8068e07e1a8d84c983cfb66ac65575f7",
+    "build/reference-model/moving-water-normal8-late-tangent-r1.e": "8067228f90b16bb2d27e9f8bc513856eb1ec91cc542e5b4cf22b93b8d8fa3220",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/verify_traction_free_preparation_equilibrium_r2.py": "187f581fe08ce0485f2db2993ddefa899cd12d586b5e565cb36075c8e5df7b30",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/damaged_grain_field_reference.py": "aa25527946fc578eea6ad57527803521a32dfd19c3229f3e9dc69aebd104e95f",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/circular_kgd_fields.py": "119d62f335eec0be4f7ab3dd709559cb5eb7ee26a0bdd961b80c51c824cad520",
+    "validation/evidence/reference-model/moving-water-normal8-late-tangent-r1-diagnostic-r1.json": "4604b837261d181b20be7176aa1018af5b0ff6eebcbc76087f2105badfc6f25c",
+    ".agent-runtime/reference-model/moving-water-normal8-late-tangent-r1/nonlinear-solution.m": "6bc4462211836344513dd6a9be0687a6ab79675f0e55b0600f6bce5495ae8879",
+    ".agent-runtime/reference-model/moving-water-normal8-late-tangent-r1/direction.ux.0.csv": "78510a01ded9b3c909f006e968b9c88eca0806117775d54eca0f7a333ad38579",
+    ".agent-runtime/reference-model/moving-water-normal8-late-tangent-r1/direction.ux.1.csv": "4914a2b2a0830b57a481a0aff683dc45d4e82b4572e48499b27c3f7132fefc4b",
+    ".agent-runtime/reference-model/moving-water-normal8-late-tangent-r1/direction.ux.2.csv": "60269cc583a8900d6684a3acf22b059f51fb8d280f1dc22b65cc8c6e9010e21e",
+    ".agent-runtime/reference-model/moving-water-normal8-late-tangent-r1/direction.ux.3.csv": "2720ca492554d72714240f9915f314852eed8c5ad8a1e6dbcca996450014c839",
+    ".agent-runtime/reference-model/moving-water-normal8-late-tangent-r1/direction.uy.0.csv": "8c15a60f4bae23951f4f29cc71556b3b2e3118fc09088d6bf919e059198f777c",
+    ".agent-runtime/reference-model/moving-water-normal8-late-tangent-r1/direction.uy.1.csv": "a0616194b1b8b525d2b7b855a39bbe2231bc73d4789f0b3f64fc98f4d4ed7ecf",
+    ".agent-runtime/reference-model/moving-water-normal8-late-tangent-r1/direction.uy.2.csv": "3f1271912907f96042a7ec91e0ae33db64e841ec310907c09e69134705a732f2",
+    ".agent-runtime/reference-model/moving-water-normal8-late-tangent-r1/direction.uy.3.csv": "43c7319ceb63a6939572a9ade1e43cc6dd191d743ebc3e7d689a3d0367aa9e59",
+    ".agent-runtime/reference-model/moving-water-normal8-late-tangent-r1/direction.d.0.csv": "7621c700b9194bdf32acefd3c44a81fe50d1d95cf0f8918ab52de0de8ee5b19c",
+    ".agent-runtime/reference-model/moving-water-normal8-late-tangent-r1/direction.d.1.csv": "d9cdbc9b1bc07e550eaf3ff8ca06736076adca3a94a8bd401341e25880a234a1",
+    ".agent-runtime/reference-model/moving-water-normal8-late-tangent-r1/direction.d.2.csv": "9da143d3ca2b88975a4fe524cf138d41576972c74aac279fdeb39eb6583674d8",
+    ".agent-runtime/reference-model/moving-water-normal8-late-tangent-r1/direction.d.3.csv": "434dbd4edf2722a312262d1d782c43e5eeb68a6778a0faf2ea62d8c37b0f0c31"
+  }
+}

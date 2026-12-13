@@ -1,0 +1,104 @@
+{
+  "scope": "active finite constituent law in rigid/incompressible Buckley\u2013Leverett reduction, EG pressure/saturation and quadratic displacement/flux",
+  "rigid_limit_mineral_bulk": 100000000000000.0,
+  "vanishing_saturation_diffusivity": ".15/cells",
+  "reference_breakthrough": 0.7193080754055566,
+  "cases": [
+    {
+      "cells": 16,
+      "steps": 81,
+      "dt": 0.012500000000001732,
+      "saturation_bounds": [
+        0.07298949507661406,
+        0.8942832756898801
+      ],
+      "saturation_L1_at_half_time": 0.05382678415943785,
+      "pressure_max_error_at_half_time": 0.033104293969884124,
+      "breakthrough": 0.6856330033779723,
+      "breakthrough_error": 0.03367507202758435,
+      "phase_mass_defects": {
+        "gas": {
+          "global": 2.220446049250313e-16,
+          "elemental_rate": 8.187894806610529e-16
+        },
+        "water": {
+          "global": 4.718447854656915e-16,
+          "elemental_rate": 8.187894806610529e-16
+        }
+      },
+      "input": ".agent-runtime/reference-model/core-flood-16.i",
+      "input_sha256": "6dc5e50762c91c3a36684f14471e8f92ef1fc6f5d46a7c5b5a5b37553dc08429"
+    },
+    {
+      "cells": 32,
+      "steps": 161,
+      "dt": 0.006250000000001754,
+      "saturation_bounds": [
+        0.07298949507661401,
+        0.8990029447990321
+      ],
+      "saturation_L1_at_half_time": 0.03157785034013054,
+      "pressure_max_error_at_half_time": 0.019270164689785485,
+      "breakthrough": 0.6983336452824996,
+      "breakthrough_error": 0.020974430123056997,
+      "phase_mass_defects": {
+        "gas": {
+          "global": 5.273559366969494e-16,
+          "elemental_rate": 1.7486012637846216e-15
+        },
+        "water": {
+          "global": 7.632783294297951e-16,
+          "elemental_rate": 1.7069679003611782e-15
+        }
+      },
+      "input": ".agent-runtime/reference-model/core-flood-32.i",
+      "input_sha256": "058640b2a26d3986ca7953e28470ea5ff297809bf32674821b7d1225ec0cd842"
+    },
+    {
+      "cells": 64,
+      "steps": 321,
+      "dt": 0.0031250000000000444,
+      "saturation_bounds": [
+        0.07298949507661429,
+        0.8999404458077066
+      ],
+      "saturation_L1_at_half_time": 0.018084075190801165,
+      "pressure_max_error_at_half_time": 0.011066460152926338,
+      "breakthrough": 0.7066099595973463,
+      "breakthrough_error": 0.012698115808210342,
+      "phase_mass_defects": {
+        "gas": {
+          "global": 5.828670879282072e-16,
+          "elemental_rate": 3.0253577421035516e-15
+        },
+        "water": {
+          "global": 1.4432899320127035e-15,
+          "elemental_rate": 3.1363800445660672e-15
+        }
+      },
+      "input": ".agent-runtime/reference-model/core-flood-64.i",
+      "input_sha256": "322e3dc0caf2c42296e1e94bceeeabfc1b624477f8933f234a2748376a69f08a"
+    }
+  ],
+  "app_sha256": "a815e4140d07af7416dd337c999b6f4a87221372373f153bedfc8c4b0c9b2c1c",
+  "library_sha256": "b191eed8928a70857972c2c958a419c31ccab6c1d2c3407025a47e37bdf45760",
+  "source_sha256": {
+    "validation/reference_model/input_file.py": "2a981b5a4d908f2407aaad0d946c6f1636154b8b693c18c7703875d210575fd9",
+    "validation/reference_model/model.py": "800a8ab8b723017ef1f7bc79df5a0ec383c7756217aa466d593c714122ff2bc5",
+    "validation/reference_model/verify_volume_jacobian.py": "eb51a04f3716bfdd62bd355b090c946c96506a9dbd1f6d462e4bb30fd9baa624",
+    "validation/reference_model/fixed_channel.py": "1af97c2439c7b21bedbc8cc4e21a2f152f95be2b1857a4b77cac6e6797728c6a",
+    "validation/reference_model/verify_pressure_fraction_face.py": "faefac83babdfc6c2c330dc9f79451b4e68e3950419302f70531782cddd2a3ac",
+    "validation/reference_model/verify_core_flood.py": "241a565600caa2c04aab9204d3da1d7c233cb12605063f42189d0ee2639d8760",
+    "validation/reference_model/verify_rejected_states.py": "2faf0154df38da135ecf36a73640b4eaaf2c45eab3bf0e43641fff7de519c757",
+    "validation/reference_model/buckley_leverett.py": "571cffc4895ea86b7fc4714529677a7b8399a3d00e864bd1d5e4e7d4a74545c9",
+    "validation/reference_model/generate_material_probe.py": "a30d20ec25b3a2bfcadc840e1a4e39019d8058d926bcf3b5a586f2f2718b6a8a",
+    "validation/reference_model/verify_oblique_channel.py": "8022fa555a5ee4d85df61126037ea70b9d22348f1d9191807b9dfdfa70940e77",
+    "validation/reference_model/replay_coupled_suite.py": "e8b3dd77ed05baf8d2fd36e1300370dad24368aaee5d1162e4dd33a6123e4ecc",
+    "validation/reference_model/verify_material.py": "1a47cbdef2a914d293a9b4cf38e63639ab0100f5127d8dd39b4f405ff46de61c",
+    "validation/reference_model/fracture_injection.py": "a3589978a109294d0687573fbe902c54d8faad770066e8b7c89fcc651a3aab39",
+    "validation/reference_model/verify_damage_history.py": "a100ee536948419c37090fc61a331859bc455b7f24898bf4b2f6ca143c0b83e8",
+    "validation/reference_model/verify_storage_history.py": "22845c829a1cc641120e1c966686314a1079a8344ac06bb859b71fcc407801da",
+    "validation/reference_model/core_flood.py": "240ae6f8ebffffa94f01c742c886d1902a4e7c9dc38ea31b70e66c36408c1145",
+    "validation/reference_model/closed_box.py": "25b58191ed9cb42ff2aecf3c331161cb52b2768dfc0f8e41a4c61e924bee3119"
+  }
+}

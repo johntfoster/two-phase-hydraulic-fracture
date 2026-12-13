@@ -1,0 +1,54 @@
+{
+  "scope": "Run the KGD physical suite with discrete damage-cone work accounted for.\n\nPreserve original short-run work results, including failures when nodes first\nreach full damage. All damage, mass, domain and storage checks are unchanged.\nThe work check adds the independently reconstructed endpoint constraint term\nat the original 2e-6 relative tolerance. This is an explicit audit extension;\nit does not label the original six-check suite as passed.\n",
+  "case": "KGD-bound-event-dt0p005-accepted-closure-r1",
+  "passed": true,
+  "stages": [
+    {
+      "label": "common-damage",
+      "exit_code": 0,
+      "receipt": "validation/evidence/reference-model/KGD-bound-event-dt0p005-accepted-closure-r1-original-audits-r2-common-damage.json"
+    },
+    {
+      "label": "damage-history",
+      "exit_code": 0,
+      "receipt": "validation/evidence/reference-model/KGD-bound-event-dt0p005-accepted-closure-r1-original-audits-r2-damage-history.json"
+    },
+    {
+      "label": "mass",
+      "exit_code": 0,
+      "receipt": "validation/evidence/reference-model/KGD-bound-event-dt0p005-accepted-closure-r1-original-audits-r2-mass.json"
+    },
+    {
+      "label": "admissibility",
+      "exit_code": 0,
+      "receipt": "validation/evidence/reference-model/KGD-bound-event-dt0p005-accepted-closure-r1-original-audits-r2-admissibility.json"
+    },
+    {
+      "label": "work",
+      "exit_code": 0,
+      "receipt": "validation/evidence/reference-model/KGD-bound-event-dt0p005-accepted-closure-r1-constraint-work-history-r1.json"
+    },
+    {
+      "label": "matrix-storage",
+      "exit_code": 0,
+      "receipt": "validation/evidence/reference-model/KGD-bound-event-dt0p005-accepted-closure-r1-original-audits-r2-matrix-storage.json"
+    }
+  ],
+  "original_physical_gates_unchanged": false,
+  "physical_tolerances_unchanged": true,
+  "damage_constraint_work_accounted": true,
+  "original_short_run_work": "validation/evidence/reference-model/KGD-bound-event-dt0p005-accepted-closure-r1-original-audits-r2-work.json",
+  "original_short_run_work_passed": false,
+  "full_KGD_agreement_verified": false,
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/audit_kgd_with_constraint_work.py": "11be231d739bace0e8d4f9eb5fcb3b76dd720907a4d011a1d8d6ed2a377ece03",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/verify_kgd_constraint_work.py": "64cc39ff97ab38f2339b64b85989c585afc7063de987c20f9b53e38df73c0dcd",
+    "validation/evidence/reference-model/KGD-bound-event-dt0p005-accepted-closure-r1-original-audits-r2-work.json": "cc2087a47aa287e296fb0be67911641e5fa3ac9b5d96ecaa9454960871edbdc1",
+    "validation/evidence/reference-model/KGD-bound-event-dt0p005-accepted-closure-r1-original-audits-r2-common-damage.json": "9cec2ce9128ba532048f6e84d35245af4f61b45c92a9ffb3ad15b4644c56be97",
+    "validation/evidence/reference-model/KGD-bound-event-dt0p005-accepted-closure-r1-original-audits-r2-damage-history.json": "d01438a9d5a0d5428ed95ff1b3885538997d443e94211734c823c174f515078e",
+    "validation/evidence/reference-model/KGD-bound-event-dt0p005-accepted-closure-r1-original-audits-r2-mass.json": "f2ca67c378981e55ce3a30e039cb5a999c7fe4061048d1748d8b1c9239020be6",
+    "validation/evidence/reference-model/KGD-bound-event-dt0p005-accepted-closure-r1-original-audits-r2-admissibility.json": "4348e35adff1bd241bf1c66cc1c990cf98ed92d83c20088b840a741fbdf48105",
+    "validation/evidence/reference-model/KGD-bound-event-dt0p005-accepted-closure-r1-constraint-work-history-r1.json": "03df7f5a2e610f341270dae77e2f58850fc23a88d2fee5933bf985c4dfaa9727",
+    "validation/evidence/reference-model/KGD-bound-event-dt0p005-accepted-closure-r1-original-audits-r2-matrix-storage.json": "f141c39d5f39035820c4e433197e9406e1dc58664da2dda128fce1eedeb8a851"
+  }
+}

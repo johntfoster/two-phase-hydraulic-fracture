@@ -1,0 +1,59 @@
+{
+  "case": "physical-grain-tight-water-n96-nltol1em12-r1",
+  "stage": "stopped_for_inspection",
+  "started_unix": 1796617063.1987102,
+  "stages": [
+    {
+      "stage": "native-transfer",
+      "exit_code": 0,
+      "receipt": "validation/evidence/reference-model/physical-grain-tight-water-n96-nltol1em12-r1-audit-native-transfer-r1.json"
+    },
+    {
+      "stage": "domain",
+      "exit_code": 0,
+      "receipt": "validation/evidence/reference-model/physical-grain-tight-water-n96-nltol1em12-r1-audit-domain-r1.json"
+    },
+    {
+      "stage": "mass",
+      "exit_code": 0,
+      "receipt": "validation/evidence/reference-model/physical-grain-tight-water-n96-nltol1em12-r1-audit-mass-r1.json"
+    },
+    {
+      "stage": "mechanical",
+      "exit_code": 1,
+      "receipt": "validation/evidence/reference-model/physical-grain-tight-water-n96-nltol1em12-r1-audit-mechanical-r1.json"
+    },
+    {
+      "stage": "essential-work",
+      "exit_code": 0,
+      "receipt": "validation/evidence/reference-model/physical-grain-tight-water-n96-nltol1em12-r1-audit-essential-work-r1.json"
+    },
+    {
+      "stage": "fluid-work",
+      "exit_code": 0,
+      "receipt": "validation/evidence/reference-model/physical-grain-tight-water-n96-nltol1em12-r1-audit-fluid-work-r1.json"
+    },
+    {
+      "stage": "strict-accepted-fields",
+      "exit_code": 1,
+      "receipt": "validation/evidence/reference-model/physical-grain-tight-water-n96-nltol1em12-r1-audit-strict-accepted-fields-r1.json"
+    }
+  ],
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/queue-tight-water-tolerance-audits-r1.py": "577743afb215a2c702afb6056b078eeb38ecd58bb4e81d930b594b53542cd3d4",
+    "validation/reference_model/audit_compliant_fracture.py": "0c8d1531abfd2fe05a43031a2e7b1a7f21872d3e2cd57f2b06bba9d4992116e1",
+    "validation/reference_model/audit_compliant_essential_work.py": "6d8cd2e4952812f0e83385457a7b7d9813352027aa7977fe3505120ff2e93380",
+    "validation/reference_model/audit_qualified_compliant_domain.py": "80d96b5efa10c22bd05e94752ffff458b4dbc368306259e6dc0a7198b474ef61",
+    "validation/reference_model/verify_native_initial_fields.py": "995d9f2a6d65ecf8118f102e0ba1e7929471090cbc65e3025122e75b53c0cad4",
+    "validation/reference_model/compare_compliant_accepted_prefix.py": "2b41d18b4d1c91321af26bcb3cfa9d5a252f148c872ca603f8aa6c60fdef1629",
+    ".agent-runtime/detached-launches/physical-grain-tight-water-n96-nltol1em12-r1-supervisor.json": "6128555b0b9fb02a4d5c3dd09dce5ee4df53ce7e4f7dd9949131c4cc96b6f949"
+  },
+  "scope": "Read-only candidate tolerance-control audits; retain all existing balance and field gates. Failed strict reference is compared only at its saved accepted states and retains exit1.",
+  "propagation_verified": false,
+  "opening_resolution_verified": false,
+  "observed_unix": 1796620757.7305143,
+  "verified_loading_supervisor_live": true,
+  "passed": false,
+  "error": "AssertionError('strict-accepted-fields')",
+  "traceback": "Traceback (most recent call last):\n  File \"/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/queue-tight-water-tolerance-audits-r1.py\", line 38, in <module>\n    run('strict-accepted-fields',[str(compare),'physical-grain-tight-water-n96-native-t1-r1',case])\n    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/queue-tight-water-tolerance-audits-r1.py\", line 19, in run\n    else:assert code==0 and r['passed'],label\n                ^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: strict-accepted-fields\n"
+}

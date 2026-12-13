@@ -1,0 +1,367 @@
+\section{Reference energy derivatives and weak equations}
+\label{sec:ct-weak}
+
+For discretization, we write the balances on the skeleton reference region.
+We first express the free energy in independent reference variables so that its
+derivatives can be used directly in the residuals. Applying the mass
+constraints to $U$ gives
+\begin{equation}
+ U=\int_{\mathcal B_0}J\left(\sum_\xi\rho_\xi\psi_\xi+\phi\gamma\right)dV,
+ \qquad \bar\rho_\xi=\frac{J\rho_\xi}{J\phi_\xi},\qquad
+ \nabla_{\mathbf x}\alpha=\mathbf F^{-T}\mathbf q_\alpha.
+ \label{eq:ct-reduced-energy}
+\end{equation}
+Its independent arguments are $\mathbf F$, the four reference masses
+$\{J\rho_\xi\}$, the four fractions $\{\phi_\xi\}$, $\alpha$, and $\mathbf q_\alpha$.
+In the displayed density ratio, $J\rho_\xi$ is an independent mass while
+$J=\det\mathbf F$. These coordinates differ from those of the unconstrained
+action that determines $\pi_\xi$. Applying the constraints consistently gives
+\begin{equation}
+ \begin{aligned}
+ \frac{\partial[\refenergy]}{\partial\phi_s}&=-J\bar p_s,
+ &\frac{\partial[\refenergy]}{\partial\phi_f}&=J(-\bar p_f+\gamma_f),\\
+ \frac{\partial[\refenergy]}{\partial(J\rho_\xi)}&=\hat\mu_\xi,
+ &\frac{\partial[\refenergy]}{\partial \alpha}&=JY,\\
+ \frac{\partial[\refenergy]}{\partial\mathbf q_\alpha}&=\boldsymbol\Xi_\alpha.
+ \end{aligned}
+ \label{eq:ct-reduced-scalar-derivatives}
+ \end{equation}
+ \begin{equation}
+ \begin{split}
+ \frac{\partial[\refenergy]}{\partial\mathbf F}
+ =J\left[\sum_s\boldsymbol\sigma_s'
+   -\left(\sum_s\phi_s\bar p_s+\sum_f\phi_f\bar p_f-\phi\gamma\right)\mathbf I
+       \right]\mathbf F^{-T}.
+ \end{split}
+ \label{eq:ct-reduced-derivatives}
+\end{equation}
+All other independent arguments are held fixed in each derivative.
+At fraction equilibrium the last expression is
+$J(\sum_s\boldsymbol\sigma_s'-\bar p_E\mathbf I)\mathbf F^{-T}$.
+No additional fraction chain is needed, because its contribution is
+$-J\bar p_E\sum_\xi d\phi_\xi=0$. The pressure sum must not be replaced by
+$\bar p_E$ before fraction equilibrium is imposed. These derivatives also
+supply the mixed entries of the Jacobian.
+
+The dynamic reference unknowns are $\mathbf x_s$, the three velocities
+$\mathbf v_{\mathcal S},\mathbf v_g,\mathbf v_w$, the four masses
+$J\rho_\xi$, the fractions $\phi_\xi$, and $\bar p_E,\alpha,\tau$.
+Fluid pressures and densities follow from the local constitutive relations,
+as do the conversion rates and mass potentials. Each solid intrinsic density
+follows from its scalar mineral-pressure solve. The reference kinematics are
+\begin{equation}
+ \partial_t\mathbf x_s=\mathbf v_{\mathcal S},\qquad
+ \mathbf a_{\mathcal S}=\partial_t\mathbf v_{\mathcal S},\qquad
+ \mathbf a_f=\partial_t\mathbf v_f+
+   (\nabla_{\mathbf X}\mathbf v_f)\mathbf F^{-1}
+       (\mathbf v_f-\mathbf v_{\mathcal S}).
+ \label{eq:ct-reference-acceleration}
+\end{equation}
+Here and below, reference time derivatives hold $\mathbf X$ fixed.
+Together with the balances and constitutive restrictions, these are the strong
+reference equations. The initial data must satisfy the algebraic constraints.
+
+Using the scalar variations $\delta\mathcal C_\xi$ of each phase as test
+functions, the weak forms of the mass balances are
+\begin{equation}
+ \begin{split}
+ 0={}&\int_{\mathcal B_0}\delta\mathcal C_\xi
+                 [\partial_t(J\rho_\xi)-J\dot c_\xi]dV
+ -\int_{\mathcal B_0}\nabla_{\mathbf X}\delta\mathcal C_\xi\cdot\mathbf W_\xi\,dV\\
+ &+\int_{\partial\mathcal B_0}\delta\mathcal C_\xi\mathbf W_\xi\cdot\mathbf N\,dA,
+ \qquad\mathbf W_A=\mathbf W_B=0.
+ \end{split}
+ \label{eq:ct-mass-weak}
+\end{equation}
+Here $\delta\mathcal C_\xi$ is an arbitrary scalar test function and not an
+additional evolution variable. The fluid boundary flux vanishes. The fraction
+and volume residuals are
+\begin{equation}
+ \begin{split}
+ 0&=\int_{\mathcal B_0}\delta\phi_\xi
+   \left(\frac{\partial[\refenergy]}{\partial\phi_\xi}+J\bar p_E\right)dV,\\
+ 0&=\int_{\mathcal B_0}\delta\lambda\,J
+                       \left(\sum_\xi\phi_\xi-1\right)dV.
+ \end{split}
+ \label{eq:ct-fraction-weak}
+\end{equation}
+With vector tests $\delta\mathbf x_s$ and $\delta\mathbf x_f$, the
+independent momentum residuals are
+\begin{equation}
+ \begin{split}
+ 0={}&\int_{\mathcal B_0}\delta\mathbf x_s\cdot J
+ \left[\sum_s\rho_s(\mathbf a_{\mathcal S}-\mathbf g)-\sum_s\mathbf b_s
+       -\sum_s\dot c_s(\mathbf F^{-T}\nabla_{\mathbf X}\tau-\mathbf v_{\mathcal S})
+       \right]dV\\
+ &+\int_{\mathcal B_0}J
+  \left[\sum_s\boldsymbol\sigma_s'-(1-\phi)\bar p_E\mathbf I
+                 +\phi\gamma\mathbf I\right]\mathbf F^{-T}
+                            :\nabla_{\mathbf X}\delta\mathbf x_s\,dV\\
+ &-\int_{\mathcal B_0}\delta\mathbf x_s\cdot J\mathbf F^{-T}
+       [\bar p_E\nabla_{\mathbf X}(1-\phi)-\nabla_{\mathbf X}(\phi\gamma)]dV
+       -\int_{\partial\mathcal B}\delta\mathbf x_s\cdot\sum_s\mathbf t_s\,da,\\[2pt]
+ 0={}&\int_{\mathcal B_0}\delta\mathbf x_f\cdot J
+       [\rho_f(\mathbf a_f-\mathbf g)-\mathbf b_f
+        -\dot c_f(\mathbf F^{-T}\nabla_{\mathbf X}\tau-\mathbf v_f)]dV\\
+ &-\int_{\mathcal B_0}J\phi_f\bar p_f\mathbf F^{-T}
+                            :\nabla_{\mathbf X}\delta\mathbf x_f\,dV
+  -\int_{\mathcal B_0}\delta\mathbf x_f\cdot
+                      J\bar p_f\mathbf F^{-T}\nabla_{\mathbf X}\phi_f\,dV
+  -\int_{\partial\mathcal B}\delta\mathbf x_f\cdot\mathbf t_f\,da.
+ \end{split}
+ \label{eq:ct-momentum-weak}
+\end{equation}
+Boundary work is written on the current surface to keep the parent's traction
+notation, and Nanson's formula gives the identical reference integral.
+Independent relative normal test components vanish on the closed boundary. Their
+common normal component carries the aggregate traction, and fluid pressure
+tractions vanish on relative tangential tests. This avoids imposing
+incompatible independent normal traction and impermeability data.
+
+The weak residuals for damage, the transfer potential, and the kinematics are
+\begin{align}
+ 0={}&\int_{\mathcal B_0}
+  [J(Y+R_\alpha-b_\alpha)\delta \alpha+\boldsymbol\Xi_\alpha\cdot\nabla_{\mathbf X}\delta \alpha]dV
+            -\int_{\partial\mathcal B_0}t_{\alpha0}\delta \alpha\,dA,
+ \label{eq:ct-damage-weak}\\
+ 0={}&\int_{\mathcal B_0}\delta\tau
+              (\partial_t\tau-|\mathbf v_{\mathcal S}|^2/2)dV,
+ \label{eq:ct-tau-weak}\\
+ 0={}&\int_{\mathcal B_0}\delta\mathbf x_s\cdot
+                (\partial_t\mathbf x_s-\mathbf v_{\mathcal S})dV.
+ \label{eq:ct-kinematic-weak}
+\end{align}
+The damage equation uses the normal-cone inclusion or an equivalent
+variational inequality. Its divergence term contains gradients of the phase
+fractions and of the deformation metric, so it is generally not a Laplacian
+with a constant coefficient.
+
+\subsection{Single-fluid Wilson--Landis constitutive specialization}
+\label{sec:ct-wilson-landis-specialization}
+
+A pressure-based constitutive choice permits comparison with the saturated
+single-fluid theory of Wilson and Landis. This choice specializes the
+single-fluid solid energy through its Legendre transform. The logarithmic
+constituent example in Eq.~\eqref{eq:ct-compatible-family} defines a separate
+constitutive choice. Here the solid composition is fixed, the gas mass tends
+to zero, and reactions and capillarity vanish. The fluid is incompressible.
+Fracture energy in this specialization is per reference mixture volume.
+
+For this comparison only, write the paper's damage variable as $d=1-\mu$.
+Let $\boldsymbol E=(\boldsymbol F^T\boldsymbol F-\boldsymbol I)/2$.
+The tensors $\boldsymbol E_+$ and $\boldsymbol E_-$ retain its positive and
+negative eigenvalues, respectively. In the paper's notation,
+\begin{align}
+ \Omega^\pm &=
+ \frac{\lambda^s}{2}\langle\operatorname{tr}\boldsymbol E\rangle_\pm^2
+ +\mu^s\boldsymbol E_\pm:\boldsymbol E_\pm,
+ \label{eq:ct-wl-spectral}\\
+ g_d(1-d)&=a\left[1-
+ \exp\left((1-d)^2\log\frac{a-1}{a}\right)\right],\qquad a>1,
+ \label{eq:ct-wl-degradation}\\
+ g_m(1-d)&=d^2(3-2d),\qquad
+ \frac1N=\frac{(\alpha-\varphi_0)(1-\alpha)}K,\qquad
+ \lambda^s=K-\frac{2\mu^s}{3}.
+ \label{eq:ct-wl-coupling}
+\end{align}
+The brackets denote signed positive and negative parts. Here $K$ is drained
+bulk modulus, $\mu^s$ is shear modulus, $\varphi_0$ is initial porosity,
+$\alpha$ is the paper's Biot coefficient, and $N$ is its Biot modulus.
+The paper's $\alpha$ is distinct from the manuscript's damage variable.
+
+The poro-enthalpy per reference mixture volume is
+\begin{align}
+ H={}&g_d(1-d)\Omega^++\Omega^-
+ -[\alpha+(1-\alpha)g_m(1-d)](J-1)p\notag\\
+ &-\frac{1-g_m(1-d)}{2N}p^2-\varphi_0p
+ +G_c\left(\frac{d^2}{4\ell_0}
+                     +\ell_0|\nabla_{\mathbf X}d|^2\right).
+ \label{eq:ct-wl-enthalpy}
+\end{align}
+This is Wilson--Landis Eq.~(2.52)~\cite{wilson2016hydraulic},
+with $G_c$ the reference fracture energy
+and $\ell_0$ its regularization length.
+The stress, reference fluid volume, damage force, and microstress follow
+from this same potential,
+\begin{equation}
+ \boldsymbol P=\frac{\partial H}{\partial\boldsymbol F},\qquad
+ J\varphi=-\frac{\partial H}{\partial p},\qquad
+ Y_0=\frac{\partial H}{\partial d},\qquad
+ \boldsymbol\Xi=\frac{\partial H}{\partial\nabla_{\mathbf X}d}.
+ \label{eq:ct-wl-derivatives}
+\end{equation}
+Fluid shear is assembled separately in aggregate momentum. Replacing
+$\boldsymbol E$ by $\boldsymbol\varepsilon=\operatorname{sym}\nabla\boldsymbol u$
+and $J-1$ by $\operatorname{tr}\boldsymbol\varepsilon$ gives the small-strain
+constitutive equations. Backward Euler storage uses successive accepted
+values of $J\varphi$. A flow comparison also requires the paper's shear
+closure, Darcy weights, apparent viscosity, boundary data and initial state.
+
+For $d<1$ and $1/N>0$, this pressure potential can be embedded in a
+Helmholtz description using reference fluid volume as an independent
+variable. Its storage-dependent energy is
+\begin{equation}
+ \Psi_{\mathrm{storage}}=
+ \frac{N\left[J\varphi-\varphi_0-
+  [\alpha+(1-\alpha)g_m(1-d)](J-1)\right]^2}
+ {2[1-g_m(1-d)]}.
+ \label{eq:ct-wl-storage-legendre}
+\end{equation}
+Subtracting $pJ\varphi$ and minimizing over $J\varphi$ recovers exactly
+the pressure terms in Eq.~\eqref{eq:ct-wl-enthalpy}. At $d=1$, the
+pressure form imposes $J\varphi=\varphi_0+J-1$ and remains regular.
+This construction establishes a constitutive embedding of the saturated
+single-fluid limit. Extending its storage energy to evolving solid
+composition and two mobile fluids requires a further constitutive choice.
+
+\subsection{Constituent reduction and verification evidence}
+\label{sec:ct-native-wl-evidence}
+
+The finite-deformation construction in
+Section~\ref{sec:ct-native-wl-limit} supplies the constituent-level
+reduction. Its independent arguments are deformation, intrinsic solid
+density, damage and reference damage gradient. Intrinsic pressure
+equilibrium is solved before taking the limit.
+The verification retains the spatial-gradient metric and the current
+solid-volume factor in the fracture energy throughout the finite calculation.
+
+Write $\widehat{\boldsymbol\varepsilon}_\pm$ for the spectral positive
+and negative parts of $\widehat{\boldsymbol\varepsilon}$.
+Differentiating Eq.~\eqref{eq:ct-native-wl-limit-energy} gives the limiting
+reversible stress and incremental fluid content,
+\begin{align}
+ \widehat{\boldsymbol\sigma}
+ ={}&g_d(1-d)
+ \left[\lambda^s\langle\operatorname{tr}\widehat{\boldsymbol\varepsilon}\rangle_+
+                   \mathbf I+2\mu^s\widehat{\boldsymbol\varepsilon}_+\right]
+ \notag\\
+ &+\lambda^s\langle\operatorname{tr}\widehat{\boldsymbol\varepsilon}\rangle_-
+                   \mathbf I+2\mu^s\widehat{\boldsymbol\varepsilon}_-
+ -[B_0+(1-B_0)g_m(1-d)]\widehat p\,\mathbf I,
+ \label{eq:ct-native-wl-limit-stress}\\
+ \lim_{\eta\to0}\frac{J\phi_w-\varphi_0}{\eta}
+ ={}&[B_0+(1-B_0)g_m(1-d)]
+                   \operatorname{tr}\widehat{\boldsymbol\varepsilon}
+       +\frac{1-g_m(1-d)}N\widehat p .
+ \label{eq:ct-native-wl-limit-storage}
+\end{align}
+With $\widehat G_c=\phi_{s0}\widehat G_{cs}$, the damage and gradient
+coefficients are
+\begin{align}
+ \widehat Y_0={}&
+ \frac{d\,g_d(1-d)}{dd}\Omega^+
+ -(1-B_0)\frac{d\,g_m(1-d)}{dd}
+     \widehat p\,\operatorname{tr}\widehat{\boldsymbol\varepsilon}
+ \notag\\
+ &+\frac1{2N}\frac{d\,g_m(1-d)}{dd}\widehat p^2
+ +\frac{\widehat G_c}{2\ell_0}d,\qquad
+ \widehat{\boldsymbol\Xi}=2\widehat G_c\ell_0\mathbf q_\alpha .
+ \label{eq:ct-native-wl-limit-damage}
+\end{align}
+The derivative notation in Eq.~\eqref{eq:ct-native-wl-limit-damage}
+means differentiation with respect to damage $d$, including the
+argument $1-d$. The reference damage residual is
+$\widehat Y_0-\operatorname{Div}\widehat{\boldsymbol\Xi}$, supplemented
+by the selected irreversibility law. These expressions recover
+Wilson--Landis Eqs.~(2.57)--(2.59) after converting
+$\mu=1-d$ and $B_0=\alpha_{\rm WL}$.
+For constant water intrinsic density, the leading fluid mass equation
+is the time derivative of
+Eq.~\eqref{eq:ct-native-wl-limit-storage} plus the divergence of
+the leading relative volume flux.
+
+Two reproducible calculations check the revised reference-model extension.
+The script \path{proof.py} in
+\path{validation/moose/wilson_landis/reference_model_reduction/}
+checks the exact intact energy and mineral law, the intact finite Biot
+coefficient, the damaged coupling and storage tangents, the leading pressure
+potential, and the partition properties of the finite elastic split.
+All ten symbolic differences are identically zero.
+The independent numerical script \path{check.py} in the same directory
+solves the logarithmic intrinsic-pressure equation by a bracketed root method.
+Centered differences of its relaxed pressure potential give stress, damage
+force and microstress. Their scaled values are compared with
+Eqs.~\eqref{eq:ct-native-wl-limit-stress}--\eqref{eq:ct-native-wl-limit-damage}.
+
+The parameters are $K=8$, $G=3$, $K_s=8/(1-0.7)$,
+$\phi_{s0}=0.8$, $\bar\rho_{s0}=2$, $\widehat G_{cs}=0.04$,
+$\ell_0=0.3$, and degradation parameter $a=1.01$.
+The damage values are $0.2$ and $0.65$, and
+$\nabla_{\mathbf X}d=(0.1,-0.07,0.02)$.
+The test states are
+\begin{equation}
+\begin{gathered}
+ \nabla\widehat{\mathbf u}
+ =\operatorname{diag}(0.8,0.4,0.2),\quad
+ -\operatorname{diag}(0.8,0.4,0.2),\\
+ \begin{pmatrix}0.8&0.2&0\\0.2&-0.5&0.1\\0&0.1&0.3\end{pmatrix},
+ \quad
+ \begin{pmatrix}0&-0.6&0\\0.6&0&0\\0&0&0\end{pmatrix},
+ \qquad \widehat p=0.3 .
+\end{gathered}
+\label{eq:ct-native-wl-check-states}
+\end{equation}
+The last matrix tests the zero linearized strain of an infinitesimal rotation.
+An independent finite rotation tests frame indifference of the uneliminated
+energy. Finite intact states test agreement with the reference energy,
+and a finite compression test checks that the drained compressive energy
+is independent of damage.
+
+\begin{table}[htbp]
+\centering
+\caption{Maximum absolute differences from the Wilson--Landis limiting
+coefficients for the revised reference-model extension over the eight state
+combinations in Eq.~\eqref{eq:ct-native-wl-check-states}.
+Energy, damage force and microstress are divided by $\eta^2$; stress and
+incremental fluid content are divided by $\eta$.}
+\label{tab:ct-native-wl-evidence}
+\begin{tabular}{lrrr}
+\toprule
+Quantity & $\eta=10^{-2}$ & $\eta=10^{-3}$ & $\eta=10^{-4}$\\
+\midrule
+Energy & $5.165\,10^{-2}$ & $5.193\,10^{-3}$ & $5.196\,10^{-4}$\\
+Stress & $1.465\,10^{-1}$ & $1.452\,10^{-2}$ & $1.451\,10^{-3}$\\
+Fluid content & $5.896\,10^{-3}$ & $5.892\,10^{-4}$ & $5.891\,10^{-5}$\\
+Damage force & $9.685\,10^{-2}$ & $9.740\,10^{-3}$ & $9.746\,10^{-4}$\\
+Microstress & $2.816\,10^{-5}$ & $2.789\,10^{-6}$ & $2.790\,10^{-7}$\\
+\bottomrule
+\end{tabular}
+\end{table}
+The approximately tenfold decrease establishes first-order convergence
+of the scaled constitutive coefficients. The maximum intact finite-energy
+defect is $1.39\times10^{-15}$, the compressive split defect is
+$2.22\times10^{-16}$, the finite-rotation energy defect is
+$7.63\times10^{-17}$, and the numerical scalar-distension identity defect
+is $8.10\times10^{-12}$.
+The fresh numerical and symbolic records are
+\path{build/wilson-landis/reference-model-reduction/evidence.json}
+and \path{symbolic.json} in that directory. The earlier
+\path{finite-constituent-reduction/} records concern the earlier
+constitutive extension and are preserved separately.
+These tests verify the reversible constituent reduction. A spatial
+propagation calculation with this revised energy and the choice of flow
+law remain separate verification conditions.
+
+The reason for the additional constitutive choice can also be checked
+directly. Linearize the logarithmic energy
+\eqref{eq:ct-constituent-energy} about the undeformed reference state
+at fixed damage, with fracture energy scaled as in
+Eq.~\eqref{eq:ct-native-wl-scaling}. Its leading pressure-storage
+derivative is
+\begin{equation}
+ \left.\frac{\partial(J\phi_w)}{\partial\bar p_E}
+             \right|_{\mathbf F,d}
+ =\frac{\phi_{s0}}
+ {\left.K_s\right|_0+
+    g_s(d)\bulkmod}.
+ \label{eq:ct-native-wl-logarithmic-obstruction}
+\end{equation}
+As the distension degradation tends to zero, this compliance tends to
+$\phi_{s0}/(\left.K_s\right|_0)$.
+For the revised energy \eqref{eq:ct-native-wl-specific-energy}, the
+corresponding leading compliance is
+$[1-g_m(1-d)](\phi_{s0}-K/K_s)/K_s$ and tends to zero.
+The intact Biot match therefore permits these two distinct damaged
+storage responses. Equation~\eqref{eq:ct-native-wl-specific-energy}
+provides the finite-deformation constituent choice with the required
+Wilson--Landis response.

@@ -1,0 +1,337 @@
+{
+  "stage": "stopped_for_inspection",
+  "passed": false,
+  "stages": [
+    {
+      "label": "syntax14",
+      "command": [
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/intrinsic-pressure-gradient-cohort-r1/moose_app/four_phase_fracture-opt",
+        "--n-threads=1",
+        "-i",
+        ".agent-runtime/reference-model/localwell-normal-level14-preparation-input-r1/prepare.i",
+        "--check-input"
+      ],
+      "exit_code": 0,
+      "receipt": null,
+      "elapsed_seconds": 2.018005609512329
+    },
+    {
+      "label": "preparation14",
+      "command": [
+        "/home/jfoster/miniconda3/envs/moose/bin/python3",
+        "validation/reference_model/prepare_localwell_opening_refinement_r2.py",
+        "--level",
+        "14",
+        "--guess",
+        "pressure-work-compliant-skeleton-low-permeability-localwell-n48-preparation-r1-prepare",
+        "--guess-equilibrium",
+        "pressure-work-compliant-skeleton-low-permeability-localwell-n48-preparation-r1-equilibrium-r1",
+        "--guess-domain",
+        "pressure-work-compliant-skeleton-low-permeability-localwell-n48-preparation-r1-domain-r1",
+        "--mpi-ranks",
+        "1",
+        "--name",
+        "localwell-normal-level14-preparation-r1",
+        "--preflight",
+        "localwell-normal-level14-preparation-input-r1-input-only"
+      ],
+      "exit_code": 0,
+      "receipt": "validation/evidence/reference-model/localwell-normal-level14-preparation-r1-prepare.json",
+      "elapsed_seconds": 145.56257605552673
+    },
+    {
+      "label": "equilibrium14",
+      "command": [
+        "/home/jfoster/miniconda3/envs/moose/bin/python3",
+        "validation/reference_model/verify_compliant_preparation_equilibrium.py",
+        "localwell-normal-level14-preparation-r1-prepare",
+        "--name",
+        "localwell-normal-level14-preparation-r1-equilibrium-r1"
+      ],
+      "exit_code": 0,
+      "receipt": "validation/evidence/reference-model/localwell-normal-level14-preparation-r1-equilibrium-r1.json",
+      "elapsed_seconds": 16.560535192489624
+    },
+    {
+      "label": "domain14",
+      "command": [
+        "/home/jfoster/miniconda3/envs/moose/bin/python3",
+        "validation/reference_model/audit_qualified_compliant_domain.py",
+        "localwell-normal-level14-preparation-r1-prepare",
+        "--name",
+        "localwell-normal-level14-preparation-r1-domain-r1"
+      ],
+      "exit_code": 0,
+      "receipt": "validation/evidence/reference-model/localwell-normal-level14-preparation-r1-domain-r1.json",
+      "elapsed_seconds": 2.5190882682800293
+    },
+    {
+      "label": "input106",
+      "command": [
+        "/home/jfoster/miniconda3/envs/moose/bin/python3",
+        "validation/reference_model/prepare_localwell_opening_refinement_r2.py",
+        "--level",
+        "106",
+        "--guess",
+        "localwell-normal-level14-preparation-r1-prepare",
+        "--guess-equilibrium",
+        "localwell-normal-level14-preparation-r1-equilibrium-r1",
+        "--guess-domain",
+        "localwell-normal-level14-preparation-r1-domain-r1",
+        "--mpi-ranks",
+        "2",
+        "--name",
+        "localwell-normal-level106-preparation-input-r1",
+        "--input-only"
+      ],
+      "exit_code": 0,
+      "receipt": "validation/evidence/reference-model/localwell-normal-level106-preparation-input-r1-input-only.json",
+      "elapsed_seconds": 2.5153770446777344
+    },
+    {
+      "label": "syntax106",
+      "command": [
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/intrinsic-pressure-gradient-cohort-r1/moose_app/four_phase_fracture-opt",
+        "--n-threads=1",
+        "-i",
+        ".agent-runtime/reference-model/localwell-normal-level106-preparation-input-r1/prepare.i",
+        "--check-input"
+      ],
+      "exit_code": 0,
+      "receipt": null,
+      "elapsed_seconds": 3.0276894569396973
+    },
+    {
+      "label": "preparation106",
+      "command": [
+        "/home/jfoster/miniconda3/envs/moose/bin/python3",
+        "validation/reference_model/prepare_localwell_opening_refinement_r2.py",
+        "--level",
+        "106",
+        "--guess",
+        "localwell-normal-level14-preparation-r1-prepare",
+        "--guess-equilibrium",
+        "localwell-normal-level14-preparation-r1-equilibrium-r1",
+        "--guess-domain",
+        "localwell-normal-level14-preparation-r1-domain-r1",
+        "--mpi-ranks",
+        "2",
+        "--name",
+        "localwell-normal-level106-preparation-r1",
+        "--preflight",
+        "localwell-normal-level106-preparation-input-r1-input-only"
+      ],
+      "exit_code": 0,
+      "receipt": "validation/evidence/reference-model/localwell-normal-level106-preparation-r1-prepare.json",
+      "elapsed_seconds": 366.2658109664917
+    },
+    {
+      "label": "equilibrium106",
+      "command": [
+        "/home/jfoster/miniconda3/envs/moose/bin/python3",
+        "validation/reference_model/verify_compliant_preparation_equilibrium.py",
+        "localwell-normal-level106-preparation-r1-prepare",
+        "--name",
+        "localwell-normal-level106-preparation-r1-equilibrium-r1"
+      ],
+      "exit_code": 0,
+      "receipt": "validation/evidence/reference-model/localwell-normal-level106-preparation-r1-equilibrium-r1.json",
+      "elapsed_seconds": 58.84436845779419
+    },
+    {
+      "label": "domain106",
+      "command": [
+        "/home/jfoster/miniconda3/envs/moose/bin/python3",
+        "validation/reference_model/audit_qualified_compliant_domain.py",
+        "localwell-normal-level106-preparation-r1-prepare",
+        "--name",
+        "localwell-normal-level106-preparation-r1-domain-r1"
+      ],
+      "exit_code": 0,
+      "receipt": "validation/evidence/reference-model/localwell-normal-level106-preparation-r1-domain-r1.json",
+      "elapsed_seconds": 7.566102743148804
+    },
+    {
+      "label": "input658",
+      "command": [
+        "/home/jfoster/miniconda3/envs/moose/bin/python3",
+        "validation/reference_model/prepare_localwell_opening_refinement_r2.py",
+        "--level",
+        "658",
+        "--guess",
+        "localwell-normal-level106-preparation-r1-prepare",
+        "--guess-equilibrium",
+        "localwell-normal-level106-preparation-r1-equilibrium-r1",
+        "--guess-domain",
+        "localwell-normal-level106-preparation-r1-domain-r1",
+        "--mpi-ranks",
+        "4",
+        "--name",
+        "localwell-normal-level658-preparation-input-r1",
+        "--input-only"
+      ],
+      "exit_code": 0,
+      "receipt": "validation/evidence/reference-model/localwell-normal-level658-preparation-input-r1-input-only.json",
+      "elapsed_seconds": 7.042831897735596
+    },
+    {
+      "label": "syntax658",
+      "command": [
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/intrinsic-pressure-gradient-cohort-r1/moose_app/four_phase_fracture-opt",
+        "--n-threads=1",
+        "-i",
+        ".agent-runtime/reference-model/localwell-normal-level658-preparation-input-r1/prepare.i",
+        "--check-input"
+      ],
+      "exit_code": 0,
+      "receipt": null,
+      "elapsed_seconds": 7.5852696895599365
+    },
+    {
+      "label": "preparation658",
+      "command": [
+        "/home/jfoster/miniconda3/envs/moose/bin/python3",
+        "validation/reference_model/prepare_localwell_opening_refinement_r2.py",
+        "--level",
+        "658",
+        "--guess",
+        "localwell-normal-level106-preparation-r1-prepare",
+        "--guess-equilibrium",
+        "localwell-normal-level106-preparation-r1-equilibrium-r1",
+        "--guess-domain",
+        "localwell-normal-level106-preparation-r1-domain-r1",
+        "--mpi-ranks",
+        "4",
+        "--name",
+        "localwell-normal-level658-preparation-r1",
+        "--preflight",
+        "localwell-normal-level658-preparation-input-r1-input-only"
+      ],
+      "exit_code": 1,
+      "receipt": "validation/evidence/reference-model/localwell-normal-level658-preparation-r1-prepare.json",
+      "elapsed_seconds": 1611.0764079093933
+    }
+  ],
+  "started_unix": 1796878506.7923884,
+  "worker_placements": [
+    {
+      "stage": "preparation14",
+      "pid": 3975327,
+      "birth_ticks": 33079504,
+      "rank": 0,
+      "affinity": [
+        13
+      ],
+      "libraries": {
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/intrinsic-pressure-gradient-cohort-r1/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "47a1935953292f7330f20eb6d1237ceb8739600a6343a0f740ff537a8b158e24"
+      }
+    },
+    {
+      "stage": "preparation106",
+      "pid": 3984074,
+      "birth_ticks": 33096587,
+      "rank": 0,
+      "affinity": [
+        13
+      ],
+      "libraries": {
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/intrinsic-pressure-gradient-cohort-r1/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "47a1935953292f7330f20eb6d1237ceb8739600a6343a0f740ff537a8b158e24"
+      }
+    },
+    {
+      "stage": "preparation106",
+      "pid": 3984075,
+      "birth_ticks": 33096587,
+      "rank": 1,
+      "affinity": [
+        14
+      ],
+      "libraries": {
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/intrinsic-pressure-gradient-cohort-r1/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "47a1935953292f7330f20eb6d1237ceb8739600a6343a0f740ff537a8b158e24"
+      }
+    },
+    {
+      "stage": "preparation658",
+      "pid": 4025487,
+      "birth_ticks": 33141760,
+      "rank": 0,
+      "affinity": [
+        8
+      ],
+      "libraries": {
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/intrinsic-pressure-gradient-cohort-r1/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "47a1935953292f7330f20eb6d1237ceb8739600a6343a0f740ff537a8b158e24"
+      }
+    },
+    {
+      "stage": "preparation658",
+      "pid": 4025488,
+      "birth_ticks": 33141760,
+      "rank": 1,
+      "affinity": [
+        9
+      ],
+      "libraries": {
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/intrinsic-pressure-gradient-cohort-r1/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "47a1935953292f7330f20eb6d1237ceb8739600a6343a0f740ff537a8b158e24"
+      }
+    },
+    {
+      "stage": "preparation658",
+      "pid": 4025489,
+      "birth_ticks": 33141760,
+      "rank": 2,
+      "affinity": [
+        10
+      ],
+      "libraries": {
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/intrinsic-pressure-gradient-cohort-r1/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "47a1935953292f7330f20eb6d1237ceb8739600a6343a0f740ff537a8b158e24"
+      }
+    },
+    {
+      "stage": "preparation658",
+      "pid": 4025490,
+      "birth_ticks": 33141760,
+      "rank": 3,
+      "affinity": [
+        11
+      ],
+      "libraries": {
+        "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/intrinsic-pressure-gradient-cohort-r1/moose_app/lib/libfour_phase_fracture-opt.so.0.0.0": "47a1935953292f7330f20eb6d1237ceb8739600a6343a0f740ff537a8b158e24"
+      }
+    }
+  ],
+  "resource_limits": {
+    "wall_seconds_per_application": 14400,
+    "address_space_GiB_per_process": 8,
+    "aggregate_RSS_GiB": 16,
+    "available_memory_reserve_GiB": 12,
+    "MUMPS_factor_cap_MB_per_rank": 2048
+  },
+  "stagnation_budget": "After300s, at least6 updates with less than1% total residual reduction and last6 accepted quadratic steps at most1e-3: stop diagnostic, retain outputs, no unrestricted nonconvergence claim.",
+  "levels": [
+    14,
+    106,
+    658
+  ],
+  "observed_unix": 1796880737.6334772,
+  "aggregate_RSS_bytes": 161128448,
+  "MemAvailable_bytes": 37520203776,
+  "qualified_levels": [
+    14,
+    106
+  ],
+  "error": "AssertionError()",
+  "traceback": "Traceback (most recent call last):\n  File \"/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/queue-localwell-nested-preparations-r2.py\", line 67, in <module>\n    r=execute('preparation'+str(level),[sys.executable,'validation/reference_model/prepare_localwell_opening_refinement_r2.py',*common,'--name',current_case,'--preflight',input_case+'-input-only'],E/(prepared+'.json'),application=True)\n  File \"/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/queue-localwell-nested-preparations-r2.py\", line 50, in execute\n    code=child.returncode;s.pop('active_child');s['stages'].append(dict(label=label,command=command,exit_code=code,receipt=str(receipt) if receipt is not None else None,elapsed_seconds=time.time()-start));save();assert code==0 and guard is None\n                                                                                                                                                                                                                           ^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n",
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/queue-localwell-nested-preparations-r2.py": "f90771b50a0675c685c0b6d9330ca9f846028a02f88824da3aa337955e42a7e1",
+    "validation/evidence/reference-model/localwell-normal-preparation-hierarchy-r1.json": "1f81da50655e3080460756f6e9e7aacfd9d5e21c6fc482f205d1d1426d95fac9",
+    "validation/evidence/reference-model/localwell-normal-level14-preparation-r1-prepare.json": "8d51077d34e6202f07074f848e22853c17c3b099b256f741b49f68d6a7c24ef0",
+    "validation/evidence/reference-model/localwell-normal-level14-preparation-r1-equilibrium-r1.json": "25f907929e6c82358040bc162c09aaa44f881c903c37b4bc16cbabe9e45bc9e9",
+    "validation/evidence/reference-model/localwell-normal-level14-preparation-r1-domain-r1.json": "a000c19294c1c43f5b6dfaf5e4de0d991fb0d8279e490f31421048d8ee802630",
+    "validation/evidence/reference-model/localwell-normal-level106-preparation-input-r1-input-only.json": "efd5d97c9f53db6244fab0fdadea8dfaf9c28bf91dddf6f4764aedffc3c74c56",
+    "validation/evidence/reference-model/localwell-normal-level106-preparation-r1-prepare.json": "d351dfda81b68350ff634ac6226793a25087bcd4531b10725df49d2a0fd90adf",
+    "validation/evidence/reference-model/localwell-normal-level106-preparation-r1-equilibrium-r1.json": "1c4ef01940d161f1db6263671b89304199eaf152ce20a544f5eb605dcef123c8",
+    "validation/evidence/reference-model/localwell-normal-level106-preparation-r1-domain-r1.json": "f65e3fd286e450167b23f9f3bd912b70f65740c194e282e582e5e71321e54e46",
+    "validation/evidence/reference-model/localwell-normal-level658-preparation-input-r1-input-only.json": "4289acaee21ec5e23ada15c2d70822e388271c74c7d7e4227491b87bc7032dea",
+    "validation/evidence/reference-model/localwell-normal-level658-preparation-r1-prepare.json": "79400d298e04ab433caf0bfdf883ee3f3291168c6beab2cdf66abf0fd03485b4"
+  }
+}

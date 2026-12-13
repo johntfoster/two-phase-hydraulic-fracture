@@ -1,0 +1,18 @@
+object: validation/reference_model/prepare_localwell_opening_refinement_r2.py
+family: static_mesh_continuation_driver
+controlling_equations: [eq:ct-constituent-energy, eq:ct-damaged-grain-compliance, eq:ct-damage-weak, eq:ct-irreversibility]
+physical_changes: none
+numerical_method: existing_VI_Newton_at_each_own_equilibrium
+levels:
+  - {normal_subintervals: 14, elements: 3552}
+  - {normal_subintervals: 106, elements: 12384}
+  - {normal_subintervals: 658, elements: 65376}
+required_invariants:
+  - previous_cell_edges_retained_at_every_level
+  - final_mesh_is_original_normal8_candidate_mesh
+  - same_material_library_units_boundary_data_and_solver_tolerances
+  - initial_guess_has_own_passed_equilibrium_and_domain
+  - every_input_is_syntax_checked_and_compared_before_application
+result_checks: [independent_static_force_and_damage_KKT, all_saved_sampled_domain]
+stagnation_budget: stop_diagnostic_after_300s_if_six_updates_reduce_residual_less_than_1percent_and_last_six_quadratic_steps_at_most_1e-3
+not_established: unrestricted_nonconvergence_of_interrupted_direct_attempt_or_achieved_physical_opening_resolution

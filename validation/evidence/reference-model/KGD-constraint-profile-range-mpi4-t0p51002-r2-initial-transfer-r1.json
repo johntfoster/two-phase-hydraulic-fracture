@@ -1,0 +1,99 @@
+{
+  "scope": "Check fresh hydraulic initialization against its own prepared finite state.\n\nMatch exact coordinates without interpolating fields. Keep displacements,\ndamage and every exterior mode; verify zero initial pressure and flux.\nThis initialization check supplies no propagation or convergence evidence.\n",
+  "case": "KGD-constraint-profile-range-mpi4-t0p51002-r2",
+  "prepared_case": "KGD-toughness-preserved-porosity1e-3-low-storage-preparation-r1-prepare",
+  "passed": true,
+  "metrics": {
+    "ux": {
+      "maximum_absolute_difference": 5.169878828456423e-26,
+      "reference_maximum": 2.7943574759731216e-10,
+      "relative_difference": 1.8501136210770733e-16,
+      "passed": true
+    },
+    "uy": {
+      "maximum_absolute_difference": 1.550963648536927e-25,
+      "reference_maximum": 2.5381425726603395e-10,
+      "relative_difference": 6.110624616769629e-16,
+      "passed": true
+    },
+    "d": {
+      "maximum_absolute_difference": 4.163336342344337e-17,
+      "reference_maximum": 1.0,
+      "relative_difference": 4.163336342344337e-17,
+      "passed": true
+    },
+    "modal_0": {
+      "maximum_absolute_difference": 4.8871510800252123e-26,
+      "reference_maximum": 3.1301635188354487e-12,
+      "passed": true
+    },
+    "modal_1": {
+      "maximum_absolute_difference": 4.362085261510107e-26,
+      "reference_maximum": 5.402456012791156e-12,
+      "passed": true
+    },
+    "modal_2": {
+      "maximum_absolute_difference": 2.080068434886764e-26,
+      "reference_maximum": 1.8036196214579209e-12,
+      "passed": true
+    },
+    "modal_3": {
+      "maximum_absolute_difference": 9.860761315262648e-30,
+      "reference_maximum": 2.57080383048501e-15,
+      "passed": true
+    },
+    "modal_4": {
+      "maximum_absolute_difference": 6.902532920683853e-31,
+      "reference_maximum": 5.294820352620107e-16,
+      "passed": true
+    },
+    "modal_5": {
+      "maximum_absolute_difference": 4.391120273202898e-32,
+      "reference_maximum": 3.799340776336256e-18,
+      "passed": true
+    },
+    "modal_6": {
+      "maximum_absolute_difference": 3.0814879110195774e-32,
+      "reference_maximum": 1.112513015026097e-17,
+      "passed": true
+    },
+    "modal_7": {
+      "maximum_absolute_difference": 9.629649721936179e-33,
+      "reference_maximum": 1.8123275723546905e-18,
+      "passed": true
+    },
+    "modal_8": {
+      "maximum_absolute_difference": 4.1600086798764294e-32,
+      "reference_maximum": 4.996530807429641e-18,
+      "passed": true
+    },
+    "initial_qx": {
+      "maximum_absolute_value": 0.0,
+      "passed": true
+    },
+    "initial_qy": {
+      "maximum_absolute_value": 0.0,
+      "passed": true
+    },
+    "initial_pw": {
+      "maximum_absolute_value": 0.0,
+      "passed": true
+    },
+    "initial_pressure_cell": {
+      "maximum_absolute_value": 0.0,
+      "passed": true
+    }
+  },
+  "exact_coordinate_mapping": true,
+  "solution_values_interpolated": false,
+  "own_prepared_state_used": true,
+  "propagation_or_spatial_convergence_verified": false,
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/verify_prepared_kgd_transfer.py": "5af83fa681f4cfa3fa80f5df14f901fe143661ca8dee260dee432562da3ea5ce",
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/wilson_landis/verify_unused_gradient_coupled_parity.py": "48e393ab88afdd2a1a98c25885f1b6fad777212315cc60a7b6fc21a435710db2",
+    "validation/evidence/reference-model/KGD-constraint-profile-range-mpi4-t0p51002-r2.json": "2e9fb2df6ccf4a71cbde420cd37621c8804a9059d5d02c6fc67043577c981951",
+    "validation/evidence/reference-model/KGD-toughness-preserved-porosity1e-3-low-storage-preparation-r1-prepare.json": "611ac098cd2ef8edf88d845066c865ab3cb1b8dba44fc60580dc7691a43f5029",
+    "build/reference-model/wilson-landis/KGD-toughness-preserved-porosity1e-3-low-storage-preparation-r1-prepare.e": "09ae467cee673dbef01ff75dc381ac08892b10aa990a03704b8422834587d00c",
+    "build/reference-model/wilson-landis/KGD-constraint-profile-range-mpi4-t0p51002-r2.e": "d2f36492f6e5ebe3a17e5babfb90e6bdb6e7cfc8da1cd7d604e1cd9f0c029646"
+  }
+}

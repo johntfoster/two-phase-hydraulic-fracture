@@ -1,0 +1,148 @@
+{
+  "passed": true,
+  "scope": "Qualified original small capillary MOOSE fields with viewer-only changes, independent exported A*x-b on serial/MPI4, independent solve and wrong-correction rejection.",
+  "case": "pressure-work-capillary-gas-water-n8-linear-export-mpi4-r2",
+  "field_comparison": "pressure-work-capillary-gas-water-n8-linear-export-mpi4-r2-fields-r1",
+  "records": [
+    {
+      "label": "loaded-serial",
+      "ranks": 1,
+      "exit_code": 0,
+      "command": [
+        "mpiexec",
+        "-n",
+        "1",
+        "build/reference-model/saved-linear-system-probe-r2/saved-linear-system",
+        "-matrix_file",
+        "build/reference-model/pressure-work-capillary-gas-water-n8-linear-export-mpi4-r2-linear-system/matrix.bin",
+        "-rhs_file",
+        "build/reference-model/pressure-work-capillary-gas-water-n8-linear-export-mpi4-r2-linear-system/rhs.bin",
+        "-solution_file",
+        "build/reference-model/pressure-work-capillary-gas-water-n8-linear-export-mpi4-r2-linear-system/solution.bin"
+      ],
+      "result": {
+        "rows": 2031,
+        "columns": 2031,
+        "nonzeros": 293701,
+        "rhs_norm": 2.9781769348661537e-09,
+        "residual_norm": 1.658044832021631e-19,
+        "gate": 1e-16,
+        "solution_difference_norm": 0.0,
+        "iterations": 0,
+        "reason": 0,
+        "passed": true
+      },
+      "log": ".agent-runtime/pressure-work-capillary-gas-water-n8-linear-export-mpi4-r2-export-checks-r1/loaded-serial.log"
+    },
+    {
+      "label": "loaded-mpi4",
+      "ranks": 4,
+      "exit_code": 0,
+      "command": [
+        "mpiexec",
+        "-n",
+        "4",
+        "build/reference-model/saved-linear-system-probe-r2/saved-linear-system",
+        "-matrix_file",
+        "build/reference-model/pressure-work-capillary-gas-water-n8-linear-export-mpi4-r2-linear-system/matrix.bin",
+        "-rhs_file",
+        "build/reference-model/pressure-work-capillary-gas-water-n8-linear-export-mpi4-r2-linear-system/rhs.bin",
+        "-solution_file",
+        "build/reference-model/pressure-work-capillary-gas-water-n8-linear-export-mpi4-r2-linear-system/solution.bin"
+      ],
+      "result": {
+        "rows": 2031,
+        "columns": 2031,
+        "nonzeros": 293701,
+        "rhs_norm": 2.9781769348661566e-09,
+        "residual_norm": 1.3982248651971303e-19,
+        "gate": 1e-16,
+        "solution_difference_norm": 0.0,
+        "iterations": 0,
+        "reason": 0,
+        "passed": true
+      },
+      "log": ".agent-runtime/pressure-work-capillary-gas-water-n8-linear-export-mpi4-r2-export-checks-r1/loaded-mpi4.log"
+    },
+    {
+      "label": "solve-superlu-mpi4",
+      "ranks": 4,
+      "exit_code": 0,
+      "command": [
+        "mpiexec",
+        "-n",
+        "4",
+        "build/reference-model/saved-linear-system-probe-r2/saved-linear-system",
+        "-matrix_file",
+        "build/reference-model/pressure-work-capillary-gas-water-n8-linear-export-mpi4-r2-linear-system/matrix.bin",
+        "-rhs_file",
+        "build/reference-model/pressure-work-capillary-gas-water-n8-linear-export-mpi4-r2-linear-system/rhs.bin",
+        "-solution_file",
+        "build/reference-model/pressure-work-capillary-gas-water-n8-linear-export-mpi4-r2-linear-system/solution.bin",
+        "-solve",
+        "-pc_type",
+        "lu",
+        "-pc_factor_mat_solver_type",
+        "superlu_dist"
+      ],
+      "result": {
+        "rows": 2031,
+        "columns": 2031,
+        "nonzeros": 293701,
+        "rhs_norm": 2.9781769348661566e-09,
+        "residual_norm": 2.0387821245283147e-19,
+        "gate": 1e-16,
+        "solution_difference_norm": 5.412153991485517e-15,
+        "iterations": 1,
+        "reason": 3,
+        "passed": true
+      },
+      "log": ".agent-runtime/pressure-work-capillary-gas-water-n8-linear-export-mpi4-r2-export-checks-r1/solve-superlu-mpi4.log"
+    },
+    {
+      "label": "zero-correction-rejection",
+      "ranks": 4,
+      "exit_code": 2,
+      "command": [
+        "mpiexec",
+        "-n",
+        "4",
+        "build/reference-model/saved-linear-system-probe-r2/saved-linear-system",
+        "-matrix_file",
+        "build/reference-model/pressure-work-capillary-gas-water-n8-linear-export-mpi4-r2-linear-system/matrix.bin",
+        "-rhs_file",
+        "build/reference-model/pressure-work-capillary-gas-water-n8-linear-export-mpi4-r2-linear-system/rhs.bin",
+        "-solution_file",
+        "build/reference-model/pressure-work-capillary-gas-water-n8-linear-export-mpi4-r2-linear-system/solution.bin",
+        "-bad_solution"
+      ],
+      "result": {
+        "rows": 2031,
+        "columns": 2031,
+        "nonzeros": 293701,
+        "rhs_norm": 2.9781769348661566e-09,
+        "residual_norm": 2.9781769348661566e-09,
+        "gate": 1e-16,
+        "solution_difference_norm": 0.00011233172467569947,
+        "iterations": 0,
+        "reason": 0,
+        "passed": false
+      },
+      "log": ".agent-runtime/pressure-work-capillary-gas-water-n8-linear-export-mpi4-r2-export-checks-r1/zero-correction-rejection.log"
+    }
+  ],
+  "linear_operator_and_rhs_are_actual_MOOSE_exports": true,
+  "large_export_verified": false,
+  "physical_opening_range_verified": null,
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/.agent-runtime/verify-small-moose-linear-export-r1.py": "ca9a16d7a0421e577794d9f771a8ae8a6c4f4fad8742494b963f16f705e88f31",
+    "validation/evidence/reference-model/pressure-work-capillary-gas-water-n8-linear-export-mpi4-r2-export-r1.json": "903fbdc3d6af49331b606ce27e3a2f97fd24fb00b04cd74c130804814b5cf01a",
+    "validation/evidence/reference-model/saved-linear-system-probe-controls-r2.json": "15a93d71adf06e646d49737b591cb92544aeb04fb195862a8d942ad568136a25",
+    "build/reference-model/saved-linear-system-probe-r2/saved-linear-system": "8e09caa0fa02c4483a72f72b84a6b6cec34289febba81cc5577f985936b0c5a8",
+    "validation/evidence/reference-model/pressure-work-capillary-gas-water-n8-linear-export-mpi4-r2-fields-r1.json": "ed57ffe5bf37943d24f7dbe4e1f1597abfbfe0ad032c9501d08531aa4a6566e2",
+    ".agent-runtime/pressure-work-capillary-gas-water-n8-linear-export-mpi4-r2-export-checks-r1/loaded-serial.log": "b4f4abec58dbe864a63daa3a2aa3fb216a96d61079ddb63a7977506474861af6",
+    ".agent-runtime/pressure-work-capillary-gas-water-n8-linear-export-mpi4-r2-export-checks-r1/loaded-mpi4.log": "0e1f237c5f00f76686a1a3a3e0e6c094445d163ad933e6c357c274f6b83cd823",
+    ".agent-runtime/pressure-work-capillary-gas-water-n8-linear-export-mpi4-r2-export-checks-r1/solve-superlu-mpi4.log": "1dae8cb201bf52105189979784a8cedd86cb8ffc658301a95b733249e3b9ba3e",
+    ".agent-runtime/pressure-work-capillary-gas-water-n8-linear-export-mpi4-r2-export-checks-r1/zero-correction-rejection.log": "cf4c95d94fdd4fccfeaedf746c0534fa58f09f6016370ab7d1a303db66f144f1"
+  }
+}

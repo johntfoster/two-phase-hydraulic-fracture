@@ -1,0 +1,46 @@
+{
+  "passed": true,
+  "scope": "Check preparation transfer and source-free stationarity before fluid injection.",
+  "case": "shifted-physical-water-coarse-mpi4-r1",
+  "prepared_from": "shifted-physical-water-coarse-mpi4-r1-prepare",
+  "source_free_first_step": 0.01,
+  "source_free_last_step": 0.01,
+  "source_free_states_checked": 2,
+  "exact_seed_required": true,
+  "maximum_fixed_seed_damage_error": 0.0,
+  "exact_seed_passed": true,
+  "exact_boundary_required": true,
+  "initial_and_first_step_boundary_displacement_maximum": 0.0,
+  "exact_boundary_passed": true,
+  "errors": {
+    "initial_ux": 1.5881867761018131e-22,
+    "source_free_ux": 0.0,
+    "initial_uy": 1.4576971265427177e-22,
+    "source_free_uy": 0.0,
+    "initial_d": 0.0,
+    "source_free_d": 0.0,
+    "source_free_pressure": 0.0,
+    "source_free_saturation": 0.0,
+    "source_free_fluid_velocity": 0.0
+  },
+  "gates": {
+    "initial_ux": 1e-10,
+    "source_free_ux": 1e-10,
+    "initial_uy": 1e-10,
+    "source_free_uy": 1e-10,
+    "initial_d": 1e-10,
+    "source_free_d": 1e-10,
+    "source_free_pressure": 1e-09,
+    "source_free_saturation": 1e-09,
+    "source_free_fluid_velocity": 1e-10
+  },
+  "raw_non_DOF_damage_output_is_not_the_test": true,
+  "physical_opening_or_propagation_agreement_established": false,
+  "bindings": {
+    "/home/jfoster/projects/research/reactive_transport/four-phase-compressible-fracture/validation/reference_model/verify_prepared_intrinsic_transfer.py": "d127f1edfedc8113d1b8d2d6bb34408767cbb681408643ee5ef290439c296064",
+    "validation/evidence/reference-model/shifted-physical-water-coarse-mpi4-r1.json": "738763ae1aadde4bb5f7207a3dd97e9abc901bb7eba794cac0d15ded90e830b8",
+    "validation/evidence/reference-model/shifted-physical-water-coarse-mpi4-r1-prepare.json": "8759a52d328d70a18f8aa533ba4457e044989d23097c75742e0ca62988c80436",
+    "build/reference-model/shifted-physical-water-coarse-mpi4-r1.e": "0eb2a866f20b83bd101aec36e155ca3129534a7234fec11f29f97563270ac542",
+    "build/reference-model/shifted-physical-water-coarse-mpi4-r1-prepare.e": "24fc0a64a9fd98cc53497ce569ad18d305096d048e53c95f1fe1b2b2b1613f94"
+  }
+}
