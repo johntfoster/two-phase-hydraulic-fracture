@@ -68,6 +68,7 @@ def main():
     p.add_argument('--kappa', type=float, default=10.)
     p.add_argument('--dt', type=float, default=1.0, help='time-step cap; the first step is 0.05')
     p.add_argument('--consistent', action='store_true', help='consistent instead of lumped storage')
+    p.add_argument('--lumped-cells', action='store_true', help='lump the enrichment rows too (r11)')
     p.add_argument('--gauss-lobatto', action='store_true', help='with --consistent: keep the Gauss-Lobatto rule')
     a = p.parse_args()
     gen = [sys.executable, str(ROOT / 'validation/application/gas_water_fracture.py'), '--name', a.name,
@@ -76,7 +77,7 @@ def main():
            '--phi-s0', '0.8', '--Kg', '10', '--Kw', '10', '--mu-g', '1', '--mu-w', '1',
            '--kappa', str(a.kappa), '--pc-curv', str(a.pc_curv), '--crack-pc-curv', str(a.crack_pc_curv),
            '--Gcs', '1', '--damage-viscosity', '1e-4', '--np', str(a.np), '--app', a.app,
-           '--write-only'] + ([] if a.consistent else ['--lumped'])
+           '--write-only'] + ([] if a.consistent else ['--lumped']) + (['--lumped-cells'] if a.lumped_cells else [])
     deck = Path(subprocess.run(gen, check=True, capture_output=True, text=True).stdout.strip().splitlines()[-1])
     text = freeze(deck.read_text())
     if a.consistent and a.gauss_lobatto:

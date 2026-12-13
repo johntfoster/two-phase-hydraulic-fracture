@@ -68,27 +68,27 @@ do so in a way that conserves each fluid’s mass and accounts for the work done
 pressure.
 </p><!--l. 15--><p class="indent" >   Phase-field models describe a fracture by a continuous damage field that regularizes the crack over a
 length scale \(\ell _0\) <span class="cite">[<a
-href="#Xbourdin2008">5</a>, <a
-href="#Xmiehe2010">18</a>]</span>. Because the crack is a field rather than a surface, it can nucleate, branch and
+href="#Xbourdin2008">6</a>, <a
+href="#Xmiehe2010">19</a>]</span>. Because the crack is a field rather than a surface, it can nucleate, branch and
 merge without remeshing, and the crack path follows from energy minimization. These features
 have made the phase-field approach attractive for hydraulic fracture <span class="cite">[<a
-href="#Xbourdin2012hydraulic">4</a>, <a
-href="#Xmiehe2015darcy">17</a>, <a
-href="#Xmikelic2015">19</a>, <a
-href="#Xwilson2016hydraulic">23</a>]</span>. Wilson
+href="#Xbourdin2012hydraulic">5</a>, <a
+href="#Xmiehe2015darcy">18</a>, <a
+href="#Xmikelic2015">20</a>, <a
+href="#Xwilson2016hydraulic">24</a>]</span>. Wilson
 and Landis <span class="cite">[<a
-href="#Xwilson2016hydraulic">23</a>]</span> derived a phase-field model of hydraulic fracture from a poro-enthalpy and
+href="#Xwilson2016hydraulic">24</a>]</span> derived a phase-field model of hydraulic fracture from a poro-enthalpy and
 a viscous rate potential within a thermodynamically consistent framework. In their model
 the damage field degrades the elastic energy, increases the Biot coefficient and fluid storage
 toward those of an open crack, and switches the fluid flow from Darcy flow in intact rock
 to Stokes-like flow in the crack. They verified the model against consolidation and against
 the plane-strain Khristianovic–Geertsma–de Klerk (KGD) solutions in the toughness- and
 viscosity-dominated regimes <span class="cite">[<a
-href="#Xdetournay2004">9</a>]</span>. Their theory, however, is linear in strain and contains one
+href="#Xdetournay2004">10</a>]</span>. Their theory, however, is linear in strain and contains one
 fluid.
 </p><!--l. 33--><p class="indent" >   Phase-field fracture has also been extended to two-phase and variably saturated flow <span class="cite">[<a
-href="#XleeMikelicWheelerWick2018TwoPhase">14</a>, <a
-href="#Xcajuhi2018">7</a>]</span>. These
+href="#XleeMikelicWheelerWick2018TwoPhase">15</a>, <a
+href="#Xcajuhi2018">8</a>]</span>. These
 extensions rest on small-strain poroelasticity, and the damage field switches the flow properties between
 those of the matrix and those of the fracture. In this paper we extend the Wilson–Landis model
 in two directions at once: to finite deformation, so that the fluid volume in a crack follows
@@ -99,11 +99,11 @@ crack.
 a compressible solid and compressible pore fluids in which each fluid has its own velocity,
 pressure and volume fraction, the solid has a distinct intrinsic density, and capillary energy
 depends on saturation <span class="cite">[<a
-href="#Xparent2026">11</a>]</span>. The second is a finite-deformation pressure coupling in which
+href="#Xparent2026">12</a>]</span>. The second is a finite-deformation pressure coupling in which
 the solid’s intrinsic density is an independent variable determined by pressure equilibrium;
 the Biot coefficient then follows from the stored energy rather than being specified <span class="cite">[<a
-href="#Xfoster2025">12</a>, <a
-href="#XfosterBiotCoupling">10</a>]</span>.
+href="#Xfoster2025">13</a>, <a
+href="#XfosterBiotCoupling">11</a>]</span>.
 The third is the Wilson–Landis phase field, its degradation functions and its rate potential.
 We make the coupling of damage to the mineral pressure explicit in a single stored energy,
 from which the stress, fluid content, intrinsic pressure and damage driving force all follow by
@@ -119,8 +119,8 @@ Each fluid then obeys a cubic law weighted by its fraction, and a fluid that is 
 flow.
 </p><!--l. 70--><p class="indent" >   Capillarity also changes from the matrix to the crack. In the two-phase phase-field models of Lee,
 Mikelić, Wheeler and Wick <span class="cite">[<a
-href="#XleeMikelicWheelerWick2018TwoPhase">14</a>, <a
-href="#XleeWheeler2021Natural">16</a>]</span>, two fluids share the crack while the reservoir holds one; the crack has
+href="#XleeMikelicWheelerWick2018TwoPhase">15</a>, <a
+href="#XleeWheeler2021Natural">17</a>]</span>, two fluids share the crack while the reservoir holds one; the crack has
 its own capillary pressure and relative permeabilities, and an indicator function of the phase field selects
 them. Here both fluids occupy the matrix and the crack, so the two capillary laws must be joined
 continuously. We interpolate the interfacial energy, not the capillary pressure, with the same function of
@@ -132,11 +132,12 @@ equal.
 </p><!--l. 85--><p class="indent" >   The numerical method uses quadratic displacement and fluid velocity, linear damage, and
 enriched Galerkin pressure and saturation, which conserve each phase mass element by element
 <span class="cite">[<a
-href="#XleeWheeler2018TwoPhaseEG">15</a>, <a
-href="#XtirmiziFourPhaseEG2026">21</a>]</span>. An entropy viscosity <span class="cite">[<a
-href="#Xguermond2011entropy">13</a>]</span> stabilizes saturation fronts. The implementation is in MOOSE
+href="#XleeWheeler2018TwoPhaseEG">16</a>, <a
+href="#XalelgFoster2026EG">1</a>, <a
+href="#XtirmiziFourPhaseEG2026">22</a>]</span>. An entropy viscosity <span class="cite">[<a
+href="#Xguermond2011entropy">14</a>]</span> stabilizes saturation fronts. The implementation is in MOOSE
 <span class="cite">[<a
-href="#Xmoose2020">20</a>]</span>.
+href="#Xmoose2020">21</a>]</span>.
 </p><!--l. 92--><p class="indent" >   The paper is organized as follows. Section <a
 href="#x1-20002">2<!--tex4ht:ref: sec:mixture --></a> defines the kinematics and mass balances of the mixture.
 Section <a
@@ -166,7 +167,7 @@ balances that the constitutive theory of Section <a
 href="#x1-60003">3<!--tex4ht:ref: sec:energy --></a> must respect. Throughout, \(\xi \in \{s,g,w\}\) indexes a phase
 and \(f\in \{g,w\}\) indexes a fluid. We restrict attention to a single fixed temperature, electrically neutral
 phases and no chemical reactions or phase changes; the parent theory <span class="cite">[<a
-href="#Xparent2026">11</a>]</span> removes these
+href="#Xparent2026">12</a>]</span> removes these
 restrictions.
 </p><!--l. 16-->
    <h4 class="subsectionHead"><span class="titlemark">2.1   </span> <a
@@ -181,8 +182,8 @@ The porosity \(\phi =\phi _g+\phi _w\) is the pore volume per unit mixture volum
 </p><!--l. 39--><p class="indent" >   A change of mixture volume has two sources. The mineral grains can compress or expand, and the
 pore space around a fixed volume of mineral can open or close. Following the pressure-coupling theory of
 Foster <span class="cite">[<a
-href="#XfosterBiotCoupling">10</a>, <a
-href="#Xfoster2025">12</a>]</span>, we separate these effects by the intrinsic volume ratio of the solid and its distension,
+href="#XfosterBiotCoupling">11</a>, <a
+href="#Xfoster2025">13</a>]</span>, we separate these effects by the intrinsic volume ratio of the solid and its distension,
 </p><div class="eqblock" id="eq:distension" data-label="eq:distension">\begin {equation}  \bar J=\frac {\bar \rho _{s0}}{\bar \rho _s},\qquad a=\frac {J}{\bar J}. \tag {3}\label {eq:distension}  \end {equation}</div><p class="cont">
 Here \(\bar \rho _{s0}\) is the intrinsic density of the unstressed mineral. The intrinsic ratio \(\bar J\) measures compression of the
 mineral itself, while the distension \(a\) measures the space occupied per unit mineral volume. Because the
@@ -216,7 +217,7 @@ We take the reference gradient \(\nabla _{\mathbf X}\alpha \) as the independent
 gradient then changes the spatial gradient, and the gradient part of the crack energy contributes to the
 solid stress (Section <a
 href="#x1-160004">4<!--tex4ht:ref: sec:governing --></a>). This is the same geometric effect identified by Borden et al. <span class="cite">[<a
-href="#Xborden2016">3</a>]</span> for
+href="#Xborden2016">4</a>]</span> for
 finite-deformation phase-field fracture.
 </p>
    <h3 class="sectionHead"><span class="titlemark">3   </span> <a
@@ -274,9 +275,9 @@ band.
 and the capillary pressure is \(c(\alpha )S_g\). Lee and co-workers model two-phase flow in phase-field fractures with a
 single-phase reservoir and switch to a crack capillary pressure with an indicator function of the phase
 field <span class="cite">[<a
-href="#XleeMikelicWheelerWick2018TwoPhase">14</a>, <a
-href="#XleeWheeler2021Natural">16</a>]</span>. Their crack curve <span class="cite">[<a
-href="#Xbabchin2014capillary">1</a>]</span>, \(p_c=k_{\rm res}^{-1/2}+k_{\rm inj}^{-1/2}(1-s)\) with the slit relative permeabilities of Eq. <a class="eqref" href="#eq:slit-relperm">(42)</a> at equal viscosities,
+href="#XleeMikelicWheelerWick2018TwoPhase">15</a>, <a
+href="#XleeWheeler2021Natural">17</a>]</span>. Their crack curve <span class="cite">[<a
+href="#Xbabchin2014capillary">2</a>]</span>, \(p_c=k_{\rm res}^{-1/2}+k_{\rm inj}^{-1/2}(1-s)\) with the slit relative permeabilities of Eq. <a class="eqref" href="#eq:slit-relperm">(42)</a> at equal viscosities,
 falls from about \(9\) at \(s=0.01\) to \(2.4\) near \(s=0.4\) and rises to \(82\) at \(s=0.99\). As the derivative of an interfacial energy, a curve that is
 not monotone makes \(\gamma \) nonconvex and the saturation equation backward-parabolic over part of the range.
 We therefore keep a convex crack energy.
@@ -285,9 +286,9 @@ We therefore keep a convex crack energy.
  id="x1-90003.2"></a>The intact solid: finite-deformation pressure coupling</h4>
 <p class="noindent" ><span class="lbl" id="sec:intact-energy"></span>
 </p><!--l. 113--><p class="indent" >   We begin from the finite-deformation poroelastic law of Foster <span class="cite">[<a
-href="#XfosterBiotCoupling">10</a>]</span>, derived from first principles
+href="#XfosterBiotCoupling">11</a>]</span>, derived from first principles
 in <span class="cite">[<a
-href="#Xfoster2025">12</a>]</span>. Its state variables are the deformation gradient and the intrinsic mineral volume ratio \(\bar J\). With
+href="#Xfoster2025">13</a>]</span>. Its state variables are the deformation gradient and the intrinsic mineral volume ratio \(\bar J\). With
 drained shear and bulk moduli \(G\) and \(K\), both per unit reference mixture volume, and mineral bulk modulus \(K_s\),
 the intact energy per unit reference volume is </p><div class="eqblock" id="eq:intact-energy" data-label="eq:intact-energy">\begin {equation}  W_s(\mathbf F,\bar J) =\frac G2\left [J^{-2/3}\operatorname {tr}(\mathbf F\mathbf F^T)-3\right ] +\frac {K}{2\left (1-K/(\phi _{s0}K_s)\right )} \left [\ln (J/\bar J)\right ]^2 +\frac {\phi _{s0}K_s}{2}(\ln \bar J)^2 . \tag {14}\label {eq:intact-energy}  \end {equation}</div><p class="cont">
 The first term is the isochoric shear energy. The second penalizes distension, \(\ln a=\ln (J/\bar J)\), and the third compresses
@@ -295,7 +296,7 @@ the mineral. Admissible moduli satisfy \(G&gt;0\) and \(0&lt;K&lt;\phi _{s0}K_s\
 </p><!--l. 131--><p class="indent" >   At a prescribed pore pressure \(p\), the mineral volume adjusts until the energy plus the pressure work on
 the grains is stationary, \(\partial W_s/\partial \bar J=-\phi _{s0}p\). This mineral equation is </p><div class="eqblock" id="eq:intact-mineral" data-label="eq:intact-mineral">\begin {equation}  K_s\ln \bar J+\left (1-\frac {K}{\phi _{s0}K_s}\right )p\bar J -\frac K{\phi _{s0}}\ln J=0 . \tag {15}\label {eq:intact-mineral}  \end {equation}</div><p class="cont">
 Following <span class="cite">[<a
-href="#XfosterBiotCoupling">10</a>]</span>, write \(\bar J(\mathbf F,p)\) for its root and define the pressure-transformed energies </p><div class="eqblock" id="eq:pressure-transform" data-label="eq:pressure-transform">\begin {equation}  W''(\mathbf F,p)=W_s\big (\mathbf F,\bar J(\mathbf F,p)\big ),\qquad W'(\mathbf F,p)=W''(\mathbf F,p)+\phi _{s0}p\bar J(\mathbf F,p). \tag {16}\label {eq:pressure-transform}  \end {equation}</div><p class="cont">
+href="#XfosterBiotCoupling">11</a>]</span>, write \(\bar J(\mathbf F,p)\) for its root and define the pressure-transformed energies </p><div class="eqblock" id="eq:pressure-transform" data-label="eq:pressure-transform">\begin {equation}  W''(\mathbf F,p)=W_s\big (\mathbf F,\bar J(\mathbf F,p)\big ),\qquad W'(\mathbf F,p)=W''(\mathbf F,p)+\phi _{s0}p\bar J(\mathbf F,p). \tag {16}\label {eq:pressure-transform}  \end {equation}</div><p class="cont">
 The mixture potential \(W'-Jp\) gives the total first Piola stress by differentiation with respect to \(\mathbf F\), and its negative
 pressure derivative is the pore volume \(J-\phi _{s0}\bar J\) of Eq. <a class="eqref" href="#eq:pore-volume">(4)</a>. The reversible Biot coefficient follows from implicit
 differentiation of Eq. <a class="eqref" href="#eq:intact-mineral">(15)</a>: </p><div class="eqblock" id="eq:intact-biot" data-label="eq:intact-biot">\begin {equation}  B=1-\phi _{s0}\left .\frac {\partial \bar J}{\partial J}\right |_p =1-\frac {K\bar J} {J\left [K_s+\left (1-\dfrac K{\phi _{s0}K_s}\right )p\bar J\right ]}, \qquad B_0=1-\frac K{K_s}. \tag {17}\label {eq:intact-biot}  \end {equation}</div><p class="cont">
@@ -311,7 +312,7 @@ These are the properties that the damaged energy must preserve in intact materia
 compression intact. It should also change how pore pressure couples to deformation: in a fully
 broken region the solid no longer carries a drained load, so the pore pressure acts on the full
 mixture volume and the Biot coefficient tends to one. Wilson and Landis <span class="cite">[<a
-href="#Xwilson2016hydraulic">23</a>]</span> built these effects
+href="#Xwilson2016hydraulic">24</a>]</span> built these effects
 into a small-strain poro-enthalpy. We construct a finite-deformation energy that satisfies four
 requirements:
      </p><ol  class="enumerate1" >
@@ -355,7 +356,7 @@ class="cmbx-10x-x-109">Degradation and coupling functions.</span></span>
 multiplies the tensile drained energy, and the coupling function \(m(\alpha )\) transfers pressure coupling from the
 skeleton to the mixture: </p><div class="eqblock" id="eq:degradation-functions" data-label="eq:degradation-functions">\begin {equation}  g(\alpha )=\omega \left [1- \exp \left ((1-\alpha )^2\ln \frac {\omega -1}{\omega }\right )\right ], \qquad m(\alpha )=\alpha ^2(3-2\alpha ). \tag {21}\label {eq:degradation-functions}  \end {equation}</div><p class="cont">
 Here \(\omega &gt;1\) is a shape parameter. Both functions are those of Wilson and Landis <span class="cite">[<a
-href="#Xwilson2016hydraulic">23</a>]</span>, written in terms of
+href="#Xwilson2016hydraulic">24</a>]</span>, written in terms of
 damage rather than their integrity variable \(1-\alpha \). The degradation satisfies \(g(0)=1\) and \(g(1)=0\), and the coupling function
 satisfies \(m(0)=0\) and \(m(1)=1\) with zero slope at both ends.
 </p>
@@ -375,8 +376,8 @@ class="cmbx-10x-x-109">Crack energy.</span></span>
    The crack energy is stored in the solid. We measure it per unit current solid volume, </p><div class="eqblock" id="eq:crack-density" data-label="eq:crack-density">\begin {equation}  h_s=G_{cs}\left (\frac {\alpha ^2}{4\ell _0} +\ell _0|\nabla _{\mathbf x}\alpha |^2\right ), \tag {23}\label {eq:crack-density}  \end {equation}</div><p class="cont">
 with intrinsic fracture energy \(G_{cs}\) and regularization length \(\ell _0\). The density has the form used by Wilson and
 Landis <span class="cite">[<a
-href="#Xwilson2016hydraulic">23</a>]</span>, which is the standard quadratic regularization of Bourdin, Francfort and Marigo <span class="cite">[<a
-href="#Xbourdin2008">5</a>]</span> with
+href="#Xwilson2016hydraulic">24</a>]</span>, which is the standard quadratic regularization of Bourdin, Francfort and Marigo <span class="cite">[<a
+href="#Xbourdin2008">6</a>]</span> with
 length \(2\ell _0\). Per unit reference volume, the crack energy is \(J\phi _sh_s=\phi _{s0}\bar Jh_s\). Two consequences follow. In the undeformed state
 the effective fracture energy of the mixture is \(G_c=\phi _{s0}G_{cs}\), because only the solid ligament breaks. In addition, the
 crack energy depends on the mineral volume, so it acts on the grains like an intrinsic pressure (Eq. <a class="eqref" href="#eq:mineral-equation">(27)</a>
@@ -406,7 +407,7 @@ spatial crack gradient magnitude \(|\mathbf F^{-T}\nabla _{\mathbf X}\alpha |\).
 the phases move, and when the crack advances. We obtain them from a Hamilton–d’Alembert statement
 with constraints that the phase volumes fill the mixture and that each phase volume agrees with its mass
 and intrinsic density. The variation follows the parent theory <span class="cite">[<a
-href="#Xparent2026">11</a>]</span> and is given in Appendix <a
+href="#Xparent2026">12</a>]</span> and is given in Appendix <a
 href="#x1-56000A">A<!--tex4ht:ref: app:variation --></a>; this
 section states the results and adds the dissipative closures. Appendix <a
 href="#x1-60000B">B<!--tex4ht:ref: app:thermo --></a> shows that the resulting system
@@ -421,7 +422,7 @@ capillary derivative: </p><div class="eqblock" id="eq:pressure-equilibrium" data
 The last expression follows from Euler’s identity in Eq. <a class="eqref" href="#eq:capillary-derivatives">(11)</a>. The equivalent pore pressure is the
 saturation-weighted fluid pressure less the interfacial energy per unit pore volume, the form identified by
 Coussy for unsaturated poromechanics <span class="cite">[<a
-href="#Xcoussy2004">8</a>]</span>. Subtracting the two fluid equations gives the capillary pressure
+href="#Xcoussy2004">9</a>]</span>. Subtracting the two fluid equations gives the capillary pressure
 </p><div class="eqblock" id="eq:capillary-pressure" data-label="eq:capillary-pressure">\begin {equation}  \bar p_g-\bar p_w=\gamma _g-\gamma _w =\frac {\partial \gamma }{\partial S_g}(S_g,\alpha ). \tag {26}\label {eq:capillary-pressure}  \end {equation}</div><p class="cont">
 The computations use the water pressure and gas saturation as primary variables. Then \(\bar p_g=\bar p_w+\gamma '(S_g)\) and \(\bar p_E=\bar p_w-\gamma +S_g\gamma '\). With the
 quadratic energy <a class="eqref" href="#eq:crack-capillary-quadratic">(13)</a>, \(\bar p_g=\bar p_w+c(\alpha )S_g\): at a given saturation the capillary pressure falls from its matrix to its crack value
@@ -501,7 +502,7 @@ becomes the bound constraint \(\alpha ^{n-1}\leq \alpha ^n\leq 1\).
 </p><!--l. 196--><p class="indent" >   In the intact matrix the fluids move through pores and are resisted by drag against the solid. In an
 open crack they move freely and are resisted by their own viscosity. Following the Darcy–Stokes transition
 of Wilson and Landis <span class="cite">[<a
-href="#Xwilson2016hydraulic">23</a>, Sec. 2.7]</span>, we combine both mechanisms in one rate potential per unit current
+href="#Xwilson2016hydraulic">24</a>, Sec. 2.7]</span>, we combine both mechanisms in one rate potential per unit current
 volume, </p><div class="eqblock" id="eq:rate-potential" data-label="eq:rate-potential">\begin {equation}  \mathcal R=\sum _f\left [ \frac {g_D\,\phi _f^2\mu _f}{2} (\mathbf v_f-\mathbf v_s)\cdot \boldsymbol \kappa _f^{-1} (\mathbf v_f-\mathbf v_s) +g_S\,\phi _f\mu _f \left \lVert \dev \operatorname {sym}\nabla _{\mathbf x}\mathbf v_f\right \rVert ^2 \right ]. \tag {37}\label {eq:rate-potential}  \end {equation}</div><p class="cont">
 Here \(\mu _f\) is the dynamic viscosity of fluid \(f\) and \(\boldsymbol \kappa _f\) is its effective permeability, which includes the relative
 permeability. The first term is Darcy drag; its factor \(\phi _f^2\) makes the relative volume flux \(\mathbf q_f=\phi _f(\mathbf v_f-\mathbf v_s)\) obey Darcy’s law in
@@ -509,7 +510,7 @@ intact material. The second term is Newtonian shear dissipation per unit fluid v
 fluid fraction.
 </p><!--l. 218--><p class="indent" >   The weights \(g_D\) and \(g_S\) set the transition between the two mechanisms. We use the indicator functions of
 Wilson and Landis <span class="cite">[<a
-href="#Xwilson2016hydraulic">23</a>, Eq. (2.62)]</span>, </p><div class="eqblock" id="eq:flow-weights" data-label="eq:flow-weights">\begin {equation}  g_D=(1-\alpha )^n,\qquad g_S=\alpha ^2,\qquad n=8. \tag {38}\label {eq:flow-weights}  \end {equation}</div><p class="cont">
+href="#Xwilson2016hydraulic">24</a>, Eq. (2.62)]</span>, </p><div class="eqblock" id="eq:flow-weights" data-label="eq:flow-weights">\begin {equation}  g_D=(1-\alpha )^n,\qquad g_S=\alpha ^2,\qquad n=8. \tag {38}\label {eq:flow-weights}  \end {equation}</div><p class="cont">
 The drag weight is one in intact material and zero in a fully broken region, and the shear weight does the
 opposite. These weights are a constitutive choice; the entropy inequality requires only that both be
 nonnegative. The drag weight must, however, vanish quickly as \(\alpha \to 1\). The ratio of drag to shear
@@ -550,10 +551,10 @@ the other. In a crack the wetting fluid coats the walls and the other fluid fill
 the wall layers. Two-layer Poiseuille flow with water on the walls, gas in the core and a common pressure
 gradient gives the phase flows \(-k_f\,w^3/(12\mu _f)\,\partial \bar p_f/\partial x_1\) with </p><div class="eqblock" id="eq:slit-relperm" data-label="eq:slit-relperm">\begin {equation}  k_w=\tfrac 12S_w^2(3-S_w),\qquad k_g=S_g^3+\tfrac 32\frac {\mu _g}{\mu _w}S_g\big (1-S_g^2\big ). \tag {42}\label {eq:slit-relperm}  \end {equation}</div><p class="cont">
 For equal viscosities these are the slit relative permeabilities derived by Lee and co-workers <span class="cite">[<a
-href="#XleeMikelicWheelerWick2018TwoPhase">14</a>]</span> and used
+href="#XleeMikelicWheelerWick2018TwoPhase">15</a>]</span> and used
 in <span class="cite">[<a
-href="#XleeWheeler2021Natural">16</a>, <a
-href="#XwheelerWickLee2020IPACS">22</a>]</span>; then \(k_w+k_g=1\). For gas and water, \(\mu _g/\mu _w\approx 0.02\) and the gas core is held back by the viscous wall layers: \(k_g\) is well
+href="#XleeWheeler2021Natural">17</a>, <a
+href="#XwheelerWickLee2020IPACS">23</a>]</span>; then \(k_w+k_g=1\). For gas and water, \(\mu _g/\mu _w\approx 0.02\) and the gas core is held back by the viscous wall layers: \(k_g\) is well
 below \(S_g\) until the gas fills most of the aperture. We build Eq. <a class="eqref" href="#eq:slit-relperm">(42)</a> into the rate potential by multiplying
 the shear term of each phase by </p><div class="eqblock" id="eq:slit-multiplier" data-label="eq:slit-multiplier">\begin {equation}  r_f=\frac {S_f+\epsilon _k}{k_f+\epsilon _k}, \tag {43}\label {eq:slit-multiplier}  \end {equation}</div><p class="cont">
 with \(\epsilon _k=10^{-4}\) bounding the multiplier where a phase vanishes. In the slit, Eq. <a class="eqref" href="#eq:brinkman">(40)</a> then gives the
@@ -581,7 +582,7 @@ cannot demand exact agreement with a small-strain model, but we can ask what the
 when deformation, pressure and crack energy are all small. This section shows that, with \(\beta _s=0\), a single
 incompressible pore fluid and no capillary energy, the leading-order energy is the poro-enthalpy of Wilson
 and Landis <span class="cite">[<a
-href="#Xwilson2016hydraulic">23</a>]</span>. The result fixes how the finite model must be specialized and scaled when we compare
+href="#Xwilson2016hydraulic">24</a>]</span>. The result fixes how the finite model must be specialized and scaled when we compare
 with their benchmarks in Section <a
 href="#x1-490007.6">7.6<!--tex4ht:ref: sec:benchmarks --></a>.
 </p><!--l. 14-->
@@ -622,7 +623,7 @@ the leading fluid content in a cell is \(O(\eta )\). If the injection, permeabil
 with fixed viscosity, then the storage rate, the divergence of the relative flux, the Darcy force and the
 pressure gradient balance at every order of \(\eta \). With these scalings the dimensionless toughness of
 Detournay <span class="cite">[<a
-href="#Xdetournay2004">9</a>]</span> that distinguishes toughness- and viscosity-dominated propagation is independent of \(\eta \), so a
+href="#Xdetournay2004">10</a>]</span> that distinguishes toughness- and viscosity-dominated propagation is independent of \(\eta \), so a
 family of finite-deformation calculations with decreasing \(\eta \) approaches one small-strain history. We compare
 such histories at matched \(\widehat t=\eta ^3t\) using the rescaled displacement \(\mathbf u/\eta \), pressure \(\bar p_E/\eta \) and the unscaled damage
 field.
@@ -640,7 +641,7 @@ conductance of the opening itself scales with \(h\) rather than \(w\). Both erro
 \(w/h\to 0\).
 </p><!--l. 129--><p class="indent" >   Wilson and Landis met the same difficulty with an apparent viscosity that depends on an element
 estimate of the opening <span class="cite">[<a
-href="#Xwilson2016hydraulic">23</a>]</span>. We adopt their factor and weight it by the total fluid fraction \(\phi =\phi _g+\phi _w=1-\phi _s\):
+href="#Xwilson2016hydraulic">24</a>]</span>. We adopt their factor and weight it by the total fluid fraction \(\phi =\phi _g+\phi _w=1-\phi _s\):
 </p><div class="eqblock" id="eq:apparent-viscosity" data-label="eq:apparent-viscosity">\begin {equation}  \mu _f^{\rm app} =\mu _f\,\phi \left (\frac {\lambda }{\lambda -1}\right )^{3}, \qquad \lambda \geq \lambda _c . \tag {51}\label {eq:apparent-viscosity}  \end {equation}</div><p class="cont">
 With \(\phi =(\lambda -1)/\lambda \) in an otherwise closed element, phase \(f\) then carries the element flow \(S_f(\lambda -1)^3h^3/(12\mu _f)=S_fw^3/(12\mu _f)\), which is the fraction-weighted
 slit law <a class="eqref" href="#eq:cubic-law">(41)</a> for a crack filled by both fluids. Weighting by the phase fraction \(\phi _f\) instead would remove the
@@ -649,7 +650,7 @@ href="#x1-210004.4">4.4<!--tex4ht:ref: sec:flow-closure --></a>.
 The factor tends to one as the opening is resolved, so it does not alter the continuum model.
 It is a property of the discretization, not of the fluid. The stretch \(\lambda \) is the element estimate
 of <span class="cite">[<a
-href="#Xwilson2016hydraulic">23</a>, Appendix B]</span>, computed from the corner nodes of each quadratic element, and the
+href="#Xwilson2016hydraulic">24</a>, Appendix B]</span>, computed from the corner nodes of each quadratic element, and the
 lower bound \(\lambda _c\) suppresses flow in damaged elements that have not opened. Because \(\lambda \) treats
 the element as a single slit, the fractions \(\phi _f\) and \(\phi \) that enter the shear closure of a corrected
 element are taken as element means as well; the intrinsic density keeps the pointwise fraction.
@@ -657,7 +658,7 @@ Without this, the quadratic displacement field, which places most of an element�
 in the half next to the crack plane, makes the element conduct up to several times the slit
 value (Section <a
 href="#x1-430007.3">7.3<!--tex4ht:ref: sec:slit-flow --></a>). Following <span class="cite">[<a
-href="#Xwilson2016hydraulic">23</a>, Appendix C]</span>, the factor is smoothed for \(\lambda &lt;1+2(\lambda _c-1)\), and we take
+href="#Xwilson2016hydraulic">24</a>, Appendix C]</span>, the factor is smoothed for \(\lambda &lt;1+2(\lambda _c-1)\), and we take
 \(\lambda _c=1+2\eta \sqrt {\widehat G_c/(E\ell _0)}\). Equation <a class="eqref" href="#eq:apparent-viscosity">(51)</a> multiplies only the shear term; the Darcy term and the rate potential are
 otherwise unchanged. We verify the correction against the slit law in Section <a
 href="#x1-430007.3">7.3<!--tex4ht:ref: sec:slit-flow --></a>. It matters
@@ -677,7 +678,7 @@ ingredients specific to multiphase flow in a diffuse crack: a locally conservati
 discretization of the phase masses and an entropy-viscosity stabilization of the saturation. The complete
 discrete forms are given in Appendix <a
 href="#x1-61000C">C<!--tex4ht:ref: app:discretization --></a>. The implementation is a MOOSE application <span class="cite">[<a
-href="#Xmoose2020">20</a>]</span>, and every
+href="#Xmoose2020">21</a>]</span>, and every
 residual term traces to an equation of this paper.
 </p>
 <p class="noindent" ><span class="paragraphHead"><a
@@ -686,7 +687,8 @@ class="cmbx-10x-x-109">Unknowns and spaces.</span></span>
    The displacement \(\mathbf u=\mathbf x_s-\mathbf X\) and the intrinsic fluid velocities \(\mathbf v_g\) and \(\mathbf v_w\) are continuous and piecewise quadratic. The
 crack field is continuous and piecewise linear. The water pressure \(\bar p_w\) and gas saturation \(S_g\) use enriched
 Galerkin spaces <span class="cite">[<a
-href="#XleeWheeler2018TwoPhaseEG">15</a>]</span>: each is the sum of a continuous piecewise-linear field and a constant on each
+href="#XleeWheeler2018TwoPhaseEG">16</a>, <a
+href="#XalelgFoster2026EG">1</a>]</span>: each is the sum of a continuous piecewise-linear field and a constant on each
 element. The enrichment makes the discrete phase masses conservative on every element, which is needed
 to transport saturation without spurious sources. A scalar multiplier fixes the mean of each enrichment.
 When only water is present, the saturation unknowns are absent and the gas mass is zero
@@ -702,7 +704,7 @@ contents <a class="eqref" href="#eq:fluid-content">(7)</a> at successive steps,
 damage to storage is retained exactly. The skeleton velocity is the backward-Euler difference of the
 displacement and is eliminated from the unknowns. The crack bound \(\alpha ^{n-1}\leq \alpha ^n\leq 1\) is imposed as a bound constraint
 and solved with a variational-inequality Newton method <span class="cite">[<a
-href="#Xpetsc-user-ref">2</a>]</span>. The semismooth variant is used in the
+href="#Xpetsc-user-ref">3</a>]</span>. The semismooth variant is used in the
 toughness-dominated KGD calculation and the reduced-space variant everywhere else. Neither is
 uniformly better. In the KGD calculation, while the tip damaged slowly before breakdown, the
 reduced-space method reduced the residual by only about 10% per iteration, and the semismooth method
@@ -759,8 +761,8 @@ jump.
 class="cmbx-10x-x-109">Entropy viscosity.</span></span>
    Saturation fronts are sharp, and the centered flux alone produces oscillations. Following Guermond et
 al. <span class="cite">[<a
-href="#Xguermond2011entropy">13</a>]</span> and its enriched Galerkin implementation for multiphase flow <span class="cite">[<a
-href="#XtirmiziFourPhaseEG2026">21</a>]</span>, we add an artificial diffusion of
+href="#Xguermond2011entropy">14</a>]</span> and its enriched Galerkin implementation for multiphase flow <span class="cite">[<a
+href="#XtirmiziFourPhaseEG2026">22</a>]</span>, we add an artificial diffusion of
 saturation whose coefficient is large only where an entropy residual is large. For each phase we
 evaluate the residual of the mass balance on each element and the jump of the physical flux
 on its faces, multiply by the derivative of the entropy \(E(S)=-\ln [S(1-S)+\varepsilon _E]\), and cap the result by a first-order
@@ -894,7 +896,7 @@ class="cmbx-10x-x-109">Displacement front.</span></span>
 fractional flow corresponding to \(S_g=0.9\). Both fluids are incompressible with unit densities, viscosities and
 permeability; capillary pressure is zero; and the relative permeabilities are \(S_g^2+10^{-4}\) and \((1-S_g)^2+10^{-4}\). The solid is held at \(\mathbf F=\mathbf I\) and \(\alpha =0\)
 with nearly rigid grains (\(K_s=10^{14}\)), so the reference is the Buckley–Leverett entropy solution <span class="cite">[<a
-href="#Xbuckley1942">6</a>]</span>: a rarefaction
+href="#Xbuckley1942">7</a>]</span>: a rarefaction
 followed by a shock that reaches the outlet at \(t_*=0.719308\). The reference pressure follows by integrating the reciprocal
 total mobility. For this test we impose continuity of the saturation trace at interior faces with a Lagrange
 multiplier; the multiplier corrects the gas flux and the water flux by equal and opposite amounts, so
@@ -1105,8 +1107,8 @@ class="cmbx-10x-x-109">Layered two-phase slit flow.</span></span>
    With the layered multiplier <a class="eqref" href="#eq:slit-multiplier">(43)</a>, the same strip tests the crack relative permeabilities <a class="eqref" href="#eq:slit-relperm">(42)</a> against the
 two-layer Poiseuille solution, for \(S_g=0.1,0.3,0.5,0.7,0.9\), element width \(h=0.25\) and \(w=0.01\) to \(10\). For equal viscosities this solution is the pair of
 slit relative permeabilities of Lee and co-workers <span class="cite">[<a
-href="#XleeMikelicWheelerWick2018TwoPhase">14</a>, <a
-href="#XleeWheeler2021Natural">16</a>]</span>. The computed water and gas flows agree with it
+href="#XleeMikelicWheelerWick2018TwoPhase">15</a>, <a
+href="#XleeWheeler2021Natural">17</a>]</span>. The computed water and gas flows agree with it
 to within \(5\times 10^{-4}\) wherever the phase permeability exceeds \(0.1\) and \(w\geq 0.1\), and to within \(10^{-2}\) for the water at
 \(S_g=0.9\), where \(k_w=0.0145\) (Fig. <a
 href="#x1-460013">3<!--tex4ht:ref: fig:slit-layers --></a>a). For \(\mu _g/\mu _w=0.02\) the gas core is held back by the water layers; the computed flows
@@ -1155,7 +1157,7 @@ fracture growth. When both phase pressures are uniform, so is the capillary pres
 must follow \(S_g=P/c(\alpha )\). Because the crack curvature is smaller than that of the matrix, the nonwetting gas collects in
 the crack and the matrix around it gives some up. This is the capillary trapping that Lee and co-workers
 obtain by switching the capillary curve with an indicator of the phase field <span class="cite">[<a
-href="#XleeMikelicWheelerWick2018TwoPhase">14</a>]</span>; here it follows from the
+href="#XleeMikelicWheelerWick2018TwoPhase">15</a>]</span>; here it follows from the
 stored energy alone.
 </p><!--l. 216--><p class="indent" >   A \(6\times 6\) domain contains a seed crack of half-length \(1\) whose damage profile is held fixed. The solid is rigid,
 and the domain is closed. The data are \(G=1\), \(K=2.5\), \(K_s=25\), \(\phi _{s0}=0.8\), \(K_g=K_w=10\), \(\mu _g=\mu _w=1\), \(\kappa =10\), \(c_R=0.1\) and \(c_F=0.05\), with a uniform initial saturation \(S_g=0.3\). The cells are \(0.1\)
@@ -1185,7 +1187,7 @@ centre at \(t=400\) against the equilibrium \(P/c(\alpha )\). (b) Relative sprea
  id="x1-480007.5"></a>Consolidation</h4>
 <p class="noindent" ><span class="lbl" id="sec:consolidation"></span>
 </p><!--l. 246--><p class="indent" >   The consolidation problem of <span class="cite">[<a
-href="#Xwilson2016hydraulic">23</a>, Section 4.2]</span> tests the coupling of deformation and single-fluid flow.
+href="#Xwilson2016hydraulic">24</a>, Section 4.2]</span> tests the coupling of deformation and single-fluid flow.
 A layer of thickness \(L=200\) is loaded at \(X=0\) by a fluid reservoir at pressure \(p_0=10^{-4}\); the far face is fixed and impermeable.
 The data \(G=1\), \(\nu =0.22\), \(\nu _u=0.26\), \(B_0=0.45\), \(\varphi _0=0.1\) and \(\kappa =\mu _w=1\) give \(K=1.452381\), \(K_s=2.640693\) and water modulus \(K_w=0.182529\). At this load the finite material is in its
 small-strain regime, and the reference is the classical series solution for settlement and pressure.
@@ -1251,7 +1253,7 @@ width="469" height="187"  />
 class="content">Consolidation of a layer loaded through a reservoir surface: (a) settlement and (b) far-face
 pressure. Solid curves are the present calculations, dashed curves the series solution and dotted
 curves the results of Wilson and Landis <span class="cite">[<a
-href="#Xwilson2016hydraulic">23</a>, Fig. 4]</span>.</span></div><!--tex4ht:label?: x1-480026 -->
+href="#Xwilson2016hydraulic">24</a>, Fig. 4]</span>.</span></div><!--tex4ht:label?: x1-480026 -->
 <span class="lbl" id="fig:consolidation"></span>
    </div><hr class="endfigure" />
    <h4 class="subsectionHead"><span class="titlemark">7.6   </span> <a
@@ -1259,23 +1261,23 @@ href="#Xwilson2016hydraulic">23</a>, Fig. 4]</span>.</span></div><!--tex4ht:lab
 <p class="noindent" ><span class="lbl" id="sec:benchmarks"></span> The KGD problem is a plane-strain crack driven by a constant volumetric injection rate \(Q\) at its center in
 an impermeable, linearly elastic medium. For a Newtonian fluid, zero fluid lag and linear elastic fracture
 mechanics at the tip, the solution is self-similar for every value of the dimensionless toughness <span class="cite">[<a
-href="#Xdetournay2004">9</a>]</span>
+href="#Xdetournay2004">10</a>]</span>
 </p><div class="eqblock" id="eq:kgd-toughness" data-label="eq:kgd-toughness">\begin {equation}  \mathcal K=K'\left (E'^3\mu 'Q\right )^{-1/4},\qquad K'=4\sqrt {2/\pi }\,K_{Ic},\qquad \mu '=12\mu _w, \tag {54}\label {eq:kgd-toughness}  \end {equation}</div><p class="cont">
 where \(E'=E/(1-\nu ^2)\) and \(K_{Ic}=\sqrt {E'G_c}\). The crack half-length grows as \(\ell =c\,t^{2/3}\), the opening as \(w=t^{1/3}W(x/\ell )\) and the net pressure as \(p=t^{-1/3}P(x/\ell )\). For \(\mathcal K\to \infty \) the pressure is
 uniform and </p><div class="eqblock" id="eq:kgd-k-vertex" data-label="eq:kgd-k-vertex">\begin {equation}  \ell =\left (\frac {E'Qt}{2\sqrt \pi K_{Ic}}\right )^{2/3},\qquad p=\frac {K_{Ic}}{\sqrt {\pi \ell }},\qquad w(0)=\frac {4p\ell }{E'} . \tag {55}\label {eq:kgd-k-vertex}  \end {equation}</div><p class="cont">
 For finite \(\mathcal K\) we compute \(c\), \(W\) and \(P\) numerically. The opening is expanded in functions that contain the near-tip
 behavior of the viscosity-dominated solution, \((1-\xi ^2)^{2/3}\), the inlet behavior \(4\sqrt {1-\xi ^2}+2\xi ^2\ln [(1-\sqrt {1-\xi ^2})/(1+\sqrt {1-\xi ^2})]\) <span class="cite">[<a
-href="#Xdetournay2004">9</a>]</span>, and \(\sqrt {1-\xi ^2}\,U_{2k}(\xi )\), whose elastic pressures are
+href="#Xdetournay2004">10</a>]</span>, and \(\sqrt {1-\xi ^2}\,U_{2k}(\xi )\), whose elastic pressures are
 known in closed form. The lubrication equation is enforced by least squares, and the tip and global volume
 conditions exactly. At \(\mathcal K=0\) this gives \(\ell /(E'Q^3t^4/\mu ')^{1/6}=0.6154\) and \(w(0)/(\mu 'Q^3t^2/E')^{1/6}=1.126\), in agreement with the published viscosity-vertex values <span class="cite">[<a
-href="#Xdetournay2004">9</a>]</span>; at
+href="#Xdetournay2004">10</a>]</span>; at
 large \(\mathcal K\) it reproduces Eq. <a class="eqref" href="#eq:kgd-k-vertex">(55)</a> to six digits.
 </p>
 <p class="noindent" ><span class="paragraphHead"><a
  id="x1-500007.6"></a><span
 class="cmbx-10x-x-109">Calculations.</span></span>
    We use the data of <span class="cite">[<a
-href="#Xwilson2016hydraulic">23</a>, Section 4.4]</span>: \(G=0.375\), \(K=0.625\) (so \(E'=1\)), \(\ell _0=1\), \(\sqrt {\widehat G_c/(E\ell _0)}=10^{-3}\), \(\widehat Q=1\), and viscosities that give \(\mathcal K=56.0\) (toughness
+href="#Xwilson2016hydraulic">24</a>, Section 4.4]</span>: \(G=0.375\), \(K=0.625\) (so \(E'=1\)), \(\ell _0=1\), \(\sqrt {\widehat G_c/(E\ell _0)}=10^{-3}\), \(\widehat Q=1\), and viscosities that give \(\mathcal K=56.0\) (toughness
 dominated) and \(\mathcal K=0.995\) (viscosity dominated). The finite material is driven at \(\eta =0.01\) in the hydraulic scaling of
 Section <a
 href="#x1-270005.2">5.2<!--tex4ht:ref: sec:hydraulic-scaling --></a>, and all results are reported in the scaled variables. The analytic solution assumes an
@@ -1369,7 +1371,7 @@ modified.
 </p><!--l. 4--><p class="indent" >   This appendix derives the reversible relations of Section <a
 href="#x1-160004">4<!--tex4ht:ref: sec:governing --></a> from a constrained variational statement,
 following the parent theory <span class="cite">[<a
-href="#Xparent2026">11</a>]</span>. Each phase carries its fixed reference mass density \(\rho _{\xi 0}\) on its own material
+href="#Xparent2026">12</a>]</span>. Each phase carries its fixed reference mass density \(\rho _{\xi 0}\) on its own material
 region \(\mathcal B_{\xi 0}\), with Jacobian \(J_\xi \) (\(J_s=J\)). The statement is </p><div class="eqblock" id="eq:app-action" data-label="eq:app-action">\begin {equation}  \delta \int _{t_1}^{t_2}(T-U)\,dt+ \int _{t_1}^{t_2}(\delta W+\delta C_1+\delta C_2)\,dt=0, \tag {56}\label {eq:app-action}  \end {equation}</div><p class="cont">
 with kinetic energy \(T=\int _{\mathcal B}\sum _\xi \rho _\xi |\mathbf v_\xi |^2/2\,dv\) and stored energy \(U=\int _{\mathcal B}(\sum _\xi \rho _\xi \psi _\xi +\phi \gamma )\,dv\). The solid specific energy is \(\psi _s=\psi _s^{\rm b}+h_s/\bar \rho _s\), where \(\rho _{s0}\psi _s^{\rm b}\) is the bulk part of Eq. <a class="eqref" href="#eq:solid-energy">(24)</a>
 and \(h_s\) is the crack energy per unit current solid volume. The constraints require that the phase
@@ -1507,7 +1509,7 @@ class="cmbx-10x-x-109">Element opening for the aperture correction.</span></span
    The stretch \(\lambda \) in Eq. <a class="eqref" href="#eq:apparent-viscosity">(51)</a> is estimated from a bilinear map through the four corner positions of each
 quadratic element, </p><div class="eqblock" id="eq:app-corner-aperture" data-label="eq:app-corner-aperture">\begin {equation}  \lambda =0.7\operatorname {avg}_EJ^{Q1} +0.3\max _{a}J^{Q1}(\boldsymbol \xi _a), \tag {80}\label {eq:app-corner-aperture}  \end {equation}</div><p class="cont">
 following Appendix B of <span class="cite">[<a
-href="#Xwilson2016hydraulic">23</a>]</span>. For \(\lambda -1&lt;2(\lambda _c-1)\) the factor \([\lambda /(\lambda -1)]^3\) is replaced by the smooth form of their Appendix C,
+href="#Xwilson2016hydraulic">24</a>]</span>. For \(\lambda -1&lt;2(\lambda _c-1)\) the factor \([\lambda /(\lambda -1)]^3\) is replaced by the smooth form of their Appendix C,
 </p><div class="eqblock" id="eq:app-smooth-aperture" data-label="eq:app-smooth-aperture">\begin {equation}  \frac {(\lambda -1)^2+4\lambda _c(\lambda _c-1)} {(\lambda -1)^2+4(\lambda _c-1)^2}, \tag {81}\label {eq:app-smooth-aperture}  \end {equation}</div><p class="cont">
 cubed, which equals \(\lambda _c/(\lambda _c-1)\) at \(\lambda =1\) and matches the unsmoothed factor at \(\lambda -1=2(\lambda _c-1)\). The estimate enters only the shear
 viscosity and the corresponding EG mobility weight; stresses, mineral roots and storage use the full
@@ -1545,6 +1547,12 @@ href="#x1-490007.6">7.6<!--tex4ht:ref: sec:benchmarks --></a>).
 <div class="thebibliography">
     <p class="bibitem" ><span class="biblabel">
   [1]<span class="bibsp">   </span></span><a
+ id="XalelgFoster2026EG"></a>Amena  Alelg  and  John T.  Foster.   Development  of  a  fully  implicit  hydro-mechanical
+    simulator using the enriched Galerkin formulation. <span
+class="cmti-10x-x-109">Computational Geosciences</span>, 30(5):93, 2026.
+     <a class="doi" href="https://doi.org/10.1007/s10596-026-10491-w">doi:10.1007/s10596-026-10491-w</a></p>
+    <p class="bibitem" ><span class="biblabel">
+  [2]<span class="bibsp">   </span></span><a
  id="Xbabchin2014capillary"></a>Alexander Babchin and Boris Faybishenko.  On the capillary pressure function in porous
     media based on relative permeabilities of two immiscible fluids.   <span
 class="cmti-10x-x-109">Colloids and Surfaces A:</span>
@@ -1552,12 +1560,12 @@ class="cmti-10x-x-109">Colloids and Surfaces A:</span>
 class="cmti-10x-x-109">Physicochemical and Engineering Aspects</span>, 462:225–230, 2014.
      <a class="doi" href="https://doi.org/10.1016/j.colsurfa.2014.09.005">doi:10.1016/j.colsurfa.2014.09.005</a></p>
     <p class="bibitem" ><span class="biblabel">
-  [2]<span class="bibsp">   </span></span><a
+  [3]<span class="bibsp">   </span></span><a
  id="Xpetsc-user-ref"></a>Satish Balay, Shrirang Abhyankar, Mark F. Adams, et al.  PETSc/TAO users manual.
     Technical Report ANL-21/39 - Revision 3.24, Argonne National Laboratory, 2025.
     </p>
     <p class="bibitem" ><span class="biblabel">
-  [3]<span class="bibsp">   </span></span><a
+  [4]<span class="bibsp">   </span></span><a
  id="Xborden2016"></a>Michael J. Borden, Thomas J. R. Hughes, Chad M. Landis, Amin Anvari, and Isaac J.
     Lee.  A phase-field formulation for fracture in ductile materials: Finite deformation balance
     law derivation, plastic degradation, and stress triaxiality effects. <span
@@ -1566,7 +1574,7 @@ class="cmti-10x-x-109">Computer Methods in Applied</span>
 class="cmti-10x-x-109">Mechanics and Engineering</span>, 312:130–166, 2016.
      <a class="doi" href="https://doi.org/10.1016/j.cma.2016.09.005">doi:10.1016/j.cma.2016.09.005</a></p>
     <p class="bibitem" ><span class="biblabel">
-  [4]<span class="bibsp">   </span></span><a
+  [5]<span class="bibsp">   </span></span><a
  id="Xbourdin2012hydraulic"></a>Blaise Bourdin, Chukwudi Chukwudozie, and Keita Yoshioka.  A variational approach to
     the numerical simulation of hydraulic fracturing.  In <span
 class="cmti-10x-x-109">SPE Annual Technical Conference and</span>
@@ -1574,88 +1582,88 @@ class="cmti-10x-x-109">SPE Annual Technical Conference and</span>
 class="cmti-10x-x-109">Exhibition</span>, San Antonio, Texas, USA, 2012. Society of Petroleum Engineers. SPE-159154-MS.
      <a class="doi" href="https://doi.org/10.2118/159154-MS">doi:10.2118/159154-MS</a></p>
     <p class="bibitem" ><span class="biblabel">
-  [5]<span class="bibsp">   </span></span><a
+  [6]<span class="bibsp">   </span></span><a
  id="Xbourdin2008"></a>Blaise Bourdin, Gilles A. Francfort, and Jean-Jacques Marigo.  The variational approach
     to fracture. <span
 class="cmti-10x-x-109">Journal of Elasticity</span>, 91:5–148, 2008.
      <a class="doi" href="https://doi.org/10.1007/s10659-007-9107-3">doi:10.1007/s10659-007-9107-3</a></p>
     <p class="bibitem" ><span class="biblabel">
-  [6]<span class="bibsp">   </span></span><a
+  [7]<span class="bibsp">   </span></span><a
  id="Xbuckley1942"></a>S. E. Buckley and M. C. Leverett. Mechanism of fluid displacement in sands. <span
 class="cmti-10x-x-109">Transactions</span>
     <span
 class="cmti-10x-x-109">of the AIME</span>, 146(1):107–116, 1942.
      <a class="doi" href="https://doi.org/10.2118/942107-G">doi:10.2118/942107-G</a></p>
     <p class="bibitem" ><span class="biblabel">
-  [7]<span class="bibsp">   </span></span><a
+  [8]<span class="bibsp">   </span></span><a
  id="Xcajuhi2018"></a>Tuanny Cajuhi, Lorenzo Sanavia, and Laura De Lorenzis. Phase-field modeling of fracture
     in variably saturated porous media. <span
 class="cmti-10x-x-109">Computational Mechanics</span>, 61(3):299–318, 2018.
      <a class="doi" href="https://doi.org/10.1007/s00466-017-1459-3">doi:10.1007/s00466-017-1459-3</a></p>
     <p class="bibitem" ><span class="biblabel">
-  [8]<span class="bibsp">   </span></span><a
+  [9]<span class="bibsp">   </span></span><a
  id="Xcoussy2004"></a>Olivier Coussy. <span
 class="cmti-10x-x-109">Poromechanics</span>. John Wiley &#x0026; Sons, Chichester, 2004.
      <a class="doi" href="https://doi.org/10.1002/0470092718">doi:10.1002/0470092718</a></p>
     <p class="bibitem" ><span class="biblabel">
-  [9]<span class="bibsp">   </span></span><a
+ [10]<span class="bibsp">   </span></span><a
  id="Xdetournay2004"></a>Emmanuel Detournay. Propagation regimes of fluid-driven fractures in impermeable rocks.
     <span
 class="cmti-10x-x-109">International Journal of Geomechanics</span>, 4(1):35–45, 2004.
      <a class="doi" href="https://doi.org/10.1061/(ASCE)1532-3641(2004)4:1(35)">doi:10.1061/(ASCE)1532-3641(2004)4:1(35)</a></p>
     <p class="bibitem" ><span class="biblabel">
- [10]<span class="bibsp">   </span></span><a
- id="XfosterBiotCoupling"></a>John T. Foster.  Pressure coupling and the Biot coefficient in finite-strain poroelasticity
-    and poroplasticity. Manuscript in preparation.
-    </p>
-    <p class="bibitem" ><span class="biblabel">
  [11]<span class="bibsp">   </span></span><a
+ id="XfosterBiotCoupling"></a>John T. Foster.  Pressure coupling and the Biot coefficient in finite-strain poroelasticity
+    and poroplasticity. SSRN preprint, 2026.
+     <a class="doi" href="https://doi.org/10.2139/ssrn.7499369">doi:10.2139/ssrn.7499369</a></p>
+    <p class="bibitem" ><span class="biblabel">
+ [12]<span class="bibsp">   </span></span><a
  id="Xparent2026"></a>John T.  Foster.    A  thermodynamically  consistent  theory  of  multicomponent  porous
     media: finite-deformation mechanics, compositional flow, electrostatics, reactions, and phase
     transformations. EarthArXiv preprint, 2026.
      <a class="doi" href="https://doi.org/10.31223/X5051H">doi:10.31223/X5051H</a></p>
     <p class="bibitem" ><span class="biblabel">
- [12]<span class="bibsp">   </span></span><a
+ [13]<span class="bibsp">   </span></span><a
  id="Xfoster2025"></a>John T. Foster and Xiao Xu.  Revisiting finite deformation poromechanics: Deriving a
     nonlinear Biot coefficient from first principles. <span
 class="cmti-10x-x-109">Journal of the Mechanics and Physics of Solids</span>,
     204:106263, 2025.
      <a class="doi" href="https://doi.org/10.1016/j.jmps.2025.106263">doi:10.1016/j.jmps.2025.106263</a></p>
     <p class="bibitem" ><span class="biblabel">
- [13]<span class="bibsp">   </span></span><a
+ [14]<span class="bibsp">   </span></span><a
  id="Xguermond2011entropy"></a>Jean-Luc Guermond, Richard Pasquetti, and Bojan Popov. Entropy viscosity method for
     nonlinear conservation laws. <span
 class="cmti-10x-x-109">Journal of Computational Physics</span>, 230(11):4248–4267, 2011.
      <a class="doi" href="https://doi.org/10.1016/j.jcp.2010.11.043">doi:10.1016/j.jcp.2010.11.043</a></p>
     <p class="bibitem" ><span class="biblabel">
- [14]<span class="bibsp">   </span></span><a
+ [15]<span class="bibsp">   </span></span><a
  id="XleeMikelicWheelerWick2018TwoPhase"></a>Sanghyun Lee, Andro Mikelić, Mary F. Wheeler, and Thomas Wick. Phase-field modeling
     of two phase fluid filled fractures in a poroelastic medium. <span
 class="cmti-10x-x-109">Multiscale Modeling &#x0026; Simulation</span>,
     16(4):1542–1580, 2018.
      <a class="doi" href="https://doi.org/10.1137/17M1145239">doi:10.1137/17M1145239</a></p>
     <p class="bibitem" ><span class="biblabel">
- [15]<span class="bibsp">   </span></span><a
+ [16]<span class="bibsp">   </span></span><a
  id="XleeWheeler2018TwoPhaseEG"></a>Sanghyun Lee and Mary F. Wheeler.  Enriched Galerkin methods for two-phase flow in
     porous media with capillary pressure. <span
 class="cmti-10x-x-109">Journal of Computational Physics</span>, 367:65–86, 2018.
      <a class="doi" href="https://doi.org/10.1016/j.jcp.2018.03.031">doi:10.1016/j.jcp.2018.03.031</a></p>
     <p class="bibitem" ><span class="biblabel">
- [16]<span class="bibsp">   </span></span><a
+ [17]<span class="bibsp">   </span></span><a
  id="XleeWheeler2021Natural"></a>Sanghyun Lee and Mary F. Wheeler.   Modeling interactions of natural and two-phase
     fluid-filled fracture propagation in porous media. <span
 class="cmti-10x-x-109">Computational Geosciences</span>, 25(2):731–755,
     2021.
      <a class="doi" href="https://doi.org/10.1007/s10596-020-09975-0">doi:10.1007/s10596-020-09975-0</a></p>
     <p class="bibitem" ><span class="biblabel">
- [17]<span class="bibsp">   </span></span><a
+ [18]<span class="bibsp">   </span></span><a
  id="Xmiehe2015darcy"></a>Christian Miehe, Steffen Mauthe, and Stephan Teichtmeister. Minimization principles for
     the coupled problem of Darcy–Biot-type fluid transport in porous media linked to phase field
     modeling of fracture. <span
 class="cmti-10x-x-109">Journal of the Mechanics and Physics of Solids</span>, 82:186–217, 2015.
      <a class="doi" href="https://doi.org/10.1016/j.jmps.2015.04.006">doi:10.1016/j.jmps.2015.04.006</a></p>
     <p class="bibitem" ><span class="biblabel">
- [18]<span class="bibsp">   </span></span><a
+ [19]<span class="bibsp">   </span></span><a
  id="Xmiehe2010"></a>Christian  Miehe,  Fabian  Welschinger,  and  Martina  Hofacker.     Thermodynamically
     consistent   phase-field   models   of   fracture:   Variational   principles   and   multi-field   FE
     implementations.        <span
@@ -1663,7 +1671,7 @@ class="cmti-10x-x-109">International   Journal   for   Numerical   Methods   in 
     83(10):1273–1311, 2010.
      <a class="doi" href="https://doi.org/10.1002/nme.2861">doi:10.1002/nme.2861</a></p>
     <p class="bibitem" ><span class="biblabel">
- [19]<span class="bibsp">   </span></span><a
+ [20]<span class="bibsp">   </span></span><a
  id="Xmikelic2015"></a>Andro Mikelić, Mary F. Wheeler, and Thomas Wick. A phase-field method for propagating
     fluid-filled  fractures  coupled  to  a  surrounding  porous  medium.    <span
 class="cmti-10x-x-109">Multiscale  Modeling  &#x0026;</span>
@@ -1671,7 +1679,7 @@ class="cmti-10x-x-109">Multiscale  Modeling  &#x0026;</span>
 class="cmti-10x-x-109">Simulation</span>, 13(1):367–398, 2015.
      <a class="doi" href="https://doi.org/10.1137/140967118">doi:10.1137/140967118</a></p>
     <p class="bibitem" ><span class="biblabel">
- [20]<span class="bibsp">   </span></span><a
+ [21]<span class="bibsp">   </span></span><a
  id="Xmoose2020"></a>Cody J.  Permann,  Derek R.  Gaston,  David  Andrš,  Robert W.  Carlsen,  Fande  Kong,
     Alexander D. Lindsay, Jason M. Miller, John W. Peterson, Andrew E. Slaughter, Roy H.
     Stogner,  and  Richard C.  Martineau.   MOOSE:  Enabling  massively  parallel  multiphysics
@@ -1679,13 +1687,13 @@ class="cmti-10x-x-109">Simulation</span>, 13(1):367–398, 2015.
 class="cmti-10x-x-109">SoftwareX</span>, 11:100430, 2020.
      <a class="doi" href="https://doi.org/10.1016/j.softx.2020.100430">doi:10.1016/j.softx.2020.100430</a></p>
     <p class="bibitem" ><span class="biblabel">
- [21]<span class="bibsp">   </span></span><a
+ [22]<span class="bibsp">   </span></span><a
  id="XtirmiziFourPhaseEG2026"></a>Syed Talha Tirmizi, Marc A. Hesse, and John T. Foster. Reaction-driven flow in partially
     saturated  porous  media:  A  four-phase  finite-strain  formulation  and  its  enriched  galerkin
     discretization. Manuscript in preparation, 2026.
     </p>
     <p class="bibitem" ><span class="biblabel">
- [22]<span class="bibsp">   </span></span><a
+ [23]<span class="bibsp">   </span></span><a
  id="XwheelerWickLee2020IPACS"></a>Mary F.  Wheeler,  Thomas  Wick,  and  Sanghyun  Lee.   IPACS:  Integrated  phase-field
     advanced  crack  propagation  simulator.  An  adaptive,  parallel,  physics-based-discretization
     phase-field framework for fracture propagation in porous media. <span
@@ -1694,7 +1702,7 @@ class="cmti-10x-x-109">Computer Methods in Applied</span>
 class="cmti-10x-x-109">Mechanics and Engineering</span>, 367:113124, 2020.
      <a class="doi" href="https://doi.org/10.1016/j.cma.2020.113124">doi:10.1016/j.cma.2020.113124</a></p>
     <p class="bibitem" ><span class="biblabel">
- [23]<span class="bibsp">   </span></span><a
+ [24]<span class="bibsp">   </span></span><a
  id="Xwilson2016hydraulic"></a>Zachary A.  Wilson  and  Chad M.  Landis.   Phase-field  modeling  of  hydraulic  fracture.
     <span
 class="cmti-10x-x-109">Journal of the Mechanics and Physics of Solids</span>, 96:264–290, 2016.

@@ -156,6 +156,17 @@ def generate(a):
     if a.lumped:
         for k in ('pw_g', 'pw_w', 'sg_g'):
             t = set_param(t, f'Kernels/{k}', 'lumped', 'true')
+    # The enrichment rows lump with the same nodal rule, so that both sets of rows conserve
+    # the same (lumped) phase mass and the gauge multipliers stay zero.
+    if a.lumped_cells:
+        for k, v in (('pressure_cell_g', 'pw'), ('pressure_cell_w', 'pw'), ('saturation_cell_g', 'sg')):
+            t = set_param(t, f'Kernels/{k}', 'lumped', 'true')
+            t = set_param(t, f'Kernels/{k}', 'lumping_variable', v)
+        # The phase masses those balances conserve: the property summed with the nodal rule.
+        lm = ''.join(f"  [lumped_mass_{ph}]\n    type = LumpedElementIntegralMaterialProperty\n"
+                     f"    mat_prop = fracture_{name}_reference_mass\n    lumping_variable = pw\n"
+                     f"    execute_on = 'INITIAL TIMESTEP_END'\n  []\n" for ph, name in (('g', 'gas'), ('w', 'water')))
+        t = t.replace('[Postprocessors]\n', '[Postprocessors]\n' + lm, 1)
     # Small damage viscosity for regularized, effectively rate-independent growth.
     t = set_param(t, 'Kernels/damage', 'rate_coefficient', a.damage_viscosity)
     # Extra observables.
@@ -190,7 +201,7 @@ def main():
     p.add_argument('--sg0', type=float, default=0.1); p.add_argument('--gas-fraction', type=float, default=0.0)
     p.add_argument('--rate', type=float, default=0.05); p.add_argument('--source-radius', type=float, default=0.3)
     p.add_argument('--source-ry', type=float, default=None, help='half-height across the crack; default: source radius')
-    p.add_argument('--snes-type', default='vinewtonrsls'); p.add_argument('--lumped', action='store_true'); p.add_argument('--dt', type=float, default=0.05); p.add_argument('--dt-prepare', type=float, default=0.05)
+    p.add_argument('--snes-type', default='vinewtonrsls'); p.add_argument('--lumped', action='store_true'); p.add_argument('--lumped-cells', action='store_true', help='with --lumped: lump the enrichment rows too (r11)'); p.add_argument('--dt', type=float, default=0.05); p.add_argument('--dt-prepare', type=float, default=0.05)
     p.add_argument('--end', type=float, default=4.0)
     p.add_argument('--G', type=float, default=1.0); p.add_argument('--K', type=float, default=2.5)
     p.add_argument('--Ks', type=float, default=25.0); p.add_argument('--phi-s0', type=float, default=0.8)

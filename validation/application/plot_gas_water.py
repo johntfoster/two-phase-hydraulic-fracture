@@ -112,8 +112,11 @@ def main():
         S = source_integral(runs[c])
         injected_w = S * np.maximum(csv['time'] - p['dt_prepare'], 0) * p['rate'] * (1 - p['gas_fraction'])
         injected_g = S * np.maximum(csv['time'] - p['dt_prepare'], 0) * p['rate'] * p['gas_fraction']
-        dw = csv['mass_w'] - csv['mass_w'][0] - injected_w
-        dg = csv['mass_g'] - csv['mass_g'][0] - injected_g
+        # Lumped-storage runs conserve the nodally integrated mass (lumped_mass_*).
+        mw = csv['lumped_mass_w'] if 'lumped_mass_w' in csv.dtype.names else csv['mass_w']
+        mg = csv['lumped_mass_g'] if 'lumped_mass_g' in csv.dtype.names else csv['mass_g']
+        dw = mw - mw[0] - injected_w
+        dg = mg - mg[0] - injected_g
         ax[3].semilogy(csv['time'], abs(dw) + 1e-18, '-', color=ax[0].lines[-1].get_color())
         ax[3].semilogy(csv['time'], abs(dg) + 1e-18, ':', color=ax[0].lines[-1].get_color())
         i_init = int(np.argmax(o['l'] > o['l'][0] + .1)) if (o['l'] > o['l'][0] + .1).any() else None

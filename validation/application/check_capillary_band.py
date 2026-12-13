@@ -37,8 +37,10 @@ def main():
         rows.append(dict(t=float(r['t'][k]), pc_mean=float(pc.mean()), pc_spread=float((pc.max() - pc.min()) / pc.mean()),
                          S_min=float(S.min()), S_max=float(S.max())))
     csv = r['csv']
+    mass_g = csv['lumped_mass_g'] if 'lumped_mass_g' in csv.dtype.names else csv['mass_g']
     out = dict(case=args.case, c_R=cR, c_F=cF, states=rows,
-               gas_mass_change=float(abs(csv['mass_g'] - csv['mass_g'][0]).max() / csv['mass_g'][0]),
+               gas_mass_change=float(abs(mass_g - mass_g[0]).max() / mass_g[0]),
+               gauge_max=float(max(abs(csv['pressure_gauge']).max(), abs(csv['saturation_gauge']).max())),
                energy=[float(e) for e in csv['energy']],
                energy_monotone=bool(np.all(np.diff(csv['energy'][1:]) <= 1e-12 * abs(csv['energy']).max())))
     # Profile across the crack at its centre, x = 3 (mesh coordinates).
