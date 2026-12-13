@@ -28,7 +28,9 @@ margin notes:
 6. Every equation with a symbolic (SymPy) derivation check carries a
    **SymPy** margin note that opens the check at its line, with the identity
    it proves and the command that runs it (added 13 December 2026).
-7. The tooling is shared: the tools live in the workflow core
+7. On wide screens, body paragraphs break lines and hyphenate exactly as the
+   PDF does (requested 13 December 2026).
+8. The tooling is shared: the tools live in the workflow core
    (`.agent/shared/tools/preprint_site/`, skill `preprint-companion-site`),
    and everything specific to this paper lives in `site/site.json` and
    `site/data/`.
@@ -59,6 +61,10 @@ re-check anchors after editing an implementation.
 - [x] SymPy margin notes: 15 equations from `reduction/proof.py` and
       `reduction/verify_two_fluid_power.py` at creation.
 - [x] No display wider than the text column (checked 13 December 2026).
+- [x] PDF line breaks (shared core v0.6.0, 13 December 2026): 178 of 211
+      body paragraphs (792 lines) set line for line from a capture identical
+      to the published PDF; the rest reflow (5 break inside inline math,
+      12 differ in text, plus lists, captions and the abstract).
 - [ ] Derivation-check mappings marked `confidence: medium` reviewed by the author.
 - [x] Generic tools moved to the shared workflow core
       (`.agent/shared/tools/preprint_site/`, release v0.5.0, 13 December 2026);

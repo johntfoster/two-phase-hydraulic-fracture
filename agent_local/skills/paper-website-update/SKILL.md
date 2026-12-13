@@ -18,6 +18,10 @@ this paper. `SITE_GOAL.md` is the site's durable goal; read it before work.
 - `site/site.json`: MOOSE application in `moose_app/` (`.C`/`.h`, note label
   **C++**), `main.tex`, `defs.tex`, `all.bib`, `build/`; tex4ht cannot take
   `\usepackage{fontspec,microtype}`, so that line is dropped for HTML.
+  `exact_line_breaks` is on: body paragraphs keep the PDF's line breaks.
+  The renderer must report the capture "identical to the published PDF";
+  when rendering in a clean worktree, build that worktree's PDF first so its
+  `build/main.aux` and `build/main.pdf` match its sources.
 - `site/data/equation-anchors.json`: anchors into `moose_app/`. Lines must
   match the committed code. Another session may hold uncommitted
   `moose_app/` edits that move anchors; do not record those moves until that
