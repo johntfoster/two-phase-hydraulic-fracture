@@ -343,3 +343,14 @@ r9 and r10 closure builds and the f79 finite-grain build.
    closure ends the run.
 5. Point sources make inlet fluxes mesh-dependent. Use finite sources for
    refinement studies.
+
+## Where the removed material is
+
+The cleanup ran in two passes on 13 December 2026, both at the author's request.
+- **First pass:** 2,092 files from retired code paths and superseded revisions.
+  These were almost all untracked, so their only copy is in the author's private
+  local archive.
+- **Second pass:** about 6,100 files from the opening-resolution (GOAL item 9),
+  matched Wilson–Landis KGD, grain-compliance (GOAL item 10) and figure-recovery
+  studies, together with the scripts that only they used. These were committed
+  first, so they remain in git history at commit `09e8e77`.

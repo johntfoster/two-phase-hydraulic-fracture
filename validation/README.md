@@ -1,5 +1,7 @@
 # Verification of the one-solid finite-deformation model
 
+> **Cleanup, 13 December 2026.** Runs, runbooks and scripts from retired code paths and from the opening-resolution, matched Wilson–Landis KGD, grain-compliance and figure-recovery studies were removed from the working tree. Entries below that cite them are kept as history; the files remain in git history at commit `09e8e77`, and `notes/development-history.md` summarizes what each study tried and why it was replaced. Current reproduction recipes are in `examples/`.
+
 The active material has one conserved solid and separate gas and water masses.
 Use one value for each solid datum and reference densities in solid/gas/water
 order. The MOOSE material rejects multi-solid data and variable solid-mass

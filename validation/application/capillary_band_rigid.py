@@ -68,6 +68,7 @@ def main():
     p.add_argument('--kappa', type=float, default=10.)
     p.add_argument('--dt', type=float, default=1.0, help='time-step cap; the first step is 0.05')
     p.add_argument('--consistent', action='store_true', help='consistent instead of lumped storage')
+    p.add_argument('--gauss-lobatto', action='store_true', help='with --consistent: keep the Gauss-Lobatto rule')
     a = p.parse_args()
     gen = [sys.executable, str(ROOT / 'validation/application/gas_water_fracture.py'), '--name', a.name,
            '--L', '6', '--band-x', '2.5', '--band-y', '0.75', '--sg0', str(a.sg0), '--gas-fraction', '0',
@@ -77,7 +78,12 @@ def main():
            '--Gcs', '1', '--damage-viscosity', '1e-4', '--np', str(a.np), '--app', a.app,
            '--write-only'] + ([] if a.consistent else ['--lumped'])
     deck = Path(subprocess.run(gen, check=True, capture_output=True, text=True).stdout.strip().splitlines()[-1])
-    deck.write_text(freeze(deck.read_text()))
+    text = freeze(deck.read_text())
+    if a.consistent and a.gauss_lobatto:
+        old = '  [Quadrature]\n    order = FIFTH\n'
+        assert text.count(old) == 1
+        text = text.replace(old, '  [Quadrature]\n    type = GAUSS_LOBATTO\n    order = FIFTH\n')
+    deck.write_text(text)
     prm = json.loads((deck.parent / 'parameters.json').read_text())
     prm.update(rigid_fixed_damage=True, driver=str(Path(__file__).resolve()))
     (deck.parent / 'parameters.json').write_text(json.dumps(prm, indent=1))

@@ -1,5 +1,7 @@
 # Active verification matrix
 
+> **Cleanup, 13 December 2026.** Runs, runbooks and scripts from retired code paths and from the opening-resolution, matched Wilson–Landis KGD, grain-compliance and figure-recovery studies were removed from the working tree. Entries below that cite them are kept as history; the files remain in git history at commit `09e8e77`, and `notes/development-history.md` summarizes what each study tried and why it was replaced. Current reproduction recipes are in `examples/`.
+
 ## Current checkpoint, 11 December 2026
 
 The current working manuscript has 79 pages and 16 figure placements, bound
