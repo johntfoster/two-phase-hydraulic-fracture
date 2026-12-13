@@ -19,6 +19,12 @@ this paper. `SITE_GOAL.md` is the site's durable goal; read it before work.
   **C++**), `main.tex`, `defs.tex`, `all.bib`, `build/`; tex4ht cannot take
   `\usepackage{fontspec,microtype}`, so that line is dropped for HTML.
   `exact_line_breaks` is on: body paragraphs keep the PDF's line breaks.
+  The clean worktree needs the figure PDFs, which live in ignored `build/`
+  subfolders: copy only the files named by `\includegraphics` (`build/` here
+  holds tens of GB of run output; never copy whole folders). If a figure in
+  `build/` is newer than the last site publish, another session may have
+  regenerated it from uncommitted work: publish the new `body.html` and
+  `meta.json` only, keep the committed `fig/` and `main.pdf`, and say so.
   The renderer must report the capture "identical to the published PDF";
   when rendering in a clean worktree, build that worktree's PDF first so its
   `build/main.aux` and `build/main.pdf` match its sources.

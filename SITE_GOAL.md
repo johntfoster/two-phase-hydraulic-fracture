@@ -61,10 +61,15 @@ re-check anchors after editing an implementation.
 - [x] SymPy margin notes: 15 equations from `reduction/proof.py` and
       `reduction/verify_two_fluid_power.py` at creation.
 - [x] No display wider than the text column (checked 13 December 2026).
-- [x] PDF line breaks (shared core v0.6.0, 13 December 2026): 178 of 211
-      body paragraphs (792 lines) set line for line from a capture identical
-      to the published PDF; the rest reflow (5 break inside inline math,
-      12 differ in text, plus lists, captions and the abstract).
+- [x] PDF line breaks (shared core v0.7.0, 13 December 2026): 183 of 211
+      body paragraphs (830 lines), the abstract, all 4 list items and all
+      9 captions set line for line from a capture identical to the published
+      PDF; formulas broken across lines are split where TeX broke them. Only
+      headings, the title block, tables and bibliography entries reflow.
+- [x] Live preview for writing and review (`watch.py`, shared core v0.7.0):
+      follows the PDF build, rebuilds per unit of work, and Ask queues
+      questions with their TeX source lines (Claude Code hook installed
+      locally in `.claude/settings.json`).
 - [ ] Derivation-check mappings marked `confidence: medium` reviewed by the author.
 - [x] Generic tools moved to the shared workflow core
       (`.agent/shared/tools/preprint_site/`, release v0.5.0, 13 December 2026);
