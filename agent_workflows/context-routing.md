@@ -16,7 +16,7 @@ first matching rule. For a request with distinct tasks, route each separately.
 | Verification or benchmark design | Use the [verification runbook](../validation/README.md) and [matrix](../validation/verification-matrix.md). Route numerical comparisons to independent references and keep new runs and evidence separate from recorded results. |
 | Scientific acceptance or editorial review | Use the pinned [acceptance workflow](../.agent/shared/skills/manuscript-acceptance-cycle/SKILL.md) with the stricter threshold, fresh final review, and snapshot preservation rules in AGENTS.md. The [review archive index](../reviews/README.md) leads with the accepted separate-solid revision and links earlier rounds. |
 | Resume ongoing work | Use [continuation.md](continuation.md) to reconcile owners and state. |
-| Companion site or release | Scope is local preparation. The project metadata has no repository URL or deployment target. Publication requires separate authorization. |
+| Companion site or release | The repository is public at github.com/johntfoster/two-phase-hydraulic-fracture and the site deploys from `main` through `pages.yml`. Pushing needs the author's authorization for that session; a release needs separate authorization. |
 
 The companion accounting note under `notes/` explains the capillary and
 thermal corrections. Use the active manuscript and audit dispositions when
@@ -45,9 +45,9 @@ Keep generated retrieval files in `.agent-runtime/research/` and manuscript
 build output in `build/`. Use `latexmk -lualatex -outdir=build main.tex` from
 the root for manuscript builds.
 
-The shared project and site audit expects a GitHub URL. This project has a
-null repository URL by design. Use `agentctl check` for the local workflow
-installation and the source manifests for provenance checks. Before relying
+Use `python3 .agent/shared/tools/research_project.py check` for the manifest
+and pin, `agentctl check` for the local workflow installation, and the source
+manifests for provenance checks. Before relying
 on a historical review, check the snapshot manifest against the local files
 and consult the recorded delivery if the expanded snapshot is incomplete.
 
@@ -55,5 +55,8 @@ For completion item 11, use the [both-phase entropy-viscosity handoff](both-phas
 
 ## Companion website
 
-Read `SITE_GOAL.md` and follow `agent_local/skills/paper-website-update`.
-Site work touches only `site/`, `examples/`, `SITE_GOAL.md` and `.github/workflows/pages.yml`.
+Read `SITE_GOAL.md`, then follow the shared `preprint-companion-site` skill
+together with `agent_local/skills/paper-website-update` (this paper's
+conventions). The tools live in `.agent/shared/tools/preprint_site/`.
+Site work touches only `site/`, `examples/`, `SITE_GOAL.md` and `.github/workflows/pages.yml`;
+tool changes go to the shared core and arrive here by pin.

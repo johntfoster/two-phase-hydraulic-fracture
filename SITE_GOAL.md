@@ -28,25 +28,25 @@ margin notes:
 6. Every equation with a symbolic (SymPy) derivation check carries a
    **SymPy** margin note that opens the check at its line, with the identity
    it proves and the command that runs it (added 13 December 2026).
-7. The tooling is portable: everything specific to this paper lives in
-   `site/site.json` and `site/data/`, so another repository reproduces the
-   same site by copying the generic tools (see the `paper-website-update`
-   skill, "Porting to another repository").
+7. The tooling is shared: the tools live in the workflow core
+   (`.agent/shared/tools/preprint_site/`, skill `preprint-companion-site`),
+   and everything specific to this paper lives in `site/site.json` and
+   `site/data/`.
 
 ## How the site is built
 
 | Step | Where | Command |
 | --- | --- | --- |
 | PDF (provides equation numbers and bibliography) | local | `latexmk -lualatex -outdir=build main.tex` |
-| Manuscript HTML and figures (needs TeX, tex4ht, pdftocairo) | local, output committed in `site/manuscript/` | `python3 site/render_manuscript.py` |
-| Site assembly (standard-library Python) | CI and local | `python3 site/build_site.py [--output DIR]` |
+| Manuscript HTML and figures (needs TeX, tex4ht, pdftocairo) | local, output committed in `site/manuscript/` | `python3 .agent/shared/tools/preprint_site/render_manuscript.py` |
+| Site assembly (standard-library Python) | CI and local | `python3 .agent/shared/tools/preprint_site/build_site.py [--output DIR]` |
 | Deployment | GitHub Actions `pages.yml`, shared `research-site.yml` | push to `main` |
 
 Data: `site/site.json` holds the per-repository settings;
 `site/data/equation-anchors.json` binds equation labels to source lines;
 `site/data/derivation-checks.json` binds them to symbolic checks;
 `examples/<id>/example.json` and `examples/<id>/README.md` describe each
-example. `site/build_site.py` drops any anchor whose file no longer exists;
+example. The builder drops any anchor whose file no longer exists;
 re-check anchors after editing an implementation.
 
 ## Acceptance criteria
@@ -60,8 +60,9 @@ re-check anchors after editing an implementation.
       `reduction/verify_two_fluid_power.py` at creation.
 - [x] No display wider than the text column (checked 13 December 2026).
 - [ ] Derivation-check mappings marked `confidence: medium` reviewed by the author.
-- [ ] Generic tools moved to the shared workflow repository so other papers
-      pick them up by pin.
+- [x] Generic tools moved to the shared workflow core
+      (`.agent/shared/tools/preprint_site/`, release v0.5.0, 13 December 2026);
+      this repository keeps only `site/site.json`, `site/data/` and the render.
 - [ ] Every published figure regenerated with the committed `moose_app/`
       (see the status table).
 - [ ] Every required input tracked: no recipe depends on `.agent-runtime/`
