@@ -38,21 +38,33 @@ Use enriched Galerkin pressure and saturation and quadratic displacement.
 The active formulation has no reactions or phase conversion. Initial
 verification excludes phase appearance. Every new
 implementation object must trace to the new active manuscript equations.
-Prioritize complete KGD profiles and computational recovery of all Wilson--Landis
-figures in the stated small-strain limit. Include verified analytical checks,
-matrix core floods, flow limits, conservation and gas--water fracture results
-in the paper with quantitative discrepancies and their assumptions.
-GOAL.md item 9 is a separate outstanding gate: test physical-viscosity flow
-in a propagating single-fluid crack and then a capillary gas--water crack.
-Measure opening, actual deformed normal element spacing and flow localization
-separately from damage-band width. Compare approximately eight elements across
-the measured opening with finer resolution. Retain the published correction
-for matched Wilson--Landis benchmarks. Follow
-validation/reference_model/wilson_landis/OPENING_RESOLUTION.md.
-GOAL.md item 10 adds finite grain compliance throughout damage to the same
-pressure-coupling energy. Use the physical mineral compliance for the opening
-studies and its explicit zero endpoint for matched Wilson--Landis figures.
-Follow agent_workflows/damaged-grain-compliance.md at the next checkpoint.
+The active manuscript is main.tex with sections s0-s9 and appendices a1-a4.
+Include verified analytical checks, matrix core floods, flow limits,
+conservation, KGD and gas--water fracture results in the paper, with
+quantitative discrepancies and their assumptions.
+KGD benchmarks use the paper's own flow closure (author ruling, 11 December
+2026; register C-KGD-CLOSURE-20261211): fraction-weighted intrinsic Newtonian
+shear, (1-alpha)^8 drag and alpha^2 shear weights, and the low-storage
+calibration. Compare them with the analytic and self-similar KGD solutions.
+A documented sub-element apparent-viscosity correction is acceptable in the
+viscosity regime. The Wilson--Landis flux-gradient closure, with zero fully
+damaged grain compliance, is used only to reproduce their fixed-geometry
+figures, such as consolidation (C-WL-FLOW, C-WL-LIMIT-20261210).
+GOAL.md item 9 (resolved physical-viscosity flow in a propagating crack)
+remains open. Its earlier eight-element measurements were removed on
+13 December at the author's request. The manuscript currently treats openings
+narrower than an element with the verified sub-element correction. Ask the
+author whether that replaces item 9 before starting new resolution runs;
+validation/reference_model/wilson_landis/OPENING_RESOLUTION.md records the
+original protocol.
+GOAL.md item 10, finite grain compliance throughout damage, is in the active
+energy. Physical studies use beta_s = 1/K_s; matched Wilson--Landis figures
+use the explicit zero endpoint. Its verification records were removed on
+13 December and must be re-run on the committed moose_app; follow
+agent_workflows/damaged-grain-compliance.md.
+Runs, runbooks and records from retired code paths were removed on
+13 December. They are summarized in notes/development-history.md and remain
+in git history at 09e8e77; they are not current evidence.
 
 ## Work structure
 
@@ -60,7 +72,7 @@ main.tex, defs.tex, sections/, all.bib: new manuscript authority.
 moose_app/: active implementation, only after equation traceability is established.
 validation/: analytic checks, verification matrix, independent reference solutions.
 agent_workflows/: project-specific runbooks and input recipes, not duplicated shared skills.
-references/pdfs/: original reference PDFs; references/notes/: durable source notes.
+references/pdfs/: original reference PDFs (local only, never published); references/notes/: durable source notes.
 references/sources/: revision-pinned related source and code archives. See
 references/notes/literature-routing.md for their roles and prerequisites.
 provenance/: source revisions, byte manifests and migration map.
@@ -94,8 +106,11 @@ and process state. A saved checkpoint does not start a continuation. See
 agent_workflows/continuation.md for the completed project's handoff.
 Use the six-section process-log commit convention enforced by the shared hooks.
 Current authorization includes new manuscript and implementation work here.
-Do not publish private source PDFs, private code or the new repository without
-separate publication authorization. Stage the companion site locally meanwhile.
+The repository is public at https://github.com/johntfoster/two-phase-hydraulic-fracture
+and its companion site deploys from main. Push only with the author's
+authorization for that session. Never publish references/pdfs/, unpublished
+collaborator source or drafts, or review-snapshot copies of them; .gitignore
+excludes them, and they were removed from history before the first push.
 
 ## Required flow discretization
 
