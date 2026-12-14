@@ -25,6 +25,9 @@ margin notes:
    committed.
 5. Hovering an equation reference for one second shows that equation in a
    popup; clicking still jumps to it (added 13 December 2026).
+   Citations and section references get the same popup: the bibliography
+   entry with a clickable DOI, or the section title and first paragraph
+   (added 13 December 2026).
 6. Every equation with a symbolic (SymPy) derivation check carries a
    **SymPy** margin note that opens the check at its line, with the identity
    it proves and the command that runs it (added 13 December 2026).
@@ -58,6 +61,8 @@ re-check anchors after editing an implementation.
       23 are theory or derivation steps).
 - [x] One reproduction page per example; every listed file viewable.
 - [x] Equation-reference hover popups (1 s delay; keyboard focus too).
+- [x] Citation and section-reference hover popups (shared core v0.8.0):
+      bibliography entry with DOI opening in a new tab; section title and first paragraph.
 - [x] SymPy margin notes: 15 equations from `reduction/proof.py` and
       `reduction/verify_two_fluid_power.py` at creation.
 - [x] No display wider than the text column (checked 13 December 2026).
