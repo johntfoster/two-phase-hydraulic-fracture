@@ -83,6 +83,21 @@ code inspection) and per-figure reproduction recipes; a separate durable goal.
 Use agent_local/skills/paper-website-update for every site change.
 .agent-runtime/: ignored coordination/checkpoints and transient outputs.
 
+## Figures
+
+All plots are made with matplotlib and exported to PGF through the shared
+matplotlib-pgf-figures skill (`.agent/shared/tools/figures/texfig.py`). They
+are set in the manuscript's Latin Modern by LuaLaTeX at their printed width,
+with a transparent background, and included unscaled with
+`\import{build/<area>/}{<name>.pgf}`; `main.tex` loads `pgf` and `import`.
+The defaults of `texfig` match this paper (11 pt, 469.755 pt text width), so
+there is no `figure-style.json`. The core-flood panel of `fig:matrix-flow`
+(`continuous-core-flood-r1-cell-traces.pdf`) is the one remaining
+`\includegraphics`: its script is converted, but its receipt binds a library
+hash that the 9 December rebuild replaced, so it is redrawn only when that
+flood is rerun on the committed `moose_app/`. Run `texfig.py --audit` after
+figure work.
+
 ## Review and execution
 
 Follow the review and source-specialization routes in

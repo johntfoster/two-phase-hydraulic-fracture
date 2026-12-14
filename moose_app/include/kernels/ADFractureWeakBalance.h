@@ -22,4 +22,8 @@ protected:
   const bool _lumped;
   std::vector<unsigned int> _lump_qp;
   std::vector<Real> _lump_weight;
+  /// Nodal (lumped) quadrature taken from the shape functions of another variable, for a
+  /// test space without nodes of its own (the piecewise-constant enrichment rows).
+  const MooseVariableFE<Real> * const _lump_variable;
+  std::vector<Real> _lump_qp_weight;
 };

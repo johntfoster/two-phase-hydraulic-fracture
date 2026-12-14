@@ -1,4 +1,8 @@
-"""Labeled finite-grain capillary comparisons after all independent core gates."""
+"""Labeled finite-grain capillary comparisons after all independent core gates.
+
+The figure is typeset by the paper's LaTeX through matplotlib's PGF backend
+(texfig): build/application/<name>.{pgf,pdf}.
+"""
 from pathlib import Path
 import argparse
 import hashlib
@@ -7,10 +11,9 @@ import os
 os.environ['OPENBLAS_NUM_THREADS'] = '1'
 os.environ['OMP_NUM_THREADS'] = '1'
 import numpy as np
-import matplotlib
-matplotlib.use('Agg')
-import matplotlib.pyplot as plt
 import sys; sys.path.insert(0, 'validation/reference_model'); from verify_core_flood import read
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / '.agent/shared/tools/figures'))
+import texfig  # noqa: E402
 
 
 def main():
@@ -49,7 +52,8 @@ def main():
     for key in cases[0][2]['errors_at_final_time']:
         errors = [c[2]['errors_at_final_time'][key] for c in cases]
         assert errors[2] < errors[1] < errors[0], key
-    fig, axes = plt.subplots(2, 2, figsize=(10, 7), constrained_layout=True)
+    texfig.setup()
+    fig, axes = texfig.figure(width=1.0, aspect=0.70, nrows=2, ncols=2)
     a, b, c, d = axes.ravel()
     for n, (times, edges, state, rows), audit, material in cases:
         h = np.diff(edges, axis=1).ravel()
@@ -75,8 +79,8 @@ def main():
     b.set(title='(b) Final water pressure', xlabel='Position x', ylabel=r'$\bar p_w$')
     c.set(title='(c) Final phase volume fluxes', xlabel='Position x', ylabel=r'$q_f$')
     d.set(title='(d) Mean water pressure', xlabel='Time t', ylabel=r'$\langle\bar p_w\rangle$')
-    for ax in axes.ravel(): ax.grid(alpha=.3); ax.legend(fontsize=8)
-    fig.savefig(artifact); plt.close(fig)
+    for ax in axes.ravel(): ax.grid(alpha=.3); ax.legend()
+    pgf, _ = texfig.save(fig, artifact.with_suffix(''))
     result = dict(passed=True, scope=__doc__, cells=[16, 32, 64],
                   beta_s=.04, K_s=25, library_sha256=libraries.pop(),
                   joint_mesh_time_errors_decrease=True, isolated_spatial_order_verified=False,
@@ -87,7 +91,7 @@ def main():
                                 pore_bounds=material['current_pore_fraction_bounds_from_cell_load_extrema'])
                            for n, data, audit, material in cases],
                   compressible_fluid_EOS_verified=False, deforming_fracture_or_opening_verified=False,
-                  artifact=str(artifact), artifact_sha256=sha(artifact),
+                  artifact=str(artifact), artifact_sha256=sha(artifact), artifact_pgf=str(pgf), artifact_pgf_sha256=sha(pgf),
                   bindings={str(p): sha(p) for p in paths})
     output.write_text(json.dumps(result, indent=2)+'\n'); print(output, flush=True)
 

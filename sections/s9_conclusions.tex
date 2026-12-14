@@ -1,3 +1,48 @@
 \section{Conclusions}
 \label{sec:conclusions}
-To be written.
+We have extended the phase-field model of hydraulic fracture of Wilson and
+Landis to finite deformation and to two compressible pore fluids. The
+extension rests on a single stored energy. It combines a mixture theory in
+which gas and water each have their own velocity, pressure and volume
+fraction with a pressure coupling in which the intrinsic density of the solid
+follows from pressure equilibrium, so the Biot coefficient and the storage of
+intact and broken rock follow from the energy rather than being prescribed.
+The phase field moves those properties toward the values of an open crack,
+and it moves the interfacial energy in the same way, so the capillary
+pressure in a crack is lower than in the matrix and the crack driving force
+gains a capillary term while the total stress is unchanged. In the crack,
+weighting the viscous dissipation by each fluid's volume fraction gives each
+fluid a cubic law weighted by its fraction and, for two fluids in a slit, the
+relative permeabilities of layered Poiseuille flow. For small strains and
+pressures and a single fluid the model reduces to the Wilson--Landis
+poro-enthalpy.
+
+The verification calculations test each of these parts. The model reproduces
+two-phase flow in intact rock, flow through prescribed openings with and
+without sub-element resolution, capillary equilibrium across a crack, and
+consolidation, and in the plane-strain KGD problem it approaches the
+self-similar solutions in the viscosity- and toughness-dominated regimes, as
+the original Wilson--Landis model does. The enriched Galerkin discretization
+conserves the mass of each phase to round-off when the storage of the
+continuous and the cell unknowns is lumped by the same rule; lumping only the
+continuous rows lets the constraint that fixes the redundant constant act as
+a spurious source.
+
+The gas--water calculations show what the second fluid changes. The breakdown
+pressure is set by the toughness and is nearly the same whatever the pore
+fluid, but the volume needed to reach it is not: gas in the pores stores the
+injected volume as compression, so rock that holds twice as much gas needs
+about twice the injected volume to break down. Injected gas compresses
+itself, so a crack driven by gas into rock holding little gas needs about as
+much volume as water injected into gas-rich rock. Injected water sweeps gas from the
+crack and the damaged band around it but, in tight rock, barely enters the
+matrix; injected gas raises the gas saturation in the crack. Both fluids
+remain in the crack, and how they share it depends on the slit relative
+permeabilities and on the lower capillary pressure of the crack.
+
+The model has no in-situ stress, which in rock would set the breakdown
+pressure together with the toughness, and the cracks in the gas--water
+calculations are narrower than an element, so their conductance relies on
+the sub-element correction. Both limitations can be removed without changing
+the theory: confining stress enters through the boundary conditions, and
+refinement along the crack path resolves the opening.

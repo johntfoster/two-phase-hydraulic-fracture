@@ -1,11 +1,17 @@
-"""Plot the current explicit-compliance EG flood against its entropy solution."""
+"""Plot the current explicit-compliance EG flood against its entropy solution.
+
+The figure is typeset by the paper's LaTeX through matplotlib's PGF backend
+(texfig) at its printed width, 0.62 text widths: <name>-cell-traces.{pgf,pdf}.
+"""
 from pathlib import Path
 import argparse,hashlib
 import json
-import matplotlib
-matplotlib.use('Agg')
-import matplotlib.pyplot as plt
-from matplotlib.collections import LineCollection
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / '.agent/shared/tools/figures'))
+import texfig  # noqa: E402
+texfig.setup(font_size=8)
+import matplotlib.pyplot as plt  # noqa: E402
+from matplotlib.collections import LineCollection  # noqa: E402
 import numpy as np
 from buckley_leverett import CoreFlood
 from verify_core_flood import read
@@ -26,9 +32,8 @@ def main():
     evidence=source.with_name(args.name+'-cell-traces-figure.json')
     assert not artifact.exists() and not evidence.exists()
     paths=[source,Path(__file__),Path('validation/reference_model/buckley_leverett.py'),Path('validation/reference_model/verify_core_flood.py')]
-    plt.rcParams.update({'font.size':8,'axes.titlesize':9,'legend.fontsize':6})
     reference=CoreFlood();x=np.linspace(0,1,601)
-    fig,axes=plt.subplots(2,2,figsize=(6.5,5.8),layout='constrained')
+    fig,axes=texfig.figure(width=0.62,aspect=0.86,nrows=2,ncols=2)
     colors = plt.rcParams['axes.prop_cycle'].by_key()['color']
     method = receipt.get('legend_method', 'EG/EV')
     for index, case in enumerate(receipt['records']):
@@ -41,9 +46,9 @@ def main():
             endpoints = state[key][k][:, [0, -1]]
             segments = np.stack((edges, endpoints), axis=-1)
             ax.add_collection(LineCollection(segments, colors=colors[index % len(colors)],
-                                             label=f'{method}, {n} cells', linewidths=1.2))
+                                             label=f'{method}, {n} cells', linewidths=1.0))
             ax.autoscale_view()
-        axes[1,0].plot(t,rows['outlet_g'],label=f'{n} cells',lw=1.2)
+        axes[1,0].plot(t,rows['outlet_g'],label=f'{n} cells')
     axes[0,0].plot(x,[reference.saturation(z,.5) for z in x],'k--',label='Entropy solution')
     axes[0,1].plot(x,[reference.pressure(z,.5) for z in x],'k--',label='Entropy solution')
     times=np.linspace(0,1,501)
@@ -71,10 +76,14 @@ def main():
             ('(c) Gas breakthrough','Time','Outlet numerical gas mass flux'),
             ('(d) Mesh/time refinement','Number of cells','Error')]
     for ax,(title,xlabel,ylabel) in zip(axes.ravel(),labels):
-        ax.set(title=title,xlabel=xlabel,ylabel=ylabel);ax.grid(alpha=.2);ax.legend(fontsize=6)
-    fig.savefig(artifact,bbox_inches='tight');plt.close(fig)
+        ax.set(title=title,xlabel=xlabel,ylabel=ylabel);ax.grid(alpha=.2)
+    # Panels (a)-(c) share one set of series: one legend above them all.
+    fig.legend(*axes[0,0].get_legend_handles_labels(),loc='outside upper center',ncols=2)
+    # Panel (d) is too small to hold its own legend: it sits below the figure.
+    fig.legend(*axes[1,1].get_legend_handles_labels(),loc='outside lower center',ncols=2)
+    pgf,_=texfig.save(fig,artifact.with_suffix(''))
     sha=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
-    evidence.write_text(json.dumps(dict(scope='explicit physical grain compliance, intact one-solid centered EG core flood versus independent entropy solution', passed=True, beta_s=receipt['explicit_beta_s'], fixed_damage=receipt['fixed_damage'], library_sha256=receipt['library_sha256'],artifact=str(artifact),artifact_sha256=sha(artifact),bindings={str(p):sha(p) for p in paths}),indent=2)+'\n')
+    evidence.write_text(json.dumps(dict(scope='explicit physical grain compliance, intact one-solid centered EG core flood versus independent entropy solution', passed=True, beta_s=receipt['explicit_beta_s'], fixed_damage=receipt['fixed_damage'], library_sha256=receipt['library_sha256'],artifact=str(artifact),artifact_sha256=sha(artifact),artifact_pgf=str(pgf),artifact_pgf_sha256=sha(pgf),bindings={str(p):sha(p) for p in paths}),indent=2)+'\n')
     print(artifact)
 
 

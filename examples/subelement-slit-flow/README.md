@@ -28,7 +28,7 @@ python3 validation/application/plot_slit_aperture.py
 python3 validation/application/plot_slit_aperture.py   # cwd any; reads build/application/slit-aperture-check-n8.json (hard-coded)
 ```
 
-Outputs: `build/application/slit-aperture-check.pdf`, `build/application/slit-aperture-check.png`
+Outputs: `build/application/slit-aperture-check.pdf`, `build/application/slit-aperture-check.pgf`
 
 ## fig:slit-layers
 
@@ -41,7 +41,7 @@ python3 validation/application/plot_slit_layers.py
 python3 validation/application/plot_slit_layers.py   # reads build/application/slit-layers-mug{1,0.02}.json
 ```
 
-Outputs: `build/application/slit-layers.pdf`, `build/application/slit-layers.png`
+Outputs: `build/application/slit-layers.pdf`, `build/application/slit-layers.pgf`
 
 ## Code revision used for the published result
 

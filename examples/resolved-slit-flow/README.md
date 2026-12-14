@@ -30,7 +30,7 @@ python3 validation/application/paper_fig_channels.py
 python3 validation/application/paper_fig_channels.py   # run from repo root; needs numpy, matplotlib
 ```
 
-Outputs: `build/application/slit-channel-comparison.pdf`, `build/application/slit-channel-comparison.json`
+Outputs: `build/application/slit-channel-comparison.pgf`, `build/application/slit-channel-comparison.pdf`, `build/application/slit-channel-comparison.json`
 
 ## Code revision used for the published result
 

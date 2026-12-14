@@ -5,13 +5,15 @@ Usage: python3 validation/application/paper_fig_consolidation.py --name wl-conso
 Require complete execution, independent field conservation and sampled domain
 checks. Record discrepancies without fitting the published ordinates. Joint
 space/time refinement is distinct from isolated spatial convergence.
+The figure is typeset by the paper's LaTeX through matplotlib's PGF backend
+(texfig): build/application/<name>.{pgf,pdf}.
 """
 from pathlib import Path
-import argparse, hashlib, json
+import argparse, hashlib, json, sys
 import numpy as np
-import matplotlib
-matplotlib.use('Agg')
-import matplotlib.pyplot as plt
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / '.agent/shared/tools/figures'))
+import texfig  # noqa: E402
 
 
 def main():
@@ -20,12 +22,13 @@ def main():
     p.add_argument('--cases', nargs='+', required=True); a = p.parse_args()
     E = Path('validation/evidence/reference-model')
     base = Path('build/application')/a.name
-    pdf, png = base.with_suffix('.pdf'), base.with_suffix('.png')
+    pdf, pgf = base.with_suffix('.pdf'), base.with_suffix('.pgf')
     out = base.with_suffix('.json')
     published = Path('references/data/wilson-landis-published-curves')
     sha = lambda path: hashlib.sha256(Path(path).read_bytes()).hexdigest()
     paths = [Path(__file__)]; comparisons = []; curves = []
-    fig, axes = plt.subplots(1, 2, figsize=(9, 3.6), layout='constrained')
+    texfig.setup()
+    fig, axes = texfig.figure(width=1.0, aspect=0.40, ncols=2)
     for name in a.cases:
         run_path, series_path, fields_path = [E/(name+suffix+'.json') for suffix in ['', '-series', '-fields']]
         run, series, fields = [json.loads(path.read_text()) for path in [run_path, series_path, fields_path]]
@@ -55,13 +58,13 @@ def main():
         ax.semilogx(tau, [row['reference_'+key] for row in rows], 'k--', label='Biot series solution')
         ax.set(title=('(a) surface settlement' if key == 'settlement' else '(b) pressure at the drained boundary'),
                xlabel=r'$\tau=ct/(4L^2)$', ylabel=r'$u(0)/u^*$' if key == 'settlement' else r'$\bar p(L)/p_0$', xlim=(1e-4, 1))
-        ax.grid(alpha=.2); ax.legend(fontsize=7)
+        ax.grid(alpha=.2); ax.legend()
     differences = []
     for before, after in zip(curves, curves[1:]):
         differences.append({key: float(np.max(abs(np.interp(np.log10(before['tau']), np.log10(after['tau']), after[key])-before[key]))) for key in ['settlement', 'pressure']})
-    fig.savefig(pdf); fig.savefig(png, dpi=150); plt.close(fig); paths += [pdf, png]
+    texfig.save(fig, base); paths += [pgf, pdf]
     out.write_text(json.dumps(dict(scope=__doc__, cases=comparisons,
-        adjacent_joint_space_time_refinement_differences=differences, artifacts=[str(pdf), str(png)],
+        adjacent_joint_space_time_refinement_differences=differences, artifacts=[str(pgf), str(pdf)],
         published_curve_comparison='Log-time interpolation at digitized stroke samples; no fitted ordinates',
         figure4_all_panels_recovered=False, fracture_or_saturation_transport_verified=False,
         bindings={str(path): sha(path) for path in paths}), indent=2)+'\n')

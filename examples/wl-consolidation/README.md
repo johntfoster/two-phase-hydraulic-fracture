@@ -44,7 +44,7 @@ python3 validation/application/paper_fig_consolidation.py --name wl-consolidatio
 python3 validation/application/paper_fig_consolidation.py --name wl-consolidation --cases explicit-grain-WL-consolidation-n100-t40-r1 explicit-grain-WL-consolidation-n200-t80-r1 explicit-grain-WL-consolidation-n400-t160-r1   # cwd=repo root
 ```
 
-Outputs: `build/application/wl-consolidation.pdf`, `build/application/wl-consolidation.png`, `build/application/wl-consolidation.json`
+Outputs: `build/application/wl-consolidation.pdf`, `build/application/wl-consolidation.pgf`, `build/application/wl-consolidation.json`
 
 ## Code revision used for the published result
 

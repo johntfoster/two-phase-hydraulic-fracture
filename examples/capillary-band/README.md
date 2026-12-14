@@ -28,7 +28,7 @@ cd validation/application && python3 check_capillary_band.py --case CAP-band-rig
 python3 validation/application/check_capillary_band.py --case CAP-band-rigid-r2 --out build/application/capillary-band   # run from validation/application or with it on PYTHONPATH (imports plot_gas_water); needs netCDF4
 ```
 
-Outputs: `build/application/capillary-band.pdf`, `build/application/capillary-band.png`, `build/application/capillary-band.json`
+Outputs: `build/application/capillary-band.pdf`, `build/application/capillary-band.pgf`, `build/application/capillary-band.json`
 
 ## Code revision used for the published result
 

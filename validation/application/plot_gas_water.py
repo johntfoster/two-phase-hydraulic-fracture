@@ -16,12 +16,13 @@ from pathlib import Path
 
 import numpy as np
 from netCDF4 import Dataset, chartostring
-import matplotlib
-matplotlib.use('Agg')
+import sys
 import matplotlib.pyplot as plt
 from matplotlib.collections import PolyCollection
 
 ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / '.agent/shared/tools/figures'))
+import texfig  # noqa: E402
 
 
 def load(case):
@@ -35,14 +36,20 @@ def load(case):
         t = np.asarray(f['time_whole'][:])
     csv = np.genfromtxt(str(base) + '.csv', delimiter=',', names=True)
     params = json.loads((ROOT / '.agent-runtime/application' / case / 'parameters.json').read_text())
-    return dict(X=X, Y=Y, nod=nod, el=el, conn=conn, t=t, csv=csv, params=params)
+    flow = (ROOT / '.agent-runtime/application' / case / 'flow.i').read_text()
+    lobatto = 'GAUSS_LOBATTO' in flow
+    return dict(X=X, Y=Y, nod=nod, el=el, conn=conn, t=t, csv=csv, params=params, lobatto=lobatto)
 
 
 def source_integral(r):
-    """Integral of the unit source bump with the 3x3 Gauss rule used by the solver (FIFTH on QUAD9)."""
+    """Integral of the unit source bump with the solver's FIFTH-order rule: 3-point Gauss,
+    or 4-point Gauss-Lobatto when the input selects GAUSS_LOBATTO (lumped-storage runs)."""
     rad = r['params']['source_radius']; ry = r['params'].get('source_ry') or rad
     c = 225 / (256 * rad * ry)
-    g, wt = np.polynomial.legendre.leggauss(3)
+    if r.get('lobatto'):
+        g = np.array([-1., -1 / np.sqrt(5), 1 / np.sqrt(5), 1.]); wt = np.array([1., 5., 5., 1.]) / 6
+    else:
+        g, wt = np.polynomial.legendre.leggauss(3)
     total = 0.
     for e in r['conn'][:, :4]:
         x0, x1 = r['X'][e].min(), r['X'][e].max(); y0, y1 = r['Y'][e].min(), r['Y'][e].max()
@@ -87,7 +94,7 @@ def cell_map(ax, r, k, field, **kw):
         vals = r['nod']['pw'][k, corners].mean(axis=1) + r['el']['pressure_cell'][k]
     else:
         vals = r['nod'][field][k, conn].mean(axis=1)
-    pc = PolyCollection(verts, array=vals, edgecolors='face', linewidths=.1, **kw)
+    pc = PolyCollection(verts, array=vals, edgecolors='face', linewidths=.1, rasterized=True, **kw)
     ax.add_collection(pc); ax.set_xlim(-3.5, 3.5); ax.set_ylim(-1.2, 1.2); ax.set_aspect('equal')
     return pc
 
@@ -99,10 +106,12 @@ def main():
                                                      r'gas into $S_{g0}=0.1$'])
     a.add_argument('--out', default='build/application/gas-water-fracture')
     args = a.parse_args()
+    texfig.setup(font_size=8)
     runs = {c: load(c) for c in args.cases}
     obs = {c: observables(r) for c, r in runs.items()}
     summary = {}
-    fig, ax = plt.subplots(1, 4, figsize=(13, 3.2), layout='constrained')
+    fig, ax = texfig.figure(width=1.0, aspect=0.72, nrows=2, ncols=2)
+    ax = ax.ravel()
     for (c, o), lab in zip(obs.items(), args.labels):
         csv = runs[c]['csv']
         ax[0].plot(o['V'], o['p'], label=lab)
@@ -126,28 +135,30 @@ def main():
                           max_mass_defect_w=float(abs(dw).max()), max_mass_defect_g=float(abs(dg).max()),
                           injected_mass=float((injected_w + injected_g)[-1]),
                           states=int(len(o['t'])))
-    ax[0].set(xlabel='injected volume', ylabel=r'inlet water pressure $\bar p_w$', title='(a) pressure')
-    ax[1].set(xlabel='injected volume', ylabel=r'crack half-length', title=r'(b) length, $\alpha=1/2$')
+    ax[0].set(xlabel='injected volume', ylabel=r'inlet pressure $\bar p_w$', title='(a) pressure')
+    ax[1].set(xlabel='injected volume', ylabel=r'half-length at $\alpha=1/2$', title='(b) crack length')
     ax[2].set(xlabel='injected volume', ylabel='opening at centre', title='(c) opening')
-    ax[3].set(xlabel='time', ylabel='|mass change - injected|', title='(d) phase mass balance')
-    ax[3].plot([], [], 'k-', label='water'); ax[3].plot([], [], 'k:', label='gas'); ax[3].legend(fontsize=7)
-    ax[0].legend(fontsize=7)
+    ax[3].set(xlabel='time', ylabel=r'$|\Delta m-m_{\mathrm{inj}}|$', title='(d) phase mass balance')
+    ax[3].plot([], [], 'k-', label='water'); ax[3].plot([], [], 'k:', label='gas'); ax[3].legend()
+    ax[0].legend()
     for x in ax: x.grid(alpha=.3)
     out = ROOT / args.out
-    fig.savefig(str(out) + '-history.pdf'); fig.savefig(str(out) + '-history.png', dpi=130); plt.close(fig)
+    fig.savefig(str(out) + '-history.png', dpi=130)
+    texfig.save(fig, str(out) + '-history')
 
     pmax = max(float(r['nod']['pw'][-1].max()) for r in runs.values())
-    fig, ax = plt.subplots(len(runs), 3, figsize=(12, 1.9 * len(runs) + .5), layout='constrained', squeeze=False)
+    fig, ax = texfig.figure(width=1.0, aspect=0.16 * len(runs) + .1, nrows=len(runs), ncols=3, squeeze=False)
     for i, ((c, r), lab) in enumerate(zip(runs.items(), args.labels)):
         k = len(r['t']) - 1
         m0 = cell_map(ax[i, 0], r, k, 'd', cmap='Greys', clim=(0, 1))
         m1 = cell_map(ax[i, 1], r, k, 'sg', cmap='viridis', clim=(0, 1))
         m2 = cell_map(ax[i, 2], r, k, 'pw', cmap='magma', clim=(0, pmax))
-        ax[i, 0].set_ylabel(lab + f'\n$t={r["t"][k]:.2f}$', fontsize=8)
+        ax[i, 0].set_ylabel(lab.replace(' into ', ', '), fontsize=7)
     ax[0, 0].set_title(r'damage $\alpha$'); ax[0, 1].set_title(r'gas saturation $S_g$'); ax[0, 2].set_title(r'water pressure $\bar p_w$')
     for j, m in enumerate((m0, m1, m2)):
         fig.colorbar(m, ax=ax[:, j], shrink=.6, location='bottom')
-    fig.savefig(str(out) + '-maps.pdf'); fig.savefig(str(out) + '-maps.png', dpi=130); plt.close(fig)
+    fig.savefig(str(out) + '-maps.png', dpi=130)
+    texfig.save(fig, str(out) + '-maps')
     Path(str(out) + '.json').write_text(json.dumps(summary, indent=1))
     print(json.dumps(summary, indent=1))
 

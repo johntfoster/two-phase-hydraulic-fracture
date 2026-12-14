@@ -1,13 +1,18 @@
-"""Labeled current-material fraction sweep and aggregate intrinsic shear work."""
+"""Labeled current-material fraction sweep and aggregate intrinsic shear work.
+
+The figure is typeset by the paper's LaTeX through matplotlib's PGF backend
+(texfig): build/application/slit-channel-comparison.{pgf,pdf}.
+"""
 from pathlib import Path
 import csv
 import hashlib
 import json
+import sys
 
-import matplotlib
-matplotlib.use('Agg')
-import matplotlib.pyplot as plt
 import numpy as np
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / '.agent/shared/tools/figures'))
+import texfig  # noqa: E402
 
 
 def main():
@@ -50,7 +55,8 @@ def main():
                     work.append(dict(choice=choice,phase=phase,fluid_body_and_boundary_power=fluid,
                                      solid_viscous_power=solid,heating=heat,
                                      balance=fluid+solid-heat))
-    fig,axes = plt.subplots(1,2,figsize=(10.4,4.2))
+    texfig.setup()
+    fig,axes = texfig.figure(width=1.0,aspect=0.42,ncols=2)
     x = np.geomspace(5e-7,1.,200)
     axes[0].loglog(x,x,'k-',lw=1,label='slit law')
     colors = {'g':'#b64916','w':'#176ca4'}
@@ -58,11 +64,11 @@ def main():
         for phase in ['g','w']:
             rows = [r for r in points if r['choice']==choice and r['phase']==phase]
             axes[0].loglog([r['fraction'] for r in rows],[r['normalized_flux'] for r in rows],
-                           marker,linestyle='none',color=colors[phase],ms=5,
+                           marker,linestyle='none',color=colors[phase],
                            fillstyle='none',label=('gas' if phase=='g' else 'water')+(', rigid grains' if choice=='zero' else ', compliant grains'))
     axes[0].set(xlabel=r'Actual phase fraction $\phi_f$',ylabel=r'$12\mu_f Q_f/a^3$ (unit pressure gradient)',
                 title='(a) Phase flow in a resolved slit')
-    axes[0].legend(fontsize=7,loc='upper left')
+    axes[0].legend(loc='upper left')
     offsets = [-.23,0,.23]
     for j,(key,label,color) in enumerate([('fluid_body_and_boundary_power','fluid work','#4b84b6'),
                                         ('solid_viscous_power','solid work','#ce8b39'),
@@ -74,10 +80,8 @@ def main():
     axes[1].plot([0,1],[0,0],'kd',ms=4,label='sum')
     axes[1].set(xticks=[0,1],xticklabels=['water','gas'],ylabel='Power divided by phase heating',
                 title='(b) Power balance, variable fraction')
-    axes[1].legend(fontsize=7,loc='upper left')
-    fig.tight_layout()
-    fig.savefig(pdf)
-    plt.close(fig)
+    axes[1].legend(loc='upper left')
+    pgf,_ = texfig.save(fig,pdf.with_suffix(''))
     all_phases = [s for suite in suites.values() for c in suite['cases'] for s in c['phases'].values()]
     result = dict(scope=__doc__,passed=True,cases=40,points=points,variable_fraction_work=work,
                   maximum_relative_flux_error=max(s['relative_flux_defect'] for s in all_phases),
@@ -85,7 +89,7 @@ def main():
                   maximum_phase_fraction_error=max(s['fraction_absolute_error'] for s in all_phases),
                   fixed_state_flow_only=True,pressure_saturation_transport_solved=False,
                   physical_opening_range_verified=False,propagation_verified=False,
-                  artifact=str(pdf),artifact_sha256=sha(pdf),bindings={str(p):sha(p) for p in paths})
+                  artifact=str(pdf),artifact_sha256=sha(pdf),artifact_pgf=str(pgf),artifact_pgf_sha256=sha(pgf),bindings={str(p):sha(p) for p in paths})
     out.write_text(json.dumps(result,indent=2)+'\n')
     print(out,result['maximum_relative_flux_error'],result['maximum_absolute_weak_work_defect'],flush=True)
 

@@ -157,8 +157,8 @@ the fields.
 
 \begin{figure}[htbp]
  \centering
- \includegraphics[width=0.62\textwidth]{build/reference-model/continuous-core-flood-r1-cell-traces.pdf}\\[4pt]
- \includegraphics[width=\textwidth]{build/application/capillary-finite-grain.pdf}
+ \import{build/reference-model/}{continuous-core-flood-r2-cell-traces.pgf}\\[4pt]
+ \import{build/application/}{capillary-finite-grain.pgf}
  \caption{Two-phase flow in intact material. Top: gas displacement on 16,
  32 and 64 cells compared with the Buckley--Leverett entropy solution
  (dashed): (a) saturation and (b) pressure at $t=0.5$, (c) outlet gas flux
@@ -188,7 +188,7 @@ is $9\times10^{-15}$. Figure~\ref{fig:slit-flow} shows both.
 
 \begin{figure}[htbp]
  \centering
- \includegraphics[width=\textwidth]{build/application/slit-channel-comparison.pdf}
+ \import{build/application/}{slit-channel-comparison.pgf}
  \caption{Flow through resolved openings. (a) Phase volume flow against
  phase fraction: each fluid follows the fraction-weighted cubic law for both
  grain compliances. (b) Variable-fraction channel: fluid and solid test
@@ -227,12 +227,13 @@ crack, where the saturation rises from $0.30$ to $0.55$, and the matrix
 saturation away from the crack falls to $0.29$. At $t=400$ the nodal
 saturation across the crack centre differs from $P/c(\alpha)$ by at most
 $0.65\%$, and the spread of $c(\alpha)S_g$ over the cells has fallen from
-$0.52$ to $0.012$. The energy decreases at every step, and the gas mass
-changes by at most $9.6\times10^{-5}$ of its initial value.
+$0.52$ to $0.012$. The energy decreases at every step, and the lumped gas
+mass of Section~\ref{sec:numerics} changes by at most $3.7\times10^{-12}$ of
+its initial value.
 
 \begin{figure}[htbp]
  \centering
- \includegraphics[width=\textwidth]{build/application/capillary-band.pdf}
+ \import{build/application/}{capillary-band.pgf}
  \caption{Capillary equilibrium across a fixed crack with
  $c_R=0.1$ and $c_F=0.05$. (a) Gas saturation across the crack centre at
  $t=400$ against the equilibrium $P/c(\alpha)$. (b) Relative spread of the
@@ -277,7 +278,7 @@ Each cell's water mass balance closes to $1.2\times10^{-13}$.
 
 \begin{figure}[htbp]
  \centering
- \includegraphics[width=\linewidth]{build/application/wl-consolidation.pdf}
+ \import{build/application/}{wl-consolidation.pgf}
  \caption{Consolidation of a layer loaded through a reservoir surface:
  (a) settlement and (b) far-face pressure. Solid curves are the present
  calculations, dashed curves the series solution and dotted curves the

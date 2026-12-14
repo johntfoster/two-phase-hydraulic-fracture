@@ -15,13 +15,14 @@ from pathlib import Path
 
 import numpy as np
 from netCDF4 import Dataset, chartostring
-import matplotlib
-matplotlib.use('Agg')
+import sys
 import matplotlib.pyplot as plt
 
 import kgd_similarity as ks
 
 ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / '.agent/shared/tools/figures'))
+import texfig  # noqa: E402
 
 
 def load(case):
@@ -34,6 +35,15 @@ def load(case):
         conn = np.asarray(f['connect1'][:], dtype=int) - 1
         pc = np.asarray(f[f'vals_elem_var{en.index("pressure_cell") + 1}eb1'][:]) if 'pressure_cell' in en else None
         t = np.asarray(f['time_whole'][:])
+    # A recovered run rewrites the Exodus frames in place, so frames left by an
+    # abandoned longer attempt can survive past the current end.  The CSV is
+    # rewritten on recovery; keep only frames up to its final time.
+    csv = path.with_suffix('.csv')
+    if csv.exists():
+        t_end = np.genfromtxt(csv, delimiter=',', names=True)['time'][-1]
+        n = int(np.searchsorted(t, t_end * (1 + 1e-12), side='right'))
+        t = t[:n]; nod = {k: v[:n] for k, v in nod.items()}
+        pc = pc[:n] if pc is not None else None
     return dict(X=X, Y=Y, nod=nod, conn=conn, pc=pc, t=t)
 
 
@@ -85,7 +95,8 @@ def main():
     KIc = np.sqrt(Gc * Ep); Kp = 4 * np.sqrt(2 / np.pi) * KIc; sigma0 = np.sqrt(Ep * Gc)
     mus = dict(toughness=7.745966692414834e-19, viscosity=7.745966692414834e-12)
     wl = ROOT / 'references/data/wilson-landis-published-curves'
-    fig, ax = plt.subplots(2, 3, figsize=(12, 7))
+    texfig.setup(font_size=8)
+    fig, ax = texfig.figure(width=1.0, aspect=0.66, nrows=2, ncols=3)
     record = dict(sigma0=sigma0, Eprime=Ep, KIc=KIc, cases={})
     for row, (regime, case) in enumerate((('toughness', a.toughness), ('viscosity', a.viscosity))):
         mup = 12 * mus[regime]; Km = Kp / (Ep ** 3 * mup) ** .25
@@ -121,27 +132,35 @@ def main():
             # Relative differences over the developed range (crack > 3 x seed).
             refi = ks.history(s, o['V'][m])
             dev = o['l'][m] > 15.
-            diffs = {}
+            diffs = dict(final=dict(V=float(o['V'][m][-1]), p=float(o['p'][m][-1] / refi['pressure'][-1] - 1),
+                                    l=float(o['l'][m][-1] / refi['length'][-1] - 1),
+                                    w0={str(y): float(o['w0'][y][m][-1] / refi['opening'][-1] - 1) for y in o['w0']}),
+                         peak=dict(p=float(o['p'][m].max() / sigma0), V=float(o['V'][m][np.argmax(o['p'][m])])))
             if dev.any():
-                diffs = dict(V_range=[float(o['V'][m][dev].min()), float(o['V'][m][dev].max())],
+                diffs.update(V_range=[float(o['V'][m][dev].min()), float(o['V'][m][dev].max())],
                              pressure=float(np.max(abs(o['p'][m][dev] / refi['pressure'][dev] - 1))),
                              length=float(np.max(abs(o['l'][m][dev] / refi['length'][dev] - 1))),
                              opening={str(y): float(np.max(abs(o['w0'][y][m][dev] / refi['opening'][dev] - 1))) for y in o['w0']},
                              final=dict(V=float(o['V'][m][-1]), p=float(o['p'][m][-1] / refi['pressure'][-1] - 1),
                                         l=float(o['l'][m][-1] / refi['length'][-1] - 1),
                                         w0={str(y): float(o['w0'][y][m][-1] / refi['opening'][-1] - 1) for y in o['w0']}))
+            late = o['V'][m] >= .5
+            if late.any():
+                diffs['late'] = dict(V_min=.5, pressure=float(np.max(abs(o['p'][m][late] / refi['pressure'][late] - 1))),
+                                     length=float(np.max(abs(o['l'][m][late] / refi['length'][late] - 1))),
+                                     opening={str(y): float(np.max(abs(o['w0'][y][m][late] / refi['opening'][late] - 1))) for y in o['w0']})
             rec.update(saved_states=int(m.sum()), V_end=float(o['V'][-1]), max_rel_diff_developed=diffs)
             print(regime, json.dumps(diffs))
         ax[row, 0].set_ylabel(rf'{lab}: $p/\sigma_0$'); ax[row, 1].set_ylabel(r'$\ell/\ell_0$'); ax[row, 2].set_ylabel(r'$w_0/\ell_0$')
         for c in range(3):
             ax[row, c].set_xscale('log'); ax[row, c].set_xlim(1e-2, 4); ax[row, c].set_xlabel(r'$Qt/\ell_0^2$')
         ax[row, 1].set_yscale('log'); ax[row, 2].set_yscale('log'); ax[row, 0].set_yscale('log')
-        ax[row, 0].legend(fontsize=7); ax[row, 1].legend(fontsize=7); ax[row, 2].legend(fontsize=7)
+        ax[row, 0].legend(fontsize=6); ax[row, 1].legend(fontsize=6); ax[row, 2].legend(fontsize=6)
         record['cases'][regime] = rec
-    fig.tight_layout()
     out = ROOT / a.out
     out.parent.mkdir(parents=True, exist_ok=True)
-    fig.savefig(str(out) + '.pdf'); fig.savefig(str(out) + '.png', dpi=130)
+    fig.savefig(str(out) + '.png', dpi=130)
+    texfig.save(fig, out)
     Path(str(out) + '.json').write_text(json.dumps(record, indent=1, default=float))
 
 

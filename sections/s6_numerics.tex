@@ -36,23 +36,27 @@ damage to storage is retained exactly. The skeleton velocity is the
 backward-Euler difference of the displacement and is eliminated from the
 unknowns. The crack bound $\alpha^{n-1}\leq\alpha^n\leq1$ is imposed as a
 bound constraint and solved with a variational-inequality Newton
-method~\cite{petsc-user-ref}. The semismooth variant is used in the
-toughness-dominated KGD calculation and the reduced-space variant
-everywhere else. Neither is uniformly better. In the KGD calculation, while
-the tip damaged slowly before breakdown, the reduced-space method reduced
-the residual by only about 10\% per iteration, and the semismooth method
-reduced it by six orders of magnitude in one. In the two-phase
-calculations of Section~\ref{sec:two-phase-fracture} the reverse held: the
-semismooth method needed more than 18 iterations per step where the
-reduced-space method needed a few.
-Near breakdown the residual of that calculation then levelled off at
-between $10^{-5}$ and $4\times10^{-5}$ of its value at the start of the
-step, rising with the step size, so it uses a relative tolerance of
-$10^{-4}$; Section~\ref{sec:benchmarks} reports the resulting
-volume balance;
-the other calculations use between $10^{-8}$ and $10^{-6}$. The Jacobian is computed exactly by automatic
+method~\cite{petsc-user-ref}, the reduced-space variant in all calculations.
+Steps are accepted when the residual falls below a relative tolerance between
+$10^{-8}$ and $10^{-6}$, or an absolute tolerance of $10^{-9}$ or $10^{-10}$. In the KGD
+calculations the first Newton iteration of every step removes a residual that
+is large and nearly the same at every step, so a relaxed relative tolerance would accept
+iterates in which the damage has not been solved. In the toughness-dominated
+KGD calculation, once the damage ahead of the seed begins to grow, the
+reduced-space method changes the active set a few nodes per iteration and
+needs up to about twenty iterations per step; that calculation allows 60
+iterations, limits the step to 500 until breakdown and adds the crack
+viscosity described below. After breakdown it takes full Newton steps
+instead of a backtracking line search, which converges in four iterations
+instead of thirteen to the same solution. In the gas--water calculations a
+few damage nodes at their bounds can switch between the active and inactive
+sets on alternate iterations once the crack grows, which holds the residual
+just above $10^{-10}$ while every other field is converged below
+$10^{-11}$; from that point those calculations use the absolute tolerance
+$10^{-9}$. The Jacobian is computed exactly by automatic
 differentiation, and each Newton step is solved with a direct sparse
-factorization. In the application calculations we add a small crack viscosity
+factorization. In the application calculations and the toughness-dominated KGD calculation
+we add a small crack viscosity
 $\eta_\alpha$ to Eq.~\eqref{eq:irreversibility}, which regularizes the onset
 of growth without changing the rate-independent limit.
 
@@ -84,9 +88,20 @@ Section~\ref{sec:two-phase-fracture}, by up to a third of the crack pressure,
 enough for the gas pressure of a Newton iterate to fall below vacuum. In
 those calculations we therefore lump the storage term of the continuous
 pressure and saturation equations at the element vertices, using a
-Gauss--Lobatto rule whose points include the vertices. The equations tested
-with the enriched, piecewise-constant functions keep the consistent
-storage, so each phase mass is still conserved element by element.
+Gauss--Lobatto rule whose points include the nodes. The equations tested
+with the enriched, piecewise-constant functions must be lumped with the
+same nodal rule. The continuous and the piecewise-constant test spaces
+share the constant function, and the gauge multiplier that fixes the
+constant enrichment balances the two sums of rows. With the same storage
+in both, the two sums are the same global balance and the multiplier
+vanishes. If only the continuous rows were lumped, the two sums would
+balance different masses, and the multiplier would absorb the difference
+as a uniform spurious source in every element: in the closed capillary
+test of Section~\ref{sec:capillary-band}, the multiplier then rose from
+$10^{-20}$ to $2\times10^{-7}$ and the gas mass drifted by $10^{-5}$ of its
+value. Lumped in both, each element conserves its lumped phase mass,
+$\sum_k m_f(\mathbf X_k)\int_{\Omega_e}N_k\,dV$, where $N_k$ are the
+nodal shape functions and $\mathbf X_k$ the nodes.
 
 \paragraph{Pressure forces across fraction jumps.}
 The enriched saturation makes the reconstructed fluid fractions discontinuous
