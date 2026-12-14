@@ -21,6 +21,11 @@ import matplotlib.pyplot as plt
 from matplotlib.collections import PolyCollection
 
 ROOT = Path(__file__).resolve().parents[2]
+# Scaled variables are read with G = 10 GPa, lengths in metres, times in seconds
+# (Section 8): stress unit = 1e4 MPa.
+MPA = 1e4
+# The CSV postprocessor output keeps 14 significant digits.
+CSV_DIGITS = 14
 sys.path.insert(0, str(ROOT / '.agent/shared/tools/figures'))
 import texfig  # noqa: E402
 
@@ -84,14 +89,14 @@ def observables(r):
     return {k: np.asarray(v) for k, v in out.items()}
 
 
-def cell_map(ax, r, k, field, **kw):
+def cell_map(ax, r, k, field, scale=1., **kw):
     X, Y, conn = r['X'], r['Y'], r['conn']
     corners = conn[:, :4]
     verts = np.stack([X[corners] - 3, Y[corners] - 3], axis=-1)
     if field == 'sg':
         vals = r['nod']['sg'][k, corners].mean(axis=1) + r['el']['saturation_cell'][k]
     elif field == 'pw':
-        vals = r['nod']['pw'][k, corners].mean(axis=1) + r['el']['pressure_cell'][k]
+        vals = (r['nod']['pw'][k, corners].mean(axis=1) + r['el']['pressure_cell'][k]) * scale
     else:
         vals = r['nod'][field][k, conn].mean(axis=1)
     pc = PolyCollection(verts, array=vals, edgecolors='face', linewidths=.1, rasterized=True, **kw)
@@ -114,9 +119,9 @@ def main():
     ax = ax.ravel()
     for (c, o), lab in zip(obs.items(), args.labels):
         csv = runs[c]['csv']
-        ax[0].plot(o['V'], o['p'], label=lab)
+        ax[0].plot(o['V'], o['p'] * MPA, label=lab)
         ax[1].plot(o['V'], o['l'], label=lab)
-        ax[2].plot(o['V'], o['w'], label=lab)
+        ax[2].plot(o['V'], o['w'] * 1e3, label=lab)
         p = runs[c]['params']
         S = source_integral(runs[c])
         injected_w = S * np.maximum(csv['time'] - p['dt_prepare'], 0) * p['rate'] * (1 - p['gas_fraction'])
@@ -126,8 +131,14 @@ def main():
         mg = csv['lumped_mass_g'] if 'lumped_mass_g' in csv.dtype.names else csv['mass_g']
         dw = mw - mw[0] - injected_w
         dg = mg - mg[0] - injected_g
-        ax[3].semilogy(csv['time'], abs(dw) + 1e-18, '-', color=ax[0].lines[-1].get_color())
-        ax[3].semilogy(csv['time'], abs(dg) + 1e-18, ':', color=ax[0].lines[-1].get_color())
+        # Error relative to the total injected mass, bounded below by the CSV resolution
+        # (one unit in the last printed digit of the phase mass), below which the
+        # difference is not recorded.
+        inj = float((injected_w + injected_g)[-1])
+        col = ax[0].lines[-1].get_color()
+        for d, m, st in ((dw, mw, '-'), (dg, mg, ':')):
+            floor = 10.0 ** (np.floor(np.log10(abs(m[0]))) - (CSV_DIGITS - 1)) / inj
+            ax[3].semilogy(csv['time'], np.maximum(abs(d) / inj, floor), st, color=col)
         i_init = int(np.argmax(o['l'] > o['l'][0] + .1)) if (o['l'] > o['l'][0] + .1).any() else None
         summary[c] = dict(label=lab, source_quadrature=S, t_end=float(o['t'][-1]), V_end=float(o['V'][-1]), p_peak=float(o['p'].max()),
                           V_at_peak=float(o['V'][np.argmax(o['p'])]), l_end=float(o['l'][-1]), w_end=float(o['w'][-1]),
@@ -135,10 +146,11 @@ def main():
                           max_mass_defect_w=float(abs(dw).max()), max_mass_defect_g=float(abs(dg).max()),
                           injected_mass=float((injected_w + injected_g)[-1]),
                           states=int(len(o['t'])))
-    ax[0].set(xlabel='injected volume', ylabel=r'inlet pressure $\bar p_w$', title='(a) pressure')
-    ax[1].set(xlabel='injected volume', ylabel=r'half-length at $\alpha=1/2$', title='(b) crack length')
-    ax[2].set(xlabel='injected volume', ylabel='opening at centre', title='(c) opening')
-    ax[3].set(xlabel='time', ylabel=r'$|\Delta m-m_{\mathrm{inj}}|$', title='(d) phase mass balance')
+    vlab = r'injected volume (m$^3$/m)'
+    ax[0].set(xlabel=vlab, ylabel=r'inlet pressure $\bar p_w$ (MPa)', title='(a) pressure')
+    ax[1].set(xlabel=vlab, ylabel=r'half-length at $\alpha=1/2$ (m)', title='(b) crack length')
+    ax[2].set(xlabel=vlab, ylabel='opening at centre (mm)', title='(c) opening')
+    ax[3].set(xlabel='time (s)', ylabel=r'$|\Delta m-m_{\mathrm{inj}}|/m_{\mathrm{inj}}$', title='(d) phase mass balance')
     ax[3].plot([], [], 'k-', label='water'); ax[3].plot([], [], 'k:', label='gas'); ax[3].legend()
     ax[0].legend()
     for x in ax: x.grid(alpha=.3)
@@ -152,9 +164,10 @@ def main():
         k = len(r['t']) - 1
         m0 = cell_map(ax[i, 0], r, k, 'd', cmap='Greys', clim=(0, 1))
         m1 = cell_map(ax[i, 1], r, k, 'sg', cmap='viridis', clim=(0, 1))
-        m2 = cell_map(ax[i, 2], r, k, 'pw', cmap='magma', clim=(0, pmax))
+        m2 = cell_map(ax[i, 2], r, k, 'pw', scale=MPA, cmap='magma', clim=(0, pmax * MPA))
         ax[i, 0].set_ylabel(lab.replace(' into ', ', '), fontsize=7)
-    ax[0, 0].set_title(r'damage $\alpha$'); ax[0, 1].set_title(r'gas saturation $S_g$'); ax[0, 2].set_title(r'water pressure $\bar p_w$')
+    ax[0, 0].set_title(r'damage $\alpha$'); ax[0, 1].set_title(r'gas saturation $S_g$'); ax[0, 2].set_title(r'water pressure $\bar p_w$ (MPa)')
+    for x in ax[-1]: x.set_xlabel(r'$x$ (m)')
     for j, m in enumerate((m0, m1, m2)):
         fig.colorbar(m, ax=ax[:, j], shrink=.6, location='bottom')
     fig.savefig(str(out) + '-maps.png', dpi=130)

@@ -86,58 +86,68 @@ $10^{-4}$; the mass balances themselves are not modified.
 \subsection{Results}
 \label{sec:gw-results}
 
-Figure~\ref{fig:gw-history} shows the inlet pressure, crack length,
+We report the results in the physical units introduced above: pressures in
+MPa ($10^{-3}$ in scaled units is 10~MPa), lengths in metres and injected
+volumes in m$^3$ per metre of thickness, gas volumes at the reference gas
+density. Figure~\ref{fig:gw-history} shows the inlet pressure, crack length,
 opening and phase mass balance against the injected volume, and
 Fig.~\ref{fig:gw-maps} the damage, gas saturation and water pressure at the
 end of each calculation. Water was injected into rock with $S_{g0}=0.6$ to
-$t=4$, a volume of $0.40$; water into $S_{g0}=0.3$ to a volume of $0.33$; and
-gas into $S_{g0}=0.1$ to a volume of $0.31$ at the reference gas density.
+$t=4$~s, a volume of $0.40$~m$^3$/m; water into $S_{g0}=0.3$ to
+$0.33$~m$^3$/m; and gas into $S_{g0}=0.1$ to $0.31$~m$^3$/m.
 
 \paragraph{Breakdown.}
 In all three cases the inlet pressure rises to the linear-elastic breakdown
-estimate before the crack grows: the peaks are $4.06\times10^{-3}$,
-$3.90\times10^{-3}$ and $4.31\times10^{-3}$, within $8\%$ of
-$K_{Ic}/\sqrt\pi=4.0\times10^{-3}$. What the initial gas changes is the volume
-needed to get there. With $S_{g0}=0.3$ the pressure peaks after a volume of $0.095$ and the
-crack starts to grow after $0.125$; with $S_{g0}=0.6$ the water must
-compress twice as much gas, and the crack starts to grow only after $0.245$,
-twice the volume, with the pressure still rising to its peak at $0.34$.
-The pressure curve of the more gas-rich rock is correspondingly flatter. The
-gas in the pores acts as a cushion: it stores the injected volume as
-compression, so the rock holding more gas takes longer to pressurize and
-breaks down later. Injected gas behaves in the same way, because it
-compresses itself; the crack starts to grow after a volume of $0.23$, and
-the peak pressure is the highest of the three.
+estimate before the crack grows: the peaks are $40.6$, $39.0$ and
+$43.1$~MPa, within $8\%$ of $K_{Ic}/\sqrt\pi=40$~MPa and about twice the
+initial gas pressure. What the initial gas changes is the volume needed to
+get there. With $S_{g0}=0.3$ the pressure peaks after $0.095$~m$^3$/m and
+the crack starts to grow after $0.125$~m$^3$/m; with $S_{g0}=0.6$ the water
+must compress twice as much gas, and the crack starts to grow only after
+$0.245$~m$^3$/m, twice the volume, with the pressure still rising to its
+peak at $0.34$~m$^3$/m. The pressure curve of the more gas-rich rock is
+correspondingly flatter. The gas in the pores acts as a cushion: it stores
+the injected volume as compression, so the rock holding more gas takes
+longer to pressurize and breaks down later. Injected gas behaves in the
+same way, because it compresses itself; the crack starts to grow after
+$0.23$~m$^3$/m, and the peak pressure is the highest of the three.
 
 \paragraph{Growth.}
-Once the seed has broken down the crack grows in steps of about one element,
-and the pressure drops slightly at each step and recovers as the crack
-fills. As expected for toughness-dominated growth, the pressure then stays
-below its peak; at the end of the calculations it is $3.0\times10^{-3}$ for
-water into $S_{g0}=0.3$, $3.8\times10^{-3}$ for water into $S_{g0}=0.6$ and
-$3.5\times10^{-3}$ for gas. Water injected into the less gas-rich rock
-gives the longest and widest crack, with half-length $3.3$ and opening
-$1.2\times10^{-2}$ at the end of the calculation, because more of the
-injected volume goes into the crack rather than into compressing the pore
-gas.
+Once the seed has broken down the pressure stays below its peak, as expected
+for toughness-dominated growth; at the end of the calculations it is
+$30$~MPa for water into $S_{g0}=0.3$, $38$~MPa for water into $S_{g0}=0.6$
+and $35$~MPa for gas. Water injected into the less gas-rich rock gives the
+longest and widest crack, with half-length $3.3$~m and opening $12$~mm at
+the end of the calculation, because more of the injected volume goes into
+the crack rather than into compressing the pore gas. The crack advances in
+steps of one element, $h=0.2$~m, and the pressure drops by a few MPa at each
+step and recovers as the new length fills. These steps are a property of
+the discretization, which resolves the regularization length $\ell_s=0.4$
+with only two elements; a finer band along the crack path would smooth
+them.
 
 \paragraph{Fluid distribution.}
 Injected water displaces the gas from the crack and the damaged band around
-it. With $S_{g0}=0.6$ the gas saturation in the fully broken material
-($\alpha>0.9$) falls to $0.24$ on average and to $0.10$ near the source;
-with $S_{g0}=0.3$ it falls to $0.15$ and $0.05$. Away from the crack the
-saturation stays at its initial value, because at 10~$\mu$D the matrix
-exchanges little fluid with the crack on the time scale of the injection.
-Injected gas instead raises the gas saturation in the broken material from
-$0.1$ to $0.23$ on average and $0.59$ at the source. In every case the crack holds both fluids, and
-the slit relative permeabilities~\eqref{eq:slit-relperm} and the lower
+it. Away from the crack the saturation stays at its initial value, because
+at 10~$\mu$D the matrix exchanges little fluid with the crack on the time
+scale of the injection. The openings, at most 12~mm, are much smaller than
+the elements, so the broken material ($\alpha>0.9$) is a band about one
+element wide whose fluid is mostly the pore fluid of the damaged rock rather
+than that of the open slit; its saturation is that of the regularized crack
+as a whole. With $S_{g0}=0.6$ the gas saturation in this band falls to
+$0.24$ on average and to $0.10$ near the source; with $S_{g0}=0.3$ it falls
+to $0.15$ and $0.05$. Injected gas instead raises it from $0.1$ to $0.23$ on
+average and $0.59$ at the source. In every case the crack holds both fluids,
+and the slit relative permeabilities~\eqref{eq:slit-relperm} and the lower
 capillary pressure of the crack govern how they share it.
 
 \paragraph{Mass balance.}
-The change of each phase mass equals the injected amount to within
-$1.6\times10^{-9}$, a relative $5\times10^{-8}$ of the injected gas and
-less for water, and the gauge multipliers of Section~\ref{sec:numerics}
-remain at round-off throughout (Fig.~\ref{fig:gw-history}d).
+The change of each phase mass equals the injected amount to within a
+relative $5\times10^{-8}$ of the injected mass for the gas injection and
+$10^{-9}$ for the water injections, and the gauge multipliers of
+Section~\ref{sec:numerics} remain at round-off throughout
+(Fig.~\ref{fig:gw-history}d). The flat segments of the curves are the
+resolution of the recorded masses, which keep 14 significant digits.
 
 \begin{figure}[htbp]
  \centering
@@ -145,7 +155,9 @@ remain at round-off throughout (Fig.~\ref{fig:gw-history}d).
  \caption{Gas--water fracture. (a) Inlet water pressure, (b) crack
  half-length at $\alpha=1/2$ and (c) opening at the centre against injected
  volume (gas at its reference density); (d) difference between the change of
- each phase mass and the injected amount.}
+ each phase mass and the injected amount, relative to the total injected
+ mass. Curves in (d) are bounded below by the resolution of the recorded
+ masses (14 significant digits).}
  \label{fig:gw-history}
 \end{figure}
 
@@ -153,8 +165,10 @@ remain at round-off throughout (Fig.~\ref{fig:gw-history}d).
  \centering
  \import{build/application/}{gas-water-fracture-maps.pgf}
  \caption{Damage, gas saturation and water pressure near the crack at the end
- of each gas--water calculation: water into $S_{g0}=0.6$ at $t=4$, water
- into $S_{g0}=0.3$ at $t=3.31$ and gas into $S_{g0}=0.1$ at $t=10.27$.
- Coordinates are relative to the crack centre.}
+ of each gas--water calculation: water into $S_{g0}=0.6$ at $t=4$~s, water
+ into $S_{g0}=0.3$ at $t=3.31$~s and gas into $S_{g0}=0.1$ at $t=10.27$~s.
+ Coordinates are relative to the crack centre. The water pressure is nearly
+ uniform in the crack, as in toughness-dominated growth, and is zero (the
+ initial value) in the tight matrix.}
  \label{fig:gw-maps}
 \end{figure}
