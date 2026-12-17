@@ -94,7 +94,6 @@ def main():
     E = 9 * K * G / (3 * K + G); nu = (3 * K - 2 * G) / (2 * (3 * K + G)); Ep = E / (1 - nu ** 2)
     KIc = np.sqrt(Gc * Ep); Kp = 4 * np.sqrt(2 / np.pi) * KIc; sigma0 = np.sqrt(Ep * Gc)
     mus = dict(toughness=7.745966692414834e-19, viscosity=7.745966692414834e-12)
-    wl = ROOT / 'references/data/wilson-landis-published-curves'
     texfig.setup(font_size=8)
     fig, ax = texfig.figure(width=1.0, aspect=0.66, nrows=2, ncols=3)
     record = dict(sigma0=sigma0, Eprime=Ep, KIc=KIc, cases={})
@@ -117,14 +116,8 @@ def main():
         if regime == 'viscosity':
             ax[row, 1].plot(Vr, mv['c'] * Vr ** (2 / 3), 'k:', lw=1, label='M-vertex')
             ax[row, 1].plot(Vr, kv['c'] * Vr ** (2 / 3), 'k-.', lw=.8, label='K-vertex')
-        for key, col in (('pressure', 0), ('length', 1), ('opening', 2)):
-            f = wl / f'fig6-{regime}-{key}-8.csv'
-            if f.exists():
-                d = np.loadtxt(f, delimiter=',', skiprows=1)
-                ax[row, col].fill_between(d[:, 0], d[:, 1] - d[:, 2], d[:, 1] + d[:, 2], color='0.85', lw=0,
-                                          label='Wilson–Landis (2016)' if col == 0 else None)
         if o is not None:
-            m = o['V'] > 0
+            m = o['V'] >= 8e-3  # the plotted range starts at 1e-2; earlier states would set the y-limits
             ax[row, 0].plot(o['V'][m], o['p'][m] / sigma0, 'C0-', label='present (our closure)')
             ax[row, 1].plot(o['V'][m], o['l'][m], 'C0-', label=r'present, $d=0.5$')
             for y, st in zip(sorted(o['w0']), ('-', '--')):

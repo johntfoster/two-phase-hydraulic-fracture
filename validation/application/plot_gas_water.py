@@ -109,6 +109,9 @@ def main():
     a.add_argument('--cases', nargs='+', default=['GW-water-sg0p6-r8', 'GW-water-sg0p3-r8', 'GW-gas-sg0p1-r8'])
     a.add_argument('--labels', nargs='+', default=[r'water into $S_{g0}=0.6$', r'water into $S_{g0}=0.3$',
                                                      r'gas into $S_{g0}=0.1$'])
+    a.add_argument('--map-cases', nargs='*', default=['GW-water-sg0p6-h0p1-r2'],
+                   help='extra calculations shown only in the maps figure (e.g. a refined mesh)')
+    a.add_argument('--map-labels', nargs='*', default=[r'water into $S_{g0}=0.6$, $h=0.1$'])
     a.add_argument('--out', default='build/application/gas-water-fracture')
     args = a.parse_args()
     texfig.setup(font_size=8)
@@ -158,9 +161,11 @@ def main():
     fig.savefig(str(out) + '-history.png', dpi=130)
     texfig.save(fig, str(out) + '-history')
 
-    pmax = max(float(r['nod']['pw'][-1].max()) for r in runs.values())
-    fig, ax = texfig.figure(width=1.0, aspect=0.16 * len(runs) + .1, nrows=len(runs), ncols=3, squeeze=False)
-    for i, ((c, r), lab) in enumerate(zip(runs.items(), args.labels)):
+    map_runs = dict(runs); map_runs.update({c: load(c) for c in args.map_cases})
+    map_labels = list(args.labels) + list(args.map_labels)
+    pmax = max(float(r['nod']['pw'][-1].max()) for r in map_runs.values())
+    fig, ax = texfig.figure(width=1.0, aspect=0.16 * len(map_runs) + .1, nrows=len(map_runs), ncols=3, squeeze=False)
+    for i, ((c, r), lab) in enumerate(zip(map_runs.items(), map_labels)):
         k = len(r['t']) - 1
         m0 = cell_map(ax[i, 0], r, k, 'd', cmap='Greys', clim=(0, 1))
         m1 = cell_map(ax[i, 1], r, k, 'sg', cmap='viridis', clim=(0, 1))

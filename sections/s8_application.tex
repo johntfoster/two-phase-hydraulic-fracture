@@ -123,8 +123,31 @@ the crack rather than into compressing the pore gas. The crack advances in
 steps of one element, $h=0.2$~m, and the pressure drops by a few MPa at each
 step and recovers as the new length fills. These steps are a property of
 the discretization, which resolves the regularization length $\ell_s=0.4$
-with only two elements; a finer band along the crack path would smooth
-them.
+with only two elements.
+
+\paragraph{Mesh refinement.}
+To test how far these results depend on the mesh, we repeated the water
+injection into $S_{g0}=0.6$ with elements of size $h=0.1$ in the band
+$|x|\leq4.5$, $|y|\leq0.8$ and $0.25$ in the transition zone, all else
+unchanged (Fig.~\ref{fig:gw-refinement} and the bottom row of
+Fig.~\ref{fig:gw-maps}). On the finer mesh the crack
+grows smoothly: the inlet pressure rises to a single peak of $42.1$~MPa,
+the crack starts to grow after $0.17$~m$^3$/m, and the pressure then falls
+steadily to $29.6$~MPa at the end, while the half-length grows at a nearly
+constant rate to $2.80$~m and the opening to $9.3$~mm. The steps of the
+coarse calculation are gone. The two meshes differ already before the
+crack grows: on the finer mesh the pressure rises faster, and the crack
+starts to grow after $0.17$ instead of $0.23$~m$^3$/m. The difference
+therefore arises in the pressurization stage, where the pressure enters
+the tight matrix in a layer much thinner than an element and the storage of
+the nodes beside the crack, lumped over an element, grows with $h$. The
+water also sweeps the gas more completely from the crack: at the end the
+gas saturation of the element row beside the source is $0.002$ instead of
+$0.07$, and the swept zone ends about $0.3$~m behind the tip, beyond which
+the crack holds the gas of the rock at its initial saturation. The results
+reported in this section for $h=0.2$ are therefore not converged in the
+breakdown volume, the pressure after breakdown or the crack length, and they
+describe the trends between the three cases rather than their values.
 
 \paragraph{Fluid distribution.}
 Injected water displaces the gas from the crack and the damaged band around
@@ -144,7 +167,7 @@ capillary pressure of the crack govern how they share it.
 \paragraph{Mass balance.}
 The change of each phase mass equals the injected amount to within a
 relative $5\times10^{-8}$ of the injected mass for the gas injection and
-$10^{-9}$ for the water injections, and the gauge multipliers of
+$3\times10^{-9}$ for the water injections, and the gauge multipliers of
 Section~\ref{sec:numerics} remain at round-off throughout
 (Fig.~\ref{fig:gw-history}d). The flat segments of the curves are the
 resolution of the recorded masses, which keep 14 significant digits.
@@ -166,9 +189,25 @@ resolution of the recorded masses, which keep 14 significant digits.
  \import{build/application/}{gas-water-fracture-maps.pgf}
  \caption{Damage, gas saturation and water pressure near the crack at the end
  of each gas--water calculation: water into $S_{g0}=0.6$ at $t=4$~s, water
- into $S_{g0}=0.3$ at $t=3.31$~s and gas into $S_{g0}=0.1$ at $t=10.27$~s.
+ into $S_{g0}=0.3$ at $t=3.31$~s and gas into $S_{g0}=0.1$ at $t=10.27$~s,
+ all with $h=0.2$~m, and (bottom row) water into $S_{g0}=0.6$ at $t=4$~s with
+ $h=0.1$~m (Fig.~\ref{fig:gw-refinement}).
  Coordinates are relative to the crack centre. The water pressure is nearly
  uniform in the crack, as in toughness-dominated growth, and is zero (the
  initial value) in the tight matrix.}
  \label{fig:gw-maps}
+\end{figure}
+
+\begin{figure}[htbp]
+ \centering
+ \import{build/application/}{gas-water-refinement.pgf}
+ \caption{Mesh refinement of water injection into $S_{g0}=0.6$, with
+ elements of size $h=0.2$~m (blue, as in Figs.~\ref{fig:gw-history}
+ and~\ref{fig:gw-maps}) and $h=0.1$~m (red) along the crack path. (a) Inlet
+ water pressure, (b) half-length at $\alpha=1/2$ and (c) opening at the
+ centre against injected volume. (d) Damage on the crack line, (e) gas
+ saturation and (f) water pressure of the row of elements above the crack
+ line (continuous mean plus element enrichment) against distance from the
+ source, at $t=2.5$~s (dotted) and $t=4$~s (solid).}
+ \label{fig:gw-refinement}
 \end{figure}

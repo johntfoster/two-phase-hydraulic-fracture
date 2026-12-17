@@ -48,7 +48,11 @@ needs up to about twenty iterations per step; that calculation allows 60
 iterations, limits the step to 500 until breakdown and adds the crack
 viscosity described below. After breakdown it takes full Newton steps
 instead of a backtracking line search, which converges in four iterations
-instead of thirteen to the same solution. In the gas--water calculations a
+instead of thirteen to the same solution. Steps longer than about $400$
+then fail: the iterates come within $10^{-7}$ of the solution, a few
+damage nodes next to their bounds change set, and the full steps diverge.
+From that point the calculation limits the step to $350$ and the
+iterations to $15$. In the gas--water calculations a
 few damage nodes at their bounds can switch between the active and inactive
 sets on alternate iterations once the crack grows, which holds the residual
 just above $10^{-10}$ while every other field is converged below
